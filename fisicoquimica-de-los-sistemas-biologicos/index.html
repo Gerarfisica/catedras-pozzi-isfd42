@@ -21,6 +21,7 @@
   ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   a.clase{display:flex;align-items:center;gap:18px;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px 20px;color:inherit;text-decoration:none}
   a.clase:hover,a.clase:focus-visible{border-color:var(--frasco);box-shadow:0 0 0 2px var(--frasco) inset;outline:none}
+  div.clase{display:flex;align-items:center;gap:18px;border:1px dashed var(--rule);border-radius:14px;padding:16px 20px;opacity:.7}
   .n{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;color:var(--frasco);background:var(--frasco-soft);border-radius:10px;min-width:48px;height:48px;display:grid;place-items:center;font-size:20px}
   .t{font-size:19px}
   .prog{display:flex;align-items:center;gap:18px;background:var(--frasco);color:#fff;border-radius:14px;padding:20px 22px;text-decoration:none;margin-bottom:30px}
@@ -48,8 +49,44 @@
 </header>
 <main class="wrap">
   <a class="prog" href="programa-de-contenidos.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h11v16H8z"/><path d="M5 7v13h11"/><path d="M11 9h5M11 13h5"/></svg></span><span class="t">Programa de contenidos<small>Los seis módulos de la materia</small></span></a>
-  <h2>Clases</h2>
-  <p class="vacio">Las clases se publicarán a medida que avance la cursada.</p>
+  <h2>Módulo I. Termodinámica y cinética en sistemas biológicos</h2>
+  <ol>
+    <li><a class="clase" href="clases/clase-01-sistemas-biologicos-energia-y-primera-ley.html"><span class="n">1</span><span class="t">Sistemas biológicos, energía y primera ley</span></a></li>
+    <li><a class="clase" href="clases/clase-02-segunda-ley-energia-libre-de-gibbs-y-equilibrio.html"><span class="n">2</span><span class="t">Segunda ley, energía libre de Gibbs y equilibrio</span></a></li>
+    <li><a class="clase" href="clases/clase-03-introduccion-a-la-cinetica-quimica-y-mecanismos-de-reaccion.html"><span class="n">3</span><span class="t">Introducción a la cinética química y mecanismos de reacción</span></a></li>
+    <li><a class="clase" href="clases/clase-04-enzimas-y-metabolismo-celular.html"><span class="n">4</span><span class="t">Enzimas y metabolismo celular</span></a></li>
+  </ol>
+  <h2 class="cuatri2">Módulo II. Fisicoquímica de los fluidos en sistemas biológicos</h2>
+  <ol>
+    <li><a class="clase" href="clases/clase-05-el-agua-estructura-molecular-y-propiedades-fisicoquimicas.html"><span class="n">5</span><span class="t">El agua: estructura molecular y propiedades fisicoquímicas</span></a></li>
+    <li><div class="clase pendiente"><span class="n">6</span><span class="t">Próximamente</span></div></li>
+    <li><a class="clase" href="clases/clase-07-equilibrio-acido-base-y-regulacion-del-ph-en-sistemas-biologicos.html"><span class="n">7</span><span class="t">Equilibrio ácido-base y regulación del pH en sistemas biológicos</span></a></li>
+    <li><a class="clase" href="clases/clase-08-equilibrio-de-fases-osmosis-y-organizacion-del-medio-celular.html"><span class="n">8</span><span class="t">Equilibrio de fases, ósmosis y organización del medio celular</span></a></li>
+  </ol>
+  <h2 class="cuatri2">Módulo III. Principios de hidrodinámica en sistemas biológicos</h2>
+  <ol>
+    <li><a class="clase" href="clases/clase-09-hidrodinamica-flujo-de-fluidos-y-circulacion-en-sistemas-biologicos.html"><span class="n">9</span><span class="t">Hidrodinámica: flujo de fluidos y circulación en sistemas biológicos</span></a></li>
+    <li><a class="clase" href="clases/clase-10-tension-superficial-capilaridad-difusion-y-transporte-a-traves-de-membranas.html"><span class="n">10</span><span class="t">Tensión superficial, capilaridad, difusión y transporte a través de membranas</span></a></li>
+  </ol>
+  <h2 class="cuatri2">Módulo IV. Introducción a la Química orgánica en contexto celular</h2>
+  <ol>
+    <li><a class="clase" href="clases/clase-11-grupos-funcionales-y-propiedades-fisicoquimicas-de-las-biomoleculas.html"><span class="n">11</span><span class="t">Grupos funcionales y propiedades fisicoquímicas de las biomoléculas</span></a></li>
+    <li><a class="clase" href="clases/clase-12-reacciones-de-sustitucion-y-eliminacion-en-contextos-biologicos.html"><span class="n">12</span><span class="t">Reacciones de sustitución y eliminación en contextos biológicos</span></a></li>
+    <li><a class="clase" href="clases/clase-13-oxidacion-y-reduccion-en-quimica-organica-relacion-con-el-metabolismo.html"><span class="n">13</span><span class="t">Oxidación y reducción en química orgánica: relación con el metabolismo</span></a></li>
+    <li><a class="clase" href="clases/clase-14-isomeria-y-estructura-tridimensional-de-las-biomoleculas.html"><span class="n">14</span><span class="t">Isomería y estructura tridimensional de las biomoléculas</span></a></li>
+  </ol>
+  <h2 class="cuatri2">Módulo V. Electricidad y magnetismo en sistemas biológicos</h2>
+  <ol>
+    <li><a class="clase" href="clases/clase-15-electricidad-carga-campo-y-corriente-en-sistemas-biologicos.html"><span class="n">15</span><span class="t">Electricidad: carga, campo y corriente en sistemas biológicos</span></a></li>
+    <li><a class="clase" href="clases/clase-16-magnetismo-terrestre-y-orientacion-de-los-organismos.html"><span class="n">16</span><span class="t">Magnetismo terrestre y orientación de los organismos</span></a></li>
+    <li><a class="clase" href="clases/clase-17-ondas-electromagneticas-y-radiacion-en-los-sistemas-biologicos.html"><span class="n">17</span><span class="t">Ondas electromagnéticas y radiación en los sistemas biológicos</span></a></li>
+  </ol>
+  <h2 class="cuatri2">Módulo VI. La luz y las vibraciones en sistemas biológicos</h2>
+  <ol>
+    <li><a class="clase" href="clases/clase-18-luz-ondas-electromagneticas-y-vision-en-los-seres-vivos.html"><span class="n">18</span><span class="t">Luz, ondas electromagnéticas y visión en los seres vivos</span></a></li>
+    <li><a class="clase" href="clases/clase-19-sonido-vibraciones-y-percepcion-auditiva.html"><span class="n">19</span><span class="t">Sonido, vibraciones y percepción auditiva</span></a></li>
+    <li><a class="clase" href="clases/clase-20-integracion-percepcion-energia-y-sistemas-biologicos.html"><span class="n">20</span><span class="t">Integración: percepción, energía y sistemas biológicos</span></a></li>
+  </ol>
   <p class="help">Cada clase se abre como presentación: avanzá con las flechas del teclado o deslizando en el celular. Una vez abierta, funciona aunque se corte la conexión.</p>
 </main>
 </body>
