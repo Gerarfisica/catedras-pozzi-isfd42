@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Química Inorgánica — Clases</title>
-<meta name="description" content="Clases interactivas de Química Inorgánica. 3er año del Profesorado de Educación Secundaria en Química, I.S.F.D. y T. N°42 «Leopoldo Marechal».">
+<title>Química Inorgánica — Clases y prácticas</title>
+<meta name="description" content="Clases y prácticas interactivas de Química Inorgánica. 3er año del Profesorado de Educación Secundaria en Química, I.S.F.D. y T. N°42 «Leopoldo Marechal».">
 <meta name="robots" content="noindex">
 <style>
   :root{--ink:#16222A;--ink-2:#4A5A55;--paper:#F4F6F5;--sheet:#fff;--rule:#D5DDD9;--frasco:#1E6B57;--frasco-soft:#E3EFEA}
@@ -35,6 +35,11 @@
   .volver:hover,.volver:focus-visible{opacity:1;text-decoration:underline}
   .help{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink-2);margin:28px 0 0}
   .vacio{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink-2);background:transparent;border:1px dashed var(--rule);border-radius:14px;padding:18px 20px;margin:0}
+  li.par{display:flex;gap:10px;align-items:stretch}
+  li.par a.clase{flex:1;min-width:0}
+  a.prac{display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;font-weight:600;color:var(--frasco);background:var(--frasco-soft);border:1px solid var(--rule);border-radius:14px;padding:0 18px;text-decoration:none;min-width:104px}
+  a.prac:hover,a.prac:focus-visible{background:var(--frasco);color:#fff;border-color:var(--frasco);outline:none}
+  @media (max-width:520px){li.par{flex-direction:column;gap:6px}a.prac{padding:10px 18px}}
 </style>
 </head>
 <body>
@@ -50,40 +55,40 @@
   <a class="prog" href="programa-de-contenidos.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h11v16H8z"/><path d="M5 7v13h11"/><path d="M11 9h5M11 13h5"/></svg></span><span class="t">Programa de contenidos<small>Las cinco unidades de la materia</small></span></a>
   <h2>Unidad I. La tabla periódica: una clasificación con historia</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-01-elemento-y-tabla-periodica.html"><span class="n">1</span><span class="t">Elemento y tabla periódica</span></a></li>
-    <li><a class="clase" href="clases/clase-02-configuracion-electronica-y-periodicidad.html"><span class="n">2</span><span class="t">Configuración electrónica y periodicidad</span></a></li>
-    <li><a class="clase" href="clases/clase-03-propiedades-periodicas.html"><span class="n">3</span><span class="t">Propiedades periódicas</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-01-elemento-y-tabla-periodica.html"><span class="n">1</span><span class="t">Elemento y tabla periódica</span></a><a class="prac" href="practicas/practica-01-elemento-y-tabla-periodica.html" aria-label="Práctica 1: Elemento y tabla periódica">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-02-configuracion-electronica-y-periodicidad.html"><span class="n">2</span><span class="t">Configuración electrónica y periodicidad</span></a><a class="prac" href="practicas/practica-02-configuracion-electronica-y-periodicidad.html" aria-label="Práctica 2: Configuración electrónica y periodicidad">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-03-propiedades-periodicas.html"><span class="n">3</span><span class="t">Propiedades periódicas</span></a><a class="prac" href="practicas/practica-03-propiedades-periodicas.html" aria-label="Práctica 3: Propiedades periódicas">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Unidad II. Hidrógeno y grupos 1, 2 y 13: del sodio al aluminio</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-04-hidrogeno-hidruros-y-enlace-ionico-y-metalico.html"><span class="n">4</span><span class="t">Hidrógeno, hidruros y enlace iónico y metálico</span></a></li>
-    <li><a class="clase" href="clases/clase-05-metales-alcalinos-y-alcalinoterreos.html"><span class="n">5</span><span class="t">Metales alcalinos y alcalinotérreos</span></a></li>
-    <li><a class="clase" href="clases/clase-06-litio-relaciones-diagonales-y-grupo-13.html"><span class="n">6</span><span class="t">Litio, relaciones diagonales y grupo 13</span></a></li>
-    <li><a class="clase" href="clases/clase-07-obtencion-industrial-de-metales.html"><span class="n">7</span><span class="t">Obtención industrial de metales</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-04-hidrogeno-hidruros-y-enlace-ionico-y-metalico.html"><span class="n">4</span><span class="t">Hidrógeno, hidruros y enlace iónico y metálico</span></a><a class="prac" href="practicas/practica-04-hidrogeno-hidruros-y-enlace-ionico-y-metalico.html" aria-label="Práctica 4: Hidrógeno, hidruros y enlace iónico y metálico">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-05-metales-alcalinos-y-alcalinoterreos.html"><span class="n">5</span><span class="t">Metales alcalinos y alcalinotérreos</span></a><a class="prac" href="practicas/practica-05-metales-alcalinos-y-alcalinoterreos.html" aria-label="Práctica 5: Metales alcalinos y alcalinotérreos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-06-litio-relaciones-diagonales-y-grupo-13.html"><span class="n">6</span><span class="t">Litio, relaciones diagonales y grupo 13</span></a><a class="prac" href="practicas/practica-06-litio-relaciones-diagonales-y-grupo-13.html" aria-label="Práctica 6: Litio, relaciones diagonales y grupo 13">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-07-obtencion-industrial-de-metales.html"><span class="n">7</span><span class="t">Obtención industrial de metales</span></a><a class="prac" href="practicas/practica-07-obtencion-industrial-de-metales.html" aria-label="Práctica 7: Obtención industrial de metales">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Unidad III. Grupos 14 a 18: enlaces múltiples, oxoácidos y ciclos</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-08-enlaces-covalentes-y-alotropia.html"><span class="n">8</span><span class="t">Enlaces covalentes y alotropía</span></a></li>
-    <li><a class="clase" href="clases/clase-09-quimica-de-los-grupos-14-y-15.html"><span class="n">9</span><span class="t">Química de los grupos 14 y 15</span></a></li>
-    <li><a class="clase" href="clases/clase-10-oxoacidos-y-quimica-del-azufre.html"><span class="n">10</span><span class="t">Oxoácidos y química del azufre</span></a></li>
-    <li><a class="clase" href="clases/clase-11-ciclo-del-nitrogeno-fertilizantes-y-arsenico.html"><span class="n">11</span><span class="t">Ciclo del nitrógeno, fertilizantes y arsénico</span></a></li>
-    <li><a class="clase" href="clases/clase-12-halogenos-y-gases-nobles.html"><span class="n">12</span><span class="t">Halógenos y gases nobles</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-08-enlaces-covalentes-y-alotropia.html"><span class="n">8</span><span class="t">Enlaces covalentes y alotropía</span></a><a class="prac" href="practicas/practica-08-enlaces-covalentes-y-alotropia.html" aria-label="Práctica 8: Enlaces covalentes y alotropía">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-09-quimica-de-los-grupos-14-y-15.html"><span class="n">9</span><span class="t">Química de los grupos 14 y 15</span></a><a class="prac" href="practicas/practica-09-quimica-de-los-grupos-14-y-15.html" aria-label="Práctica 9: Química de los grupos 14 y 15">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-10-oxoacidos-y-quimica-del-azufre.html"><span class="n">10</span><span class="t">Oxoácidos y química del azufre</span></a><a class="prac" href="practicas/practica-10-oxoacidos-y-quimica-del-azufre.html" aria-label="Práctica 10: Oxoácidos y química del azufre">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-11-ciclo-del-nitrogeno-fertilizantes-y-arsenico.html"><span class="n">11</span><span class="t">Ciclo del nitrógeno, fertilizantes y arsénico</span></a><a class="prac" href="practicas/practica-11-ciclo-del-nitrogeno-fertilizantes-y-arsenico.html" aria-label="Práctica 11: Ciclo del nitrógeno, fertilizantes y arsénico">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-12-halogenos-y-gases-nobles.html"><span class="n">12</span><span class="t">Halógenos y gases nobles</span></a><a class="prac" href="practicas/practica-12-halogenos-y-gases-nobles.html" aria-label="Práctica 12: Halógenos y gases nobles">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Unidad IV. Metales de transición y compuestos de coordinación</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-13-elementos-de-transicion.html"><span class="n">13</span><span class="t">Elementos de transición</span></a></li>
-    <li><a class="clase" href="clases/clase-14-metalurgia-del-hierro-y-corrosion.html"><span class="n">14</span><span class="t">Metalurgia del hierro y corrosión</span></a></li>
-    <li><a class="clase" href="clases/clase-15-compuestos-de-coordinacion.html"><span class="n">15</span><span class="t">Compuestos de coordinación</span></a></li>
-    <li><a class="clase" href="clases/clase-16-campo-cristalino-y-aplicaciones-de-los-complejos.html"><span class="n">16</span><span class="t">Campo cristalino</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-13-elementos-de-transicion.html"><span class="n">13</span><span class="t">Elementos de transición</span></a><a class="prac" href="practicas/practica-13-elementos-de-transicion.html" aria-label="Práctica 13: Elementos de transición">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-14-metalurgia-del-hierro-y-corrosion.html"><span class="n">14</span><span class="t">Metalurgia del hierro y corrosión</span></a><a class="prac" href="practicas/practica-14-metalurgia-del-hierro-y-corrosion.html" aria-label="Práctica 14: Metalurgia del hierro y corrosión">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-15-compuestos-de-coordinacion.html"><span class="n">15</span><span class="t">Compuestos de coordinación</span></a><a class="prac" href="practicas/practica-15-compuestos-de-coordinacion.html" aria-label="Práctica 15: Compuestos de coordinación">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-16-campo-cristalino-y-aplicaciones-de-los-complejos.html"><span class="n">16</span><span class="t">Campo cristalino</span></a><a class="prac" href="practicas/practica-16-campo-cristalino-y-aplicaciones-de-los-complejos.html" aria-label="Práctica 16: Campo cristalino">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Unidad V. Materiales inorgánicos: estructura, propiedades y dispositivos</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-17-estado-solido-orden-estructura-y-organizacion.html"><span class="n">17</span><span class="t">Estado sólido</span></a></li>
-    <li><a class="clase" href="clases/clase-18-materiales-especiales-y-propiedades-macroscopicas.html"><span class="n">18</span><span class="t">Materiales especiales y propiedades macroscópicas</span></a></li>
-    <li><a class="clase" href="clases/clase-19-semiconductores-y-dispositivos-tecnologicos.html"><span class="n">19</span><span class="t">Semiconductores y dispositivos tecnológicos</span></a></li>
-    <li><a class="clase" href="clases/clase-20-materiales-tecnologia-y-sustentabilidad.html"><span class="n">20</span><span class="t">Materiales, tecnología y sustentabilidad</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-17-estado-solido-orden-estructura-y-organizacion.html"><span class="n">17</span><span class="t">Estado sólido</span></a><a class="prac" href="practicas/practica-17-estado-solido-orden-estructura-y-organizacion.html" aria-label="Práctica 17: Estado sólido">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-18-materiales-especiales-y-propiedades-macroscopicas.html"><span class="n">18</span><span class="t">Materiales especiales y propiedades macroscópicas</span></a><a class="prac" href="practicas/practica-18-materiales-especiales-y-propiedades-macroscopicas.html" aria-label="Práctica 18: Materiales especiales y propiedades macroscópicas">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-19-semiconductores-y-dispositivos-tecnologicos.html"><span class="n">19</span><span class="t">Semiconductores y dispositivos tecnológicos</span></a><a class="prac" href="practicas/practica-19-semiconductores-y-dispositivos-tecnologicos.html" aria-label="Práctica 19: Semiconductores y dispositivos tecnológicos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-20-materiales-tecnologia-y-sustentabilidad.html"><span class="n">20</span><span class="t">Materiales, tecnología y sustentabilidad</span></a><a class="prac" href="practicas/practica-20-materiales-tecnologia-y-sustentabilidad.html" aria-label="Práctica 20: Materiales, tecnología y sustentabilidad">Práctica</a></li>
   </ol>
-  <p class="help">Cada clase se abre como presentación: avanzá con las flechas del teclado o deslizando en el celular. Una vez abierta, funciona aunque se corte la conexión.</p>
+  <p class="help">Cada clase se abre como presentación: avanzá con las flechas del teclado o deslizando en el celular. Junto a cada clase, el botón «Práctica» abre su clase práctica con la ejercitación del tema. Una vez abiertas, funcionan aunque se corte la conexión.</p>
 </main>
 </body>
 </html>
