@@ -730,7 +730,7 @@ body.compact #rd-4 .cols{grid-template-columns:1fr!important}
 <section class="slide" id="re-1" data-title="Reactivo en exceso" data-group="1 · Reactivo limitante">
 <header class="s-head"><div class="titles"><p class="kicker">Tema 1</p><h2>Reactivo en exceso</h2></div><div class="meta"><span class="ref">Diap. 3</span></div></header>
   <div class="s-body"><div class="stack" style="gap:20px">
-    <p>En una ecuación química balanceada, los coeficientes estequiométricos indican las cantidades exactas en que intervienen las sustancias que participan en la reacción.</p>
+    <p>En una ecuación química balanceada, los coeficientes estequiométricos indican las proporciones exactas, en moles, en que intervienen las sustancias que participan en la reacción.</p>
     <p class="frag">Si la reacción es completa, siempre se produce de acuerdo con las proporciones estequiométricas.</p>
     <p class="frag">Muy a menudo algunos reactivos están en exceso respecto de esas proporciones, y cuando la reacción concluye, además de los productos formados, queda parte del <span class="term">reactivo en exceso (R.E.)</span> sin reaccionar.</p>
   </div></div>
@@ -790,7 +790,7 @@ body.compact #rd-4 .cols{grid-template-columns:1fr!important}
       </div>
       <div class="readouts"><div class="readout"><b id="lmRL">—</b><span>Reactivo limitante</span></div><div class="readout"><b id="lmRE">—</b><span>Sobrante del exceso</span></div><div class="readout"><b id="lmP">—</b><span>Cl<sub>2</sub> formado</span></div><div class="readout"><b id="lmW">—</b><span>H<sub>2</sub>O formada</span></div></div>
       <div class="explain" id="lmText" aria-live="polite"></div>
-      <p class="note">Cada ficha representa 1 mol. Cada grupo «1 MnO<sub>2</sub> + 4 HCl» reacciona completo; lo que no completa un grupo queda sin reaccionar.</p>
+      <p class="note">Cada ficha representa 1 mol. Un mol se puede dividir: el recuadro punteado muestra un grupo en el que reacciona una fracción de mol. El limitante siempre se agota por completo.</p>
     </div>
   </div></div>
 </section>
@@ -871,7 +871,7 @@ body.compact #rd-4 .cols{grid-template-columns:1fr!important}
 
 <section class="slide" id="practica" data-title="Problemas para practicar" data-group="Cierre">
 <header class="s-head"><div class="titles"><p class="kicker">Cierre</p><h2>Problemas para practicar</h2></div><div class="meta"><span class="ref">Diap. 15</span></div></header>
-  <div class="s-body center"><p class="lead">Para practicar se pueden realizar los problemas del T.P. Nro 21.</p></div>
+  <div class="s-body center"><p class="lead">Para practicar se pueden realizar los problemas de los T.P. Nro 21 y 22.</p></div>
 </section>
 
 <section class="slide extra-slide" id="repaso" data-title="Cuestionario de repaso" data-group="Cierre" data-extra>
@@ -886,7 +886,7 @@ body.compact #rd-4 .cols{grid-template-columns:1fr!important}
 <section class="slide" id="recursos" data-title="Recursos de la clase" data-group="Cierre">
 <header class="s-head"><div class="titles"><p class="kicker">Anexo</p><h2>Recursos de la clase</h2></div></header>
   <div class="s-body"><div class="cols c-11" style="align-items:start">
-    <div class="stack small"><p><span class="tag orig">Original</span></p><ul class="orig"><li>Diapositivas 1 a 15. Las tablas estequiométricas y las reglas de tres, que eran imágenes, están reescritas como texto.</li><li>Problemas del T.P. Nro 21.</li></ul></div>
+    <div class="stack small"><p><span class="tag orig">Original</span></p><ul class="orig"><li>Diapositivas 1 a 15. Las tablas estequiométricas y las reglas de tres, que eran imágenes, están reescritas como texto.</li><li>Problemas de los T.P. Nro 21 y 22.</li></ul></div>
     <div class="stack small"><p><span class="tag">Complementario</span> funcionan sin conexión</p><ul class="orig"><li>Simulador: ¿quién se agota primero?</li><li>Calculadora de reactivo limitante, pureza y rendimiento con cuatro reacciones.</li><li>Cuestionario de repaso.</li></ul></div>
   </div></div>
 </section>
@@ -1152,19 +1152,22 @@ body.compact #rd-4 .cols{grid-template-columns:1fr!important}
   /* =================== ¿Quién se agota primero? =================== */
   (function Lim() {
     const svg = $('lmSvg'); if (!svg) return;
-    function tokA(x, y, dim) { el('rect', { x: x - 20, y: y - 20, width: 40, height: 40, rx: 6, fill: dim ? '#C9D3CF' : '#4A5A63' }, svg); el('text', { x: x, y: y + 5, 'text-anchor': 'middle', class: 'tk', fill: '#fff', text: 'MnO₂' }, svg); }
+    function tokA(x, y, dim, q) { q = q || 1; if (q < 1) el('rect', { x: x - 20, y: y - 20, width: 40, height: 40, rx: 6, fill: '#9AA8A2', stroke: '#4A5A63', 'stroke-dasharray': '4 3' }, svg); el('rect', { x: x - 20, y: y - 20, width: 40 * q, height: 40, rx: 6, fill: dim ? '#C9D3CF' : '#4A5A63' }, svg); el('text', { x: x, y: y + 5, 'text-anchor': 'middle', class: 'tk', fill: '#fff', text: 'MnO₂' }, svg); }
     function tokB(x, y, dim) { el('circle', { cx: x, cy: y, r: 17, fill: dim ? '#F3DDB8' : '#C9801B' }, svg); el('text', { x: x, y: y + 4, 'text-anchor': 'middle', class: 'tk sm', fill: dim ? '#9A5F0E' : '#fff', text: 'HCl' }, svg); }
     function draw() {
       const a = +$('lmA').value, b = +$('lmB').value, g = Math.min(a, Math.floor(b / 4)), la = a - g, lb = b - 4 * g;
       $('lmAOut').textContent = a; $('lmBOut').textContent = b; svg.innerHTML = '';
-      el('text', { x: 20, y: 30, class: 'lab', text: 'Reaccionan (grupos 1 MnO₂ + 4 HCl)' }, svg);
-      for (let i = 0; i < g; i++) { const cx = 75 + (i % 6) * 135, cy = 120 + Math.floor(i / 6) * 0; el('rect', { x: cx - 62, y: cy - 66, width: 124, height: 132, rx: 18, fill: '#EEF7F2', stroke: '#1E6B57', 'stroke-width': 2 }, svg); tokA(cx, cy); [[-36, -36], [36, -36], [-36, 36], [36, 36]].forEach(d => tokB(cx + d[0], cy + d[1])); }
-      if (!g) el('text', { x: 430, y: 125, class: 'ax', 'text-anchor': 'middle', text: 'No se completa ningún grupo: no hay reacción.' }, svg);
+      el('text', { x: 20, y: 30, class: 'lab', text: 'Reaccionan (proporción 1 MnO₂ : 4 HCl)' }, svg);
+      const r = la > 0 ? b % 4 : 0, fr = ['', '¼', '½', '¾'];
+      for (let i = 0; i < g + (r ? 1 : 0); i++) { const cx = 75 + i * 135, cy = 120, part = i === g; el('rect', { x: cx - 62, y: cy - 66, width: 124, height: 132, rx: 18, fill: '#EEF7F2', stroke: '#1E6B57', 'stroke-width': 2, 'stroke-dasharray': part ? '6 5' : 'none' }, svg); tokA(cx, cy, false, part ? r / 4 : 1); if (part) el('text', { x: cx, y: cy + 60, 'text-anchor': 'middle', class: 'tk', fill: '#16222A', text: fr[r] + ' mol' }, svg); [[-36, -36], [36, -36], [-36, 36], [36, 36]].slice(0, part ? r : 4).forEach(d => tokB(cx + d[0], cy + d[1])); }
+      if (!g && !r) el('text', { x: 430, y: 125, class: 'ax', 'text-anchor': 'middle', text: 'Falta uno de los reactivos: no hay reacción.' }, svg);
       el('line', { x1: 20, x2: 840, y1: 222, y2: 222, stroke: '#D5DEDA', 'stroke-width': 2 }, svg);
       el('text', { x: 20, y: 256, class: 'lab', text: 'Sobran sin reaccionar' }, svg);
       let x = 45, y = 300; const adv = (w) => { x += w; if (x > 830) { x = 45; y += 50; } };
-      for (let i = 0; i < la; i++) { tokA(x, y, false); adv(50); }
-      for (let i = 0; i < lb; i++) { tokB(x, y, false); adv(42); }
+      const ra = r ? la - 1 : la, rb = r ? 0 : lb;
+      for (let i = 0; i < ra; i++) { tokA(x, y, false); adv(50); }
+      if (r) { tokA(x, y, false, 1 - r / 4); el('text', { x: x, y: y + 40, 'text-anchor': 'middle', class: 'tk', fill: '#16222A', text: fr[4 - r] + ' mol' }, svg); adv(50); }
+      for (let i = 0; i < rb; i++) { tokB(x, y, false); adv(42); }
       if (!la && !lb) el('text', { x: 45, y: 305, class: 'ax', text: 'Nada: proporciones estequiométricas exactas.' }, svg);
       const rl = !a || !b ? '—' : la === 0 && lb < 4 && (lb === 0 && la === 0 ? true : la === 0) ? (lb === 0 ? 'ninguno' : 'MnO₂') : 'HCl';
       let RL, RE;
@@ -1174,7 +1177,7 @@ body.compact #rd-4 .cols{grid-template-columns:1fr!important}
       else { RL = 'HCl'; RE = f(a - b / 4, 2) + ' mol MnO₂'; }
       const ext = Math.min(a, b / 4);
       $('lmRL').textContent = RL; $('lmRE').textContent = RE; $('lmP').textContent = f(ext, 2) + ' mol'; $('lmW').textContent = f(2 * ext, 2) + ' mol';
-      $('lmText').innerHTML = !a || !b ? 'Falta uno de los reactivos.' : 'Para ' + a + ' mol de MnO₂ necesito ' + (4 * a) + ' mol de HCl; tengo ' + b + '. ' + (a * 4 > b ? '<b>No alcanza: el HCl es el limitante.</b>' : a * 4 < b ? '<b>Sobra HCl: el MnO₂ es el limitante.</b>' : '<b>Proporción exacta.</b>') + (b % 4 && a * 4 > b ? ' (Las fichas muestran grupos completos; con ' + b + ' mol de HCl en realidad reaccionan ' + f(b / 4, 2) + ' mol de MnO₂.)' : '');
+      $('lmText').innerHTML = !a || !b ? 'Falta uno de los reactivos.' : 'Para ' + a + ' mol de MnO₂ necesito ' + (4 * a) + ' mol de HCl; tengo ' + b + '. ' + (a * 4 > b ? '<b>No alcanza: el HCl es el limitante.</b>' : a * 4 < b ? '<b>Sobra HCl: el MnO₂ es el limitante.</b>' : '<b>Proporción exacta.</b>') + (b % 4 && a * 4 > b ? ' Los ' + b + ' mol de HCl reaccionan con ' + f(b / 4, 2) + ' mol de MnO₂: el último grupo usa solo una fracción de mol.' : '');
       svg.setAttribute('aria-label', a + ' mol de MnO2 y ' + b + ' mol de HCl. Limitante: ' + RL);
     }
     ['lmA', 'lmB'].forEach(id => $(id).addEventListener('input', draw)); draw();

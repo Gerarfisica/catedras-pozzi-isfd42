@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Química y Actividad Experimental I — Clases</title>
-<meta name="description" content="Clases interactivas de Química y Actividad Experimental I. 1er año del Profesorado de Educación Secundaria en Biología, I.S.F.D. y T. N°42 «Leopoldo Marechal».">
+<title>Química y Actividad Experimental I — Clases y prácticas</title>
+<meta name="description" content="Clases y prácticas interactivas de Química y Actividad Experimental I. 1er año del Profesorado de Educación Secundaria en Biología, I.S.F.D. y T. N°42 «Leopoldo Marechal».">
 <meta name="robots" content="noindex">
 <style>
   :root{--ink:#16222A;--ink-2:#4A5A55;--paper:#F4F6F5;--sheet:#fff;--rule:#D5DDD9;--frasco:#1E6B57;--frasco-soft:#E3EFEA}
@@ -35,6 +35,11 @@
   .volver:hover,.volver:focus-visible{opacity:1;text-decoration:underline}
   .vacio{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink-2);background:transparent;border:1px dashed var(--rule);border-radius:14px;padding:18px 20px;margin:0}
   .help{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink-2);margin:28px 0 0}
+  li.par{display:flex;gap:10px;align-items:stretch}
+  li.par a.clase{flex:1;min-width:0}
+  a.prac{display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;font-weight:600;color:var(--frasco);background:var(--frasco-soft);border:1px solid var(--rule);border-radius:14px;padding:0 18px;text-decoration:none;min-width:104px}
+  a.prac:hover,a.prac:focus-visible{background:var(--frasco);color:#fff;border-color:var(--frasco);outline:none}
+  @media (max-width:520px){li.par{flex-direction:column;gap:6px}a.prac{padding:10px 18px}}
 </style>
 </head>
 <body>
@@ -52,33 +57,33 @@
   <p class="vacio">Las clases de esta unidad se publicarán próximamente.</p>
   <h2 class="cuatri2">Unidad II. Relaciones estructura – propiedades</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-01-propiedades-fisicas-de-la-materia.html"><span class="n">1</span><span class="t">Propiedades físicas de la materia</span></a></li>
-    <li><a class="clase" href="clases/clase-02-sistemas-materiales.html"><span class="n">2</span><span class="t">Los sistemas materiales</span></a></li>
-    <li><a class="clase" href="clases/clase-03-estructura-atomica.html"><span class="n">3</span><span class="t">Estructura atómica</span></a></li>
-    <li><a class="clase" href="clases/clase-04-estructura-electronica.html"><span class="n">4</span><span class="t">Estructura electrónica</span></a></li>
-    <li><a class="clase" href="clases/clase-05-tabla-periodica.html"><span class="n">5</span><span class="t">Tabla periódica</span></a></li>
-    <li><a class="clase" href="clases/clase-06-propiedades-periodicas.html"><span class="n">6</span><span class="t">Propiedades periódicas</span></a></li>
-    <li><a class="clase" href="clases/clase-07-formulas-quimicas-y-magnitudes.html"><span class="n">7</span><span class="t">Fórmulas químicas y magnitudes atómico-moleculares</span></a></li>
-    <li><a class="clase" href="clases/clase-08-simbolos-de-lewis-y-enlaces.html"><span class="n">8</span><span class="t">Símbolos de Lewis y enlaces químicos</span></a></li>
-    <li><a class="clase" href="clases/clase-09-geometria-molecular-y-polaridad.html"><span class="n">9</span><span class="t">Geometría molecular y polaridad</span></a></li>
-    <li><a class="clase" href="clases/clase-10-fuerzas-intermoleculares.html"><span class="n">10</span><span class="t">Fuerzas intermoleculares y propiedades físicas</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-01-propiedades-fisicas-de-la-materia.html"><span class="n">1</span><span class="t">Propiedades físicas de la materia</span></a><a class="prac" href="practicas/practica-01-propiedades-fisicas-de-la-materia.html" aria-label="Práctica 1: Propiedades físicas de la materia">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-02-sistemas-materiales.html"><span class="n">2</span><span class="t">Los sistemas materiales</span></a><a class="prac" href="practicas/practica-02-sistemas-materiales.html" aria-label="Práctica 2: Los sistemas materiales">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-03-estructura-atomica.html"><span class="n">3</span><span class="t">Estructura atómica</span></a><a class="prac" href="practicas/practica-03-estructura-atomica.html" aria-label="Práctica 3: Estructura atómica">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-04-estructura-electronica.html"><span class="n">4</span><span class="t">Estructura electrónica</span></a><a class="prac" href="practicas/practica-04-estructura-electronica.html" aria-label="Práctica 4: Estructura electrónica">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-05-tabla-periodica.html"><span class="n">5</span><span class="t">Tabla periódica</span></a><a class="prac" href="practicas/practica-05-tabla-periodica.html" aria-label="Práctica 5: Tabla periódica">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-06-propiedades-periodicas.html"><span class="n">6</span><span class="t">Propiedades periódicas</span></a><a class="prac" href="practicas/practica-06-propiedades-periodicas.html" aria-label="Práctica 6: Propiedades periódicas">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-07-formulas-quimicas-y-magnitudes.html"><span class="n">7</span><span class="t">Fórmulas químicas y magnitudes atómico-moleculares</span></a><a class="prac" href="practicas/practica-07-formulas-quimicas-y-magnitudes.html" aria-label="Práctica 7: Fórmulas químicas y magnitudes atómico-moleculares">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-08-simbolos-de-lewis-y-enlaces.html"><span class="n">8</span><span class="t">Símbolos de Lewis y enlaces químicos</span></a><a class="prac" href="practicas/practica-08-simbolos-de-lewis-y-enlaces.html" aria-label="Práctica 8: Símbolos de Lewis y enlaces químicos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-09-geometria-molecular-y-polaridad.html"><span class="n">9</span><span class="t">Geometría molecular y polaridad</span></a><a class="prac" href="practicas/practica-09-geometria-molecular-y-polaridad.html" aria-label="Práctica 9: Geometría molecular y polaridad">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-10-fuerzas-intermoleculares.html"><span class="n">10</span><span class="t">Fuerzas intermoleculares y propiedades físicas</span></a><a class="prac" href="practicas/practica-10-fuerzas-intermoleculares.html" aria-label="Práctica 10: Fuerzas intermoleculares y propiedades físicas">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Unidad III. Química del agua</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-11-solubilidad-y-electrolitos.html"><span class="n">11</span><span class="t">Solubilidad y electrolitos</span></a></li>
-    <li><a class="clase" href="clases/clase-12-concentraciones-y-dilucion.html"><span class="n">12</span><span class="t">Concentraciones y dilución</span></a></li>
-    <li><a class="clase" href="clases/clase-13-concentraciones-quimicas-y-dilucion.html"><span class="n">13</span><span class="t">Concentraciones químicas y dilución</span></a></li>
-    <li><a class="clase" href="clases/clase-14-sistemas-de-un-componente.html"><span class="n">14</span><span class="t">Sistemas de un componente. Propiedades de las sustancias</span></a></li>
-    <li><a class="clase" href="clases/clase-15-sistemas-de-dos-componentes-y-propiedades-coligativas.html"><span class="n">15</span><span class="t">Sistemas de dos componentes. Propiedades coligativas</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-11-solubilidad-y-electrolitos.html"><span class="n">11</span><span class="t">Solubilidad y electrolitos</span></a><a class="prac" href="practicas/practica-11-solubilidad-y-electrolitos.html" aria-label="Práctica 11: Solubilidad y electrolitos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-12-concentraciones-y-dilucion.html"><span class="n">12</span><span class="t">Concentraciones y dilución</span></a><a class="prac" href="practicas/practica-12-concentraciones-y-dilucion.html" aria-label="Práctica 12: Concentraciones y dilución">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-13-concentraciones-quimicas-y-dilucion.html"><span class="n">13</span><span class="t">Concentraciones químicas y dilución</span></a><a class="prac" href="practicas/practica-13-concentraciones-quimicas-y-dilucion.html" aria-label="Práctica 13: Concentraciones químicas y dilución">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-14-sistemas-de-un-componente.html"><span class="n">14</span><span class="t">Sistemas de un componente. Propiedades de las sustancias</span></a><a class="prac" href="practicas/practica-14-sistemas-de-un-componente.html" aria-label="Práctica 14: Sistemas de un componente. Propiedades de las sustancias">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-15-sistemas-de-dos-componentes-y-propiedades-coligativas.html"><span class="n">15</span><span class="t">Sistemas de dos componentes. Propiedades coligativas</span></a><a class="prac" href="practicas/practica-15-sistemas-de-dos-componentes-y-propiedades-coligativas.html" aria-label="Práctica 15: Sistemas de dos componentes. Propiedades coligativas">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Unidad IV. Estequiometría y reacciones químicas</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-16-nomenclatura-de-compuestos-del-oxigeno-e-hidrogeno.html"><span class="n">16</span><span class="t">Nomenclatura y ecuación de formación de compuestos del oxígeno e hidrógeno</span></a></li>
-    <li><a class="clase" href="clases/clase-17-hidroxidos-oxoacidos-y-sales.html"><span class="n">17</span><span class="t">Nomenclatura y ecuación de formación de hidróxidos, oxoácidos y sales</span></a></li>
-    <li><a class="clase" href="clases/clase-18-reacciones-quimicas-y-calculos-estequiometricos.html"><span class="n">18</span><span class="t">Reacciones químicas y cálculos estequiométricos</span></a></li>
-    <li><a class="clase" href="clases/clase-19-reactivo-limitante-pureza-y-rendimiento.html"><span class="n">19</span><span class="t">Reactivo limitante, pureza y rendimiento</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-16-nomenclatura-de-compuestos-del-oxigeno-e-hidrogeno.html"><span class="n">16</span><span class="t">Nomenclatura y ecuación de formación de compuestos del oxígeno e hidrógeno</span></a><a class="prac" href="practicas/practica-16-nomenclatura-de-compuestos-del-oxigeno-e-hidrogeno.html" aria-label="Práctica 16: Nomenclatura y ecuación de formación de compuestos del oxígeno e hidrógeno">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-17-hidroxidos-oxoacidos-y-sales.html"><span class="n">17</span><span class="t">Nomenclatura y ecuación de formación de hidróxidos, oxoácidos y sales</span></a><a class="prac" href="practicas/practica-17-hidroxidos-oxoacidos-y-sales.html" aria-label="Práctica 17: Nomenclatura y ecuación de formación de hidróxidos, oxoácidos y sales">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-18-reacciones-quimicas-y-calculos-estequiometricos.html"><span class="n">18</span><span class="t">Reacciones químicas y cálculos estequiométricos</span></a><a class="prac" href="practicas/practica-18-reacciones-quimicas-y-calculos-estequiometricos.html" aria-label="Práctica 18: Reacciones químicas y cálculos estequiométricos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-19-reactivo-limitante-pureza-y-rendimiento.html"><span class="n">19</span><span class="t">Reactivo limitante, pureza y rendimiento</span></a><a class="prac" href="practicas/practica-19-reactivo-limitante-pureza-y-rendimiento.html" aria-label="Práctica 19: Reactivo limitante, pureza y rendimiento">Práctica</a></li>
   </ol>
-  <p class="help">Cada clase se abre como presentación: avanzá con las flechas del teclado o deslizando en el celular. Una vez abierta, funciona aunque se corte la conexión.</p>
+  <p class="help">Cada clase se abre como presentación: avanzá con las flechas del teclado o deslizando en el celular. Junto a cada clase, el botón «Práctica» abre su clase práctica con la ejercitación del tema. Una vez abiertas, funcionan aunque se corte la conexión.</p>
 </main>
 </body>
 </html>
