@@ -52,7 +52,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 
 /* ---------- Barra superior ---------- */
 .topbar{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:40;background:var(--night);color:#DDE7E3;display:flex;align-items:center;gap:12px;padding:0 16px;font-family:var(--sans);font-size:15px}
-.topbar .menu{display:none}
+.topbar .ctl.menu{display:none}
 .topbar .code{font-weight:600;color:#5CC9A9;white-space:nowrap}
 .topbar .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#BFD3CB}
 .topbar .ctl{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer;font-family:var(--sans);font-size:14px}
@@ -112,7 +112,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
   .hoja{padding:32px 30px 36px}
 }
 @media (max-width:960px){
-  .topbar .menu{display:inline-flex}
+  .topbar .ctl.menu{display:inline-flex}
   .indice{transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   body.indice-abierto .indice{transform:none}
   body.indice-abierto .velo{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(15,26,34,.45);z-index:25}
@@ -286,6 +286,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora th{position:sticky;top:0;background:var(--frasco-soft);font-size:13px}
 .bitacora td.num{text-align:right;font-variant-numeric:tabular-nums}
 .bitacora .err{color:var(--heat)}
+/* En el informe el registro se muestra completo, sin recorte */
+.inf-doc .bitacora{max-height:none}
+@media print{.inf-doc .bitacora{overflow:visible}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -2457,9 +2460,11 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
         <div class="tabla-wrap"><table class="reg" style="min-width:600px"><thead><tr><th>Muestra</th><th>Calentamiento al fundir</th><th><i>T</i><sub>1</sub> (°C)</th><th><i>T</i><sub>2</sub> (°C)</th><th>Intervalo (°C)</th></tr></thead><tbody id="fu-tab"></tbody></table></div>
       </div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="fu-borrar">Borrar las lecturas</button></div>
-      <p class="modelo"><b>Modelo.</b> Punto de fusión de la acetanilida pura: 114,3 °C (cuadro 15.1); una sustancia pura funde en unos 0,6 °C (el capítulo 15 dice entre 0,5 y 1 °C). Descenso ideal por las impurezas que se disuelven en la acetanilida fundida: el último cristal funde a <i>T</i><sub>m</sub> − <i>K x</i> y la primera gota se ve a <i>T</i><sub>m</sub> − 4 <i>K x</i>, con <i>x</i> la fracción molar de impureza y <i>K</i> = <i>R T</i><sub>m</sub><sup>2</sup>/Δ<i>H</i><sub>fus</sub> = ${num(K_CRIO, 0)} K (Δ<i>H</i><sub>fus</sub> = 21,6 kJ/mol, bibliografía). El colorante de la gota se cuenta como 2 mg de masa molar 500 g/mol; la arena y el carbón no se disuelven y no cambian el punto de fusión. Con más de un 2 % de agua, la muestra empieza a fundir a 83 °C. Al calentar, el aceite sube a la velocidad elegida; el termómetro lo sigue con un atraso de 0,05 min y la muestra con uno de 0,35 min, de modo que el termómetro marca 0,3 °C de más por cada °C/min. Termómetro de 1 °C por división, leído a la media división. Los parámetros de atraso son ilustrativos: <b>no son datos del manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> Punto de fusión de la acetanilida pura: 114,3 °C (cuadro 15.1); una sustancia pura funde en unos 0,6 °C (el capítulo 15 dice entre 0,5 y 1 °C). Descenso ideal por las impurezas que se disuelven en la acetanilida fundida: el último cristal funde a <i>T</i><sub>m</sub> − <i>K x</i> y la primera gota se ve a <i>T</i><sub>m</sub> − 4 <i>K x</i>, con <i>x</i> la fracción molar de impureza y <i>K</i> = <i>R T</i><sub>m</sub><sup>2</sup>/Δ<i>H</i><sub>fus</sub> = ${num(K_CRIO, 0)} K (Δ<i>H</i><sub>fus</sub> = 21,6 kJ/mol, bibliografía). El colorante de la gota se cuenta como 2 mg de masa molar 500 g/mol; la arena y el carbón no se disuelven y no cambian el punto de fusión. Con más de un 2 % de agua, la muestra empieza a fundir a 83 °C. Al calentar, el aceite sube a la velocidad elegida; el termómetro lo sigue con un atraso de 0,2 min, de modo que marca 0,2 °C de menos por cada °C/min, como indica el capítulo 15 (15.7: el termómetro queda atrasado respecto de la muestra). La muestra tarda además un tiempo en absorber el calor de fusión (constante de 0,17 min), y por eso el intervalo se ensancha al calentar rápido. Es el mismo criterio que usa QGI-004. Termómetro de 1 °C por división, leído a la media división. Los parámetros de atraso son ilustrativos: <b>no son datos del manual</b>.</p>`;
     const escena = $('#fu-escena', raiz), msg = $('#fu-msg', raiz), sel = $('#fu-mu', raiz);
-    let Tb = 25, r = 0, vel = 0.5, corriendo = false, ultimo = 0, t1 = null, rT1 = null, mu = null, f = 0, maxR = 0, rmin = 0;
+    let Tb = 25, r = 0, vel = 0.5, corriendo = false, ultimo = 0, t1 = null, mu = null, f = 0, maxR = 0;
+    let Tt = 25;                              // temperatura del bulbo: sigue al aceite con atraso (15.7)
+    const TAU_T = 0.2, TAU_F = 0.17;          // min: atraso del termómetro y tiempo de fusión (los mismos que en QGI-004)
     function muestras() {
       const ops = Object.entries(FIJAS).map(([k, m]) => [k, m.rot]).concat(rec.muestras().map(m => [m.id, 'Cristales: ' + m.rot]));
       sel.innerHTML = ops.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join('');
@@ -2471,10 +2476,18 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
       mu = muestraDe(D.mu); mu.F = fusion(mu); t1 = null; f = 0; maxR = 0;
       if (nuevo !== false) msg.innerHTML = `Capilar nuevo con ${esc(mu.rot.charAt(0).toLowerCase() + mu.rot.slice(1))}, sujeto al termómetro a la altura del bulbo.`;
     }
-    const lect = () => Math.round((Tb - 0.05 * r) * 2) / 2;
+    const lect = () => Math.round(Tt * 2) / 2;
+    /** Avanza dt minutos: aceite, termómetro atrasado y fusión limitada por la entrada de calor. */
+    function avanzar(dt) {
+      const n = Math.max(1, Math.ceil(dt / 0.005)), h = dt / n, F = mu.F, W = Math.max(0.2, F.T2 - F.T1);
+      for (let i = 0; i < n; i++) {
+        Tb = r > 0 ? Tb + r * h : Math.max(25, Tb - h);
+        Tt += (Tb - Tt) * h / TAU_T;
+        const fe = clamp((Tb - F.T1) / W, 0, 1);
+        f = fe > f ? Math.min(fe, f + (Tb - F.T1 - f * W) * h / TAU_F) : fe;
+      }
+    }
     function pintar() {
-      const Ts = Tb - 0.35 * r, F = mu.F;
-      f = clamp((Ts - F.T1) / Math.max(0.2, F.T2 - F.T1), 0, 1);
       const colM = mu.fundido ? '#F6F0DC' : mu.col > 0.02 ? '#FFF2B8' : mu.col > 0.004 ? '#FFF9DE' : '#FFFFFF';
       // Capilar ampliado
       const h = 150, y0 = 330, liqH = f * h * 0.75, solH = (1 - f) * h * (f > 0 ? 0.9 : 1);
@@ -2487,7 +2500,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
         <text x="318" y="104" text-anchor="middle" class="svg-n" style="font-size:11px">capilar</text><text x="318" y="116" text-anchor="middle" class="svg-n" style="font-size:11px">ampliado</text>
         <text x="318" y="382" text-anchor="middle" class="svg-tb">${f <= 0 ? 'sólido' : f < 0.999 ? 'fundiendo' : 'líquido'}</text>`;
       // Escala del termómetro ampliada (±6 °C)
-      const L = Tb - 0.05 * r, base = Math.floor(L) - 6;
+      const L = Tt, base = Math.floor(L) - 6;
       let esc2 = `<rect x="364" y="120" width="40" height="240" rx="6" fill="#FBFCFC" stroke="#9AA5AB"/>`;
       for (let i = 0; i <= 12; i++) { const T = base + i, y = 360 - (T - base) / 12 * 240; esc2 += `<line x1="${T % 5 === 0 ? 364 : 372}" x2="384" y1="${y}" y2="${y}" stroke="#16222A" stroke-width="${T % 5 === 0 ? 1.4 : .8}"/>${T % 5 === 0 ? `<text x="402" y="${y + 3}" text-anchor="end" class="svg-n" style="font-size:9px">${T}</text>` : ''}`; }
       const yL = 360 - (L - base) / 12 * 240;
@@ -2503,11 +2516,11 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
     }
     function ciclo(ahora) {
       const dt = Math.min(0.1, (ahora - (ultimo || ahora)) / 1000); ultimo = ahora;
-      if (r > 0) { Tb += r * dt * vel; if (Tb > mu.F.T1 - 15 && Tb < mu.F.T2 + 2) maxR = Math.max(maxR, r); }
-      else Tb = Math.max(25, Tb - 1 * dt * vel);
+      avanzar(dt * vel);
+      if (r > 0) { if (Tb > mu.F.T1 - 15 && Tb < mu.F.T2 + 2) maxR = Math.max(maxR, r); }
       if (Tb > 140) { r = 0; segR(); msg.innerHTML = 'El aceite pasó de 140 °C: se apagó la llama. No hay que superar la temperatura máxima de uso del aceite (sección 15.5).'; msg.classList.add('mal'); }
       pintar();
-      if (r > 0 || Tb > 25.05) requestAnimationFrame(ciclo); else corriendo = false;
+      if (r > 0 || Tb > 25.05 || Math.abs(Tb - Tt) > 0.05) requestAnimationFrame(ciclo); else corriendo = false;
     }
     function arrancar() { if (!corriendo) { corriendo = true; ultimo = 0; requestAnimationFrame(ciclo); } }
     function segR() { $$('#fu-r button', raiz).forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === r ? 'true' : 'false')); $$('#fu-vel button', raiz).forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === vel ? 'true' : 'false')); }
@@ -2525,9 +2538,9 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
       if (Tb > 94) { msg.innerHTML = `El baño está a ${num(Tb, 0)} °C: dejalo enfriar antes de colocar un capilar nuevo (al menos 20 °C por debajo del punto de fusión esperado, capítulo 15).`; msg.classList.add('mal'); return; }
       elegir(); msg.classList.remove('mal'); pintar();
     });
-    $('#fu-enfriar', raiz).addEventListener('click', () => { r = 0; segR(); Tb = Math.min(Tb, 90); msg.classList.remove('mal'); msg.innerHTML = 'Llama apagada; el baño se enfrió hasta 90 °C.'; pintar(); });
+    $('#fu-enfriar', raiz).addEventListener('click', () => { r = 0; segR(); Tb = Math.min(Tb, 90); Tt = Tb; avanzar(0.005); msg.classList.remove('mal'); msg.innerHTML = 'Llama apagada; el baño se enfrió hasta 90 °C.'; pintar(); });
     $('#fu-t1', raiz).addEventListener('click', () => {
-      t1 = lect(); rT1 = r; rmin = r;
+      t1 = lect();
       msg.classList.toggle('mal', f <= 0);
       msg.innerHTML = f <= 0 ? `Anotaste <i>T</i><sub>1</sub> = ${num(t1, 1)} °C, pero en el capilar todavía no se ve líquido. Si te apuraste, colocá un capilar nuevo.` : `<i>T</i><sub>1</sub> = ${num(t1, 1)} °C. Seguí calentando despacio hasta que funda el último cristal.`;
       pintar();
@@ -2537,7 +2550,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
       D.reg.push({ rot: mu.rot, id: D.mu, r: rr, T1: t1, T2: t2, ok: f >= 0.999 }); guardar(); tabla();
       let t = `Intervalo de fusión: ${num(t1, 1)} – ${num(t2, 1)} °C (${num(t2 - t1, 1)} °C).`;
       if (f < 0.999) t += ' Ojo: en el capilar todavía quedaba sólido.';
-      if (rr > 2) t += ` Cerca de la fusión calentabas a ${num(rr, 0)} °C/min: el termómetro adelanta respecto de la muestra y el intervalo sale alto y ancho.`;
+      if (rr > 2) t += ` Cerca de la fusión calentabas a ${num(rr, 0)} °C/min: el termómetro queda atrasado respecto de la muestra (15.7), así que marca de menos, y el intervalo sale ancho.`;
       msg.classList.toggle('mal', f < 0.999 || rr > 2); msg.innerHTML = t + ' Para otra lectura, dejá enfriar el baño y colocá un capilar nuevo.';
       t1 = null; LD.emit('fusion'); pintar();
     });
