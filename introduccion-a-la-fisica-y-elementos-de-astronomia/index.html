@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Introducción a la Física y Elementos de Astronomía — Clases</title>
-<meta name="description" content="Clases interactivas de Introducción a la Física y Elementos de Astronomía. 1er año del Profesorado de Educación Secundaria en Biología, I.S.F.D. y T. N°42 «Leopoldo Marechal».">
+<title>Introducción a la Física y Elementos de Astronomía — Clases y prácticas</title>
+<meta name="description" content="Clases y prácticas interactivas de Introducción a la Física y Elementos de Astronomía. 1er año del Profesorado de Educación Secundaria en Biología, I.S.F.D. y T. N°42 «Leopoldo Marechal».">
 <meta name="robots" content="noindex">
 <style>
   :root{--ink:#16222A;--ink-2:#4A5A55;--paper:#F4F6F5;--sheet:#fff;--rule:#D5DDD9;--frasco:#1E6B57;--frasco-soft:#E3EFEA}
@@ -35,6 +35,11 @@
   .volver:hover,.volver:focus-visible{opacity:1;text-decoration:underline}
   .help{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink-2);margin:28px 0 0}
   .vacio{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink-2);background:transparent;border:1px dashed var(--rule);border-radius:14px;padding:18px 20px;margin:0}
+  li.par{display:flex;gap:10px;align-items:stretch}
+  li.par a.clase{flex:1;min-width:0}
+  a.prac{display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;font-weight:600;color:var(--frasco);background:var(--frasco-soft);border:1px solid var(--rule);border-radius:14px;padding:0 18px;text-decoration:none;min-width:104px}
+  a.prac:hover,a.prac:focus-visible{background:var(--frasco);color:#fff;border-color:var(--frasco);outline:none}
+  @media (max-width:520px){li.par{flex-direction:column;gap:6px}a.prac{padding:10px 18px}}
 </style>
 </head>
 <body>
@@ -50,40 +55,40 @@
   <a class="prog" href="programa-de-contenidos.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h11v16H8z"/><path d="M5 7v13h11"/><path d="M11 9h5M11 13h5"/></svg></span><span class="t">Programa de contenidos<small>Los cinco módulos de la materia</small></span></a>
   <h2>Módulo I. La física como ciencia natural</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-01-la-fisica-objeto-de-estudio-y-construccion-del-conocimiento-cientifico.html"><span class="n">1</span><span class="t">La Física: objeto de estudio y construcción del conocimiento científico</span></a></li>
-    <li><a class="clase" href="clases/clase-02-medicion-magnitudes-e-historia-de-la-fisica.html"><span class="n">2</span><span class="t">Medición, magnitudes e historia de la Física</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-01-la-fisica-objeto-de-estudio-y-construccion-del-conocimiento-cientifico.html"><span class="n">1</span><span class="t">La Física: objeto de estudio y construcción del conocimiento científico</span></a><a class="prac" href="practicas/practica-01-la-fisica-objeto-de-estudio-y-construccion-del-conocimiento-cientifico.html" aria-label="Práctica 1: La Física: objeto de estudio y construcción del conocimiento científico">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-02-medicion-magnitudes-e-historia-de-la-fisica.html"><span class="n">2</span><span class="t">Medición, magnitudes e historia de la Física</span></a><a class="prac" href="practicas/practica-02-medicion-magnitudes-e-historia-de-la-fisica.html" aria-label="Práctica 2: Medición, magnitudes e historia de la Física">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Módulo II. Introducción a la mecánica</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-03-cinematica-descripcion-del-movimiento.html"><span class="n">3</span><span class="t">Cinemática: descripción del movimiento</span></a></li>
-    <li><a class="clase" href="clases/clase-04-dinamica-fuerzas-e-interacciones.html"><span class="n">4</span><span class="t">Dinámica: fuerzas e interacciones</span></a></li>
-    <li><a class="clase" href="clases/clase-05-trabajo-energia-y-potencia.html"><span class="n">5</span><span class="t">Trabajo, energía y potencia</span></a></li>
-    <li><a class="clase" href="clases/clase-06-mecanica-de-fluidos-hidrostatica-e-hidrodinamica.html"><span class="n">6</span><span class="t">Mecánica de fluidos: hidrostática e hidrodinámica</span></a></li>
-    <li><a class="clase" href="clases/clase-07-movimientos-periodicos-y-oscilaciones.html"><span class="n">7</span><span class="t">Movimientos periódicos y oscilaciones</span></a></li>
-    <li><a class="clase" href="clases/clase-08-ondas-y-movimiento-ondulatorio.html"><span class="n">8</span><span class="t">Ondas y movimiento ondulatorio</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-03-cinematica-descripcion-del-movimiento.html"><span class="n">3</span><span class="t">Cinemática: descripción del movimiento</span></a><a class="prac" href="practicas/practica-03-cinematica-descripcion-del-movimiento.html" aria-label="Práctica 3: Cinemática: descripción del movimiento">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-04-dinamica-fuerzas-e-interacciones.html"><span class="n">4</span><span class="t">Dinámica: fuerzas e interacciones</span></a><a class="prac" href="practicas/practica-04-dinamica-fuerzas-e-interacciones.html" aria-label="Práctica 4: Dinámica: fuerzas e interacciones">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-05-trabajo-energia-y-potencia.html"><span class="n">5</span><span class="t">Trabajo, energía y potencia</span></a><a class="prac" href="practicas/practica-05-trabajo-energia-y-potencia.html" aria-label="Práctica 5: Trabajo, energía y potencia">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-06-mecanica-de-fluidos-hidrostatica-e-hidrodinamica.html"><span class="n">6</span><span class="t">Mecánica de fluidos: hidrostática e hidrodinámica</span></a><a class="prac" href="practicas/practica-06-mecanica-de-fluidos-hidrostatica-e-hidrodinamica.html" aria-label="Práctica 6: Mecánica de fluidos: hidrostática e hidrodinámica">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-07-movimientos-periodicos-y-oscilaciones.html"><span class="n">7</span><span class="t">Movimientos periódicos y oscilaciones</span></a><a class="prac" href="practicas/practica-07-movimientos-periodicos-y-oscilaciones.html" aria-label="Práctica 7: Movimientos periódicos y oscilaciones">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-08-ondas-y-movimiento-ondulatorio.html"><span class="n">8</span><span class="t">Ondas y movimiento ondulatorio</span></a><a class="prac" href="practicas/practica-08-ondas-y-movimiento-ondulatorio.html" aria-label="Práctica 8: Ondas y movimiento ondulatorio">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Módulo III. Introducción a la Termodinámica</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-09-temperatura-calor-y-cambios-de-estado.html"><span class="n">9</span><span class="t">Temperatura, calor y cambios de estado</span></a></li>
-    <li><a class="clase" href="clases/clase-10-transferencia-de-energia-termica-y-gases-ideales.html"><span class="n">10</span><span class="t">Transferencia de energía térmica y gases ideales</span></a></li>
-    <li><a class="clase" href="clases/clase-11-primera-y-segunda-ley-de-la-termodinamica.html"><span class="n">11</span><span class="t">Primera y segunda ley de la termodinámica</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-09-temperatura-calor-y-cambios-de-estado.html"><span class="n">9</span><span class="t">Temperatura, calor y cambios de estado</span></a><a class="prac" href="practicas/practica-09-temperatura-calor-y-cambios-de-estado.html" aria-label="Práctica 9: Temperatura, calor y cambios de estado">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-10-transferencia-de-energia-termica-y-gases-ideales.html"><span class="n">10</span><span class="t">Transferencia de energía térmica y gases ideales</span></a><a class="prac" href="practicas/practica-10-transferencia-de-energia-termica-y-gases-ideales.html" aria-label="Práctica 10: Transferencia de energía térmica y gases ideales">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-11-primera-y-segunda-ley-de-la-termodinamica.html"><span class="n">11</span><span class="t">Primera y segunda ley de la termodinámica</span></a><a class="prac" href="practicas/practica-11-primera-y-segunda-ley-de-la-termodinamica.html" aria-label="Práctica 11: Primera y segunda ley de la termodinámica">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Módulo IV. Introducción al electromagnetismo</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-12-electrostatica-carga-fuerza-y-campo-electrico.html"><span class="n">12</span><span class="t">Electrostática: carga, fuerza y campo eléctrico</span></a></li>
-    <li><a class="clase" href="clases/clase-13-corriente-electrica-y-circuitos-de-corriente-continua.html"><span class="n">13</span><span class="t">Corriente eléctrica y circuitos de corriente continua</span></a></li>
-    <li><a class="clase" href="clases/clase-14-magnetismo-induccion-electromagnetica-y-corriente-alterna.html"><span class="n">14</span><span class="t">Magnetismo, inducción electromagnética y corriente alterna</span></a></li>
-    <li><a class="clase" href="clases/clase-15-ondas-electromagneticas-y-radiacion.html"><span class="n">15</span><span class="t">Ondas electromagnéticas y radiación</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-12-electrostatica-carga-fuerza-y-campo-electrico.html"><span class="n">12</span><span class="t">Electrostática: carga, fuerza y campo eléctrico</span></a><a class="prac" href="practicas/practica-12-electrostatica-carga-fuerza-y-campo-electrico.html" aria-label="Práctica 12: Electrostática: carga, fuerza y campo eléctrico">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-13-corriente-electrica-y-circuitos-de-corriente-continua.html"><span class="n">13</span><span class="t">Corriente eléctrica y circuitos de corriente continua</span></a><a class="prac" href="practicas/practica-13-corriente-electrica-y-circuitos-de-corriente-continua.html" aria-label="Práctica 13: Corriente eléctrica y circuitos de corriente continua">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-14-magnetismo-induccion-electromagnetica-y-corriente-alterna.html"><span class="n">14</span><span class="t">Magnetismo, inducción electromagnética y corriente alterna</span></a><a class="prac" href="practicas/practica-14-magnetismo-induccion-electromagnetica-y-corriente-alterna.html" aria-label="Práctica 14: Magnetismo, inducción electromagnética y corriente alterna">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-15-ondas-electromagneticas-y-radiacion.html"><span class="n">15</span><span class="t">Ondas electromagnéticas y radiación</span></a><a class="prac" href="practicas/practica-15-ondas-electromagneticas-y-radiacion.html" aria-label="Práctica 15: Ondas electromagnéticas y radiación">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Módulo V. Elementos de Astronomía</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-16-astronomia-historia-y-evolucion-de-las-ideas-sobre-el-universo.html"><span class="n">16</span><span class="t">Astronomía: historia y evolución de las ideas sobre el Universo</span></a></li>
-    <li><a class="clase" href="clases/clase-17-el-sistema-solar-y-las-escalas-del-universo.html"><span class="n">17</span><span class="t">El sistema solar y las escalas del Universo</span></a></li>
-    <li><a class="clase" href="clases/clase-18-el-sistema-sol-tierra-luna-y-los-fenomenos-astronomicos.html"><span class="n">18</span><span class="t">El sistema Sol–Tierra–Luna y los fenómenos astronómicos</span></a></li>
-    <li><a class="clase" href="clases/clase-19-observacion-astronomica-el-cielo-nocturno-y-los-instrumentos.html"><span class="n">19</span><span class="t">Observación astronómica: el cielo nocturno y los instrumentos</span></a></li>
-    <li><a class="clase" href="clases/clase-20-astronomia-al-ras-del-suelo-ensenanza-y-construccion-de-instrumentos-escolares.html"><span class="n">20</span><span class="t">Astronomía al ras del suelo: enseñanza y construcción de instrumentos escolares</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-16-astronomia-historia-y-evolucion-de-las-ideas-sobre-el-universo.html"><span class="n">16</span><span class="t">Astronomía: historia y evolución de las ideas sobre el Universo</span></a><a class="prac" href="practicas/practica-16-astronomia-historia-y-evolucion-de-las-ideas-sobre-el-universo.html" aria-label="Práctica 16: Astronomía: historia y evolución de las ideas sobre el Universo">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-17-el-sistema-solar-y-las-escalas-del-universo.html"><span class="n">17</span><span class="t">El sistema solar y las escalas del Universo</span></a><a class="prac" href="practicas/practica-17-el-sistema-solar-y-las-escalas-del-universo.html" aria-label="Práctica 17: El sistema solar y las escalas del Universo">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-18-el-sistema-sol-tierra-luna-y-los-fenomenos-astronomicos.html"><span class="n">18</span><span class="t">El sistema Sol–Tierra–Luna y los fenómenos astronómicos</span></a><a class="prac" href="practicas/practica-18-el-sistema-sol-tierra-luna-y-los-fenomenos-astronomicos.html" aria-label="Práctica 18: El sistema Sol–Tierra–Luna y los fenómenos astronómicos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-19-observacion-astronomica-el-cielo-nocturno-y-los-instrumentos.html"><span class="n">19</span><span class="t">Observación astronómica: el cielo nocturno y los instrumentos</span></a><a class="prac" href="practicas/practica-19-observacion-astronomica-el-cielo-nocturno-y-los-instrumentos.html" aria-label="Práctica 19: Observación astronómica: el cielo nocturno y los instrumentos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-20-astronomia-al-ras-del-suelo-ensenanza-y-construccion-de-instrumentos-escolares.html"><span class="n">20</span><span class="t">Astronomía al ras del suelo: enseñanza y construcción de instrumentos escolares</span></a><a class="prac" href="practicas/practica-20-astronomia-al-ras-del-suelo-ensenanza-y-construccion-de-instrumentos-escolares.html" aria-label="Práctica 20: Astronomía al ras del suelo: enseñanza y construcción de instrumentos escolares">Práctica</a></li>
   </ol>
-  <p class="help">Cada clase se abre como presentación: avanzá con las flechas del teclado o deslizando en el celular. Una vez abierta, funciona aunque se corte la conexión.</p>
+  <p class="help">Cada clase se abre como presentación: avanzá con las flechas del teclado o deslizando en el celular. Junto a cada clase, el botón «Práctica» abre su clase práctica con la ejercitación del tema. Una vez abiertas, funcionan aunque se corte la conexión.</p>
 </main>
 </body>
 </html>
