@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -474,7 +482,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -493,7 +501,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <div class="in">
     <p class="serie"><b>FQ-049</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 49 · En el manual: FQ-ESP-005</p>
+    <p class="cat">Tomo II · Capítulo 49 · Código del capítulo: FQ-ESP-005</p>
     <h1>Fluorimetría de la quinina en agua tónica</h1>
   </div>
   <div class="pie">
@@ -511,7 +519,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <p>La constante <i>k</i> depende del instrumento y de la sustancia, de modo que se determina con patrones. Como se mide luz emitida sobre un fondo oscuro, y no una pequeña diferencia entre dos intensidades grandes (como en la absorción), la fluorimetría es mucho más sensible que la colorimetría: permite medir concentraciones de mg L<sup>−1</sup> o menores.</p>
   <p class="no-print note"><a href="#sim-det">Probalo: el mismo tubo con un colorímetro y con un fluorímetro →</a></p>
   <p>La relación lineal deja de cumplirse a concentraciones altas, porque la propia solución absorbe la luz de excitación antes de que llegue al centro de la cubeta (<span class="term">efecto de filtro interno</span>). Además, algunos iones, como el cloruro, desactivan la fluorescencia: por eso se acidifica con ácido sulfúrico y no con clorhídrico.</p>
-  <div class="nota extra obs"><p><b>El filtro interno ya empieza en los patrones.</b> Con la absortividad publicada de la quinina (5700 L mol<sup>−1</sup> cm<sup>−1</sup> a 347,5 nm), en el patrón de 4 mg L<sup>−1</sup> llega al centro de una cubeta de 1 cm cerca del 92 % de la luz de 350 nm, o del 95 % si el LED es de 365 nm. La recta se curva apenas y casi no afecta el resultado, porque la muestra se mide en las mismas condiciones, pero no hay un límite nítido entre “lineal” y “no lineal”. Miralo en <a href="#sim-filtro">Dentro de la cubeta</a>.</p></div>
+  <div class="nota extra"><p><b>El filtro interno ya empieza en los patrones.</b> Con la absortividad publicada de la quinina (5700 L mol<sup>−1</sup> cm<sup>−1</sup> a 347,5 nm), en el patrón de 4 mg L<sup>−1</sup> llega al centro de una cubeta de 1 cm cerca del 92 % de la luz de 350 nm, o del 95 % si el LED es de 365 nm. La recta se curva apenas y casi no afecta el resultado, porque la muestra se mide en las mismas condiciones, pero no hay un límite nítido entre “lineal” y “no lineal”. Miralo en <a href="#sim-filtro">Dentro de la cubeta</a>.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="49.2">
@@ -521,44 +529,44 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <li>Determinar la concentración de quinina en agua tónica.</li>
     <li>Observar la desactivación de la fluorescencia por el ion cloruro.</li>
   </ul>
-  <div class="nota extra"><p>En la versión digital: los patrones y la muestra se preparan y se miden en la <a href="#sim-mesa">mesada virtual</a>, la concentración se calcula en <a href="#calculos">Cálculos</a> y el cloruro se estudia en <a href="#sim-cl">¿Cuánto es una pizca?</a></p></div>
+  <div class="nota extra"><p>En la versión digital: los patrones y la muestra se preparan y se miden en la <a href="#sim-mesa">mesada virtual</a>, la concentración se calcula en <a href="#calculos">Cálculos</a> y el cloruro se estudia en <a href="#sim-cl">¿Cuánta sal agregar?</a></p></div>
 </section>
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="49.3, 49.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 49</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Fluorímetro (o fluorímetro casero: caja oscura con LED UV-A de 365 nm, cubeta de cuarzo o de vidrio y el sensor de luz de un celular ubicado a 90° del haz, detrás de un filtro azul), matraces aforados de 50 mL y 100 mL, pipetas graduadas y aforadas, y vaso de precipitados.</p>
-  <p><b>Reactivos.</b> Solución madre de sulfato de quinina de 100 mg L<sup>−1</sup> (expresada como quinina) en H<sub>2</sub>SO<sub>4</sub> 0,05 M, ácido sulfúrico 0,05 M, agua tónica comercial y cloruro de sodio.</p>
+  <p><b>Materiales.</b> Fluorímetro (o fluorímetro casero: caja oscura con LED UV-A de 365 nm, cubeta de cuarzo o de vidrio con las cuatro caras transparentes y el sensor de luz de un celular ubicado a 90° del haz, detrás de un filtro azul), matraces aforados de 50 mL y 100 mL, pipetas graduadas y aforadas, vaso de precipitados, balanza, espátula, propipeta, papel suave para la cubeta, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Solución madre de sulfato de quinina de 100 mg L<sup>−1</sup> (expresada como quinina: 120,7 mg de sulfato dihidratado por litro) en H<sub>2</sub>SO<sub>4</sub> 0,05 M, ácido sulfúrico 0,05 M, agua tónica comercial y cloruro de sodio.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>“Expresada como quinina”: hay que pesar más de 100 mg.</b> El reactivo de la hoja de seguridad es el sulfato dihidratado, (C<sub>20</sub>H<sub>24</sub>N<sub>2</sub>O<sub>2</sub>)<sub>2</sub> · H<sub>2</sub>SO<sub>4</sub> · 2 H<sub>2</sub>O (783,0 g mol<sup>−1</sup>), con dos quininas (324,4 g mol<sup>−1</sup> cada una) por fórmula. Para un litro de 100 mg L<sup>−1</sup> de quinina se pesan 100 × 783,0/648,8 = <b>120,7 mg</b>. Si se pesan 100 mg de sal, todos los resultados salen un 21 % altos sin que la recta lo muestre.</p></div>
-  <div class="nota extra obs"><p><b>La cubeta de colorímetro no sirve.</b> Las cubetas comunes tienen dos caras transparentes y dos esmeriladas. Para medir a 90° hacen falta <b>cuatro caras transparentes</b> (cubetas de fluorescencia) o un tubo de vidrio liso, y se toman por el borde superior. Conviene probar antes la cubeta vacía bajo la lámpara: algunos plásticos y vidrios también emiten.</p></div>
-  <div class="nota extra obs"><p><b>365 nm o 365–395 nm.</b> El texto pide un LED de 365 nm y la figura 49.1 dice 365–395 nm. No da lo mismo: a 395 nm la quinina absorbe unas 17 veces menos que a 365 nm (220 contra 3691 L mol<sup>−1</sup> cm<sup>−1</sup>) y parte de ese violeta pasa por un filtro azul. También difiere el sensor: el texto usa un celular y la figura, un fotodiodo o una LDR. La respuesta de una LDR no es proporcional a la luz: con ella la recta puede curvarse sin que haya filtro interno.</p></div>
-  <div class="nota extra obs"><p><b>Faltan en la lista:</b> propipeta, espátula, balanza (para que la “pizca” del paso 4 sea una masa conocida), papel suave para secar la cubeta, guantes y anteojos de seguridad, mejor si filtran UV.</p></div>
+  <div class="nota extra"><p><b>“Expresada como quinina”: por qué se pesan 120,7 mg.</b> El reactivo de la hoja de seguridad es el sulfato dihidratado, (C<sub>20</sub>H<sub>24</sub>N<sub>2</sub>O<sub>2</sub>)<sub>2</sub> · H<sub>2</sub>SO<sub>4</sub> · 2 H<sub>2</sub>O (783,0 g mol<sup>−1</sup>), con dos quininas (324,4 g mol<sup>−1</sup> cada una) por fórmula. Para un litro de 100 mg L<sup>−1</sup> de quinina se pesan 100 × 783,0/648,8 = <b>120,7 mg</b>. Si se pesan 100 mg de sal, todos los resultados salen un 21 % altos sin que la recta lo muestre.</p></div>
+  <div class="nota extra"><p><b>La cubeta de colorímetro no sirve.</b> Las cubetas comunes tienen dos caras transparentes y dos esmeriladas. Para medir a 90° hacen falta <b>cuatro caras transparentes</b> (cubetas de fluorescencia) o un tubo de vidrio liso, y se toman por el borde superior. Conviene probar antes la cubeta vacía bajo la lámpara: algunos plásticos y vidrios también emiten.</p></div>
+  <div class="nota extra"><p><b>No sirve cualquier LED “ultravioleta”.</b> A 395 nm la quinina absorbe unas 17 veces menos que a 365 nm (220 contra 3691 L mol<sup>−1</sup> cm<sup>−1</sup>) y parte de ese violeta pasa por un filtro azul. El sensor tampoco es indiferente: la respuesta de una LDR no es proporcional a la luz: con ella la recta puede curvarse sin que haya filtro interno.</p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 49.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 49.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Sulfato de quinina ((C<sub>20</sub>H<sub>24</sub>N<sub>2</sub>O<sub>2</sub>)<sub>2</sub> · H<sub>2</sub>SO<sub>4</sub> · 2 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS08"></span>GHS07, GHS08 (salud)</dd><dt>Indicaciones de peligro</dt><dd>H302, H317, H334 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar; sensibilizante: pesar con guantes y sin generar polvo</dd></dl></article>
     <article class="fds"><h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Para confirmar contra la FDS del frasco.</b> Los proveedores no coinciden: la ficha de Merck para la quinina base (producto 8.02304) indica H302 y H317, sin H334 ni GHS08; la de Flinn para el sulfato indica H315 y H319. Hasta confirmarlo, vale lo más exigente: guantes, anteojos y que lo pese el docente, como pide 49.5. La hoja del ácido es la del concentrado, que solo usa quien prepara la solución 0,05 M.</p></div>
+  <div class="nota extra"><p><b>Las fichas de la quinina no coinciden.</b> La de Merck para la quinina base (producto 8.02304) indica H302 y H317; la de Flinn para el sulfato, H315 y H319. Ante la duda vale lo más exigente: guantes, anteojos y que lo pese el docente, como pide 49.5. La hoja del ácido es la del concentrado, que solo usa quien prepara la solución 0,05 M.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="49.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 49</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-49-1"><div class="escena" id="fig491"></div>
     <figcaption><b>Figura 49.1:</b> Fluorímetro casero para la quinina.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Sobre la figura 49.1.</b> Se redibujó con los datos y las formas del original. Tres detalles: (1) dice “vista superior”, pero la cubeta está dibujada de frente, con su nivel de líquido; desde arriba se vería un cuadrado, y el LED y el sensor quedan en el mismo plano horizontal, a 90°; (2) la fila del medio pasa el agua tónica directo a la cubeta y falta la dilución 1:25 con ácido del paso 2; (3) el gráfico va de 0 a 1000 unidades y el ejemplo de 49.7, de 2 a 398: son dos instrumentos distintos, y cada uno tiene su propia <i>k</i>.</p></div>
+  <div class="nota extra"><p><b>Cómo leer la figura 49.1.</b> El LED y el sensor quedan en el mismo plano horizontal, a 90° uno del otro. Cada instrumento tiene su propia <i>k</i>: tus unidades pueden ser muy distintas de las del gráfico.</p></div>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Diluir la solución madre 1:10 con H<sub>2</sub>SO<sub>4</sub> 0,05 M (10 mg L<sup>−1</sup>). A partir de ella, preparar patrones de 0,5; 1,0; 2,0; 3,0 y 4,0 mg L<sup>−1</sup> en matraces de 50 mL, completando con el ácido.<br><a class="ir no-print" href="#sim-mesa">Prepararlos en la mesada virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Diluir la solución madre 1:10 con H<sub>2</sub>SO<sub>4</sub> 0,05 M (10 mg L<sup>−1</sup>; preparar 100 mL, con 10,00 mL de la madre). A partir de ella, preparar patrones de 0,5; 1,0; 2,0; 3,0 y 4,0 mg L<sup>−1</sup> en matraces de 50 mL (2,50; 5,00; 10,0; 15,0 y 20,0 mL), completando con el ácido.<br><a class="ir no-print" href="#sim-mesa">Prepararlos en la mesada virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Desgasificar el agua tónica agitándola en un vaso. Diluir 4,00 mL a 100 mL con H<sub>2</sub>SO<sub>4</sub> 0,05 M (dilución 1:25).<br><a class="ir no-print" href="#sim-mesa">Preparar la muestra →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Ajustar el cero del instrumento con el ácido sulfúrico (blanco) y medir la fluorescencia de los patrones y de la muestra diluida.<br><a class="ir no-print" href="#sim-mesa">Medir →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Agregar a la cubeta del patrón de 2 mg L<sup>−1</sup> una pizca de NaCl, disolver y volver a medir.<br><a class="ir no-print" href="#sim-cl">¿Cuánto es una pizca? →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Ajustar el cero del instrumento con el ácido sulfúrico (blanco) y medir la fluorescencia de los patrones y de la muestra diluida. Al terminar, volver a medir el patrón de 4,0 mg L<sup>−1</sup>, para ver si cambió la intensidad del LED.<br><a class="ir no-print" href="#sim-mesa">Medir →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Al final, después de medir todo lo demás: agregar a la cubeta con 3,00 mL del patrón de 2 mg L<sup>−1</sup> 10 mg de NaCl, disolver y volver a medir.<br><a class="ir no-print" href="#sim-cl">¿Cuánta sal agregar? →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Volúmenes que el paso 1 deja para calcular.</b> Los cinco patrones suman 52,5 mL de la solución de 10 mg L<sup>−1</sup>: un matraz de 50 mL no alcanza, hay que preparar 100 mL (10,00 mL de solución madre a 100 mL). Los volúmenes de cada patrón los pide la <a href="#sim-mesa">mesada virtual</a>.</p></div>
-  <div class="nota extra obs"><p><b>Una “pizca” no se puede comparar.</b> Con la constante publicada para quinina y cloruro (unos 119 M<sup>−1</sup> en H<sub>2</sub>SO<sub>4</sub> 0,05 M), en una cubeta de 3 mL 1 mg de NaCl baja la señal cerca de un 40 % y 100 mg, un 98,5 %. El porcentaje de disminución que pide 49.8 depende por completo de esa masa. Sugerencia: pesar la sal, o agregar un volumen chico y conocido de NaCl concentrado, y anotar el volumen de la cubeta.</p></div>
-  <div class="nota extra obs"><p><b>El orden importa.</b> La sal va a la cubeta al final, después de medir todo. Si queda resto de cloruro en la cubeta, las lecturas siguientes salen bajas. También conviene encender el LED unos minutos antes y volver a medir un patrón al terminar: así se detecta la variación de intensidad que menciona 49.7.</p></div>
+  
+  <div class="nota extra"><p><b>Por qué no alcanza con una “pizca”.</b> Con la constante publicada para quinina y cloruro (unos 119 M<sup>−1</sup> en H<sub>2</sub>SO<sub>4</sub> 0,05 M), en una cubeta de 3 mL 1 mg de NaCl baja la señal cerca de un 40 % y 100 mg, un 98,5 %. El porcentaje de disminución que pide 49.8 depende por completo de esa masa. Si la balanza no aprecia 1 mg, se puede agregar 0,10 mL de una solución de NaCl de 100 g L<sup>−1</sup>, que contiene esos 10 mg.</p></div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="49.5">
@@ -592,7 +600,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <div data-informe="Datos agregados al cuadro 49.1 (complementario)" data-orden="2">
     <div class="tabla-wrap"><table class="reg" style="min-width:0"><thead><tr><th><span class="tag">Complementario</span> Datos agregados</th><th>Valor</th></tr></thead><tbody>
       <tr><th scope="row">Marca del agua tónica</th><td><input id="marca" data-guardar aria-label="Marca del agua tónica"></td></tr>
-      <tr><th scope="row">Factor de dilución de la muestra (manual: 25)</th><td class="num"><input id="fdil" data-guardar inputmode="decimal" aria-label="Factor de dilución"></td></tr>
+      <tr><th scope="row">Factor de dilución de la muestra (25 en el procedimiento)</th><td class="num"><input id="fdil" data-guardar inputmode="decimal" aria-label="Factor de dilución"></td></tr>
       <tr><th scope="row">Masa de NaCl agregada (mg)</th><td class="num"><input id="mnacl" data-guardar inputmode="decimal" aria-label="Masa de cloruro de sodio en miligramos"></td></tr>
       <tr><th scope="row">Volumen de solución en la cubeta (mL)</th><td class="num"><input id="vcub" data-guardar inputmode="decimal" aria-label="Volumen en la cubeta en mililitros"></td></tr></tbody></table></div>
   </div>
@@ -604,11 +612,11 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="49.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 49</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Ajustar la recta <i>F</i> = <i>m c</i> + <i>b</i> y calcular la concentración de la muestra diluida; multiplicarla por 25.</p>
-  <p><b>Ejemplo.</b> Si los patrones de 1 a 4 mg L<sup>−1</sup> dan 101, 199, 302 y 398, con el blanco en 2, la pendiente es de unas 99 unidades por mg L<sup>−1</sup>. Si la muestra diluida da 268: <i>c</i> = (268 − 2)/99 = 2,69 mg L<sup>−1</sup>, y en el agua tónica, 25 × 2,69 = 67 mg L<sup>−1</sup> de quinina. Comparar con el límite fijado por el Código Alimentario Argentino (verificar el valor vigente).</p>
+  <p><b>Ejemplo.</b> Si los patrones de 1 a 4 mg L<sup>−1</sup> dan 101, 199, 302 y 398, con el blanco en 2, la pendiente es de unas 99 unidades por mg L<sup>−1</sup>. Si la muestra diluida da 268: <i>c</i> = (268 − 2)/99 = 2,69 mg L<sup>−1</sup>, y en el agua tónica, 25 × 2,69 = 67 mg L<sup>−1</sup> de quinina. Comparar con el límite fijado por el Código Alimentario Argentino (verificar el valor vigente), que va de 20 a 110 mg/kg expresados como sulfato neutro anhidro: 67 × 1,151 = 77 mg L<sup>−1</sup>, unos 75 mg/kg.</p>
   <p><b>Fuentes de error:</b> burbujas de CO<sub>2</sub> en la cubeta, efecto de filtro interno si la muestra no se diluye lo suficiente, cloruro en el agua de dilución, variación de la intensidad del LED y luz ambiente que llega al detector.</p>
-  <div class="nota extra obs"><p><b>El límite del Código no está expresado como quinina.</b> El artículo 1001 (capítulo XII) pide para el agua tónica un mínimo de 20 mg/kg y un máximo de 110 mg/kg de quinina, <b>“expresada como sulfato neutro anhidro”</b>. El resultado de la práctica está en mg L<sup>−1</sup> de quinina, así que hay que convertirlo antes de comparar. Con el sulfato 2:1 (746,9 g mol<sup>−1</sup> anhidro), 1 mg de quinina equivale a 1,151 mg de sulfato: los 67 mg L<sup>−1</sup> del ejemplo son 77 mg L<sup>−1</sup>, unos 75 mg/kg si la bebida tiene densidad 1,03 g mL<sup>−1</sup>. Algunas fuentes antiguas llaman “neutro” al sulfato 1:1, con factor 1,302: daría 85 mg/kg. En los dos casos cumple, pero conviene confirmar el valor vigente y a qué sal se refiere.</p></div>
-  <div class="nota extra obs"><p><b>El 1:25 está bien elegido.</b> Todo el intervalo permitido por el Código, diluido 25 veces, queda entre 0,7 y 4,0 mg L<sup>−1</sup> de quinina: cae dentro de los patrones.</p></div>
-  <div class="nota extra obs"><p><b>El ejemplo no usa el patrón de 0,5.</b> El procedimiento prepara cinco patrones y el ejemplo da datos de cuatro. La cuenta es correcta: con el blanco incluido, el ajuste da <i>m</i> = 99,3 y <i>b</i> = 1,8, y la muestra, 67 mg L<sup>−1</sup>. Si el cero se ajustó con el blanco (paso 3), el blanco debería leerse cerca de 0: un 2 muestra cuánto se mueve el cero.</p></div>
+  <div class="nota extra"><p><b>La cuenta depende de la sal.</b> Se usa el sulfato 2:1 y una densidad de 1,03 g mL<sup>−1</sup>. Algunas fuentes antiguas llaman “neutro” al sulfato 1:1, con factor 1,302: daría 85 mg/kg. En los dos casos el ejemplo cumple. Antes de informar un resultado, confirmá los valores vigentes del artículo 1001.</p></div>
+  <div class="nota extra"><p><b>El 1:25 está bien elegido.</b> Todo el intervalo permitido por el Código, diluido 25 veces, queda entre 0,7 y 4,0 mg L<sup>−1</sup> de quinina: cae dentro de los patrones.</p></div>
+  <div class="nota extra"><p><b>Sobre el ejemplo.</b> Usa el blanco y cuatro patrones: el ajuste da <i>m</i> = 99,3 y <i>b</i> = 1,8, y la muestra, 67 mg L<sup>−1</sup>. Si el cero se ajustó con el blanco (paso 3), el blanco debería leerse cerca de 0: un 2 muestra cuánto se mueve el cero. Con tus datos, incluí también el patrón de 0,5.</p></div>
   <div data-informe="Cálculo de la concentración (complementario)" data-orden="4">
     <h3 class="no-print">Tus resultados <span class="tag">Complementario</span></h3>
     <div class="tabla-wrap"><table class="reg" id="cuadro-r" style="min-width:0"><thead><tr><th>Magnitud</th><th>Valor</th></tr></thead><tbody>
@@ -645,7 +653,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <li class="pregunta"><label for="q1">¿Por qué la fluorescencia se mide a 90° del haz de excitación?</label><textarea id="q1" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Mové el sensor en <a href="#sim-det">¿Dónde va el sensor?</a> ¿Hacia dónde sale la luz emitida y hacia dónde sigue la del LED?</p></details></li>
     <li class="pregunta"><label for="q2">¿Por qué la fluorimetría es más sensible que la colorimetría?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Con 0,1 mg L<sup>−1</sup>, ¿qué fracción de la luz deja de pasar? ¿Podrías notar esa diferencia? ¿Contra qué fondo se mide la fluorescencia?</p></details></li>
     <li class="pregunta"><label for="q3">¿Por qué se diluye el agua tónica antes de medirla?</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Hay más de una razón. Calculá su concentración sin diluir y buscala en <a href="#sim-filtro">Dentro de la cubeta</a>. ¿Qué otras cosas tiene la bebida además de quinina? ¿Con qué se diluye?</p></details></li>
-    <li class="pregunta"><label for="q4">¿Por qué no se acidifica con HCl?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>En <a href="#sim-cl">¿Cuánto es una pizca?</a> buscá cuánta señal queda con [Cl<sup>−</sup>] = 0,1 mol L<sup>−1</sup>, la de un HCl con la misma acidez que el H<sub>2</sub>SO<sub>4</sub> 0,05 M (contando sus dos protones).</p></details></li>
+    <li class="pregunta"><label for="q4">¿Por qué no se acidifica con HCl?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>En <a href="#sim-cl">¿Cuánta sal agregar?</a> buscá cuánta señal queda con [Cl<sup>−</sup>] = 0,1 mol L<sup>−1</sup>, la de un HCl con la misma acidez que el H<sub>2</sub>SO<sub>4</sub> 0,05 M (contando sus dos protones).</p></details></li>
     <li class="pregunta"><label for="q5">¿Qué ocurriría con la curva de calibración a concentraciones de 50 mg L<sup>−1</sup>?</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Llevá la concentración a 50 mg L<sup>−1</sup> con 350 nm en <a href="#sim-filtro">Dentro de la cubeta</a>. ¿Qué pasa con la pendiente? ¿Puede una misma lectura corresponder a dos concentraciones?</p></details></li>
   </ol>
 </section>
@@ -673,7 +681,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 49, pp. 195–198, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -681,7 +689,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -771,7 +779,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1342,9 +1350,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* practicas/FQ-049-fluorimetria-de-la-quinina-en-agua-tonica/practica.js */
 /* =========================================================
    FQ-049 · Fluorimetría de la quinina en agua tónica
-   (Tomo II, capítulo 49; en el manual, FQ-ESP-005) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   (Tomo II, capítulo 49; en la práctica, FQ-ESP-005) — recursos propios.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1364,9 +1372,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Modelo
      ======================================================= */
-  // Del manual (49.4): patrones, matraces y dilución
+  // De la práctica (49.4): patrones, matraces y dilución
   const CP = [0.5, 1, 2, 3, 4], V_PAT = 50, C_INT = 10, V_MUE = 100;
-  // No son del manual
+  // No son de la práctica
   const M_Q = 324.42, M_S = 746.92, M_S1 = 422.5;      // quinina; sulfato 2:1 anhidro; sulfato 1:1 anhidro (g/mol)
   const F_S = M_S / (2 * M_Q), F_S1 = M_S1 / M_Q, DENS = 1.03;
   const EPS = { 350: 5572, 365: 3691, 395: 220 };       // L/(mol cm), base PhotochemCAD
@@ -1412,7 +1420,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     fil: '<rect x="22" y="40" width="56" height="62" rx="4" fill="#1F5FD0" fill-opacity=".8" stroke="#123C86" stroke-width="2"/><path d="M30 50 L44 92" stroke="#fff" stroke-width="4" opacity=".35"/>',
     ton: '<path d="M42 10 H58 V34 C58 44 70 48 70 62 V122 Q70 130 62 130 H38 Q30 130 30 122 V62 C30 48 42 44 42 34 Z" fill="#E6F3F7" stroke="#5F7F93" stroke-width="2"/><rect x="40" y="6" width="20" height="9" rx="2" fill="#C9801B"/><rect x="30" y="72" width="40" height="34" fill="#F3D65A"/><text class="svg-n" x="50" y="86" text-anchor="middle">agua</text><text class="svg-n" x="50" y="98" text-anchor="middle">tónica</text>'
   };
-  $('#galeria-materiales').innerHTML = [[null, 'Fluorímetro casero (caja oscura)', PIEZA.caja], [null, 'LED UV-A de 365 nm', PIEZA.led], [null, 'Cubeta de cuarzo o de vidrio', PIEZA.cub], [null, 'Sensor de luz de un celular', PIEZA.cel], [null, 'Filtro azul', PIEZA.fil], ['matrazAforado', 'Matraces aforados de 50 y 100 mL'], ['pipetaGraduada', 'Pipetas graduadas'], ['pipetaAforada', 'Pipetas aforadas'], ['vaso', 'Vaso de precipitados'], [null, 'Agua tónica comercial', PIEZA.ton]]
+  $('#galeria-materiales').innerHTML = [[null, 'Fluorímetro casero (caja oscura)', PIEZA.caja], [null, 'LED UV-A de 365 nm', PIEZA.led], [null, 'Cubeta con cuatro caras transparentes', PIEZA.cub], [null, 'Sensor de luz de un celular', PIEZA.cel], [null, 'Filtro azul', PIEZA.fil], ['matrazAforado', 'Matraces aforados de 50 y 100 mL'], ['pipetaGraduada', 'Pipetas graduadas'], ['pipetaAforada', 'Pipetas aforadas'], ['vaso', 'Vaso de precipitados'], [null, 'Agua tónica comercial', PIEZA.ton], [null, 'Balanza', '<rect x="10" y="88" width="80" height="30" rx="5" fill="#DCE4E8" stroke="#5F7F93" stroke-width="2"/><rect x="20" y="78" width="60" height="7" rx="3" fill="#A7B0B5" stroke="#5F7F93"/><rect x="28" y="96" width="44" height="14" rx="2" fill="#CFE9C6" stroke="#33424A"/>'], [null, 'Propipeta', '<ellipse cx="50" cy="46" rx="24" ry="28" fill="#C2452D" stroke="#7E2415" stroke-width="2"/><path d="M50 74 V120" stroke="#7E2415" stroke-width="8"/><path d="M50 90 H70" stroke="#7E2415" stroke-width="6"/>'], [null, 'Papel suave', '<path d="M14 66 L30 52 H86 L72 66 Z" fill="#DCE8F0" stroke="#5F7F93" stroke-width="2"/><path d="M14 66 H72 V110 H14 Z M72 66 L86 52 V96 L72 110 Z" fill="#B9D3E3" stroke="#5F7F93" stroke-width="2"/><path d="M34 60 Q38 30 52 34 Q64 26 66 58 Z" fill="#fff" stroke="#8A9BA5" stroke-width="1.6"/>'], [null, 'Guantes', '<path d="M30 122 V78 L20 58 q-3 -8 4 -9 q5 0 8 7 l4 9 V34 q0 -6 5 -6 t5 6 V26 q0 -6 5 -6 t5 6 V32 q0 -5 5 -5 t5 6 V42 q0 -5 4 -5 t5 6 V84 L68 122 Z" fill="#8FC7E8" stroke="#2F64A3" stroke-width="2"/><path d="M30 110 H69" stroke="#2F64A3" stroke-width="2"/>'], [null, 'Anteojos de seguridad', '<path d="M8 58 H92 V78 Q90 92 74 92 Q58 92 54 78 H46 Q42 92 26 92 Q10 92 8 78 Z" fill="#DCEFF7" stroke="#33424A" stroke-width="3"/><path d="M8 62 L2 52 M92 62 L98 52" stroke="#33424A" stroke-width="3"/>']]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t}</div>`).join('');
 
   const GHS = {
@@ -1434,16 +1442,16 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     s += '<path d="M160 171 L256 148 V196 Z" fill="url(#g9h)"/>' + led(160, 172, 1.05) + cubeta(256, 136, 34, 82, '#3CCBFF', 58);
     s += [266, 280, 294].map(x => fle(`M${x} 222 V248`, '#39C3F5', 'g9c')).join('') + '<rect x="232" y="254" width="92" height="12" fill="#1F5FD0" stroke="#0E3B8F" stroke-width="1.5"/><path d="M264 266 H292 L300 290 H256 Z" fill="#39C3F5" opacity=".75"/><rect x="252" y="290" width="52" height="32" rx="3" fill="#A7B0B5" stroke="#16222A" stroke-width="1.8"/><path d="M272 322 V352 M282 322 V352" stroke="#C2452D" stroke-width="3"/>';
     s += '<path d="M306 164 A56 56 0 0 1 332 250" fill="none" stroke="#fff" stroke-width="2" marker-start="url(#g9w)" marker-end="url(#g9w)"/>' + '<rect x="350" y="186" width="42" height="25" rx="7" fill="#FBF0D0" stroke="#4A5A63"/>' + T(371, 204, '90°');
-    s += caja(16, 14, 196, ['Fluorímetro casero', '(vista superior)'], 16) + caja(262, 12, 156, ['Cubeta', '(quinina en', 'H₂SO₄ 0,05 M)']) + fle('M300 74 L278 140') + caja(20, 240, 126, ['LED UV-A', '(365–395 nm)', '(excitación)']) + fle('M112 240 L132 190') + caja(338, 226, 136, ['Filtro azul', '(pasa la emisión,', 'bloquea el UV)']) + fle('M338 254 L324 260') + caja(338, 312, 136, ['Sensor de luz', '(fotodiodo o LDR)']) + fle('M338 322 L306 308');
+    s += caja(16, 14, 196, ['Fluorímetro casero', '(esquema)'], 16) + caja(262, 12, 156, ['Cubeta', '(quinina en', 'H₂SO₄ 0,05 M)']) + fle('M300 74 L278 140') + caja(20, 240, 126, ['LED UV-A', '(365 nm)', '(excitación)']) + fle('M112 240 L132 190') + caja(338, 226, 136, ['Filtro azul', '(pasa la emisión,', 'bloquea el UV)']) + fle('M338 254 L324 260') + caja(338, 312, 136, ['Sensor de luz', '(celular o fotodiodo)']) + fle('M338 322 L306 308');
     s += marco(488, 4, 408, 372, AZ); const X = c => 562 + c * 78, Y = f => 318 - f * .28;
-    for (let f = 0; f <= 1000; f += 100) s += `<path d="M556 ${Y(f)} H874" stroke="#C6D0D6" stroke-width="1"/>` + T(550, Y(f) + 5, f, 'end', 13);
+    for (let f = 0; f <= 1000; f += 125) s += `<path d="M556 ${Y(f)} H874" stroke="#C6D0D6" stroke-width="1"/>` + T(550, Y(f) + 5, f / 2.5, 'end', 13);
     for (let c = 0; c <= 4; c += .5) s += `<path d="M${X(c)} 38 V324" stroke="#C6D0D6" stroke-width="1"/>` + T(X(c), 342, c ? String(c.toFixed(1)).replace('.', ',') : '0', 0, 13);
     s += `<path d="M562 38 V318 H874" fill="none" stroke="#16222A" stroke-width="2"/><path d="M562 318 L874 38" stroke="${AZ}" stroke-width="2.6"/>` + [[0, 0], [.5, 125], [1, 250], [2, 500], [3, 750], [4, 1000]].map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="#fff" stroke="${AZ}" stroke-width="2.4"/>`).join('') + T(718, 365, 'Concentración de quinina (mg/L)') + `<text class="f-t" transform="translate(507 178) rotate(-90)" text-anchor="middle">Intensidad de fluorescencia (u.a.)</text>`;
-    s += marco(4, 384, 892, 150, AZ) + vaso(212, 396, 88, 124, 88, '#C5E6F3', true) + caja(282, 420, 142, ['Agua tónica', '(contiene quinina)']) + fle('M282 446 L248 462') + fle('M440 460 H480', AZ, 'g9a') + cubeta(508, 412, 46, 108, '#4FCFFF', 78) + caja(612, 404, 128, ['Emisión', '(fluorescencia', 'azul)', 'λ ≈ 450 nm']) + fle('M612 444 L556 470');
+    s += marco(4, 384, 892, 150, AZ) + vaso(212, 396, 88, 124, 88, '#C5E6F3', true) + caja(282, 420, 142, ['Agua tónica', '(contiene quinina)']) + fle('M282 446 L248 462') + fle('M432 440 H496', AZ, 'g9a') + T(464, 462, 'diluir 1:25', 0, 13) + T(464, 478, 'con H₂SO₄', 0, 13) + T(464, 494, '0,05 M', 0, 13) + cubeta(508, 412, 46, 108, '#4FCFFF', 78) + caja(612, 404, 128, ['Emisión', '(fluorescencia', 'azul)', 'λ ≈ 450 nm']) + fle('M612 444 L556 470');
     const av = (x, y) => `<path d="M${x} ${y} L${x + 38} ${y + 66} H${x - 38} Z" fill="#fff" stroke="${RJ}" stroke-width="7" stroke-linejoin="round"/><text x="${x}" y="${y + 58}" text-anchor="middle" style="font:700 44px var(--sans)" fill="${RJ}">!</text>`;
     s += marco(4, 542, 400, 122, RJ) + av(56, 566) + T(106, 598, 'No mirar', 'start', 19) + T(106, 622, 'el LED UV.', 'start', 19) + `<path d="M236 603 Q274 570 312 603 Q274 636 236 603 Z" fill="#fff" stroke="#16222A" stroke-width="3"/><circle cx="274" cy="603" r="14" fill="#4F9BD0" stroke="#16222A" stroke-width="2"/><circle cx="274" cy="603" r="6" fill="#16222A"/><circle cx="274" cy="603" r="46" fill="none" stroke="${RJ}" stroke-width="6"/><path d="M242 571 L306 635" stroke="${RJ}" stroke-width="6"/><path d="M344 603 H328 M345 592 L331 584 M345 614 L331 622" stroke="#8D5CE6" stroke-width="3"/><g transform="translate(350 603) scale(-.9 .9)"><rect x="-54" y="-14" width="17" height="28" rx="2" fill="#A7B0B5" stroke="#16222A" stroke-width="1.5"/><path d="M-37 -11 H-12 A11 11 0 0 1 -12 11 H-37 Z" fill="#B58CF2" stroke="#4E2F95" stroke-width="1.5"/></g>`;
     s += marco(412, 542, 484, 122, RJ) + av(464, 566) + T(510, 586, 'Sensor a 90°', 'start', 17) + T(510, 608, 'para no medir', 'start', 17) + T(510, 630, 'la luz de excitación.', 'start', 17) + `<g transform="translate(724 582) scale(.62)"><rect x="-54" y="-14" width="17" height="28" rx="2" fill="#A7B0B5" stroke="#16222A" stroke-width="1.5"/><path d="M-37 -11 H-12 A11 11 0 0 1 -12 11 H-37 Z" fill="#B58CF2" stroke="#4E2F95" stroke-width="1.5"/></g>` + fle('M728 582 H760', '#8D5CE6', 'g9v') + cubeta(768, 562, 26, 48, '#3CCBFF', 36) + fle('M782 614 V632', AZ, 'g9a') + '<rect x="758" y="638" width="50" height="14" fill="#A7B0B5" stroke="#16222A" stroke-width="1.4"/><path d="M814 590 A44 44 0 0 1 814 640" fill="none" stroke="#16222A" stroke-width="1.8" stroke-dasharray="5 4" marker-start="url(#g9n)" marker-end="url(#g9n)"/>' + T(852, 620, '90°');
-    $('#fig491').innerHTML = `<svg viewBox="0 0 900 668" role="img" aria-label="Fluorímetro casero en caja oscura: LED UV-A de 365 a 395 nm, cubeta con quinina en ácido sulfúrico 0,05 M, filtro azul y sensor de luz a 90 grados. Gráfico de intensidad de fluorescencia de 0 a 1000 en función de la concentración, de 0 a 4,0 mg/L. Agua tónica que emite luz azul de 450 nm. Avisos: no mirar el LED UV; sensor a 90 grados para no medir la luz de excitación.">${s}</svg>`;
+    $('#fig491').innerHTML = `<svg viewBox="0 0 900 668" role="img" aria-label="Fluorímetro casero en caja oscura: LED UV-A de 365 nm, cubeta con quinina en ácido sulfúrico 0,05 M, filtro azul y sensor de luz (celular o fotodiodo) a 90 grados. Gráfico de intensidad de fluorescencia de 0 a 400 en función de la concentración, de 0 a 4,0 mg/L. Agua tónica diluida 1:25 con ácido, que emite luz azul de 450 nm. Avisos: no mirar el LED UV; sensor a 90 grados para no medir la luz de excitación.">${s}</svg>`;
   })();
 
   (function residuos() {
@@ -1484,7 +1492,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Simulador 1: mesada y fluorímetro casero
      ======================================================= */
-  const MED = { h2so4: ['H₂SO₄ 0,05 M (manual)', 0], hcl: ['HCl 0,1 M', .1], can: ['H₂SO₄ 0,05 M hecho con agua de la canilla', .003] };
+  const MED = { h2so4: ['H₂SO₄ 0,05 M (procedimiento)', 0], hcl: ['HCl 0,1 M', .1], can: ['H₂SO₄ 0,05 M hecho con agua de la canilla', .003] };
   const INI = () => ({ v: 1, ses: { k: +U(92, 116).toFixed(1), ton: +U(54, 80).toFixed(1), e: +U(-.006, .006).toFixed(4) }, int: '50', vol: ['', '', '', '', ''], mp: 'h2so4', P: [], gas: true, ali: '4', mm: 'h2so4', M: null, N: null, sal: '10', led: '365', fil: true, tapa: true, enj: true, on: null, t: 0, cero: null, prev: { c: 0, cl: 0 }, sel: 'B', lect: [], ult: null });
   let D = LD.obtener('mesa', null); if (!D || D.v !== 1) D = INI();
   const guardar = () => LD.poner('mesa', D);
@@ -1501,11 +1509,11 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
         <div class="botones" style="margin-top:8px"><button class="btn sm" type="button" data-a="pat">Preparar los patrones</button></div></div>
       <div class="grupo"><p class="g-t">2 · Agua tónica</p>
         <div class="botones"><button class="btn ghost sm" type="button" data-a="gas">Agitar en el vaso para sacar el gas</button></div>
-        <label class="campo">Llevar a 100 mL<select id="me-ali"><option value="1">1,00 mL (1:100)</option><option value="4">4,00 mL (1:25, manual)</option><option value="10">10,00 mL (1:10)</option><option value="50">50,0 mL (1:2)</option></select></label>
+        <label class="campo">Llevar a 100 mL<select id="me-ali"><option value="1">1,00 mL (1:100)</option><option value="4">4,00 mL (1:25, procedimiento)</option><option value="10">10,00 mL (1:10)</option><option value="50">50,0 mL (1:2)</option></select></label>
         <label class="campo">Completar con<select id="me-mm">${ops(MED, v => v[0])}</select></label>
         <div class="botones"><button class="btn sm" type="button" data-a="mue">Preparar la muestra</button></div>
         <p class="g-t" style="margin:16px 0 0;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em">4 · Cloruro (al final)</p>
-        <label class="campo">NaCl en la cubeta con 3,00 mL del patrón de 2,0<select id="me-sal"><option value="1">1 mg</option><option value="3">3 mg</option><option value="10">10 mg</option><option value="30">30 mg</option><option value="100">100 mg</option></select></label>
+        <label class="campo">NaCl en la cubeta con 3,00 mL del patrón de 2,0<select id="me-sal"><option value="1">1 mg</option><option value="3">3 mg</option><option value="10">10 mg (paso 4)</option><option value="30">30 mg</option><option value="100">100 mg</option></select></label>
         <div class="botones"><button class="btn ghost sm" type="button" data-a="sal">Agregar y disolver</button></div></div>
       <div class="grupo"><p class="g-t">3 · Fluorímetro casero</p>
         <label class="campo">LED<select id="me-led"><option value="365">365 nm (49.3)</option><option value="395">395 nm (fig. 49.1)</option></select></label>
@@ -1519,7 +1527,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <h4>Lecturas</h4>
     <div class="bitacora" id="me-bit" data-informe="Registro del laboratorio virtual" data-orden="10"></div>
     <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" data-a="pasar">Pasar las lecturas al cuadro 49.1</button><button class="btn warn sm" type="button" id="me-nuevo">Empezar de nuevo, con otra agua tónica</button></div>
-    <p class="modelo"><b>Modelo.</b> <i>F</i> = <i>k c</i> · 10<sup>−<i>A</i>/2</sup> · 1/(1 + <i>K</i>[Cl<sup>−</sup>]): proporcional a la concentración, a la luz que llega al centro de la cubeta y a lo que deja el cloruro. <b>Del manual:</b> patrones, matraces, dilución 1:25, ácido y LED de 365 nm. <b>No son del manual:</b> las absortividades de la quinina (base PhotochemCAD) y <i>K</i> = 119 M<sup>−1</sup> (<i>J. Chem. Educ.</i> 82, 2005, 302). <b>Son ilustrativos:</b> la sensibilidad del aparato (distinta en cada sesión), la quinina de la bebida (entre 54 y 80 mg L<sup>−1</sup>, al azar), el 6 % que pierde el LED al calentarse, la luz dispersada y la que deja pasar el filtro, la señal de las burbujas, la luz de la sala, el 4 % de resto en la cubeta y los 0,003 mol L<sup>−1</sup> de cloruro del agua de la canilla. No se simulan otros componentes de la bebida. Cada lectura tarda 1 minuto. Los dibujos no están a escala.</p>`;
+    <p class="modelo"><b>Modelo.</b> <i>F</i> = <i>k c</i> · 10<sup>−<i>A</i>/2</sup> · 1/(1 + <i>K</i>[Cl<sup>−</sup>]): proporcional a la concentración, a la luz que llega al centro de la cubeta y a lo que deja el cloruro. <b>Datos de la práctica:</b> patrones, matraces, dilución 1:25, ácido y LED de 365 nm. <b>Valores del modelo:</b> las absortividades de la quinina (base PhotochemCAD) y <i>K</i> = 119 M<sup>−1</sup> (<i>J. Chem. Educ.</i> 82, 2005, 302). <b>Son ilustrativos:</b> la sensibilidad del aparato (distinta en cada sesión), la quinina de la bebida (entre 54 y 80 mg L<sup>−1</sup>, al azar), el 6 % que pierde el LED al calentarse, la luz dispersada y la que deja pasar el filtro, la señal de las burbujas, la luz de la sala, el 4 % de resto en la cubeta y los 0,003 mol L<sup>−1</sup> de cloruro del agua de la canilla. No se simulan otros componentes de la bebida. Cada lectura tarda 1 minuto. Los dibujos no están a escala.</p>`;
   const nomS = k => (k === 'B' ? 'Blanco' : k === 'M' ? 'Muestra diluida' : k === 'N' ? `Patrón 2,0 + ${D.N.mg} mg de NaCl` : `Patrón ${num(CP[+k[1]], 1)}`);
   const sol = k => (k === 'B' ? { c: 0, cl: 0 } : k === 'M' ? D.M : k === 'N' ? D.N : D.P[+k[1]]);
   const claves = () => ['B', ...D.P.map((p, i) => (p ? 'P' + i : 0)).filter(Boolean), ...(D.M ? ['M'] : []), ...(D.N ? ['N'] : [])];
@@ -1542,7 +1550,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     D.P = v.map(x => { const f = lim((x + .015 * gauss()) / V_PAT, 0, 1); return { c: ci * f, cl: cl * (1 - f) }; }); D.N = null;
     D.lect = D.lect.filter(r => r.k[0] !== 'P' && r.k !== 'N'); if (D.sel === 'B' || D.sel === 'N') D.sel = 'P0';
     const mal = v.map((x, i) => [CP[i], x * C_INT / V_PAT]).filter(q => Math.abs(q[1] / q[0] - 1) > .01);
-    fbM(mal.length ? `Los matraces están enrasados, pero ${mal.map(q => `el de ${num(q[0], 1)} quedó de ${num(q[1], 2)} mg L⁻¹`).join('; ')}. Con esos rótulos la recta va a salir mal: corregí y prepará de nuevo.` : `Los cinco patrones están enrasados y mezclados. ${D.mp === 'h2so4' ? '' : 'Pero el medio tiene cloruro: comparalo con el del manual. '}${D.cero ? '' : 'Ahora ajustá el cero con el blanco.'}`, mal.length > 0);
+    fbM(mal.length ? `Los matraces están enrasados, pero ${mal.map(q => `el de ${num(q[0], 1)} quedó de ${num(q[1], 2)} mg L⁻¹`).join('; ')}. Con esos rótulos la recta va a salir mal: corregí y prepará de nuevo.` : `Los cinco patrones están enrasados y mezclados. ${D.mp === 'h2so4' ? '' : 'Pero el medio tiene cloruro: comparalo con el del procedimiento. '}${D.cero ? '' : 'Ahora ajustá el cero con el blanco.'}`, mal.length > 0);
   }
   function prepM() {
     const v = +D.ali, g = D.gas, vr = (v + (v === 50 ? .05 : .03) * gauss()) * (g ? U(.93, .97) : 1), cl = MED[D.mm][1];
@@ -1640,7 +1648,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="botones" style="margin-bottom:12px"><button class="btn ghost sm" type="button" data-c="4">Patrón de 4 mg L⁻¹</button><button class="btn ghost sm" type="button" data-c="50">50 mg L⁻¹ (pregunta 5)</button><button class="btn ghost sm" type="button" data-c="67">Agua tónica del ejemplo sin diluir</button></div>
     <div class="g2"><div class="escena osc" id="fi-f"></div><figure class="grafico" id="fi-g" style="margin:0"></figure></div>
     <div class="readouts" id="fi-ro"></div><div class="explain" id="fi-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Ley de Lambert-Beer a lo largo de una cubeta de 1 cm; el sensor ve la franja ubicada a 0,5 cm, así que <i>F</i> ∝ <i>c</i> · 10<sup>−<i>A</i>/2</sup>. <b>No son del manual</b> las absortividades (PhotochemCAD: 5572, 3691 y 220 L mol<sup>−1</sup> cm<sup>−1</sup>). La escala se ajusta en cada longitud de onda a 100 unidades por mg L<sup>−1</sup> en soluciones muy diluidas, para comparar la forma de las curvas. Un sensor que mire toda la cubeta daría una curva menos pronunciada. No se simula la acidez de la bebida ni otros componentes.</p>`;
+    <p class="modelo"><b>Modelo.</b> Ley de Lambert-Beer a lo largo de una cubeta de 1 cm; el sensor ve la franja ubicada a 0,5 cm, así que <i>F</i> ∝ <i>c</i> · 10<sup>−<i>A</i>/2</sup>. <b>Valores del modelo:</b> las absortividades (PhotochemCAD: 5572, 3691 y 220 L mol<sup>−1</sup> cm<sup>−1</sup>). La escala se ajusta en cada longitud de onda a 100 unidades por mg L<sup>−1</sup> en soluciones muy diluidas, para comparar la forma de las curvas. Un sensor que mire toda la cubeta daría una curva menos pronunciada. No se simula la acidez de la bebida ni otros componentes.</p>`;
   const cFi = () => 10 ** (+$('#fi-c').value / 100 - 1);              // 0,1 a 100 mg/L
   const Fr = (c, l) => 100 * c * llega(c, l, .5);
   let cEx = null;
@@ -1677,7 +1685,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="explain" id="de-fb" aria-live="polite" style="margin-top:12px"></div>
     <h4>La misma solución en los dos instrumentos</h4>
     <div class="readouts" id="de-ro" style="margin-top:0"></div><p class="note" id="de-nota" aria-live="polite" style="margin-top:10px"></p>
-    <p class="modelo"><b>Modelo.</b> LED de 365 nm y cubeta de 1 cm. La quinina emite igual en todas las direcciones; la luz directa del LED se concentra dentro de unos 15° alrededor de su dirección, y las paredes y las burbujas dispersan una parte hacia todos lados. <b>No son del manual</b> y son ilustrativas las intensidades: 100 000 unidades de luz directa, 600 dispersadas (15 veces más con burbujas), 100 por cada mg L<sup>−1</sup> de quinina y un filtro que deja pasar el 0,5 % del UV. Se supone que el colorímetro distingue 0,001 de absorbancia y el fluorímetro, 1 unidad. En la práctica también limitan la señal del blanco y sus variaciones.</p>`;
+    <p class="modelo"><b>Modelo.</b> LED de 365 nm y cubeta de 1 cm. La quinina emite igual en todas las direcciones; la luz directa del LED se concentra dentro de unos 15° alrededor de su dirección, y las paredes y las burbujas dispersan una parte hacia todos lados. <b>Valores del modelo:</b> y son ilustrativas las intensidades: 100 000 unidades de luz directa, 600 dispersadas (15 veces más con burbujas), 100 por cada mg L<sup>−1</sup> de quinina y un filtro que deja pasar el 0,5 % del UV. Se supone que el colorímetro distingue 0,001 de absorbancia y el fluorímetro, 1 unidad. En la práctica también limitan la señal del blanco y sus variaciones.</p>`;
   const CDE = [.01, .02, .05, .1, .2, .5, 1, 2, 4];
   function pintarDe() {
     const a = +$('#de-a').value, c = CDE[+$('#de-c').value], fil = $('#de-fil').checked, bur = $('#de-bur').checked, f = fil ? FILTRO[365] : 1;
@@ -1699,7 +1707,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Simulador 4: cloruro
      ======================================================= */
-  $('#sim-cl').innerHTML = `<h3>¿Cuánto es una pizca? <span class="tag">Complementario</span></h3>
+  $('#sim-cl').innerHTML = `<h3>¿Cuánta sal agregar? <span class="tag">Complementario</span></h3>
     <p>Cubeta con el patrón de 2,0 mg L<sup>−1</sup>. Elegí la masa de sal, medí y juntá puntos: con ellos se obtiene la constante de desactivación <i>K</i>, de la ecuación <i>F</i><sub>0</sub>/<i>F</i> = 1 + <i>K</i>[Cl<sup>−</sup>].</p>
     <div class="barra"><label class="campo" style="flex:1;min-width:220px"><span>Masa de NaCl: <b id="cl-l"></b></span><input type="range" id="cl-m" min="0" max="60" step="1" value="40"></label>
       <label class="campo">Volumen en la cubeta<select id="cl-v"><option value="1">1,00 mL</option><option value="3" selected>3,00 mL</option></select></label>
@@ -1708,7 +1716,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="g2"><figure class="grafico" id="cl-g1" style="margin:0"></figure><figure class="grafico" id="cl-g2" style="margin:0"></figure></div>
     <div class="explain" id="cl-fb" aria-live="polite" style="margin-top:12px"></div>
     <div class="botones" style="margin-top:12px"><button class="btn ghost sm" type="button" id="cl-hcl">¿Y si se acidifica con HCl 0,1 M?</button></div>
-    <p class="modelo"><b>Modelo.</b> Ecuación de Stern-Volmer con <i>K</i> = 119 M<sup>−1</sup>, medida en H<sub>2</sub>SO<sub>4</sub> 0,05 M (Barrow y Lentz, citados en <i>J. Chem. Educ.</i> 82, 2005, 302); otros valores publicados van de 107 a 130 M<sup>−1</sup> y dan la banda del gráfico. <b>Del manual:</b> el patrón y el ácido. <b>No son del manual</b> las masas ni los volúmenes de la cubeta. El fluorímetro lee ± 1 unidad, con <i>F</i><sub>0</sub> = 200, y no se cuenta el cambio de volumen al disolver la sal. Con concentraciones altas el resultado es una extrapolación.</p>`;
+    <p class="modelo"><b>Modelo.</b> Ecuación de Stern-Volmer con <i>K</i> = 119 M<sup>−1</sup>, medida en H<sub>2</sub>SO<sub>4</sub> 0,05 M (Barrow y Lentz, citados en <i>J. Chem. Educ.</i> 82, 2005, 302); otros valores publicados van de 107 a 130 M<sup>−1</sup> y dan la banda del gráfico. <b>Datos de la práctica:</b> el patrón y el ácido. <b>Valores del modelo:</b> las masas ni los volúmenes de la cubeta. El fluorímetro lee ± 1 unidad, con <i>F</i><sub>0</sub> = 200, y no se cuenta el cambio de volumen al disolver la sal. Con concentraciones altas el resultado es una extrapolación.</p>`;
   const mCl = () => 10 ** (+$('#cl-m').value / 20 - 1);               // 0,1 a 100 mg
   let CL = [], HCL = false;
   const cCl = (m, v) => m / M_NACL / v;
@@ -1787,7 +1795,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     fb.innerHTML = !n ? 'Anotá tus resultados en el cuadro.' : `${ok.length} de ${n} ${n > 1 ? 'valores correctos' : 'valor correcto'}. ${mal.length ? 'Para revisar: ' + mal.join('; ') + '.' : n === 6 ? 'Mirá la muestra ubicada en la recta, en <a href="#resultados">Gráficos y resultados</a>.' : ''}${o.c > 4 ? ' Atención: la muestra supera al último patrón y la cuenta no es confiable.' : ''}`;
   });
   ['#cuadro-49-1', '#fdil', '#cuadro-r'].forEach(s => $(s).addEventListener('input', resultados));
-  LD.confirmar($('#c-ej'), () => { ['2', '', '101', '199', '302', '398'].forEach((v, i) => poner(IDS[i], v)); poner('fm', '268'); poner('fn', ''); poner('fdil', '25'); $('#c-fb').textContent = 'Cuadro con los datos del ejemplo del manual. El ejemplo no da el patrón de 0,5 ni la lectura con NaCl.'; }, 'Reemplaza tus datos. Tocá de nuevo');
+  LD.confirmar($('#c-ej'), () => { ['2', '', '101', '199', '302', '398'].forEach((v, i) => poner(IDS[i], v)); poner('fm', '268'); poner('fn', ''); poner('fdil', '25'); $('#c-fb').textContent = 'Cuadro con los datos del ejemplo de la práctica. El ejemplo no da el patrón de 0,5 ni la lectura con NaCl.'; }, 'Reemplaza tus datos. Tocá de nuevo');
   $('#c-csv').addEventListener('click', () => LD.descargar('FQ-049-cuadro-49-1.csv', LD.informe.csv($('#cuadro-49-1')) + '\r\n' + LD.informe.csv($('#cuadro-r')).slice(1), 'text/csv;charset=utf-8'));
   LD.confirmar($('#c-borrar'), () => { [...IDS, 'fm', 'fn', 'marca', 'fdil', 'mnacl', 'vcub', 'rm', 'rb', 'rc', 'rt', 'rs', 'rd'].forEach(id => poner(id, '')); $('#c-fb').textContent = 'Cuadros vacíos.'; });
 

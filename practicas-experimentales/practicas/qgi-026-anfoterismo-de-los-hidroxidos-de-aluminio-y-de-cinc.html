@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -471,7 +481,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -530,28 +540,24 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="37.3, 37.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos de ensayo y gradilla, goteros, papel indicador.</p>
-  <p><b>Reactivos.</b> Soluciones 0,1 M de sulfato de aluminio, sulfato de cinc y sulfato de magnesio; NaOH 1 M; HCl 1 M; amoníaco 2 M; mezcla problema de Al<sup>3+</sup> y Mg<sup>2+</sup>.</p>
+  <p><b>Materiales.</b> Tubos de ensayo (al menos 11, de unos 15 mL) y gradilla, goteros, papel indicador, pipeta graduada con propipeta o probeta chica, varilla, centrífuga con sus tubos o embudo con papel de filtro, guantes y anteojos.</p>
+  <p><b>Reactivos.</b> Soluciones de sulfato de aluminio 0,05 M y de sulfato de cinc y sulfato de magnesio 0,1 M; NaOH 1 M; HCl 1 M; amoníaco 2 M; mezcla problema de Al<sup>3+</sup> y Mg<sup>2+</sup> (0,1 M en cada catión).</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> Una pipeta graduada con propipeta o una probeta chica para medir los 2 mL y los 3 mL, una varilla para agitar y, para el paso 5, una centrífuga con sus tubos o un embudo con papel de filtro. Son nueve tubos para las tres series y al menos dos más para la separación.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>La solución de sulfato de aluminio 0,1 M es 0,2 M en Al<sup>3+</sup>.</b> Cada fórmula de Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> aporta dos iones Al<sup>3+</sup>. Por eso el tubo de aluminio tiene el doble de catión que los otros dos y necesita más NaOH para precipitar por completo: 1,2 mL de NaOH 1 M contra 0,4 mL. Si se busca comparar los tres a igual concentración de catión, conviene prepararla 0,05 M.</p>
-  </div>
+  
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 37.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 37.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Sulfato de aluminio (Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> · <i>n</i> H<sub>2</sub>O)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd>
       <dt>Indicaciones de peligro</dt><dd>H318 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Sulfato de cinc y nitrato de cinc (ZnSO<sub>4</sub> · 7 H<sub>2</sub>O, Zn(NO<sub>3</sub>)<sub>2</sub> · 6 H<sub>2</sub>O)</h4><dl>
-      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09 GHS03"></span>GHS05, GHS07, GHS09 (y GHS03 el nitrato)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (sulfato); H272, H302, H315, H319, H410 (nitrato) (preliminar)</dd>
+    <article class="fds"><h4>Sulfato de cinc (ZnSO<sub>4</sub> · 7 H<sub>2</sub>O)</h4><dl>
+      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05, GHS07, GHS09</dd>
+      <dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Sulfato de magnesio heptahidratado (MgSO<sub>4</sub> · 7 H<sub>2</sub>O)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
@@ -565,14 +571,12 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd>
       <dt>Indicaciones de peligro</dt><dd>H290; H314 o H315/H319 según concentración (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Amoníaco (hidróxido de amonio, 25 % a 28 %) (NH<sub>3</sub>(aq))</h4><dl>
-      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H290, H314, H335, H400 (preliminar)</dd>
+    <article class="fds"><h4>Amoníaco (NH<sub>3</sub>(aq))</h4><dl>
+      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>2 M: GHS05 (corrosivo). Concentrado (25 % a 28 %, solo quien prepara la dilución): GHS05, GHS07, GHS09</dd>
+      <dt>Indicaciones de peligro</dt><dd>2 M: H315, H318. Concentrado: H290, H314, H335, H400 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs">
-    <p><b>Dos hojas que no coinciden con lo que se usa.</b> La del amoníaco corresponde a la solución concentrada (25 % a 28 %), que solo toca quien prepara la dilución; la 2 M tiene alrededor de 3,4 % y su clasificación hay que buscarla en la FDS de esa concentración. La del cinc incluye el nitrato, que no figura entre los reactivos de esta práctica.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -580,33 +584,27 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-37-1">
     <div class="fig371" id="fig371"></div>
-    <figcaption><b>Figura 37.1:</b> Anfoterismo de los hidróxidos de aluminio y de cinc frente al de magnesio.</figcaption>
+    <figcaption><b>Figura 37.1:</b> Anfoterismo de los hidróxidos de aluminio y de cinc frente al de magnesio. La figura agrega el HCl después del exceso de NaOH, y el hidróxido reaparece; en la serie B se agrega sobre el hidróxido, y lo disuelve. Sales: sulfatos.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>La figura no muestra la misma secuencia que el procedimiento.</b> En la figura, el HCl se agrega después del exceso de NaOH: neutraliza la base y el hidróxido <b>reprecipita</b>. En la serie B, el HCl se agrega sobre el hidróxido recién precipitado, y lo <b>disuelve</b>. Las dos cosas son ciertas. Si en la secuencia de la figura se sigue agregando HCl, el precipitado también termina por disolverse. Además, la figura parte de AlCl<sub>3</sub> y MgCl<sub>2</sub>, y la lista de reactivos, de los sulfatos; para estos ensayos el anión no cambia el resultado. Las dos secuencias se pueden hacer en <a href="#sim-series">el simulador</a>.</p>
-  </div>
+  
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 2 mL de cada solución en tres tubos (serie A), en otros tres (serie B) y en otros tres (serie C).</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Serie A.</b> Agregar NaOH gota a gota, agitando, hasta que aparezca precipitado; luego seguir agregando en exceso (hasta 3 mL). Registrar.<br><a class="ir no-print" href="#sim-series">Practicar las tres series en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Serie A.</b> Agregar NaOH gota a gota, agitando, hasta que aparezca precipitado; luego seguir agregando en exceso, sin pausas (hasta 3 mL; el tubo de cinc puede necesitar hasta unos 8 mL). Registrar.<br><a class="ir no-print" href="#sim-series">Practicar las tres series en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Serie B.</b> Precipitar los hidróxidos con unas gotas de NaOH y luego agregar HCl gota a gota hasta que se disuelvan.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Serie C.</b> Agregar amoníaco gota a gota y luego en exceso.</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div><b>Separación.</b> A 2 mL de la mezcla problema agregar NaOH en exceso, centrifugar o filtrar, y ensayar el líquido: acidificarlo con HCl y agregar amoníaco hasta que reaparezca el precipitado blanco de Al(OH)<sub>3</sub>.<br><a class="ir no-print" href="#sim-sep">Separar la mezcla en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div><b>Separación.</b> A 2 mL de la mezcla problema agregar NaOH en exceso, centrifugar o filtrar, y ensayar el líquido: acidificarlo con HCl hasta que quede transparente y ácido al papel indicador (primero reaparece un precipitado y después se disuelve), y recién entonces agregar amoníaco hasta que reaparezca el precipitado blanco de Al(OH)<sub>3</sub>.<br><a class="ir no-print" href="#sim-sep">Separar la mezcla en el laboratorio virtual →</a></div></li>
   </ol>
 
-  <div class="nota extra obs" id="obs-zn">
-    <p><b>Observación principal: con NaOH 1 M, el cinc se redisuelve con poco margen.</b> <span id="obs-zn-txt"></span> Si a los 3 mL queda sólido en el tubo de cinc, no significa que el hidróxido no sea anfótero. Conviene hacer la serie A sin pausas, usar NaOH recién preparado y, si hace falta, seguir agregando más allá de los 3 mL. La cuenta está en <a href="#calc-exceso">Cálculos</a>.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 5: qué se ve al acidificar.</b> El líquido alcalino no pasa directo a ácido. Primero el HCl hace reaparecer el Al(OH)<sub>3</sub> y, con más HCl, el precipitado se disuelve. Hay que seguir hasta que el líquido quede transparente y el papel indicador marque ácido; recién entonces se agrega el amoníaco. Si se agrega amoníaco antes, no se sabe cuál de los dos reactivos formó el precipitado. El paso tampoco da la concentración de la mezcla problema.</p>
-  </div>
+  <div class="nota extra" id="obs-zn"><p><b>Por qué el cinc necesita más base.</b> <span id="obs-zn-txt"></span> Si queda sólido en el tubo de cinc, no significa que el hidróxido no sea anfótero. La cuenta está en <a href="#calc-exceso">Cálculos</a>.</p></div>
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="37.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El NaOH y el HCl 1 M son corrosivos e irritantes; el amoníaco 2 M es irritante: usarlo con ventilación. Usar guantes y anteojos. Residuos: las soluciones de cinc van al frasco de metales; el resto se neutraliza y se descarta con abundante agua (anexo A.3).</p>
+  <p class="lead">El NaOH y el HCl 1 M son corrosivos e irritantes; el amoníaco 2 M irrita la piel y puede causar lesiones oculares graves: usarlo con ventilación. Usar guantes y anteojos. Residuos: las soluciones de cinc van al frasco de metales; el resto se neutraliza y se descarta con abundante agua (anexo A.3).</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
@@ -638,15 +636,9 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
     <button class="btn ghost sm" type="button" id="c371-csv">Descargar CSV</button>
   </div>
   <p class="note no-print">“Traer” completa solo las celdas vacías.</p>
-  <div class="nota extra obs">
-    <p><b>Falta una fila: amoníaco, pocas gotas.</b> El cuadro pide solo el resultado con amoníaco en exceso. Con ese registro, el tubo de cinc aparece transparente, como si no hubiera pasado nada. Lo que lo distingue del aluminio es la secuencia: con pocas gotas precipita y con exceso se disuelve. Anotá las dos cosas en la celda, o usá el espacio siguiente.</p>
-  </div>
-  <div class="pregunta" data-informe="Amoníaco, pocas gotas (observación agregada)" data-orden="2">
-    <label for="nh3-pocas" style="font-weight:600">Amoníaco, pocas gotas: ¿qué se vio en cada tubo? <span class="tag">Complementario</span></label>
-    <textarea id="nh3-pocas" data-guardar placeholder="Al³⁺: … / Zn²⁺: … / Mg²⁺: …"></textarea>
-  </div>
-  <div class="pregunta" data-informe="Separación de la mezcla problema (paso 5)" data-orden="3" style="margin-top:14px">
-    <label for="sep-obs" style="font-weight:600">Separación de la mezcla problema: observaciones <span class="ref manual">Manual · 37.4, paso 5</span></label>
+  
+    <div class="pregunta" data-informe="Separación de la mezcla problema (paso 5)" data-orden="3" style="margin-top:14px">
+    <label for="sep-obs" style="font-weight:600">Separación de la mezcla problema: observaciones <span class="ref sec">Sección 37.4, paso 5</span></label>
     <textarea id="sep-obs" data-guardar placeholder="Con NaOH en exceso… / Líquido + HCl… / + amoníaco…"></textarea>
   </div>
 </section>
@@ -677,7 +669,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Cuánto NaOH hace falta para redisolver?</h3>
     <div class="calc-z">
-      <label class="campo">Tubo<select id="ce-m" data-guardar><option value="Zn">2 mL de sulfato de cinc 0,1 M</option><option value="Al">2 mL de sulfato de aluminio 0,1 M</option></select></label>
+      <label class="campo">Tubo<select id="ce-m" data-guardar><option value="Zn">2 mL de sulfato de cinc 0,1 M</option><option value="Al">2 mL de sulfato de aluminio 0,05 M</option></select></label>
       <label class="campo">Concentración del NaOH (mol/L)<input id="ce-c" data-guardar inputmode="decimal" value="1"></label>
       <label class="campo">Precipitado<select id="ce-v" data-guardar><option value="f">Recién formado</option><option value="v">Reposado</option></select></label>
     </div>
@@ -753,7 +745,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 37, pp. 159–162, y anexo A.3. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -761,7 +753,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -851,7 +843,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1294,8 +1286,8 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
 /* =========================================================
    QGI-026 · Anfoterismo de los hidróxidos de aluminio y de cinc
    (Tomo I, capítulo 37) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1311,9 +1303,9 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
 
   /* =======================================================
      Modelo de equilibrio (25 °C, concentraciones en lugar de actividades)
-     Kps: valores del manual (37.7). b1: primer complejo con OH-;
+     Kps: valores de la práctica (37.7). b1: primer complejo con OH-;
      b4: formación de [M(OH)4]; bN: formación de [Zn(NH3)4]2+ (de tabla).
-     Las tres últimas no figuran en el manual.
+     Las tres últimas no figuran en la práctica.
      ======================================================= */
   const KW = 1e-14, KB = 1.8e-5;
   const MET = {
@@ -1357,7 +1349,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
     for (let i = 0; i < 46; i++) { const p = (a + b) / 2; r = en(p); if (r.carga > 0) a = p; else b = p; }
     return r;
   }
-  const SALES = { Al: { V: 2, Al: .4, SO4: .6 }, Zn: { V: 2, Zn: .2, SO4: .2 }, Mg: { V: 2, Mg: .2, SO4: .2 } };   // 2 mL de sulfato 0,1 M
+  const SALES = { Al: { V: 2, Al: .2, SO4: .3 }, Zn: { V: 2, Zn: .2, SO4: .2 }, Mg: { V: 2, Mg: .2, SO4: .2 } };   // 2 mL, 0,1 M de cada catión
   const REAC = { NaOH: { q: 'Na', c: 1, n: 'NaOH 1 M' }, HCl: { q: 'Cl', c: 1, n: 'HCl 1 M' }, NH3: { q: 'N', c: 2, n: 'Amoníaco 2 M' } };
   const GOTA = .05;                                         // mL
   /** Volumen de NaOH que redisuelve todo el precipitado; null si no alcanza con vmax. */
@@ -1437,8 +1429,8 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
   const GOTERO = `<path class="vid" d="M43 50 H57 V104 L52 126 H48 L43 104 Z"/><path d="M44.5 84 H55.5 V104 L51 124 H49 L44.5 104 Z" fill="#9CD3CE"/><rect x="40" y="16" width="20" height="36" rx="9" fill="#C2452D" stroke="#7C2A1B" stroke-width="1.4"/>`;
   const PAPEL = `<rect x="16" y="66" width="34" height="58" rx="4" fill="#F3E3A2" stroke="#8A7A3A"/><rect x="60" y="20" width="13" height="104" fill="#F0D978" stroke="#8A7A3A"/><rect x="60" y="98" width="13" height="26" fill="#3F6FB0"/>${['#D8412F', '#E98B2A', '#EFD23C', '#6FB04A', '#2E8C6A', '#3F6FB0', '#5A3F94'].map((c, i) => `<rect x="21" y="${72 + i * 7}" width="24" height="5.4" fill="${c}"/>`).join('')}`;
   $('#galeria-materiales').innerHTML = [
-    ['Tubos de ensayo', LD.svg.pieza('tubo')], ['Gradilla', LD.svg.pieza('gradilla')], ['Goteros', mini(GOTERO)], ['Papel indicador', mini(PAPEL)],
-    ['Sulfato de aluminio', frasco('Al₂(SO₄)₃', '0,1 M')], ['Sulfato de cinc', frasco('ZnSO₄', '0,1 M')], ['Sulfato de magnesio', frasco('MgSO₄', '0,1 M')],
+    ['Tubos de ensayo', LD.svg.pieza('tubo')], ['Gradilla', LD.svg.pieza('gradilla')], ['Goteros', mini(GOTERO)], ['Papel indicador', mini(PAPEL)], ['Pipeta graduada con propipeta', mini(`<path d="M46 34 H54 V118 L51 132 H49 L46 118 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="1.8"/><path d="M47 60 h5" stroke="#5F7F93"/><rect x="40" y="6" width="20" height="28" rx="8" fill="#2F64A3" stroke="#1C3F6B"/>`)], ['Varilla', mini(`<path d="M72 12 L30 128" stroke="#5F7F93" stroke-width="7" stroke-linecap="round"/><path d="M72 12 L30 128" stroke="#EAF3F8" stroke-width="3.6" stroke-linecap="round"/>`)], ['Centrífuga (o embudo con papel de filtro)', mini(`<path d="M12 70 H88 V122 Q88 130 80 130 H20 Q12 130 12 122 Z" fill="#C9D1D6" stroke="#4A5A63" stroke-width="2"/><path d="M14 70 Q50 34 86 70 Z" fill="#EAF3F8" stroke="#4A5A63" stroke-width="2"/><circle cx="32" cy="100" r="9" fill="#fff" stroke="#4A5A63"/><path d="M32 100 V93" stroke="#C2452D" stroke-width="2"/><rect x="54" y="92" width="24" height="14" fill="#1E6B57"/>`)],
+    ['Sulfato de aluminio', frasco('Al₂(SO₄)₃', '0,05 M')], ['Sulfato de cinc', frasco('ZnSO₄', '0,1 M')], ['Sulfato de magnesio', frasco('MgSO₄', '0,1 M')],
     ['Hidróxido de sodio', frasco('NaOH', '1 M', '#C2452D')], ['Ácido clorhídrico', frasco('HCl', '1 M', '#C2452D')], ['Amoníaco', frasco('NH₃', '2 M', '#C2452D')], ['Mezcla problema', frasco('Al³⁺, Mg²⁺', 'problema', '#6A4C9C')]
   ].map(([t, s]) => `<div>${s}${t}</div>`).join('');
 
@@ -1464,9 +1456,9 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
     const caja = (x, y, w, ls, o) => { o = o || {}; const lh = 15.5, h = ls.length * lh + 12; return `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${h}" rx="7" fill="${o.f || '#FFF1C9'}" stroke="${o.s || '#4A3B10'}" stroke-width="1.1"/>${ls.map((l, i) => `<text x="${x}" y="${y + 17.5 + i * lh}" text-anchor="middle" class="${o.b && i < o.b ? 'f-t' : 'f-n'}" ${o.b && i < o.b ? 'style="font-size:15px"' : ''}>${l}</text>`).join('')}`; };
     const fl = (x, y) => `<path d="M${x - 20} ${y - 4} h24 v-7 l17 11 l-17 11 v-7 h-24 z" fill="#1F6FD0"/>`;
     const F = [
-      ['Al³⁺', '(solución de', 'AlCl₃)', [0, 1, 0, 1], ['Al(OH)₃(s)', '(blanco gelatinoso)'], ['[Al(OH)₄]⁻(ac)', '(se redisuelve)'], ['Al(OH)₃(s)', '(reprecipita)'], ['Al(OH)₃:', 'anfótero', '(se disuelve en', 'exceso de NaOH', 'y reprecipita', 'con HCl).']],
+      ['Al³⁺', '(solución de', 'Al₂(SO₄)₃)', [0, 1, 0, 1], ['Al(OH)₃(s)', '(blanco gelatinoso)'], ['[Al(OH)₄]⁻(ac)', '(se redisuelve)'], ['Al(OH)₃(s)', '(reprecipita)'], ['Al(OH)₃:', 'anfótero', '(se disuelve en', 'exceso de NaOH', 'y reprecipita', 'con HCl).']],
       ['Zn²⁺', '(solución de', 'ZnSO₄)', [0, 1, 0, 1], ['Zn(OH)₂(s)', '(blanco gelatinoso)'], ['[Zn(OH)₄]²⁻(ac)', '(se redisuelve)'], ['Zn(OH)₂(s)', '(reprecipita)'], ['Zn(OH)₂:', 'anfótero', '(se disuelve en', 'exceso de NaOH', 'y reprecipita', 'con HCl).']],
-      ['Mg²⁺', '(solución de', 'MgCl₂)', [0, 1, 1, 0], ['Mg(OH)₂(s)', '(blanco)'], ['Mg(OH)₂(s)', '(no se disuelve)'], ['Mg²⁺(ac)', '(se disuelve)'], ['Mg(OH)₂:', 'no anfótero', '(no se disuelve', 'en exceso de NaOH;', 'sí se disuelve', 'con HCl).']]
+      ['Mg²⁺', '(solución de', 'MgSO₄)', [0, 1, 1, 0], ['Mg(OH)₂(s)', '(blanco)'], ['Mg(OH)₂(s)', '(no se disuelve)'], ['Mg²⁺(ac)', '(se disuelve)'], ['Mg(OH)₂:', 'no anfótero', '(no se disuelve', 'en exceso de NaOH;', 'sí se disuelve', 'con HCl).']]
     ];
     const xs = [138, 294, 454, 604];
     const filas = F.map((f, i) => {
@@ -1476,14 +1468,14 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
         + [1, 2, 3].map(j => caja(xs[j], y + 113, 128, f[3 + j])).join('') + caja(736, y + 6, 134, f[7], { b: 2, f: '#DCEBFA', s: '#4F86C6' });
     }).join('');
     const al = `<svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 4 L41 36 L3 36 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="31" r="2.4" fill="#E3261B"/></svg>`;
-    $('#fig371').innerHTML = `<div class="f-p"><svg viewBox="0 0 810 516" role="img" aria-label="Tres filas de tubos. El aluminio y el cinc precipitan con poco NaOH, se redisuelven en exceso y reprecipitan con HCl: son anfóteros. El magnesio precipita, no se disuelve en exceso de NaOH y sí con HCl: no es anfótero.">${filas}</svg></div>
+    $('#fig371').innerHTML = `<div class="f-p"><svg viewBox="0 0 810 516" role="img" aria-label="Tres filas de tubos. El aluminio y el cinc precipitan con poco NaOH, se redisuelven en exceso y reprecipitan con HCl agregado después del exceso: son anfóteros. El magnesio precipita, no se disuelve en exceso de NaOH y sí con HCl: no es anfótero.">${filas}</svg></div>
       <div class="f-av">${al}<span>NaOH corrosivo: anteojos y guantes.</span></div><div class="f-av">${al}<span>Agregar el reactivo gota a gota, agitando.</span></div>`;
   })();
 
   /* ---------- Seguridad ---------- */
   $('#seg-cards').innerHTML = [
     ['Guantes y anteojos', 'el NaOH y el HCl 1 M son corrosivos e irritantes', `<svg viewBox="0 0 120 80">${ANTEOJOS}</svg>`],
-    ['Amoníaco 2 M', 'irritante: usarlo con ventilación', `<svg viewBox="0 0 120 80"><rect x="22" y="34" width="34" height="40" rx="5" fill="#CFE8F5" stroke="#4A5A63" stroke-width="2.4"/><rect x="30" y="24" width="18" height="10" fill="#EAF3F8" stroke="#4A5A63" stroke-width="2"/><text x="39" y="59" text-anchor="middle" class="svg-tb">NH₃</text><path d="M44 18 q8 -8 16 0 t16 0 t16 0 M58 34 q8 -8 16 0 t16 0" fill="none" stroke="#1E6B57" stroke-width="3" stroke-linecap="round"/></svg>`],
+    ['Amoníaco 2 M', 'puede dañar los ojos: anteojos y ventilación', `<svg viewBox="0 0 120 80"><rect x="22" y="34" width="34" height="40" rx="5" fill="#CFE8F5" stroke="#4A5A63" stroke-width="2.4"/><rect x="30" y="24" width="18" height="10" fill="#EAF3F8" stroke="#4A5A63" stroke-width="2"/><text x="39" y="59" text-anchor="middle" class="svg-tb">NH₃</text><path d="M44 18 q8 -8 16 0 t16 0 t16 0 M58 34 q8 -8 16 0 t16 0" fill="none" stroke="#1E6B57" stroke-width="3" stroke-linecap="round"/></svg>`],
     ['Soluciones de cinc', 'al frasco de metales', `<svg viewBox="0 0 120 80"><rect x="42" y="22" width="38" height="52" rx="6" fill="#E9EEF0" stroke="#4A5A63" stroke-width="2.4"/><rect x="48" y="9" width="26" height="13" rx="2" fill="#C9801B"/><rect x="45" y="38" width="32" height="20" fill="#fff" stroke="#4A5A63"/><text x="61" y="52" text-anchor="middle" class="svg-n">metales</text></svg>`],
     ['El resto', 'se neutraliza y se descarta con abundante agua', `<svg viewBox="0 0 120 80"><path d="M22 48 H98 L90 72 H30 Z" fill="#E6EEF8" stroke="#5F7F93" stroke-width="2.4"/><path d="M56 6 v14 q0 6 8 6 v18" fill="none" stroke="#5F7F93" stroke-width="6"/><path d="M64 44 v18" stroke="#5FB4DC" stroke-width="4" stroke-dasharray="5 3"/></svg>`]
   ].map(([t, d, s]) => `<div class="seg-card">${s}<b>${t}</b>${d}</div>`).join('');
@@ -1522,7 +1514,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
       <label class="campo" style="margin-top:12px"><span>pH de la solución: <b id="ph-v"></b></span><input type="range" id="ph-r" min="0" max="14" step="0.1" value="7"></label>
       <label class="chk"><input type="checkbox" id="ph-n"> Con amoníaco (1 mol/L en total, entre NH₃ y NH₄⁺)</label>
       <div class="tabla-wrap"><table class="mini" id="ph-t"></table></div>
-      <p class="modelo"><b>Modelo.</b> Cada curva es la concentración máxima del catión, sumadas todas sus formas disueltas, en equilibrio con su hidróxido a 25 °C. <i>K</i><sub>ps</sub>: los del manual (37.7). Para el cinc hay dos curvas: la punteada usa el <i>K</i><sub>ps</sub> del manual y corresponde al sólido reposado; la llena, al recién formado, que se supone 10 veces más soluble y por eso empieza a precipitar a pH 6,7 en lugar de 6,2. La tabla usa la llena. Constantes de formación de tabla, que no figuran en el manual: [Al(OH)<sub>4</sub>]<sup>−</sup>, 3 × 10<sup>33</sup>; [Zn(OH)<sub>4</sub>]<sup>2−</sup>, 1,3 × 10<sup>15</sup>, elegida para reproducir la redisolución del Zn(OH)<sub>2</sub> que da la recopilación de la IUPAC (<i>K</i> = 4 × 10<sup>−2</sup>); [Zn(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>, 2,8 × 10<sup>9</sup>. Para el cinc, las tablas difieren en más de cien veces, así que la rama derecha de sus curvas es solo orientativa. No se consideran otras especies intermedias (salvo Al(OH)<sup>2+</sup>) ni actividades.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada curva es la concentración máxima del catión, sumadas todas sus formas disueltas, en equilibrio con su hidróxido a 25 °C. <i>K</i><sub>ps</sub>: los de 37.7. Para el cinc hay dos curvas: la punteada usa el <i>K</i><sub>ps</sub> de 37.7 y corresponde al sólido reposado; la llena, al recién formado, que se supone 10 veces más soluble y por eso empieza a precipitar a pH 6,7 en lugar de 6,2. La tabla usa la llena. Constantes de formación de tabla: [Al(OH)<sub>4</sub>]<sup>−</sup>, 3 × 10<sup>33</sup>; [Zn(OH)<sub>4</sub>]<sup>2−</sup>, 1,3 × 10<sup>15</sup>, elegida para reproducir la redisolución del Zn(OH)<sub>2</sub> que da la recopilación de la IUPAC (<i>K</i> = 4 × 10<sup>−2</sup>); [Zn(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>, 2,8 × 10<sup>9</sup>. Para el cinc, las tablas difieren en más de cien veces, así que la rama derecha de sus curvas es solo orientativa. No se consideran otras especies intermedias (salvo Al(OH)<sup>2+</sup>) ni actividades.</p>`;
     const W = 680, H = 360, ml = 66, mr = 58, mt = 16, mb = 46, Y0 = -7, Y1 = 1;
     const X = p => ml + p / 14 * (W - ml - mr), Y = v => mt + (Y1 - v) / (Y1 - Y0) * (H - mt - mb);
     const am = p => { const oh = KW / Math.pow(10, -p); return $('#ph-n').checked ? 1 / (1 + KB / oh) : 0; };
@@ -1574,14 +1566,14 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
     const D = LD.obtener('series', null) || { T: { A: NUEVA(), B: NUEVA(), C: NUEVA() }, serie: 'A', sel: 'todos', bit: [], obs: {} };
     let ocupado = false;
     const guardar = () => LD.poner('series', D);
-    const GUIA = { A: 'Serie A: NaOH gota a gota hasta que aparezca precipitado; después, en exceso, hasta 3 mL.', B: 'Serie B: unas gotas de NaOH para precipitar; después, HCl gota a gota hasta que se disuelva.', C: 'Serie C: amoníaco gota a gota; después, en exceso.' };
-    raiz.innerHTML = `<h3>1 · Las tres series de tubos <span class="ref manual">Pasos 1 a 4</span></h3>
+    const GUIA = { A: 'Serie A: NaOH gota a gota hasta que aparezca precipitado; después, en exceso y sin pausas, hasta 3 mL (el cinc puede necesitar más).', B: 'Serie B: unas gotas de NaOH para precipitar; después, HCl gota a gota hasta que se disuelva.', C: 'Serie C: amoníaco gota a gota; después, en exceso.' };
+    raiz.innerHTML = `<h3>1 · Las tres series de tubos <span class="ref sec">Pasos 1 a 4</span></h3>
       <div class="seg" id="se-s" role="group" aria-label="Serie">${['A', 'B', 'C'].map(s => `<button type="button" data-s="${s}">Serie ${s}</button>`).join('')}</div>
       <p class="note" id="se-g" style="margin-top:8px"></p>
       <div class="sim-grid">
         <div class="pila"><div class="escena" id="se-e"></div>
           <div class="tabla-wrap" style="margin:0"><table class="mini" id="se-t"></table></div>
-          <div class="explain" id="se-m" aria-live="polite">Cada tubo tiene 2 mL de solución 0,1 M. Elegí el reactivo y agitá después de cada agregado.</div></div>
+          <div class="explain" id="se-m" aria-live="polite">Cada tubo tiene 2 mL de solución, 0,1 M en el catión. Elegí el reactivo y agitá después de cada agregado.</div></div>
         <div class="pila">
           <div class="grupo"><p>¿A qué tubo?</p><div class="seg" id="se-q" role="group" aria-label="Tubo">${[['todos', 'Los tres'], ['Al', 'Al³⁺'], ['Zn', 'Zn²⁺'], ['Mg', 'Mg²⁺']].map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div></div>
           <div class="grupo"><p>Agregar</p><div class="reac">${filaReac}</div></div>
@@ -1590,7 +1582,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
         </div></div>
       <h4>Registro</h4>
       <div data-informe="Registro de las tres series (laboratorio virtual)" data-orden="11"><div class="bitacora"><table><thead><tr><th>Serie</th><th>Tubo</th><th>Agregado en total</th><th>Lo que se ve</th></tr></thead><tbody id="se-b"></tbody></table></div></div>
-      <p class="modelo"><b>Modelo.</b> Después de cada agregado se calcula el equilibrio a 25 °C con los balances de masa y de cargas, los <i>K</i><sub>ps</sub> del manual, la <i>K</i><sub>b</sub> del amoníaco (1,8 × 10<sup>−5</sup>) y las constantes de formación que se indican en el <a href="#sim-ph">gráfico del fundamento</a>. Los precipitados se forman en el acto y se disuelven al agitar. <b>Supuestos que no son del manual:</b> gotas de 0,05 mL; el Zn(OH)<sub>2</sub> recién formado es 10 veces más soluble que el reposado, al que se le asigna el <i>K</i><sub>ps</sub> del manual; el Al(OH)<sub>3</sub> reposado es 10 veces menos soluble que el recién formado; se ve turbidez desde 0,5 mmol/L de sólido. El papel indicador redondea a una unidad de pH. No se consideran actividades, el dióxido de carbono del aire ni la evaporación del amoníaco.</p>`;
+      <p class="modelo"><b>Modelo.</b> Después de cada agregado se calcula el equilibrio a 25 °C con los balances de masa y de cargas, los <i>K</i><sub>ps</sub> de la práctica, la <i>K</i><sub>b</sub> del amoníaco (1,8 × 10<sup>−5</sup>) y las constantes de formación que se indican en el <a href="#sim-ph">gráfico del fundamento</a>. Los precipitados se forman en el acto y se disuelven al agitar. <b>Supuestos:</b> gotas de 0,05 mL; el Zn(OH)<sub>2</sub> recién formado es 10 veces más soluble que el reposado, al que se le asigna el <i>K</i><sub>ps</sub> de la práctica; el Al(OH)<sub>3</sub> reposado es 10 veces menos soluble que el recién formado; se ve turbidez desde 0,5 mmol/L de sólido. El papel indicador redondea a una unidad de pH. No se consideran actividades, el dióxido de carbono del aire ni la evaporación del amoníaco.</p>`;
     const msg = (t, mal) => { const m = $('#se-m'); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
     const cuales = () => D.sel === 'todos' ? IONES : [D.sel];
     function pinta() {
@@ -1615,7 +1607,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
       if (solo('NaOH') && v.NaOH >= 1 - 1e-9) pon('exc', hay ? `${estado(t) === 'turbio' ? 'Casi todo disuelto: ' + a : may(a) + (k === 'Mg' ? ': no se disuelve' : ': todavía queda')} con ${num(v.NaOH, 2)} mL.` : `Se disolvió; líquido transparente con ${num(v.NaOH, 2)} mL.`);
       if (v.HCl && !v.NH3 && v.NaOH && v.NaOH <= 1) pon('hcl', hay ? `Todavía queda precipitado con ${gotasTxt(v.HCl)} de HCl.` : `Se disolvió; líquido transparente con ${gotasTxt(v.HCl)} de HCl.`);
       if (solo('NH3') && v.NH3 && v.NH3 <= .5 + 1e-9) pon('nhp', `${may(a)} con ${gotasTxt(v.NH3)}`);
-      if (solo('NH3') && v.NH3 >= 1 - 1e-9) pon('nh3', (hay ? `${may(a)} con ${num(v.NH3, 2)} mL${k === 'Zn' ? ': falta disolver' : ': no se disuelve'}.` : `Líquido transparente con ${num(v.NH3, 2)} mL.`) + (D.obs['nhp' + k] ? ` (Pocas gotas: ${D.obs['nhp' + k].toLowerCase()}.)` : ''));
+      if (solo('NH3') && v.NH3 >= 1 - 1e-9) pon('nh3', (hay ? `${may(a)} con ${num(v.NH3, 2)} mL${k === 'Zn' ? ': falta disolver' : ': no se disuelve'}.` : `Líquido transparente con ${num(v.NH3, 2)} mL.`));
       D.bit.push([D.serie, ION[k], volTxt(t), a]); if (D.bit.length > 150) D.bit.shift();
     }
     function comentario(k, t) {
@@ -1672,7 +1664,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
     const nuevo = inc => { const ks = inc ? INC[Math.floor(Math.random() * INC.length)] : ['Al', 'Mg']; return { inc: !!inc, ks, A: Object.assign(nuevoTubo(mezcla(ks)), { inc: !!inc }), B: null, sel: 'A', cent: false, bit: [], fin: '' }; };
     let E = LD.obtener('sep', null) || nuevo(false), ocupado = false;
     const guardar = () => LD.poner('sep', E);
-    raiz.innerHTML = `<h3>2 · Separar la mezcla problema <span class="ref manual">Paso 5</span></h3>
+    raiz.innerHTML = `<h3>2 · Separar la mezcla problema <span class="ref sec">Paso 5</span></h3>
       <div class="seg" id="sp-m" role="group" aria-label="Muestra"><button type="button" data-i="0">Mezcla de Al³⁺ y Mg²⁺</button><button type="button" data-i="1">Muestra incógnita</button></div>
       <p class="note" id="sp-g" style="margin-top:8px"></p>
       <div class="sim-grid">
@@ -1687,7 +1679,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
         </div></div>
       <h4>Registro</h4>
       <div data-informe="Registro de la separación (laboratorio virtual)" data-orden="12"><div class="bitacora"><table><thead><tr><th>N.º</th><th>Tubo</th><th>Acción</th><th>Lo que se ve</th></tr></thead><tbody id="sp-b"></tbody></table></div></div>
-      <p class="modelo"><b>Modelo.</b> El mismo del simulador anterior, siempre con precipitado recién formado. El manual no da la concentración de la mezcla problema: se supone 0,1 M en cada catión. Al pasar el líquido, 0,1 mL queda con el sólido. La muestra incógnita puede tener Al³⁺, Zn²⁺, Mg²⁺ o una mezcla de Mg²⁺ con uno de los otros dos.</p>`;
+      <p class="modelo"><b>Modelo.</b> El mismo del simulador anterior, siempre con precipitado recién formado. La mezcla problema es 0,1 M en cada catión. Al pasar el líquido, 0,1 mL queda con el sólido. La muestra incógnita puede tener Al³⁺, Zn²⁺, Mg²⁺ o una mezcla de Mg²⁺ con uno de los otros dos.</p>`;
     $('#sp-c').innerHTML = `<p id="sp-cp"></p><div class="campos2"><label class="campo">En el líquido alcalino<select id="sp-l"><option value="">Elegir…</option><option value="Al">Al³⁺</option><option value="Zn">Zn²⁺</option><option value="no">Ninguno</option></select></label><label class="campo">En el sólido<select id="sp-s"><option value="">Elegir…</option><option value="Mg">Mg²⁺</option><option value="no">Ninguno</option></select></label></div><button class="btn sm" type="button" id="sp-ok" style="margin-top:8px">Comprobar</button>`;
     const msg = (t, mal) => { const m = $('#sp-t'); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
     const T = () => E[E.sel], nom = k => k === 'A' ? '1' : '2';
@@ -1773,14 +1765,13 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
   /* =======================================================
      Cuadro 37.1
      ======================================================= */
-  const FILAS = [['pocas', 'NaOH, pocas gotas'], ['exc', 'NaOH en exceso'], ['hcl', 'HCl sobre el hidróxido'], ['nh3', 'NH<sub>3</sub> en exceso']];
+  const FILAS = [['pocas', 'NaOH, pocas gotas'], ['exc', 'NaOH en exceso'], ['hcl', 'HCl sobre el hidróxido'], ['nhp', 'NH<sub>3</sub>, pocas gotas'], ['nh3', 'NH<sub>3</sub> en exceso']];
   $('#cuadro-37-1 tbody').innerHTML = FILAS.map(([f, n]) => `<tr><th scope="row">${n}</th>${IONES.map(k => `<td><textarea id="c-${f}-${k}" data-guardar rows="4" aria-label="${n.replace(/<[^>]+>/g, '')}, ${ION[k]}"></textarea></td>`).join('')}</tr>`).join('');
   LD.vincular($('#cuadro-37-1'));
   $('#c371-traer').addEventListener('click', e => {
     let n = 0; const b = e.target, t = b.dataset.t || (b.dataset.t = b.textContent), O = SER.D.obs;
     const poner = (el, v) => { if (!v || el.value.trim()) return; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); n++; };
     FILAS.forEach(([f]) => IONES.forEach(k => poner($(`#c-${f}-${k}`), O[f + k])));
-    poner($('#nh3-pocas'), IONES.filter(k => O['nhp' + k]).map(k => `${ION[k]}: ${O['nhp' + k].toLowerCase()}`).join('. '));
     b.textContent = n ? `Listo: ${n} ${n === 1 ? 'dato' : 'datos'}` : 'No había nada nuevo para traer'; setTimeout(() => { b.textContent = t; }, 2400);
   });
   $('#c371-csv').addEventListener('click', () => {
@@ -1794,7 +1785,7 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
     if (!(c > 0)) { ro.innerHTML = ''; el.textContent = 'Escribí una concentración mayor que cero.'; return; }
     const oh = Math.pow(m.Kps / c, 1 / m.z), pH = 14 + Math.log10(oh), e = Math.floor(Math.log10(oh)), sup = s => String(s).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
     ro.innerHTML = `<div class="readout"><b>${num(oh / Math.pow(10, e), 1)} × 10${sup(e)} M</b><span>[OH⁻] = ${m.z === 3 ? '∛' : '√'}(Kps / c)</span></div><div class="readout"><b>pH ${num(pH, 1)}</b><span>comienza a precipitar</span></div>`;
-    el.innerHTML = k === 'Al' ? 'Recordá que la solución de Al₂(SO₄)₃ 0,1 M tiene 0,2 M de Al³⁺: con ese valor el pH de comienzo es 3,3, casi igual. Diluir diez veces lo sube solo 0,3 unidades.' : 'Diluir diez veces sube el pH de comienzo 0,5 unidades.' + (k === 'Mg' ? ' Con amoníaco también se supera este pH, y por eso el Mg(OH)₂ precipita en la serie C.' : ' El Zn(OH)₂ recién formado es más soluble que el cristalizado y puede empezar a pH algo mayor.');
+    el.innerHTML = k === 'Al' ? 'Recordá que la solución de Al₂(SO₄)₃ 0,05 M tiene 0,1 M de Al³⁺. Diluir diez veces lo sube solo 0,3 unidades.' : 'Diluir diez veces sube el pH de comienzo 0,5 unidades.' + (k === 'Mg' ? ' Con amoníaco también se supera este pH, y por eso el Mg(OH)₂ precipita en la serie C.' : ' El Zn(OH)₂ recién formado es más soluble que el cristalizado y puede empezar a pH algo mayor.');
   }
   ['cp-m', 'cp-c'].forEach(i => $('#' + i).addEventListener('input', comienzo)); comienzo();
 
@@ -1805,12 +1796,12 @@ table.reg td textarea{width:100%;min-width:170px;border:1px solid var(--rule);bo
     const n = SALES[k][k], vp = n * MET[k].z / c, ve = n * 4 / c, vr = volRedisuelve(k, c, v, 60);
     ro.innerHTML = `<div class="readout"><b>${num(vp, 2)} mL</b><span>para precipitar todo el ${ION[k]}</span></div><div class="readout"><b>${num(ve, 2)} mL</b><span>mínimo estequiométrico para formar ${k === 'Al' ? '[Al(OH)₄]⁻' : '[Zn(OH)₄]²⁻'}</span></div><div class="readout mod"><b>${vr ? num(vr, 1) + ' mL' : 'más de 60 mL'}</b><span>para redisolver todo, según el modelo</span></div>`;
     const ok = vr && vr <= 3; el.classList.toggle('mal', !ok);
-    el.innerHTML = ok ? `Los 3 mL del paso 2 alcanzan${vr > 2 ? ', pero con poco margen' : ''}.` : 'Los 3 mL del paso 2 no alcanzan: quedaría sólido aunque el hidróxido sea anfótero.' + (c < 1 ? ' Con una base más diluida cuesta mucho más mantener el exceso de OH⁻.' : '');
+    el.innerHTML = ok ? `Los 3 mL del paso 2 alcanzan${vr > 2 ? ', pero con poco margen' : ''}.` : 'Con 3 mL no alcanza: quedaría sólido aunque el hidróxido sea anfótero, y hay que seguir agregando.' + (c < 1 ? ' Con una base más diluida cuesta mucho más mantener el exceso de OH⁻.' : '');
   }
   ['ce-m', 'ce-c', 'ce-v'].forEach(i => $('#' + i).addEventListener('input', exceso)); exceso();
   (function obs() {
     const zf = volRedisuelve('Zn', 1), zv = volRedisuelve('Zn', 1, true), al = volRedisuelve('Al', 1);
-    $('#obs-zn-txt').innerHTML = `El paso 2 pone un tope de 3 mL. Para formar [Zn(OH)<sub>4</sub>]<sup>2−</sup> se consumen 0,8 mL, pero la redisolución es un equilibrio y necesita que sobre OH<sup>−</sup>. Según el modelo de esta práctica, con el precipitado recién formado hacen falta unos ${num(zf, 1)} mL, y con el precipitado reposado, unos ${num(zv, 0)} mL. El aluminio se redisuelve antes, con unos ${num(al, 1)} mL. Son estimaciones: las constantes de tabla del complejo de cinc difieren mucho entre sí.`;
+    $('#obs-zn-txt').innerHTML = `Para formar [Zn(OH)<sub>4</sub>]<sup>2−</sup> se consumen 0,8 mL, pero la redisolución es un equilibrio y necesita que sobre OH<sup>−</sup>. Según el modelo de esta práctica, con el precipitado recién formado hacen falta unos ${num(zf, 1)} mL, y con el precipitado reposado, unos ${num(zv, 0)} mL. El aluminio se redisuelve antes, con unos ${num(al, 1)} mL. Son estimaciones: las constantes de tabla del complejo de cinc difieren mucho entre sí.`;
   })();
 
   /* =======================================================

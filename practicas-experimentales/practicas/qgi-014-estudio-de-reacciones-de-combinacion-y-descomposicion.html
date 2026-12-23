@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -496,7 +506,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -555,7 +565,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         <div class="explain" id="ea-msg" aria-live="polite"></div>
       </div>
     </div>
-    <p class="note"><b>Modelo.</b> Esquema del avance de la reacción, por mol de H<sub>2</sub>O<sub>2</sub>. La energía de activación sin catalizador (75 kJ mol<sup>−1</sup>) y el calor liberado (98 kJ mol<sup>−1</sup>) son valores de bibliografía (<a href="https://chem.libretexts.org/Courses/BethuneCookman_University/B-CU%3A_CH-345_Quantitative_Analysis/CH345_Labs/Demonstrations_and_Techniques/Lecture_Demonstrations/Additional_Demos/The_Catalytic_Decomposition_of_Hydrogen_Peroxide">LibreTexts</a>). La altura de la curva con MnO<sub>2</sub> es ilustrativa: depende del polvo que se use. Ninguno de estos valores <b>es del manual</b>.</p>
+    <p class="note"><b>Modelo.</b> Esquema del avance de la reacción, por mol de H<sub>2</sub>O<sub>2</sub>. La energía de activación sin catalizador (75 kJ mol<sup>−1</sup>) y el calor liberado (98 kJ mol<sup>−1</sup>) son valores de bibliografía (<a href="https://chem.libretexts.org/Courses/BethuneCookman_University/B-CU%3A_CH-345_Quantitative_Analysis/CH345_Labs/Demonstrations_and_Techniques/Lecture_Demonstrations/Additional_Demos/The_Catalytic_Decomposition_of_Hydrogen_Peroxide">LibreTexts</a>). La altura de la curva con MnO<sub>2</sub> es ilustrativa: depende del polvo que se use. <b>Son valores del modelo.</b></p>
   </div>
 
   <p><b>Combinación de cinc y yodo.</b> El cinc y el yodo reaccionan para dar yoduro de cinc:</p>
@@ -574,7 +584,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         <div class="explain" id="hist-msg" aria-live="polite"></div>
       </div>
     </div>
-    <p class="note">Las dos reacciones son la misma, en sentidos opuestos: 2 Hg + O<sub>2</sub> ⟶ 2 HgO cerca del punto de ebullición del mercurio, y 2 HgO ⟶ 2 Hg + O<sub>2</sub> a mayor temperatura. Los números de Lavoisier son los de su <i>Tratado elemental de química</i> (1789); <b>no son del manual</b>. El dibujo es esquemático. El óxido y el vapor de mercurio son muy tóxicos: esta experiencia no se hace en el aula.</p>
+    <p class="note">Las dos reacciones son la misma, en sentidos opuestos: 2 Hg + O<sub>2</sub> ⟶ 2 HgO cerca del punto de ebullición del mercurio, y 2 HgO ⟶ 2 Hg + O<sub>2</sub> a mayor temperatura. Los números de Lavoisier son los de su <i>Tratado elemental de química</i> (1789). El dibujo es esquemático. El óxido y el vapor de mercurio son muy tóxicos: esta experiencia no se hace en el aula.</p>
   </div>
 </section>
 
@@ -595,26 +605,20 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="25.3, 25.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 25</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos de ensayo, gradilla, pinza de madera, espátula, astillas de madera, mechero o encendedor, vidrio de reloj, vaso de precipitados de 50 mL, gotero, balanza y embudo con papel de filtro.</p>
+  <p><b>Materiales.</b> Tubos de ensayo, gradilla, pinza de madera, espátula, astillas de madera, mechero o encendedor, vidrio de reloj, vaso de precipitados de 50 mL, gotero, balanza de 0,001 g, dos embudos con papel de filtro, probeta de 10 mL, mortero, recipientes para los filtrados, estufa, desecador, guantes y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Peróxido de hidrógeno de 3 % a 6 % (agua oxigenada de 10 o 20 volúmenes), dióxido de manganeso, cinc en polvo, yodo y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Faltan materiales que los pasos usan.</b> Con qué medir los 5 mL de agua oxigenada y de agua (probeta de 10 mL o pipeta con propipeta), un mortero para el yodo “finamente molido”, un segundo embudo con papel para la parte 2, un recipiente para los filtrados y con qué secar el sólido (estufa). Los guantes y los anteojos que pide 25.5 tampoco están en la lista.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>¿Qué balanza?</b> La lista no dice la apreciación y acá decide el resultado: 0,10 g de dióxido de manganeso pesados con una balanza de 0,01 g ya tienen un 10 % de incertidumbre. Para la recuperación del catalizador hace falta una de 0,001 g (ver <a href="#calc-cat">Cálculos</a>).</p>
-  </div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 25.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 25.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Peróxido de hidrógeno (3 % a 6 %) (H<sub>2</sub>O<sub>2</sub>)</h4>
       <dl>
-        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd>
-        <dt>Indicaciones de peligro</dt><dd>H302, H318 a partir de 5 %; H319 por debajo (preliminar)</dd>
+        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación) a partir de 5 %</dd>
+        <dt>Indicaciones de peligro</dt><dd>H319 entre 5 % y 8 %; por debajo de 5 %, sin clasificación (preliminar)</dd>
         <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
       </dl>
     </article>
@@ -651,9 +655,6 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       </dl>
     </article>
   </div>
-  <div class="nota extra obs">
-    <p><b>Límites del agua oxigenada.</b> En la clasificación armonizada de la Unión Europea, H318 (lesiones oculares graves) corresponde desde 8 %, y entre 5 % y 8 % va H319 (irritación ocular grave) (<a href="https://poisoncentres.echa.europa.eu/documents/10162/5669c776-9f10-a6d9-8c2a-d7662c00e6de">documento de la ECHA</a>). Con ese criterio, la de 6 % lleva H319 y GHS07, no GHS05, y la de 3 % queda por debajo del límite. Lo mismo vale para la ficha repetida en el capítulo 35. Los anteojos se usan igual.</p>
-  </div>
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -664,53 +665,43 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <figcaption><b>Figura 25.1:</b> Descomposición del agua oxigenada catalizada por dióxido de manganeso y combinación del cinc con el yodo.</figcaption>
   </figure>
   <div class="nota extra">
-    <p><b>Figura redibujada.</b> Reproduce la del manual. En el vaso, el cinc y el yodo se ven uno al lado del otro para poder reconocerlos; el paso 7 pide mezclarlos antes de agregar el agua.</p>
+    <p><b>Sobre la figura.</b> En el vaso, el cinc y el yodo se ven uno al lado del otro para poder reconocerlos; el paso 7 pide mezclarlos antes de agregar el agua.</p>
   </div>
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
 
   <h3 class="parte"><span class="num">Parte 1</span>Descomposición</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Observar y registrar las características organolépticas del agua oxigenada y del dióxido de manganeso.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar 5 mL de agua oxigenada en un tubo de ensayo. Acercar a la boca del tubo una astilla en punto de ignición y observar.<br><a class="ir no-print" href="#sim-desc">Hacer la parte 1 en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Observar y registrar el aspecto (estado, color y forma) del agua oxigenada y del dióxido de manganeso, sin oler ni probar.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar 5 mL de agua oxigenada en un tubo de ensayo. Introducir en el tubo, sin tocar el líquido, una astilla en punto de ignición y observar: es el control.<br><a class="ir no-print" href="#sim-desc">Hacer la parte 1 en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Pesar una punta de espátula de dióxido de manganeso (unos 0,10 g) y agregarla al tubo. Observar.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Introducir en el tubo, sin tocar el líquido, una astilla en punto de ignición. Repetir la operación varias veces y observar.</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Cuando cese el burbujeo, filtrar el contenido. Secar el sólido retenido, pesarlo y compararlo con el reactivo inicial.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Secar el papel de filtro en estufa, enfriarlo en desecador y pesarlo. Cuando cese el burbujeo, filtrar el contenido y arrastrar con agua lo que quede en el tubo. Secar el papel con el sólido a 105 °C hasta masa constante (dos pesadas que difieran en 0,002 g o menos), enfriar en desecador, pesar, restar la masa del papel y comparar con el reactivo inicial.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Observación principal: así como está, el paso 5 no permite comprobar que el catalizador se recupera.</b> No dice que haya que pesar el papel de filtro, y despegar 0,10 g de polvo fino de un papel deja una buena parte pegada. Si se pesa el papel junto con el sólido, hay que conocer la masa del papel <i>seco</i>: un papel de 1 g tal como sale de la caja puede tener unos 0,05 g de humedad, que se van en el secado, y entonces parece que falta la mitad del catalizador. Sugerencia: “Secar el papel de filtro en estufa y pesarlo antes de filtrar. Secar el papel con el sólido a 105 °C hasta masa constante, enfriar en desecador, pesar y restar la masa del papel”, con balanza de 0,001 g. Podés comprobar la diferencia en el <a href="#sim-desc">simulador</a>.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>El control y el ensayo no se hacen igual.</b> Sin catalizador la astilla se acerca <i>a la boca</i> del tubo (paso 2); con catalizador se la introduce <i>en el tubo</i> (paso 4). Para que la única diferencia sea el dióxido de manganeso, conviene introducirla en los dos casos, sin tocar el líquido.</p>
-  </div>
+  <div class="nota extra"><p><b>Probá la diferencia.</b> En el <a href="#sim-desc">simulador</a> podés comparar el papel seco, el papel como sale de la caja y el sólido despegado.</p></div>
 
   <h3 class="parte"><span class="num">Parte 2</span>Combinación (bajo campana)</h3>
   <ol class="pasos" start="6">
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Observar y registrar las características organolépticas del cinc y del yodo.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Observar y registrar el aspecto del cinc y del yodo, sin oler ni probar.</div></li>
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>En un vaso de precipitados seco, mezclar con la espátula 0,25 g de cinc en polvo y 0,75 g de yodo finamente molido.<br><a class="ir no-print" href="#sim-comb">Hacer la parte 2 en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Bajo campana, agregar 3 o 4 gotas de agua con el gotero y alejarse un paso. Observar todos los cambios: temperatura, vapores y color.</div></li>
-    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Cuando la reacción termine, agregar 5 mL de agua, agitar y filtrar el cinc en exceso. Observar el color de la solución y compararlo con el de los reactivos.</div></li>
+    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Cuando la reacción termine, esperar a que el vaso se enfríe, agregar 5 mL de agua, agitar hasta que el líquido quede incoloro y filtrar el cinc en exceso. Observar el color de la solución y compararlo con el de los reactivos.</div></li>
   </ol>
-  <div class="nota aviso"><p><b>Moler el yodo solo, nunca junto con el cinc</b> <span class="tag">Complementario</span></p><p>El paso 7 mezcla los dos sólidos con la espátula, no en el mortero. Molerlos juntos, o en un mortero húmedo, puede iniciar la reacción en la mano. Y antes de agregar los 5 mL del paso 9 hay que esperar a que el vaso se enfríe.</p></div>
-  <div class="nota extra obs">
-    <p><b>¿Qué color se espera en el paso 9?</b> El manual no lo dice. El yoduro de cinc disuelto es incoloro, y ese es el dato interesante: de un polvo gris y cristales casi negros sale una solución sin color. Si queda amarilla o parda, todavía hay yodo sin reaccionar, disuelto en el yoduro como I<sub>3</sub><sup>−</sup>: hay que seguir agitando con el cinc en exceso antes de filtrar.</p>
-  </div>
+  <div class="nota aviso"><p><b>Moler el yodo solo, nunca junto con el cinc</b> <span class="tag">Complementario</span></p><p>El paso 7 mezcla los dos sólidos con la espátula, no en el mortero. Molerlos juntos, o en un mortero húmedo, puede iniciar la reacción en la mano.</p></div>
+  <div class="nota extra"><p><b>Una solución sin color.</b> De un polvo gris y cristales casi negros sale una solución incolora: el producto no se parece a los reactivos.</p></div>
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="25.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 25</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El agua oxigenada de 20 volúmenes provoca lesiones oculares: usar anteojos de seguridad. La descomposición es rápida y puede formar espuma: usar un tubo grande y no taparlo nunca. El yodo es nocivo por inhalación y por contacto, y mancha la piel. Sus vapores son irritantes, por lo que la parte 2 se hace solo bajo campana, con guantes, y sin acercar la cara al vaso. El cinc en polvo debe estar estabilizado y lejos de llamas.</p>
-  <p><b>Residuos:</b> el dióxido de manganeso recuperado se guarda para reutilizarlo. La solución de yoduro de cinc y los restos de yodo se recogen en un frasco rotulado de metales pesados y halógenos (anexo A.3). Las manchas de yodo se quitan con una solución de tiosulfato de sodio.</p>
+  <p>El agua oxigenada de 20 volúmenes provoca irritación ocular grave: usar anteojos de seguridad. La descomposición es rápida y puede formar espuma: usar un tubo grande y no taparlo nunca. El yodo es nocivo por inhalación y por contacto, y mancha la piel. Sus vapores son irritantes, por lo que la parte 2 se hace solo bajo campana, con guantes, y sin acercar la cara al vaso. El cinc en polvo debe estar estabilizado y lejos de llamas.</p>
+  <p><b>Residuos:</b> el dióxido de manganeso recuperado se guarda para reutilizarlo. La solución de yoduro de cinc y los restos de yodo se decoloran con tiosulfato de sodio y se recogen en el frasco de metales pesados (anexo A.3). Las manchas de yodo se quitan con una solución de tiosulfato de sodio.</p>
   <figure>
     <div class="residuos" id="residuos"></div>
     <figcaption><span class="tag">Complementario</span> Destino de cada resto según el párrafo anterior.</figcaption>
   </figure>
   <div class="nota extra">
     <p><b>¿Por qué no taparlo nunca?</b> Con 5 mL de agua oxigenada de 10 volúmenes se liberan unos 50 mL de oxígeno. En un tubo común quedan alrededor de 15 mL libres: tapado, la presión llegaría a más de cuatro veces la atmosférica. El tapón puede salir despedido o el tubo, estallar.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>El anexo A.3 no tiene la categoría “halógenos”.</b> El cuadro A.4 incluye “Metales pesados” (nombra al Zn), y A.3.3 indica reducir el yodo con bisulfito o tiosulfato hasta decoloración. Conviene escribir: “Decolorar los restos de yodo con tiosulfato y recoger la solución en el frasco de metales pesados”.</p>
   </div>
 </section>
 
@@ -726,7 +717,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <!-- ============ 8 · DATOS Y OBSERVACIONES ============ -->
 <section class="hoja" id="datos" data-titulo="Datos y observaciones" data-ref="25.6">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 25</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
-  <div data-informe="Cuadro 25.1: Observaciones organolépticas y evidencias" data-orden="1">
+  <div data-informe="Cuadro 25.1: Aspecto y evidencias" data-orden="1">
     <div class="tabla-wrap">
       <table class="reg" id="cuadro-25-1">
         <thead><tr><th></th><th>Reactivos (aspecto)</th><th>Productos (aspecto y evidencias)</th></tr></thead>
@@ -736,7 +727,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         </tbody>
       </table>
     </div>
-    <p class="cuadro-cap"><b>Cuadro 25.1:</b> Observaciones organolépticas y evidencias de reacción.</p>
+    <p class="cuadro-cap"><b>Cuadro 25.1:</b> Aspecto y evidencias de reacción.</p>
   </div>
   <div class="nota extra no-print"><p><b>Observación o interpretación.</b> “Se desprende un gas que reaviva la astilla” es una observación; “se formó oxígeno” es la interpretación. En el cuadro van las observaciones: color, estado, olor (sin acercar la cara), burbujas, temperatura, vapores.</p></div>
 
@@ -779,7 +770,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <p class="note" style="margin-top:10px">Condiciones normales: 0 °C y 1 atm (22,4 L mol<sup>−1</sup>). A la temperatura del laboratorio el mismo oxígeno, seco y a 1 atm, ocupa más: <i>V</i> = <i>V</i><sub>CN</sub> · <i>T</i>/273 K.</p>
   </div>
 
-  <p><b>Reactivo limitante de la combinación.</b> <i>n</i>(Zn) = 0,25/65,38 = 3,8 × 10<sup>−3</sup> mol y <i>n</i>(I<sub>2</sub>) = 0,75/253,8 = 3,0 × 10<sup>−3</sup> mol. Como la relación es 1:1, el yodo es el limitante y se esperan 3,0 × 10<sup>−3</sup> × 319,2 = 0,94 g de ZnI<sub>2</sub>.</p>
+  <p><b>Reactivo limitante de la combinación.</b> <i>n</i>(Zn) = 0,25/65,38 = 3,8 × 10<sup>−3</sup> mol y <i>n</i>(I<sub>2</sub>) = 0,75/253,8 = 3,0 × 10<sup>−3</sup> mol. Como la relación es 1:1, el yodo es el limitante y se esperan 3,0 × 10<sup>−3</sup> × 319,2 = 0,94 g de ZnI<sub>2</sub> como máximo. En esta práctica no se pesa el producto, que termina disuelto.</p>
   <div class="bloque-extra" id="calc-lim">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Con las masas que pesaste</h3>
@@ -792,20 +783,15 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       <div class="readouts" id="lim-ro" style="margin-top:12px"></div>
     </div>
   </div>
-  <div class="nota extra obs">
-    <p><b>Los 0,94 g son un máximo teórico y la práctica no los mide.</b> Ningún paso pesa el yoduro de cinc, que termina disuelto. Además, el yodo que se va como vapor violeta es el limitante: cada 1 % que se pierde baja la masa de producto en 1 %. Conviene aclararlo, para que nadie busque ese dato en sus cuadros.</p>
-  </div>
 
-  <p><b>Fuentes de error</b> en la recuperación del catalizador: pérdidas en el filtrado y secado incompleto.</p>
-  <div class="nota extra obs">
-    <p><b>Los dos errores tienen signo contrario y pueden taparse.</b> Las pérdidas dan una masa recuperada menor; el secado incompleto, una mayor. Recuperar “exactamente” 0,10 g no prueba nada si no se secó hasta masa constante. Y el criterio de masa constante del capítulo 28 (0,02 g entre dos pesadas) es demasiado amplio acá: es el 20 % del catalizador.</p>
-  </div>
+  <p><b>Fuentes de error</b> en la recuperación del catalizador: pérdidas en el filtrado y secado incompleto. Las pérdidas dan una masa menor y el secado incompleto, una mayor: pueden compensarse.</p>
+  <div class="nota extra"><p>El criterio de masa constante del capítulo 28 (0,02 g entre dos pesadas) es demasiado amplio acá: es el 20 % del catalizador.</p></div>
 
   <div class="bloque-extra" id="calc-cat">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Se recuperó el catalizador?</h3>
     <div class="calc-z">
-      <label class="campo">Apreciación de la balanza (g)<select id="cat-dm" data-guardar><option value="0.01">0,01 g</option><option value="0.001">0,001 g</option><option value="0.1">0,1 g</option></select></label>
+      <label class="campo">Apreciación de la balanza (g)<select id="cat-dm" data-guardar><option value="0.001">0,001 g</option><option value="0.01">0,01 g</option><option value="0.1">0,1 g</option></select></label>
       <label class="campo">La masa recuperada se obtuvo<select id="cat-modo" data-guardar><option value="dif">Por diferencia (papel con sólido − papel)</option><option value="dir">Pesando el sólido despegado del papel</option></select></label>
       <label class="campo">Forma de combinar (anexo A.5.6)<select id="cat-comb" data-guardar><option value="suma">Suma (estimación por exceso)</option><option value="cuad">En cuadratura</option></select></label>
     </div>
@@ -851,12 +837,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       <details><summary>Pista (complementaria)</summary><p>Compará la mezcla seca con lo que pasa al agregar agua. ¿Qué cambia que no se pueda deshacer con una pinza o un filtro? El color de la solución final es una buena pista.</p></details></li>
     <li class="pregunta"><label for="q4">¿Por qué se forma vapor violeta durante la combinación?</label><textarea id="q4" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>¿Qué sustancia es violeta en estado gaseoso? ¿De dónde sale la energía para ese cambio de estado? ¿Es un cambio físico o químico?</p></details></li>
-    <li class="pregunta"><label for="q5">Clasificar cada reacción y escribir su ecuación balanceada. Indicar en cuál cambian los números de oxidación.</label><textarea id="q5" data-guardar></textarea>
+    <li class="pregunta"><label for="q5">Clasificar cada reacción y escribir su ecuación balanceada. Indicar qué elementos cambian su número de oxidación en cada una.</label><textarea id="q5" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Calculá el número de oxidación del oxígeno en H<sub>2</sub>O<sub>2</sub>, en H<sub>2</sub>O y en O<sub>2</sub>, y hacé lo mismo con el cinc y el yodo. No des por supuesto que la respuesta es una sola.</p></details></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Pregunta 5: cambian en las dos.</b> “Indicar en cuál” sugiere que hay una sola, pero en la descomposición el oxígeno pasa de −1 a −2 en el agua y a 0 en el O<sub>2</sub> (se oxida y se reduce a la vez), y en la combinación el cinc pasa de 0 a +2 y el yodo de 0 a −1. Sugerencia: “Indicar qué elementos cambian su número de oxidación en cada una”.</p>
-  </div>
 </section>
 
 <!-- ============ 12 · INFORME ============ -->
@@ -882,7 +865,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 25, pp. 105–108, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -890,7 +873,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -980,7 +963,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1552,8 +1535,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* =========================================================
    QGI-014 · Estudio de reacciones de combinación y descomposición
    (Tomo I, capítulo 25) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1684,7 +1667,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
   $('#residuos').innerHTML = [
     ['#2B2A2C', 'Dióxido de manganeso', 'recuperado: se guarda para reutilizarlo'],
-    ['#6A4C9C', 'Yoduro de cinc y restos de yodo', 'frasco rotulado de metales pesados y halógenos'],
+    ['#6A4C9C', 'Yoduro de cinc y restos de yodo', 'se decoloran con tiosulfato; frasco de metales pesados'],
     ['#C9801B', 'Manchas de yodo', 'se quitan con tiosulfato de sodio']
   ].map(([c, t, d]) => `<div class="residuo" style="--c:${c}"><b>${t}</b>${d}</div>`).join('');
 
@@ -1879,7 +1862,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     const raiz = $('#sim-desc');
     const ui = Object.assign({ vol: '10', est: 'nueva', tubo: 'grande', bal: '0.001', papel: 'seco' }, LD.obtener('p1-ui', {}));
     raiz.innerHTML = `
-      <h3>1 · Descomposición del agua oxigenada <span class="ref manual">Pasos 1 a 5 · cuadro 25.2</span></h3>
+      <h3>1 · Descomposición del agua oxigenada <span class="ref sec">Pasos 1 a 5 · cuadro 25.2</span></h3>
       <p class="note">Probá la astilla antes y después de agregar el dióxido de manganeso. Durante la reacción, un segundo de pantalla equivale a unos quince segundos.</p>
       <div class="sim-grid">
         <div class="pila">
@@ -1913,7 +1896,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         <div class="bitacora"><table><thead><tr><th>N.º</th><th>H<sub>2</sub>O<sub>2</sub></th><th>Astilla sin MnO<sub>2</sub></th><th>Astilla con MnO<sub>2</sub></th><th>MnO<sub>2</sub> inicial (g)</th><th>Recuperado (g)</th><th class="modelo-col">Masa real recuperada (g)</th><th>Qué pasó</th></tr></thead><tbody id="ds-bit"></tbody></table></div>
       </div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="ds-ver" aria-pressed="false">Mostrar los valores del modelo</button><button class="btn ghost sm" type="button" id="ds-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> La velocidad es proporcional al agua oxigenada que queda y a la masa de MnO<sub>2</sub>, y crece con la temperatura; se liberan 98 kJ por mol de H<sub>2</sub>O<sub>2</sub>, que calientan el tubo. El oxígeno desplaza al aire del tubo y después se escapa de a poco. La astilla vuelve a arder si el gas que la rodea supera el 30 % de O<sub>2</sub>. La altura de la espuma depende de la velocidad de desprendimiento. Con 5 mL, el volumen total sale de 25.7 (10 o 20 volúmenes), llevado a ${TA} °C; en el frasco viejo queda el 35 % del título. El tubo grande tiene 55 mL y el común 20 mL. El papel seco pesa entre 0,88 g y 1,02 g y, sin secar, tiene de 4 a 7 % de humedad, como en TGL-004. En el tubo y en el filtro se pierde de 3 a 7 % del sólido; al despegarlo del papel, de 15 a 40 % más. El agua retenida se evapora con una constante de 20 min. Salvo los datos de 25.4 y 25.7, estos valores son ilustrativos: <b>no son del manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> La velocidad es proporcional al agua oxigenada que queda y a la masa de MnO<sub>2</sub>, y crece con la temperatura; se liberan 98 kJ por mol de H<sub>2</sub>O<sub>2</sub>, que calientan el tubo. El oxígeno desplaza al aire del tubo y después se escapa de a poco. La astilla vuelve a arder si el gas que la rodea supera el 30 % de O<sub>2</sub>. La altura de la espuma depende de la velocidad de desprendimiento. Con 5 mL, el volumen total sale de 25.7 (10 o 20 volúmenes), llevado a ${TA} °C; en el frasco viejo queda el 35 % del título. El tubo grande tiene 55 mL y el común 20 mL. El papel seco pesa entre 0,88 g y 1,02 g y, sin secar, tiene de 4 a 7 % de humedad, como en TGL-004. En el tubo y en el filtro se pierde de 3 a 7 % del sólido; al despegarlo del papel, de 15 a 40 % más. El agua retenida se evapora con una constante de 20 min. Salvo los datos de 25.4 y 25.7, estos valores son ilustrativos: <b>Valores del modelo:</b>.</p>`;
 
     let d, ast, ap, corriendo = false, ult = 0, ultP = 0;
     const dec = () => LD.inc.decimales(ap);
@@ -2021,7 +2004,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       for (let q = 0; q < seg / .5 && activo(); q++) {
         pasoDesc(d, .5);
         if (d.t - d.curva[d.curva.length - 1][0] >= 10) d.curva.push([Math.round(d.t), +d.V.toFixed(1)]);
-        if (d.derrame > 0 && !d.aviso) { d.aviso = true; d.notas.push('la espuma desbordó'); decir('<b>La espuma desborda el tubo</b> y arrastra parte del polvo negro. El manual lo advierte en 25.5: usar un tubo grande.', true); }
+        if (d.derrame > 0 && !d.aviso) { d.aviso = true; d.notas.push('la espuma desbordó'); decir('<b>La espuma desborda el tubo</b> y arrastra parte del polvo negro. Lo advierte 25.5: usar un tubo grande.', true); }
         if (d.t > 30 && d.rate < 0.004) { d.fase = 'fin'; d.rate = 0; d.espuma = 0; d.curva.push([Math.round(d.t), +d.V.toFixed(1)]); }
       }
       if (d.fase === 'fin') {
@@ -2129,7 +2112,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     const raiz = $('#sim-comb');
     const ui = Object.assign({ zn: .25, i2: .75, grano: 'fino', gotas: 4, lugar: 'campana' }, LD.obtener('p2-ui', {}));
     raiz.innerHTML = `
-      <h3>2 · Combinación de cinc y yodo <span class="ref manual">Pasos 6 a 9</span></h3>
+      <h3>2 · Combinación de cinc y yodo <span class="ref sec">Pasos 6 a 9</span></h3>
       <p class="note">Compará la mezcla seca con la que recibe unas gotas de agua. Durante la reacción, un segundo de pantalla equivale a unos cinco segundos.</p>
       <div class="sim-grid">
         <div class="pila">
@@ -2159,7 +2142,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         <div class="bitacora"><table><thead><tr><th>N.º</th><th>Zn (g)</th><th>I<sub>2</sub> (g)</th><th>Gotas</th><th><i>T</i> máx. (°C)</th><th>Vapor violeta</th><th>Solución filtrada</th><th>En el papel</th><th class="modelo-col">ZnI<sub>2</sub> formado (g)</th><th class="modelo-col">I<sub>2</sub> sublimado (g)</th></tr></thead><tbody id="cb-bit"></tbody></table></div>
       </div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="cb-ver" aria-pressed="false">Mostrar los valores del modelo</button><button class="btn ghost sm" type="button" id="cb-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> En seco la reacción se considera detenida. Con agua, la velocidad depende del yodo y del cinc que quedan, de la cantidad de agua, del tamaño de los cristales y de la temperatura. Cada mol de ZnI<sub>2</sub> libera 208 kJ y sublimar un mol de yodo consume 62 kJ (valores usuales de tablas termodinámicas); el vaso pierde calor al aire y parte del agua se evapora. Una gota son 0,05 mL. Al agitar con 5 mL de agua, el yodo que queda termina de reaccionar si hay cinc. La velocidad y las pérdidas se ajustaron para que el comportamiento sea verosímil: <b>no son datos del manual</b> ni predicen la temperatura de tu vaso. El simulador no permite usar más yodo que el del paso 7: con cantidades mayores, la reacción real puede proyectar material.</p>`;
+      <p class="modelo"><b>Modelo.</b> En seco la reacción se considera detenida. Con agua, la velocidad depende del yodo y del cinc que quedan, de la cantidad de agua, del tamaño de los cristales y de la temperatura. Cada mol de ZnI<sub>2</sub> libera 208 kJ y sublimar un mol de yodo consume 62 kJ (valores usuales de tablas termodinámicas); el vaso pierde calor al aire y parte del agua se evapora. Una gota son 0,05 mL. Al agitar con 5 mL de agua, el yodo que queda termina de reaccionar si hay cinc. La velocidad y las pérdidas se ajustaron para que el comportamiento sea verosímil: <b>no son datos de la práctica</b> ni predicen la temperatura de tu vaso. El simulador no permite usar más yodo que el del paso 7: con cantidades mayores, la reacción real puede proyectar material.</p>`;
 
     let c, corriendo = false, ult = 0, ultP = 0;
     const decir = (h, mal) => { const m = $('#cb-msg', raiz); m.innerHTML = h; m.classList.toggle('mal', !!mal); };

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -485,7 +493,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -524,10 +532,8 @@ table.reg.c391{min-width:0;table-layout:fixed}
     <div class="def"><span class="lbl">Índice de acidez</span>miligramos de KOH necesarios para neutralizar los ácidos libres de 1 g de grasa.</div>
     <div class="def"><span class="lbl">Acidez libre</span>porcentaje en masa, expresado como ácido oleico (<i>M</i> = 282,5 g mol<sup>−1</sup>), el ácido graso más abundante en la mayoría de los aceites. Por eso el índice de acidez es aproximadamente el doble de la acidez expresada en ácido oleico.</div>
   </div>
-  <p>La determinación es una valoración ácido-base en etanol. En ese solvente se disuelven los ácidos libres, pero no los triglicéridos, de modo que, a temperatura moderada, prácticamente no hay saponificación.</p>
-  <div class="nota extra obs">
-    <p><b>Los triglicéridos se disuelven poco, no nada.</b> A 25 °C, 100 kg de etanol al 90 % disuelven entre 1 y 10 kg de aceite, y más si se calienta. Por eso el éster puede consumir algo de NaOH, y por eso conviene no titular sobre el baño. Se ve en el <a href="#sim-banco">laboratorio virtual</a>.</p>
-  </div>
+  <p>La determinación es una valoración ácido-base en etanol. En ese solvente se disuelven los ácidos libres, pero muy poco los triglicéridos, de modo que, a temperatura moderada, prácticamente no hay saponificación.</p>
+  
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="39.2">
@@ -542,17 +548,14 @@ table.reg.c391{min-width:0;table-layout:fixed}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="39.3, 39.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 39</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza analítica, erlenmeyers de 250 mL, probeta de 100 mL, baño María, bureta de 25 mL, soporte y agitador magnético.</p>
-  <p><b>Reactivos.</b> Muestra de aceite, etanol de 96°, fenolftaleína y NaOH 0,1 N valorado (QA-VOL-001).</p>
+  <p><b>Materiales.</b> Balanza analítica, erlenmeyers de 250 mL, probeta de 100 mL, baño María, bureta de 25 mL, soporte y agitador magnético, pipeta Pasteur, termómetro, anteojos y guantes.</p>
+  <p><b>Reactivos.</b> Muestra de aceite, etanol de 96° (100 mL por determinación), fenolftaleína y NaOH 0,1 N valorado (QA-VOL-001).</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Cuánto etanol hace falta.</b> Son 100 mL por determinación: el duplicado lleva 200 mL, y otro tanto si se compara un segundo aceite.</p>
-    <p><b>Lo que la lista no nombra.</b> Una pipeta Pasteur para pesar el aceite sin mojar el cuello del erlenmeyer, un termómetro para el baño y los anteojos que pide 39.5.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 39.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 39.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Aceite vegetal comestible (mezcla de triglicéridos)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd>
@@ -566,14 +569,12 @@ table.reg.c391{min-width:0;table-layout:fixed}
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS08"></span>GHS02 (llama), GHS08 (salud)</dd>
       <dt>Indicaciones de peligro</dt><dd>H225, H341, H350, H361f (preliminar; la clasificación depende de la concentración de la solución)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS de la solución usada</dd></dl></article>
-    <article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl>
+    <article class="fds"><h4>Hidróxido de sodio 0,1 N (cerca de 0,4 % en masa) (NaOH)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd>
+      <dt>Indicaciones de peligro</dt><dd>por debajo de los límites para H290, H315 y H319, que empiezan en 0,5 %; H314 a partir de 2 % (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs">
-    <p><b>El NaOH 0,1 N tiene cerca de 0,4 % en masa.</b> En una ficha publicada, los límites para H290, H315 y H319 empiezan en 0,5 %. La ficha del manual abarca hasta 1 N y es más exigente que lo necesario para esta solución. Los anteojos se usan igual: una salpicadura en el ojo es lo que hay que evitar.</p>
-  </div>
+  
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="39.4">
@@ -585,26 +586,20 @@ table.reg.c391{min-width:0;table-layout:fixed}
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Neutralización del solvente.</b> Colocar 100 mL de etanol en un erlenmeyer, agregar 4 o 5 gotas de fenolftaleína y NaOH 0,1 N gota a gota hasta un rosa apenas perceptible.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pesar exactamente entre 1 g y 2 g de aceite en otro erlenmeyer (hasta 10 g si el aceite es refinado y de baja acidez).<br><a class="ir no-print" href="#sim-masa">Ver cuánto conviene pesar →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pesar exactamente unos 10 g de aceite en otro erlenmeyer (1 g a 2 g si el aceite es muy ácido).<br><a class="ir no-print" href="#sim-masa">Ver cuánto conviene pesar →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar el etanol neutralizado y calentar brevemente a baño María, agitando, para facilitar la extracción de los ácidos libres.<br><a class="ir no-print" href="#sim-fases">Ver dónde están los ácidos →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Titular con NaOH 0,1 N, agitando de forma vigorosa, hasta un color rosado que persista 30 s.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Retirar del baño y titular tibio con NaOH 0,1 N, agitando de forma vigorosa, hasta un color rosado que persista 30 s.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Hacer la determinación por duplicado.<br><a class="ir no-print" href="#cuadro-39-1">Ir al cuadro 39.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Con 1 g o 2 g el gasto es de pocas gotas.</b> Un aceite de girasol refinado que está justo en el límite del Código (0,20 %) gasta 0,14 mL con 2 g y 0,71 mL con 10 g. Una gota son 0,05 mL. La norma ASTM D5555 usa 56,4 g de muestra para acideces de hasta 0,2 % y 28,2 g entre 0,2 % y 1,0 %, con álcali 0,1 N.</p>
-    <p><b>Qué se puede hacer.</b> Pesar 10 g o más en los aceites comestibles y dejar 1 g a 2 g para los muy ácidos. También sirve diluir el NaOH a 0,02 N o usar una microbureta.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Gotas de indicador.</b> El paso 1 pide 4 o 5 gotas de fenolftaleína y la figura 39.1 dice 2–3. Lo importante es usar la misma cantidad en los dos ensayos.</p>
-    <p><b>El factor de la figura.</b> La figura usa 28,2 y la ecuación 39.3 equivale a 28,25. La diferencia es de 0,2 % y no cambia el resultado.</p>
-  </div>
+  <div class="nota extra"><p><b>Por qué 10 g.</b> Un aceite de girasol refinado que está justo en el límite del Código (0,20 %) gasta 0,14 mL con 2 g y 0,71 mL con 10 g. Una gota son 0,05 mL. La norma ASTM D5555 usa 56,4 g de muestra para acideces de hasta 0,2 % y 28,2 g entre 0,2 % y 1,0 %, con álcali 0,1 N. También sirve diluir el NaOH a 0,02 N o usar una microbureta.</p></div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="39.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 39</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El etanol es inflamable: calentar solo en baño María, sin llamas cerca.</p>
   <p>El NaOH 0,1 N irrita los ojos: usar anteojos de seguridad.</p>
-  <p><b>Residuos:</b> la mezcla de etanol y aceite se recoge en el frasco de solventes orgánicos no halogenados (anexo A.3).</p>
+  <p><b>Residuos:</b> la mezcla de etanol y aceite se recoge en el frasco de solventes orgánicos no halogenados (anexo A.3). El aceite que sobra sin mezclar va al recipiente de aceites.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección. El aceite que sobra sin mezclar tiene su propio recipiente en el cuadro A.4 del anexo A.3.</figcaption>
@@ -631,7 +626,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
         </div>
         <div class="grupo" id="b-g2">
           <p>2 · Pesar el aceite y extraer</p>
-          <div class="lecturas"><label class="campo dos">Muestra<select id="b-mue"><option value="gir" selected>Girasol refinado, nuevo</option><option value="usa">Girasol usado para freír</option><option value="oli">Oliva virgen extra</option><option value="vir">Girasol virgen mal guardado</option><option value="X">Problema X: dice “oliva virgen extra”</option><option value="Y">Problema Y: dice “girasol refinado”</option></select></label><label class="campo">Masa<select id="b-masa"><option value="1">cerca de 1 g</option><option value="2" selected>cerca de 2 g</option><option value="5">cerca de 5 g</option><option value="10">cerca de 10 g</option><option value="28">cerca de 28 g</option></select></label><label class="campo">Agitación<select id="b-agi"><option value="1" selected>vigorosa</option><option value="0">suave</option></select></label><label class="campo dos">Baño María<select id="b-temp"><option value="45" selected>calentar poco y titular afuera</option><option value="20">sin calentar</option><option value="75">titular sobre el baño</option></select></label></div>
+          <div class="lecturas"><label class="campo dos">Muestra<select id="b-mue"><option value="gir" selected>Girasol refinado, nuevo</option><option value="usa">Girasol usado para freír</option><option value="oli">Oliva virgen extra</option><option value="vir">Girasol virgen mal guardado</option><option value="X">Problema X: dice “oliva virgen extra”</option><option value="Y">Problema Y: dice “girasol refinado”</option></select></label><label class="campo">Masa<select id="b-masa"><option value="1">cerca de 1 g</option><option value="2">cerca de 2 g</option><option value="5">cerca de 5 g</option><option value="10" selected>cerca de 10 g</option><option value="28">cerca de 28 g</option></select></label><label class="campo">Agitación<select id="b-agi"><option value="1" selected>vigorosa</option><option value="0">suave</option></select></label><label class="campo dos">Baño María<select id="b-temp"><option value="45" selected>calentar poco y titular afuera</option><option value="20">sin calentar</option><option value="75">titular sobre el baño</option></select></label></div>
           <div class="botones" style="margin-top:10px"><button class="btn sm" type="button" id="b-pesar">Pesar y agregar el etanol</button></div>
         </div>
         <div class="grupo" id="b-g3">
@@ -654,7 +649,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> El NaOH neutraliza primero los ácidos que ya pasaron al etanol. Los que siguen en el aceite pasan de a poco, según la agitación y la temperatura. Una gota son 0,05 mL. El rosa se ve cuando sobra una pequeña cantidad de NaOH; en los aceites con color hace falta más. La normalidad, 0,0985 N, es un ejemplo de solución valorada.</p>
-      <p><b>No son del manual:</b> las acideces de las muestras. Las del girasol nuevo y del usado (0,09 % y 0,16 %) siguen un ensayo publicado de fritura con girasol alto oleico; las demás son supuestas. <b>Son ilustrativos:</b> la acidez del etanol sin neutralizar (cerca de 0,04 mmol en 100 mL), las velocidades de extracción y la velocidad con que el éster consume NaOH. No se simula el CO<sub>2</sub> del aire, que también aclara el rosa.</p>
+      <p><b>Valores del modelo:</b> las acideces de las muestras. Las del girasol nuevo y del usado (0,09 % y 0,16 %) siguen un ensayo publicado de fritura con girasol alto oleico; las demás son supuestas. <b>Son ilustrativos:</b> la acidez del etanol sin neutralizar (cerca de 0,04 mmol en 100 mL), las velocidades de extracción y la velocidad con que el éster consume NaOH. No se simula el CO<sub>2</sub> del aire, que también aclara el rosa.</p>
     </div>
   </div>
 
@@ -665,7 +660,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
       <div class="pila">
         <div class="grupo">
           <label class="campo"><span>Acidez del aceite: <b id="m-a-v"></b></span><input type="range" id="m-a" min="0" max="100" step="1" value="30"></label>
-          <label class="campo"><span>Masa: <b id="m-m-v"></b></span><input type="range" id="m-m" min="1" max="60" step="1" value="2"></label>
+          <label class="campo"><span>Masa: <b id="m-m-v"></b></span><input type="range" id="m-m" min="1" max="60" step="1" value="10"></label>
           <p style="margin:12px 0 6px">NaOH</p>
           <div class="seg" id="m-n" role="group" aria-label="Normalidad del NaOH"><button type="button" data-v="0.1" aria-pressed="true">0,1 N</button><button type="button" data-v="0.02" aria-pressed="false">0,02 N</button><button type="button" data-v="0.01" aria-pressed="false">0,01 N</button></div>
         </div>
@@ -704,7 +699,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
     <div class="tabla-wrap"><table class="reg c391" id="cuadro-39-1"><thead><tr><th></th><th>Determinación 1</th><th>Determinación 2</th></tr></thead><tbody id="c1"></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 39.1:</b> Datos de la titulación. Normalidad real del NaOH: <input id="c-n" class="t-in" data-guardar inputmode="decimal" aria-label="Normalidad real del NaOH">.</p>
   </div>
-  <p class="note">Las dos últimas filas, en violeta, no están en el cuadro del manual: son para anotar los cálculos de 39.7.</p>
+  <p class="note">Las dos últimas filas, en violeta, no están en el cuadro de la práctica: son para anotar los cálculos de 39.7.</p>
   <details class="abre" id="otra"><summary>Agregar una segunda muestra (39.8: aceite nuevo y usado)</summary>
   <div data-informe="Segunda muestra" data-orden="2" id="inf-2">
     <p class="note" style="margin-top:12px"><span class="tag">Complementario</span> Muestra: <input id="n-2" class="t-in ancho" data-guardar aria-label="Nombre de la muestra 2"> Tipo según el Código: <select id="k-2" class="t-in ancho" data-guardar aria-label="Tipo de aceite de la muestra 2"></select></p>
@@ -726,12 +721,9 @@ table.reg.c391{min-width:0;table-layout:fixed}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 39</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula ec"><span class="up">Índice de acidez (mg KOH/g) = </span><span class="frac"><span><i>V N</i> <span class="up">× 56,11</span></span><span><i>m</i></span></span><span class="up eq-n">(39.2)</span></div>
   <div class="formula ec"><span class="up">Acidez libre (% como ácido oleico) = </span><span class="frac"><span><i>V N</i> <span class="up">× 282,5</span></span><span><i>m</i> <span class="up">× 10</span></span></span><span class="up eq-n">(39.3)</span></div>
-  <p><b>Ejemplo.</b> Si 5,000 g de aceite consumen 0,90 mL de NaOH 0,1000 N: índice de acidez = 0,90 × 0,1000 × 56,11/5,000 = 1,01 mg KOH/g; acidez = 0,90 × 0,1000 × 282,5/50,00 = 0,51 % como ácido oleico.</p>
-  <p><b>Fuentes de error:</b> etanol no neutralizado (resultados altos), agitación insuficiente (los ácidos quedan en la fase oleosa), calentamiento prolongado que inicia la saponificación (resultados altos) y punto final difuso en aceites coloreados.</p>
-  <div class="nota extra obs">
-    <p><b>El calentamiento que importa es el que se hace con NaOH presente.</b> Para saponificar hace falta la base. En el paso 3 todavía casi no hay, así que calentar unos minutos de más ahí no sube el resultado. El riesgo aparece si se titula sobre el baño o se mantiene caliente mientras se busca el punto final: el rosa se va, y cada gota que lo repone se cuenta como acidez.</p>
-    <p><b>El ejemplo no sería un aceite refinado apto.</b> Con 0,51 % supera el máximo del girasol refinado (0,20 %). Es un valor posible para un oliva virgen extra (hasta 0,8 %).</p>
-  </div>
+  <p><b>Ejemplo.</b> Si 10,000 g de aceite de oliva virgen extra consumen 1,80 mL de NaOH 0,1000 N: índice de acidez = 1,80 × 0,1000 × 56,11/10,000 = 1,01 mg KOH/g; acidez = 1,80 × 0,1000 × 282,5/100,0 = 0,51 % como ácido oleico.</p>
+  <p><b>Fuentes de error:</b> etanol no neutralizado (resultados altos), agitación insuficiente (los ácidos quedan en la fase oleosa), calentamiento prolongado con NaOH presente, que inicia la saponificación (resultados altos) y punto final difuso en aceites coloreados.</p>
+  
   <div class="bloque-extra" id="incertidumbre">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Incertidumbre de tus resultados</h3>
@@ -747,7 +739,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="39.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 39</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Comparar la acidez con la máxima admitida por el Código Alimentario Argentino para el tipo de aceite (capítulo VII; por ejemplo, los aceites refinados tienen límites mucho más bajos que los vírgenes). Indicar el artículo y el valor consultados. Si se analizan aceites nuevos y usados (de fritura), comparar ambos.</p>
+  <p>Comparar la acidez con la máxima admitida por el Código Alimentario Argentino para el tipo de aceite (capítulo VII; por ejemplo, los aceites refinados tienen límites mucho más bajos que los vírgenes). Indicar el artículo y el valor consultados. Si se analizan aceites nuevos y usados (de fritura), comparar ambos. Para el aceite de fritura el Código no fija un máximo de acidez: el artículo 552 bis usa el olor, el sabor y los compuestos polares totales (no apto con 25 % o más).</p>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus resultados frente al Código</h3>
@@ -756,8 +748,8 @@ table.reg.c391{min-width:0;table-layout:fixed}
     <details class="abre"><summary>Ver los máximos del Código usados acá</summary><div id="caa-tab"></div>
     <p class="note">Capítulo VII, texto publicado en argentina.gob.ar con actualización de julio de 2025. Antes de citarlo en el informe, confirmá el artículo en la versión vigente.</p></details>
   </div>
-  <div class="nota extra obs">
-    <p><b>Para el aceite de fritura, el Código no mira la acidez.</b> El artículo 552 bis considera no apto el que tiene olor o sabor alterados, o 25 % o más de compuestos polares totales. No fija un máximo de acidez.</p>
+  <div class="nota extra">
+    
     <p><b>La diferencia entre nuevo y usado puede ser chica.</b> En un ensayo publicado, el girasol alto oleico pasó de 0,09 % a 0,16 % después de 48 h de fritura. Con 2 g de muestra eso es una gota de NaOH; con 10 g, unas cinco.</p>
   </div>
   <div class="pregunta" data-informe="Comparación con el Código Alimentario Argentino (39.8)" data-orden="8">
@@ -806,7 +798,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 39, pp. 165–168, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -814,7 +806,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -904,7 +896,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1347,8 +1339,8 @@ table.reg.c391{min-width:0;table-layout:fixed}
 /* =========================================================
    QAl-010 · Determinación de acidez de aceites y grasas
    (Tomo IV, capítulo 39) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1365,7 +1357,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
   /* =======================================================
      Datos y cuentas
      ======================================================= */
-  const M_KOH = 56.11, M_OL = 282.5;             // manual, 39.7
+  const M_KOH = 56.11, M_OL = 282.5;             // 39.7
   const indice = (V, N, m) => V * N * M_KOH / m;       // ec. 39.2
   const acidez = (V, N, m) => V * N * M_OL / (m * 10); // ec. 39.3
   const volDe = (a, N, m) => a * m * 10 / (N * M_OL);  // ec. 39.3 despejada
@@ -1450,13 +1442,13 @@ table.reg.c391{min-width:0;table-layout:fixed}
   (function figura() {
     const pan = (vb, t, c, cl) => `<svg viewBox="${vb}" class="${cl || ''}" role="img" aria-label="${t}">${c}</svg>`;
     const av = '<svg viewBox="0 0 44 40" class="tri" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.400" fill="#E3261B"/></svg>';
-    const p1 = `${soporte(40, 420, 400, 200)}<path d="M44 90 H126" stroke="#4A5A63" stroke-width="7"/>${bureta(130, 40, 180, 6)}${agitador(130, 390, 130)}${erlen(130, 390, 118, 140, { id: 'f1', nivel: .5, color: '#F6E9AE' })}${barra(130, 388)}${rotulo(222, 60, 126, ['Bureta con', 'NaOH 0,1 N'], 139, 84)}${rotulo(222, 162, 126, ['Erlenmeyer con:', '• Aceite (m, g)', '• Etanol', '(neutralizado,', 'tibio)', '• Fenolftaleína', '(2–3 gotas)'], 160, 338)}${rotulo(222, 296, 126, ['Barra', 'magnética'], 144, 384)}${rotulo(222, 356, 126, ['Agitador', 'magnético'], 194, 402)}`;
+    const p1 = `${soporte(40, 420, 400, 200)}<path d="M44 90 H126" stroke="#4A5A63" stroke-width="7"/>${bureta(130, 40, 180, 6)}${agitador(130, 390, 130)}${erlen(130, 390, 118, 140, { id: 'f1', nivel: .5, color: '#F6E9AE' })}${barra(130, 388)}${rotulo(222, 60, 126, ['Bureta con', 'NaOH 0,1 N'], 139, 84)}${rotulo(222, 162, 126, ['Erlenmeyer con:', '• Aceite (m, g)', '• Etanol', '(neutralizado,', 'tibio)', '• Fenolftaleína', '(4 o 5 gotas)'], 160, 338)}${rotulo(222, 296, 126, ['Barra', 'magnética'], 144, 384)}${rotulo(222, 356, 126, ['Agitador', 'magnético'], 194, 402)}`;
     const p2 = `<rect x="66" y="6" width="228" height="26" rx="8" fill="#D9CCF2" stroke="#6A4C9C"/><text class="f-t" x="180" y="24" text-anchor="middle">Punto final de la valoración</text>${erlen(84, 146, 90, 104, { id: 'f2', nivel: .5, color: '#EFE8C8' })}<path d="M160 96 h22 v-8 l18 14 l-18 14 v-8 h-22 z" fill="#1F5FD0"/>${erlen(272, 146, 90, 104, { id: 'f3', nivel: .5, color: '#F7C3DD' })}${rotulo(24, 154, 120, ['Antes del', 'punto final', '(incoloro)'])}${rotulo(204, 154, 136, ['Punto final:', 'rosado tenue', 'persistente', '(≈ 30 s)'])}`;
     const bano = `<path d="M24 40 H116 V92 Q116 98 110 98 H30 Q24 98 24 92 Z" fill="#BFE4F5" fill-opacity=".8" stroke="#5F7F93" stroke-width="2"/>${erlen(70, 92, 62, 84, { id: 'f4', nivel: .5, color: '#F6E9AE' })}${agitador(70, 98, 112)}`;
     const fuego = '<path d="M168 40 C156 58 154 70 160 82 Q168 90 176 82 C182 70 180 58 168 40 Z" fill="#F0A24B" stroke="#C2452D" stroke-width="2"/><circle cx="168" cy="64" r="30" fill="none" stroke="#D0021B" stroke-width="6"/><path d="M147 43 L189 85" stroke="#D0021B" stroke-width="6"/>';
     const agit = `${erlen(80, 104, 76, 92, { id: 'f5', nivel: .5, color: '#F6E9AE' })}<path d="M30 46 q-10 12 0 26 M20 42 q-14 16 0 36 M130 46 q10 12 0 26 M140 42 q14 16 0 36" fill="none" stroke="#16222A" stroke-width="2.500"/><path d="M44 112 Q80 130 116 112" fill="none" stroke="#16222A" stroke-width="2.500"/><path d="M36 106 l14 2 l-8 10 z M124 106 l-14 2 l8 10 z" fill="#16222A"/>`;
     $('#fig391').innerHTML = pan('0 0 360 430', 'Bureta con NaOH 0,1 N sobre un erlenmeyer con aceite, etanol neutralizado y tibio y fenolftaleína, con barra magnética, apoyado en un agitador magnético', p1) +
-      `<div class="lado">${pan('0 0 360 226', 'Antes del punto final la mezcla es incolora; en el punto final queda un rosado tenue que persiste unos 30 segundos', p2)}<div class="calc"><h5>Cálculo de la acidez (como % de ácido oleico)</h5><div class="f"><span>% de ácido oleico =</span><span class="frac"><span><i>V</i><sub>NaOH</sub> × <i>N</i><sub>NaOH</sub> × 28,2</span><span><i>m</i></span></span></div><i>V</i><sub>NaOH</sub>: volumen de NaOH gastado (mL)<br><i>N</i><sub>NaOH</sub>: normalidad del NaOH (eq/L)<br><i>m</i>: masa de la muestra (g)<br><small>28,2: masa molar del ácido oleico × 100/1000</small></div></div>` +
+      `<div class="lado">${pan('0 0 360 226', 'Antes del punto final la mezcla es incolora; en el punto final queda un rosado tenue que persiste unos 30 segundos', p2)}<div class="calc"><h5>Cálculo de la acidez (como % de ácido oleico)</h5><div class="f"><span>% de ácido oleico =</span><span class="frac"><span><i>V</i><sub>NaOH</sub> × <i>N</i><sub>NaOH</sub> × 28,25</span><span><i>m</i></span></span></div><i>V</i><sub>NaOH</sub>: volumen de NaOH gastado (mL)<br><i>N</i><sub>NaOH</sub>: normalidad del NaOH (eq/L)<br><i>m</i>: masa de la muestra (g)<br><small>28,25: masa molar del ácido oleico × 100/1000</small></div></div>` +
       `<div class="av">${av}<span>Etanol inflamable: calentar en baño María, no a la llama.</span>${pan('0 0 204 128', 'Erlenmeyer en un baño de agua sobre una placa; llama prohibida', bano + fuego, 'gr')}</div><div class="av">${av}<span>Agitar enérgicamente (dos fases).</span>${pan('0 0 160 128', 'Erlenmeyer que se agita con movimiento circular', agit, 'gr')}</div>`;
   })();
 
@@ -1606,7 +1598,7 @@ table.reg.c391{min-width:0;table-layout:fixed}
       const E = ejes({ W: 480, H: 380, x0: 0, x1: 60, y0: 0, y1: top, tx: [0, 10, 20, 30, 40, 50, 60], ty: [0, 10, 20, 30, 40, 50, 60], lx: 'Masa de aceite (g)', ly: 'Incertidumbre de la acidez (%)' });
       const p = []; for (let i = 0; i <= 600; i++) { const mm = 60 * i / 600, y = 100 * U_V / volDe(a, N, mm || 1e-6); if (y <= top) p.push([mm, y]); }
       const zona = (x0, x1, c) => `<rect x="${E.X(x0)}" y="${E.Y(top)}" width="${E.X(x1) - E.X(x0)}" height="${E.Y(0) - E.Y(top)}" fill="${c}"/>`;
-      $('#m-graf').innerHTML = `<svg viewBox="0 0 480 380" role="img" aria-label="Incertidumbre relativa de la acidez según la masa. Con ${m} gramos de un aceite de ${num(a, 2)} por ciento es de ${num(u, 0)} por ciento.">${zona(2, 10, '#E3EFE9')}${zona(1, 2, '#9CCBB8')}${E.g}<text class="gr-tit" x="${E.X(11)}" y="${E.Y(top) + 18}" style="fill:#17543F">manual: 1 a 2 g, hasta 10 g</text><path d="M${E.X(28.2)} ${E.Y(0)} v-12 M${E.X(56.4)} ${E.Y(0)} v-12" stroke="#6A4C9C" stroke-width="3"/><text class="gr-tit" x="${E.X(28.2)}" y="${E.Y(0) - 18}" text-anchor="middle" style="fill:#6A4C9C">ASTM</text><text class="gr-tit" x="${E.X(56.4)}" y="${E.Y(0) - 18}" text-anchor="middle" style="fill:#6A4C9C">ASTM</text>${p.length ? `<path d="${linea(p, E.X, E.Y)}" fill="none" stroke="#1E6B57" stroke-width="3"/>` : ''}<circle cx="${E.X(m)}" cy="${E.Y(Math.min(u, top))}" r="7" fill="#C2452D" stroke="#fff" stroke-width="2"/></svg>`;
+      $('#m-graf').innerHTML = `<svg viewBox="0 0 480 380" role="img" aria-label="Incertidumbre relativa de la acidez según la masa. Con ${m} gramos de un aceite de ${num(a, 2)} por ciento es de ${num(u, 0)} por ciento.">${zona(2, 10, '#E3EFE9')}${zona(1, 2, '#9CCBB8')}${E.g}<text class="gr-tit" x="${E.X(11)}" y="${E.Y(top) + 18}" style="fill:#17543F">1 a 2 g, hasta 10 g</text><path d="M${E.X(28.2)} ${E.Y(0)} v-12 M${E.X(56.4)} ${E.Y(0)} v-12" stroke="#6A4C9C" stroke-width="3"/><text class="gr-tit" x="${E.X(28.2)}" y="${E.Y(0) - 18}" text-anchor="middle" style="fill:#6A4C9C">ASTM</text><text class="gr-tit" x="${E.X(56.4)}" y="${E.Y(0) - 18}" text-anchor="middle" style="fill:#6A4C9C">ASTM</text>${p.length ? `<path d="${linea(p, E.X, E.Y)}" fill="none" stroke="#1E6B57" stroke-width="3"/>` : ''}<circle cx="${E.X(m)}" cy="${E.Y(Math.min(u, top))}" r="7" fill="#C2452D" stroke="#fff" stroke-width="2"/></svg>`;
       $('#m-ro').innerHTML = `<div class="readout"><b>${num(V, 2)} mL</b><span>NaOH que se gasta</span></div><div class="readout"><b>${V / GOTA < 99 ? num(V / GOTA, 0) : '99+'}</b><span>gotas</span></div><div class="readout"><b>${num(a, 2)} ± ${num(a * u / 100, a * u / 100 < .095 ? 2 : 1)} %</b><span>acidez y su incertidumbre</span></div>`;
       $('#m-msg').innerHTML = V > CAP ? 'No entra en la bureta de 25 mL: hay que pesar menos o usar NaOH más concentrado.' : u > 50 ? 'La incertidumbre es comparable con lo que se quiere medir. Con estos datos no se puede decir si el aceite cumple un límite.' : u > 10 ? 'Sirve para distinguir un aceite muy ácido de uno bueno, pero no para comparar con un límite cercano. Probá con más masa o con NaOH más diluido.' : 'El volumen alcanza para comparar con un límite. Pesar mucho más ya mejora poco.';
       $('#m-msg').classList.toggle('mal', V > CAP || u > 50);

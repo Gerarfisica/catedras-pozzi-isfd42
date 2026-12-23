@@ -52,7 +52,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 
 /* ---------- Barra superior ---------- */
 .topbar{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:40;background:var(--night);color:#DDE7E3;display:flex;align-items:center;gap:12px;padding:0 16px;font-family:var(--sans);font-size:15px}
-.topbar .menu{display:none}
+.topbar .ctl.menu{display:none}
 .topbar .code{font-weight:600;color:#5CC9A9;white-space:nowrap}
 .topbar .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#BFD3CB}
 .topbar .ctl{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer;font-family:var(--sans);font-size:14px}
@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -112,7 +113,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
   .hoja{padding:32px 30px 36px}
 }
 @media (max-width:960px){
-  .topbar .menu{display:inline-flex}
+  .topbar .ctl.menu{display:inline-flex}
   .indice{transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   body.indice-abierto .indice{transform:none}
   body.indice-abierto .velo{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(15,26,34,.45);z-index:25}
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -286,6 +288,11 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora th{position:sticky;top:0;background:var(--frasco-soft);font-size:13px}
 .bitacora td.num{text-align:right;font-variant-numeric:tabular-nums}
 .bitacora .err{color:var(--heat)}
+/* En el informe el registro se muestra completo, sin recorte */
+.inf-doc .bitacora{max-height:none}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -301,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -552,7 +565,7 @@ table.rubrica .auto.mal{color:var(--heat)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -592,12 +605,12 @@ table.rubrica .auto.mal{color:var(--heat)}
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Del dato al informe</h3>
-    <p class="note">El recorrido de esta práctica, con la parte del manual que corresponde a cada etapa. Los anexos A.5 y A.6 se citan textualmente en las secciones donde se usan.</p>
+    <p class="note">El recorrido de esta práctica, con la sección que corresponde a cada etapa. Los anexos A.5 y A.6 se citan textualmente en las secciones donde se usan.</p>
     <div class="ruta" id="ruta"></div>
   </div>
 
   <div class="bloque-anexo" data-anexo="A.6.1">
-    <p class="anexo-tit"><span class="ref manual">Manual · A.6.1</span> El cuaderno de laboratorio</p>
+    <p class="anexo-tit"><span class="ref sec">A.6.1</span> El cuaderno de laboratorio</p>
     <p>Es el registro original del trabajo. Se completa durante la práctica, no después.</p>
     <ul class="orig">
       <li>Cuaderno de hojas fijas y numeradas; se escribe con tinta y no se arrancan hojas.</li>
@@ -608,7 +621,7 @@ table.rubrica .auto.mal{color:var(--heat)}
   </div>
 
   <div class="bloque-anexo" data-anexo="A.5.1">
-    <p class="anexo-tit"><span class="ref manual">Manual · A.5.1</span> Tipos de error (fragmento)</p>
+    <p class="anexo-tit"><span class="ref sec">A.5.1</span> Tipos de error (fragmento)</p>
     <ul class="orig">
       <li><b>Errores sistemáticos:</b> desplazan todos los resultados en el mismo sentido. […] No disminuyen al repetir la medición.</li>
       <li><b>Errores aleatorios:</b> hacen que mediciones repetidas den valores dispersos alrededor de un promedio. Se deben a pequeñas variaciones no controladas. Disminuyen su efecto al promediar varias mediciones y se cuantifican con el desvío estándar.</li>
@@ -652,11 +665,9 @@ table.rubrica .auto.mal{color:var(--heat)}
     <p><b>La balanza.</b> Con 0,01 g de apreciación, 20 gotas (cerca de 1 g) se leen con tres cifras significativas, por ejemplo 0,98 g: la resolución es del orden del 1 %, menor que la dispersión típica entre series (unos 2 %, como en el ejemplo de la sección 11.7). Una balanza de 0,001 g o una analítica (0,0001 g, la de la figura 11.1) muestran más cifras, que también hay que anotar todas (paso 4).</p>
     <p><b>Gotero o pipeta Pasteur.</b> El tamaño de la gota depende sobre todo del diámetro de la punta: cada gotero tiene “su” gota. Por eso el paso 2 pide identificar el gotero, y la sección 11.7 compara goteros distintos. Una pipeta Pasteur de vidrio, de punta fina, da gotas más chicas que un gotero común.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>El termómetro y la temperatura.</b> El paso 2 pide registrar la temperatura del agua, pero ningún cálculo la usa. Sirve en dos lugares: para pasar de masa a volumen de una gota (“unos 0,049 mL” en la sección 11.7 supone 1 g/mL; con la densidad del agua del cuadro A.14 a 22 °C, 0,99777 g/mL, da 0,0492 mL, una diferencia del 0,2 %, mucho menor que la incertidumbre) y porque la tensión superficial del agua, y con ella el tamaño de la gota, baja un 0,2 % por grado. Conviene decirlo para que el registro de la temperatura no parezca un trámite.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 11.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 11.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Agua destilada (H<sub>2</sub>O)</h4>
@@ -681,7 +692,7 @@ table.rubrica .auto.mal{color:var(--heat)}
 
   <figure id="figura-11-1">
     <div class="fig111" id="fig111"></div>
-    <figcaption><b>Figura 11.1:</b> Página modelo de cuaderno de laboratorio.</figcaption>
+    <figcaption><b>Figura 11.1:</b> Página modelo de cuaderno de laboratorio (masas con la dispersión del ejemplo de 11.7).</figcaption>
   </figure>
 
   <ol class="pasos" start="3">
@@ -696,8 +707,8 @@ table.rubrica .auto.mal{color:var(--heat)}
     <p><b>Tarar antes de cada medición.</b> Puede vaciarse y secarse el vaso, o volver a tarar con el agua de las mediciones anteriores adentro. En los dos casos, lo que se anota es lo que muestra la balanza cuando la lectura está estable.</p>
     <p><b>Una gota normalizada.</b> Como referencia, la Farmacopea Europea define un gotero normalizado (ensayo 2.1.1): con el gotero vertical y una gota por segundo, 20 gotas de agua a 20 °C pesan 1000 ± 50 mg. Es el origen de la equivalencia habitual “20 gotas = 1 mL”.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Los datos de la figura 11.1.</b> La página modelo está muy bien para mostrar cómo se registra (fecha, condiciones, todas las cifras, el dato 6 tachado y repetido con iniciales y una observación que lo explica), pero sus diez valores van de 0,9869 a 0,9882 g: desvío estándar 0,0004 g, un 0,04 %. Es cincuenta veces menos que el ejemplo de la sección 11.7 (<i>s</i> = 0,021 g, 2 %) y mucho menos de lo que da un gotero manejado a mano. Con esos datos, además, el histograma de la sección 11.8 (intervalos de 0,02 g) tendría una sola barra. Un estudiante que obtenga una dispersión del 2 % puede pensar que midió mal al compararse con la figura. Convendría usar valores con una dispersión realista, del orden de ±0,02 g. (El dato tachado, 0,9956 g, sí se habría podido descartar con la prueba Q: <i>Q</i> = 0,85; pero lo correcto es lo que hace la figura, anularlo porque se sabe que hubo un error de manipulación.) Los datos de la figura se pueden cargar en el <a href="#datos">cuadro 11.1</a> para verlo.</p>
+  <div class="nota extra">
+    <p><b>El dato tachado.</b> La medición 6 dio 1,0367 g, una gota más que la repetición. Se anula porque se sabe que hubo un error de manipulación, no porque el número parezca alto: con la prueba Q no se podría descartar. Los datos de la figura se pueden cargar en el <a href="#datos">cuadro 11.1</a>.</p>
   </div>
 </section>
 
@@ -718,7 +729,7 @@ table.rubrica .auto.mal{color:var(--heat)}
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
   <p>Tres simuladores. El primero es tu mesada: un vaso en la balanza, un gotero y el cuaderno, donde anotás vos cada lectura, como en el laboratorio; la balanza no guarda nada, y lo que no anotaste en el momento se pierde. El segundo arma la planilla de todo un curso, con goteros distintos, para el histograma y la comparación de goteros. El tercero repite la serie de diez mediciones cien veces para ver qué significa “95 % de confianza”. Cada uno responde a un modelo explícito, descripto al pie, y deja equivocarse: inclinar el gotero, gotear rápido, perder la cuenta, olvidarse de tarar o anotar de memoria.</p>
-  <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Sostener un gotero vertical con un ritmo parejo o contar sin perderse se aprende en el laboratorio. El tamaño de las gotas y su variación en el simulador son valores típicos, no datos del manual.</p></div>
+  <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Sostener un gotero vertical con un ritmo parejo o contar sin perderse se aprende en el laboratorio. El tamaño de las gotas y su variación en el simulador son valores típicos, no datos de la práctica.</p></div>
 
   <div class="sim" id="sim-cuaderno"></div>
   <div class="sim" id="sim-curso"></div>
@@ -754,14 +765,12 @@ table.rubrica .auto.mal{color:var(--heat)}
     <button class="btn ghost sm" type="button" id="c111-fig">Cargar los datos de la figura 11.1</button>
     <button class="btn ghost sm" type="button" id="c111-ej">Cargar datos de ejemplo (dispersión como en 11.7)</button>
   </div>
-  <p class="note no-print"><span class="tag">Complementario</span> Escribí los valores tal como los anotaste en el cuaderno, con todas las cifras. La coma o el punto decimal funcionan igual. Los datos de ejemplo son inventados, con un promedio y un desvío parecidos a los de la sección 11.7: no son del manual.</p>
+  <p class="note no-print"><span class="tag">Complementario</span> Escribí los valores tal como los anotaste en el cuaderno, con todas las cifras. La coma o el punto decimal funcionan igual. Los datos de ejemplo son inventados, con un promedio y un desvío parecidos a los de la sección 11.7.</p>
 
-  <div class="nota extra obs">
-    <p><b>El cuadro y la figura.</b> El cuadro 11.1 tiene una sola fila de masas. La figura 11.1 y el anexo A.6.1 piden además observaciones (incidentes, repeticiones) y que los datos corregidos queden tachados y legibles; en el cuadro no hay lugar para eso. La versión digital agrega un campo de observaciones y, en el cuaderno del simulador, la posibilidad de tachar un valor con su motivo.</p>
-  </div>
+  
 
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="2" style="margin-top:18px">
-    <label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
+    <label for="obs-practica" style="font-weight:600">Observaciones y mediciones anuladas</label>
     <textarea id="obs-practica" data-guardar placeholder="Mediciones anuladas y por qué, si se perdió la cuenta de las gotas, el ritmo de goteo, si el vaso se vació o se volvió a tarar con agua…"></textarea>
   </div>
 
@@ -790,12 +799,13 @@ table.rubrica .auto.mal{color:var(--heat)}
 <!-- ============ 9 · CÁLCULOS ============ -->
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="11.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 11</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Con los diez datos propios, calcular el promedio, el desvío estándar, el desvío relativo y el intervalo de confianza al 95 % (<i>t</i> = 2,26 para nueve grados de libertad). Si algún valor parece alejado, aplicar la prueba Q.</p>
-  <p><b>Ejemplo.</b> Diez mediciones con promedio 0,982 g y <i>s</i> = 0,021 g dan un intervalo de 0,982 ± 2,26×0,021/√10 = (0,982 ± 0,015) g. La masa de una gota es entonces de unos (0,0491 ± 0,0008) g, es decir, unos 0,049 mL.</p>
-  <p>Discutir el origen de la dispersión: tamaño de gota variable según la inclinación y la velocidad de goteo, evaporación, y resolución de la balanza. Comparar los resultados de distintos goteros: ¿las diferencias entre goteros son mayores que la dispersión de cada uno?</p>
+  <p>Con los diez datos propios, calcular el promedio, el desvío estándar, el desvío relativo y el intervalo de confianza al 95 % (<i>t</i> = 2,26 para nueve grados de libertad). Si algún valor parece alejado, aplicar la prueba Q (con diez datos, <i>Q</i><sub>crítico</sub> = 0,466).</p>
+  <p><b>Ejemplo.</b> Diez mediciones con promedio 0,982 g y <i>s</i> = 0,021 g dan un intervalo de 0,982 ± 2,26×0,021/√10 = (0,982 ± 0,015) g. La masa de una gota es entonces de unos (0,0491 ± 0,0008) g, es decir, unos 0,049 mL (masa dividida por la densidad del agua a la temperatura registrada, cuadro A.14).</p>
+  <p>Valor de referencia: un gotero normalizado, vertical, da gotas de agua de 45 a 55 mg (USP 32, capítulo &lt;1101&gt;).</p>
+  <p>Discutir el origen de la dispersión: tamaño de gota variable según la inclinación y la velocidad de goteo, evaporación, y resolución de la balanza. Comparar los resultados de los distintos grupos: ¿las diferencias entre grupos (gotero y operador) son mayores que la dispersión de cada uno? Para separar el efecto del gotero, dos grupos intercambian sus goteros y repiten.</p>
 
   <div class="bloque-anexo" data-anexo="A.5.4">
-    <p class="anexo-tit"><span class="ref manual">Manual · A.5.4</span> Mediciones repetidas: promedio, desvío e intervalo de confianza</p>
+    <p class="anexo-tit"><span class="ref sec">A.5.4</span> Mediciones repetidas: promedio, desvío e intervalo de confianza</p>
     <p>Para <i>n</i> mediciones <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …, <i>x</i><sub><i>n</i></sub>:</p>
     <div class="formula ecs"><span><i>x̄</i> = <span class="frac"><span>1</span><span><i>n</i></span></span> Σ <i>x</i><sub>i</sub></span><span><i>s</i> = √<span class="frac"><span>Σ (<i>x</i><sub>i</sub> − <i>x̄</i>)²</span><span><i>n</i> − 1</span></span></span><span><i>s</i><sub>r</sub> (%) = <span class="frac"><span><i>s</i></span><span><i>x̄</i></span></span> × 100</span><span class="up eq-n">(A.1)</span></div>
     <p>El intervalo de confianza al 95 % para el valor medio es <i>x̄</i> ± <i>t s</i>/√<i>n</i>, donde <i>t</i> es el valor de Student para <i>n</i> − 1 grados de libertad (tabla A.9).</p>
@@ -805,15 +815,15 @@ table.rubrica .auto.mal{color:var(--heat)}
   </div>
 
   <div class="bloque-anexo" data-anexo="A.5.5">
-    <p class="anexo-tit"><span class="ref manual">Manual · A.5.5</span> Rechazo de un dato dudoso: prueba Q</p>
+    <p class="anexo-tit"><span class="ref sec">A.5.5</span> Rechazo de un dato dudoso: prueba Q</p>
     <p>Si un valor parece alejado del resto, se calcula <i>Q</i> = |<i>x</i><sub>dudoso</sub> − <i>x</i><sub>más próximo</sub>|/(<i>x</i><sub>máx</sub> − <i>x</i><sub>mín</sub>). Si <i>Q</i> supera el valor crítico de la tabla A.10, el dato puede descartarse con un 95 % de confianza. La prueba se aplica una sola vez y no reemplaza la revisión de lo ocurrido en el laboratorio.</p>
-    <div class="tabla-wrap"><table class="reg tabla-t"><thead><tr><th><i>n</i></th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th class="col-extra">10 <span class="tag">Compl.</span></th></tr></thead>
-      <tbody><tr><th scope="row"><i>Q</i><sub>crítico</sub> (95 %)</th><td>0,970</td><td>0,829</td><td>0,710</td><td>0,625</td><td>0,568</td><td>0,526</td><td>0,493</td><td class="col-extra">0,466</td></tr></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro A.10:</b> Valores críticos de <i>Q</i> (prueba de Dixon). <span class="tag">Complementario</span> La columna <i>n</i> = 10 no está en el manual (Rorabacher, 1991).</p>
+    <div class="tabla-wrap"><table class="reg tabla-t"><thead><tr><th><i>n</i></th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+      <tbody><tr><th scope="row"><i>Q</i><sub>crítico</sub> (95 %)</th><td>0,970</td><td>0,829</td><td>0,710</td><td>0,625</td><td>0,568</td><td>0,526</td><td>0,493</td><td>0,466</td></tr></tbody></table></div>
+    <p class="cuadro-cap"><b>Cuadro A.10:</b> Valores críticos de <i>Q</i> (prueba de Dixon).</p>
   </div>
 
-  <div class="nota extra obs">
-    <p><b>La prueba Q con diez datos (observación principal).</b> La sección 11.7 pide aplicar la prueba Q a los diez datos propios, pero el cuadro A.10 llega solo hasta <i>n</i> = 9. Con los recursos del libro, el estudiante no tiene el valor crítico que necesita. Para <i>n</i> = 10 y 95 % de confianza es <i>Q</i><sub>crítico</sub> = 0,466 (Rorabacher, <i>Analytical Chemistry</i> 63, 139, 1991, la misma fuente de la que coinciden los valores del cuadro). Conviene agregar esa columna al cuadro A.10, y quizás también <i>n</i> = 11 y 12 (0,444 y 0,426), porque si se anula y se repite una medición, como en la figura 11.1, o si se mide alguna vez de más, el grupo puede terminar con once o doce datos. La versión digital agrega la columna de <i>n</i> = 10, marcada como complementaria. Para la planilla del curso (decenas de datos) la prueba Q no corresponde: está pensada para pocos datos.</p>
+  <div class="nota extra">
+    <p><b>Más de diez datos.</b> Si se anula y se repite una medición, la anulada no cuenta: siguen siendo diez. Para la planilla del curso (decenas de datos) la prueba Q no corresponde: está pensada para pocos datos.</p>
   </div>
 
   <div class="bloque-extra" id="calc-propios">
@@ -847,21 +857,19 @@ table.rubrica .auto.mal{color:var(--heat)}
 
   <div class="bloque-extra" id="calc-goteros">
     <span class="tag">Complementario</span>
-    <h3 style="margin-top:4px">¿Las diferencias entre goteros son mayores que la dispersión de cada uno?</h3>
-    <p class="note">Con la planilla del curso. Si todos los goteros dieran en realidad la misma gota, los promedios de los grupos variarían entre sí solo por azar, alrededor de <i>s</i>/√<i>n</i> (el desvío de cada serie dividido por la raíz del número de datos). Si varían bastante más que eso, los goteros (o los operadores) son distintos. La comparación formal es un análisis de la varianza de un factor: el cociente <i>F</i> entre la dispersión de los promedios y la que se esperaría por azar se compara con su valor crítico al 95 %. No está en el manual.</p>
+    <h3 style="margin-top:4px">¿Las diferencias entre grupos son mayores que la dispersión de cada uno?</h3>
+    <p class="note">Con la planilla del curso. Si todos los goteros dieran en realidad la misma gota, los promedios de los grupos variarían entre sí solo por azar, alrededor de <i>s</i>/√<i>n</i> (el desvío de cada serie dividido por la raíz del número de datos). Si varían bastante más que eso, los goteros (o los operadores) son distintos. La comparación formal es un análisis de la varianza de un factor: el cociente <i>F</i> entre la dispersión de los promedios y la que se esperaría por azar se compara con su valor crítico al 95 %.</p>
     <div data-informe="Comparación de goteros (11.7)" data-orden="5">
       <div class="calculo" id="anova"></div>
     </div>
   </div>
 
-  <div class="nota extra obs">
-    <p><b>¿Goteros o grupos?</b> Si cada grupo usa su propio gotero (“uno por grupo”, sección 11.3), la comparación de la sección 11.7 no separa el efecto del gotero del efecto de quien lo maneja: un grupo que gotea más rápido o inclina el gotero obtiene gotas más grandes con el mismo gotero. Para atribuir las diferencias al gotero, cada gotero tendría que pasar por al menos dos operadores, o cada grupo medir con dos goteros. Con la organización propuesta, la pregunta correcta es “¿las diferencias entre grupos (gotero y operador) son mayores que la dispersión de cada uno?”.</p>
-  </div>
+  
 
   <div class="pregunta" data-informe="Origen de la dispersión (11.7)" data-orden="6">
     <label for="disc-errores" style="font-weight:600">¿De dónde viene la dispersión de tus datos? ¿Qué fuentes de la lista pesaron más? ¿Son errores aleatorios, sistemáticos o groseros?</label>
     <textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea>
-    <details><summary>Pista (complementaria)</summary><p>Compará la resolución de la balanza con tu desvío estándar: ¿cuántas veces más chico es? En el <a href="#sim-cuaderno">simulador 1</a> hacé una serie como dice el manual y otra con el gotero inclinado o goteando rápido: ¿qué cambia, el promedio, el desvío o los dos? ¿Y si se pierde la cuenta de una gota?</p></details>
+    <details><summary>Pista (complementaria)</summary><p>Compará la resolución de la balanza con tu desvío estándar: ¿cuántas veces más chico es? En el <a href="#sim-cuaderno">simulador 1</a> hacé una serie como dice la práctica y otra con el gotero inclinado o goteando rápido: ¿qué cambia, el promedio, el desvío o los dos? ¿Y si se pierde la cuenta de una gota?</p></details>
   </div>
 </section>
 
@@ -871,7 +879,7 @@ table.rubrica .auto.mal{color:var(--heat)}
   <p>Construir un histograma con los datos de todo el curso (intervalos de 0,02 g) y señalar el promedio y el intervalo de ±<i>s</i>. Graficar también los promedios de cada grupo con su intervalo de confianza, para compararlos.</p>
 
   <div class="bloque-anexo" data-anexo="A.5.8">
-    <p class="anexo-tit"><span class="ref manual">Manual · A.5.8</span> Construcción de gráficos (fragmento)</p>
+    <p class="anexo-tit"><span class="ref sec">A.5.8</span> Construcción de gráficos (fragmento)</p>
     <ul class="orig">
       <li>Cada eje lleva el nombre de la magnitud y la unidad entre paréntesis: Temperatura (°C).</li>
       <li>La escala aprovecha el espacio disponible y no necesariamente empieza en cero.</li>
@@ -885,14 +893,14 @@ table.rubrica .auto.mal{color:var(--heat)}
     <div class="botones no-print hist-ctl">
       <span class="note">Ancho de los intervalos:</span>
       <div class="seg" id="hist-ancho" role="group" aria-label="Ancho de los intervalos">
-        <button type="button" data-a="0.02" aria-pressed="true">0,02 g (manual)</button><button type="button" data-a="0.01">0,01 g</button><button type="button" data-a="0.005">0,005 g</button>
+        <button type="button" data-a="0.02" aria-pressed="true">0,02 g (procedimiento)</button><button type="button" data-a="0.01">0,01 g</button><button type="button" data-a="0.005">0,005 g</button>
       </div>
       <label class="mz-chk"><input type="checkbox" id="hist-normal"> Superponer la campana normal</label>
     </div>
     <div data-informe="Histograma del curso (11.8)" data-orden="7">
       <figure class="grafico" id="graf-hist" style="margin:0"></figure>
     </div>
-    <p class="note">Cada barra cuenta cuántas masas de la planilla del curso caen en ese intervalo. La línea vertical es el promedio y la franja, ± un desvío estándar. Con el ancho que pide el manual, los intervalos son del orden de <i>s</i>; los otros dos anchos (agregados) muestran cómo cambia el aspecto del histograma con la misma información.</p>
+    <p class="note">Cada barra cuenta cuántas masas de la planilla del curso caen en ese intervalo. La línea vertical es el promedio y la franja, ± un desvío estándar. Con el ancho que pide la práctica, los intervalos son del orden de <i>s</i>; los otros dos anchos (agregados) muestran cómo cambia el aspecto del histograma con la misma información.</p>
   </div>
 
   <div class="bloque-extra">
@@ -932,11 +940,11 @@ table.rubrica .auto.mal{color:var(--heat)}
   <header class="s-head"><div class="titles"><p class="kicker">Cierre</p><h2>Informe breve</h2></div><div class="meta"></div></header>
 
   <div class="bloque-anexo" data-anexo="A.6.3">
-    <p class="anexo-tit"><span class="ref manual">Manual · A.6.3</span> Informe breve (hoja de resultados)</p>
+    <p class="anexo-tit"><span class="ref sec">A.6.3</span> Informe breve (hoja de resultados)</p>
     <p>Para prácticas cortas o de rutina, alcanza con una hoja que contenga: encabezado; objetivo; tabla de datos; un cálculo de ejemplo; resultado con incertidumbre; comparación con el valor de referencia o con la normativa (por ejemplo, el Código Alimentario Argentino), y una conclusión de dos o tres oraciones.</p>
   </div>
   <div class="bloque-anexo" data-anexo="A.6.4">
-    <p class="anexo-tit"><span class="ref manual">Manual · A.6.4</span> Criterios de redacción (fragmento)</p>
+    <p class="anexo-tit"><span class="ref sec">A.6.4</span> Criterios de redacción (fragmento)</p>
     <ul class="orig">
       <li>No informar resultados sin unidades ni con más cifras de las que la medición permite.</li>
       <li>Distinguir con claridad los datos medidos, los calculados y los tomados de bibliografía.</li>
@@ -968,7 +976,7 @@ table.rubrica .auto.mal{color:var(--heat)}
     <div class="pregunta">
       <label for="ib-comparacion">Comparación con el valor de referencia</label>
       <textarea id="ib-comparacion" data-guardar placeholder="Con qué valor se compara, de qué fuente, el error relativo y si la diferencia es mayor o menor que la incertidumbre."></textarea>
-      <details><summary>Ayuda (complementaria)</summary><p>El manual no da un valor de referencia para la gota (ver la observación de abajo). Podés comparar con la equivalencia habitual de 0,05 mL por gota (la de la pregunta 5), citando su origen, o con el promedio del curso.</p></details>
+      <details><summary>Ayuda (complementaria)</summary><p>El valor de referencia está en la sección 11.7, con su fuente. También podés comparar con el promedio del curso.</p></details>
     </div>
     <div class="pregunta">
       <label for="ib-conclusion">Conclusión (dos o tres oraciones)</label>
@@ -977,11 +985,11 @@ table.rubrica .auto.mal{color:var(--heat)}
     </div>
   </div>
 
-  <div class="nota extra obs">
-    <p><b>¿Con qué valor de referencia se compara?</b> El anexo A.6.3 pide comparar el resultado con un valor de referencia, y el A.5.4 agrega que “siempre se indica la fuente del valor de referencia”. Para la masa o el volumen de una gota el capítulo no da ninguno: la equivalencia de 0,05 mL aparece solo en la pregunta 5, sin fuente. Además, el tercer objetivo nombra una “discusión” que no figura entre las partes del informe breve del A.6.3. Sugerencia: citar como referencia el gotero normalizado de la Farmacopea Europea (20 gotas de agua a 20 °C = 1000 ± 50 mg) y agregar al informe breve una o dos oraciones de discusión.</p>
+  <div class="nota extra">
+    <p><b>La discusión.</b> El tercer objetivo nombra una “discusión”: en el informe breve alcanza con una o dos oraciones junto a la comparación.</p>
   </div>
 
-  <h3 style="margin-top:26px">Autoevaluación con la rúbrica <span class="ref manual">Manual · A.6.5</span></h3>
+  <h3 style="margin-top:26px">Autoevaluación con la rúbrica <span class="ref sec">A.6.5</span></h3>
   <div data-informe="Autoevaluación (rúbrica A.11)" data-orden="20">
     <div class="tabla-wrap">
       <table class="reg rubrica" id="rubrica" style="min-width:720px">
@@ -1002,7 +1010,7 @@ table.rubrica .auto.mal{color:var(--heat)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 11, pp. 43–46, y anexos A.5, A.6 y A.7.3. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -1010,7 +1018,7 @@ table.rubrica .auto.mal{color:var(--heat)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -1100,7 +1108,7 @@ table.rubrica .auto.mal{color:var(--heat)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1672,8 +1680,8 @@ table.rubrica .auto.mal{color:var(--heat)}
 /* =========================================================
    TGL-011 · Registro de datos, bitácora e informe de laboratorio
    (Tomo I, capítulo 11) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual (y los fragmentos citados de los anexos A.5 y A.6) está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica (y los fragmentos citados de los anexos A.5 y A.6) está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1774,7 +1782,7 @@ table.rubrica .auto.mal{color:var(--heat)}
   /* =======================================================
      Modelo de las gotas (compartido por los simuladores)
      ======================================================= */
-  // Valores típicos, no del manual: masa media de una gota de agua a 20 °C, gotero vertical, una gota por segundo.
+  // Valores típicos: masa media de una gota de agua a 20 °C, gotero vertical, una gota por segundo.
   const TEC = {
     incl: { vertical: { n: 'Vertical', dm: 0, ds: 0 }, algo: { n: 'Algo inclinado (≈ 20°)', dm: 0.035, ds: 0.015 }, mucho: { n: 'Muy inclinado (≈ 45°)', dm: 0.09, ds: 0.035 } },
     ritmo: { uno: { n: 'Una gota por segundo', dm: 0, ds: 0, seg: 1 }, rapido: { n: 'Rápido, apretando la perilla', dm: 0.06, ds: 0.02, seg: 0.35 }, irregular: { n: 'Irregular, de a ratos', dm: 0.02, ds: 0.035, seg: 0.8 } },
@@ -1853,7 +1861,7 @@ table.rubrica .auto.mal{color:var(--heat)}
         <label class="campo"><span>Gotas que se suman en cada medición: <b id="cm-kv">1</b></span><input type="range" id="cm-k" min="0" max="4" step="1" value="0"></label>
         <div class="botones"><button class="btn sm" type="button" id="cm-sumar">Sumar: hacer 400 mediciones</button></div>
         <div class="readouts" id="cm-ro"></div>
-        <p class="note">Cada gota tiene una variación que <i>no</i> tiene forma de campana: puede ser cualquier valor entre −10 % y +10 % de su tamaño medio, con la misma probabilidad (un rectángulo). Con una sola gota el histograma es plano; al sumar más gotas, los extremos se vuelven raros y aparece la campana. Valores ilustrativos, no del manual.</p>
+        <p class="note">Cada gota tiene una variación que <i>no</i> tiene forma de campana: puede ser cualquier valor entre −10 % y +10 % de su tamaño medio, con la misma probabilidad (un rectángulo). Con una sola gota el histograma es plano; al sumar más gotas, los extremos se vuelven raros y aparece la campana. Valores ilustrativos.</p>
       </div>`;
     const K = [1, 2, 3, 5, 20];
     let datos = [], k = 1;
@@ -1891,7 +1899,7 @@ table.rubrica .auto.mal{color:var(--heat)}
     const R = (x, y, t) => `<text x="${x}" y="${y}" class="f-rot" style="font-size:18px;font-weight:600">${t}</text>`;
     const glo = (x, y, w, h, l) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#FCE79A" stroke="#7A5A00" stroke-width="2"/>${l.map((t, i) => `<text x="${x + w / 2}" y="${y + 21 + i * 19}" text-anchor="middle" class="f-glo" style="font-size:16px">${t}</text>`).join('')}`;
     const fl = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#D0021B" stroke-width="2.6" marker-end="url(#f111-fl)"/>`;
-    const datos = ['0,9876', '0,9881', '0,9869', '0,9878', '0,9880', '0,9877', '0,9875', '0,9882', '0,9879', '0,9881'];
+    const datos = ['0,9876', '0,9581', '0,9869', '1,0078', '0,9650', '0,9877', '0,9475', '1,0112', '0,9979', '0,9705'];
     const tx = 506, ty = 110, rh = 18.5;
     let tabla = `<rect x="${tx}" y="${ty}" width="200" height="${22 + rh * 10}" fill="#fff" fill-opacity=".85" stroke="#1B2F8C" stroke-width="1.6"/>
       <rect x="${tx}" y="${ty}" width="200" height="22" fill="#D8E3F6" stroke="#1B2F8C" stroke-width="1.6"/>
@@ -1900,7 +1908,7 @@ table.rubrica .auto.mal{color:var(--heat)}
     datos.forEach((d, i) => {
       const y = ty + 22 + rh * (i + 1);
       tabla += `<path d="M${tx} ${y} H${tx + 200}" stroke="#1B2F8C" stroke-width="1"/>${M(tx + 27, y - 4.5, String(i + 1), { a: 'middle', s: 15 })}`;
-      if (i === 5) tabla += `${M(tx + 66, y - 4.5, '0,9956', { s: 15 })}<path d="M${tx + 64} ${y - 9} L${tx + 112} ${y - 9}" stroke="#D0021B" stroke-width="2"/>${M(tx + 118, y - 4.5, '0,9877', { s: 15 })}${M(tx + 168, y - 4.5, 'G.P.', { s: 13 })}`;
+      if (i === 5) tabla += `${M(tx + 66, y - 4.5, '1,0367', { s: 15 })}<path d="M${tx + 64} ${y - 9} L${tx + 112} ${y - 9}" stroke="#D0021B" stroke-width="2"/>${M(tx + 118, y - 4.5, '0,9877', { s: 15 })}${M(tx + 168, y - 4.5, 'G.P.', { s: 13 })}`;
       else tabla += M(tx + 127, y - 4.5, d, { a: 'middle', s: 15 });
     });
     const grid = `<pattern id="f111-cuad" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0 H0 V13" fill="none" stroke="#CFDCEE" stroke-width=".8"/></pattern>`;
@@ -1997,7 +2005,7 @@ table.rubrica .auto.mal{color:var(--heat)}
     const SEL = (id, t, obj, v) => `<label class="campo"><span>${t}</span><select id="${id}">${Object.entries(obj).map(([k, o]) => `<option value="${k}"${k === v ? ' selected' : ''}>${o.n}</option>`).join('')}</select></label>`;
 
     raiz.innerHTML = `
-      <h3>1 · La mesada: balanza, gotero y cuaderno <span class="ref manual">Pasos 1 a 4</span></h3>
+      <h3>1 · La mesada: balanza, gotero y cuaderno <span class="ref sec">Pasos 1 a 4</span></h3>
       <p class="note">Tarás el vaso, dejás caer 20 gotas y <b>anotás vos</b> en el cuaderno lo que muestra la balanza. Como en el laboratorio, la balanza no guarda nada: cuando volvés a tarar o vaciás el vaso, la lectura anterior desaparece. Para corregir un valor, se tacha (queda legible) y se escribe el motivo. Al final, “Revisar el cuaderno” compara lo que anotaste con lo que pasó.</p>
       <div class="cb-grid">
         <div class="pila">
@@ -2058,7 +2066,7 @@ table.rubrica .auto.mal{color:var(--heat)}
           <div class="revision" id="cb-rev" aria-live="polite"></div>
         </div>
       </div>
-      <p class="modelo"><b>Modelo.</b> Cada gotero tiene una gota media sorteada al empezar la hoja: entre 0,0455 y 0,0545 g los goteros de vidrio (alrededor de la gota normalizada de 0,050 g) y entre 0,031 y 0,036 g la pipeta Pasteur, a 20 °C, vertical y a una gota por segundo. La gota es proporcional a la tensión superficial del agua, que baja un 0,21 % por grado. Cada serie tiene una variación propia (desvío 1,6 %: presión de la perilla, pulso) y cada gota, una variación de 3 %; con la balanza de 0,01 g el desvío entre series queda cerca del 2 %, como en el ejemplo de la sección 11.7. Gotero algo inclinado: gotas 3,5 % más grandes y 1,5 % más de variación entre series; muy inclinado: +9 % y +3,5 %. Goteo rápido: +6 % y +2 %; irregular: +2 % y +3,5 %. Burbujas en la punta: −2 % y +4 %. Con la cuenta mental y rápida, una serie de cada siete termina con 19 o 21 gotas (a veces 18 o 22). El agua del vaso se evapora a 0,5 mg por minuto. La balanza es la del laboratorio digital (lectura redondeada a su apreciación, tiempo de estabilización; la analítica fluctúa con las puertas abiertas). Temperatura del agua entre 19 y 25 °C; el termómetro se lee a 0,5 °C. Todos son valores ilustrativos: <b>no son datos del manual</b>, salvo las 20 gotas, las diez mediciones, la balanza de 0,01 g o mejor y la forma de registrar.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada gotero tiene una gota media sorteada al empezar la hoja: entre 0,0455 y 0,0545 g los goteros de vidrio (alrededor de la gota normalizada de 0,050 g) y entre 0,031 y 0,036 g la pipeta Pasteur, a 20 °C, vertical y a una gota por segundo. La gota es proporcional a la tensión superficial del agua, que baja un 0,21 % por grado. Cada serie tiene una variación propia (desvío 1,6 %: presión de la perilla, pulso) y cada gota, una variación de 3 %; con la balanza de 0,01 g el desvío entre series queda cerca del 2 %, como en el ejemplo de la sección 11.7. Gotero algo inclinado: gotas 3,5 % más grandes y 1,5 % más de variación entre series; muy inclinado: +9 % y +3,5 %. Goteo rápido: +6 % y +2 %; irregular: +2 % y +3,5 %. Burbujas en la punta: −2 % y +4 %. Con la cuenta mental y rápida, una serie de cada siete termina con 19 o 21 gotas (a veces 18 o 22). El agua del vaso se evapora a 0,5 mg por minuto. La balanza es la del laboratorio digital (lectura redondeada a su apreciación, tiempo de estabilización; la analítica fluctúa con las puertas abiertas). Temperatura del agua entre 19 y 25 °C; el termómetro se lee a 0,5 °C. Todos son valores ilustrativos: <b>son valores del modelo</b>, salvo las 20 gotas, las diez mediciones, la balanza de 0,01 g o mejor y la forma de registrar.</p>`;
 
     const msg = $('#cb-msg', raiz);
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
@@ -2318,7 +2326,7 @@ table.rubrica .auto.mal{color:var(--heat)}
       // tabla de lo que pasó
       const filasRev = D.med.map(m => {
         const anot = m.fila != null ? `fila ${m.fila + 1}${m.tachada ? ' (tachada)' : ''}` : (m.perdida ? '<span class="mal">se perdió</span>' : '—');
-        return `<tr><td>${m.k + 1}</td><td>${esc(m.got)}</td><td class="num">${m.gotas}</td><td class="num">${m.lectura != null ? esc(m.lectura) : (m.perdida ? '?' : '—')}</td><td>${anot}</td><td>${[m.sinTara ? 'sin tarar' : '', m.tec.incl !== 'vertical' ? TEC.incl[m.tec.incl].n.toLowerCase() : '', m.tec.ritmo !== 'uno' ? TEC.ritmo[m.tec.ritmo].n.toLowerCase() : '', m.tec.punta !== 'limpia' ? 'burbujas' : ''].filter(Boolean).join('; ') || 'como indica el manual'}</td></tr>`;
+        return `<tr><td>${m.k + 1}</td><td>${esc(m.got)}</td><td class="num">${m.gotas}</td><td class="num">${m.lectura != null ? esc(m.lectura) : (m.perdida ? '?' : '—')}</td><td>${anot}</td><td>${[m.sinTara ? 'sin tarar' : '', m.tec.incl !== 'vertical' ? TEC.incl[m.tec.incl].n.toLowerCase() : '', m.tec.ritmo !== 'uno' ? TEC.ritmo[m.tec.ritmo].n.toLowerCase() : '', m.tec.punta !== 'limpia' ? 'burbujas' : ''].filter(Boolean).join('; ') || 'como indica la práctica'}</td></tr>`;
       }).join('');
       $('#cb-rev', raiz).innerHTML = `<div class="nota extra"><p><b>Revisión del cuaderno</b></p><ul>${it.join('')}</ul>
         ${D.med.length ? `<p style="margin-top:8px"><b>Lo que pasó en la mesada</b> (la balanza no lo guarda; el simulador sí, para la revisión)</p><div class="bitacora entera"><table><thead><tr><th>Serie</th><th>Gotero</th><th>Gotas que cayeron</th><th>Lectura al anotar (g)</th><th>En el cuaderno</th><th>Condiciones</th></tr></thead><tbody>${filasRev}</tbody></table></div>
@@ -2451,12 +2459,12 @@ table.rubrica .auto.mal{color:var(--heat)}
     const guardar = () => LD.poner('curso', D);
     const sel = (id, t, ops, v) => `<label class="campo"><span>${t}</span><select id="${id}">${ops.map(([k, n]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
     raiz.innerHTML = `
-      <h3>2 · La planilla del curso <span class="ref manual">Paso 5 · secciones 11.7 y 11.8</span></h3>
+      <h3>2 · La planilla del curso <span class="ref sec">Paso 5 · secciones 11.7 y 11.8</span></h3>
       <p class="note">Cada grupo hace sus diez mediciones con su gotero. Elegí cómo son los goteros y cómo trabajan los grupos, y mirá el histograma y los promedios. Después podés pasar el curso a la planilla común de la sección 11.6.</p>
       <div class="cu-ctl">
         ${sel('cu-n', 'Grupos', [[4, '4'], [6, '6'], [8, '8'], [10, '10'], [12, '12']], D.cfg.n)}
         ${sel('cu-got', 'Goteros', [['mismo', 'Todos del mismo modelo'], ['distintos', 'Cada grupo un gotero distinto'], ['mezcla', 'Mitad goteros, mitad pipetas Pasteur']], D.cfg.got)}
-        ${sel('cu-tec', 'Técnica', [['manual', 'Todos como indica el manual'], ['algunos', 'Algunos grupos inclinan el gotero o gotean rápido'], ['todos', 'Todos apurados (rápido e inclinado)']], D.cfg.tec)}
+        ${sel('cu-tec', 'Técnica', [['manual', 'Todos como indica la práctica'], ['algunos', 'Algunos grupos inclinan el gotero o gotean rápido'], ['todos', 'Todos apurados (rápido e inclinado)']], D.cfg.tec)}
         ${sel('cu-cuenta', 'Cuenta de las gotas', [['atenta', 'Atenta en todos los grupos'], ['distraida', 'Distraída en algunos grupos']], D.cfg.cuenta)}
         ${sel('cu-bal', 'Balanza', [['g2', '0,01 g'], ['g3', '0,001 g']], D.cfg.bal)}
       </div>
@@ -2475,7 +2483,7 @@ table.rubrica .auto.mal{color:var(--heat)}
           </div>
         </div>
       </div>
-      <p class="modelo"><b>Modelo.</b> El mismo del simulador 1, con una temperatura común (20 a 24 °C). “Mismo modelo”: gotas medias de 0,0495 g ± 0,4 % entre unidades; “distintos”: entre 0,0455 y 0,0545 g; pipetas Pasteur: entre 0,031 y 0,036 g. “Algunos grupos”: un tercio de los grupos inclina el gotero o gotea rápido; “todos apurados”: todos gotean rápido y con el gotero algo inclinado. Cuenta distraída: en cuatro de cada diez grupos, una serie de cada siete termina con 19 o 21 gotas. El histograma usa intervalos de 0,02 g, como pide la sección 11.8. <b>No son datos del manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> El mismo del simulador 1, con una temperatura común (20 a 24 °C). “Mismo modelo”: gotas medias de 0,0495 g ± 0,4 % entre unidades; “distintos”: entre 0,0455 y 0,0545 g; pipetas Pasteur: entre 0,031 y 0,036 g. “Algunos grupos”: un tercio de los grupos inclina el gotero o gotea rápido; “todos apurados”: todos gotean rápido y con el gotero algo inclinado. Cuenta distraída: en cuatro de cada diez grupos, una serie de cada siete termina con 19 o 21 gotas. El histograma usa intervalos de 0,02 g, como pide la sección 11.8.</p>`;
     const msg = $('#cu-msg', raiz);
     function leerCfg() { D.cfg = { n: +$('#cu-n', raiz).value, got: $('#cu-got', raiz).value, tec: $('#cu-tec', raiz).value, cuenta: $('#cu-cuenta', raiz).value, bal: $('#cu-bal', raiz).value }; }
     function correr() {
@@ -2494,7 +2502,7 @@ table.rubrica .auto.mal{color:var(--heat)}
         const v = []; let malas = 0;
         for (let i = 0; i < 10; i++) { const s = serie(m0, T, tec, r); if (s.gotas !== 20) malas++; v.push(+lecturaDe(s.masa, ap).toFixed(d)); }
         const desc = [tec.incl !== 'vertical' ? TEC.incl[tec.incl].n.toLowerCase() : '', tec.ritmo !== 'uno' ? 'goteo rápido' : '', malas ? `${malas} serie${malas > 1 ? 's' : ''} con la cuenta mal` : ''].filter(Boolean).join('; ');
-        D.grupos.push({ g: 'G' + (g + 1), got, v, desc: desc || 'como indica el manual', dec: d });
+        D.grupos.push({ g: 'G' + (g + 1), got, v, desc: desc || 'como indica la práctica', dec: d });
       }
       D.cond = `${c.n} grupos; ${$('#cu-got', raiz).selectedOptions[0].text.toLowerCase()}; ${$('#cu-tec', raiz).selectedOptions[0].text.toLowerCase()}; cuenta ${c.cuenta === 'atenta' ? 'atenta' : 'distraída en algunos grupos'}; balanza de ${num(ap, d)} g; agua a ${num(T, 1)} °C.`;
       guardar(); pintar();
@@ -2527,10 +2535,10 @@ table.rubrica .auto.mal{color:var(--heat)}
     const D = Object.assign({ n: 10, s: 0.021, met: 't' }, LD.obtener('ic', {}));
     const sel = (id, t, ops, v) => `<label class="campo"><span>${t}</span><select id="${id}">${ops.map(([k, n]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
     raiz.innerHTML = `
-      <h3>3 · Cien intervalos de confianza <span class="ref manual">Sección 11.7 · pregunta 2</span></h3>
+      <h3>3 · Cien intervalos de confianza <span class="ref sec">Sección 11.7 · pregunta 2</span></h3>
       <p class="note">Si el valor verdadero de 20 gotas de un gotero fuera 0,982 g y cada serie tuviera un desvío de 0,021 g (los números del ejemplo de la sección 11.7), ¿qué pasaría si cien grupos hicieran cada uno su serie y calcularan su intervalo? Cada barra es el intervalo de un grupo; las rojas no contienen el valor verdadero.</p>
       <div class="ic-ctl">
-        ${sel('ic-n', 'Mediciones por grupo (n)', [[3, '3'], [5, '5'], [10, '10 (como el manual)'], [20, '20'], [40, '40']], D.n)}
+        ${sel('ic-n', 'Mediciones por grupo (n)', [[3, '3'], [5, '5'], [10, '10 (como el procedimiento)'], [20, '20'], [40, '40']], D.n)}
         ${sel('ic-s', 'Desvío de cada serie', [[0.021, '0,021 g (ejemplo 11.7)'], [0.01, '0,010 g'], [0.04, '0,040 g']], D.s)}
         ${sel('ic-met', 'Intervalo', [['t', 'x̄ ± t s/√n (anexo A.5.4)'], ['sin', 'x̄ ± s/√n (sin t)'], ['2', 'x̄ ± 2 s/√n']], D.met)}
       </div>
@@ -2582,7 +2590,7 @@ table.rubrica .auto.mal{color:var(--heat)}
   function setCampo(id, v) { const el = document.getElementById(id); if (!el) return; el.value = v; LD.poner('campo:' + id, v); }
   function avisoTraer(btn, t) { const o = btn.textContent; btn.textContent = t; setTimeout(() => { btn.textContent = o; }, 2400); }
   const propios = () => { const out = []; for (let i = 1; i <= 10; i++) { const s = $('#m' + i).value, v = leer(s); if (s.trim() && isFinite(v)) out.push({ i, s: s.trim(), v }); } return out; };
-  const FIG = ['0,9876', '0,9881', '0,9869', '0,9878', '0,9880', '0,9877', '0,9875', '0,9882', '0,9879', '0,9881'];
+  const FIG = ['0,9876', '0,9581', '0,9869', '1,0078', '0,9650', '0,9877', '0,9475', '1,0112', '0,9979', '0,9705'];
   const EJ = ['0,96', '1,00', '0,98', '0,95', '1,01', '0,97', '0,99', '1,01', '0,96', '0,99'];
 
   $('#c111-traer').addEventListener('click', e => { $('#cb-pasar').click(); avisoTraer(e.currentTarget, 'Listo'); });
@@ -2676,7 +2684,7 @@ table.rubrica .auto.mal{color:var(--heat)}
     if (q) {
       const qc = q.qc;
       h += `<p>Dato más alejado: ${num(q.x, B.d0)} g (el ${q.lado === 'alto' ? 'mayor' : 'menor'}); más próximo: ${num(q.prox, B.d0)} g; rango: ${num(q.max - q.min, B.d0)} g.</p>
-        <p><i>Q</i> = |${num(q.x, B.d0)} − ${num(q.prox, B.d0)}| / ${num(q.max - q.min, B.d0)} = <b>${num(q.Q, 3)}</b>; <i>Q</i><sub>crítico</sub> (<i>n</i> = ${q.n}) = ${isFinite(qc.q) ? num(qc.q, 3) + (qc.extra ? ' <span class="tag">no está en el cuadro A.10</span>' : ' (cuadro A.10)') : '<span class="alerta">no hay valor para este n</span>'}.</p>`;
+        <p><i>Q</i> = |${num(q.x, B.d0)} − ${num(q.prox, B.d0)}| / ${num(q.max - q.min, B.d0)} = <b>${num(q.Q, 3)}</b>; <i>Q</i><sub>crítico</sub> (<i>n</i> = ${q.n}) = ${isFinite(qc.q) ? num(qc.q, 3) + (qc.extra ? ' (cuadro A.10)' : ' (cuadro A.10)') : '<span class="alerta">no hay valor para este n</span>'}.</p>`;
       if (isFinite(qc.q)) {
         if (q.Q > qc.q) {
           const resto = datos.filter(x => x.v !== q.x || (x.v === q.x && x !== datos.find(y => y.v === q.x)));
@@ -2727,7 +2735,7 @@ table.rubrica .auto.mal{color:var(--heat)}
       const a = Math.min(lo, rMin) - rng * 0.2, b = Math.max(hi, rMax) + rng * 0.2;
       const X = t => ml + (t - a) / (b - a) * (W - ml - mr);
       let svg = '';
-      if (isFinite(lim)) svg += alto ? `<rect x="${X(lim)}" y="30" width="${W - mr - X(lim)}" height="70" fill="#C2452D" opacity=".12"/>` : `<rect x="${ml}" y="30" width="${X(lim) - ml}" height="70" fill="#C2452D" opacity=".12"/>`;
+      if (isFinite(lim)) svg += alto ? `<rect x="${X(lim)}" y="30" width="${Math.max(0, W - mr - X(lim))}" height="70" fill="#C2452D" opacity=".12"/>` : `<rect x="${ml}" y="30" width="${Math.max(0, X(lim) - ml)}" height="70" fill="#C2452D" opacity=".12"/>`;
       svg += `<line x1="${ml}" x2="${W - mr}" y1="80" y2="80" stroke="#9AA5AB"/>`;
       const paso = (b - a) > 0.2 ? 0.05 : (b - a) > 0.06 ? 0.02 : (b - a) > 0.02 ? 0.01 : 0.002;
       for (let t = Math.ceil(a / paso) * paso; t <= b; t += paso) svg += `<line x1="${X(t)}" x2="${X(t)}" y1="80" y2="85" stroke="#6B7B83"/><text x="${X(t)}" y="100" text-anchor="middle" class="gr-eje">${num(t, paso < 0.01 ? 3 : 2)}</text>`;

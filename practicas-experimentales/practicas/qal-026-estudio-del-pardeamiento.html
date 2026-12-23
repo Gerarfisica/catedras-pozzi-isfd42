@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -501,7 +509,7 @@ table.reg td input.mal{color:var(--heat)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -534,10 +542,10 @@ table.reg td input.mal{color:var(--heat)}
   <p class="lead">El pardeamiento es el oscurecimiento de los alimentos. Puede ser deseable (corteza del pan, carne asada, café tostado, dulce de leche) o indeseable (fruta cortada, leche en polvo almacenada). Hay dos tipos:</p>
   <ul class="orig">
     <li><b>Enzimático:</b> al cortar o golpear frutas y hortalizas, la enzima <span class="term">polifenoloxidasa</span> entra en contacto con los polifenoles y el oxígeno del aire, y los oxida a quinonas, que se polimerizan y forman pigmentos pardos (melaninas). Se previene inactivando la enzima con calor (escaldado), bajando el pH (jugo de limón), con antioxidantes como el ácido ascórbico (que reduce las quinonas), con frío o excluyendo el oxígeno.</li>
-    <li><b>No enzimático:</b> la <span class="term">reacción de Maillard</span> entre azúcares reductores y grupos amino de aminoácidos y proteínas, que en caliente produce compuestos de aroma y color característicos; y la <span class="term">caramelización</span>, la descomposición de los azúcares por calentamiento intenso, sin aminoácidos. La reacción de Maillard se acelera con la temperatura, a pH alcalino y con poca agua. Los azúcares no reductores (sacarosa) no participan hasta que se hidrolizan.</li>
+    <li><b>No enzimático:</b> la <span class="term">reacción de Maillard</span> entre azúcares reductores y grupos amino de aminoácidos y proteínas, que en caliente produce compuestos de aroma y color característicos; y la <span class="term">caramelización</span>, la descomposición de los azúcares por calentamiento intenso, sin aminoácidos. La reacción de Maillard se acelera con la temperatura, a pH alcalino y con poca agua (actividad de agua entre 0,60 y 0,85). Los azúcares no reductores (sacarosa) no participan hasta que se hidrolizan.</li>
   </ul>
   <p>El avance del pardeamiento no enzimático en soluciones se sigue midiendo la absorbancia a 420 nm (zona del violeta-azul, que absorben los pigmentos pardos).</p>
-  <div class="nota extra obs"><p><b>“Con poca agua” tiene un límite.</b> La velocidad es máxima con una actividad de agua intermedia, entre 0,60 y 0,85 según una revisión de 2021. En un alimento muy seco vuelve a bajar, porque las moléculas casi no se mueven. Por eso la leche en polvo se arruina antes si toma humedad. La actividad de agua se mide en QAl-003.</p></div>
+  <div class="nota extra"><p><b>“Con poca agua” tiene un límite.</b> La velocidad es máxima con una actividad de agua intermedia, entre 0,60 y 0,85 según una revisión de 2021. En un alimento muy seco vuelve a bajar, porque las moléculas casi no se mueven. Por eso la leche en polvo se arruina antes si toma humedad. La actividad de agua se mide en QAl-003.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Qué pardeamiento es?</h3>
     <p class="note">Para decidir, tres preguntas: ¿hubo calor intenso?, ¿hay una enzima activa y aire?, ¿hay azúcar reductor junto con grupos amino? En los alimentos tostados suelen ocurrir Maillard y caramelización a la vez: elegí el proceso principal.</p>
@@ -558,43 +566,47 @@ table.reg td input.mal{color:var(--heat)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="55.3, 55.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 55</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Cuchillo, platos blancos, vasos, baño de agua hirviente, cronómetro, tubos de ensayo con tapa, espectrofotómetro o colorímetro (filtro violeta), cubetas, cápsula de porcelana, placa calefactora, cámara de fotos o colorímetro (QAl-018).</p>
-  <p><b>Reactivos.</b> Manzana, banana, papa; jugo de limón; ácido ascórbico al 1 %; NaCl al 2 %; glucosa 0,5 M; sacarosa 0,5 M; glicina 0,5 M; soluciones reguladoras de pH 6 (fosfato) y 9 (carbonato); azúcar común.</p>
+  <p><b>Materiales.</b> Cuchillo, platos blancos, vasos, baño de agua hirviente, cronómetro, tubos de ensayo con tapa, espectrofotómetro o colorímetro (filtro violeta), cubetas, cápsula de porcelana, placa calefactora, cámara de fotos o colorímetro (QAl-018), pH-metro, recipiente con agua helada.</p>
+  <p><b>Reactivos.</b> Manzana, banana, papa; jugo de limón; ácido ascórbico al 1 %; NaCl al 2 %; glucosa 0,5 M; sacarosa 0,5 M; glicina 0,5 M; soluciones reguladoras 0,1 M de pH 6 (fosfato) y 9 (carbonato); glicina 0,5 M llevada a pH 9,0 con NaOH 1 M (para los tubos de pH 9); azúcar común.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Falta la concentración de los reguladores, y cambia el resultado.</b> La glicina 0,5 M entra al tubo casi neutra y su grupo amino toma parte de la base del regulador. Con carbonato 0,1 M, la mezcla que se preparó “a pH 9” queda cerca de 8 (cálculo de equilibrio). Hay que usar un regulador más concentrado o, mejor, ajustar el pH de la mezcla ya armada. Se puede probar en <a href="#sim-mai">los tubos</a>.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 55.10</span></h3>
+  <div class="nota extra"><p><b>Por qué se ajusta la glicina.</b> La glicina 0,5 M entra al tubo casi neutra y su grupo amino toma parte de la base del regulador. Con carbonato 0,1 M, la mezcla que se preparó “a pH 9” queda cerca de 8 (cálculo de equilibrio). Llevando antes la glicina a pH 9,0, la mezcla queda en 9. Se puede comparar en <a href="#sim-mai">los tubos</a>.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 55.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Ácido ascórbico (vitamina C) y comprimidos comerciales (C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; no consumir muestras de laboratorio</dd></dl></article>
     <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
     <article class="fds"><h4>Glucosa, sacarosa y almidón (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
     <article class="fds"><h4>Glicina (H<sub>2</sub>NCH<sub>2</sub>COOH)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no peligrosa según SGA</dd></dl></article>
+    <article class="fds"><h4>Carbonato de sodio anhidro (p.a.) (Na<sub>2</sub>CO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Soluciones reguladoras de calibración (pH 4, 7 y 10) (mezclas)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma en general</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna o H319 según formulación (preliminar)</dd><dt>Estado de verificación</dt><dd>consultar la FDS del proveedor</dd></dl></article>
     <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>La ficha de los reguladores es la de otras soluciones.</b> Acá se usan de pH 6 (fosfato) y 9 (carbonato), que se preparan en el laboratorio, y la ficha es la de los de calibración (4, 7 y 10). El carbonato de sodio sólido provoca irritación ocular grave (H319): anteojos al prepararlo.</p></div>
+  <div class="nota extra"><p>La ficha de los reguladores es la de los de calibración (4, 7 y 10); acá se usan de pH 6 y 9, preparados en el laboratorio. Anteojos al prepararlos.</p></div>
+
 
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="55.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 55</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-55-1"><div class="escena" id="fig551"></div>
-    <figcaption><b>Figura 55.1:</b> Pardeamiento enzimático y no enzimático.</figcaption></figure>
-  <div class="nota extra obs"><p><b>La figura y los pasos no usan los mismos tiempos.</b> En la figura las rodajas se miran a 0, 10, 30 y 60 minutos y los tubos, a 0, 10, 30 y 60. El texto pide 0, 15, 30 y 60 para las rodajas y 0, 10, 20, 30 y 45 para los tubos, que son los del cuadro 55.1: seguí el texto. La figura tampoco muestra el agua salada ni la heladera, y tiene cinco filas de platos para cuatro tiempos.</p></div>
+    <figcaption><b>Figura 55.1:</b> Pardeamiento enzimático y no enzimático. Los tiempos y los tratamientos son los de los pasos.</figcaption></figure>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span>Pardeamiento enzimático</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Cortar rodajas iguales de cada fruta u hortaliza y tratarlas: sin tratamiento; sumergidas 1 minuto en jugo de limón, en ácido ascórbico o en agua salada; escaldadas 2 minutos en agua hirviente; guardadas en la heladera.<br><a class="ir no-print" href="#sim-rod">Probar los tratamientos →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Cortar rodajas iguales, de 5 mm de espesor, de cada fruta u hortaliza y tratarlas: sin tratamiento; sumergidas 1 minuto en jugo de limón, en ácido ascórbico, en agua salada o en agua sola (control); escaldadas 2 minutos en agua hirviente y enfriadas en agua helada; guardadas en la heladera.<br><a class="ir no-print" href="#sim-rod">Probar los tratamientos →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Observar y fotografiar a los 0, 15, 30 y 60 minutos. Ordenar los tratamientos según el grado de pardeamiento (o medir el color, QAl-018).</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Falta un control: una rodaja sumergida 1 minuto en agua sola.</b> Sumergir ya cambia algo, porque el agua arrastra parte de los polifenoles y de la enzima que quedaron sueltos en el corte. Sin ese control no se sabe cuánto se debe al limón, al ascórbico o a la sal. Además, el jugo de limón tiene alrededor de 39 mg de vitamina C cada 100 g: actúa por el pH y también como antioxidante.</p></div>
-  <div class="nota extra obs"><p><b>Dos minutos no alcanzan para una rodaja gruesa.</b> La polifenoloxidasa de la manzana resiste: a 78 °C tarda entre 2,5 y 4,3 minutos en perder la mitad de la actividad. Hay que llevar el centro bien por encima de esa temperatura. Con rodajas de 5 mm se logra. Con 1 cm depende de cómo se enfríe: en agua helada, el centro conserva la mayor parte de la enzima. Con 1,5 cm la conserva siempre: la superficie queda clara, pero al cortarla el medio se oscurece. El manual no indica espesor ni enfriamiento. Se ve en <a href="#sim-esc">el escaldado</a>.</p></div>
+  <div class="nota extra"><p><b>Para qué sirve la rodaja en agua sola.</b> Sumergir ya cambia algo, porque el agua arrastra parte de los polifenoles y de la enzima que quedaron sueltos en el corte. Sin ese control no se sabe cuánto se debe al limón, al ascórbico o a la sal. Además, el jugo de limón tiene alrededor de 39 mg de vitamina C cada 100 g: actúa por el pH y también como antioxidante.</p></div>
+  <div class="nota extra"><p><b>Dos minutos no alcanzan para una rodaja gruesa.</b> La polifenoloxidasa de la manzana resiste: a 78 °C tarda entre 2,5 y 4,3 minutos en perder la mitad de la actividad. Hay que llevar el centro bien por encima de esa temperatura. Con rodajas de 5 mm se logra. Con 1 cm depende de cómo se enfríe: en agua helada, el centro conserva la mayor parte de la enzima. Con 1,5 cm la conserva siempre: la superficie queda clara, pero al cortarla el medio se oscurece. Se ve en <a href="#sim-esc">el escaldado</a>.</p></div>
   <h3 class="parte"><span class="num">Parte 2</span>Reacción de Maillard</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Preparar tubos con 2 mL de glucosa, 2 mL de glicina y 2 mL de regulador de pH 6; lo mismo con pH 9; y controles: glucosa sin glicina (pH 9) y sacarosa con glicina (pH 9).<br><a class="ir no-print" href="#sim-mai">Preparar los tubos →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Calentar los tubos tapados en el baño hirviente. A los 0, 10, 20, 30 y 45 minutos, retirar una alícuota, enfriarla y medir la absorbancia a 420 nm (diluir si supera 1,5).</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Preparar tubos (cinco de cada mezcla, uno por tiempo) con 2 mL de glucosa, 2 mL de glicina y 2 mL de regulador de pH 6; lo mismo con pH 9; y controles: glucosa sin glicina (pH 9, con 2 mL de agua en su lugar) y sacarosa con glicina (pH 9).<br><a class="ir no-print" href="#sim-mai">Preparar los tubos →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Calentar los tubos tapados en el baño hirviente. A los 0, 10, 20, 30 y 45 minutos, retirar un tubo de cada mezcla, enfriarlo y medir la absorbancia a 420 nm (diluir si supera 1,5). Ajustar el cero con el regulador diluido a un tercio, sin azúcar ni glicina.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El líquido no alcanza para cinco lecturas.</b> Cada tubo tiene 6 mL y una cubeta común de 1 cm lleva unos 3 mL: después de dos lecturas no queda nada. Hay tres salidas: preparar un tubo por cada tiempo (20 tubos), usar cubetas de 1 mL, o diluir siempre cada alícuota y multiplicar por la dilución.</p></div>
-  <div class="nota extra obs"><p><b>Los controles también van a 6 mL.</b> En el tubo sin glicina se ponen 2 mL de agua en su lugar. Si no, la glucosa queda más concentrada que en los otros. Falta decir con qué se ajusta el cero: conviene agua con regulador, sin azúcar ni glicina.</p></div>
+  <div class="nota extra"><p><b>Con menos tubos.</b> Si hay cubetas de 1 mL, alcanza un tubo por mezcla: se retira 1 mL en cada tiempo.</p></div>
+
+  
   <h3 class="parte"><span class="num">Parte 3</span>Caramelización</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Calentar 5 g de azúcar en una cápsula, a fuego moderado, y observar los cambios de color y de olor. Retirar cuando esté ámbar oscuro.<br><a class="ir no-print" href="#sim-car">Hacer el caramelo →</a></div></li>
@@ -635,8 +647,8 @@ table.reg td input.mal{color:var(--heat)}
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button><button class="btn warn sm" type="button" id="c-borrar">Vaciar las tablas</button></div>
   <div data-informe="Parte 1: orden de los tratamientos (complementario)" data-orden="1">
     <h3>Parte 1: orden de los tratamientos <span class="tag">Complementario</span></h3>
-    <p class="note">A los 60 minutos, 1 es la rodaja menos parda y 7 la más parda (6 si no hiciste el control con agua sola). Si dos te parecen iguales, poneles el mismo número.</p>
-    <div class="tabla-wrap"><table class="reg" id="t-ord" style="min-width:420px"><thead><tr><th>Tratamiento</th><th>Manzana</th><th>Banana</th><th>Papa</th></tr></thead><tbody><tr><th scope="row">Sin tratamiento</th><td><select id="o-man-sin" data-guardar aria-label="Sin tratamiento, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-sin" data-guardar aria-label="Sin tratamiento, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-sin" data-guardar aria-label="Sin tratamiento, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Jugo de limón</th><td><select id="o-man-lim" data-guardar aria-label="Jugo de limón, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-lim" data-guardar aria-label="Jugo de limón, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-lim" data-guardar aria-label="Jugo de limón, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Ácido ascórbico al 1 %</th><td><select id="o-man-asc" data-guardar aria-label="Ácido ascórbico al 1 %, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-asc" data-guardar aria-label="Ácido ascórbico al 1 %, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-asc" data-guardar aria-label="Ácido ascórbico al 1 %, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Agua salada (NaCl al 2 %)</th><td><select id="o-man-sal" data-guardar aria-label="Agua salada (NaCl al 2 %), Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-sal" data-guardar aria-label="Agua salada (NaCl al 2 %), Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-sal" data-guardar aria-label="Agua salada (NaCl al 2 %), Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Escaldada 2 min</th><td><select id="o-man-esc" data-guardar aria-label="Escaldada 2 min, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-esc" data-guardar aria-label="Escaldada 2 min, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-esc" data-guardar aria-label="Escaldada 2 min, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">En la heladera</th><td><select id="o-man-hel" data-guardar aria-label="En la heladera, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-hel" data-guardar aria-label="En la heladera, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-hel" data-guardar aria-label="En la heladera, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Agua sola <span class="tag">agregado</span></th><td><select id="o-man-agu" data-guardar aria-label="Agua sola, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-agu" data-guardar aria-label="Agua sola, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-agu" data-guardar aria-label="Agua sola, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr></tbody></table></div>
+    <p class="note">A los 60 minutos, 1 es la rodaja menos parda y 7 la más parda. Si dos te parecen iguales, poneles el mismo número.</p>
+    <div class="tabla-wrap"><table class="reg" id="t-ord" style="min-width:420px"><thead><tr><th>Tratamiento</th><th>Manzana</th><th>Banana</th><th>Papa</th></tr></thead><tbody><tr><th scope="row">Sin tratamiento</th><td><select id="o-man-sin" data-guardar aria-label="Sin tratamiento, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-sin" data-guardar aria-label="Sin tratamiento, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-sin" data-guardar aria-label="Sin tratamiento, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Jugo de limón</th><td><select id="o-man-lim" data-guardar aria-label="Jugo de limón, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-lim" data-guardar aria-label="Jugo de limón, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-lim" data-guardar aria-label="Jugo de limón, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Ácido ascórbico al 1 %</th><td><select id="o-man-asc" data-guardar aria-label="Ácido ascórbico al 1 %, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-asc" data-guardar aria-label="Ácido ascórbico al 1 %, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-asc" data-guardar aria-label="Ácido ascórbico al 1 %, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Agua salada (NaCl al 2 %)</th><td><select id="o-man-sal" data-guardar aria-label="Agua salada (NaCl al 2 %), Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-sal" data-guardar aria-label="Agua salada (NaCl al 2 %), Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-sal" data-guardar aria-label="Agua salada (NaCl al 2 %), Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Escaldada 2 min</th><td><select id="o-man-esc" data-guardar aria-label="Escaldada 2 min, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-esc" data-guardar aria-label="Escaldada 2 min, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-esc" data-guardar aria-label="Escaldada 2 min, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">En la heladera</th><td><select id="o-man-hel" data-guardar aria-label="En la heladera, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-hel" data-guardar aria-label="En la heladera, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-hel" data-guardar aria-label="En la heladera, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr><tr><th scope="row">Agua sola</th><td><select id="o-man-agu" data-guardar aria-label="Agua sola, Manzana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-ban-agu" data-guardar aria-label="Agua sola, Banana"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><select id="o-pap-agu" data-guardar aria-label="Agua sola, Papa"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td></tr></tbody></table></div>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="o-ver">Comparar mi orden con el color medido en el simulador</button></div>
   <p class="note no-print" id="o-fb" aria-live="polite"></p>
@@ -650,14 +662,14 @@ table.reg td input.mal{color:var(--heat)}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="55.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 55</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Calcular la velocidad inicial de pardeamiento de cada tubo como la pendiente del tramo inicial de <i>A</i><sub>420</sub> en función del tiempo (corregida por la dilución).</p>
-  <p><b>Ejemplo.</b> Si a pH 9 la absorbancia pasa de 0,05 a 0,62 en 30 minutos y a pH 6 de 0,05 a 0,15, las velocidades son 0,019 y 0,0033 min<sup>−1</sup>: la reacción es unas 6 veces más rápida en medio alcalino. La glucosa sola y la sacarosa con glicina casi no cambian, porque falta el grupo amino o el azúcar reductor.</p>
+  <p>Calcular la velocidad media de pardeamiento de cada tubo como la pendiente entre 0 y 30 minutos de <i>A</i><sub>420</sub> en función del tiempo (corregida por la dilución), con el mismo tramo en todos los tubos.</p>
+  <p><b>Ejemplo.</b> Si a pH 9 la absorbancia pasa de 0,05 a 0,62 en 30 minutos y a pH 6 de 0,05 a 0,15, las velocidades son 0,019 y 0,0033 min<sup>−1</sup>: la reacción es unas 6 veces más rápida en medio alcalino. La glucosa sola y la sacarosa con glicina casi no cambian, porque falta el grupo amino o el azúcar reductor. Si la glucosa sola sube, se resta su velocidad a la del tubo con glicina.</p>
   <p><b>Fuentes de error:</b> temperatura del baño variable, evaporación en los tubos (tapar), turbidez, alícuotas mal enfriadas; en la parte 1, rodajas de distinto espesor y apreciación subjetiva del color.</p>
-  <div class="nota extra obs"><p><b>Los primeros minutos son los más lentos.</b> El color no aparece enseguida: el tubo tarda en calentarse y antes de los pigmentos pardos se forman productos incoloros. Cerca de pH neutro se midió un tiempo de demora y después una subida casi recta. Por eso la pendiente entre 0 y 10 minutos sale menor que la de 0 a 30. El ejemplo usa los 30 minutos completos, es decir, una velocidad <i>media</i>. Para comparar tubos hay que usar el mismo tramo en todos.</p></div>
-  <div class="nota extra obs"><p><b>La glucosa sola a pH 9 no tiene por qué dar cero.</b> En medio alcalino los azúcares también se descomponen sin aminoácidos, y a 100 °C eso puede hacer que se sobrestime la reacción de Maillard (Ajandouz y Puigserver, 1999). Este control mide justamente esa parte: si sube, se resta su velocidad.</p></div>
+  <div class="nota extra"><p><b>Los primeros minutos son los más lentos.</b> El color no aparece enseguida: el tubo tarda en calentarse y antes de los pigmentos pardos se forman productos incoloros. Cerca de pH neutro se midió un tiempo de demora y después una subida casi recta. Por eso la pendiente entre 0 y 10 minutos sale menor que la de 0 a 30. El ejemplo usa los 30 minutos completos, es decir, una velocidad <i>media</i>. Para comparar tubos hay que usar el mismo tramo en todos.</p></div>
+  <div class="nota extra"><p><b>La glucosa sola a pH 9 no tiene por qué dar cero.</b> En medio alcalino los azúcares también se descomponen sin aminoácidos, y a 100 °C eso puede hacer que se sobrestime la reacción de Maillard (Ajandouz y Puigserver, 1999). Este control mide justamente esa parte.</p></div>
   <div data-informe="Velocidades de pardeamiento (55.7)" data-orden="5">
     <h3>Tus velocidades <span class="tag">Complementario</span></h3>
-    <label class="campo" style="max-width:280px">Tramo inicial usado<select id="v-tr" data-guardar><option value="30">de 0 a 30 min (como en el ejemplo)</option><option value="20">de 0 a 20 min</option><option value="10">de 0 a 10 min</option></select></label>
+    <label class="campo" style="max-width:280px">Tramo usado<select id="v-tr" data-guardar><option value="30">de 0 a 30 min (como en el ejemplo)</option><option value="20">de 0 a 20 min</option><option value="10">de 0 a 10 min</option></select></label>
     <div class="tabla-wrap"><table class="reg" id="t-vel" style="min-width:0"><thead><tr><th>Tubo</th><th>Velocidad (min<sup>−1</sup>)</th></tr></thead><tbody><tr><th scope="row">Glucosa + glicina, pH 6</th><td class="num"><input id="v-a" data-guardar inputmode="decimal" aria-label="Velocidad: Glucosa + glicina, pH 6"></td></tr><tr><th scope="row">Glucosa + glicina, pH 9</th><td class="num"><input id="v-b" data-guardar inputmode="decimal" aria-label="Velocidad: Glucosa + glicina, pH 9"></td></tr><tr><th scope="row">Glucosa sola, pH 9</th><td class="num"><input id="v-c" data-guardar inputmode="decimal" aria-label="Velocidad: Glucosa sola, pH 9"></td></tr><tr><th scope="row">Sacarosa + glicina, pH 9</th><td class="num"><input id="v-d" data-guardar inputmode="decimal" aria-label="Velocidad: Sacarosa + glicina, pH 9"></td></tr><tr><th scope="row">Cociente entre pH 9 y pH 6 (glucosa + glicina)</th><td class="num"><input id="v-q" data-guardar inputmode="decimal" aria-label="Cociente de velocidades"></td></tr></tbody></table></div>
   </div>
   <div class="botones no-print"><button class="btn sm" type="button" id="v-ver">Verificar las velocidades</button></div>
@@ -715,7 +727,7 @@ table.reg td input.mal{color:var(--heat)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo IV, capítulo 55, pp. 231–234, y anexos A.3, A.5 y A.8. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -723,7 +735,7 @@ table.reg td input.mal{color:var(--heat)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -813,7 +825,7 @@ table.reg td input.mal{color:var(--heat)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1385,7 +1397,7 @@ table.reg td input.mal{color:var(--heat)}
 /* =========================================================
    QAl-026 · Estudio del pardeamiento (Tomo IV, capítulo 55)
    Recursos propios de la práctica. Todo lo que se arma aquí es
-   material complementario; el texto del manual está en index.html.
+   material complementario; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1405,6 +1417,16 @@ table.reg td input.mal{color:var(--heat)}
   const ro = L => L.map(([v, t]) => `<div class="readout"><b>${v}</b><span>${t}</span></div>`).join('');
 
   LD.iniciar({ codigo: 'QAl-026', titulo: 'Estudio del pardeamiento' });
+
+  /* ---------- Pictogramas del SGA (55.10) ---------- */
+  (function pictos() {
+    const rombo = (c, t) => `<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="${t}"><title>${t}</title><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/>${c}</svg>`;
+    const G = {
+      GHS05: ['Corrosivo', '<path d="M12 11 l5 2 l-2 5 l-5 -2 Z M23 11 l5 2 l-2 5 l-5 -2 Z" fill="#16222A"/><path d="M14 19 v3 M25 19 v3" stroke="#16222A" stroke-width="1.4" stroke-dasharray="1.5 1.5"/><path d="M10 25 H17 L18 27 H10 Z" fill="#16222A"/><path d="M21 25 H31 V28 H24 L22.5 26.5 Z" fill="#16222A"/>'],
+      GHS07: ['Exclamación', '<rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/>'],
+    };
+    $$('[data-picto]').forEach(el => { el.innerHTML = el.dataset.picto.split(' ').map(k => rombo(G[k][1], k + ': ' + G[k][0])).join(''); });
+  })();
 
   /* =======================================================
      Modelos
@@ -1428,7 +1450,7 @@ table.reg td input.mal{color:var(--heat)}
   // v: velocidad respecto de la rodaja sin tratar; d: demora en minutos; k: cambio de color por la cocción
   const TRA = {
     sin: { n: 'Sin tratamiento', v: 1, d: 0 }, lim: { n: 'Jugo de limón', v: .16, d: 8 }, asc: { n: 'Ácido ascórbico al 1 %', v: .9, d: 45 },
-    sal: { n: 'Agua salada', v: .4, d: 0 }, esc: { n: 'Escaldada 2 min', v: .02, d: 0, k: [-5, -1, 3] }, hel: { n: 'En la heladera', v: .35, d: 0 }, agu: { n: 'Agua sola (agregado)', v: .75, d: 0 }
+    sal: { n: 'Agua salada', v: .4, d: 0 }, esc: { n: 'Escaldada 2 min', v: .02, d: 0, k: [-5, -1, 3] }, hel: { n: 'En la heladera', v: .35, d: 0 }, agu: { n: 'Agua sola', v: .75, d: 0 }
   };
   const KT = Object.keys(TRA), TF = [0, 15, 30, 60];
   /** Avance del pardeamiento: 1 = rodaja sin tratar a los 60 min. */
@@ -1505,23 +1527,23 @@ table.reg td input.mal{color:var(--heat)}
     s += '<path d="M128 184 q22 -36 56 -28 q28 12 20 48 q-10 30 -42 30 q-34 -6 -34 -50 Z" fill="#FBF3D3" stroke="#B3322A" stroke-width="4"/><ellipse cx="168" cy="196" rx="4" ry="8" fill="#6B4A2A" transform="rotate(25 168 196)"/><ellipse cx="180" cy="200" rx="4" ry="8" fill="#6B4A2A" transform="rotate(-20 180 200)"/>';
     s += '<path d="M24 240 v14 a56 17 0 0 0 112 0 v-14" fill="#F0DFA0" stroke="#8A6A3F" stroke-width="1.6"/><ellipse cx="80" cy="240" rx="56" ry="17" fill="#FBF3D3" stroke="#8A6A3F" stroke-width="1.6"/><path d="M20 222 v12 a56 17 0 0 0 112 0 v-12" fill="#F0DFA0" stroke="#8A6A3F" stroke-width="1.6"/><ellipse cx="76" cy="222" rx="56" ry="17" fill="#FBF3D3" stroke="#8A6A3F" stroke-width="1.6"/>';
     s += caja(28, 288, 180, 46, ['Preparación', '(rodajas de manzana)'], 15) + fl(212, 196);
-    const cx = [398, 532, 666, 812], tit = [['Al aire', '(control)'], ['Con jugo', 'de limón', '(ácido)'], ['Escaldada', '(inactivación', 'enzimática)'], ['Con', 'antioxidante', '(ascórbico)']];
-    const col = [['#FBF3D3', '#FAEFC8', '#EFCB8A', '#CF8E3F', '#A9621F'], ['#F8EDBE', '#F8EDBE', '#F8E9A8', '#F8E38C', '#F7DE74'], ['#F5E9BC', '#F5E9BC', '#F5E9BC', '#F5E7B2', '#F4E5AC'], ['#F8EDC0', '#F8EDC0', '#F8EBB4', '#F8E9AA', '#F7E69E']];
+    const cx = [384, 476, 568, 660, 752, 844], tit = [['Al aire', '(control)'], ['Con jugo', 'de limón', '(ácido)'], ['Escaldada', '(inactivación', 'enzimática)'], ['Con', 'antioxidante', '(ascórbico)'], ['Con agua', 'salada'], ['En la', 'heladera']];
+    const col = [['#FBF3D3', '#EFCB8A', '#CF8E3F', '#A9621F'], ['#F8EDBE', '#F8EDBE', '#F8E9A8', '#F8E38C', '#F7DE74'], ['#F5E9BC', '#F5E9BC', '#F5E9BC', '#F5E7B2', '#F4E5AC'], ['#F8EDC0', '#F8EDC0', '#F8EBB4', '#F8E9AA'], ['#FBF3D3', '#F6E3B4', '#EDCF95', '#DDB06C'], ['#FBF3D3', '#F6E3B4', '#EDCF95', '#DDB06C']];
     cx.forEach((x, i) => {
-      s += caja(x - 62, 12, 124, 62, tit[i], 15, AM);
-      for (let j = 0; j < 5; j++) { const y = 104 + j * 52; s += `<ellipse cx="${x}" cy="${y}" rx="60" ry="24" fill="#DCEAF7" stroke="#16222A" stroke-width="1.6"/><ellipse cx="${x}" cy="${y - 1}" rx="46" ry="16" fill="#F4F9FD" stroke="#A9BFD0"/><path d="M${x - 34} ${y - 8} H${x + 34} Q${x + 28} ${y + 13} ${x} ${y + 13} Q${x - 28} ${y + 13} ${x - 34} ${y - 8} Z" fill="${col[i][j]}" stroke="${i ? '#8A7A3F' : '#B3522A'}" stroke-width="1.8"/>`; }
+      s += caja(x - 44, 12, 88, 62, tit[i], 12.2, AM);
+      for (let j = 0; j < 4; j++) { const y = 116 + j * 62; s += `<ellipse cx="${x}" cy="${y}" rx="43" ry="24" fill="#DCEAF7" stroke="#16222A" stroke-width="1.6"/><ellipse cx="${x}" cy="${y - 1}" rx="35" ry="16" fill="#F4F9FD" stroke="#A9BFD0"/><path d="M${x - 28} ${y - 8} H${x + 28} Q${x + 23} ${y + 13} ${x} ${y + 13} Q${x - 23} ${y + 13} ${x - 28} ${y - 8} Z" fill="${col[i][j]}" stroke="${i ? '#8A7A3F' : '#B3522A'}" stroke-width="1.8"/>`; }
     });
-    ['0', '10', '30', '60'].forEach((t, j) => { s += caja(252, 142 + j * 52, 82, 28, `<tspan font-style="italic">t</tspan> = ${t} min`, 13.5); });
+    ['0', '15', '30', '60'].forEach((t, j) => { s += caja(252, 102 + j * 62, 82, 28, `<tspan font-style="italic">t</tspan> = ${t} min`, 13.5); });
     s += marco(4, 352, 892, 250) + caja(14, 360, 250, 50, ['Pardeamiento no enzimático', '(Reacción de Maillard)'], 16.5) + caja(476, 360, 168, 30, 'Evolución del color', 15) + caja(664, 360, 224, 30, 'Medición espectrofotométrica', 14.5);
     const fr = (x, n) => `<rect x="${x + 14}" y="426" width="52" height="24" rx="5" fill="#1F7FD0" stroke="#16222A" stroke-width="1.5"/><path d="M${x + 18} 450 h44 v8 q18 6 18 22 v84 q0 10 -10 10 h-60 q-10 0 -10 -10 v-84 q0 -16 18 -22 Z" fill="#EAF6FB" stroke="#16222A" stroke-width="1.6"/>` + caja(x + 2, 506, 76, 42, [n, '(acuosa)'], 14, '#fff');
     s += fr(16, 'Glucosa') + T(112, 526, '+', 30) + fr(128, 'Glicina') + fl(216, 512);
     s += `<path d="M270 432 H400 V540 q0 8 -8 8 H278 q-8 0 -8 -8 Z" fill="#CFE6F1" stroke="#5F7F93" stroke-width="2"/>${[.12, .4, 1.1].map((A, i) => tubo(303 + i * 32, 424, 18, 100, 50, pardo(A), 1)).join('')}${[300, 335, 370].map(x => `<path d="M${x} 404 q7 -8 0 -16 q-7 -8 0 -16" fill="none" stroke="#7FB4D6" stroke-width="2.4"/>`).join('')}<rect x="258" y="548" width="154" height="26" rx="5" fill="#C9D1D6" stroke="#16222A" stroke-width="1.6"/><circle cx="276" cy="561" r="6" fill="#2E9B4F"/><rect x="298" y="552" width="74" height="18" rx="3" fill="#16222A"/><text x="335" y="566" text-anchor="middle" style="font:600 14px var(--sans)" fill="#FF6A5A">100 °C</text>` + caja(252, 576, 168, 22, 'Baño hirviente (tiempos de reacción)', 9.4) + fl(424, 492);
-    [.06, .3, .65, 1.5].forEach((A, i) => { s += tubo(488 + i * 46, 410, 25, 124, 80, pardo(A), 1) + caja(466 + i * 46, 544, 44, 38, [`<tspan font-style="italic">t</tspan> = ${['0', '10', '30', '60'][i]}`, 'min'], 12); });
+    [.06, .2, .4, .65, 1.1].forEach((A, i) => { s += tubo(480 + i * 38, 410, 24, 124, 80, pardo(A), 1) + caja(462 + i * 38, 544, 36, 38, [`<tspan font-style="italic">t</tspan>=${TI[i]}`, 'min'], 11); });
     s += fl(652, 492) + `<g transform="translate(694 446) scale(.72)">${aparato(0, 0, 'A = 0,682', '(420 nm)', pardo(.68))}</g>` + caja(708, 556, 168, 40, ['Espectrofotómetro', '(λ = 420 nm)'], 14);
     const av = (x, y) => `<path d="M${x} ${y} L${x + 32} ${y + 56} H${x - 32} Z" fill="#fff" stroke="#D0021B" stroke-width="6" stroke-linejoin="round"/><text x="${x}" y="${y + 49}" text-anchor="middle" style="font:700 38px var(--sans)" fill="#D0021B">!</text>`;
     s += marco(4, 610, 442, 84, '#D0021B') + av(48, 622) + T(98, 646, 'Baño hirviente:', 20, 'start') + T(98, 674, 'pinza de madera.', 20, 'start') + '<path d="M290 672 L424 632 l4 12 L296 684 Z M290 666 L420 662 l0 12 L296 684 Z" fill="#E2BE86" stroke="#16222A" stroke-width="1.6"/><ellipse cx="352" cy="663" rx="6" ry="12" fill="none" stroke="#4A555B" stroke-width="3"/>';
     s += marco(454, 610, 442, 84, '#D0021B') + av(498, 622) + T(548, 646, 'Las muestras', 20, 'start') + T(548, 674, 'no se consumen.', 20, 'start') + '<path d="M824 632 v38 M817 632 v12 q0 6 7 6 q7 0 7 -6 v-12 M842 632 q8 8 2 24 l-2 0 v14" fill="none" stroke="#16222A" stroke-width="4"/><circle cx="833" cy="652" r="33" fill="none" stroke="#D0021B" stroke-width="6"/><path d="M810 629 L856 675" stroke="#D0021B" stroke-width="6"/>';
-    $('#fig551').innerHTML = `<svg viewBox="0 0 900 700" role="img" aria-label="Pardeamiento enzimático: rodajas de manzana al aire, con jugo de limón, escaldadas y con ascórbico, a 0, 10, 30 y 60 minutos; la del aire se oscurece. Pardeamiento no enzimático: glucosa y glicina acuosas en baño hirviente a 100 °C; el color pasa de amarillo a pardo entre 0 y 60 minutos y se mide a 420 nm, con A = 0,682. Avisos: baño hirviente, pinza de madera; las muestras no se consumen.">${s}</svg>`;
+    $('#fig551').innerHTML = `<svg viewBox="0 0 900 700" role="img" aria-label="Pardeamiento enzimático: rodajas de manzana al aire, con jugo de limón, escaldadas, con ascórbico, con agua salada y en la heladera, a 0, 15, 30 y 60 minutos; la del aire se oscurece. Pardeamiento no enzimático: glucosa y glicina acuosas en baño hirviente a 100 °C; el color pasa de amarillo a pardo a los 0, 10, 20, 30 y 45 minutos y se mide a 420 nm, con A = 0,682. Avisos: baño hirviente, pinza de madera; las muestras no se consumen.">${s}</svg>`;
   })();
 
   /* ---------- Ejercicios de elegir ---------- */
@@ -1578,7 +1600,7 @@ table.reg td input.mal{color:var(--heat)}
     <div class="grupo" style="margin-top:12px"><label class="tiempo" for="ro-t">Tiempo desde el tratamiento: <output id="ro-o"></output></label><input type="range" id="ro-t" min="0" max="180" step="5">
       <div class="botones">${TF.map(t => `<button class="btn ghost sm" type="button" data-t="${t}">${t} min</button>`).join('')}<button class="btn sm" type="button" id="ro-fo">Fotografiar</button></div></div>
     <div class="explain" id="ro-fb" aria-live="polite">Avanzá el tiempo, fotografiá a los 0, 15, 30 y 60 minutos y ordená los tratamientos en la <a href="#t-ord">tabla de la parte 1</a>.</div>
-    <p class="modelo"><b>Modelo.</b> El color va del inicial al pardo cada vez más despacio. <b>Del manual:</b> los tratamientos, los tiempos y el color de la manzana sin tratar a 0 y 60 minutos (ejemplo de 47.7, Δ<i>E</i> = 11,0). <b>Supuestos, no son del manual:</b> los colores de la banana y la papa, la velocidad de cada tratamiento respecto de la rodaja sin tratar (agua 0,75; sal 0,40; heladera 0,35; limón 0,16; escaldada 0,02) y los 45 minutos que demora el ascórbico. El orden entre sal, limón y heladera puede ser otro con tus frutas. La zona del corazón y el borde se dibujan más oscuros que el color medido. No se simulan la pérdida de agua ni los cambios de textura.</p>`;
+    <p class="modelo"><b>Modelo.</b> El color va del inicial al pardo cada vez más despacio. <b>Datos de la práctica:</b> los tratamientos, los tiempos y el color de la manzana sin tratar a 0 y 60 minutos (ejemplo de 47.7, Δ<i>E</i> = 11,0). <b>Supuestos:</b> los colores de la banana y la papa, la velocidad de cada tratamiento respecto de la rodaja sin tratar (agua 0,75; sal 0,40; heladera 0,35; limón 0,16; escaldada 0,02) y los 45 minutos que demora el ascórbico. El orden entre sal, limón y heladera puede ser otro con tus frutas. La zona del corazón y el borde se dibujan más oscuros que el color medido. No se simulan la pérdida de agua ni los cambios de textura.</p>`;
   const guardarR = () => LD.poner('rodajas', R);
   function pintarRod() {
     marcar($('#sim-rod'), 'data-f', R.f); $('#ro-t').value = R.t; $('#ro-o').textContent = `${R.t} min`; $('#ro-de').checked = R.de;
@@ -1631,7 +1653,7 @@ table.reg td input.mal{color:var(--heat)}
   /* =======================================================
      Simulador 2: tubos de Maillard
      ======================================================= */
-  const MAI0 = () => ({ buf: '0.1', aj: false, tap: true, T: '100', uno: false, cub: '3', enf: true, dil: '1', listo: false, i: -1, vol: 6, L: [], ph: false, f: KB.map(() => 1 + .03 * gauss()) });
+  const MAI0 = () => ({ buf: '0.1', aj: true, tap: true, T: '100', uno: true, cub: '3', enf: true, dil: '1', listo: false, i: -1, vol: 6, L: [], ph: false, f: KB.map(() => 1 + .03 * gauss()) });
   let M = Object.assign(MAI0(), LD.obtener('maillard', {}));
   const guardarM = () => LD.poner('maillard', M);
   $('#sim-mai').innerHTML = `<h3>Parte 2: los tubos de la reacción de Maillard <span class="tag">Complementario</span></h3>
@@ -1640,7 +1662,7 @@ table.reg td input.mal{color:var(--heat)}
     <div class="se-ctl">
       <div class="grupo"><p class="g-t">1 · Preparar</p>
         <label class="campo">Concentración de los reguladores<select id="ma-buf"><option value="0.1">0,1 M</option><option value="0.5">0,5 M</option></select></label>
-        <label class="chk"><input type="checkbox" id="ma-aj">Ajustar con NaOH el pH de las mezclas de pH 9</label>
+        <label class="chk"><input type="checkbox" id="ma-aj">Usar la glicina llevada a pH 9 con NaOH</label>
         <label class="campo">Cantidad de tubos<select id="ma-uno"><option value="0">uno por mezcla (4)</option><option value="1">uno por mezcla y por tiempo (20)</option></select></label>
         <div class="botones"><button class="btn sm" type="button" id="ma-pre">Preparar los tubos</button><button class="btn ghost sm" type="button" id="ma-ph">Medir el pH</button></div></div>
       <div class="grupo"><p class="g-t">2 · Baño</p>
@@ -1653,7 +1675,7 @@ table.reg td input.mal{color:var(--heat)}
         <div class="botones"><button class="btn sm" type="button" id="ma-med"></button></div></div></div>
     <h4>Lecturas</h4><div class="bitacora" id="ma-bit" data-informe="Registro del laboratorio virtual: Maillard" data-orden="12"></div>
     <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" id="ma-pas">Pasar al cuadro 55.1</button><button class="btn warn sm" type="button" id="ma-nue">Empezar de nuevo</button></div>
-    <p class="modelo"><b>Modelo.</b> La absorbancia sube despacio al principio (demora de 6 min) y después en línea recta. <b>Del manual:</b> volúmenes, concentraciones, tiempos y las velocidades del ejemplo de 55.7 a pH 6 y pH 9, que acá corresponden al pH <i>real</i> de la mezcla. <b>No son del manual:</b> el pH de la mezcla, calculado a 25 °C con las constantes de la glicina (p<i>K</i><sub>a</sub> 9,78) y del ácido carbónico (6,35 y 10,33); entre pH 6 y 9, una recta en log de la velocidad; una energía de activación de 100 kJ mol<sup>−1</sup> (se midieron de 94 a 105 en glucosa y glicina, de 100 a 115 °C). <b>Supuestos:</b> la demora, las velocidades de la glucosa sola (0,0012 min<sup>−1</sup>) y de la sacarosa (0,0004), la evaporación sin tapa (0,6 % por minuto) y los errores al azar. No se simula que el pH baja durante la reacción.</p>`;
+    <p class="modelo"><b>Modelo.</b> La absorbancia sube despacio al principio (demora de 6 min) y después en línea recta. <b>Datos de la práctica:</b> volúmenes, concentraciones, tiempos y las velocidades del ejemplo de 55.7 a pH 6 y pH 9, que acá corresponden al pH <i>real</i> de la mezcla. <b>Valores del modelo:</b> el pH de la mezcla, calculado a 25 °C con las constantes de la glicina (p<i>K</i><sub>a</sub> 9,78) y del ácido carbónico (6,35 y 10,33); entre pH 6 y 9, una recta en log de la velocidad; una energía de activación de 100 kJ mol<sup>−1</sup> (se midieron de 94 a 105 en glucosa y glicina, de 100 a 115 °C). <b>Supuestos:</b> la demora, las velocidades de la glucosa sola (0,0012 min<sup>−1</sup>) y de la sacarosa (0,0004), la evaporación sin tapa (0,6 % por minuto) y los errores al azar. No se simula que el pH baja durante la reacción.</p>`;
   /** pH real de cada tubo. */
   function phTubos() {
     const C = +M.buf / 3, Na = naDe(+M.buf, 9) / 3, m = M.aj ? 9 : phDe(C, .5 / 3, Na);
@@ -1680,7 +1702,7 @@ table.reg td input.mal{color:var(--heat)}
   $('#ma-uno').addEventListener('change', e => { M.uno = e.target.value === '1'; guardarM(); pintarMai(); });
   ['aj', 'tap', 'enf'].forEach(i => $('#ma-' + i).addEventListener('change', e => { M[i] = e.target.checked; guardarM(); pintarMai(); }));
   $('#ma-pre').addEventListener('click', () => { M.listo = true; M.vol = 6; guardarM(); pintarMai(); fbM(`${M.uno ? 'Veinte tubos' : 'Cuatro tubos'} de 6 mL. En el de glucosa sola, 2 mL de agua reemplazan a la glicina. Cada reactivo quedó diluido a un tercio: 0,17 M. Antes de calentar, medí el pH.`); });
-  $('#ma-ph').addEventListener('click', () => { M.ph = true; guardarM(); pintarMai(); const p = phTubos().b; fbM(p < 8.9 ? `El regulador era de pH 9, pero las mezclas con glicina quedaron en <b>pH ${num(p, 1)}</b>: el grupo amino de la glicina tomó parte de la base. La glucosa sola quedó en ${num(phTubos().c, 1)}, así que los tubos no se comparan al mismo pH. Podés empezar de nuevo y ajustarlo.` : 'Los tres tubos de pH 9 quedaron casi iguales: ahora sí se comparan.', p < 8.9); });
+  $('#ma-ph').addEventListener('click', () => { M.ph = true; guardarM(); pintarMai(); const p = phTubos().b; fbM(p < 8.9 ? `El regulador era de pH 9, pero las mezclas con glicina quedaron en <b>pH ${num(p, 1)}</b>: el grupo amino de la glicina tomó parte de la base. La glucosa sola quedó en ${num(phTubos().c, 1)}, así que los tubos no se comparan al mismo pH. Empezá de nuevo con la glicina llevada a pH 9.` : 'Los tres tubos de pH 9 quedaron casi iguales: ahora sí se comparan.', p < 8.9); });
   $('#ma-med').addEventListener('click', () => {
     const d = +M.dil, q = +M.cub / d;
     if (!M.uno && M.vol + 1e-9 < q) { fbM(`Quedan ${num(M.vol, M.vol % 1 ? 1 : 0)} mL y para esta lectura hacen falta ${num(q, 1)}. Con 6 mL por tubo no se llenan cinco cubetas de 3 mL. Usá una cubeta de 1 mL, diluí la alícuota o empezá de nuevo con un tubo por tiempo.`, true); return; }
@@ -1710,7 +1732,7 @@ table.reg td input.mal{color:var(--heat)}
       <div class="explain" id="ca-fb" aria-live="polite">Cinco gramos de azúcar común en la cápsula. El tiempo corre diez veces más rápido que en la realidad.</div></div></div>
     <div class="bitacora" id="ca-bit" style="margin-top:12px" data-informe="Registro del laboratorio virtual: caramelo" data-orden="13"></div>
     <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" id="ca-pas">Pasar a la tabla de la parte 3</button></div>
-    <p class="modelo"><b>Modelo.</b> La temperatura se acerca a la de la placa y el color avanza cada vez más rápido al calentarse. <b>Del manual:</b> 5 g, fuego moderado, retirar en ámbar oscuro y más de 160 °C. <b>No son del manual:</b> el azúcar funde entre 160 y 190 °C según la muestra y la forma de calentar (un estudio halló 168 y 183 °C en dos azúcares comerciales). <b>Supuestos:</b> las temperaturas de la placa, los tiempos, los tonos y los olores. Tu cápsula va a tardar otra cosa: mirá el color, no el reloj.</p>`;
+    <p class="modelo"><b>Modelo.</b> La temperatura se acerca a la de la placa y el color avanza cada vez más rápido al calentarse. <b>Datos de la práctica:</b> 5 g, fuego moderado, retirar en ámbar oscuro y más de 160 °C. <b>Valores del modelo:</b> el azúcar funde entre 160 y 190 °C según la muestra y la forma de calentar (un estudio halló 168 y 183 °C en dos azúcares comerciales). <b>Supuestos:</b> las temperaturas de la placa, los tiempos, los tonos y los olores. Tu cápsula va a tardar otra cosa: mirá el color, no el reloj.</p>`;
   const ETA = [[0, 'cristales blancos', 'sin olor'], [.06, 'amarillo pálido', 'dulce, suave'], [.3, 'ámbar claro', 'a caramelo'], [.85, 'ámbar oscuro', 'a caramelo tostado'], [1.9, 'casi negro', 'a quemado, acre']];
   const etapa = c => { let e = ETA[0]; ETA.forEach(x => { if (c >= x[0]) e = x; }); return e; };
   const fund = T => lim((T - 162) / 22, 0, 1);
@@ -1772,7 +1794,7 @@ table.reg td input.mal{color:var(--heat)}
       <div class="seg" role="group" aria-label="Enfriamiento"><button type="button" data-en="1">Enfriar en agua helada</button><button type="button" data-en="0">Dejar al aire</button></div>
       <div class="readouts" id="es-ro"></div></div></div>
     <div class="explain" id="es-fb" aria-live="polite"></div>
-    <p class="modelo"><b>Modelo.</b> El calor entra por las dos caras de una placa, sin contar los bordes; la superficie se toma siempre a 100 °C, lo que favorece al escaldado. <b>Del manual:</b> 2 minutos en agua hirviente. <b>No son del manual:</b> la difusividad térmica de la manzana (1,37 × 10<sup>−7</sup> m² s<sup>−1</sup>) y la inactivación de su enzima, medida entre 68 y 78 °C: constante de 0,16 a 0,28 min<sup>−1</sup> a 78 °C y diez veces mayor cada 7,1 a 10,0 °C (se usan 0,22 y 8,5; por encima de 78 °C es una extrapolación). “Al aire” supone que la rodaja no pierde calor durante 3 minutos.</p>`;
+    <p class="modelo"><b>Modelo.</b> El calor entra por las dos caras de una placa, sin contar los bordes; la superficie se toma siempre a 100 °C, lo que favorece al escaldado. <b>Datos de la práctica:</b> 2 minutos en agua hirviente. <b>Valores del modelo:</b> la difusividad térmica de la manzana (1,37 × 10<sup>−7</sup> m² s<sup>−1</sup>) y la inactivación de su enzima, medida entre 68 y 78 °C: constante de 0,16 a 0,28 min<sup>−1</sup> a 78 °C y diez veces mayor cada 7,1 a 10,0 °C (se usan 0,22 y 8,5; por encima de 78 °C es una extrapolación). “Al aire” supone que la rodaja no pierde calor durante 3 minutos.</p>`;
   function pintarEsc() {
     const S = escaldar(E.e, E.m, E.f), n = 30, W = 560, y0 = 46, hh = E.e * 7, yb = y0 + 140, ys = yb - hh / 2, id = 'es-g';
     const st = []; for (let i = 0; i <= n; i += 2) st.push([i / n / 2, S.A[i]]); for (let i = n - 2; i >= 0; i -= 2) st.push([1 - i / n / 2, S.A[i]]);
@@ -1794,16 +1816,16 @@ table.reg td input.mal{color:var(--heat)}
   /* =======================================================
      Simulador 5: ¿cuánto tarda en ponerse pardo?
      ======================================================= */
-  const VEL = { T: 100, p: 9 }, PRE = { tubo: ['Tubo del manual', 100, 9], dul: ['Dulce de leche', 103, 6.6], bic: ['Dulce de leche con bicarbonato', 103, 7.2], gua: ['Guardado a 25 °C', 25, 6.6], hel: ['En la heladera', 4, 6.6] };
+  const VEL = { T: 100, p: 9 }, PRE = { tubo: ['Tubo de la práctica', 100, 9], dul: ['Dulce de leche', 103, 6.6], bic: ['Dulce de leche con bicarbonato', 103, 7.2], gua: ['Guardado a 25 °C', 25, 6.6], hel: ['En la heladera', 4, 6.6] };
   $('#sim-vel').innerHTML = `<h3>¿Cuánto tarda en ponerse pardo? <span class="tag">Complementario</span></h3>
-    <p>Tiempo para que la solución de glucosa y glicina del manual suba 0,57 de absorbancia, lo mismo que sube el tubo del ejemplo en 30 minutos.</p>
+    <p>Tiempo para que la solución de glucosa y glicina de la práctica suba 0,57 de absorbancia, lo mismo que sube el tubo del ejemplo en 30 minutos.</p>
     <div class="sim-grid"><figure class="grafico" id="ve-fig" style="margin:0"></figure><div class="pila">
       <label class="tiempo" for="ve-T">Temperatura: <output id="ve-To"></output></label><input type="range" id="ve-T" min="4" max="120" step="1">
       <label class="tiempo" for="ve-p">pH: <output id="ve-po"></output></label><input type="range" id="ve-p" min="5" max="9" step="0.1">
       <div class="botones">${Object.entries(PRE).map(([k, v]) => `<button class="btn ghost sm" type="button" data-pr="${k}">${v[0]}</button>`).join('')}</div>
       <div class="readouts" id="ve-ro"></div></div></div>
     <div class="explain" id="ve-fb" aria-live="polite"></div>
-    <p class="modelo"><b>Modelo.</b> Velocidades del ejemplo de 55.7 a 100 °C, cambio con el pH como en los tubos y ley de Arrhenius. <b>No son del manual:</b> la energía de activación, 100 kJ mol<sup>−1</sup>, medida entre 100 y 115 °C. La franja llega hasta 145, valor medido en matrices secas entre 40 y 70 °C. Por debajo de 80 °C es una extrapolación: sirve para comparar órdenes de magnitud. Los botones de alimentos usan solo su temperatura y un pH aproximado; la leche tiene lactosa y proteínas, otra concentración y otra cantidad de agua, así que <b>los tiempos no son los de ese alimento</b>.</p>`;
+    <p class="modelo"><b>Modelo.</b> Velocidades del ejemplo de 55.7 a 100 °C, cambio con el pH como en los tubos y ley de Arrhenius. <b>Valores del modelo:</b> la energía de activación, 100 kJ mol<sup>−1</sup>, medida entre 100 y 115 °C. La franja llega hasta 145, valor medido en matrices secas entre 40 y 70 °C. Por debajo de 80 °C es una extrapolación: sirve para comparar órdenes de magnitud. Los botones de alimentos usan solo su temperatura y un pH aproximado; la leche tiene lactosa y proteínas, otra concentración y otra cantidad de agua, así que <b>los tiempos no son los de ese alimento</b>.</p>`;
   const tarda = (T, p, Ea) => .57 / (vMai(p) * arr(T, Ea));    // minutos
   const dur = m => m < 100 ? `${num(m, m < 10 ? 1 : 0)} min` : m < 2880 ? `${num(m / 60, m < 600 ? 1 : 0)} h` : m < 1440 * 60 ? `${num(m / 1440, 0)} días` : m < 525600 * 2 ? `${num(m / 43800, 0)} meses` : `${num(m / 525600, m < 5256000 ? 1 : 0)} años`;
   function pintarVel() {

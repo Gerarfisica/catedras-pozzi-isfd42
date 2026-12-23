@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -536,7 +544,7 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -567,7 +575,7 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
 <!-- ============ 2 · FUNDAMENTO ============ -->
 <section class="hoja" id="fundamento" data-titulo="Fundamento" data-ref="13.1">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 13</p><h2>Fundamento</h2></div><div class="meta"></div></header>
-  <p class="lead">Si se mezclan 50 mL de etanol con 50 mL de agua, el volumen final no es 100 mL, sino unos 96 mL. Los volúmenes no son aditivos. En cambio, las masas sí lo son.</p>
+  <p class="lead">Si se mezclan 50 mL de etanol con 50 mL de agua, el volumen final no es 100 mL, sino unos 96,5 mL. Los volúmenes no son aditivos. En cambio, las masas sí lo son.</p>
 
   <div class="bloque-extra" id="aditivos">
     <span class="tag">Complementario</span>
@@ -576,18 +584,16 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
     <div class="barras" id="ad-bar"></div>
     <div class="readouts" id="ad-ro"></div>
     <p class="explain" id="ad-msg" style="margin-top:12px" aria-live="polite"></p>
-    <p class="note" style="margin-top:10px">Etanol absoluto y agua, todo a 20 °C. Calculado con la fórmula de densidades de la OIML (recomendación R 22). <b>No son datos del manual.</b></p>
+    <p class="note" style="margin-top:10px">Etanol absoluto y agua, todo a 20 °C. Calculado con la fórmula de densidades de la OIML (recomendación R 22).</p>
   </div>
 
-  <p>La causa está en las interacciones moleculares. Las moléculas de etanol y de agua forman puentes de hidrógeno entre sí y se empaquetan de manera más compacta que en los líquidos puros. Una <b>solución ideal</b> sería aquella en la que las interacciones entre moléculas distintas son iguales a las interacciones entre moléculas iguales, y en ella los volúmenes sí serían aditivos:</p>
+  <p>La causa está en las interacciones moleculares. Las moléculas de etanol y de agua forman puentes de hidrógeno entre sí y se empaquetan de manera más compacta que en los líquidos puros. Esos puentes ya existen en los dos líquidos. Lo que cambia es el acomodamiento: el agua líquida tiene una estructura abierta, con huecos, y las moléculas de distinto tamaño ocupan mejor ese espacio. Una <b>solución ideal</b> sería aquella en la que las interacciones entre moléculas distintas son iguales a las interacciones entre moléculas iguales, y en ella los volúmenes sí serían aditivos:</p>
   <div class="formula" aria-label="V ideal igual a n1 por volumen molar del líquido puro 1 más n2 por volumen molar del líquido puro 2. Ecuación 13.1">
     <span><i>V</i><sub class="up">ideal</sub></span><span class="up">=</span><span><i>n</i><sub class="up">1</sub> <i>V</i><span class="ss"><sup>∗</sup><sub>m,1</sub></span></span><span class="up">+</span><span><i>n</i><sub class="up">2</sub> <i>V</i><span class="ss"><sup>∗</sup><sub>m,2</sub></span></span><span class="up eq-n">(13.1)</span>
   </div>
   <p>donde <i>V</i><span class="ss"><sup>∗</sup><sub>m</sub></span> es el volumen molar de cada líquido puro (<i>V</i><span class="ss"><sup>∗</sup><sub>m</sub></span> = <i>M</i>/<i>ρ</i>).</p>
   <p>En una solución real, cada componente ocupa un <b>volumen molar parcial</b> <span class="vb">V</span><sub><i>i</i></sub>, que depende de la composición, y el volumen total es <i>V</i> = <i>n</i><sub>1</sub><span class="vb">V</span><sub>1</sub> + <i>n</i><sub>2</sub><span class="vb">V</span><sub>2</sub>. La diferencia Δ<i>V</i><sub>mezcla</sub> = <i>V</i><sub>real</sub> − <i>V</i><sub>ideal</sub> mide cuánto se aparta la mezcla del comportamiento ideal. Para el sistema etanol–agua es negativa en todo el intervalo de composiciones.</p>
-  <div class="nota extra obs">
-    <p><b>Los puentes de hidrógeno ya estaban.</b> El agua y el etanol puros también los forman, así que formarlos entre sí no alcanza, por sí solo, para explicar la contracción. Conviene completar la idea: el agua líquida tiene una estructura abierta, con huecos, y al mezclarse con etanol las moléculas de los dos tamaños se acomodan ocupando mejor ese espacio.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 3 · OBJETIVOS ============ -->
@@ -606,17 +612,15 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="13.3, 13.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 13</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Probeta de 100 mL con tapa, pipetas aforadas de 50 mL (o probetas de 50 mL), frascos con tapa de 50 mL, balanza (0,01 g o mejor), picnómetro de 25 mL y termómetro.</p>
-  <p><b>Reactivos.</b> Etanol absoluto (o de 96 %, corrigiendo su contenido de agua) y agua destilada, ambos a la misma temperatura.</p>
+  <p><b>Materiales.</b> Probeta de 100 mL con tapa, pipetas aforadas de 50 mL (o probetas de 50 mL), frascos con tapa de 100 mL, balanza (0,01 g o mejor), picnómetro de 25 mL y termómetro.</p>
+  <p><b>Reactivos.</b> Etanol absoluto (o de 96 % en volumen, que es 93,8 % en masa, corrigiendo su contenido de agua) y agua destilada, ambos a la misma temperatura.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>El frasco de 50 mL queda justo.</b> Los 40 g del paso 3 ocupan entre 41 mL (mezcla de 10 %) y 47 mL (mezcla de 80 %). Con 47 mL en un frasco de 50 mL casi no queda aire y cuesta homogeneizar invirtiendo. Con 30 g alcanza para enjuagar y llenar un picnómetro de 25 mL; si no, usar frascos de 100 mL.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 13.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 13.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
@@ -630,28 +634,24 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
     <div class="fig131" id="fig131"></div>
     <figcaption><b>Figura 13.1:</b> Contracción de volumen al mezclar agua y etanol.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Sobre la figura 13.1.</b> (1) En el original, el nivel de la mezcla está dibujado cerca de 94 mL, aunque el cartel dice “≈ 96–97 mL”. (2) Dos de las líneas de puntos salen de hidrógenos unidos a carbono; esos hidrógenos no forman puentes de hidrógeno, solo los unidos a oxígeno. En el redibujo se corrigieron esas dos cosas y se conservaron todos los textos.</p>
-  </div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
 
   <h3 class="parte"><span class="num">Parte 1</span>Contracción visible</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Medir 50,0 mL de agua y verterlos en la probeta de 100 mL. Medir 50,0 mL de etanol y agregarlos.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Tapar, invertir varias veces, esperar a que se disipen las burbujas y a que la mezcla vuelva a la temperatura ambiente (se calienta levemente) y leer el volumen.<br><a class="ir no-print" href="#sim-prob">Hacerlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Tapar, invertir varias veces, esperar a que se disipen las burbujas y a que la mezcla vuelva a la temperatura ambiente (se calienta varios grados). Cuando el termómetro marque la temperatura inicial, leer el volumen.<br><a class="ir no-print" href="#sim-prob">Hacerlo en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>“Se calienta levemente” son varios grados.</b> Al mezclar 50 mL y 50 mL la temperatura sube alrededor de 6 °C, y la mezcla caliente está dilatada: si se lee en ese momento, el volumen da unos 97,0 mL en vez de 96,5 mL. Se pierde cerca de la séptima parte de la contracción que se quiere medir. Conviene poner el termómetro y leer recién cuando marque la temperatura inicial.</p>
+  <div class="nota extra">
+    <p><b>Por qué hay que esperar.</b> Al mezclar 50 mL y 50 mL la temperatura sube alrededor de 6 °C, y la mezcla caliente está dilatada: si se lee en ese momento, el volumen da unos 97,0 mL en vez de 96,5 mL. Se pierde cerca de la séptima parte de la contracción que se quiere medir.</p>
   </div>
 
   <h3 class="parte"><span class="num">Parte 2</span>Mezclas de distinta composición</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>En frascos tarados, preparar por pesada unos 40 g de mezclas con aproximadamente 10, 20, 40, 60 y 80 % m/m de etanol, registrando las masas exactas de cada componente. Tapar y mezclar.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>En frascos tarados, preparar por pesada unos 40 g de mezclas con aproximadamente 10, 20, 40, 50, 60, 70 y 80 % m/m de etanol, registrando las masas exactas de cada componente. Tapar y mezclar.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Determinar la densidad de cada mezcla, del agua y del etanol con el picnómetro (QGI-002), a la misma temperatura.<br><a class="ir no-print" href="#sim-mez">Preparar y medir en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Las cinco mezclas dejan un hueco donde está el máximo.</b> En fracción molar son 0,04; 0,09; 0,21; 0,37 y 0,61. La máxima contracción por mol está cerca de 0,42, entre las dos más separadas. Con dos mezclas más, de 50 % y 70 % m/m (fracciones 0,28 y 0,48), el máximo queda rodeado de puntos. El cuadro digital tiene lugar para ellas.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
@@ -695,10 +695,8 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
     <button class="btn ghost sm" type="button" id="d-verificar">Verificar mis cálculos</button>
     <button class="btn ghost sm" type="button" id="d-csv">Descargar CSV</button>
   </div>
-  <p class="note" id="d-aviso" aria-live="polite">“Traer” completa solo las celdas vacías de masas y densidades: las cinco columnas que siguen las calculás vos. Las dos últimas filas son para las mezclas agregadas.</p>
-  <div class="nota extra obs">
-    <p><b>Al cuadro 13.1 le falta lugar.</b> El paso 4 pide medir también el agua y el etanol, y 13.7 usa esas dos densidades, pero no hay dónde anotarlas; tampoco la temperatura. Además, 13.8 grafica el volumen molar y no hay una columna para calcularlo. Se agregó el primer cuadro, y el volumen molar está en <a href="#calc-tuyo">los cálculos</a>.</p>
-  </div>
+  <p class="note" id="d-aviso" aria-live="polite">“Traer” completa solo las celdas vacías de masas y densidades: las cinco columnas que siguen las calculás vos. Las dos últimas filas son para las mezclas de 50 % y 70 %.</p>
+  
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="3" style="margin-top:24px">
     <label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Temperatura antes y después de mezclar, burbujas, tiempo de espera, franja entre los dos líquidos antes de invertir…"></textarea>
@@ -712,16 +710,14 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
     <span class="grupo-f"><span><i>V</i><sub class="up">real</sub></span><span class="up">=</span><span class="frac"><span><i>m</i><sub class="up">etanol</sub> + <i>m</i><sub class="up">agua</sub></span><span><i>ρ</i><sub class="up">mezcla</sub></span></span></span>
     <span class="grupo-f"><span><i>V</i><sub class="up">ideal</sub></span><span class="up">=</span><span class="frac"><span><i>m</i><sub class="up">etanol</sub></span><span><i>ρ</i><sub class="up">etanol</sub></span></span><span class="up">+</span><span class="frac"><span><i>m</i><sub class="up">agua</sub></span><span><i>ρ</i><sub class="up">agua</sub></span></span></span>
   </div>
-  <div class="ejemplo"><p><b>Ejemplo (parte 1).</b> 50,0 mL de etanol pesan 50,0 × 0,789 = 39,5 g (0,857 mol) y 50,0 mL de agua, 49,9 g (2,77 mol). La mezcla, de densidad 0,930 g mL<sup>−1</sup>, ocupa 89,4/0,930 = 96,1 mL: una contracción del 3,9 %, con <i>x</i><sub>etanol</sub> = 0,24.</p></div>
-  <p><b>Fuentes de error:</b> evaporación del etanol (sobre todo en las mezclas ricas en etanol), temperaturas distintas de los líquidos, burbujas en la probeta, y etanol de 96 % considerado como puro (corregir la masa de agua que aporta).</p>
+  <div class="ejemplo"><p><b>Ejemplo (parte 1).</b> 50,0 mL de etanol pesan 50,0 × 0,789 = 39,5 g (0,857 mol) y 50,0 mL de agua, 49,9 g (2,77 mol). La mezcla, de densidad 0,9265 g mL<sup>−1</sup>, ocupa 89,4/0,9265 = 96,5 mL: una contracción del 3,5 %, con <i>x</i><sub>etanol</sub> = 0,24.</p></div>
+  <p><b>Fuentes de error:</b> evaporación del etanol (sobre todo en las mezclas ricas en etanol), temperaturas distintas de los líquidos, burbujas en la probeta, y etanol de 96 % considerado como puro (corregir la masa de agua que aporta, 6,2 g cada 100 g, y usar en <i>V</i><sub>ideal</sub> la densidad del etanol puro, 0,789 g mL<sup>−1</sup> a 20 °C).</p>
 
-  <div class="nota extra obs">
-    <p><b>Observación principal: la densidad del ejemplo no es la de esa mezcla.</b> 39,5 g de etanol y 49,9 g de agua son 44,2 % m/m. A 20 °C las tablas dan para esa composición <b>0,9265</b> g mL<sup>−1</sup>, no 0,930 (que corresponde a 42,5 %). Con 0,9265 el volumen es 89,4/0,9265 = <b>96,5 mL</b> y la contracción, <b>3,5 %</b>, no 3,9 %. Coincide con el “≈ 96–97 mL” de la figura 13.1. Un error de solo 0,4 % en la densidad cambió la contracción en más de una décima parte de su valor: por eso la densidad se mide con picnómetro.</p>
+  <div class="nota extra"><p><b>Un error chico en la densidad pesa mucho.</b> Con 0,930 en lugar de 0,9265 (un 0,4 % más), el volumen da 96,1 mL y la contracción, 3,9 %: más de una décima parte de error. Por eso la densidad se mide con picnómetro.</p></div>
+  <div class="nota extra">
+    <p><b>Tres detalles del etanol de 96 %.</b> (1) El 96 % es en volumen: en masa es 93,8 %. (2) La fórmula de <i>V</i><sub>ideal</sub> necesita la densidad del etanol <i>puro</i> (0,789 g mL<sup>−1</sup> a 20 °C), y en el paso 4 se mide la del reactivo, 0,807. Si se corrigen las masas y se usa 0,807, la contracción de la mezcla de 40 % da 1,08 mL en vez de 1,50 mL. (3) En la parte 1, 50 mL de alcohol de 96 % y 50 mL de agua dan 97,0 mL: parte de la contracción ya había ocurrido en la botella.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Con etanol de 96 %, corregir la masa de agua no alcanza.</b> Hay tres detalles. (1) El 96 % es en volumen: en masa es 93,8 %. (2) La fórmula de <i>V</i><sub>ideal</sub> necesita la densidad del etanol <i>puro</i> (0,789 g mL<sup>−1</sup> a 20 °C), pero en el paso 4 se mide la del reactivo, 0,807. Si se corrigen las masas y se usa 0,807, la contracción de la mezcla de 40 % da 1,08 mL en vez de 1,50 mL. (3) En la parte 1, 50 mL de alcohol de 96 % y 50 mL de agua dan 97,0 mL: parte de la contracción ya había ocurrido en la botella.</p>
-  </div>
-  <div class="nota extra obs">
+  <div class="nota extra">
     <p><b>La probeta alcanza para ver la contracción, no para medirla bien.</b> El cuadro A.8 da ±0,5 mL para una probeta de 100 mL clase A y el doble para clase B. Sobre 3,5 mL es un 14 % o un 29 %, antes de contar los errores de las dos medidas de 50 mL. La cifra confiable sale de la parte 2.</p>
   </div>
 
@@ -749,9 +745,9 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
 <!-- ============ 10 · RESULTADOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="13.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 13</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar Δ<i>V</i> (o Δ<i>V</i> por mol de mezcla) en función de la fracción molar de etanol. Ubicar la composición de máxima contracción. Graficar también el volumen molar de la mezcla en función de <i>x</i><sub>etanol</sub> y comparar con la recta ideal que une los volúmenes molares de los líquidos puros. Las tangentes a la curva en una composición cortan los ejes en los volúmenes molares parciales de cada componente.</p>
-  <div class="nota extra obs">
-    <p><b>La máxima contracción cambia de lugar según qué se grafique.</b> El manual ofrece Δ<i>V</i> o Δ<i>V</i> por mol como si dieran lo mismo. A 20 °C, el máximo está en <i>x</i> ≈ 0,25 si se grafica Δ<i>V</i> en porcentaje, en <i>x</i> ≈ 0,28 si se grafica Δ<i>V</i> de 40 g de mezcla, y en <i>x</i> ≈ 0,42 si se grafica por mol. Al informar la composición hay que decir cuál se usó. Δ<i>V</i> en mL solo es comparable si todas las mezclas tienen la misma masa. La que se relaciona con los volúmenes molares parciales es Δ<i>V</i> por mol.</p>
+  <p>Graficar Δ<i>V</i> por mol de mezcla en función de la fracción molar de etanol. Ubicar la composición de máxima contracción. Graficar también el volumen molar de la mezcla en función de <i>x</i><sub>etanol</sub> y comparar con la recta ideal que une los volúmenes molares de los líquidos puros. Las tangentes a la curva en una composición cortan los ejes en los volúmenes molares parciales de cada componente.</p>
+  <div class="nota extra">
+    <p><b>La máxima contracción cambia de lugar según qué se grafique.</b> A 20 °C, el máximo está en <i>x</i> ≈ 0,25 si se grafica Δ<i>V</i> en porcentaje, en <i>x</i> ≈ 0,28 si se grafica Δ<i>V</i> de 40 g de mezcla, y en <i>x</i> ≈ 0,42 si se grafica por mol. Al informar la composición hay que decir cuál se usó. Δ<i>V</i> en mL solo es comparable si todas las mezclas tienen la misma masa. La que se relaciona con los volúmenes molares parciales es Δ<i>V</i> por mol.</p>
   </div>
 
   <div class="bloque-extra">
@@ -811,7 +807,7 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II (Fisicoquímica), capítulo 13, pp. 51–54, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -819,7 +815,7 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -909,7 +905,7 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1481,8 +1477,8 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
 /* =========================================================
    FQ-013 · Contracción de volumen y volumen molar parcial en
    mezclas de etanol y agua (Tomo II, capítulo 13) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1587,7 +1583,7 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
   $('#galeria-materiales').innerHTML = [
     ['Probeta de 100 mL con tapa', caja('Probeta con tapa', `<g transform="translate(20 4) scale(.62)">${probeta(28, 26, 42, 176, { tapa: true, paso: 10 })}</g>`)],
     ['Pipeta aforada de 50 mL', LD.svg.pieza('pipetaAforada')],
-    ['Frascos con tapa de 50 mL', caja('Frasco con tapa', `<g transform="translate(8 4) scale(.69)">${frasco({ tapa: true })}</g>`)],
+    ['Frascos con tapa de 100 mL', caja('Frasco con tapa', `<g transform="translate(8 4) scale(.69)">${frasco({ tapa: true })}</g>`)],
     ['Balanza', LD.svg.pieza('balanzaDigital')],
     ['Picnómetro de 25 mL', caja('Picnómetro', `<g transform="translate(8 4) scale(.69)">${pic({})}</g>`)],
     ['Termómetro', caja('Termómetro', TERMO)],
@@ -1695,7 +1691,7 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
   (function simProbeta() {
     const raiz = $('#sim-prob'), CF = ALM('p1cfg', { tipo: 'abs', med: 'pip', T: 20 });
     raiz.innerHTML = `
-      <h3>1 · Mezclar 50 mL y 50 mL <span class="ref manual">Parte 1 · pasos 1 y 2</span></h3>
+      <h3>1 · Mezclar 50 mL y 50 mL <span class="ref sec">Parte 1 · pasos 1 y 2</span></h3>
       <div class="tec"><label class="campo">Etanol<select data-c="tipo"><option value="abs">absoluto</option><option value="96">de 96 % en volumen</option></select></label>
         <label class="campo">Medir los 50,0 mL con<select data-c="med"><option value="pip">pipeta aforada de 50 mL</option><option value="pro">probeta de 50 mL</option></select></label>
         <label class="campo"><span>Temperatura ambiente: <b id="pb-Tv"></b> °C</span><input type="range" data-c="T" min="15" max="30" step="1"></label></div>
@@ -1709,7 +1705,7 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
         </div>
       </div>
       <div data-informe="Laboratorio virtual: lecturas de la parte 1" data-orden="20"><div class="bitacora" style="margin-top:14px"><table><thead><tr><th>N.º</th><th>Etanol</th><th>Lectura (mL)</th><th>Falta para 100 mL</th><th>Líquido (°C)</th><th>Revisión</th></tr></thead><tbody id="pb-reg"></tbody></table></div></div>
-      <p class="modelo"><b>Modelo.</b> El volumen final sale de las densidades de la OIML (R 22) a la temperatura del líquido. Al mezclar todo, la temperatura sube ${num(DT_MAX, 1)} °C (valor aproximado, de un único ensayo publicado) y vuelve a la del ambiente con un tiempo característico de 12 min. Las burbujas ocupan 0,7 mL al principio y se van en unos minutos. Cada medida de 50 mL tiene un error al azar: hasta 0,05 mL con la pipeta, hasta 0,5 mL con la probeta. Al verter el etanol sobre el agua se mezcla un 8 %. <b>Esos valores no son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> El volumen final sale de las densidades de la OIML (R 22) a la temperatura del líquido. Al mezclar todo, la temperatura sube ${num(DT_MAX, 1)} °C (valor aproximado, de un único ensayo publicado) y vuelve a la del ambiente con un tiempo característico de 12 min. Las burbujas ocupan 0,7 mL al principio y se van en unos minutos. Cada medida de 50 mL tiene un error al azar: hasta 0,05 mL con la pipeta, hasta 0,5 mL con la probeta. Al verter el etanol sobre el agua se mezcla un 8 %. <b>Esos valores son del modelo.</b></p>`;
     let S; const msg = $('#pb-msg', raiz), decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
     const err = () => clamp(gauss() * .5, -1, 1) * (CF.med === 'pip' ? .05 : .5);
     const nuevo = () => { S = { a: 0, e: 0, f: 0, dT: 0, burb: 0, tapa: false, inv: 0, t: 0 }; };
@@ -1795,11 +1791,11 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
   (function simMezclas() {
     const raiz = $('#sim-mez');
     raiz.innerHTML = `
-      <h3>2 · Preparar las mezclas y medir la densidad <span class="ref manual">Parte 2 · pasos 3 y 4</span></h3>
+      <h3>2 · Preparar las mezclas y medir la densidad <span class="ref sec">Parte 2 · pasos 3 y 4</span></h3>
       <div class="tec"><label class="campo">Etanol<select id="mz-tipo"><option value="abs">absoluto</option><option value="96">de 96 % en volumen</option></select></label>
         <label class="campo">Balanza<select id="mz-ap"><option value="0.01">0,01 g</option><option value="0.001">0,001 g</option></select></label>
         <label class="campo"><span>Temperatura del laboratorio: <b id="mz-Tv"></b> °C</span><input type="range" id="mz-T" min="15" max="30" step="1"></label></div>
-      <p class="note" style="margin:12px 0 6px">¿Con qué líquido trabajás? ✓ indica que ya tiene densidad. Las de 50 % y 70 % son las agregadas.</p>
+      <p class="note" style="margin:12px 0 6px">¿Con qué líquido trabajás? ✓ indica que ya tiene densidad. Las de 50 % y 70 % rodean el máximo.</p>
       <div class="seg" id="mz-sel" role="group" aria-label="Líquido"></div>
       <div class="sim-grid pn-grid">
         <div class="pila"><div class="escena" id="mz-esc"></div><div class="escena bal-escena" id="mz-bal"></div></div>
@@ -1812,7 +1808,7 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
         </div>
       </div>
       <div data-informe="Laboratorio virtual: mezclas y densidades" data-orden="21"><div class="bitacora reg-tabla" style="margin-top:14px"><table><thead><tr><th>Líquido</th><th><i>m</i><sub>etanol</sub> (g)</th><th><i>m</i><sub>agua</sub> (g)</th><th>Picnómetro lleno (g)</th><th><i>T</i> (°C)</th><th><i>ρ</i> (g mL<sup>−1</sup>)</th><th>Revisión</th></tr></thead><tbody id="mz-reg"></tbody></table></div></div>
-      <p class="modelo"><b>Modelo.</b> Densidades de la OIML (R 22) a la temperatura del líquido. El volumen del picnómetro se obtiene de la pesada con agua; se sortea una vez cerca de 25 mL y se repite con un desvío de 0,0015 mL. Si no se seca, quedan 0,05 a 0,2 g por fuera; si no se enjuaga, 0,15 mL del líquido anterior. Un frasco destapado pierde hasta 0,5 g de etanol, más cuanto más etanol tiene. No se modelan la dilatación del vidrio ni el empuje del aire. <b>Esos valores no son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> Densidades de la OIML (R 22) a la temperatura del líquido. El volumen del picnómetro se obtiene de la pesada con agua; se sortea una vez cerca de 25 mL y se repite con un desvío de 0,0015 mL. Si no se seca, quedan 0,05 a 0,2 g por fuera; si no se enjuaga, 0,15 mL del líquido anterior. Un frasco destapado pierde hasta 0,5 g de etanol, más cuanto más etanol tiene. No se modelan la dilatación del vidrio ni el empuje del aire. <b>Esos valores son del modelo.</b></p>`;
     const msg = $('#mz-msg', raiz), decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
     let sel = 'agua', ocupado = false, enBal = null;
     let P = { liq: null, w: 0, T: 20, moj: 0, resto: null, diag: [] };        // picnómetro
@@ -1965,13 +1961,13 @@ table.reg#cuadro-cond td input,table.reg#cuadro-cond td select{border-color:var(
      ======================================================= */
   (function simTangente() {
     const raiz = $('#sim-tan'), T = 20, p = Vpuro(T), f = x => VmTab(clamp(x, 0, 1), T), g = x => f(x) - x * p.e - (1 - x) * p.a; let exc = false;
-    raiz.innerHTML = `<h3>3 · La tangente y los volúmenes molares parciales <span class="ref manual">13.1 y 13.8</span></h3>
+    raiz.innerHTML = `<h3>3 · La tangente y los volúmenes molares parciales <span class="ref sec">13.1 y 13.8</span></h3>
       <div class="tec"><label class="campo"><span>Tangente en <i>x</i><sub>etanol</sub> = <b id="tn-xv"></b></span><input type="range" id="tn-x" min="0.01" max="0.99" step="0.01" value="0.24"></label>
       <div class="campo c-ancho">Eje vertical<div class="seg" id="tn-m" role="group" aria-label="Eje vertical"><button type="button" data-m="0" aria-pressed="true">Volumen molar</button><button type="button" data-m="1" aria-pressed="false">ΔV por mol (ampliado)</button></div></div></div>
       <figure class="grafico" id="tn-g" style="margin:12px 0"></figure><div class="readouts" id="tn-ro"></div>
       <p class="explain" id="tn-msg" style="margin-top:12px" aria-live="polite"></p>
       <figure class="grafico" id="tn-p" style="margin:14px 0 0"></figure>
-      <p class="modelo"><b>Modelo.</b> Curvas a 20 °C calculadas con las densidades de la OIML (R 22). <b>No son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> Curvas a 20 °C calculadas con las densidades de la OIML (R 22).</p>`;
     function pintar() {
       const x = +$('#tn-x').value, a = tangente(f, x); $('#tn-xv').textContent = num(x, 2);
       $('#tn-g').innerHTML = grafTangente(exc ? g : f, p, x, exc, null, '#6A4C9C').svg;

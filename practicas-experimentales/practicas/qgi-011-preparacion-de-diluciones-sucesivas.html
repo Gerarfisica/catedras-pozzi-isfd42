@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -448,7 +458,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -506,45 +516,40 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="22.3, 22.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 22</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza, matraz aforado de 100 mL, vaso de precipitados, vidrio de reloj, espátula, siete tubos de ensayo del mismo diámetro, gradilla, dos pipetas graduadas de 5 mL (una para la solución y otra para el agua) con propipeta, marcador y hoja blanca de fondo.</p>
+  <p><b>Materiales.</b> Balanza, matraz aforado de 100 mL, vaso de precipitados, vidrio de reloj, espátula, nueve tubos de ensayo del mismo diámetro, gradilla, una pipeta de 1 mL para la solución y una graduada de 5 mL para el agua, con propipeta, embudo, varilla de vidrio, piseta, guantes, anteojos de seguridad, marcador y hoja blanca de fondo.</p>
   <p><b>Reactivos.</b> Permanganato de potasio, agua destilada y solución incógnita de permanganato de potasio (la entrega el docente).</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Los siete tubos no alcanzan.</b> Son justo los de la serie O a 5 más la incógnita, pero el paso 4 pide seguir “hasta que, a simple vista, la solución parezca incolora”, y el tubo 5 todavía se ve rosado (ver la observación en <a href="#procedimiento">Procedimiento</a>). Conviene pedir nueve o diez.</p></div>
-  <div class="nota extra obs"><p><b>Una pipeta de 1 mL para la solución.</b> El mililitro que se pasa de tubo en tubo decide el factor. Con ± 0,05 mL en la pipeta de 5 mL (el valor que el cuadro A.8 da para la de 10 mL; la de 5 mL no figura) es un 5 %; con una de 1 mL de divisiones de 0,01 mL, un 1 %. Además, para trasvasar y enrasar la solución madre faltan en la lista el embudo, la varilla y la piseta, que sí están en el capítulo 21.</p></div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 22.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 22.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Permanganato de potasio (KMnO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS07 GHS08 GHS09"></span>GHS03 (comburente), GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H272, H302, H361d, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Las fichas de los proveedores no coinciden.</b> La de Labkem trae las mismas cuatro indicaciones que el manual. La de Sigma-Aldrich (producto 223468) agrega H314 (quemaduras graves en la piel y lesiones oculares) y H373. Hasta confirmar contra la FDS del frasco, conviene tratar el sólido como corrosivo: los anteojos no son opcionales.</p></div>
+  <div class="nota extra"><p><b>Tratar el sólido como corrosivo.</b> La ficha de Sigma-Aldrich (producto 223468) agrega H314 (quemaduras graves en la piel y lesiones oculares) y H373 a las indicaciones de arriba; la de Labkem no. Ante la duda vale la más exigente: los anteojos no son opcionales.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="22.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 22</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-22-1"><div class="escena" id="fig221"></div>
-    <figcaption><b>Figura 22.1:</b> Diluciones sucesivas de permanganato de potasio (factor 5) y comparación con una muestra incógnita.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Sobre la figura 22.1.</b> (1) En el original el matraz está lleno solo hasta la mitad del bulbo; acá se redibujó hasta el aforo. (2) Los niveles bajan del tubo O al 5, pero todos reciben 5 mL y ceden 1 mL: los tubos O a 4 quedan con 4 mL y el 5, con 5 mL. Se redibujaron así. (3) Los colores se dejaron como en el original, y son ilustrativos: en la práctica O y 1 se ven casi negros, iguales entre sí, y la diferencia recién se aprecia bien desde el tubo 2 o 3 (probalo en el <a href="#sim-comp">comparador</a>).</p></div>
+    <figcaption><b>Figura 22.1:</b> Diluciones sucesivas de permanganato de potasio (factor 5) y comparación con una muestra incógnita. La serie sigue, igual, hasta el tubo 7.</figcaption></figure>
+  <div class="nota extra"><p><b>Los colores de la figura son ilustrativos.</b> En la práctica, O y 1 se ven casi negros, iguales entre sí, y la diferencia recién se aprecia bien desde el tubo 2 o 3 (probalo en el <a href="#sim-comp">comparador</a>).</p></div>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Preparar 100 mL de solución 0,1 M de permanganato de potasio (ver los cálculos). El permanganato se disuelve lentamente: agitar bien antes de enrasar y verificar que no queden cristales en el fondo.<br><a class="ir no-print" href="#sim-serie">Prepararla en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Rotular seis tubos de ensayo: O (original), 1, 2, 3, 4 y 5. Colocar 5 mL de la solución original en el tubo O.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Rotular ocho tubos de ensayo: O (original) y 1 a 7. Colocar 5 mL de la solución original en el tubo O.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>En el tubo 1, colocar 4 mL de agua y agregar 1 mL de la solución del tubo O. Homogeneizar.<br><a class="ir no-print" href="#sim-serie">Armar la serie en la gradilla virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir el procedimiento: cada tubo recibe 4 mL de agua y 1 mL del tubo anterior. Continuar hasta que, a simple vista, la solución parezca incolora.<br><a class="ir no-print" href="#sim-limite">¿Cuándo parece incolora? →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir el procedimiento: cada tubo recibe 4 mL de agua y 1 mL del tubo anterior. Antes de cada toma, enjuagar la pipeta con un poco de la solución que se va a tomar y descartarlo en el frasco de residuos. Continuar hasta que, a simple vista, la solución parezca incolora.<br><a class="ir no-print" href="#sim-limite">¿Cuándo parece incolora? →</a></div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Ordenar los tubos en la gradilla en forma decreciente de concentración, delante de una hoja blanca.</div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Colocar la solución incógnita en un tubo del mismo diámetro, con el mismo volumen, y compararla con los tubos testigo mirando desde arriba y de costado. Ubicarla entre los dos tubos más parecidos.<br><a class="ir no-print" href="#sim-comp">Ir al comparador →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Colocar la solución incógnita en un tubo del mismo diámetro, con 4 mL, el volumen que queda en los tubos testigo (al último de la serie, sacarle antes 1 mL), y compararla con los tubos testigo mirando desde arriba y de costado. Ubicarla entre los dos tubos más parecidos.<br><a class="ir no-print" href="#sim-comp">Ir al comparador →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El tubo 5 no parece incoloro.</b> Tiene 3,2 × 10<sup>−5</sup> M. Con la absortividad del capítulo 10 (<i>ε</i> ≈ 2,4 × 10<sup>3</sup> L mol<sup>−1</sup> cm<sup>−1</sup>) y un tubo de 1,4 cm de diámetro interno, su absorbancia es 0,11 de costado y 0,25 desde arriba: absorbe el 22 % y el 44 % de la luz verde, y se ve rosado. Para que parezca incoloro hay que llegar cerca del tubo 7 (1,3 × 10<sup>−6</sup> M). El paso 2 rotula hasta el 5 y el cuadro 22.1 termina ahí, así que el “continuar hasta que parezca incolora” del paso 4 y la pregunta 2 quedan sin tubo. Sugerencia: rotular ocho tubos (O a 7) y agregar dos filas al cuadro.</p></div>
-  <div class="nota extra obs"><p><b>Falta decir cuándo se enjuaga la pipeta.</b> 22.7 nombra entre los errores la “pipeta sin enjuagar entre soluciones”, pero ningún paso lo indica, y la misma pipeta pasa por todos los tubos, del más concentrado al más diluido. Si quedan 0,05 mL del tubo anterior, cinco veces más concentrado, el mililitro siguiente lleva un 20 % de más. Sugerencia para el paso 4: enjuagar la pipeta con un poco de la solución que se va a tomar, y descartarlo.</p></div>
-  <div class="nota extra obs"><p><b>“Con el mismo volumen”: ¿4 o 5 mL?</b> El último tubo de la serie no cede solución: queda con 5 mL y los demás con 4 mL. Desde arriba la luz atraviesa toda la altura del líquido, así que ese tubo se ve como si fuera un 25 % más concentrado. Se arregla sacándole 1 mL y poniendo 4 mL de incógnita. De costado el volumen no influye; el diámetro, sí.</p></div>
+  <div class="nota extra"><p><b>El límite depende de quien mira.</b> También influyen la luz y el diámetro del tubo: el último que se distingue puede ser el 5, el 6 o el 7. Si el tubo 7 todavía se ve rosado, hacer una dilución más.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="22.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 22</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p>El permanganato de potasio es un oxidante fuerte, nocivo por ingestión, sospechoso de dañar al feto y muy tóxico para los organismos acuáticos. Mancha la piel y la ropa de color marrón. Usar guantes y anteojos de seguridad, y no mezclarlo con materia orgánica ni con ácidos concentrados.</p>
-  <p>Los restos de permanganato no se descartan por la pileta: se recogen en un frasco rotulado de oxidantes, o se reducen con una solución de tiosulfato o de bisulfito de sodio hasta decoloración antes de su disposición, según el anexo A.3. Las manchas en la piel se quitan con una solución diluida de bisulfito de sodio o de ácido oxálico (o, en su defecto, con jugo de limón).</p>
-  <div class="nota extra obs"><p><b>Después de decolorar, tampoco va a la pileta.</b> El anexo A.3.3 agrega que el residuo de Mn<sup>2+</sup> va al frasco de metales pesados. Vale la pena repetirlo acá, porque “antes de su disposición” puede leerse como permiso para volcarlo.</p></div>
-  <div class="nota extra obs"><p><b>Sobran unos 95 mL de solución madre.</b> La serie usa 5 mL de los 100 mL preparados; el resto, cerca de 1,5 g de permanganato, sería residuo. Se puede guardar rotulado en frasco caramelo (A.4) para otras prácticas, o preparar menos volumen. A.4.5 recuerda que la solución es estable solo si se preparó hervida y filtrada: antes de un uso cuantitativo hay que valorarla.</p></div>
+  <p>Los restos de permanganato no se descartan por la pileta: se recogen en un frasco rotulado de oxidantes, o se reducen con una solución de tiosulfato o de bisulfito de sodio hasta decoloración, según el anexo A.3. El líquido decolorado va al frasco de metales pesados. La solución madre que sobra se guarda rotulada en un frasco de color caramelo. Las manchas en la piel se quitan con una solución diluida de bisulfito de sodio o de ácido oxálico (o, en su defecto, con jugo de limón).</p>
+  <div class="nota extra"><p><b>Si se guarda la solución madre.</b> Se mantiene estable solo si se preparó hervida y filtrada (A.4.5): antes de un uso cuantitativo hay que valorarla.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Adónde va cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada uno.</p></div>
@@ -572,11 +577,11 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
         <tr><th scope="row">3.ª dilución</th><td class="num"><input id="cM3" data-guardar inputmode="text" aria-label="Molaridad de 3.ª dilución"></td><td class="num"><input id="cN3" data-guardar inputmode="text" aria-label="Normalidad de 3.ª dilución"></td><td class="num"><input id="cP3" data-guardar inputmode="text" aria-label="% m/v de 3.ª dilución"></td><td><input id="col3" data-guardar aria-label="Color observado en 3.ª dilución"></td></tr>
         <tr><th scope="row">4.ª dilución</th><td class="num"><input id="cM4" data-guardar inputmode="text" aria-label="Molaridad de 4.ª dilución"></td><td class="num"><input id="cN4" data-guardar inputmode="text" aria-label="Normalidad de 4.ª dilución"></td><td class="num"><input id="cP4" data-guardar inputmode="text" aria-label="% m/v de 4.ª dilución"></td><td><input id="col4" data-guardar aria-label="Color observado en 4.ª dilución"></td></tr>
         <tr><th scope="row">5.ª dilución</th><td class="num"><input id="cM5" data-guardar inputmode="text" aria-label="Molaridad de 5.ª dilución"></td><td class="num"><input id="cN5" data-guardar inputmode="text" aria-label="Normalidad de 5.ª dilución"></td><td class="num"><input id="cP5" data-guardar inputmode="text" aria-label="% m/v de 5.ª dilución"></td><td><input id="col5" data-guardar aria-label="Color observado en 5.ª dilución"></td></tr>
-        <tr class=cx><th scope="row">6.ª dilución <span class=tag>Complementario</span></th><td class="num"><input id="cM6" data-guardar inputmode="text" aria-label="Molaridad de 6.ª dilución"></td><td class="num"><input id="cN6" data-guardar inputmode="text" aria-label="Normalidad de 6.ª dilución"></td><td class="num"><input id="cP6" data-guardar inputmode="text" aria-label="% m/v de 6.ª dilución"></td><td><input id="col6" data-guardar aria-label="Color observado en 6.ª dilución"></td></tr>
-        <tr class=cx><th scope="row">7.ª dilución <span class=tag>Complementario</span></th><td class="num"><input id="cM7" data-guardar inputmode="text" aria-label="Molaridad de 7.ª dilución"></td><td class="num"><input id="cN7" data-guardar inputmode="text" aria-label="Normalidad de 7.ª dilución"></td><td class="num"><input id="cP7" data-guardar inputmode="text" aria-label="% m/v de 7.ª dilución"></td><td><input id="col7" data-guardar aria-label="Color observado en 7.ª dilución"></td></tr>
+        <tr><th scope="row">6.ª dilución</th><td class="num"><input id="cM6" data-guardar inputmode="text" aria-label="Molaridad de 6.ª dilución"></td><td class="num"><input id="cN6" data-guardar inputmode="text" aria-label="Normalidad de 6.ª dilución"></td><td class="num"><input id="cP6" data-guardar inputmode="text" aria-label="% m/v de 6.ª dilución"></td><td><input id="col6" data-guardar aria-label="Color observado en 6.ª dilución"></td></tr>
+        <tr><th scope="row">7.ª dilución</th><td class="num"><input id="cM7" data-guardar inputmode="text" aria-label="Molaridad de 7.ª dilución"></td><td class="num"><input id="cN7" data-guardar inputmode="text" aria-label="Normalidad de 7.ª dilución"></td><td class="num"><input id="cP7" data-guardar inputmode="text" aria-label="% m/v de 7.ª dilución"></td><td><input id="col7" data-guardar aria-label="Color observado en 7.ª dilución"></td></tr>
         <tr><th scope="row">Incógnita</th><td colspan="4">estimación: entre los tubos <select id="inc-a" data-guardar aria-label="Tubo más concentrado"><option value="">—</option><option value="0">O</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select> y <select id="inc-b" data-guardar aria-label="Tubo más diluido"><option value="">—</option><option value="0">O</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></td></tr>
       </tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 22.1:</b> Concentraciones de la serie de diluciones. <span class="tag">Complementario</span> Las filas 6.ª y 7.ª son agregadas: hacen falta para llegar al tubo que parece incoloro.</p>
+    <p class="cuadro-cap"><b>Cuadro 22.1:</b> Concentraciones de la serie de diluciones. Con las filas 6.ª y 7.ª se llega al tubo que parece incoloro.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-ver">Verificar mis cálculos</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <div class="note no-print" id="c-fb" aria-live="polite">Las concentraciones chicas se pueden escribir como 8e-4, 8·10^-4 u 0,0008.</div>
@@ -587,10 +592,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 22</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p><b>Solución madre.</b> <i>M</i><sub>r</sub>(KMnO<sub>4</sub>) = 158,03 g mol<sup>−1</sup>; <i>m</i> = 0,1 × 0,100 × 158,03 = 1,58 g para 100 mL.</p>
   <p><b>Serie.</b> Cada dilución divide la concentración por 5. Para el tubo <i>k</i>: <i>c</i><sub><i>k</i></sub> = 0,1/5<sup><i>k</i></sup> M. Por ejemplo, <i>c</i><sub>1</sub> = 0,02 M, <i>c</i><sub>2</sub> = 0,004 M y <i>c</i><sub>3</sub> = 8 × 10<sup>−4</sup> M. La normalidad, tomando <i>z</i> = 5, es <i>N</i> = 5 <i>M</i>. El % m/v es % m/v = <i>M</i> × 158,03/10; para la solución original, 1,58 %.</p>
-  <p><b>Incógnita.</b> Si la incógnita se ubica entre los tubos <i>k</i> y <i>k</i> + 1, informar el intervalo [<i>c</i><sub><i>k</i>+1</sub> ; <i>c</i><sub><i>k</i></sub>] o una interpolación visual.</p>
+  <p><b>Incógnita.</b> Si la incógnita se ubica entre los tubos <i>k</i> y <i>k</i> + 1, informar el intervalo [<i>c</i><sub><i>k</i>+1</sub> ; <i>c</i><sub><i>k</i></sub>] o una interpolación visual: si parece estar justo en el medio, le corresponde <i>c</i><sub><i>k</i></sub>/√5 = 0,45 <i>c</i><sub><i>k</i></sub>, y no el promedio.</p>
   <p><b>Fuentes de error:</b> los errores de pipeteo se acumulan a lo largo de la serie; pipeta sin enjuagar entre soluciones; tubos de distinto diámetro, que cambian el espesor de líquido observado; iluminación desigual; y apreciación subjetiva del color.</p>
-  <div class="nota extra obs"><p><b>Cómo se interpola.</b> Los tubos forman una escala geométrica (cada uno es la quinta parte del anterior), no aritmética. Si la incógnita parece estar justo en el medio, le corresponde la media geométrica, <i>c</i><sub><i>k</i></sub>/√5 = 0,45 <i>c</i><sub><i>k</i></sub>, que es el punto medio en el gráfico de 22.8. El promedio común, 0,60 <i>c</i><sub><i>k</i></sub>, da un 34 % de más.</p></div>
-  <div class="nota extra obs"><p><b>Cuánto se acumula.</b> Con ± 0,05 mL en el mililitro de solución y en los 4 mL de agua, cada paso aporta un 4 % (en cuadratura) o un 5 % (por suma): en el tubo 5 son 9 % o 25 %. (Eso, enjuagando la pipeta; sin enjuagarla, 1,2<sup>4</sup> ≈ 2: el tubo 5 queda con cerca del doble.) Parece mucho, pero los tubos vecinos difieren en un factor 5: lo que limita la estimación de la incógnita es la escala, no la pipeta. Por eso la mejora más barata es intercalar testigos entre los dos tubos más parecidos. Ver <a href="#sim-err">cuánto error acumula la serie</a>.</p></div>
+  <div class="nota extra"><p><b>Cuánto se acumula.</b> Con ± 0,01 mL en el mililitro de solución y ± 0,05 mL en los 4 mL de agua, cada paso aporta cerca de un 1 % a un 2 %. Con una pipeta de 5 mL para la solución serían 4 % (en cuadratura) o 5 % (por suma) por paso: en el tubo 5, 9 % o 25 %. Los tubos vecinos difieren en un factor 5: lo que limita la estimación de la incógnita es la escala, no la pipeta. Por eso la mejora más barata es intercalar testigos entre los dos tubos más parecidos. Ver <a href="#sim-err">cuánto error acumula la serie</a>.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Interpolar la incógnita</h3>
     <div class="cols c-11"><div class="pila">
@@ -604,13 +608,13 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="22.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 22</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar el logaritmo de la concentración en función del número de dilución. Debe obtenerse una recta de pendiente −log 5. Indicar en el gráfico la posición estimada de la incógnita.</p>
+  <p>Graficar el logaritmo de la concentración en función del número de dilución. Debe obtenerse una recta de pendiente −log 5. Los puntos salen de las concentraciones calculadas: la recta controla las cuentas, no la preparación de la serie. Indicar en el gráfico la posición estimada de la incógnita.</p>
   <div data-informe="Logaritmo de la concentración en función del número de dilución (22.8)" data-orden="3">
     <figure class="grafico ancho" id="graf-log" style="margin:0"></figure>
     <p class="note" id="graf-txt" style="margin-top:10px"></p>
   </div>
   <label class="chk no-print"><input type="checkbox" id="g-real">Agregar las concentraciones medidas de mi serie virtual (según el modelo)</label>
-  <div class="nota extra obs"><p><b>La recta sale siempre, aunque la serie esté mal hecha.</b> Lo que se grafica es la concentración <i>calculada</i> con 0,1/5<sup><i>k</i></sup>: los puntos caen exactos sobre la recta por construcción, y la pendiente −log 5 = −0,699 no controla el trabajo de laboratorio. Para que el gráfico ponga a prueba la serie hay que medir cada tubo, por ejemplo la absorbancia de los tubos 4 y 5 (los más concentrados se salen de la escala del aparato).</p></div>
+  <div class="nota extra"><p><b>Para controlar la preparación</b> hay que medir los tubos, por ejemplo la absorbancia del 4 y el 5 (los más concentrados se salen de la escala del aparato).</p></div>
   <div class="pregunta" data-informe="Resultado para la incógnita" data-orden="4"><label for="disc-inc" style="font-weight:600">Informá la concentración estimada de la incógnita y el intervalo en que se encuentra. <span class="tag">Complementario</span></label><textarea id="disc-inc" data-guardar></textarea></div>
 </section>
 
@@ -648,7 +652,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 22, pp. 91–94, y anexos A.3, A.4 y A.5. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -656,7 +660,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -746,7 +750,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1318,8 +1322,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* =========================================================
    QGI-011 · Preparación de diluciones sucesivas
    (Tomo I, capítulo 22) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1359,9 +1363,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Datos y modelo
      ======================================================= */
-  // Del manual (22.4 y 22.7)
+  // De la práctica (22.4 y 22.7)
   const MR = 158.03, Z = 5, C0 = 0.1, F = 5, NA = 6.022e23;
-  // Supuestos (no son del manual)
+  // Supuestos
   const DIAM = 1.4;            // cm, diámetro interno del tubo
   const RESTO = 0.05;          // mL que quedan mojando la pipeta
   const T_DIS = 6;             // min de agitación hasta disolver todo
@@ -1425,7 +1429,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   const PROPI = `<path d="M50 6 C34 6 30 22 34 32 C38 42 62 42 66 32 C70 22 66 6 50 6 Z" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.6"/><rect x="44" y="40" width="12" height="30" rx="3" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.6"/><rect x="56" y="46" width="12" height="8" rx="2" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.4"/><path d="M46 70 L46 96 L54 96 L54 70" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.4"/>`;
   const MARCADOR = `<g transform="rotate(24 50 70)"><rect x="42" y="42" width="16" height="78" rx="4" fill="#2F64A3" stroke="#1F4470" stroke-width="1.6"/><path d="M44 42 L47 26 H53 L56 42 Z" fill="#C9D1D6" stroke="#4A5A63" stroke-width="1.4"/><path d="M47.5 26 L50 16 L52.5 26 Z" fill="#16222A"/><rect x="42" y="96" width="16" height="6" fill="#fff"/></g>`;
   const HOJA = `<path d="M22 18 H68 L80 30 V126 H22 Z" fill="#fff" stroke="#8A979E" stroke-width="2"/><path d="M68 18 V30 H80" fill="#EEF2F3" stroke="#8A979E" stroke-width="2"/>`;
-  $('#galeria-materiales').innerHTML = [['balanzaDigital', 'Balanza'], ['matrazAforado', 'Matraz aforado de 100 mL'], ['vaso'], ['vidrioReloj'], ['espatula'], ['tubo', 'Tubos de ensayo del mismo diámetro (siete)'], ['gradilla'], ['pipetaGraduada', 'Pipetas graduadas de 5 mL (dos)'], [null, 'Propipeta', PROPI], [null, 'Marcador', MARCADOR], [null, 'Hoja blanca de fondo', HOJA]]
+  $('#galeria-materiales').innerHTML = [['balanzaDigital', 'Balanza'], ['matrazAforado', 'Matraz aforado de 100 mL'], ['vaso'], ['vidrioReloj'], ['espatula'], ['tubo', 'Tubos de ensayo del mismo diámetro (nueve)'], ['gradilla'], ['pipetaGraduada', 'Pipeta de 1 mL (solución) y pipeta graduada de 5 mL (agua)'], ['embudo'], ['varilla'], ['piseta'], [null, 'Propipeta', PROPI], [null, 'Marcador', MARCADOR], [null, 'Hoja blanca de fondo', HOJA]]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t || LD.svg.nombre(k)}</div>`).join('');
 
   const GHS = {
@@ -1440,7 +1444,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   (function figura() {
     const T = (x, y, t, a, sz) => `<text class="f-t" x="${x}" y="${y}" text-anchor="${a || 'middle'}"${sz ? ` style="font-size:${sz}px"` : ''}>${t}</text>`;
     const caja = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${f || '#FBF3DC'}" stroke="#4A5A63" stroke-width="1.2"/>`;
-    const pip = (x, y) => `<g transform="translate(${x} ${y}) rotate(-9)"><path d="M0 0 L14 -4 L36 -7 H190 V7 H36 L14 4 Z" fill="#EAF3F8" stroke="#16222A" stroke-width="1.6"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${70 + i * 22} -7 v6" stroke="#16222A"/><text x="${70 + i * 22}" y="5.5" text-anchor="middle" style="font:600 8.5px var(--sans)">${i}</text>`).join('')}<text x="50" y="4" text-anchor="middle" style="font:600 9px var(--sans)">5 mL</text><rect x="190" y="-9" width="26" height="18" rx="3" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.5"/><rect x="198" y="8" width="11" height="15" rx="4" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.5"/><circle cx="234" cy="0" r="20" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.5"/></g>`;
+    const pip = (x, y) => `<g transform="translate(${x} ${y}) rotate(-9)"><path d="M0 0 L14 -4 L36 -7 H190 V7 H36 L14 4 Z" fill="#EAF3F8" stroke="#16222A" stroke-width="1.6"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${70 + i * 22} -7 v6" stroke="#16222A"/><text x="${70 + i * 22}" y="5.5" text-anchor="middle" style="font:600 8.5px var(--sans)">${i}</text>`).join('')}<rect x="190" y="-9" width="26" height="18" rx="3" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.5"/><rect x="198" y="8" width="11" height="15" rx="4" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.5"/><circle cx="234" cy="0" r="20" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.5"/></g>`;
     const COL = ['#4B0082', '#7A12A8', '#9A33C6', '#BC6CDC', '#D59BEB', '#EBD0F5'];
     let s = '<defs><marker id="fl-az" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1F6FE0"/></marker><marker id="fl-vi" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5B1382"/></marker></defs>';
     s += caja(34, 14, 92, 42, '#CFE6F8') + T(80, 31, 'Pipeta') + T(80, 48, '(solución)') + pip(112, 78) + caja(420, 14, 84, 42, '#CFE6F8') + T(462, 31, 'Pipeta') + T(462, 48, '(agua)') + pip(486, 78);
@@ -1528,20 +1532,20 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="barra"><div class="seg" id="se-vista" role="group" aria-label="Punto de vista"><button type="button" data-v="lado" aria-pressed="true">Mirar de costado</button><button type="button" data-v="arriba" aria-pressed="false">Mirar desde arriba</button></div><button class="btn warn sm" type="button" id="se-nuevo">Empezar de nuevo</button></div>
     <div class="escena desliza" id="se-grad"></div>
     <div class="se-ctl">
-      <div class="grupo"><p class="g-t">2 · Tubos</p><div class="botones"><button class="btn ghost sm" type="button" data-a="rotular">Rotular O a 5</button><button class="btn ghost sm" type="button" data-a="otro">Rotular otro tubo</button><button class="btn ghost sm" type="button" data-a="cargaO">5 mL de madre al tubo O</button></div></div>
+      <div class="grupo"><p class="g-t">2 · Tubos</p><div class="botones"><button class="btn ghost sm" type="button" data-a="rotular">Rotular O a 7</button><button class="btn ghost sm" type="button" data-a="otro">Rotular otro tubo</button><button class="btn ghost sm" type="button" data-a="cargaO">5 mL de madre al tubo O</button></div></div>
       <div class="grupo"><p class="g-t">3 · Tubo en preparación: <span id="se-k">1</span></p>
         <div class="campos2"><label class="campo">Agua (mL)<input id="se-va" inputmode="decimal" value="4"></label><label class="campo">Del tubo anterior (mL)<input id="se-v1" inputmode="decimal" value="1"></label></div>
         <div class="botones"><button class="btn ghost sm" type="button" data-a="ponagua">Agregar el agua</button><button class="btn ghost sm" type="button" data-a="pasar">Pasar la solución</button><button class="btn ghost sm" type="button" data-a="homog">Homogeneizar</button></div>
         <div class="botones"><button class="btn sm" type="button" data-a="repetir">Repetir igual en el siguiente</button></div></div>
       <div class="grupo"><p class="g-t">Pipetas</p>
-        <label class="campo">Para la solución<select id="se-pip"><option value="5">de 5 mL (± 0,05 mL)</option><option value="1">de 1 mL (± 0,01 mL)</option></select></label>
+        <label class="campo">Para la solución<select id="se-pip"><option value="1">de 1 mL (± 0,01 mL)</option><option value="5">de 5 mL (± 0,05 mL)</option></select></label>
         <label class="campo" style="margin-top:8px">Antes de cada toma<select id="se-enj"><option value="no">no enjuagar la pipeta</option><option value="agua">enjuagarla con agua</option><option value="sol">enjuagarla con la solución que voy a tomar</option></select></label>
         <label class="chk" style="margin-top:6px"><input type="checkbox" id="se-misma">Usar la misma pipeta para el agua</label></div></div>
     <div class="explain fb-fijo" id="se-fb" aria-live="polite"></div><ul class="pr-inc" id="se-inc" aria-label="Avisos"></ul>
     <h4>Registro de la serie</h4>
     <label class="chk no-print"><input type="checkbox" id="se-ver">Mandar a medir (mostrar la concentración verdadera según el modelo)</label>
     <div class="bitacora" id="se-bit" data-informe="Registro del laboratorio virtual" data-orden="6"></div>
-    <p class="modelo"><b>Modelo.</b> Cada tubo lleva su balance de moles y de volumen. <b>Del manual:</b> <i>M</i><sub>r</sub>, volúmenes, factor y concentraciones nominales. <b>No son del manual</b> (supuestos ilustrativos): incertidumbre de ± 0,05 mL en la pipeta de 5 mL y ± 0,01 mL en la de 1 mL, con un sesgo fijo por pipeta; ${num(RESTO, 2)} mL que quedan mojando la pipeta y se mezclan con la toma siguiente; disolución completa con ${T_DIS} minutos de agitación; una toma de un tubo sin mezclar lleva entre el 30 % y el 70 % de la concentración media, porque la solución se va al fondo; el tubo tiene ${num(DIAM, 1)} cm de diámetro interno. El color sale del espectro del permanganato usado en TGL-010, completado en el azul y el rojo con valores aproximados, y convertido a pantalla con las funciones de color CIE 1931; no se simulan el MnO<sub>2</sub> ni la pureza del reactivo. El dibujo no está a escala.</p>`;
+    <p class="modelo"><b>Modelo.</b> Cada tubo lleva su balance de moles y de volumen. <b>Datos de la práctica:</b> <i>M</i><sub>r</sub>, volúmenes, factor y concentraciones nominales. <b>Valores del modelo:</b> (supuestos ilustrativos): incertidumbre de ± 0,05 mL en la pipeta de 5 mL y ± 0,01 mL en la de 1 mL, con un sesgo fijo por pipeta; ${num(RESTO, 2)} mL que quedan mojando la pipeta y se mezclan con la toma siguiente; disolución completa con ${T_DIS} minutos de agitación; una toma de un tubo sin mezclar lleva entre el 30 % y el 70 % de la concentración media, porque la solución se va al fondo; el tubo tiene ${num(DIAM, 1)} cm de diámetro interno. El color sale del espectro del permanganato usado en TGL-010, completado en el azul y el rojo con valores aproximados, y convertido a pantalla con las funciones de color CIE 1931; no se simulan el MnO<sub>2</sub> ni la pureza del reactivo. El dibujo no está a escala.</p>`;
 
   let S, B, vista = 'lado', tRep = null;
   const REG = () => S.tubos.filter(t => t.n > 0 || t.V > 0);
@@ -1657,8 +1661,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       decir('Trasvasada con tres enjuagues y enrasada. En una solución tan oscura el borde de abajo del menisco no se ve: se enrasa con el borde de arriba. Falta homogeneizar.'); pintarMadre();
     },
     invertir() { if (!S.madre) return decir('Todavía no hay solución en el matraz.', true); S.madre.mezcla = true; decir('Homogénea. Ahora rotulá los tubos.'); pintarMadre(); },
-    rotular() { if (S.rot) return decir('Los tubos ya están rotulados.'); S.rot = 6; for (let i = 0; i < 6; i++) S.tubos.push(tuboNuevo(i)); decir('Seis tubos rotulados: O, 1, 2, 3, 4 y 5.'); },
-    otro() { if (!S.rot) return decir('Empezá por rotular los tubos O a 5.', true); if (S.rot > KMAX) return decir('La gradilla está completa.'); S.tubos.push(tuboNuevo(S.rot)); S.rot++; if (S.tubos[S.k].listo) S.k++; decir(`Tubo ${S.rot - 1} rotulado.`); },
+    rotular() { if (S.rot) return decir('Los tubos ya están rotulados.'); S.rot = 8; for (let i = 0; i < 8; i++) S.tubos.push(tuboNuevo(i)); decir('Ocho tubos rotulados: O y 1 a 7.'); },
+    otro() { if (!S.rot) return decir('Empezá por rotular los tubos O a 7.', true); if (S.rot > KMAX) return decir('La gradilla está completa.'); S.tubos.push(tuboNuevo(S.rot)); S.rot++; if (S.tubos[S.k].listo) S.k++; decir(`Tubo ${S.rot - 1} rotulado.`); },
     cargaO() {
       if (!S.rot) return decir('Sin rótulo, en la mitad de la serie no vas a saber qué tubo es cuál. Rotulalos primero.', true);
       const t = S.tubos[0]; if (t.V) return decir('El tubo O ya está cargado.'); if (!S.madre) return decir('Falta preparar la solución madre.', true);
@@ -1733,15 +1737,15 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="escena desliza" id="co-fig"></div>
     <div class="botones" style="margin-top:10px"><button class="btn sm" type="button" id="co-izq" aria-label="Mover la incógnita hacia los tubos más concentrados">◀ Mover la incógnita</button><button class="btn sm" type="button" id="co-der" aria-label="Mover la incógnita hacia los tubos más diluidos">Mover la incógnita ▶</button><button class="btn ghost sm" type="button" id="co-afinar"></button><button class="btn ghost sm" type="button" id="co-dil">Diluir la incógnita 1 + 4</button></div>
     <div class="se-ctl">
-      <div class="grupo"><p class="g-t">Testigos</p><label class="campo">Serie<select id="co-serie"><option value="ideal">ideal, factor 5 (O a 7)</option><option value="mia">la que preparé arriba</option></select></label><label class="chk" style="margin-top:8px"><input type="checkbox" id="co-vol">Emparejar todos los testigos a 4 mL</label></div>
-      <div class="grupo"><p class="g-t">Tubo de la incógnita</p><div class="campos2"><label class="campo">Diámetro (testigos: 1,4)<select id="co-d"><option value="1.0">1,0 cm</option><option value="1.4" selected>1,4 cm</option><option value="2.0">2,0 cm</option></select></label><label class="campo">Volumen<select id="co-v"><option value="4">4 mL</option><option value="5" selected>5 mL</option></select></label></div></div>
+      <div class="grupo"><p class="g-t">Testigos</p><label class="campo">Serie<select id="co-serie"><option value="ideal">ideal, factor 5 (O a 7)</option><option value="mia">la que preparé arriba</option></select></label><label class="chk" style="margin-top:8px"><input type="checkbox" id="co-vol" checked>Emparejar todos los testigos a 4 mL</label></div>
+      <div class="grupo"><p class="g-t">Tubo de la incógnita</p><div class="campos2"><label class="campo">Diámetro (testigos: 1,4)<select id="co-d"><option value="1.0">1,0 cm</option><option value="1.4" selected>1,4 cm</option><option value="2.0">2,0 cm</option></select></label><label class="campo">Volumen<select id="co-v"><option value="4" selected>4 mL</option><option value="5">5 mL</option></select></label></div></div>
       <div class="grupo"><p class="g-t">Fondo y luz</p><label class="campo">Detrás de la gradilla<select id="co-luz"><option value="hoja">hoja blanca, luz pareja</option><option value="mesa">sin hoja: mesada de madera</option><option value="lado">hoja blanca, luz de un solo lado</option></select></label></div></div>
     <div class="grupo" style="margin-top:12px"><p class="g-t">Tu estimación</p>
       <label class="campo"><span>Dentro del intervalo, ¿a cuál se parece más?</span><input type="range" id="co-x" min="0" max="100" step="5" value="50"></label><div class="it-ext"><span id="co-ea"></span><span id="co-eb"></span></div>
       <div class="readouts" id="co-ro" style="margin-top:10px"></div>
       <div class="botones" style="margin-top:10px"><button class="btn sm" type="button" id="co-verif">Informar y verificar</button><button class="btn ghost sm" type="button" id="co-cuadro">Llevar al cuadro 22.1</button></div></div>
     <div class="explain" id="co-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Ley de Lambert-Beer con el espesor que atraviesa la mirada: el diámetro, de costado; la altura del líquido, desde arriba. <b>Del manual:</b> serie de factor 5 y comparación desde arriba y de costado. <b>No son del manual:</b> diámetros, espectro y conversión a color de pantalla, brillo de la luz lateral (cae hasta el 60 %) y color de la madera. Las incógnitas se sortean: una cae en la zona cómoda, otra en la muy diluida y otra en la muy concentrada.</p>`;
+    <p class="modelo"><b>Modelo.</b> Ley de Lambert-Beer con el espesor que atraviesa la mirada: el diámetro, de costado; la altura del líquido, desde arriba. <b>Datos de la práctica:</b> serie de factor 5 y comparación desde arriba y de costado. <b>Valores del modelo:</b> diámetros, espectro y conversión a color de pantalla, brillo de la luz lateral (cae hasta el 60 %) y color de la madera. Las incógnitas se sortean: una cae en la zona cómoda, otra en la muy diluida y otra en la muy concentrada.</p>`;
   const C = { i: 0, g: 1, vista: 'lado', afinar: null, dil: [0, 0, 0] };
   const mia = () => (LD.obtener('serie', []) || []).filter(t => t.V > 0);
   function testigos() {
@@ -1823,7 +1827,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="sim-grid"><div class="escena" id="li-fig"></div><div class="pila">
       <label class="campo"><span>Número de dilución: <b id="li-l"></b></span><input type="range" id="li-k" min="0" max="10" step="1" value="5"></label>
       <div class="readouts" id="li-ro"></div><div class="explain" id="li-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Tubo de ${num(DIAM, 1)} cm de diámetro interno con 5 mL. <i>A</i> = <i>ε b c</i>, con <i>ε</i> = 2,4 × 10<sup>3</sup> L mol<sup>−1</sup> cm<sup>−1</sup> (ejemplo del capítulo 10). <b>No es del manual:</b> el criterio de “se nota”, una diferencia de color Δ<i>E</i> mayor que ${num(VISIBLE, 1)} respecto del agua. El límite real cambia con la persona, la luz y el tubo: puede correrse una dilución.</p>`;
+    <p class="modelo"><b>Modelo.</b> Tubo de ${num(DIAM, 1)} cm de diámetro interno con 5 mL. <i>A</i> = <i>ε b c</i>, con <i>ε</i> = 2,4 × 10<sup>3</sup> L mol<sup>−1</sup> cm<sup>−1</sup> (ejemplo del capítulo 10). <b>Valor del modelo:</b> el criterio de “se nota”, una diferencia de color Δ<i>E</i> mayor que ${num(VISIBLE, 1)} respecto del agua. El límite real cambia con la persona, la luz y el tubo: puede correrse una dilución.</p>`;
   function pintarLim() {
     const k = +$('#li-k').value, c = cIdeal(k), h = altura(5, DIAM), dl = COLOR.dE(c * DIAM, 0), da = COLOR.dE(c * h, 0), ab = L => 100 * (1 - 10 ** (-2400 * c * L));
     const T = (x, y, t, b) => `<text class="${b ? 'svg-tb' : 'svg-t'}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
@@ -1844,7 +1848,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <p>La misma concentración se puede alcanzar diluyendo de a pasos o pesando el soluto para 100 mL. ¿Qué incertidumbre tiene cada camino?</p>
     <div class="sim-grid"><div class="pila"><figure class="grafico ancho" id="er-fig" style="margin:0"></figure><div class="explain" id="er-fb" aria-live="polite"></div></div>
     <div class="pila"><label class="campo"><span>Tubo: <b id="er-l"></b></span><input type="range" id="er-k" min="0" max="7" step="1" value="5"></label>
-      <label class="campo">Pipeta para el mililitro de solución<select id="er-p"><option value="0.05">de 5 mL (± 0,05 mL)</option><option value="0.01">de 1 mL (± 0,01 mL)</option></select></label>
+      <label class="campo">Pipeta para el mililitro de solución<select id="er-p"><option value="0.01">de 1 mL (± 0,01 mL)</option><option value="0.05">de 5 mL (± 0,05 mL)</option></select></label>
       <label class="campo">Balanza<select id="er-b"><option value="0.1">± 0,1 g</option><option value="0.01" selected>± 0,01 g</option><option value="0.0001">± 0,1 mg (analítica)</option></select></label>
       <label class="campo">Forma de combinar (anexo A.5.6)<select id="er-m"><option value="suma">Suma de relativas</option><option value="cuad">En cuadratura</option></select></label>
       <div class="readouts" id="er-ro"></div></div></div>
@@ -1881,14 +1885,14 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const mal = []; let ok = 0, vac = 0;
     for (let k = 0; k <= 7; k++) [['cM', 1, 'molaridad'], ['cN', Z, 'normalidad'], ['cP', MR / 10, '% m/v']].forEach(([p, f, n]) => {
       const el = $('#' + p + k), v = leer(el.value), t = cIdeal(k) * f; el.style.color = '';
-      if (el.value.trim() === '') { if (k < 6) vac++; return; }
+      if (el.value.trim() === '') { vac++; return; }
       if (Math.abs(v / t - 1) < .025) { ok++; return; }
       el.style.color = 'var(--heat)'; const r = v / t, es = x => Math.abs(r / x - 1) < .03;
       const q = k === 0 ? 'original' : k + '.ª';
       mal.push(`${n} de la ${q}: ${!isFinite(v) ? 'no se entiende el número' : es(5) && k ? 'es cinco veces mayor, ¿corresponde al tubo anterior?' : es(.2) ? 'es cinco veces menor' : es(5 ** k / 4 ** k) && k ? 'usaste factor 4: el volumen final es 5 mL' : es(10) || es(100) || es(1000) || es(.1) || es(.01) || es(.001) ? 'revisá la potencia de diez' : 'no coincide'}`);
     });
     const a = $('#inc-a').value, b = $('#inc-b').value; if (a !== '' && b !== '' && +b !== +a + 1) mal.push('la incógnita va entre dos tubos vecinos, primero el más concentrado');
-    $('#c-fb').textContent = (ok ? `${ok} ${ok > 1 ? 'valores correctos' : 'valor correcto'}. ` : '') + (vac ? `Faltan ${vac} de las filas O a 5. ` : '') + (mal.length ? 'Para revisar: ' + mal.join('; ') + '.' : ok && !vac ? 'Todo coincide con la serie nominal (0,1 M y factor 5).' : '');
+    $('#c-fb').textContent = (ok ? `${ok} ${ok > 1 ? 'valores correctos' : 'valor correcto'}. ` : '') + (vac ? `Faltan ${vac} de las filas O a 7. ` : '') + (mal.length ? 'Para revisar: ' + mal.join('; ') + '.' : ok && !vac ? 'Todo coincide con la serie nominal (0,1 M y factor 5).' : '');
   });
   $('#c-csv').addEventListener('click', () => LD.descargar('QGI-011-cuadro-22-1.csv', LD.informe.csv($('#cuadro-22-1')).replace(/"estimación: entre los tubos/, '"estimación: entre los tubos').replace(/("Incógnita";)"[^"]*"/, `$1"entre los tubos ${$('#inc-a').selectedOptions[0].text} y ${$('#inc-b').selectedOptions[0].text}"`), 'text/csv;charset=utf-8'));
 

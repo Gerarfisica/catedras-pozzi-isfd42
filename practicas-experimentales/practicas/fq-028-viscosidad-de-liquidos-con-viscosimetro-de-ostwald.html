@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -469,7 +477,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -507,7 +515,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <p>Así se obtiene la viscosidad relativa sin necesidad de conocer las dimensiones del capilar.</p>
   <figure>
     <div class="moleculas" id="moleculas"></div>
-    <figcaption><span class="tag">Complementario</span> Los tres líquidos puros y sus grupos –OH (en rojo). Viscosidades a 25 °C: la del agua es la de 28.6; las otras dos son valores de tabla redondeados, <b>no son datos del manual</b>.</figcaption>
+    <figcaption><span class="tag">Complementario</span> Los tres líquidos puros y sus grupos –OH (en rojo). Viscosidades a 25 °C: la del agua es la de 28.6; las otras dos son valores de tabla redondeados.</figcaption>
   </figure>
   <div class="nota extra">
     <p><b>De dónde sale la ecuación 28.1.</b> La ley de Poiseuille da el tiempo que tarda un volumen <i>V</i> en atravesar un capilar de radio <i>r</i> y longitud <i>l</i>: <i>t</i> = 8 <i>η l V</i>/(π <i>r</i><sup>4</sup> ∆<i>p</i>). Lo que empuja al líquido es su propio peso, ∆<i>p</i> = <i>ρ g h</i>. Al dividir el tiempo de un líquido por el del agua se cancelan <i>r</i>, <i>l</i>, <i>V</i>, <i>g</i> y <i>h</i>. Se cancelan solo si no cambian: mismo aparato, mismo volumen y misma posición. <a class="no-print" href="#sim-capilar">Probarlo con el capilar →</a></p>
@@ -525,20 +533,16 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="28.3, 28.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 28</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Viscosímetro de Ostwald (o pipeta graduada de 10 mL sostenida vertical), pera de goma, baño de agua a 25 °C con termómetro, cronómetro, pipeta aforada de 10 mL, soporte y picnómetro (para las densidades, QGI-002).</p>
-  <p><b>Reactivos.</b> Agua destilada, etanol, soluciones de sacarosa al 10, 20, 30 y 40 % m/m, y glicerina al 50 % m/m.</p>
+  <p><b>Materiales.</b> Viscosímetro de Ostwald (o pipeta graduada de 10 mL sostenida vertical, solo para ordenar los líquidos según su viscosidad, no para calcularla), pera de goma, baño de agua a 25 °C con termómetro, cronómetro, pipeta aforada de 10 mL, soporte y picnómetro (para las densidades, QGI-002).</p>
+  <p><b>Reactivos.</b> Agua destilada, etanol absoluto (si se usa alcohol de 96°, anotarlo), soluciones de sacarosa al 10, 20, 30 y 40 % m/m, y glicerina al 50 % m/m.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Falta aclarar qué etanol se usa.</b> El etanol absoluto tiene cerca de 1,07 mPa s a 25 °C. El alcohol de 96° tiene alrededor de 1,3 mPa s (interpolado de tablas), casi un 25 % más, aunque contiene agua, que es menos viscosa: la mezcla de los dos es más viscosa que cada uno por separado. También cambia la densidad: 0,785 y 0,803 g mL<sup>−1</sup>. Hay que anotar cuál se midió antes de comparar con una tabla.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>La pipeta graduada no reemplaza bien al viscosímetro.</b> No tiene un capilar largo: 10 mL de agua salen por el pico en unos 10 s (estimado), y buena parte del peso del líquido se gasta en darle velocidad, no en vencer la viscosidad. El tiempo deja de ser proporcional a <i>η</i>, y 0,2 s ya son el 2 % de la medición. Sirve para ordenar los líquidos de menor a mayor viscosidad, no para aplicar la ecuación 28.1.</p>
-  </div>
+  <div class="nota extra"><p><b>Por qué el de 96° es más viscoso.</b> Contiene agua, que es menos viscosa que el etanol, pero la mezcla de los dos es más viscosa que cada uno por separado: alrededor de 1,3 mPa s (interpolado de tablas) contra 1,07 del absoluto, a 25 °C.</p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 28.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 28.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Sacarosa (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
@@ -563,32 +567,25 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 28</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure>
     <div class="fig281" id="fig281"></div>
-    <figcaption><b>Figura 28.1:</b> Viscosímetro de Ostwald. <span class="tag">Complementario</span> Redibujada.</figcaption>
+    <figcaption><b>Figura 28.1:</b> Viscosímetro de Ostwald.</figcaption>
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar en el viscosímetro limpio y seco 10,0 mL de agua con la pipeta aforada y sumergirlo en el baño a 25 °C durante 5 minutos.<br><a class="ir no-print" href="#sim-visc">Ensayarlo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Con la pera, aspirar el líquido por la rama del capilar hasta por encima de la marca superior. Retirar la pera y medir el tiempo que tarda el menisco en pasar de la marca superior a la inferior.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Repetir tres veces. Las mediciones no deben diferir en más de 0,2 s.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Vaciar, enjuagar con el líquido siguiente y repetir con cada líquido, usando siempre el mismo volumen.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Repetir tres veces. Las mediciones no deben diferir en más de 0,5 s o del 0,5 % del tiempo, lo que resulte mayor.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Vaciar, enjuagar con el líquido siguiente y repetir con cada líquido, usando siempre el mismo volumen. Filtrar antes las soluciones. Al terminar, lavar el viscosímetro varias veces con agua tibia y secarlo.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Determinar la densidad de cada líquido con el picnómetro, o tomarla de tablas.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Paso 3: los 0,2 s son muy difíciles de cumplir (observación principal).</b> Hay dos motivos.</p>
-    <p>(a) <b>El dedo.</b> Si cada pulsación del cronómetro varía en 0,1 s (supuesto), la diferencia entre la mayor y la menor de tres mediciones es, en promedio, de 0,24 s. Aunque todo esté bien hecho, el criterio se cumple menos de la mitad de las veces.</p>
-    <p>(b) <b>El baño.</b> En los líquidos lentos, como la sacarosa al 40 %, el tiempo ronda los 300 s, y 0,2 s son el 0,07 %. Como su viscosidad cambia un 3,3 % por grado, el baño tendría que mantenerse dentro de 0,02 °C, algo que un vaso con agua y un termómetro común no logran.</p>
-    <p>Un criterio alcanzable sería aceptar diferencias de hasta 0,5 s o del 0,5 % del tiempo, lo que resulte mayor.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 4: cómo terminar y en qué orden.</b> Medir las soluciones de sacarosa de menor a mayor concentración, como están en el cuadro, reduce el efecto de los restos. Al final hay que lavar el viscosímetro varias veces con agua tibia y secarlo: la sacarosa que se seca dentro del capilar lo tapa. Conviene filtrar las soluciones antes de usarlas, porque una partícula en el capilar alarga todos los tiempos.</p>
-  </div>
+  <div class="nota extra"><p><b>De dónde sale esa tolerancia.</b> En los líquidos rápidos manda el dedo: cada pulsación del cronómetro varía en alrededor de 0,1 s (supuesto). En los lentos, como la sacarosa al 40 %, manda el baño: la viscosidad cambia un 3,3 % por grado, y 0,15 °C ya son el 0,5 % del tiempo.</p></div>
+  <div class="nota extra"><p><b>En qué orden.</b> Medir las soluciones de sacarosa de menor a mayor concentración, como están en el cuadro, reduce el efecto de los restos.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="28.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 28</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El viscosímetro es frágil: sujetarlo siempre del soporte y no forzar la pera. El etanol es inflamable.</p>
+  <p class="lead">El viscosímetro es frágil: sujetarlo siempre del soporte y no forzar la pera. Aspirar siempre con la pera de goma, nunca con la boca. El etanol es inflamable.</p>
   <p>Las soluciones de sacarosa y de glicerina se descartan con abundante agua; el etanol se recupera.</p>
-  <div class="nota extra obs"><p><b>Falta en el texto una regla que sí está en la figura 28.1:</b> usar la pera de goma, nunca la boca.</p></div>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -605,7 +602,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <div data-informe="Cuadro 28.1: Tiempos de escurrimiento y viscosidades a 25 °C" data-orden="1">
     <div class="tabla-wrap">
       <table class="reg" id="cuadro-28-1">
-        <thead><tr><th>Líquido</th><th><i>t</i><sub>1</sub> (s)</th><th><i>t</i><sub>2</sub> (s)</th><th><i>t</i><sub>3</sub> (s)</th><th class="cx">Promedio (s)</th><th class="cx">Máx. − mín. (s)</th><th class="cx"><i>T</i> (°C)</th><th><i>ρ</i> (g mL<sup>−1</sup>)</th><th><i>η</i> (mPa s)</th></tr></thead>
+        <thead><tr><th>Líquido</th><th><i>t</i><sub>1</sub> (s)</th><th><i>t</i><sub>2</sub> (s)</th><th><i>t</i><sub>3</sub> (s)</th><th class="cx">Promedio (s)</th><th class="cx">Máx. − mín. (s)</th><th><i>T</i> (°C)</th><th><i>ρ</i> (g mL<sup>−1</sup>)</th><th><i>η</i> (mPa s)</th></tr></thead>
         <tbody id="c281"></tbody>
       </table>
     </div>
@@ -619,9 +616,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   </div>
   <div class="explain dev no-print" id="c-dev" aria-live="polite" hidden></div>
   <p class="note no-print">“Traer” y “Completar” llenan solo las celdas vacías: lo que midas en la mesada real va primero. La viscosidad la calculás vos. Las densidades de tabla son a 25 °C; las de sacarosa se estimaron a partir de las tablas a 20 °C, y la del etanol es la del absoluto.</p>
-  <div class="nota extra obs">
-    <p><b>El cuadro no pide la temperatura.</b> Es la principal fuente de error de 28.7, así que conviene anotarla con cada líquido. El cambio por grado no es igual para todos: va del 1,8 % en el etanol al 3,5 % en la glicerina al 50 %. Además, la densidad tiene que ser a 25 °C: el 1,081 g mL<sup>−1</sup> del ejemplo es el valor de tabla de la sacarosa al 20 % a 20 °C; a 25 °C es cerca de 1,079. La diferencia es de apenas 0,2 %.</p>
-  </div>
+  
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="3" style="margin-top:24px">
     <label for="obs-practica">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Burbujas, temperatura del baño, etanol usado (absoluto o de 96°), mediciones repetidas…"></textarea>
@@ -635,24 +630,20 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   </div>
   <p>con <i>η</i><sub>agua</sub> = 0,890 mPa s a 25 °C.</p>
   <div class="ejemplo">
-    <p><b>Ejemplo.</b> Si el agua tarda 62,0 s y la solución de sacarosa al 20 % (<i>ρ</i> = 1,081 g mL<sup>−1</sup>) tarda 101,5 s: <i>η</i> = 0,890 × (1,081 × 101,5)/(0,997 × 62,0) = 1,58 mPa s (valor de tabla: alrededor de 1,7 mPa s).</p>
+    <p><b>Ejemplo.</b> Si el agua tarda 62,0 s y la solución de sacarosa al 20 % (<i>ρ</i> = 1,079 g mL<sup>−1</sup>) tarda 109,0 s: <i>η</i> = 0,890 × (1,079 × 109,0)/(0,997 × 62,0) = 1,69 mPa s (valor de tabla: 1,70 mPa s).</p>
   </div>
-  <p><b>Fuentes de error:</b> temperatura no controlada (la viscosidad cambia un 2 o 3 % por grado), viscosímetro no vertical, volúmenes distintos entre líquidos, polvo o burbujas en el capilar y reacción tardía al cronometrar.</p>
-  <div class="nota extra obs">
-    <p><b>El ejemplo da un 7 % menos que la tabla, y el cronómetro no lo explica.</b> El valor de tabla es 1,695 mPa s a 25 °C. Para llegar a él, la solución tendría que haber tardado unos 109 s, no 101,5 s, y 0,2 s son solo el 0,2 %. Si se debiera solo a la temperatura, la solución habría estado casi 3 °C más caliente que el agua. Vale la pena pedir que se busque la causa, porque un 7 % es la clase de diferencia que esta práctica tiene que poder explicar.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Un agua de 62 s es rápida para este método.</b> Parte del peso del líquido se gasta en acelerarlo, y la ecuación 28.1 no lo tiene en cuenta. Con un capilar compatible con esos 62 s, el efecto estimado es de un 2 % en el agua y casi nulo en los líquidos lentos, cuyas viscosidades salen un 2 % más bajas. La norma ASTM D446 considera despreciable esta corrección cuando el tiempo supera los 200 s.</p>
-  </div>
+  <p><b>Fuentes de error:</b> temperatura no controlada (la viscosidad cambia entre un 2 y un 3,5 % por grado), viscosímetro no vertical, volúmenes distintos entre líquidos, polvo o burbujas en el capilar reacción tardía al cronometrar y agua que tarda menos de 200 s (parte de su peso se gasta en acelerarla: con 62 s, cerca de un 2 %).</p>
+  
+  
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Calculadora con incertidumbre</h3>
     <p class="note">Empieza con los datos del ejemplo. Combina las incertidumbres relativas como indica A.5.6.</p>
     <div class="calc-z">
-      <label class="campo">Tiempo del líquido (s)<input id="k-t" inputmode="decimal" value="101,5"></label>
+      <label class="campo">Tiempo del líquido (s)<input id="k-t" inputmode="decimal" value="109,0"></label>
       <label class="campo">Tiempo del agua (s)<input id="k-ta" inputmode="decimal" value="62,0"></label>
       <label class="campo">Incertidumbre de cada tiempo (s)<input id="k-dt" inputmode="decimal" value="0,2"></label>
-      <label class="campo">Densidad del líquido (g/mL)<input id="k-r" inputmode="decimal" value="1,081"></label>
+      <label class="campo">Densidad del líquido (g/mL)<input id="k-r" inputmode="decimal" value="1,079"></label>
       <label class="campo">Incertidumbre de la densidad (g/mL)<input id="k-dr" inputmode="decimal" value="0,001"></label>
       <label class="campo">Diferencia posible de temperatura entre los dos (°C)<input id="k-dT" inputmode="decimal" value="0,5"></label>
     </div>
@@ -668,7 +659,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="28.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 28</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar la viscosidad de las soluciones de sacarosa en función de la concentración. Comparar la viscosidad del agua, el etanol y la glicerina, y relacionarla con su estructura molecular.</p>
+  <p>Graficar la viscosidad de las soluciones de sacarosa en función de la concentración. Comparar la viscosidad del agua, el etanol y la glicerina al 50 %, y relacionarla con su estructura molecular.</p>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus viscosidades</h3>
@@ -680,9 +671,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
       <p class="explain" id="g-tx"></p>
     </div>
   </div>
-  <div class="nota extra obs">
-    <p><b>La glicerina que se mide no es la glicerina de la pregunta 1.</b> Al 50 % tiene unos 5 mPa s, casi lo mismo que la sacarosa al 40 %. Pura tiene unos 900 mPa s a 25 °C, mil veces la del agua. En un viscosímetro que da 62 s con agua tardaría cerca de 14 horas; por eso no se la puede medir acá. FQ-029 la mide con la caída de esferas.</p>
-  </div>
+  <div class="nota extra"><p><b>Cómo se mide la glicerina pura.</b> Tiene unos 900 mPa s a 25 °C, mil veces la viscosidad del agua. Para eso está la caída de esferas de la práctica FQ-029.</p></div>
   <div class="pregunta" data-informe="Viscosidad y estructura molecular (28.8)" data-orden="4.5">
     <label for="rel-estr">Relacioná la viscosidad del agua, el etanol y la glicerina con su estructura molecular</label>
     <textarea id="rel-estr" data-guardar></textarea>
@@ -692,7 +681,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 <section class="hoja" id="preguntas" data-titulo="Preguntas de discusión" data-ref="28.9">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 28</p><h2>Preguntas de discusión</h2></div><div class="meta"></div></header>
   <ol class="preguntas" data-informe="Preguntas de discusión (28.9)" data-orden="6">
-    <li class="pregunta"><label for="q1">¿Por qué la glicerina es mucho más viscosa que el agua y el etanol?</label><textarea id="q1" data-guardar></textarea>
+    <li class="pregunta"><label for="q1">¿Por qué la glicerina pura es mucho más viscosa que el agua y el etanol?</label><textarea id="q1" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Contá los grupos –OH de cada molécula en la <a href="#moleculas">figura de Fundamento</a> y compará también el tamaño.</p></details></li>
     <li class="pregunta"><label for="q2">¿Por qué hay que controlar la temperatura?</label><textarea id="q2" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-temp">tercer simulador</a> compará qué pasa si los dos líquidos están a 27 °C y si solo uno lo está.</p></details></li>
@@ -727,7 +716,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, capítulo 28, pp. 111–114, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -735,7 +724,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -825,7 +814,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1397,8 +1386,8 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 /* =========================================================
    FQ-028 · Viscosidad de líquidos con viscosímetro de Ostwald
    (Tomo II, capítulo 28) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1418,7 +1407,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   /* =======================================================
      Datos de los líquidos
      eta: mPa s a 20, 25 y 30 °C. rho: g/mL a 25 °C y su cambio por °C.
-     Agua a 20 y 25 °C: valores del manual. Sacarosa 20, 30 y 40 %: NBS Circ. 440 (supl.).
+     Agua a 20 y 25 °C: valores de la práctica. Sacarosa 20, 30 y 40 %: NBS Circ. 440 (supl.).
      Sacarosa 10 %: tabla a 20 °C, extrapolada con el comportamiento de la de 20 %.
      Glicerina: Cheng (2008), que reproduce las tablas a 20 y 30 °C.
      Etanol: valores intermedios entre tablas; el de 96°, interpolado.
@@ -1535,7 +1524,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
     picno: `<path d="M32 74 H68 L74 124 Q74 132 66 132 H34 Q26 132 26 124 Z" class="liq"/><path class="vid" d="M42 40 V58 Q26 66 26 84 V122 Q26 132 36 132 H64 Q74 132 74 122 V84 Q74 66 58 58 V40 Z"/><path class="vid" d="M43 50 L41 20 H59 L57 50 Z"/><path d="M50 20 V50" stroke="#5F7F93"/>`,
     ag: frasco('H₂O', LIQ.agua.c), et: frasco('Etanol', LIQ.eta.c), sa: frasco('10–40 %', LIQ.s30.c), gl: frasco('Glic. 50', LIQ.gli.c)
   };
-  $('#galeria-materiales').innerHTML = [['visc', 'Viscosímetro de Ostwald'], ['pipetaGraduada', 'Pipeta graduada de 10 mL (alternativa)'], ['pera', 'Pera de goma'], ['bano', 'Baño de agua a 25 °C con termómetro'], ['crono', 'Cronómetro'], ['pipetaAforada', 'Pipeta aforada de 10 mL'], ['soporte', 'Soporte'], ['picno', 'Picnómetro'], ['ag', 'Agua destilada'], ['et', 'Etanol'], ['sa', 'Sacarosa al 10, 20, 30 y 40 % m/m'], ['gl', 'Glicerina al 50 % m/m']]
+  $('#galeria-materiales').innerHTML = [['visc', 'Viscosímetro de Ostwald'], ['pipetaGraduada', 'Pipeta graduada de 10 mL (alternativa)'], ['pera', 'Pera de goma'], ['bano', 'Baño de agua a 25 °C con termómetro'], ['crono', 'Cronómetro'], ['pipetaAforada', 'Pipeta aforada de 10 mL'], ['soporte', 'Soporte'], ['picno', 'Picnómetro'], ['ag', 'Agua destilada'], ['et', 'Etanol absoluto'], ['sa', 'Sacarosa al 10, 20, 30 y 40 % m/m'], ['gl', 'Glicerina al 50 % m/m']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${t}</div>`).join('');
   (function () {
     const N = '#16222A', P = {
@@ -1595,7 +1584,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
         </div></div>
       <div class="pie-tabla"><div data-informe="Laboratorio virtual: tiempos registrados" data-orden="10"><div class="bitacora"><table><thead><tr><th>Líquido</th><th>Tiempo</th><th>Baño</th><th>Condiciones</th></tr></thead><tbody id="v-log"></tbody></table></div></div>
         <div class="botones" style="margin-top:10px"><button class="btn ghost sm" type="button" id="v-ult">Descartar la última</button><button class="btn warn sm" type="button" id="v-borrar">Borrar el registro</button></div></div>
-      <p class="modelo"><b>Modelo.</b> El viscosímetro está ajustado para que el agua tarde 62,0 s a 25 °C, como en el ejemplo de 28.7. El tiempo sale de la ley de Poiseuille con la corrección por energía cinética. Viscosidades a 20, 25 y 30 °C: sacarosa al 20, 30 y 40 %, tablas del NBS (Circular 440, suplemento); glicerina, fórmula de Cheng (2008); etanol absoluto, valor intermedio entre tablas; sacarosa al 10 %, estimada a partir de la tabla a 20 °C. <b>No son datos del manual</b>, salvo los del agua. Son supuestos del modelo: 1 mL de más alarga el tiempo cerca del 2,5 %; quedan 0,4 mL al vaciar; el líquido se acerca a la temperatura del baño con una constante de 1 minuto; el vaso con agua se enfría hacia los 20 °C del ambiente, unos 0,05 °C por minuto al principio; cada pulsación del compañero varía en 0,1 s; y la demora que producen las burbujas, que es al azar. No se simulan la tensión superficial ni el polvo.</p>`;
+      <p class="modelo"><b>Modelo.</b> El viscosímetro está ajustado para que el agua tarde 62,0 s a 25 °C, como en el ejemplo de 28.7. El tiempo sale de la ley de Poiseuille con la corrección por energía cinética. Viscosidades a 20, 25 y 30 °C: sacarosa al 20, 30 y 40 %, tablas del NBS (Circular 440, suplemento); glicerina, fórmula de Cheng (2008); etanol absoluto, valor intermedio entre tablas; sacarosa al 10 %, estimada a partir de la tabla a 20 °C. <b>Son valores del modelo</b>, salvo los del agua. Son supuestos del modelo: 1 mL de más alarga el tiempo cerca del 2,5 %; quedan 0,4 mL al vaciar; el líquido se acerca a la temperatura del baño con una constante de 1 minuto; el vaso con agua se enfría hacia los 20 °C del ambiente, unos 0,05 °C por minuto al principio; cada pulsación del compañero varía en 0,1 s; y la demora que producen las burbujas, que es al azar. No se simulan la tensión superficial ni el polvo.</p>`;
 
     /** Avanza el tiempo del laboratorio (s). */
     function pasar(dt) {
@@ -1661,7 +1650,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
       if (l.nota) { msg = [h + `Ojo: ${l.nota}. Este tiempo no se puede comparar con los demás.`, true]; return; }
       if (mios.length < 3) h += mios.length === 1 ? 'Faltan dos repeticiones.' : 'Falta una repetición.';
       else {
-        const d = rango(mios.map(x => x.t)); h += `Las últimas tres difieren en ${num(d, 2)} s: ` + (d <= .2 ? 'cumplen los 0,2 s del paso 3.' : d <= Math.max(.5, .005 * l.t) ? `no cumplen los 0,2 s del paso 3, aunque son solo el ${num(100 * d / l.t, 2)} % del tiempo.` : `son el ${num(100 * d / l.t, 1)} % del tiempo, demasiado. Mirá si cambió la temperatura del baño.`);
+        const d = rango(mios.map(x => x.t)); h += `Las últimas tres difieren en ${num(d, 2)} s: ` + (d <= Math.max(.5, .005 * l.t) ? `cumplen el paso 3 (son el ${num(100 * d / l.t, 2)} % del tiempo).` : `son el ${num(100 * d / l.t, 1)} % del tiempo, demasiado. Mirá si cambió la temperatura del baño.`);
         const a = S1.log.filter(x => x.k === 'agua' && !x.nota).slice(-3);
         if (s.main !== 'agua' && a.length === 3) { const e = .890 * LIQ[s.main].rho * prom(mios.map(x => x.t)) / (.997 * prom(a.map(x => x.t))), r = LIQ[s.main].eta[1]; h += ` Con tus tiempos del agua y la densidad de tabla, <i>η</i> = ${num(e, 2)} mPa s (tabla a 25 °C: ${num(r, 2)}).`; }
       }
@@ -1744,7 +1733,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
         <label class="campo"><span>Longitud del capilar: <b id="cp-lv"></b></span><input type="range" id="cp-l" min="50" max="150" step="5" value="90"></label>
         <label class="campo"><span>Altura del líquido que empuja: <b id="cp-hv"></b></span><input type="range" id="cp-h" min="40" max="120" step="1" value="82"></label>
         <div class="readouts" id="cp-ro"></div><p class="explain" id="cp-tx" aria-live="polite"></p></div></div>
-      <p class="modelo"><b>Modelo.</b> Ley de Poiseuille para un bulbo de 3 mL con altura media constante, más la corrección por energía cinética (NBS, Monograph 55), que actúa cuando el número de Reynolds pasa de 10. Las medidas del capilar no figuran en el manual: las iniciales son una combinación posible que da unos 62 s con agua. No se incluye la pérdida en la entrada del capilar.</p>`;
+      <p class="modelo"><b>Modelo.</b> Ley de Poiseuille para un bulbo de 3 mL con altura media constante, más la corrección por energía cinética (NBS, Monograph 55), que actúa cuando el número de Reynolds pasa de 10. Las medidas iniciales del capilar son una combinación posible que da unos 62 s con agua. No se incluye la pérdida en la entrada del capilar.</p>`;
     const q = x => $('#cp-' + x);
     function calc(k, d, l, h) { const nu = eta(k, 25) / rho(k, 25), C = Math.PI * G * Math.pow(d, 4) * h / (128 * l * VB), t = tiempo(nu, C, VB / (8 * Math.PI * l), d); return { nu, t, Re: 4 * VB / (Math.PI * d * nu * t), v: VB / t / (Math.PI * d * d / 4) }; }
     function pintar() {
@@ -1788,7 +1777,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   /* =======================================================
      Cuadro 28.1
      ======================================================= */
-  $('#c281').innerHTML = FILAS.map(k => { const c = (id, a, v) => `<input id="c-${k}-${id}" inputmode="decimal" data-guardar aria-label="${LIQ[k].n}: ${a}">`; return `<tr><td>${LIQ[k].n}</td>${[1, 2, 3].map(i => `<td class="num">${c('t' + i, 'tiempo ' + i + ' en segundos')}</td>`).join('')}<td class="num cx" id="c-${k}-p">—</td><td class="num cx" id="c-${k}-d">—</td><td class="num cx">${c('T', 'temperatura')}</td>${k === 'agua' ? '<td class="num">0,997</td><td class="num">0,890</td>' : `<td class="num">${c('r', 'densidad')}</td><td class="num">${c('e', 'viscosidad')}</td>`}</tr>`; }).join('');
+  $('#c281').innerHTML = FILAS.map(k => { const c = (id, a, v) => `<input id="c-${k}-${id}" inputmode="decimal" data-guardar aria-label="${LIQ[k].n}: ${a}">`; return `<tr><td>${LIQ[k].n}</td>${[1, 2, 3].map(i => `<td class="num">${c('t' + i, 'tiempo ' + i + ' en segundos')}</td>`).join('')}<td class="num cx" id="c-${k}-p">—</td><td class="num cx" id="c-${k}-d">—</td><td class="num">${c('T', 'temperatura')}</td>${k === 'agua' ? '<td class="num">0,997</td><td class="num">0,890</td>' : `<td class="num">${c('r', 'densidad')}</td><td class="num">${c('e', 'viscosidad')}</td>`}</tr>`; }).join('');
   LD.vincular($('#c281'));
   const val = (k, id) => { const e = $(`#c-${k}-${id}`); return e ? leer(e.value) : NaN; };
   const tiempos = k => [1, 2, 3].map(i => val(k, 't' + i)).filter(x => x > 0);
@@ -1839,7 +1828,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
     const e = .890 * r * t / (.997 * ta), P = [['el tiempo del líquido', dt / t], ['el tiempo del agua', dt / ta], ['la densidad', dr / r], ['la temperatura', .025 * dT]], u = Math.hypot(...P.map(p => p[1])), U = u * e;
     const p = U > 0 ? Math.floor(Math.log10(U)) : -3, d = clamp((U / Math.pow(10, p) < 1.95 ? 1 : 0) - p, 0, 4), m = P.reduce((a, b) => b[1] > a[1] ? b : a);
     $('#k-ro').innerHTML = ro([[`(${num(e, d)} ± ${num(U, d)}) mPa s`, 'viscosidad'], [num(e / .890, 3), 'viscosidad relativa al agua'], [num(100 * u, 1) + ' %', 'incertidumbre relativa']]);
-    $('#k-tx').textContent = u > 0 ? `Lo que más pesa es ${m[0]}: aporta ${num(100 * m[1], 1)} %. Para la temperatura se toma un 2,5 % por grado, el valor medio de 28.7.` : 'Sin incertidumbres cargadas no hay nada que combinar.';
+    $('#k-tx').textContent = u > 0 ? `Lo que más pesa es ${m[0]}: aporta ${num(100 * m[1], 1)} %. Para la temperatura se toma un 2,5 % por grado, un valor medio para estos líquidos.` : 'Sin incertidumbres cargadas no hay nada que combinar.';
   }
   $$('.calc-z input').forEach(i => i.addEventListener('input', calculadora)); calculadora();
 

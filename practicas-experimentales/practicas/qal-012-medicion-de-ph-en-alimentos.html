@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -484,7 +492,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -516,14 +524,14 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 41</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p class="lead">El pH es uno de los factores más importantes para la conservación de los alimentos. Muchos microorganismos patógenos no crecen en medios ácidos; en particular, <i>Clostridium botulinum</i>, la bacteria productora de la toxina botulínica, no crece ni produce toxina por debajo de pH 4,6. Por eso los alimentos envasados se clasifican en:</p>
   <ul class="orig">
-    <li><b>ácidos o acidificados</b> (pH ≤ 4,6): frutas, tomate, encurtidos, gaseosas; basta un tratamiento térmico moderado (pasteurización);</li>
-    <li><b>de baja acidez</b> (pH &gt; 4,6): carnes, pescados, hortalizas como arvejas, choclo o palmitos, leche; si se envasan herméticamente necesitan una esterilización a más de 100&nbsp;°C (autoclave), o se los acidifica.</li>
+    <li><b>ácidos o acidificados</b> (pH &lt; 4,6): frutas, encurtidos, gaseosas y tomate acidificado; basta un tratamiento térmico moderado (pasteurización). El tomate fresco va de 4,3 a 4,9: se clasifica por el pH medido;</li>
+    <li><b>de baja acidez</b> (pH ≥ 4,6): carnes, pescados, hortalizas como arvejas, choclo o palmitos, leche; si se envasan herméticamente necesitan una esterilización a más de 100&nbsp;°C (autoclave), o se los acidifica.</li>
   </ul>
-  <p>El pH también influye en el sabor, el color (las antocianinas cambian de color con el pH), la textura (la coagulación de la caseína a pH 4,6 en el yogur y el queso) y la acción de los conservantes (el ácido sórbico y el benzoico actúan en su forma no disociada, que predomina a pH bajo).</p>
+  <p>El pH también influye en el sabor, el color (las antocianinas cambian de color con el pH), la textura (la coagulación de la caseína a pH 4,6 en el yogur y los quesos frescos ácidos) y la acción de los conservantes (el ácido sórbico y el benzoico actúan en su forma no disociada, que predomina a pH bajo).</p>
   <p>En los alimentos líquidos el pH se mide directamente. En los sólidos se mide sobre la muestra homogeneizada, sin agregar agua si es posible; si hay que agregarla, se indica la proporción, porque los alimentos con poca capacidad reguladora cambian de pH al diluirse.</p>
-  <div class="nota extra obs"><p><b>El valor exacto 4,6 cae del otro lado en el Código Alimentario Argentino.</b> El artículo 926, según la Resolución Conjunta 29/2025, admite la pasteurización solo en conservas ácidas o acidificadas con pH &lt; 4,6 y exige esterilización industrial con pH ≥ 4,6. El manual pone el 4,6 entre los ácidos, como la norma de Estados Unidos. En la práctica la diferencia es de una centésima, pero apunta en el sentido seguro: un resultado de 4,60 se trata como baja acidez.</p></div>
-  <div class="nota extra obs"><p><b>El tomate no siempre es un alimento ácido.</b> La tabla de la FDA le da pH de 4,30 a 4,90, y la figura 41.1, de 4,0 a 4,6. Según la variedad y la madurez puede pasar el límite; por eso las guías de conservas de Estados Unidos indican acidificarlo siempre. Conviene clasificarlo por el pH medido, no por el nombre.</p></div>
-  <div class="nota extra obs"><p><b>No todos los quesos coagulan por acidez.</b> En el yogur y en los quesos frescos ácidos, la caseína coagula cerca de pH 4,6. En la mayoría de los quesos madurados coagula por el cuajo, una enzima, a un pH bastante mayor. El 5,32 del queso de la figura 41.1 es coherente con eso.</p></div>
+  
+  
+  
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="41.2">
@@ -538,19 +546,19 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="41.3, 41.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 41</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> pH-metro con electrodo (de preferencia de punta para sólidos), vasos de 50&nbsp;mL, procesadora o mortero, probeta, termómetro, papel tisú.</p>
+  <p><b>Materiales.</b> pH-metro con electrodo (de preferencia de punta para sólidos), vasos de 50&nbsp;mL y de 250&nbsp;mL, procesadora o mortero, probeta, termómetro, papel tisú, balanza, piseta, detergente, varilla o agitador, pipeta de 5&nbsp;mL.</p>
   <p><b>Reactivos.</b> Soluciones reguladoras de pH 4 y 7; agua destilada hervida y enfriada (sin CO<sub>2</sub>); alimentos: jugo de naranja, gaseosa desgasificada, leche, yogur, tomate triturado, arvejas en conserva (líquido y granos), mayonesa, carne picada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>La dilución 1:10 de los sólidos no entra en un vaso de 50&nbsp;mL.</b> El paso 4 junta 10&nbsp;g de muestra con 90&nbsp;mL de agua: unos 100&nbsp;mL. Hace falta un vaso de 150 o 250&nbsp;mL para las arvejas y otro para la carne. Para el jugo y la leche alcanza el de 50&nbsp;mL (por ejemplo, 4&nbsp;mL de muestra y 36&nbsp;mL de agua).</p></div>
-  <div class="nota extra obs"><p><b>Faltan en la lista</b> una balanza (el paso 4 pide 10&nbsp;g), una piseta con agua destilada, el detergente del paso 6 y una varilla o un agitador para la “agitación suave” del paso 2. Para diluir jugo y leche conviene una pipeta: en una probeta de 100&nbsp;mL, 4&nbsp;mL no se miden bien.</p></div>
+  
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 41.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 41.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Soluciones reguladoras de calibración (pH 4, 7 y 10) (mezclas)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma en general</dd><dt>Indicaciones de peligro</dt><dd>Ninguna o H319 según formulación (preliminar)</dd><dt>Estado de verificación</dt><dd>consultar la FDS del proveedor</dd></dl></article>
     <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
     <article class="fds"><h4>Leche (muestra alimentaria)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; descartar si está alterada</dd><dt>Estado de verificación</dt><dd>no requiere FDS; no consumir muestras manipuladas en el laboratorio</dd></dl></article>
   </div>
-  <div class="nota extra"><p><b>El regulador de pH 10 no se usa acá.</b> La ficha es común a varias prácticas. Haría falta para medir clara de huevo (pH 8,0 a 9,0 en la figura 41.1), que queda fuera del tramo calibrado con pH 4 y 7.</p></div>
+  <div class="nota extra"><p><b>El regulador de pH 10 no se usa acá.</b> Haría falta para medir clara de huevo (pH 8,0 a 9,0 en la figura 41.1), que queda fuera del tramo calibrado con pH 4 y 7.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="41.4">
@@ -560,16 +568,16 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Calibrar el pH-metro con los reguladores de pH 7 y 4 (QA-PH-003). Registrar la temperatura.<br><a class="ir no-print" href="#sim-mesa">Hacerlo en la mesada virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Líquidos.</b> Medir el pH directamente, con agitación suave.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Semisólidos</b> (yogur, mayonesa, tomate). Medir sobre la muestra bien mezclada.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Sólidos</b> (granos de arvejas, carne). Homogeneizar 10&nbsp;g con 10&nbsp;mL de agua, medir, agregar 80&nbsp;mL más de agua (dilución 1:10) y volver a medir.</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir la medición del jugo y de la leche después de diluirlos 1:10 con agua.<br><a class="ir no-print" href="#sim-dil">Explorar la dilución →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Enjuagar el electrodo con agua destilada entre muestras y limpiarlo con agua tibia y detergente después de las muestras grasas.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Sólidos</b> (granos de arvejas, carne). Homogeneizar 10&nbsp;g con 10&nbsp;mL de agua, medir, agregar 80&nbsp;mL más de agua (dilución 1:10) y volver a medir. 1:1 es una parte de muestra más una de agua; 1:10 es una parte en diez totales, así que entre las dos la muestra se diluye 5 veces. Si el pH da cerca de 4,6, repetir con el mínimo de agua: 1 a 2&nbsp;mL para 10&nbsp;g.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir la medición del jugo y de la leche después de diluirlos 1:10 con agua (por ejemplo, 4&nbsp;mL de muestra y 36&nbsp;mL de agua).<br><a class="ir no-print" href="#sim-dil">Explorar la dilución →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Enjuagar el electrodo con agua destilada entre muestras, secarlo apoyando papel tisú, sin frotar, y limpiarlo con agua tibia y detergente después de las muestras grasas.</div></li>
   </ol>
   <figure id="figura-41-1"><div class="escena" id="fig411"></div>
-    <figcaption><b>Figura 41.1:</b> Medición del pH en alimentos sólidos y líquidos.</figcaption></figure>
-  <div class="nota extra obs"><p><b>“1:1” y “1:10” no están escritos con el mismo criterio.</b> En el 1:1, una parte de muestra va con una parte <i>de agua</i> (10&nbsp;g + 10&nbsp;mL). En el 1:10, una parte de muestra va en diez partes <i>totales</i> (10&nbsp;g + 90&nbsp;mL). Entonces, del 1:1 al 1:10 el sólido se diluye 5 veces y no 10: un ácido fuerte subiría 0,7 unidades de pH, no 1. Hay que tenerlo en cuenta al comparar con el jugo y la leche.</p></div>
-  <div class="nota extra obs"><p><b>Diez mililitros de agua para 10&nbsp;g es bastante.</b> El fundamento recomienda no agregar agua si es posible. El método de Estados Unidos para alimentos acidificados (21 CFR 114.90) admite de 10 a 20&nbsp;mL <i>cada 100&nbsp;g</i>, y solo si la pasta queda poco fluida. Para arvejas y carne no cambia la clasificación, porque están lejos de 4,6. Para un alimento cercano al límite conviene la pasta sin agua o con el mínimo posible.</p></div>
-  <div class="nota extra obs"><p><b>Secar es apoyar, no frotar.</b> La figura dice “limpiar el electrodo con agua y papel suave”. El papel se apoya para absorber la gota: frotar la membrana la carga y la raya, y la lectura tarda más en estabilizarse.</p></div>
-  <div class="nota extra obs"><p><b>Detalles de la figura 41.1.</b> Muestra dos electrodos conectados y una sola lectura (5,32), sin decir de cuál es: un pH-metro común lee un electrodo por vez. El queso, el limón y la clara de huevo no están entre las muestras de la práctica. Se redibujó como está.</p></div>
+    <figcaption><b>Figura 41.1:</b> Medición del pH en alimentos sólidos y líquidos. La lectura es la del queso: el equipo lee un electrodo por vez. Para medir la clara de huevo hay que calibrar con pH 7 y 10.</figcaption></figure>
+  
+  
+  
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="41.5">
@@ -606,7 +614,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 41</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Para cada alimento diluido, calcular cuánto cambió la concentración de H<sup>+</sup>.</p>
   <p><b>Ejemplo.</b> Si el jugo de naranja pasa de pH 3,6 a pH 3,9 al diluirlo 1:10, [H<sup>+</sup>] disminuyó en un factor 10<sup>0,3</sup> = 2, no 10: los ácidos débiles y sus sales (citrato) amortiguan el cambio. Una solución de un ácido fuerte sin regulador habría subido una unidad de pH.</p>
-  <p><b>Fuentes de error:</b> electrodo sucio o mal calibrado, temperatura distinta de la de calibración, muestras grasas que recubren la membrana, CO<sub>2</sub> disuelto en gaseosas y en el agua de dilución, y lecturas tomadas antes de estabilizarse (sobre todo en sólidos).</p>
+  <p><b>Fuentes de error:</b> electrodo sucio o mal calibrado, temperatura distinta de la de calibración, muestras grasas que recubren la membrana, burbujas de CO<sub>2</sub> sobre la membrana en las gaseosas, agua de canilla en lugar de destilada, y lecturas tomadas antes de estabilizarse (sobre todo en sólidos).</p>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus alimentos diluidos</h3>
     <p class="note">Los pH vienen del cuadro 41.1. Calculá vos el factor en que disminuyó [H<sup>+</sup>].</p>
@@ -616,8 +624,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <p class="note">Trae los números del ejemplo. Cambialos por los tuyos.</p>
     <div class="cols c-11"><div class="campos2"><label class="campo">pH antes<input id="k-a" data-guardar inputmode="decimal" value="3,6"></label><label class="campo">pH diluido<input id="k-b" data-guardar inputmode="decimal" value="3,9"></label></div><div class="readouts" id="k-ro"></div></div><p class="note" id="k-fb" aria-live="polite"></p>
   </div>
-  <div class="nota extra obs"><p><b>Cuánto pesa cada “culpable” del cambio de pH.</b> Un ácido débil solo, sin sus sales, sube cerca de 0,5 al diluirse 1:10; un ácido fuerte, 1. Lo que hace que el jugo suba menos es la mezcla de ácido cítrico con citrato. El modelo de esta versión digital da para el jugo una suba cercana a 0,15, menor que el 0,3 del ejemplo: los dos valores son compatibles con un regulador, y el que vale es el que midas.</p></div>
-  <div class="nota extra obs"><p><b>El CO<sub>2</sub> pesa menos de lo que parece, salvo en el agua sola.</b> En una gaseosa cola el ácido fosfórico ya da pH 2,5: por cálculo, el CO<sub>2</sub> disuelto lo mueve menos de 0,01. Se desgasifica porque las burbujas se pegan a la membrana y la lectura no se queda quieta. Tampoco el CO<sub>2</sub> que toma el agua destilada cambia estos resultados de forma apreciable. En cambio, diluir con <b>agua de canilla</b> sí los cambia, por su bicarbonato. Se puede probar en <a href="#sim-dil">el simulador de dilución</a>.</p></div>
+  <div class="nota extra"><p><b>Cuánto pesa cada “culpable” del cambio de pH.</b> Un ácido débil solo, sin sus sales, sube cerca de 0,5 al diluirse 1:10; un ácido fuerte, 1. Lo que hace que el jugo suba menos es la mezcla de ácido cítrico con citrato. El modelo de esta versión digital da para el jugo una suba cercana a 0,15, menor que el 0,3 del ejemplo: los dos valores son compatibles con un regulador, y el que vale es el que midas.</p></div>
+  <div class="nota extra"><p><b>El CO<sub>2</sub> pesa menos de lo que parece, salvo en el agua sola.</b> En una gaseosa cola el ácido fosfórico ya da pH 2,5: por cálculo, el CO<sub>2</sub> disuelto lo mueve menos de 0,01. Se desgasifica porque las burbujas se pegan a la membrana y la lectura no se queda quieta. Tampoco el CO<sub>2</sub> que toma el agua destilada cambia estos resultados de forma apreciable. En cambio, diluir con <b>agua de canilla</b> sí los cambia, por su bicarbonato. Se puede probar en <a href="#sim-dil">el simulador de dilución</a>.</p></div>
   <div class="nota extra"><p><b>La temperatura actúa por dos caminos.</b> El electrodo da menos milivoltios por unidad de pH en frío: sin compensación, una muestra de pH 4,00 a 5&nbsp;°C se lee 4,20 en un equipo calibrado a 25&nbsp;°C. Eso lo corrige la sonda de temperatura. Además, el pH del propio alimento cambia un poco con la temperatura, y eso no lo corrige ningún pH-metro: por eso se mide con todo a la misma temperatura y se la anota.</p></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (41.7)" data-orden="6"><label for="disc-errores" style="font-weight:600">¿Cuál de las fuentes de error enumeradas pudo afectar más a tus resultados? ¿Cambiaría la clasificación de algún alimento?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
 </section>
@@ -666,7 +674,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV (Química Orgánica, Biológica y de los Alimentos), capítulo 41, pp. 173–176, y anexo A.7. Gerardo Adrián Pozzi. Diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -674,7 +682,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -764,7 +772,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1336,8 +1344,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* =========================================================
    QAl-012 · Medición de pH en alimentos
    (Tomo IV, capítulo 41) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1360,8 +1368,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
      Modelo químico: balance de cargas con actividades (Davies)
      Cada alimento es una mezcla de pares ácido-base:
      [concentración mol/L de fase acuosa, [pKa…], carga de la forma más protonada]
-     Del manual (cuadro A.16): fosfórico 2,15/7,20/12,35; láctico 3,86;
-     acético 4,74; carbónico 6,35/10,33. No son del manual: cítrico y composiciones.
+     De la práctica (cuadro A.16): fosfórico 2,15/7,20/12,35; láctico 3,86;
+     acético 4,74; carbónico 6,35/10,33. Valores del modelo: cítrico y composiciones.
      ======================================================= */
   const CIT = [3.13, 4.76, 6.40], FOS = [2.15, 7.20, 12.35], LAC = [3.86], ACE = [4.74], CAR = [6.35, 10.33];
   const davies = I => { const s = Math.sqrt(Math.min(I, .5)); return .509 * (s / (1 + s) - .3 * Math.min(I, .5)); };
@@ -1430,7 +1438,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   const ROLLO = `<path d="M0 12 V70 Q0 80 28 80 Q56 80 56 70 V12" fill="#fff" stroke="#4A5A63" stroke-width="1.8"/><ellipse cx="28" cy="12" rx="28" ry="9" fill="#fff" stroke="#4A5A63" stroke-width="1.8"/><ellipse cx="28" cy="12" rx="8" ry="3" fill="#C49A6C" stroke="#7A5A33"/><path d="M56 26 L36 80" stroke="#A9B4BA" stroke-width="1.4"/>`;
   const QUESO = `<path d="M0 26 L44 0 L104 22 V62 Q52 76 0 62 Z" fill="#FBE28A" stroke="#A97B1D" stroke-width="2" stroke-linejoin="round"/><path d="M0 26 Q52 40 104 22" fill="none" stroke="#A97B1D" stroke-width="1.8"/>${[[18, 46, 6], [40, 54, 5], [60, 44, 7], [84, 52, 6], [44, 18, 5], [76, 40, 3], [30, 38, 3]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#E9B93C" stroke="#C08D22"/>`).join('')}`;
 
-  $('#galeria-materiales').innerHTML = [['phmetro', 'pH-metro con electrodo'], [null, 'Electrodo de punta para sólidos', PUNTA(50, 8, 122)], ['vaso', 'Vasos de 50 mL'], ['mortero', 'Procesadora o mortero'], ['probeta', 'Probeta'], [null, 'Termómetro', '<rect x="45" y="6" width="10" height="112" rx="5" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/><circle cx="50" cy="123" r="9" fill="#C2452D" stroke="#5F7F93" stroke-width="2"/><path d="M50 120 V62" stroke="#C2452D" stroke-width="4"/><path d="M55 20 h-5 M55 34 h-5 M55 48 h-5 M55 62 h-5 M55 76 h-5 M55 90 h-5" stroke="#5F7F93"/>'], [null, 'Papel tisú', `<g transform="translate(22 40)">${ROLLO}</g>`]]
+  $('#galeria-materiales').innerHTML = [['phmetro', 'pH-metro con electrodo'], [null, 'Electrodo de punta para sólidos', PUNTA(50, 8, 122)], ['vaso', 'Vasos de 50 y 250 mL'], ['mortero', 'Procesadora o mortero'], ['probeta', 'Probeta'], [null, 'Termómetro', '<rect x="45" y="6" width="10" height="112" rx="5" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/><circle cx="50" cy="123" r="9" fill="#C2452D" stroke="#5F7F93" stroke-width="2"/><path d="M50 120 V62" stroke="#C2452D" stroke-width="4"/><path d="M55 20 h-5 M55 34 h-5 M55 48 h-5 M55 62 h-5 M55 76 h-5 M55 90 h-5" stroke="#5F7F93"/>'], [null, 'Papel tisú', `<g transform="translate(22 40)">${ROLLO}</g>`]]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t}</div>`).join('');
 
   /* ---------- Figura 41.1 (redibujo; datos y rótulos del original) ---------- */
@@ -1450,15 +1458,15 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       `<ellipse cx="30" cy="26" rx="27" ry="23" fill="#E23B2E" stroke="#8E1B12" stroke-width="1.8"/><path d="M30 6 L18 -2 M30 6 L42 -2 M30 6 L14 8 M30 6 L46 8 M30 6 V-6" stroke="#33691E" stroke-width="4" stroke-linecap="round"/><path d="M42 40 Q58 16 82 36 Q74 54 56 52 Q46 50 42 40 Z" fill="#F47C6C" stroke="#8E1B12" stroke-width="1.8"/><path d="M52 40 Q60 28 72 38 Q64 46 52 40 Z" fill="#FBC1A8"/>`,
       `<path d="M14 -4 L20 50 H60 L66 -4 Z" fill="#F4FAFD" stroke="#5F7F93" stroke-width="1.8"/><path d="M17 14 L21 49 H59 L63 14 Z" fill="#fff" stroke="#B8C6CE"/><ellipse cx="40" cy="14" rx="23" ry="4" fill="#fff" stroke="#B8C6CE"/>`,
       `<path d="M4 16 Q8 -6 28 -8 L24 2 L34 4 L30 14 L18 20 Z" fill="#E8B48C" stroke="#8A5A33" stroke-width="1.6"/><path d="M34 -4 Q50 -2 52 14 L44 16 L40 8 Z" fill="#F0C6A4" stroke="#8A5A33" stroke-width="1.6"/><path d="M10 24 Q12 50 44 50 Q76 50 78 24 Z" fill="#E6F3DC" stroke="#5F7F93" stroke-width="1.8"/><ellipse cx="44" cy="24" rx="34" ry="7" fill="#F1F6C9" stroke="#5F7F93" stroke-width="1.6"/>`];
-    [[['Limón'], '2,0 – 2,6'], [['Tomate'], '4,0 – 4,6'], [['Leche'], '6,5 – 6,8'], [['Clara', 'de huevo'], '8,0 – 9,0']].forEach(([n, p], i) => {
+    [[['Limón'], '2,0 – 2,6'], [['Tomate'], '4,3 – 4,9'], [['Leche'], '6,5 – 6,8'], [['Clara', 'de huevo'], '8,0 – 9,0']].forEach(([n, p], i) => {
       const y = 70 + i * 88; s += `<rect x="546" y="${y}" width="140" height="88" fill="#fff" stroke="#16222A" stroke-width="1.4"/><rect x="686" y="${y}" width="82" height="88" fill="#D9CBF5" stroke="#16222A" stroke-width="1.4"/><g transform="translate(550 ${y + 25}) scale(.82)">${IC[i]}</g>` + n.map((t, k) => TX(653, y + 48 + (k - (n.length - 1) / 2) * 17, t, { s: 13.5 })).join('') + TX(727, y + 38, 'pH') + TX(727, y + 60, p);
     });
     const av = x => `<path d="M${x + 36} 462 L${x + 66} 518 H${x + 6} Z" fill="#fff" stroke="#E3191B" stroke-width="6" stroke-linejoin="round"/><text x="${x + 36}" y="513" text-anchor="middle" style="font:700 32px var(--sans)" fill="#E3191B">!</text>`;
     s += marco(6, 440, 352, 112, '#E3191B') + av(12) + ['Calibrar con', 'pH 4 y 7.'].map((t, i) => TX(90, 488 + i * 24, t, { a: 'start', s: 17 })).join('');
     [['4,00', '#E8566B', '#C2263C'], ['7,00', '#4FC06A', '#1F9A45']].forEach(([p, c, t], i) => { const x = 206 + i * 76; s += `<rect x="${x + 11}" y="448" width="42" height="18" rx="3" fill="${t}" stroke="#4A5A63"/><path d="M${x + 14} 466 H${x + 50} Q${x + 62} 472 ${x + 62} 484 V538 Q${x + 62} 545 ${x + 55} 545 H${x + 9} Q${x + 2} 545 ${x + 2} 538 V484 Q${x + 2} 472 ${x + 14} 466 Z" fill="${c}" fill-opacity=".75" stroke="#4A5A63" stroke-width="1.6"/><rect x="${x + 4}" y="490" width="56" height="38" rx="3" fill="#FFFDF3"/>` + TX(x + 32, 506, 'Buffer', { s: 12.5 }) + TX(x + 32, 522, 'pH ' + p, { s: 12.5 }); });
-    s += marco(366, 440, 414, 112, '#E3191B') + av(372) + ['Limpiar el electrodo', 'con agua y papel suave', 'entre muestras.'].map((t, i) => TX(450, 478 + i * 23, t, { a: 'start', s: 16 })).join('');
+    s += marco(366, 440, 414, 112, '#E3191B') + av(372) + ['Enjuagar el electrodo', 'y apoyar papel suave,', 'sin frotar.'].map((t, i) => TX(450, 478 + i * 23, t, { a: 'start', s: 16 })).join('');
     s += `<g transform="translate(630 450)">${PISETA}</g><rect x="640" y="506" width="40" height="28" fill="#fff" opacity=".85"/>` + TX(660, 518, 'Agua', { s: 10 }) + TX(660, 530, 'destilada', { s: 9 }) + `<g transform="translate(710 462)">${ROLLO}</g>`;
-    $('#fig411').innerHTML = `<svg viewBox="0 0 786 558" role="img" aria-label="pH-metro que marca 5,32 con un electrodo de punta clavado en un queso y un electrodo común en un vaso con muestra licuada. Tabla de pH típicos: limón 2,0 a 2,6; tomate 4,0 a 4,6; leche 6,5 a 6,8; clara de huevo 8,0 a 9,0. Advertencias: calibrar con pH 4 y 7; limpiar el electrodo con agua y papel suave entre muestras.">${s}</svg>`;
+    $('#fig411').innerHTML = `<svg viewBox="0 0 786 558" role="img" aria-label="pH-metro que marca 5,32 con un electrodo de punta clavado en un queso y un electrodo común en un vaso con muestra licuada. Tabla de pH típicos: limón 2,0 a 2,6; tomate 4,3 a 4,9; leche 6,5 a 6,8; clara de huevo 8,0 a 9,0. Advertencias: calibrar con pH 4 y 7; enjuagar el electrodo con agua entre muestras y apoyar papel suave, sin frotar.">${s}</svg>`;
   })();
 
   (function residuos() {
@@ -1534,7 +1542,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <h4>Registro</h4>
     <label class="chk no-print"><input type="checkbox" id="me-ver">Mostrar el pH verdadero según el modelo</label>
     <div class="bitacora" id="me-bit" data-informe="Registro de la mesada virtual" data-orden="7"></div>
-    <p class="modelo"><b>Modelo.</b> El pH de cada alimento se sortea al empezar, dentro de un intervalo habitual: jugo, leche, yogur, tomate, arvejas y carne picada según tablas de la FDA y de extensiones universitarias; gaseosa cola y jugos envasados según un estudio de bebidas comerciales; el de la mayonesa es una estimación. Las diluciones se calculan con un balance de cargas y actividades (Davies). <b>Del manual:</b> preparaciones, orden de trabajo y los p<i>K</i><sub>a</sub> del cuadro A.16. <b>No es del manual:</b> la composición de cada alimento (simplificada: por ejemplo, no incluye el fosfato de calcio de la leche, que al diluir se disuelve), el agua de canilla (alcalinidad 2,4 mmol/L, muy variable), los tiempos de respuesta, y el tamaño de los errores por suciedad y calibración. El reloj corre diez veces más rápido que el real. No incluye el cambio de pH del propio alimento con la temperatura.</p>`;
+    <p class="modelo"><b>Modelo.</b> El pH de cada alimento se sortea al empezar, dentro de un intervalo habitual: jugo, leche, yogur, tomate, arvejas y carne picada según tablas de la FDA y de extensiones universitarias; gaseosa cola y jugos envasados según un estudio de bebidas comerciales; el de la mayonesa es una estimación. Las diluciones se calculan con un balance de cargas y actividades (Davies). <b>Datos de la práctica:</b> preparaciones, orden de trabajo y los p<i>K</i><sub>a</sub> del cuadro A.16. <b>Valor del modelo:</b> la composición de cada alimento (simplificada: por ejemplo, no incluye el fosfato de calcio de la leche, que al diluir se disuelve), el agua de canilla (alcalinidad 2,4 mmol/L, muy variable), los tiempos de respuesta, y el tamaño de los errores por suciedad y calibración. El reloj corre diez veces más rápido que el real. No incluye el cambio de pH del propio alimento con la temperatura.</p>`;
 
   const nueva = () => {
     const pH = {}; AL.forEach(a => { pH[a.id] = +U(...a.rango).toFixed(3); }); pH.arvl = +(pH.arvg + U(-.03, .03)).toFixed(3);
@@ -1665,7 +1673,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <label class="campo">Agua<select id="di-w">${Object.entries(AGUA).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></label>
       <label class="campo"><span>Dilución: <b id="di-l"></b></span><input type="range" id="di-f" min="0" max="2" step="0.02" value="1"></label>
       <div class="readouts" id="di-ro"></div><div class="explain" id="di-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> El mismo de la mesada, con un pH de partida fijo para cada muestra; el del jugo es el del ejemplo de 41.7. La línea punteada es un ácido fuerte con el mismo pH inicial, en agua hervida. <b>No son del manual:</b> composiciones simplificadas (jugo con 10 g/L de ácido cítrico), p<i>K</i><sub>a</sub> del cítrico (3,13; 4,76; 6,40) y agua de canilla con 2,4 mmol/L de alcalinidad. En la leche el cambio real puede ser mayor, porque el modelo no incluye el fosfato de calcio que se disuelve.</p>`;
+    <p class="modelo"><b>Modelo.</b> El mismo de la mesada, con un pH de partida fijo para cada muestra; el del jugo es el del ejemplo de 41.7. La línea punteada es un ácido fuerte con el mismo pH inicial, en agua hervida. <b>Valores del modelo:</b> composiciones simplificadas (jugo con 10 g/L de ácido cítrico), p<i>K</i><sub>a</sub> del cítrico (3,13; 4,76; 6,40) y agua de canilla con 2,4 mmol/L de alcalinidad. En la leche el cambio real puede ser mayor, porque el modelo no incluye el fosfato de calcio que se disuelve.</p>`;
   const curvas = {};
   function curvaDil(k, w) { const id = k + w; if (!curvas[id]) curvas[id] = Array.from({ length: 41 }, (_, i) => { const f = 10 ** (i / 20); return [f, diluir(COP[k], COP[k].p, f, w)]; }); return curvas[id]; }
   function curvaFuerte(p) { const id = 'f' + p; if (!curvas[id]) curvas[id] = Array.from({ length: 41 }, (_, i) => { const f = 10 ** (i / 20); return [f, resolver([], -(10 ** -p - 10 ** (p - 14)) / f, 0)]; }); return curvas[id]; }
@@ -1698,7 +1706,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <label class="campo"><span>Ácido acético agregado: <b id="ac-l1"></b></span><input type="range" id="ac-c" min="0" max="120" step="2" value="50"></label>
       <label class="campo"><span>Tiempo desde el envasado: <b id="ac-l2"></b></span><input type="range" id="ac-t" min="0" max="100" step="1" value="30"></label>
       <div class="readouts" id="ac-ro"></div><div class="explain" id="ac-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Granos esféricos de 7 mm de diámetro, 60 % de granos y 40 % de líquido en volumen; difusión dentro del grano con un coeficiente de 3 × 10<sup>−10</sup> m²/s, líquido bien mezclado, y pH calculado en cada punto con el regulador de las arvejas, que se supone igual en el grano y en el líquido de una conserva ya equilibrada. <b>Nada de esto es del manual</b>, salvo el límite de 4,6 y el p<i>K</i><sub>a</sub> del acético. Los tiempos son ilustrativos: piezas más grandes o apretadas tardan mucho más. <b>No es una receta:</b> no usar estas cantidades para hacer conservas.</p>`;
+    <p class="modelo"><b>Modelo.</b> Granos esféricos de 7 mm de diámetro, 60 % de granos y 40 % de líquido en volumen; difusión dentro del grano con un coeficiente de 3 × 10<sup>−10</sup> m²/s, líquido bien mezclado, y pH calculado en cada punto con el regulador de las arvejas, que se supone igual en el grano y en el líquido de una conserva ya equilibrada. <b>Son valores del modelo</b>, salvo el límite de 4,6 y el p<i>K</i><sub>a</sub> del acético. Los tiempos son ilustrativos: piezas más grandes o apretadas tardan mucho más. <b>No es una receta:</b> no usar estas cantidades para hacer conservas.</p>`;
   const ACI = (function () {   // difusión para una cantidad unitaria de ácido (el problema es lineal)
     const N = 20, Ra = 3.5e-3, D = 3e-10, dr = Ra / N, phi = .6, dt = 12, c = new Array(N).fill(0), out = []; let L = 1 / (1 - phi);
     const vol = c.map((_, i) => ((i + 1) ** 3 - i ** 3) / N ** 3), area = c.map((_, i) => 3 * (i + 1) ** 2 / N ** 2 / Ra);   // área de la cara externa / volumen del grano
@@ -1717,20 +1725,20 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const x = lim(c / .005, 0, 79.999), i = Math.floor(x); return PHC[i] + (x - i) * (PHC[i + 1] - PHC[i]);
   }
   const hs = t => t < 3600 ? `${num(t / 60, 0)} min` : `${num(t / 3600, t < 36000 ? 1 : 0)} h`;
-  const colPH = p => { const x = lim((p - 3.6) / (LIMITE - 3.6), 0, 1), y = lim((p - LIMITE) / 1.3, 0, 1); return p <= LIMITE ? `hsl(162 45% ${62 - 24 * (1 - x)}%)` : `hsl(${24 - 12 * y} 72% ${74 - 20 * y}%)`; };
+  const colPH = p => { const x = lim((p - 3.6) / (LIMITE - 3.6), 0, 1), y = lim((p - LIMITE) / 1.3, 0, 1); return p < LIMITE ? `hsl(162 45% ${62 - 24 * (1 - x)}%)` : `hsl(${24 - 12 * y} 72% ${74 - 20 * y}%)`; };
   function pintarAci() {
     const mm = +$('#ac-c').value, C = mm / 1000, x = +$('#ac-t').value, T = x === 0 ? 0 : 60 * (48 * 60) ** (x / 100), O = ACI.out, k = O.reduce((b, o, i) => Math.abs(o.t - T) < Math.abs(O[b].t - T) ? i : b, 0), o = O[k];
     const pL = phAcido(C * o.L), pC = phAcido(C * o.c[0]), pS = phAcido(C * o.c[ACI.N - 1]), fin = O[O.length - 1], pF = phAcido(C * fin.c[0]);
     $('#ac-l1').textContent = `${mm} mmol por litro de producto`; $('#ac-l2').textContent = o.t ? hs(o.t) : 'recién envasado';
     let s = `<rect x="0" y="0" width="420" height="190" fill="${colPH(pL)}" opacity=".45"/>`; for (let i = ACI.N - 1; i >= 0; i--) s += `<circle cx="210" cy="95" r="${(i + 1) * 80 / ACI.N}" fill="${colPH(phAcido(C * o.c[i]))}"/>`;
-    s += `<circle cx="210" cy="95" r="80" fill="none" stroke="#5E7A1E" stroke-width="2.4"/>` + TX(210, 100, num(pC, 2), { s: 15 }) + TX(20, 26, 'líquido: pH ' + num(pL, 2), { a: 'start', s: 14 }) + TX(400, 26, 'grano cortado al medio', { a: 'end', s: 12.5 }) + `<rect x="20" y="162" width="14" height="14" fill="${colPH(4.4)}"/>` + TX(40, 174, 'pH ≤ 4,6', { a: 'start', s: 12.5 }) + `<rect x="318" y="162" width="14" height="14" fill="${colPH(5.4)}"/>` + TX(338, 174, 'pH > 4,6', { a: 'start', s: 12.5 });
+    s += `<circle cx="210" cy="95" r="80" fill="none" stroke="#5E7A1E" stroke-width="2.4"/>` + TX(210, 100, num(pC, 2), { s: 15 }) + TX(20, 26, 'líquido: pH ' + num(pL, 2), { a: 'start', s: 14 }) + TX(400, 26, 'grano cortado al medio', { a: 'end', s: 12.5 }) + `<rect x="20" y="162" width="14" height="14" fill="${colPH(4.4)}"/>` + TX(40, 174, 'pH &lt; 4,6', { a: 'start', s: 12.5 }) + `<rect x="318" y="162" width="14" height="14" fill="${colPH(5.4)}"/>` + TX(338, 174, 'pH > 4,6', { a: 'start', s: 12.5 });
     $('#ac-esc').innerHTML = `<svg viewBox="0 0 420 190" role="img" aria-label="Grano de arveja cortado: pH ${num(pC, 2)} en el centro y ${num(pS, 2)} cerca del borde; líquido a pH ${num(pL, 2)}">${s}</svg>`;
     const E = ejes({ H: 270, x0: 48, x1: 404, y0: 218, y1: 32, xa: 1, xb: 2880, ya: 3, yb: 6.5, py: .5, dy: 1, log: true, xs: [], tx: 'Tiempo', ty: 'pH' }), V = O.filter(q => q.t >= 60);
     let g = E.s; [[1, '1 min'], [10, '10 min'], [60, '1 h'], [360, '6 h'], [1440, '24 h']].forEach(([v, t]) => { g += `<path class="gr-grid" d="M${E.X(v)} 32 V218"/><text class="gr-eje" x="${E.X(v)}" y="236" text-anchor="middle">${t}</text>`; });
     g += `<path d="M48 ${E.Y(LIMITE)} H404" stroke="#C2452D" stroke-width="1.8" stroke-dasharray="3 3"/><text class="gr-val" x="400" y="${E.Y(LIMITE) - 5}" text-anchor="end" style="fill:#C2452D">4,6</text><path d="${linea(V.map(q => [q.t / 60, phAcido(C * q.L)]), E.X, E.Y)}" fill="none" stroke="#2F64A3" stroke-width="2.4"/><path d="${linea(V.map(q => [q.t / 60, phAcido(C * q.c[0])]), E.X, E.Y)}" fill="none" stroke="#C9801B" stroke-width="2.4" stroke-dasharray="7 3"/>${T >= 60 ? `<path d="M${E.X(o.t / 60)} 32 V218" stroke="#16222A" stroke-width="1.2"/>` : ''}<path d="M52 16 h22" stroke="#2F64A3" stroke-width="2.4"/><text class="gr-val" x="80" y="20">líquido</text><path d="M160 16 h22" stroke="#C9801B" stroke-width="2.4" stroke-dasharray="7 3"/><text class="gr-val" x="188" y="20">centro del grano</text>`;
     $('#ac-fig').innerHTML = `<svg viewBox="0 0 420 270" role="img" aria-label="pH del líquido y del centro del grano en función del tiempo; al equilibrarse, el centro llega a ${num(pF, 2)}">${g}</svg>`;
     $('#ac-ro').innerHTML = RO(num(pL, 2), 'líquido, ahora') + RO(num(pC, 2), 'centro del grano, ahora') + RO(num(pF, 2), 'centro, en equilibrio');
-    $('#ac-fb').classList.toggle('mal', pC > LIMITE);
+    $('#ac-fb').classList.toggle('mal', pC >= LIMITE);
     $('#ac-fb').innerHTML = mm === 0 ? 'Sin ácido, todo queda cerca de pH 5,9: es una conserva de baja acidez y necesita esterilización a más de 100 °C.'
       : pF > LIMITE ? `No alcanza el ácido: ni esperando dos días el grano baja de 4,6. ${pL <= LIMITE ? '<b>Y ahora mismo el líquido marca menos de 4,6: medir solo el líquido engaña.</b>' : 'Las arvejas regulan y consumen parte del ácido.'}`
       : pC > LIMITE ? `El ácido alcanza, pero todavía no llegó: el líquido marca ${num(pL, 2)} y el centro sigue en ${num(pC, 2)}. <b>El pH que cuenta es el de equilibrio</b>, medido en el producto entero homogeneizado; las guías piden esperar al menos 24 h.`
@@ -1747,7 +1755,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <label class="campo"><span>pH del alimento: <b id="co-l"></b></span><input type="range" id="co-p" min="2" max="8" step="0.05" value="3.8"></label>
       <div class="botones">${[['Gaseosa', 2.5], ['Jugo', 3.8], ['Yogur', 4.2], ['Arvejas', 5.9], ['Leche', 6.7]].map(([n, p]) => `<button class="btn ghost sm" type="button" data-p="${p}">${n}</button>`).join('')}</div>
       <div class="readouts" id="co-ro"></div><div class="explain" id="co-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Fracción no disociada = 1/(1 + 10<sup>pH − p<i>K</i><sub>a</sub></sup>), sin corrección por fuerza iónica. <b>Del manual:</b> p<i>K</i><sub>a</sub> del ácido benzoico, 4,20 (cuadro A.16). <b>No es del manual:</b> p<i>K</i><sub>a</sub> del ácido sórbico, 4,76. No dice qué conservantes ni qué dosis están permitidos en cada alimento: eso lo fija el Código Alimentario Argentino.</p>`;
+    <p class="modelo"><b>Modelo.</b> Fracción no disociada = 1/(1 + 10<sup>pH − p<i>K</i><sub>a</sub></sup>), sin corrección por fuerza iónica. <b>Datos de la práctica:</b> p<i>K</i><sub>a</sub> del ácido benzoico, 4,20 (cuadro A.16). <b>Valor del modelo:</b> p<i>K</i><sub>a</sub> del ácido sórbico, 4,76. No dice qué conservantes ni qué dosis están permitidos en cada alimento: eso lo fija el Código Alimentario Argentino.</p>`;
   function pintarCon() {
     const p = +$('#co-p').value, b = noDis(p, PKB), c = noDis(p, PKS), xs = Array.from({ length: 61 }, (_, i) => 2 + i * .1), E = ejes({ H: 310, x0: 56, x1: 500, y0: 258, y1: 34, xa: 2, xb: 8, ya: 0, yb: 100, py: 20, dy: 0, xs: [2, 3, 4, 5, 6, 7, 8], tx: 'pH', ty: 'Forma no disociada (%)' });
     $('#co-fig').innerHTML = `<svg viewBox="0 0 516 310" role="img" aria-label="Porcentaje no disociado según el pH: a pH ${num(p, 2)}, benzoico ${num(b, 1)} % y sórbico ${num(c, 1)} %">${E.s}<path d="M${E.X(LIMITE)} 34 V258" stroke="#C2452D" stroke-width="1.6" stroke-dasharray="3 3"/><text class="gr-val" x="${E.X(LIMITE) + 5}" y="48" style="fill:#C2452D">4,6</text><path d="${linea(xs.map(x => [x, noDis(x, PKB)]), E.X, E.Y)}" fill="none" stroke="#2F64A3" stroke-width="2.4"/><path d="${linea(xs.map(x => [x, noDis(x, PKS)]), E.X, E.Y)}" fill="none" stroke="#C9801B" stroke-width="2.4" stroke-dasharray="7 3"/><path d="M${E.X(p)} 34 V258" stroke="#16222A" stroke-width="1.2"/><circle cx="${E.X(p)}" cy="${E.Y(b)}" r="5" fill="#2F64A3" stroke="#fff"/><circle cx="${E.X(p)}" cy="${E.Y(c)}" r="5" fill="#C9801B" stroke="#fff"/><path d="M60 16 h22" stroke="#2F64A3" stroke-width="2.4"/><text class="gr-val" x="88" y="20">benzoico</text><path d="M180 16 h22" stroke="#C9801B" stroke-width="2.4" stroke-dasharray="7 3"/><text class="gr-val" x="208" y="20">sórbico</text></svg>`;
@@ -1775,7 +1783,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
   $('#c-ver').addEventListener('click', () => {
     let ok = 0, mal = [], f = 0, lin = [];
-    FILAS.forEach(([id, n]) => { const p = pHde(id), c = $('#cl-' + id).value; if (!isFinite(p) || !c) { f++; return; } if ((p <= LIMITE ? 'a' : 'b') === c) ok++; else mal.push(n.toLowerCase()); if (Math.abs(p - LIMITE) <= incU() + 1e-9) lin.push(n.toLowerCase()); });
+    FILAS.forEach(([id, n]) => { const p = pHde(id), c = $('#cl-' + id).value; if (!isFinite(p) || !c) { f++; return; } if ((p < LIMITE ? 'a' : 'b') === c) ok++; else mal.push(n.toLowerCase()); if (Math.abs(p - LIMITE) <= incU() + 1e-9) lin.push(n.toLowerCase()); });
     const e = $('#c-fb'); e.innerHTML = !ok && !mal.length ? 'Completá el pH y la clasificación de al menos un alimento.' : `${mal.length ? `Revisá: ${mal.join(', ')}. Compará el pH con 4,6.` : `Bien clasificados: ${ok}.`}${f ? ` Quedan ${f} sin completar.` : ''}${lin.length ? ` <b>Atención:</b> ${lin.join(', ')} está a menos de ± ${num(incU(), 2)} del límite. El número cae de un lado, pero la medición no lo asegura: conviene tratarlo como de baja acidez o acidificarlo.` : ''}`;
   });
   $('#c-csv').addEventListener('click', () => LD.descargar('QAl-012-cuadro-41-1.csv', LD.informe.csv($('#cuadro-41-1')).replace(/"Elegir…"/g, '""'), 'text/csv;charset=utf-8'));
@@ -1805,7 +1813,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   function resultados() {
     calculos(); const u = incU(), D = FILAS.map(([id, n]) => ({ id, n: id === 'arv' ? 'Arvejas' : n, p: pHde(id) })), V = D.filter(d => isFinite(d.p)).sort((a, b) => a.p - b.p);
     let mal = 0, bien = 0, dudas = [];
-    D.forEach(d => { $('#t-p-' + d.id).textContent = num(d.p, 2); const s = $('#t-' + d.id).value, r = $('#t-r-' + d.id); if (!s || !isFinite(d.p)) { r.innerHTML = ''; return; } const duda = d.p <= LIMITE && d.p + u >= LIMITE, ok = s === (d.p <= LIMITE ? 'pas' : 'est') || (duda && s === 'est'); if (ok) bien++; else mal++; if (duda && s === 'pas') dudas.push(d.n.toLowerCase()); r.innerHTML = ok ? '<span class="si">✓</span>' : '<span class="no">✗</span>'; });
+    D.forEach(d => { $('#t-p-' + d.id).textContent = num(d.p, 2); const s = $('#t-' + d.id).value, r = $('#t-r-' + d.id); if (!s || !isFinite(d.p)) { r.innerHTML = ''; return; } const duda = d.p < LIMITE && d.p + u >= LIMITE, ok = s === (d.p < LIMITE ? 'pas' : 'est') || (duda && s === 'est'); if (ok) bien++; else mal++; if (duda && s === 'pas') dudas.push(d.n.toLowerCase()); r.innerHTML = ok ? '<span class="si">✓</span>' : '<span class="no">✗</span>'; });
     $('#trat-fb').innerHTML = mal ? 'Hay un tratamiento que no corresponde al pH medido: releé la clasificación del <a href="#fundamento">fundamento</a>. Pasteurizar una conserva de baja acidez es el error peligroso.' : dudas.length ? `Según el número, está bien. Pero ${dudas.join(', ')} queda tan cerca de 4,6 que la incertidumbre incluye el límite: lo prudente es acidificar o esterilizar.` : bien ? 'Los tratamientos elegidos corresponden al pH medido.' : 'Elegí un tratamiento para cada alimento medido.';
     if (!V.length) { $('#esc-fig').innerHTML = '<div class="graf-vacio">Completá el cuadro 41.1 y acá aparece la escala con tus alimentos.</div>'; $('#esc-txt').textContent = ''; return; }
     const xa = Math.min(2, Math.floor(V[0].p)), xb = Math.max(8, Math.ceil(V[V.length - 1].p)), X = p => 176 + (p - xa) / (xb - xa) * 480, h = 34, y0 = 44, yb = y0 + V.length * h; let s = `<rect x="${X(xa)}" y="${y0}" width="${X(LIMITE) - X(xa)}" height="${V.length * h}" fill="#E3EFE9"/><rect x="${X(LIMITE)}" y="${y0}" width="${X(xb) - X(LIMITE)}" height="${V.length * h}" fill="#FBEAE6"/>`;

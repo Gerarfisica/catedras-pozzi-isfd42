@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -463,7 +473,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -519,7 +529,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Por qué una sal para cada parte</h3>
     <figure class="grafico" id="fig-curvas" style="margin:0"></figure>
-    <p class="note" style="margin-top:8px">La solubilidad del cloruro de sodio casi no cambia con la temperatura: enfriar una solución saturada en caliente deja muy poco exceso, y por eso no sirve para la parte 2. La del acetato de sodio crece mucho. Cloruro de sodio: valores del manual (18.8) entre 10 °C y 30 °C, y de tabla fuera de ese intervalo. Acetato de sodio: valores de tabla, en gramos de sal anhidra; el sólido en equilibrio es el trihidratado por debajo de 58 °C y el anhidro por encima.</p>
+    <p class="note" style="margin-top:8px">La solubilidad del cloruro de sodio casi no cambia con la temperatura: enfriar una solución saturada en caliente deja muy poco exceso, y por eso no sirve para la parte 2. La del acetato de sodio crece mucho. Cloruro de sodio: valores de la práctica (18.8) entre 10 °C y 30 °C, y de tabla fuera de ese intervalo. Acetato de sodio: valores de tabla, en gramos de sal anhidra; el sólido en equilibrio es el trihidratado por debajo de 58 °C y el anhidro por encima.</p>
   </div>
 </section>
 
@@ -539,7 +549,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="17.3, 17.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 17</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos de ensayo, gradilla, espátula, varilla de vidrio, pipeta graduada de 5 mL con propipeta, vaso de precipitados de 250 mL para baño María, placa calefactora o mechero con trípode y tela metálica con centro cerámico, y pinza de madera.</p>
+  <p><b>Materiales.</b> Tubos de ensayo, gradilla, espátula, varilla de vidrio, pipeta graduada de 5 mL con propipeta, vaso de precipitados de 250 mL para baño María, placa calefactora o mechero con trípode y tela metálica con centro cerámico, pinza de madera, balanza de 0,01 g, termómetro, gotero, frasco rotulado para recuperar el acetato y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Agua destilada, cloruro de sodio y acetato de sodio trihidratado.</p>
 
   <figure>
@@ -547,11 +557,9 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
 
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> Una balanza, si se va a hacer la comparación de 17.7 (pesar el cloruro de sodio antes y después de los agregados), y un termómetro para saber a qué temperatura está la solución, porque la solubilidad de tabla corresponde a 20 °C. También hacen falta un gotero para las “gotas de agua caliente” del paso 4 y el frasco rotulado para guardar el acetato (17.5).</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 17.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 17.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Agua destilada (H<sub>2</sub>O)</h4>
@@ -594,26 +602,22 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
   <h3 class="parte"><span class="num">Parte 1</span>Solución no saturada y saturada</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 5 mL de agua en un tubo de ensayo. Agregar una punta de espátula de cloruro de sodio y agitar. Clasificar el sistema e indicar fases y componentes. Dibujar un esquema.<br><a class="ir no-print" href="#datos">Dibujar el esquema en el cuadro 17.1 →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Seguir agregando cloruro de sodio de a una punta de espátula, agitando después de cada agregado, hasta que una porción ya no se disuelva. Clasificar el sistema e indicar el número y la naturaleza de sus fases. Dibujar un esquema.<br><a class="ir no-print" href="#sim-sal">Practicarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Seguir agregando cloruro de sodio de a una punta de espátula, agitando después de cada agregado, hasta que una porción ya no se disuelva después de agitar 2 minutos (son entre 9 y 18 puntas de 0,1 a 0,2 g). Clasificar el sistema e indicar el número y la naturaleza de sus fases. Dibujar un esquema.<br><a class="ir no-print" href="#sim-sal">Practicarlo en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>“Ya no se disuelve” o “se disuelve despacio”.</b> El paso 2 no dice cuánto agitar después de cada agregado. Cerca de la saturación la sal se disuelve cada vez más lento, y es fácil dar por saturada una solución que todavía no lo está. Conviene fijar un criterio: por ejemplo, dejar de agregar recién cuando queden cristales después de agitar 2 minutos. Además, si cada punta de espátula lleva entre 0,1 g y 0,2 g, para llegar a los 1,8 g de 17.7 hacen falta entre 9 y 18 agregados.</p>
-  </div>
+  
 
   <h3 class="parte"><span class="num">Parte 2</span>Solución sobresaturada</h3>
   <ol class="pasos" start="3">
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Colocar acetato de sodio trihidratado en un tubo de ensayo limpio hasta alcanzar alrededor de 1 cm de altura. Agregar 0,5 mL de agua (unas 10 gotas).</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Calentar el tubo en baño María, agitando suavemente, hasta disolución total. Si quedan cristales en las paredes, arrastrarlos con unas gotas de agua caliente: un solo cristal sin disolver impide obtener la solución sobresaturada.</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Colocar el tubo en la gradilla y dejarlo enfriar hasta temperatura ambiente. <b>No moverlo ni golpearlo.</b> Una vez frío, observar, clasificar el sistema e indicar fases y componentes.</div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Con la varilla, tomar un cristal de acetato de sodio y dejarlo caer dentro del tubo. Observar lo que ocurre y tocar el fondo del tubo con la mano.<br><a class="ir no-print" href="#sim-acetato">Preparar y sembrar la solución en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Calentar el tubo en baño María, agitando suavemente, hasta disolución total. Si quedan cristales en las paredes, arrastrarlos con 1 a 3 gotas de agua caliente, no más (si hicieron falta más, agregar unos 0,15 g de acetato por cada gota de más y volver a calentar): un solo cristal sin disolver impide obtener la solución sobresaturada.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Colocar el tubo en la gradilla y dejarlo enfriar hasta temperatura ambiente. <b>No moverlo ni golpearlo.</b> Una vez frío, observar, clasificar el sistema e indicar fases y componentes. La clasificación es una hipótesis, basada en cómo se preparó: a simple vista, una solución sobresaturada y una no saturada se ven iguales.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Con la varilla, tomar un cristal de acetato de sodio y dejarlo caer dentro del tubo. Observar lo que ocurre y tocar el fondo del tubo con la mano. El cristal crece si la solución estaba sobresaturada y se disuelve si no estaba saturada.<br><a class="ir no-print" href="#sim-acetato">Preparar y sembrar la solución en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Clasificar el sistema final.</div></li>
   </ol>
-  <div class="nota extra obs" id="obs-gotas">
-    <p><b>Observación principal: con demasiadas gotas la solución deja de ser sobresaturada.</b> <span id="obs-gotas-txt"></span> En ese caso el tubo se ve igual (líquido transparente), pero el cristal sembrado se disuelve en vez de crecer. Conviene poner un número en el paso 4 (por ejemplo, “hasta 3 gotas”) y, si se usó más agua, compensar con un poco más de sólido. La cuenta para cualquier tubo está en <a href="#calc-gotas">Cálculos</a>.</p>
+  <div class="nota extra">
+    <p><b>Con demasiadas gotas la solución deja de ser sobresaturada.</b> <span id="obs-gotas-txt"></span> En ese caso el tubo se ve igual (líquido transparente), pero el cristal sembrado se disuelve en vez de crecer. La cuenta para cualquier tubo está en <a href="#calc-gotas">Cálculos</a>.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Antes de sembrar no se distingue a simple vista.</b> El paso 5 pide clasificar el sistema frío, pero una solución sobresaturada y una no saturada se ven iguales: una sola fase, transparente. En ese momento la clasificación es una hipótesis, apoyada en cómo se preparó; la confirma la siembra del paso 6, porque el cristal crece si la solución estaba sobresaturada y se disuelve si no estaba saturada.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
@@ -657,7 +661,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
   <p class="note no-print">Para el esquema, elegí líquido, sólido o lápiz y dibujá con el dedo o el mouse dentro del tubo. “Traer” completa solo las observaciones vacías; el número de fases y la clasificación los decidís vos. Contá las fases del contenido del tubo, sin el aire ni el vidrio.</p>
 
   <div class="pregunta" data-informe="Fases y componentes de cada sistema (pasos 1, 2 y 5)" data-orden="2" style="margin-top:24px">
-    <label for="fases-comp" style="font-weight:600">Fases y componentes de cada sistema <span class="ref manual">Manual · 17.4, pasos 1, 2 y 5</span></label>
+    <label for="fases-comp" style="font-weight:600">Fases y componentes de cada sistema <span class="ref sec">Sección 17.4, pasos 1, 2 y 5</span></label>
     <textarea id="fases-comp" data-guardar placeholder="NaCl (1 punta): fases… componentes… / NaCl (exceso): …"></textarea>
     <details><summary>Pista (complementaria)</summary><p>Fase es cada porción homogénea del sistema; componente, cada sustancia que lo forma. Agua y sal disuelta son dos componentes en una sola fase. El acetato trihidratado ya trae agua en el cristal: al disolverse, esa agua pasa a formar parte del solvente.</p></details>
   </div>
@@ -666,7 +670,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
 <!-- ============ 9 · CÁLCULOS ============ -->
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="17.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 17</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>La práctica es cualitativa. Como estimación, comparar la masa de cloruro de sodio necesaria para saturar 5 mL de agua con la solubilidad de tabla (36,0 g cada 100 g de agua a 20 °C), es decir, unos 1,8 g. Si se pesa el cloruro de sodio antes y después de los agregados, se puede comparar el valor experimental con ese valor esperado.</p>
+  <p>La práctica es cualitativa. Como estimación, comparar la masa de cloruro de sodio necesaria para saturar 5 mL de agua con la solubilidad de tabla (36,0 g cada 100 g de agua a 20 °C), es decir, unos 1,8 g. Si se pesa el cloruro de sodio antes y después de los agregados, se puede comparar el valor experimental con ese valor esperado. La última punta es la que no se disolvió: el valor está entre la masa sin ella y la masa con ella (con puntas de 0,2 g, un 11 %). Conviene usar porciones más chicas al final.</p>
   <p>Causas habituales de que la solución sobresaturada cristalice antes de tiempo: cristales sin disolver en las paredes o en la boca del tubo, polvo, vibraciones de la mesada o un tubo rayado.</p>
 
   <div class="bloque-extra" id="calc-nacl">
@@ -684,9 +688,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
     </div>
     <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="na-traer">Traer lo medido en el laboratorio virtual</button></div>
   </div>
-  <div class="nota extra obs">
-    <p><b>La masa pesada siempre se pasa un poco.</b> La última punta es la que no se disolvió, así que la masa total agregada es mayor que la que satura el agua. El valor buscado está entre la masa sin la última punta y la masa con ella: con puntas de 0,2 g eso ya es una incertidumbre de 0,2 g en 1,8 g (11 %). Se achica usando porciones más chicas al final.</p>
-  </div>
+  
 
   <div class="bloque-extra" id="calc-gotas">
     <span class="tag">Complementario</span>
@@ -700,7 +702,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
     </div>
     <div class="readouts" id="gt-ro" style="margin-top:12px"></div>
     <p class="explain" id="gt-msg" style="margin-top:10px" aria-live="polite"></p>
-    <p class="note">Supone gotas de 0,05 mL (10 gotas = 0,5 mL, como en el paso 3) y una densidad aparente del sólido suelto de 0,85 g cm<sup>−3</sup>, que no figura en el manual y depende del tamaño de los cristales. El trihidratado (136,08 g mol<sup>−1</sup>) aporta 60,3 % de acetato y 39,7 % de agua.</p>
+    <p class="note">Supone gotas de 0,05 mL (10 gotas = 0,5 mL, como en el paso 3) y una densidad aparente del sólido suelto de 0,85 g cm<sup>−3</sup>, que depende del tamaño de los cristales. El trihidratado (136,08 g mol<sup>−1</sup>) aporta 60,3 % de acetato y 39,7 % de agua.</p>
   </div>
 
   <div class="pregunta" data-informe="Análisis de errores (17.7)" data-orden="4">
@@ -713,7 +715,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
 <!-- ============ 10 · GRÁFICOS Y RESULTADOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="17.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 17</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Sobre una curva de solubilidad genérica (solubilidad en función de la temperatura), ubicar con un punto cada uno de los tres tipos de solución y señalar con una flecha el pasaje de la solución sobresaturada a la saturada que se produce al sembrar el cristal.</p>
+  <p>Sobre una curva de solubilidad genérica (solubilidad en función de la temperatura), ubicar con un punto cada uno de los tres tipos de solución y señalar con una flecha el pasaje de la solución sobresaturada a la saturada que se produce al sembrar el cristal. La flecha es vertical solo si la temperatura no cambia. En el tubo la cristalización libera calor: el punto baja hacia la derecha hasta la curva, y después la sigue hacia la izquierda mientras el tubo se enfría.</p>
 
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
@@ -729,9 +731,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
     <p class="explain" id="gg-msg" style="margin-top:10px" aria-live="polite">Elegí qué ubicar y tocá el gráfico. Con el teclado, enfocá el gráfico y usá las flechas.</p>
   </div>
 
-  <div class="nota extra obs">
-    <p><b>La flecha es vertical solo si la temperatura no cambia.</b> En la curva genérica alcanza con una flecha vertical hacia abajo: a la misma temperatura, baja la cantidad de soluto disuelto. En el tubo real la cristalización libera calor (17.1), así que el punto primero baja hacia la derecha, hasta tocar la curva a una temperatura mayor, y después sigue la curva hacia la izquierda mientras el tubo se enfría. En el gráfico del <a href="#sim-acetato">simulador del acetato</a> se ve ese recorrido.</p>
-  </div>
+  
   <div class="pregunta" data-informe="Resultados (17.8)" data-orden="6">
     <label for="disc-graf" style="font-weight:600">Explicá con tus palabras por qué cada punto va donde lo ubicaste.</label>
     <textarea id="disc-graf" data-guardar></textarea>
@@ -779,7 +779,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 17, pp. 69–72; valores de solubilidad del cloruro de sodio, sección 18.8. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -787,7 +787,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -877,7 +877,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1320,8 +1320,8 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
 /* =========================================================
    QGI-006 · Clasificación de soluciones según su grado de saturación
    (Tomo I, capítulo 17) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1353,7 +1353,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
       return (2 * t3 - 3 * t2 + 1) * p[i][1] + (t3 - 2 * t2 + t) * h[i] * m[i] + (-2 * t3 + 3 * t2) * p[i + 1][1] + (t3 - t2) * h[i] * m[i + 1];
     };
   }
-  // NaCl, g cada 100 g de agua: 10, 20 y 30 °C del manual (18.8); el resto, de tabla
+  // NaCl, g cada 100 g de agua: 10, 20 y 30 °C de la práctica (18.8); el resto, de tabla
   const PTS_NA = [[0, 35.7], [10, 35.8], [20, 36.0], [30, 36.3], [40, 36.4], [60, 37.0], [80, 37.9], [100, 39.0]];
   const S_NA = interpolador(PTS_NA);
   // Acetato de sodio, g de sal anhidra cada 100 g de agua (tabla). A 58 °C cambia el sólido en equilibrio.
@@ -1440,7 +1440,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
   $('#galeria-materiales').innerHTML = [
     ['Tubos de ensayo', LD.svg.pieza('tubo')], ['Gradilla', LD.svg.pieza('gradilla')], ['Espátula', LD.svg.pieza('espatula')], ['Varilla de vidrio', LD.svg.pieza('varilla')],
     ['Pipeta graduada de 5 mL con propipeta', mini(`<path class="vid" d="M47 34 L47 122 L49.4 136 L50.6 136 L53 122 L53 34 Z"/>${Array.from({ length: 11 }, (_, i) => `<line class="marca" x1="47" x2="51" y1="${44 + i * 7}" y2="${44 + i * 7}"/>`).join('')}<path d="M46 36 L54 36 L54 28 L46 28 Z" fill="#C2452D"/><ellipse cx="50" cy="17" rx="12" ry="13" fill="#D9583F" stroke="#8E2C1B" stroke-width="1.5"/>`)],
-    ['Vaso de 250 mL (baño María)', LD.svg.pieza('vaso')], ['Placa calefactora', LD.svg.pieza('placaCalefactora')], ['Mechero', LD.svg.pieza('mechero')], ['Trípode y tela metálica', LD.svg.pieza('tripode')], ['Pinza de madera', LD.svg.pieza('pinzaMadera')],
+    ['Vaso de 250 mL (baño María)', LD.svg.pieza('vaso')], ['Placa calefactora', LD.svg.pieza('placaCalefactora')], ['Mechero', LD.svg.pieza('mechero')], ['Trípode y tela metálica', LD.svg.pieza('tripode')], ['Pinza de madera', LD.svg.pieza('pinzaMadera')], ['Balanza de 0,01 g', LD.svg.pieza('balanzaDigital')], ['Termómetro', mini('<rect x="46" y="16" width="8" height="104" rx="4" fill="#FDFEFE" stroke="#5F7F93" stroke-width="1.6"/><rect x="48.6" y="66" width="2.8" height="56" fill="#C2452D"/><circle cx="50" cy="124" r="7" fill="#C2452D" stroke="#5F7F93" stroke-width="1.4"/>')], ['Gotero', mini('<path class="vid" d="M45 58 V112 L48.5 130 H51.5 L55 112 V58 Z"/><path d="M42 58 H58 V48 Q60 30 50 24 Q40 30 42 48 Z" fill="#C2452D" stroke="#8E2C1B" stroke-width="1.5"/>')],
     ['Cloruro de sodio', mini(`<path class="vid" d="M26 58 Q26 46 38 44 L62 44 Q74 46 74 58 L74 126 Q74 132 68 132 L32 132 Q26 132 26 126 Z"/><path d="M28 84 Q50 78 72 84 L72 126 Q72 130 68 130 L32 130 Q28 130 28 126 Z" fill="#fff" stroke="#B9C3C8"/><rect x="36" y="28" width="28" height="16" rx="3" class="pla"/><rect x="31" y="94" width="38" height="20" rx="2" fill="#fff" stroke="#4A5A63"/><text x="50" y="108" text-anchor="middle" class="svg-tb">NaCl</text>`)],
     ['Acetato de sodio trihidratado', mini(`<path class="vid" d="M26 58 Q26 46 38 44 L62 44 Q74 46 74 58 L74 126 Q74 132 68 132 L32 132 Q26 132 26 126 Z"/><path d="M28 76 L40 70 L52 77 L64 70 L72 76 L72 126 Q72 130 68 130 L32 130 Q28 130 28 126 Z" fill="#fff" stroke="#B9C3C8"/><rect x="36" y="28" width="28" height="16" rx="3" class="pla"/><rect x="30" y="92" width="40" height="28" rx="2" fill="#fff" stroke="#4A5A63"/><text x="50" y="104" text-anchor="middle" class="svg-n">acetato</text><text x="50" y="115" text-anchor="middle" class="svg-n">de sodio</text>`)]
   ].map(([t, s]) => `<div>${s}${t}</div>`).join('');
@@ -1552,7 +1552,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
     const visible = () => queda() > 0.006;
 
     raiz.innerHTML = `
-      <h3>1 · Saturar 5 mL de agua con cloruro de sodio <span class="ref manual">Pasos 1 y 2</span></h3>
+      <h3>1 · Saturar 5 mL de agua con cloruro de sodio <span class="ref sec">Pasos 1 y 2</span></h3>
       <p class="note">Agregá la sal de a una punta de espátula y agitá después de cada agregado. Si pesás el frasco antes y después, podés estimar la solubilidad (17.7).</p>
       <div class="sim-grid">
         <div class="pila">
@@ -1574,7 +1574,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
       </div>
       <h4>Registro</h4>
       <div data-informe="Registro de la parte 1 (laboratorio virtual)" data-orden="11"><div class="bitacora"><table><thead><tr><th>N.º</th><th>Acción</th><th>Lo que se ve</th></tr></thead><tbody id="sal-bit"></tbody></table></div></div>
-      <p class="modelo"><b>Modelo.</b> El límite es la solubilidad del cloruro de sodio del manual (18.8): 35,8 g, 36,0 g y 36,3 g cada 100 g de agua a 10 °C, 20 °C y 30 °C. Con el agua lejos de la saturación, la sal se disuelve con un tiempo característico de 6 s de agitación, que crece en proporción inversa a lo que falta para saturar; ese tiempo es ilustrativo, igual que la masa de cada punta (0,10 g, 0,20 g o 0,35 g, con ±15 % al azar). Sin agitar no se disuelve nada, cosa que en la realidad ocurre lentamente. No se consideran la sal que queda en la espátula, el cambio de volumen al disolver ni el leve enfriamiento.</p>`;
+      <p class="modelo"><b>Modelo.</b> El límite es la solubilidad del cloruro de sodio de QGI-007 (18.8): 35,8 g, 36,0 g y 36,3 g cada 100 g de agua a 10 °C, 20 °C y 30 °C. Con el agua lejos de la saturación, la sal se disuelve con un tiempo característico de 6 s de agitación, que crece en proporción inversa a lo que falta para saturar; ese tiempo es ilustrativo, igual que la masa de cada punta (0,10 g, 0,20 g o 0,35 g, con ±15 % al azar). Sin agitar no se disuelve nada, cosa que en la realidad ocurre lentamente. No se consideran la sal que queda en la espátula, el cambio de volumen al disolver ni el leve enfriamiento.</p>`;
 
     const msg = (t, mal) => { const m = $('#sal-msg'); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
     const verTxt = () => !E.V ? 'tubo vacío' : !E.ag ? 'agua sola' : visible() ? (E.dis < 0.001 ? 'la sal está en el fondo' : 'líquido transparente con cristales en el fondo') : 'líquido transparente, sin sólido';
@@ -1679,7 +1679,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
     const hayS = () => E.x > 0.004;
 
     raiz.innerHTML = `
-      <h3>2 · Preparar y sembrar una solución sobresaturada <span class="ref manual">Pasos 3 a 7</span></h3>
+      <h3>2 · Preparar y sembrar una solución sobresaturada <span class="ref sec">Pasos 3 a 7</span></h3>
       <p class="note">Seguí los pasos 3 a 6. También podés equivocarte a propósito: dejar cristales en la pared, poner agua de más, golpear la gradilla o usar un tubo rayado.</p>
       <div class="sim-grid">
         <div class="pila">
@@ -1870,7 +1870,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
   (function particulas() {
     const raiz = $('#sim-particulas');
     raiz.innerHTML = `
-      <h3>3 · Qué hacen las partículas <span class="ref manual">17.1 · equilibrio dinámico</span></h3>
+      <h3>3 · Qué hacen las partículas <span class="ref sec">17.1 · equilibrio dinámico</span></h3>
       <p class="note">Cada bolita es una partícula de soluto; el agua no se dibuja. Las que están ordenadas abajo forman el cristal.</p>
       <div class="seg" id="pa-modo" role="group" aria-label="Tipo de solución"><button type="button" data-m="no">No saturada con un cristal</button><button type="button" data-m="sat">Saturada con sólido</button><button type="button" data-m="sob">Sobresaturada sin cristal</button></div>
       <div class="sim-grid" style="margin-top:12px">
@@ -2014,7 +2014,7 @@ table.reg td textarea{width:100%;min-width:190px;border:1px solid var(--rule);bo
   ['gt-d', 'gt-h', 'gt-g', 'gt-t'].forEach(i => $('#' + i).addEventListener('input', gotas)); gotas();
   (function obs() {
     const m = masaAltura(14, 1), e20 = Math.floor(gotasMax(m, 20)) - 10, e30 = Math.floor(gotasMax(m, 30)) - 10;
-    $('#obs-gotas-txt').innerHTML = `El paso 4 indica arrastrar los cristales “con unas gotas de agua caliente”, sin decir cuántas. En un tubo de 14 mm de diámetro interior, 1 cm de sólido son alrededor de ${num(m, 1)} g, y el paso 3 agrega 10 gotas de agua. Con unas ${e20} gotas más ya no queda exceso a 20 °C; en un día de 30 °C bastan unas ${e30}. (Estimación con la solubilidad de tabla y una densidad aparente supuesta.)`;
+    $('#obs-gotas-txt').innerHTML = `En un tubo de 14 mm de diámetro interior, 1 cm de sólido son alrededor de ${num(m, 1)} g, y el paso 3 agrega 10 gotas de agua. Con unas ${e20} gotas más ya no queda exceso a 20 °C; en un día de 30 °C bastan unas ${e30}. (Estimación con la solubilidad de tabla y una densidad aparente supuesta.)`;
   })();
 
   /* =======================================================

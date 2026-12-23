@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -471,7 +479,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -539,19 +547,16 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="7.3, 7.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 7</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Calorímetro con tapa y termómetro de 0,1 °C, balanza, probeta, papel absorbente, pinza y vaso con hielo picado en equilibrio con agua (a 0 °C).</p>
+  <p><b>Materiales.</b> Calorímetro con tapa y termómetro de 0,1 °C, balanza de 0,1 g, varilla agitadora, placa calefactora para entibiar el agua, probeta, papel absorbente, pinza y vaso con cubitos o trozos grandes de hielo en equilibrio con agua (a 0 °C).</p>
   <p><b>Reactivos.</b> Agua y hielo.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Observación principal: ¿hielo picado o en cubitos?</b> La lista pide hielo picado, pero la figura 7.1 muestra un cubito tomado con la pinza y apoyado en el papel. La diferencia importa, porque el agua adherida queda en la superficie, y el hielo picado tiene mucha más superficie. Para 20 g, en trozos de 5 mm hay unos 260 cm² y en cubitos de 2 cm, unos 65 cm². Con una película de agua de solo 0,02 mm, el picado lleva unos 0,5 g de agua y <i>L</i><sub>f</sub> baja unos 9 J g<sup>−1</sup> (3 %); con los cubitos baja unos 2 J g<sup>−1</sup>.</p>
-    <p>Sugerencia: usar cubitos o trozos grandes, que además se pueden tomar con la pinza. Tardan más en fundirse, así que hay que agitar. El espesor de la película es un supuesto; compará los dos casos en el <a href="#sim-ensayo">ensayo virtual</a>.</p>
-  </div>
-  <div class="nota extra obs"><p><b>Lo que falta en la lista.</b> El paso 2 pide agitar y la figura muestra una <b>varilla agitadora</b>, que no está entre los materiales. Tampoco figura con qué entibiar el agua. Además, no se indica la apreciación de la balanza: con 0,1 g alcanza, porque en 20 g de hielo representa menos del 1 %.</p></div>
+  <div class="nota extra"><p><b>Por qué cubitos.</b> El hielo picado tiene unas cuatro veces más superficie para la misma masa, y ahí queda el agua adherida. Los cubitos tardan más en fundirse, así que hay que agitar. Compará los dos casos en el <a href="#sim-ensayo">ensayo virtual</a>; el espesor de la película es un supuesto.</p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 7.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 7.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
@@ -565,19 +570,19 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 7</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-7-1">
     <div class="fig71" id="fig71"></div>
-    <figcaption><b>Figura 7.1:</b> Calor latente de fusión del hielo.</figcaption>
+    <figcaption><b>Figura 7.1:</b> Calor latente de fusión del hielo. Curva desde 35 °C, con una subida final de 0,2 °C. Las pesadas se hacen con la tapa.</figcaption>
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar el calorímetro vacío con su tapa. Agregar unos 100 g de agua a unos 40 °C, volver a pesar y registrar la temperatura (<i>T</i><sub>i</sub>) justo antes de agregar el hielo.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar el calorímetro vacío con su tapa. Agregar unos 100 g de agua a unos 15 °C por encima de la temperatura del laboratorio (unos 35 °C), volver a pesar y registrar la temperatura (<i>T</i><sub>i</sub>) justo antes de agregar el hielo.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Tomar unos 20 g de hielo del vaso a 0 °C, secarlo rápidamente con papel y agregarlo al calorímetro. Tapar y agitar.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Registrar la temperatura mínima alcanzada cuando todo el hielo se fundió (<i>T</i><sub>f</sub>).</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pesar el calorímetro con su contenido. La diferencia con la pesada anterior es la masa de hielo agregada.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Registrar la temperatura mínima alcanzada cuando todo el hielo se fundió, o la que se lee apenas no queda hielo si no vuelve a subir (<i>T</i><sub>f</sub>). Ayuda anotar una lectura cada 30 s.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pesar el calorímetro con su contenido y la tapa, después de escurrir adentro el termómetro y la varilla. La diferencia con la pesada anterior es la masa de hielo agregada.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir el ensayo.<br><a class="ir no-print" href="#sim-ensayo">Hacer la experiencia en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El mínimo no siempre aparece.</b> La temperatura solo vuelve a subir si el laboratorio está más caliente que <i>T</i><sub>f</sub>. Con las cantidades del paso 1, <i>T</i><sub>f</sub> es de unos 21 °C: en un laboratorio a 18 °C la temperatura sigue bajando despacio y no hay mínimo. Conviene agregar un criterio que sirve siempre: leer <i>T</i><sub>f</sub> apenas se comprueba que no queda hielo.</p></div>
-  <div class="nota extra obs"><p><b>La subida de la figura 7.1 es exagerada.</b> En el gráfico la temperatura sube unos 1,5 °C en los 4 minutos que siguen al mínimo. Con un calorímetro de poliestireno tapado se esperan, como mucho, dos o tres décimas (es una estimación, con la pérdida supuesta en el simulador). Se conservaron los puntos del original. Además, la figura muestra una curva de temperatura en función del tiempo, pero ningún paso pide registrarla. Anotar una lectura cada 30 s ayuda a reconocer <i>T</i><sub>f</sub>.</p></div>
-  <div class="nota extra obs"><p><b>Pesar siempre lo mismo.</b> El paso 1 pide pesar el calorímetro con su tapa, y en la figura las balanzas lo muestran sin ella. Vale cualquiera de las dos formas, siempre que las tres pesadas sean iguales. Al sacar el termómetro y la varilla hay que escurrir las gotas adentro.</p></div>
+  
+  
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
@@ -601,17 +606,17 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <div data-informe="Cuadro 7.1: Datos y resultados" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-7-1">
       <thead><tr><th></th><th>Ensayo 1</th><th>Ensayo 2</th></tr></thead><tbody id="c71"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 7.1:</b> Datos y resultados. <i>C</i><sub>cal</sub>: <input id="d-ccal" class="en-linea" data-guardar inputmode="decimal" aria-label="Capacidad calorífica del calorímetro (J/K)"> J K<sup>−1</sup>.</p>
+    <p class="cuadro-cap"><b>Cuadro 7.1:</b> Datos y resultados. Se agregan las filas de las tres pesadas. <i>C</i><sub>cal</sub> (medida con el mismo calorímetro en FQ-TER-001, capítulo 5): <input id="d-ccal" class="en-linea" data-guardar inputmode="decimal" aria-label="Capacidad calorífica del calorímetro (J/K)"> J K<sup>−1</sup>.</p>
   </div>
-  <p class="note no-print">Las filas violetas son complementarias: si completás las tres pesadas, las masas de agua y de hielo se calculan solas. <i>L</i><sub>f</sub> se calcula con los datos de cada columna.</p>
+  <p class="note no-print">Si completás las tres pesadas, las masas de agua y de hielo se calculan solas. <i>L</i><sub>f</sub> se calcula con los datos de cada columna.</p>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c71-traer">Traer los dos últimos ensayos virtuales</button>
     <button class="btn ghost sm" type="button" id="c71-csv">Descargar CSV</button>
     <button class="btn warn sm" type="button" id="c71-vaciar">Vaciar el cuadro</button>
   </div>
   <p class="note no-print" id="c71-msg" aria-live="polite"></p>
-  <div class="nota extra obs"><p><b>De dónde sale <i>C</i><sub>cal</sub>.</b> El cuadro lo pide, pero el capítulo no dice cómo obtenerlo. Es el valor medido en FQ-TER-001 (capítulo 5, parte 1), como aclara el cuadro 6.1, y tiene que ser del <b>mismo calorímetro</b>. No se puede omitir: en el ejemplo de 7.7, sin los 25 J K<sup>−1</sup> el resultado bajaría 24 J g<sup>−1</sup>, un 7 %.</p></div>
-  <div class="nota extra obs"><p><b>Faltan las pesadas.</b> Los pasos 1 y 4 piden tres pesadas, y el cuadro solo tiene lugar para las dos diferencias. Se agregaron las filas para anotarlas: si hay un error de resta, así se puede encontrar.</p></div>
+  
+  
   <div class="pregunta" data-informe="Observaciones" data-orden="2" style="margin-top:16px">
     <label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Temperatura del laboratorio, tamaño de los trozos de hielo, cómo se secó, cuánto tardó en fundirse, si hubo mínimo…"></textarea>
@@ -622,8 +627,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="7.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 7</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula larga" aria-label="L f igual a masa de agua por c más C cal, por T i menos T f, sobre masa de hielo, menos c por T f"><span>L<sub>f</sub></span><span class="up">=</span><span class="frac"><span>(m<sub>agua</sub> c + C<sub>cal</sub>) (T<sub>i</sub> − T<sub>f</sub>)</span><span>m<sub>hielo</sub></span></span><span class="up">−</span><span>c T<sub>f</sub></span></div>
-  <div class="ejemplo"><p><b>Ejemplo.</b> Con 100,0 g de agua a 40,0 °C, <i>C</i><sub>cal</sub> = 25 J K<sup>−1</sup>, 20,0 g de hielo y <i>T</i><sub>f</sub> = 21,0 °C: <i>L</i><sub>f</sub> = 443,4 × 19,0/20,0 − 4,184 × 21,0 = 421,2 − 87,9 = 333 J g<sup>−1</sup>.</p></div>
-  <p>Fuentes de error: agua líquida adherida al hielo (resultados bajos), hielo a menos de 0 °C si se toma directamente del congelador (resultados altos), intercambio de calor con el ambiente y lectura de <i>T</i><sub>f</sub> antes de que se funda todo el hielo.</p>
+  <div class="ejemplo"><p><b>Ejemplo.</b> Con 100,0 g de agua a 35,0 °C, <i>C</i><sub>cal</sub> = 25 J K<sup>−1</sup>, 20,0 g de hielo y <i>T</i><sub>f</sub> = 16,8 °C: <i>L</i><sub>f</sub> = 443,4 × 18,2/20,0 − 4,184 × 16,8 = 403,5 − 70,3 = 333 J g<sup>−1</sup>.</p></div>
+  <p>Fuentes de error: agua líquida adherida al hielo (resultados bajos), hielo a menos de 0 °C si se toma directamente del congelador (resultados altos), intercambio de calor con el ambiente (resultados altos si el agua está más caliente que el laboratorio, y bajos si está más fría) y lectura de <i>T</i><sub>f</sub> antes de que se funda todo el hielo (resultados bajos).</p>
 
   <div class="bloque-extra" id="calc">
     <span class="tag">Complementario</span>
@@ -639,7 +644,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     </div>
   </div>
 
-  <div class="nota extra obs"><p><b>El intercambio con el ambiente no tiene un sentido fijo.</b> El texto indica hacia dónde mueven el resultado las dos primeras fuentes de error, pero no las otras dos. Leer <i>T</i><sub>f</sub> antes de tiempo da resultados bajos. El ambiente depende de las temperaturas: si el agua está casi todo el tiempo más caliente que el laboratorio, como en el paso 1 (de 40 °C a 21 °C), pierde calor y el resultado es <b>alto</b>. Se repite igual en los dos ensayos, así que repetir no lo muestra.</p><p>Para compensarlo se empieza por encima de la temperatura del laboratorio y se termina por debajo. Con 20 °C en el laboratorio, 100 g de agua y 20 g de hielo, el modelo da el mejor resultado partiendo de unos 35 °C. Con 30 °C el error cambia de signo y no mejora, porque el hielo tarda más en fundirse y el agua pasa más tiempo fría. Probalo en el <a href="#sim-ambiente">segundo simulador</a>.</p></div>
+  <div class="nota extra"><p><b>Un error que repetir no muestra.</b> El intercambio con el ambiente es igual en los dos ensayos, así que los resultados coinciden aunque estén corridos. Probá otras temperaturas iniciales en el <a href="#sim-ambiente">segundo simulador</a>.</p></div>
 
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
@@ -675,7 +680,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       <button class="btn warn sm" type="button" id="cu-vaciar">Vaciar</button>
     </div>
   </div>
-  <div class="nota extra obs"><p><b>Dos ensayos no alcanzan para el intervalo.</b> Con <i>n</i> = 2, el cuadro A.9 da <i>t</i> = 12,71: si los dos ensayos difieren en 4 J g<sup>−1</sup>, el intervalo es de ± 25 J g<sup>−1</sup>. Por eso hay que reunir los resultados del curso. Con ocho grupos <i>t</i> baja a 2,36.</p></div>
+  <div class="nota extra"><p><b>Por qué hay que reunir los resultados del curso.</b> Con <i>n</i> = 2, el cuadro A.9 da <i>t</i> = 12,71: si los dos ensayos difieren en 4 J g<sup>−1</sup>, el intervalo es de ± 25 J g<sup>−1</sup>. Con ocho grupos <i>t</i> baja a 2,36.</p></div>
 </section>
 
 <!-- ============ 11 · PREGUNTAS ============ -->
@@ -719,7 +724,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 7, pp. 27–29, y anexos A.5 y A.7.1. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -727,7 +732,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -817,7 +822,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1389,8 +1394,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* =========================================================
    FQ-007 · Calor latente de fusión del hielo
    (Tomo II, capítulo 7) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1407,7 +1412,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
   LD.iniciar({ codigo: 'FQ-007', titulo: 'Calor latente de fusión del hielo' });
 
-  /* Datos del manual */
+  /* Datos de la práctica */
   const LF = 334, CA = 4.184, CCAL = 25;
   const AZUL = '#2F64A3', ROJO = '#C2452D';
   const calcLf = d => (d.ma * CA + d.C) * (d.Ti - d.Tf) / d.mh - CA * d.Tf;
@@ -1454,20 +1459,20 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   (function figura() {
     const L = (x, y, t, x2, y2, a) => `<path class="f-lin" d="M${x} ${y - 4} L${x2} ${y2}"/><text class="f-lab" y="${y}" text-anchor="${a || 'start'}">${t.split('|').map((q, i) => `<tspan x="${x + (a === 'end' ? -4 : 4)}" dy="${i ? 15 : 0}">${q}</tspan>`).join('')}</text>`;
     const montaje = `<svg viewBox="0 0 430 430" role="img" aria-label="Calorímetro de dos vasos de poliestireno encastrados, con tapa perforada, termómetro y varilla agitadora; una pinza agrega un cubo de hielo al agua que está a T i">
-      ${calorimetro(250, 170, { nivel: .62, T: 40 })}
+      ${calorimetro(250, 170, { nivel: .62, T: 35 })}
       <path d="M20 24 L92 66 M12 56 L84 84" stroke="#4A5A63" stroke-width="8" stroke-linecap="round"/><path d="M20 24 L92 66 M12 56 L84 84" stroke="#AEB8BD" stroke-width="4.500" stroke-linecap="round"/>${cubo(98, 78, 18, 0)}
       <path d="M122 84 Q164 96 172 146" fill="none" stroke="#2F64A3" stroke-width="3"/><path d="M172 158 l-7 -14 h13 Z" fill="#2F64A3"/>
       <path d="M252 346 q26 12 52 0" fill="none" stroke="#2F64A3" stroke-width="2.500"/><path d="M248 342 l10 0 l-5 9 Z M308 342 l-10 0 l5 9 Z" fill="#2F64A3"/>
       ${L(76, 30, 'Pinza', 56, 46)}${L(270, 68, 'Termómetro', 230, 90)}${L(312, 112, 'Varilla|agitadora', 282, 130)}
       ${L(108, 152, 'Tapa|(perforada)', 150, 168, 'end')}${L(108, 232, 'Calorímetro|(dos vasos de|poliestireno|encastrados)', 163, 240, 'end')}${L(108, 330, 'Tᵢ', 214, 320, 'end')}</svg>`;
-    // Puntos leídos del gráfico original
-    const P = [[0, 40], [.85, 37], [1.7, 32.4], [2.55, 27], [3.4, 23.2], [4.25, 21], [5.1, 20], [5.95, 20], [6.8, 20.1], [7.7, 20.5], [8.55, 21], [9.4, 21.3], [10.25, 21.5]];
+    // Curva corregida: de 35 °C a 16,8 °C (ecuación 7.2) y subida final de 0,2 °C
+    const P = [[0, 35], [.85, 32.2], [1.7, 28.3], [2.55, 23.6], [3.4, 20.2], [4.25, 18.2], [5.1, 17.1], [5.95, 16.8], [6.8, 16.8], [7.7, 16.9], [8.55, 16.9], [9.4, 17], [10.25, 17]];
     const g = ejes({ W: 520, H: 270, x0: 0, x1: 11, y0: 10, y1: 45, px: 1, py: 5, tx: 'Tiempo (min)', ty: 'Temperatura (°C)' }), { X, Y } = g;
-    const curva = `<svg viewBox="0 0 520 270" role="img" aria-label="Temperatura en función del tiempo: baja de 40 °C a un mínimo de 20 °C hacia los 5 a 6 minutos y sube hasta 21,5 °C a los 10 minutos">${g.s}<path d="M${X(0)} ${Y(20)} H${X(5.95)}" stroke="${AZUL}" stroke-width="1.6" stroke-dasharray="6 4"/>
+    const curva = `<svg viewBox="0 0 520 270" role="img" aria-label="Temperatura en función del tiempo: baja de 35 °C a un mínimo de 16,8 °C hacia los 6 minutos y sube apenas, hasta 17 °C a los 10 minutos">${g.s}<path d="M${X(0)} ${Y(16.8)} H${X(5.95)}" stroke="${AZUL}" stroke-width="1.6" stroke-dasharray="6 4"/>
       <path d="${linea(P, X, Y)}" fill="none" stroke="${ROJO}" stroke-width="2.600"/>${P.map(q => `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="4" fill="#fff" stroke="${ROJO}" stroke-width="2"/>`).join('')}
-      ${L(X(3.1), Y(38.5), 'Enfriamiento|al agregar el hielo', X(1.75), Y(33))}${L(X(6.2), Y(29.5), 'Temperatura mínima|(al fundirse todo el hielo)', X(5.95), Y(21))}</svg>`;
-    const bal = (x, t1, t2, m, s) => `<g transform="translate(${x} 0)"><text class="f-lab" text-anchor="middle" y="16"><tspan x="75">${t1}</tspan><tspan x="75" dy="15">${t2}</tspan></text><path d="M50 42 H100 L93 86 H57 Z" fill="#F4F5F3" stroke="#8C989E" stroke-width="2"/><ellipse cx="75" cy="90" rx="56" ry="6" fill="#D6DCDF" stroke="#4A5A63" stroke-width="1.5"/><path d="M14 142 L24 98 H126 L136 142 Z" fill="#E9EEF0" stroke="#4A5A63" stroke-width="2" stroke-linejoin="round"/><rect x="21" y="104" width="108" height="32" rx="4" fill="#DDF0F8" stroke="#4A5A63"/><text class="svg-tb" x="75" y="118" text-anchor="middle">m${m}</text><text x="75" y="130" text-anchor="middle" style="font:500 7.2px var(--sans)">${s}</text></g>`;
-    const pes = `<svg viewBox="0 0 520 152" role="img" aria-label="Masa de hielo igual a m2 menos m1: m1 es calorímetro más agua; m2, calorímetro más agua más hielo">${bal(4, 'Calorímetro', '(antes)', '₁', '(calorímetro + agua)')}<path d="M162 72 H182 V64 L198 78 L182 92 V84 H162 Z" fill="${AZUL}"/>${bal(204, 'Calorímetro', '(después)', '₂', '(calorímetro + agua + hielo)')}<rect x="362" y="52" width="152" height="44" rx="8" fill="#E6EEF8" stroke="#4F86C6"/><text class="svg-tb" x="438" y="79" text-anchor="middle" style="font-size:15px">m<tspan dy="4" font-size="10">hielo</tspan><tspan dy="-4"> = m₂ − m₁</tspan></text></svg>`;
+      ${L(X(3.1), Y(38.5), 'Enfriamiento|al agregar el hielo', X(1.8), Y(28.6))}${L(X(6.2), Y(29.5), 'Temperatura mínima|(al fundirse todo el hielo)', X(5.95), Y(17.8))}</svg>`;
+    const bal = (x, t1, t2, m, s) => `<g transform="translate(${x} 0)"><text class="f-lab" text-anchor="middle" y="16"><tspan x="75">${t1}</tspan><tspan x="75" dy="15">${t2}</tspan></text><path d="M50 42 H100 L93 86 H57 Z" fill="#F4F5F3" stroke="#8C989E" stroke-width="2"/><rect x="46" y="36" width="58" height="7" rx="2" fill="#E3DDDC" stroke="#8C7F7D" stroke-width="1.5"/><ellipse cx="75" cy="90" rx="56" ry="6" fill="#D6DCDF" stroke="#4A5A63" stroke-width="1.5"/><path d="M14 142 L24 98 H126 L136 142 Z" fill="#E9EEF0" stroke="#4A5A63" stroke-width="2" stroke-linejoin="round"/><rect x="21" y="104" width="108" height="32" rx="4" fill="#DDF0F8" stroke="#4A5A63"/><text class="svg-tb" x="75" y="118" text-anchor="middle">m${m}</text><text x="75" y="130" text-anchor="middle" style="font:500 7.2px var(--sans)">${s}</text></g>`;
+    const pes = `<svg viewBox="0 0 520 152" role="img" aria-label="Masa de hielo igual a m2 menos m1: m1 es calorímetro con tapa más agua; m2, lo mismo más hielo">${bal(4, 'Calorímetro', '(antes)', '₁', '(con tapa y agua)')}<path d="M162 72 H182 V64 L198 78 L182 92 V84 H162 Z" fill="${AZUL}"/>${bal(204, 'Calorímetro', '(después)', '₂', '(con tapa, agua y hielo)')}<rect x="362" y="52" width="152" height="44" rx="8" fill="#E6EEF8" stroke="#4F86C6"/><text class="svg-tb" x="438" y="79" text-anchor="middle" style="font-size:15px">m<tspan dy="4" font-size="10">hielo</tspan><tspan dy="-4"> = m₂ − m₁</tspan></text></svg>`;
     $('#fig71').innerHTML = `<div class="f-p">${montaje}</div><div class="der"><div class="f-p">${curva}</div><div class="f-p">${pes}</div></div><div class="f-avisos"><div>${ALERTA}<span>Secar el hielo con papel antes de agregarlo (el agua adherida falsea el resultado).</span></div><div>${ALERTA}<span>Usar hielo a 0 °C, en equilibrio con agua.</span></div></div>`;
   })();
 
@@ -1478,7 +1483,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     pinza: '<path d="M46 14 Q50 6 54 14 L66 118 M46 14 L34 118" fill="none" stroke="#4A5A63" stroke-width="7" stroke-linecap="round"/><path d="M46 14 Q50 6 54 14 L66 118 M46 14 L34 118" fill="none" stroke="#C9D1D6" stroke-width="3.500" stroke-linecap="round"/>',
     hielo: vasoHielo(12, 52, .76)
   };
-  $('#galeria-materiales').innerHTML = [['calor', 'Calorímetro con tapa y termómetro de 0,1 °C'], ['balanzaDigital', 'Balanza'], ['probeta', 'Probeta'], ['papel', 'Papel absorbente'], ['pinza', 'Pinza'], ['hielo', 'Vaso con hielo y agua (0 °C)']]
+  $('#galeria-materiales').innerHTML = [['calor', 'Calorímetro con tapa y termómetro de 0,1 °C'], ['balanzaDigital', 'Balanza de 0,1 g'], ['varilla', 'Varilla agitadora'], ['placaCalefactora', 'Placa calefactora'], ['probeta', 'Probeta'], ['papel', 'Papel absorbente'], ['pinza', 'Pinza'], ['hielo', 'Vaso con cubitos y agua (0 °C)']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${t}</div>`).join('');
 
   /* ---------- Portada: cubos que caen y se funden ---------- */
@@ -1571,7 +1576,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   let pasarA = () => {};
   (function ensayo() {
     const raiz = $('#sim-ensayo');
-    raiz.innerHTML = `<h3>1 · Ensayo completo <span class="ref manual">Pasos 1 a 5</span></h3>
+    raiz.innerHTML = `<h3>1 · Ensayo completo <span class="ref sec">Pasos 1 a 5</span></h3>
       <p class="note">Vos decidís cuándo leer cada temperatura. Al final se compara tu resultado con 334 J/g y se muestra de dónde sale la diferencia.</p>
       <div class="fases" id="se-fases"></div>
       <div class="cond">
@@ -1583,7 +1588,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         <div class="grupo" id="g-agua"><p>Agua tibia</p><div class="pila">
           <button class="btn sm" type="button" id="b-m0">Pesar el calorímetro vacío con su tapa</button>
           <label class="campo"><span>Agua: <b id="v-ma"></b></span><input type="range" id="r-ma" min="80" max="120" step="5" value="100"></label>
-          <label class="campo"><span>Temperatura del agua: <b id="v-ta"></b></span><input type="range" id="r-ta" min="25" max="50" step="1" value="41"></label>
+          <label class="campo"><span>Temperatura del agua: <b id="v-ta"></b></span><input type="range" id="r-ta" min="25" max="50" step="1" value="36"></label>
           <button class="btn sm" type="button" id="b-m1">Agregar el agua y volver a pesar</button></div></div>
         <div class="grupo" id="g-hielo"><p>Hielo</p><div class="pila">
           <label class="campo"><span>Masa aproximada: <b id="v-mh"></b></span><input type="range" id="r-mh" min="10" max="35" step="1" value="20"></label>
@@ -1602,7 +1607,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       <div id="se-dif"></div>
       <div class="bitacora" id="se-bit" style="margin-top:12px;overflow-x:auto"></div>
       <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" id="b-otro">Empezar otro ensayo</button><button class="btn ghost sm" type="button" id="b-ej">Completar con dos ensayos cuidadosos</button><button class="btn warn sm" type="button" id="b-borrar">Borrar los ensayos</button></div>
-      <p class="modelo"><b>Modelo.</b> Balance de energía con los valores del manual: <i>L</i><sub>f</sub> = 334 J g<sup>−1</sup>, <i>c</i> = 4,184 J g<sup>−1</sup> K<sup>−1</sup> y <i>C</i><sub>cal</sub> = 25 J K<sup>−1</sup>. <b>No son del manual:</b> el calor específico del hielo (${num(CH, 1)} J g<sup>−1</sup> K<sup>−1</sup>, redondeado de tablas de la FAO) y su densidad (0,917 g cm<sup>−3</sup>); el congelador a −18 °C; y varias estimaciones razonables, sin medir: pérdida de ${num(KT, 2)} W/K con tapa y ${num(KS, 1)} W/K sin tapa, película de agua de 0,02 mm si se seca y 0,2 mm si no, y la velocidad de fusión. Se supone que el agua tiene una sola temperatura en cada momento; sin agitar, en la realidad la lectura depende además de dónde esté el termómetro.</p>`;
+      <p class="modelo"><b>Modelo.</b> Balance de energía con los valores de la práctica: <i>L</i><sub>f</sub> = 334 J g<sup>−1</sup>, <i>c</i> = 4,184 J g<sup>−1</sup> K<sup>−1</sup> y <i>C</i><sub>cal</sub> = 25 J K<sup>−1</sup>. <b>Valores del modelo:</b> el calor específico del hielo (${num(CH, 1)} J g<sup>−1</sup> K<sup>−1</sup>, redondeado de tablas de la FAO) y su densidad (0,917 g cm<sup>−3</sup>); el congelador a −18 °C; y varias estimaciones razonables, sin medir: pérdida de ${num(KT, 2)} W/K con tapa y ${num(KS, 1)} W/K sin tapa, película de agua de 0,02 mm si se seca y 0,2 mm si no, y la velocidad de fusión. Se supone que el agua tiene una sola temperatura en cada momento; sin agitar, en la realidad la lectura depende además de dónde esté el termómetro.</p>`;
     let E, m0, m1, m2, Ti, Tf, t, tTi, tTf, tH, Qti, fase, curva, act = false, ult = 0, dib = 0, vel = 5, foto, minT, avisado, anim = 0;
     const B = new LD.Balanza({ nombre: 'Balanza', apreciacion: SIM.bal, capacidad: 600 }); B.encender(); B.nivelar();
     const msg = (h, mal) => { $('#se-msg').innerHTML = h; $('#se-msg').classList.toggle('mal', !!mal); };
@@ -1709,7 +1714,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     $('#b-m2').addEventListener('click', () => { const x = pasos.final(); pesar(pasos.real0 + E.ma + E.mad + E.mi0); msg(`Con su contenido: ${num(m2, dec())} g. Se agregaron ${num(m2 - m1, dec())} g de hielo. Pasá el ensayo al <a href="#datos">cuadro 7.1</a> con los botones del registro.`); diferencia(x); bitacora(); todo(); });
     $('#b-otro').addEventListener('click', () => { nuevo(); diferencia(null); msg('Ensayo nuevo: el calorímetro está limpio y seco. Empezá por pesarlo.'); todo(); });
     $('#b-ej').addEventListener('click', () => {
-      $('#r-ma').value = 100; $('#r-ta').value = 41; $('#r-mh').value = 20; $('#se-forma').value = 'cubitos'; $('#se-de').value = 'vaso'; $('#se-seco').checked = true; let x;
+      $('#r-ma').value = 100; $('#r-ta').value = 36; $('#r-mh').value = 20; $('#se-forma').value = 'cubitos'; $('#se-de').value = 'vaso'; $('#se-seco').checked = true; let x;
       for (let k = 0; k < 2; k++) { nuevo(); pasos.vacio(); pasos.agua(); avanzar(20); pasos.ti(); avanzar(3); pasos.hielo(); while (E.mi > 0 && t < 1200) avanzar(1); avanzar(20); pasos.tf(); avanzar(60); x = pasos.final(); }
       B.objetos = []; B.poner({ id: 'x', masa: m2 }); pesar(m2); msg('Se agregaron dos ensayos al registro: cubitos a 0 °C, secos, con tapa y agitando, con el laboratorio a ' + num(E.amb, 0) + ' °C.'); diferencia(x); bitacora(); todo();
     });
@@ -1730,7 +1735,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     raiz.innerHTML = `<h3>2 · Compensar el intercambio con el ambiente</h3>
       <p class="note">Mientras el agua está más caliente que el laboratorio, pierde calor. Cuando está más fría, lo recibe. ¿Desde qué temperatura conviene empezar para que las dos partes se compensen?</p>
       <div class="sim-grid"><figure class="grafico" id="am-graf" style="margin:0"></figure><div class="pila">
-        <label class="campo"><span>Temperatura inicial ${TI}: <b id="am-tv"></b></span><input type="range" id="am-t" min="22" max="50" step="0.5" value="40"></label>
+        <label class="campo"><span>Temperatura inicial ${TI}: <b id="am-tv"></b></span><input type="range" id="am-t" min="22" max="50" step="0.5" value="35"></label>
         <label class="campo"><span>Hielo: <b id="am-hv"></b></span><input type="range" id="am-h" min="10" max="30" step="1" value="20"></label>
         <label class="campo"><span>Laboratorio: <b id="am-av"></b></span><input type="range" id="am-a" min="14" max="30" step="1" value="20"></label>
         <label class="check"><input type="checkbox" id="am-tapa" checked> Calorímetro tapado</label>
@@ -1767,7 +1772,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   /* =======================================================
      Cuadro 7.1
      ======================================================= */
-  const FILAS = [['m0', 'Calorímetro vacío con su tapa (g)', 1], ['m1', 'Calorímetro con agua (g)', 1], ['m2', 'Calorímetro con agua y hielo (g)', 1], ['ma', 'Masa de agua tibia (g)'], ['ti', TI + ' (°C)'], ['mh', 'Masa de hielo (g)'], ['tf', TF + ' (°C)'], ['lf', LFI + ' (' + JG + ')']];
+  const FILAS = [['m0', 'Calorímetro vacío con su tapa (g)'], ['m1', 'Calorímetro con agua (g)'], ['m2', 'Calorímetro con agua y hielo (g)'], ['ma', 'Masa de agua tibia (g)'], ['ti', TI + ' (°C)'], ['mh', 'Masa de hielo (g)'], ['tf', TF + ' (°C)'], ['lf', LFI + ' (' + JG + ')']];
   $('#c71').innerHTML = FILAS.map(([k, t, e]) => `<tr class="${e ? 'agr' : k === 'lf' ? 'res' : ''}"><th scope="row">${t}${e ? ' <span class="tag">Complementario</span>' : ''}</th>${[1, 2].map(n => `<td class="num"><input id="d-${k}${n}" ${k === 'lf' ? 'readonly tabindex="-1"' : 'data-guardar'} inputmode="decimal" aria-label="${t.replace(/<[^>]+>/g, '')}, ensayo ${n}"></td>`).join('')}</tr>`).join('');
   LD.vincular($('#cuadro-7-1'));
   const poner = (id, v) => { const el = $('#' + id); el.value = v; LD.poner('campo:' + id, v); };
@@ -1779,7 +1784,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   };
   $('#c71-traer').addEventListener('click', () => {
     const u = SIM.ens.slice(-2); u.forEach((x, i) => pasarA(x, i + 1));
-    $('#c71-msg').textContent = u.length ? `Se ${u.length > 1 ? 'pasaron los ensayos virtuales ' + u[0].n + ' y ' + u[1].n : 'pasó el ensayo virtual ' + u[0].n + '. Falta el segundo'}. El calorímetro virtual tiene Ccal = 25 J/K, como en el ejemplo del manual.` : 'Todavía no hay ensayos en el laboratorio virtual.';
+    $('#c71-msg').textContent = u.length ? `Se ${u.length > 1 ? 'pasaron los ensayos virtuales ' + u[0].n + ' y ' + u[1].n : 'pasó el ensayo virtual ' + u[0].n + '. Falta el segundo'}. El calorímetro virtual tiene Ccal = 25 J/K, como en el ejemplo de la práctica.` : 'Todavía no hay ensayos en el laboratorio virtual.';
   });
   $('#c71-csv').addEventListener('click', () => LD.descargar('FQ-007-cuadro-7-1.csv', LD.informe.csv($('#cuadro-7-1')), 'text/csv;charset=utf-8'));
   LD.confirmar($('#c71-vaciar'), () => { $$('#cuadro-7-1 input').forEach(i => { if (i.id.startsWith('d-lf')) i.value = ''; else poner(i.id, ''); }); poner('d-ccal', ''); $('#c71-msg').textContent = 'Cuadro vacío.'; recalcular(); }, '¿Vaciar? Tocá de nuevo');
@@ -1854,7 +1859,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     // Cada grupo: cubitos secados con distinto cuidado, laboratorio a 20 °C, lecturas redondeadas y Ccal con su propio error
     const libres = celdas().filter(i => !hayValor(i)).length, v = [];
     for (let k = 0; k < libres; k++) {
-      const E = new Cal(97 + Math.random() * 6, 37 + Math.random() * 5, 20), Ti = leeT(E.T), M = 18 + Math.random() * 5, w = agAdh(1, 'cubitos', true) * (.5 + Math.random() * 3), mi = M / (1 + w); E.agregar(mi, M - mi, 'cubitos', 0);
+      const E = new Cal(97 + Math.random() * 6, 32.5 + Math.random() * 5, 20), Ti = leeT(E.T), M = 18 + Math.random() * 5, w = agAdh(1, 'cubitos', true) * (.5 + Math.random() * 3), mi = M / (1 + w); E.agregar(mi, M - mi, 'cubitos', 0);
       let t = 0; while (E.mi > 0 && t < 900) { E.paso(1, true, true); t++; } E.paso(10 + Math.random() * 30, true, true);
       v.push(calcLf({ ma: LD.inc.redondearA(E.ma, .1), C: CCAL + (Math.random() - .5) * 8, Ti, Tf: leeT(E.Tt), mh: LD.inc.redondearA(M, .1) }));
     }

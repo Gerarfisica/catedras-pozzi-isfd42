@@ -52,7 +52,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 
 /* ---------- Barra superior ---------- */
 .topbar{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:40;background:var(--night);color:#DDE7E3;display:flex;align-items:center;gap:12px;padding:0 16px;font-family:var(--sans);font-size:15px}
-.topbar .menu{display:none}
+.topbar .ctl.menu{display:none}
 .topbar .code{font-weight:600;color:#5CC9A9;white-space:nowrap}
 .topbar .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#BFD3CB}
 .topbar .ctl{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer;font-family:var(--sans);font-size:14px}
@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -112,7 +113,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
   .hoja{padding:32px 30px 36px}
 }
 @media (max-width:960px){
-  .topbar .menu{display:inline-flex}
+  .topbar .ctl.menu{display:inline-flex}
   .indice{transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   body.indice-abierto .indice{transform:none}
   body.indice-abierto .velo{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(15,26,34,.45);z-index:25}
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -286,6 +288,11 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora th{position:sticky;top:0;background:var(--frasco-soft);font-size:13px}
 .bitacora td.num{text-align:right;font-variant-numeric:tabular-nums}
 .bitacora .err{color:var(--heat)}
+/* En el informe el registro se muestra completo, sin recorte */
+.inf-doc .bitacora{max-height:none}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -301,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -492,7 +505,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -552,13 +565,13 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Yodo, yoduro y triyoduro</h3>
-    <p>El manual indica que la solución de yodo se prepara “en KI diluido”: el yodo solo se disuelve en agua hasta alrededor de 0,3 g por litro (cerca de 0,001 M), y el yoduro lo mantiene en solución formando triyoduro, de color pardo amarillento, como el del yodo disuelto:</p>
+    <p>La práctica indica que la solución de yodo se prepara “en KI diluido”: el yodo solo se disuelve en agua hasta alrededor de 0,3 g por litro (cerca de 0,001 M), y el yoduro lo mantiene en solución formando triyoduro, de color pardo amarillento, como el del yodo disuelto:</p>
     <div class="formula" aria-label="yodo más yoduro en equilibrio con triyoduro">
       <span>I<sub>2</sub> (ac) + I<sup>−</sup> (ac)</span><span class="up">⇌</span><span>I<sub>3</sub><sup>−</sup> (ac)</span>
       <span class="eq-n"><i>K</i> ≈ 7 × 10<sup>2</sup> a 25 °C</span>
     </div>
-    <p>Solo la molécula neutra I<sub>2</sub> pasa al hexano; el triyoduro, que tiene carga, se queda en el agua. Por eso, cuanto más yoduro hay, más yodo retiene el agua y menor resulta el coeficiente que se mide. Es lo que el manual llama un <i>K</i><sub>D</sub> “aparente” (sección 6.7). La titulación con tiosulfato, en cambio, cuenta todo el yodo del agua, esté como I<sub>2</sub> o como I<sub>3</sub><sup>−</sup>.</p>
-    <p class="note">Solubilidad del yodo y constante del triyoduro: valores de tablas usuales, redondeados; no figuran en el manual.</p>
+    <p>Solo la molécula neutra I<sub>2</sub> pasa al hexano; el triyoduro, que tiene carga, se queda en el agua. Por eso, cuanto más yoduro hay, más yodo retiene el agua y menor resulta el coeficiente que se mide. Es lo que se llama un <i>K</i><sub>D</sub> “aparente” (sección 6.7). La titulación con tiosulfato, en cambio, cuenta todo el yodo del agua, esté como I<sub>2</sub> o como I<sub>3</sub><sup>−</sup>.</p>
+    <p class="note">Solubilidad del yodo y constante del triyoduro: valores de tablas usuales, redondeados.</p>
   </div>
 </section>
 
@@ -579,20 +592,17 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="6.3, 6.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 6</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Ampollas de decantación de 125 mL con tapón y aro de soporte, erlenmeyers, probetas, pipeta aforada de 25 mL, bureta, mortero con pilón, embudo con papel de filtro y vasos de precipitados.</p>
-  <p><b>Reactivos.</b> Solución acuosa de yodo (aproximadamente 0,005 M, en KI diluido), hexano, tiosulfato de sodio 0,01 M, almidón al 1 %, hojas verdes (espinaca o acelga) y etanol.</p>
+  <p><b>Materiales.</b> Ampollas de decantación de 125 mL con tapón y aro de soporte, erlenmeyers, probetas, pipeta aforada de 25 mL, bureta de 50 mL, mortero con pilón, embudo con papel de filtro, vasos de precipitados, soporte universal, pinza para bureta, propipeta, gotero, cuchillo o tijera, guantes de nitrilo y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Solución acuosa de yodo (aproximadamente 0,005 M, en KI 0,01 M: 1,27 g de yodo y 1,66 g de KI por litro; disolver primero los dos en poca agua), hexano, tiosulfato de sodio 0,01 M, almidón al 1 %, hojas verdes (espinaca o acelga) y etanol.</p>
 
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
 
-  <div class="nota extra obs">
-    <p><b>La capacidad de la bureta.</b> La lista no dice de cuántos mililitros es la bureta. Según el ejemplo de la sección 6.7, la titulación de la solución original consume unos 25 mL de tiosulfato: con una bureta de 25 mL habría que usarla entera, sin margen, o rellenarla a mitad de la titulación. Conviene una bureta de 50 mL (tolerancia ± 0,05 mL, cuadro A.8), que es la que usa el laboratorio virtual.</p>
-    <p><b>Lo que la lista no nombra.</b> El soporte universal donde va el aro y la pinza para la bureta; una propipeta para la pipeta aforada; una tijera o cuchillo para picar las hojas (paso 8); los guantes de nitrilo y la campana que pide la sección 6.5; y el frasco de solventes no halogenados para los residuos.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 6.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 6.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Yodo (I<sub>2</sub>)</h4>
@@ -675,15 +685,13 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
   <h3 class="parte"><span class="num">Parte 2</span>Extracciones múltiples</h3>
   <ol class="pasos" start="5">
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Colocar otros 25,00 mL de la solución de yodo y extraer tres veces con 5 mL de hexano cada vez, separando la fase orgánica después de cada extracción.<br><a class="ir no-print" href="#sim-ampolla">Hacer las tres extracciones en el simulador →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Titular el yodo que quedó en la fase acuosa.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Titular el yodo que quedó en la fase acuosa. Si se decolora con la primera gota, registrar “menos de 0,05 mL”.</div></li>
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Titular también 25,00 mL de la solución de yodo original, sin extraer.</div></li>
   </ol>
   <div class="nota extra">
     <p><b>Cómo separar la fase orgánica entre extracciones.</b> Se descarga la fase acuosa (inferior) en un erlenmeyer, se vuelca el hexano por la boca de la ampolla al frasco de residuos (así no se mezcla con el agua que queda en el vástago) y se devuelve la fase acuosa a la ampolla para la extracción siguiente, con 5 mL de hexano nuevo.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>La titulación de la fase acuosa de las tres extracciones.</b> Con los números del ejemplo de la sección 6.7, después de tres extracciones queda un 0,12 % del yodo, que consumiría unos 0,03 mL de tiosulfato 0,01 M: menos que una gota de bureta (unos 0,05 mL) y menos que la tolerancia de la bureta (± 0,05 mL, cuadro A.8). En la práctica, la primera gota decolora la solución y el resultado no puede distinguirse de cero. Lo honesto es registrarlo como “menos de una gota” (menos de 0,05 mL, es decir, menos de un 0,2 % de remanente) y compararlo con el valor calculado con la ecuación 6.2. Si se quiere medirlo, se puede titular con tiosulfato diez veces más diluido (0,001 M, preparado con pipeta y matraz aforado), con lo que el consumo esperado sube a unos 0,3 mL. Esta alternativa no figura en el manual.</p>
-  </div>
+  
 
   <h3 class="parte"><span class="num">Parte 3</span>Maceración</h3>
   <ol class="pasos" start="8">
@@ -697,7 +705,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="6.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 6</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El hexano es muy inflamable y tóxico por inhalación prolongada: trabajar bajo campana o con buena ventilación, sin llamas en el laboratorio, y con guantes de nitrilo. Al agitar la ampolla se genera presión: ventilar con frecuencia, apuntando la salida hacia la campana. El yodo mancha la piel. Residuos: las fases de hexano con yodo se tratan con unas gotas de tiosulfato y se recogen en el frasco de solventes no halogenados; las fases acuosas se descartan con abundante agua; el extracto etanólico se recoge como solvente.</p>
+  <p class="lead">El hexano es muy inflamable y tóxico por inhalación prolongada: trabajar bajo campana o con buena ventilación, sin llamas en el laboratorio, y con guantes de nitrilo. Al agitar la ampolla se genera presión: ventilar con frecuencia, apuntando la salida hacia la campana. El yodo mancha la piel. Residuos: las fases de hexano con yodo se tratan con unas gotas de tiosulfato y se recogen en el frasco de solventes no halogenados; las fases acuosas ya tituladas se descartan con abundante agua; las que tengan yodo y la solución sobrante se decoloran antes con tiosulfato; el extracto etanólico se recoge como solvente.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior y de la franja inferior de la figura 6.1.</figcaption>
@@ -764,7 +772,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
         </tbody>
       </table>
     </div>
-    <p class="cuadro-cap"><b>Cuadro 6.2</b> <span class="tag">Complementario</span> Las observaciones que piden los pasos 3 y 8, para las que el cuadro 6.1 no tiene lugar, y los volúmenes de hexano que usa el cálculo de <i>K</i><sub>D</sub>. No figura en el manual. En la columna de tres extracciones, anotá el color de la última.</p>
+    <p class="cuadro-cap"><b>Cuadro 6.2</b> <span class="tag">Complementario</span> Las observaciones que piden los pasos 3 y 8 y los volúmenes de hexano que usa el cálculo de <i>K</i><sub>D</sub>. En la columna de tres extracciones, anotá el color de la última.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c62-traer">Traer lo observado en el laboratorio virtual</button>
@@ -785,7 +793,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
     <span><i>K</i><sub>D</sub></span><span class="up">=</span>
     <span class="frac"><span>(1 − <i>f</i><sub>1</sub>)/<i>V</i><sub>o</sub></span><span><i>f</i><sub>1</sub>/<i>V</i><sub>a</sub></span></span>
   </div>
-  <p><b>Ejemplo.</b> Si la solución original consume 25,0 mL de tiosulfato y después de la extracción única con 15 mL de hexano consume 0,95 mL: <i>f</i><sub>1</sub> = 0,038 y <i>K</i><sub>D</sub> = (0,962/15)/(0,038/25) ≈ 42. Con ese valor, tres extracciones de 5 mL dejarían <i>f</i><sub>3</sub> = (25/(25 + 42 × 5))<sup>3</sup> = 0,0012, unas 30 veces menos yodo que la extracción única.</p>
+  <p><b>Ejemplo.</b> Si la solución original consume 25,0 mL de tiosulfato y después de la extracción única con 15 mL de hexano consume 0,95 mL: <i>f</i><sub>1</sub> = 0,038 y <i>K</i><sub>D</sub> = (0,962/15)/(0,038/25) ≈ 42. Con ese valor, tres extracciones de 5 mL dejarían <i>f</i><sub>3</sub> = (25/(25 + 42 × 5))<sup>3</sup> = 0,0012, unas 30 veces menos yodo que la extracción única. Ese ejemplo no tiene en cuenta el yoduro. Con la solución en KI 0,01 M se espera un <i>K</i><sub>D</sub> aparente cercano a 6: unos 5,6 mL de tiosulfato para la extracción única y 2,5 mL para las tres.</p>
   <p><b>Fuentes de error:</b> equilibrio no alcanzado por agitación insuficiente; separación imperfecta de las fases; pérdida de yodo por volatilización; y presencia de yoduro, que retiene yodo en el agua como I<sub>3</sub><sup>−</sup> (el <i>K</i><sub>D</sub> obtenido es aparente).</p>
 
   <div class="bloque-extra" id="calc-kd">
@@ -800,8 +808,8 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
     <div data-informe="Cálculo del coeficiente de reparto (6.7)" data-orden="4">
       <div class="calculo" id="kd-pasos"></div>
     </div>
-    <div class="botones no-print"><button class="btn ghost sm" type="button" id="kd-ejemplo">Probar con el ejemplo del manual</button></div>
-    <p class="note">La tolerancia de la bureta de 50 mL es ± 0,05 mL (cuadro A.8). La probeta de 25 mL no figura en ese cuadro; ± 0,2 mL es un valor intermedio entre las de 10 mL y 100 mL, y se puede cambiar.</p>
+    <div class="botones no-print"><button class="btn ghost sm" type="button" id="kd-ejemplo">Probar con el ejemplo de la práctica</button></div>
+    <p class="note">La tolerancia de la bureta de 50 mL es ± 0,05 mL (cuadro A.8). Para la probeta de 25 mL, ± 0,2 mL es un valor intermedio entre las de 10 mL y 100 mL, y se puede cambiar.</p>
   </div>
 
   <div class="pregunta" data-informe="Análisis de las fuentes de error (6.7)" data-orden="5">
@@ -842,7 +850,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
     <li class="pregunta"><label for="q2">¿Por qué es más eficaz extraer varias veces con porciones pequeñas?</label><textarea id="q2" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-explorador">explorador del reparto</a>, mantené fijo el volumen total de hexano y aumentá la cantidad de extracciones. ¿Qué fracción saca cada porción de lo que quedaba? ¿Por qué el exponente <i>n</i> de la ecuación 6.2 pesa tanto?</p></details></li>
     <li class="pregunta"><label for="q3">¿Qué fase queda arriba en la ampolla? ¿De qué depende?</label><textarea id="q3" data-guardar></textarea>
-      <details><summary>Pista (complementaria)</summary><p>Compará la densidad del hexano (0,66 g mL<sup>−1</sup>) con la del agua. ¿Qué pasaría con un solvente orgánico más denso que el agua, como el diclorometano (1,33 g mL<sup>−1</sup>)? Valores de tablas usuales, no del manual.</p></details></li>
+      <details><summary>Pista (complementaria)</summary><p>Compará la densidad del hexano (0,66 g mL<sup>−1</sup>) con la del agua. ¿Qué pasaría con un solvente orgánico más denso que el agua, como el diclorometano (1,33 g mL<sup>−1</sup>)? Valores de tablas usuales.</p></details></li>
     <li class="pregunta"><label for="q4">¿Por qué hay que ventilar la ampolla durante la agitación?</label><textarea id="q4" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>En la ampolla virtual, agitá varias veces sin ventilar y mirá el manómetro. ¿De dónde sale el gas que aumenta la presión en el espacio sobre el líquido?</p></details></li>
     <li class="pregunta"><label for="q5">¿Qué ventaja tiene el extractor Soxhlet frente a la maceración?</label><textarea id="q5" data-guardar></textarea>
@@ -872,8 +880,8 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
 
 </div>
 <footer class="pie-practica">
-  Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 6, pp. 22–26, y anexos A.3.2 y A.5.2. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 6, pp. 23–26, y anexos A.3.2 y A.5.2. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -881,7 +889,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -971,7 +979,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1543,8 +1551,8 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
 /* =========================================================
    TGL-006 · Extracción líquido-líquido y sólido-líquido:
    maceración y Soxhlet (Tomo I, capítulo 6) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1563,7 +1571,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
   /* =======================================================
      Modelo del reparto del yodo
      ======================================================= */
-  const KD0 = 42;          // coeficiente de reparto del ejemplo del manual (6.7)
+  const KD0 = 42;          // coeficiente de reparto del ejemplo de la práctica (6.7)
   const K3 = 700;          // I2 + I− ⇌ I3−, M^-1 a 25 °C (tablas usuales, redondeado)
   const CTIO = 0.01;       // tiosulfato 0,01 M (6.3)
   const VA = 25;           // mL de solución de yodo (pasos 1, 5 y 7)
@@ -1862,21 +1870,21 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
   /* =======================================================
      Simulador 1 · Ampolla de decantación
      ======================================================= */
-  const KI_OPC = { '0': 'Sin considerar el yoduro (como el ejemplo del manual)', '0.01': 'KI 0,01 M (yoduro en exceso moderado)', '0.03': 'KI 0,03 M (más yoduro)' };
+  const KI_OPC = { '0.01': 'KI 0,01 M', '0': 'Sin considerar el yoduro', '0.03': 'KI 0,03 M (más yoduro)' };
   const PMAX = 18, PSALTA = 15;      // kPa: sobrepresión máxima del espacio de cabeza y presión a la que se afloja el tapón (ilustrativos)
   const amp = (function () {
     const raiz = $('#sim-ampolla');
-    const D = Object.assign({ modo: 'unica', ki: '0', muestras: [], bit: [], obs: {}, A: null, nM: 0 }, LD.obtener('ampolla', {}));
+    const D = Object.assign({ modo: 'unica', ki: '0.01', muestras: [], bit: [], obs: {}, A: null, nM: 0 }, LD.obtener('ampolla', {}));
     const guardar = () => LD.poner('ampolla', D);
     let A = D.A, iv = null;
 
     raiz.innerHTML = `
-      <h3>1 · Ampolla de decantación <span class="ref manual">Pasos 1 a 5 · figura 6.1</span></h3>
+      <h3>1 · Ampolla de decantación <span class="ref sec">Pasos 1 a 5 · figura 6.1</span></h3>
       <p class="note">Seguí el procedimiento con los botones, en el orden que te parezca. La ampolla responde a lo que hagas: si te olvidás la llave, el tapón o la ventilación, se nota. Lo que recojas en el erlenmeyer queda guardado como muestra para titular en el simulador 2.</p>
       <div class="grupo-global">
         <div class="seg" id="amp-modo" role="group" aria-label="Procedimiento"><button type="button" data-modo="unica">Parte 1 · Extracción única (15 mL)</button><button type="button" data-modo="triple">Parte 2 · Tres extracciones (3 × 5 mL)</button></div>
         <div class="tec" style="margin-top:10px">
-          <label class="campo">Yoduro en la solución de yodo<select id="amp-ki">${Object.entries(KI_OPC).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+          <label class="campo">Yoduro en la solución de yodo<select id="amp-ki">${['0.01', '0.03', '0'].map(v => [v, KI_OPC[v]]).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
         </div>
       </div>
       <div class="sim-grid amp-grid">
@@ -1913,7 +1921,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
         <div class="bitacora"><table><thead><tr><th>N.º</th><th>Procedimiento</th><th>Evento</th></tr></thead><tbody id="amp-bit"></tbody></table></div>
       </div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="amp-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Reparto del yodo según la ecuación 6.1 con <i>K</i><sub>D</sub> = 42 (el valor del ejemplo de la sección 6.7). Con yoduro, el yodo del agua se reparte entre I<sub>2</sub> y I<sub>3</sub><sup>−</sup> (<i>K</i> = 700 M<sup>−1</sup>) y solo el I<sub>2</sub> pasa al hexano, de modo que el <i>K</i><sub>D</sub> medido es aparente. La agitación acerca el sistema al equilibrio en forma exponencial (constante de tiempo de 7 s: con un minuto de agitación se llega en la práctica al equilibrio). La solución “aproximadamente 0,005 M” tiene una concentración sorteada entre 0,0048 y 0,0052 M, la misma en toda la práctica. Volumen según la forma de la ampolla (cono). La sobrepresión del vapor de hexano (hasta 18 kPa, se afloja el tapón a 15 kPa), los tiempos de separación y los caudales de la llave son valores ilustrativos: <b>no son datos del manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> Reparto del yodo según la ecuación 6.1 con <i>K</i><sub>D</sub> = 42 (el valor del ejemplo de la sección 6.7). Con yoduro, el yodo del agua se reparte entre I<sub>2</sub> y I<sub>3</sub><sup>−</sup> (<i>K</i> = 700 M<sup>−1</sup>) y solo el I<sub>2</sub> pasa al hexano, de modo que el <i>K</i><sub>D</sub> medido es aparente. La agitación acerca el sistema al equilibrio en forma exponencial (constante de tiempo de 7 s: con un minuto de agitación se llega en la práctica al equilibrio). La solución “aproximadamente 0,005 M” tiene una concentración sorteada entre 0,0048 y 0,0052 M, la misma en toda la práctica. Volumen según la forma de la ampolla (cono). La sobrepresión del vapor de hexano (hasta 18 kPa, se afloja el tapón a 15 kPa), los tiempos de separación y los caudales de la llave son valores ilustrativos.</p>`;
     const escena = $('#amp-escena', raiz), msg = $('#amp-msg', raiz);
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
     const proc = () => A.modo === 'unica' ? 'Extracción única' : `Tres extracciones (${A.etapa}.ª)`;
@@ -1987,7 +1995,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
         const k = 0.03; A.Va *= 1 - k; A.Vo *= 1 - k; A.n *= 1 - k; A.nO *= 1 - k; A.p = 0; A.tSinVent = 0;
         derrame('<b>¡El tapón se aflojó y salpicó!</b> Sin ventilar, el vapor de hexano llenó el espacio sobre el líquido y la presión empujó el tapón: se perdió algo de líquido con yodo (y quedó hexano en el aire). Ventilá después de cada agitación.');
       } else if (A.p > 9) decir(`Agitaste 10 s. <b>La presión subió a ${num(A.p, 0)} kPa por encima de la atmosférica</b>: ventilá antes de seguir.`);
-      else decir(`Agitaste 10 s (${num(A.tAg, 0)} s en total). ${A.tAg < 60 ? 'El manual pide un minuto, ventilando varias veces.' : 'Ya se cumplió el minuto que pide el manual.'}`);
+      else decir(`Agitaste 10 s (${num(A.tAg, 0)} s en total). ${A.tAg < 60 ? 'La práctica pide un minuto, ventilando varias veces.' : 'Ya se cumplió el minuto que pide el paso.'}`);
       guardarA(); pintar(); setTimeout(pintar, 1150);
     }
     let qAct = 0;
@@ -2090,7 +2098,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
         anotar(`Ventilación (${num(p, 0)} kPa)`); setTimeout(() => { if (A.inv) { A.llave = 'cerrada'; pintar(); } }, 900); setTimeout(pintar, 950);
       }
       if (a === 'agit') { A.llave = 'cerrada'; agitar(); anotar(`Agitación 10 s (total ${num(A.tAg, 0)} s; presión ${num(A.p, 0)} kPa)`); return; }
-      if (a === 'aro') { A.inv = false; A.sep = A.tAg > 0 ? 0 : A.sep; decir(A.tAg > 0 ? 'Ampolla en el aro. Las fases todavía están mezcladas: retirá el tapón y esperá a que se separen (paso 3).' : 'Ampolla en el aro.'); if (A.tAg > 0 && A.tAg < 60) anotar(`Agitación total de ${num(A.tAg, 0)} s: menos del minuto que indica el manual`, true); }
+      if (a === 'aro') { A.inv = false; A.sep = A.tAg > 0 ? 0 : A.sep; decir(A.tAg > 0 ? 'Ampolla en el aro. Las fases todavía están mezcladas: retirá el tapón y esperá a que se separen (paso 3).' : 'Ampolla en el aro.'); if (A.tAg > 0 && A.tAg < 60) anotar(`Agitación total de ${num(A.tAg, 0)} s: menos del minuto que indica el paso`, true); }
       if (a === 'destapar') { A.tapon = false; if (A.p > 2) { decir(`Al retirar el tapón se escuchó un “pff” (${num(A.p, 0)} kPa).`); A.p = 0; } else decir('Tapón retirado. Así puede entrar aire cuando se descargue.'); }
       if (a === 'esperar') {
         A.tRep = (A.tRep || 0) + 10; A.sep = Math.min(1, A.sep + (1 - A.sep) * (1 - Math.exp(-10 / 9)) + (A.sep > 0.9 ? 1 : 0));
@@ -2124,7 +2132,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
     const RET = 2 * GOTA / 1000 * CTIO / 2;     // yodo retenido por el almidón agregado temprano (equivale a 2 gotas)
 
     raiz.innerHTML = `
-      <h3>2 · Titulación con tiosulfato <span class="ref manual">Pasos 4, 6 y 7</span></h3>
+      <h3>2 · Titulación con tiosulfato <span class="ref sec">Pasos 4, 6 y 7</span></h3>
       <p class="note">Elegí la muestra, enrasá la bureta de 50 mL con tiosulfato 0,01 M en cero y agregá: primero a chorro, después de a gotas. El almidón se agrega cerca del final, cuando el amarillo ya está pálido. Registrá la lectura cuando una gota haga desaparecer el color.</p>
       <div class="grupo-global"><div class="tec">
         <label class="campo">Muestra<select id="tit-m"></select></label>
@@ -2227,7 +2235,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
     function almidon() {
       const c = estado().c;
       T.alm = true;
-      if (c > 5e-4) { T.ret = RET; decir('<b>Almidón agregado demasiado pronto:</b> con tanto yodo, el complejo azul retiene parte y lo suelta despacio. El punto final se va a atrasar. El manual pide agregarlo “cerca del final”.', true); }
+      if (c > 5e-4) { T.ret = RET; decir('<b>Almidón agregado demasiado pronto:</b> con tanto yodo, el complejo azul retiene parte y lo suelta despacio. El punto final se va a atrasar. La práctica pide agregarlo “cerca del final”.', true); }
       else decir(nRest() > 0 ? 'Almidón agregado: azul. Seguí de a una gota hasta que desaparezca.' : 'Almidón agregado: la solución sigue incolora. Ya no queda yodo.');
       T._mov = Date.now(); pintar();
     }
@@ -2276,7 +2284,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
     const g = LD.obtener('explorador', null) || {};
     const st = Object.assign({ kd: 42, va: 25, vo: 15, n: 3, ki: 0 }, g);
     raiz.innerHTML = `
-      <h3>3 · Explorador del reparto <span class="ref manual">Ecuaciones 6.1 y 6.2 · pregunta 2</span></h3>
+      <h3>3 · Explorador del reparto <span class="ref sec">Ecuaciones 6.1 y 6.2 · pregunta 2</span></h3>
       <p class="note">Con el mismo volumen total de hexano, compará la extracción única con dividirlo en porciones. Las barras muestran lo que queda en el agua según en cuántas porciones se divide el hexano; la verde es la que elegiste.</p>
       <div class="tec dia-ctl">
         <label class="campo">Coeficiente de reparto, <i>K</i><sub>D</sub>: <b id="ex-kd-v"></b><input type="range" id="ex-kd" min="1" max="100" step="1"></label>
@@ -2288,7 +2296,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
       <figure class="grafico" id="ex-graf" style="margin:8px 0 0"></figure>
       <div class="readouts" id="ex-ro" style="margin-top:12px"></div>
       <p class="note" id="ex-nota"></p>
-      <p class="modelo"><b>Modelo.</b> Ecuación 6.2 del manual, con el volumen total de hexano dividido en <i>n</i> porciones iguales. Con yoduro se usa un coeficiente aparente <i>K</i><sub>D</sub>/(1 + <i>K</i>[I<sup>−</sup>]), con <i>K</i> = 700 M<sup>−1</sup> para la formación del triyoduro (valor de tablas usuales, <b>no es dato del manual</b>); es una aproximación válida cuando el yoduro está en exceso frente al yodo. Se supone que los volúmenes no cambian al mezclarse y que cada extracción llega al equilibrio.</p>`;
+      <p class="modelo"><b>Modelo.</b> Ecuación 6.2, con el volumen total de hexano dividido en <i>n</i> porciones iguales. Con yoduro se usa un coeficiente aparente <i>K</i><sub>D</sub>/(1 + <i>K</i>[I<sup>−</sup>]), con <i>K</i> = 700 M<sup>−1</sup> para la formación del triyoduro (valor de tablas usuales, <b>no es dato de la práctica</b>); es una aproximación válida cuando el yoduro está en exceso frente al yodo. Se supone que los volúmenes no cambian al mezclarse y que cada extracción llega al equilibrio.</p>`;
     function pintar() {
       ['kd', 'va', 'vo', 'n', 'ki'].forEach(k => { const el = $('#ex-' + k, raiz); if (document.activeElement !== el) el.value = st[k]; });
       $('#ex-kd-v', raiz).textContent = num(st.kd, 0); $('#ex-va-v', raiz).textContent = num(st.va, 0) + ' mL';
@@ -2324,8 +2332,8 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
     const soxF = t => 1 - Math.pow(1 - EQ, Math.floor(t / TCIC));
     let t = 0, iv = null;
     raiz.innerHTML = `
-      <h3>4 · Maceración y extractor Soxhlet <span class="ref manual">Paso 8 · 6.1 · pregunta 5</span></h3>
-      <p class="note">El manual hace la maceración (paso 8) y muestra el Soxhlet en el recuadro de la figura 6.1, sin usarlo. Acá corren los dos a la vez, con la misma cantidad de hojas y de etanol, para comparar cuánto pigmento sacan.</p>
+      <h3>4 · Maceración y extractor Soxhlet <span class="ref sec">Paso 8 · 6.1 · pregunta 5</span></h3>
+      <p class="note">La práctica hace la maceración (paso 8) y muestra el Soxhlet en el recuadro de la figura 6.1, sin usarlo. Acá corren los dos a la vez, con la misma cantidad de hojas y de etanol, para comparar cuánto pigmento sacan.</p>
       <div class="sim-grid sox-grid">
         <div class="escena sox-escena"><div><h4>Maceración</h4><svg viewBox="0 0 220 300" id="sx-mac" role="img" aria-label="Hojas molidas macerando en etanol"></svg></div>
           <div><h4>Soxhlet</h4><svg viewBox="0 0 260 440" id="sx-sox" role="img" aria-label="Extractor Soxhlet funcionando"></svg></div></div>
@@ -2336,7 +2344,7 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
           <div class="explain" id="sx-msg" aria-live="polite"></div>
         </div>
       </div>
-      <p class="modelo"><b>Modelo.</b> Las hojas molidas retienen líquido equivalente a ${ALFA} mL de etanol, y el pigmento se reparte por igual entre ese líquido retenido y el etanol que las rodea. Maceración: 10 mL de etanol (paso 8), que se acercan al equilibrio con una constante de tiempo de ${TMAC} min; al filtrar, el pigmento del líquido retenido queda en el papel. Soxhlet: la cámara se llena con 10 mL de etanol condensado, limpio, que se equilibra con el sólido y se descarga por sifón al balón cada ${TCIC} min. Retención, tiempos y volúmenes del Soxhlet son valores ilustrativos: <b>no son datos del manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> Las hojas molidas retienen líquido equivalente a ${ALFA} mL de etanol, y el pigmento se reparte por igual entre ese líquido retenido y el etanol que las rodea. Maceración: 10 mL de etanol (paso 8), que se acercan al equilibrio con una constante de tiempo de ${TMAC} min; al filtrar, el pigmento del líquido retenido queda en el papel. Soxhlet: la cámara se llena con 10 mL de etanol condensado, limpio, que se equilibra con el sólido y se descarga por sifón al balón cada ${TCIC} min. Retención, tiempos y volúmenes del Soxhlet son valores ilustrativos.</p>`;
     function svgMac(fr) {
       const c = `rgba(46,125,50,${(0.06 + 0.8 * fr).toFixed(3)})`, v = `rgba(46,125,50,${(0.92 - 0.6 * fr).toFixed(3)})`;
       return `<path d="M30 60 L40 270 Q42 284 56 284 L164 284 Q178 284 180 270 L190 60" fill="none" stroke="#5F7F93" stroke-width="2.4"/>
@@ -2446,8 +2454,8 @@ table.reg select{font-family:var(--sans);font-size:14px;width:100%;border:1px so
         <p>Incertidumbre (anexo A.5): Δ<i>f</i><sub>1</sub>/<i>f</i><sub>1</sub> = ${num(dVb, 2)}/${num(V1, 2)} + ${num(dVb, 2)}/${num(V0, 2)} = ${num(100 * (dVb / V1 + dVb / V0), 1)} %; Δ<i>K</i><sub>D</sub>/<i>K</i><sub>D</sub> = Δ<i>f</i><sub>1</sub>/[<i>f</i><sub>1</sub>(1 − <i>f</i><sub>1</sub>)] + Δ<i>V</i><sub>o</sub>/<i>V</i><sub>o</sub> + Δ<i>V</i><sub>a</sub>/<i>V</i><sub>a</sub> = ${num(100 * dKD / KD, 1)} %.</p>
         <p><b>Resultado: <i>K</i><sub>D</sub> = ${kdr.v} ± ${kdr.d}</b> (coeficiente aparente del yodo entre hexano y agua).</p>
         <p><i>f</i><sub>3</sub> calculado = (${num(VA, 0)}/(${num(VA, 0)} + ${num(KD, 1)} × ${num(Vo3, 1)}))<sup>3</sup> = ${num(f3c, 5)} ± ${num(Number(df3c.toPrecision(1)), Math.max(0, -Math.floor(Math.log10(df3c))))}${isFinite(f3) ? `; <i>f</i><sub>3</sub> medido = ${V3 <= GOTA + 1e-9 ? 'menor o igual que ' : ''}${num(f3, 4)}.` : '.'}</p>
-        ${isFinite(f3) && V3 <= GOTA + 1e-9 ? '<p class="note">La titulación de las tres extracciones se decoloró con la primera gota: el valor medido es solo un límite superior. Ver la observación sobre la parte 2.</p>' : ''}
-        ${KD < 20 ? '<p class="note">El <i>K</i><sub>D</sub> salió bastante menor que el del ejemplo del manual (≈ 42). Una causa posible es el yoduro de la solución, que retiene yodo como triyoduro; otras, la agitación insuficiente o haber cerrado la llave tarde.</p>' : ''}`;
+        ${isFinite(f3) && V3 <= GOTA + 1e-9 ? '<p class="note">La titulación de las tres extracciones se decoloró con la primera gota: el valor medido es solo un límite superior. Ver el paso 6.</p>' : ''}
+        ${KD < 20 ? '<p class="note">El <i>K</i><sub>D</sub> salió menor que el del ejemplo de la práctica (≈ 42). Es lo esperable si la solución tiene yoduro, que retiene yodo como triyoduro (cerca de 6 con KI 0,01 M). También lo bajan la agitación insuficiente o haber cerrado la llave tarde.</p>' : ''}`;
     } else h = '<p class="note">Completá en el cuadro 6.1 el volumen de la solución original y el de la extracción única.</p>';
     $('#kd-pasos').innerHTML = h;
     graficoBarras({ f1, f3, f3c, KD, Vo1, Vo3, V3 });

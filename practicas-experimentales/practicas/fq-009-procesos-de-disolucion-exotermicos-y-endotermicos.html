@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -479,7 +487,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -515,7 +523,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     <li>Se separan los iones de la red cristalina, lo que requiere energía (<b>energía reticular</b>).</li>
     <li>Los iones se rodean de moléculas de agua (<b>hidratación</b>), lo que libera energía.</li>
   </ul>
-  <p>La <b>entalpía de disolución</b> es el balance de ambos. Si la hidratación libera más energía de la que consume la separación de los iones, la disolución es <b>exotérmica</b> y la solución se calienta (NaOH, CaCl<sub>2</sub> anhidro). Si ocurre lo contrario, es <b>endotérmica</b> y la solución se enfría (NH<sub>4</sub>Cl, KNO<sub>3</sub>, urea).</p>
+  <p>La <b>entalpía de disolución</b> es el balance de ambos. Si la hidratación libera más energía de la que consume la separación de los iones, la disolución es <b>exotérmica</b> y la solución se calienta (NaOH, CaCl<sub>2</sub> anhidro). Si ocurre lo contrario, es <b>endotérmica</b> y la solución se enfría (NH<sub>4</sub>Cl, KNO<sub>3</sub>, urea). La urea es un sólido molecular: en lugar de iones, se separan moléculas unidas por puentes de hidrógeno.</p>
   <div class="bloque-extra" id="ciclo">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">El balance entre las dos energías</h3>
@@ -529,7 +537,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     </div>
     <p class="note">Los valores son inventados para mostrar el mecanismo y no corresponden a ninguna sal en particular. Mirá que ∆<i>H</i><sub>dis</sub> es una diferencia chica entre dos números grandes: un cambio de un 5 % en cualquiera de los dos puede invertir el signo.</p>
   </div>
-<div class="nota extra obs"><p><b>La urea no es un sólido iónico.</b> El párrafo explica la disolución de un sólido iónico y pone a la urea entre los ejemplos, pero la urea es molecular. En su caso no hay energía reticular entre iones: se separan moléculas unidas sobre todo por puentes de hidrógeno, y esas moléculas se hidratan. El balance de energía se razona igual.</p></div>
+
   <p>Un proceso endotérmico puede ser espontáneo porque la disolución aumenta el desorden del sistema (aumento de entropía). La espontaneidad depende de la energía libre, ∆<i>G</i> = ∆<i>H</i> − <i>T</i> ∆<i>S</i>, y no solo del calor intercambiado (ver FQ-TER-006).</p>
   <div class="bloque-extra" id="energia-libre">
     <span class="tag">Complementario</span>
@@ -543,10 +551,10 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
         <div class="explain" id="gl-msg" aria-live="polite"></div>
       </div>
     </div>
-    <p class="note"><b>Modelo.</b> ∆<i>G</i> = ∆<i>H</i>° − <i>T</i> ∆<i>S</i>° + <i>RT</i> ln <i>Q</i>, con solución ideal y con ∆<i>H</i>° y ∆<i>S</i>° constantes. El último término tiene en cuenta que, cuanto más soluto ya hay disuelto, menos tendencia hay a que se disuelva más. ∆<i>H</i>° es el valor de referencia de 9.7. <b>No son datos del manual</b> los ∆<i>S</i>°, calculados con entropías estándar de tablas (25 °C): NaOH −16, CaCl<sub>2</sub> −47, NH<sub>4</sub>Cl +75 y KNO<sub>3</sub> +116 J mol<sup>−1</sup> K<sup>−1</sup>. La urea no está porque no se encontró un valor de ∆<i>S</i>° que se pudiera cotejar.</p>
+    <p class="note"><b>Modelo.</b> ∆<i>G</i> = ∆<i>H</i>° − <i>T</i> ∆<i>S</i>° + <i>RT</i> ln <i>Q</i>, con solución ideal y con ∆<i>H</i>° y ∆<i>S</i>° constantes. El último término tiene en cuenta que, cuanto más soluto ya hay disuelto, menos tendencia hay a que se disuelva más. ∆<i>H</i>° es el valor de referencia de 9.7. <b>Son valores del modelo</b> los ∆<i>S</i>°, calculados con entropías estándar de tablas (25 °C): NaOH −16, CaCl<sub>2</sub> −47, NH<sub>4</sub>Cl +75 y KNO<sub>3</sub> +116 J mol<sup>−1</sup> K<sup>−1</sup>. La urea no está incluida.</p>
   </div>
   <p>Estos procesos tienen aplicaciones cotidianas: las compresas frías instantáneas contienen una sal de disolución endotérmica (nitrato de amonio o urea) y una bolsa de agua; las compresas calientes, una sal de disolución exotérmica (cloruro de calcio).</p>
-<div class="nota extra"><p><b>Los códigos FQ-TER.</b> El manual usa dos numeraciones. FQ-TER-005 es esta misma práctica (<b>FQ-009</b>), FQ-TER-001 es la calorimetría del capítulo 5 (<b>FQ-005</b>) y FQ-TER-006 es la del nitrato de potasio, en el capítulo 10 (<b>FQ-010</b>).</p></div>
+<div class="nota extra"><p><b>Los códigos FQ-TER.</b> La práctica usa dos numeraciones. FQ-TER-005 es esta misma práctica (<b>FQ-009</b>), FQ-TER-001 es la calorimetría del capítulo 5 (<b>FQ-005</b>) y FQ-TER-006 es la del nitrato de potasio, en el capítulo 10 (<b>FQ-010</b>).</p></div>
 
 </section>
 
@@ -565,15 +573,15 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 <!-- ============ MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="9.3, 9.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 9</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Calorímetro con tapa y termómetro de 0,1 °C, balanza, probeta de 50 mL, vidrio de reloj, espátula y cronómetro.</p>
+  <p><b>Materiales.</b> Calorímetro con tapa y termómetro de 0,1 °C, balanza, probeta de 50 mL, vidrio de reloj, espátula, cronómetro, varilla para agitar, guantes y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Hidróxido de sodio en lentejas, cloruro de calcio anhidro, cloruro de amonio, nitrato de potasio, urea y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos de la lista.</figcaption>
   </figure>
-<div class="nota extra obs"><p><b>Falta el agitador.</b> El paso 2 pide agitar y la figura 9.1 muestra una varilla que pasa por la tapa, pero la lista no la incluye. Tampoco figuran los guantes y los anteojos que pide 9.5. No conviene agitar con el termómetro.</p></div>
+<div class="nota extra"><p><b>No conviene agitar con el termómetro.</b> Para eso está la varilla que pasa por la tapa.</p></div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 9.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 9.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Hidróxido de sodio (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Cloruro de calcio (CaCl<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
@@ -591,16 +599,16 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     <div class="fig91" id="fig91"></div>
     <figcaption><b>Figura 9.1:</b> Disolución exotérmica y endotérmica.</figcaption>
   </figure>
-<div class="nota extra obs"><p><b>Las flechas de calor.</b> En la figura, el calor atraviesa la pared del calorímetro. Pero un calorímetro se usa justamente para que eso casi no pase: el calor que libera (o toma) el soluto al disolverse queda en la solución y en el recipiente, y por eso cambia la temperatura. El intercambio con el ambiente existe, pero es la <b>fuente de error</b> que menciona 9.7. Las flechas valen si se las lee como lo que pasaría en un vaso común.</p><p><b>El recuadro del NaOH.</b> “Pesar el NaOH rápido” quedó debajo de la columna del NH<sub>4</sub>Cl, pero se refiere a la otra columna. El CaCl<sub>2</sub> anhidro también absorbe humedad y pide el mismo cuidado.</p></div>
+
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 50,0 mL de agua en el calorímetro y registrar su temperatura cada 30 s durante dos minutos.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pesar 5,00 g de la sustancia y agregarla de una vez. Tapar, agitar y registrar la temperatura cada 30 s hasta que comience a volver hacia la temperatura ambiente.<br><a class="ir no-print" href="#sim-cal">Hacerlo en el calorímetro virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 50,0 mL de agua en el calorímetro y registrar su temperatura cada 30 s durante dos minutos. Mientras tanto, pesar 5,00 g de la sustancia.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>A los dos minutos, agregar la sustancia de una vez. Tapar, agitar y registrar la temperatura cada 30 s hasta 5 minutos después del máximo o del mínimo. Anotar en qué momento se agregó el sólido.<br><a class="ir no-print" href="#sim-cal">Hacerlo en el calorímetro virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Repetir con cada sustancia, con agua nueva y el calorímetro limpio.</div></li>
   </ol>
-<div class="nota extra obs"><p><b>Cuándo terminar el registro.</b> El paso 2 indica parar cuando la temperatura <i>comienza</i> a volver, pero 9.8 pide <b>extrapolar</b> ese tramo de vuelta hasta el momento del agregado. Con una o dos lecturas no se puede trazar la recta. Conviene seguir unos <b>5 minutos más</b> después del máximo o del mínimo (unas 10 lecturas), y anotar en qué segundo se agregó el sólido.</p></div>
-<div class="nota extra obs"><p><b>Pesar antes de los dos minutos.</b> En el orden escrito, se pesa recién después de registrar el agua. Si el cronómetro sigue corriendo, el agregado se demora. Se puede pesar durante los dos minutos del paso 1, y así el NaOH y el CaCl<sub>2</sub> pasan poco tiempo al aire.</p></div>
+
+
 
 </section>
 
@@ -648,7 +656,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     </div>
     <div class="botones no-print"><button class="btn ghost sm" type="button" id="reg-mas">Agregar 2 minutos</button><button class="btn ghost sm" type="button" id="reg-csv">Descargar CSV</button></div>
   </div>
-<div class="nota extra obs"><p><b>Falta dónde anotar las lecturas.</b> Los pasos 1 y 2 piden la temperatura cada 30 s y 9.8 pide graficarla, pero el cuadro 9.1 solo tiene lugar para dos valores por sustancia. Se agregó el registro, con la masa pesada y el momento del agregado.</p></div>
+
   <div class="pregunta" data-informe="Observaciones" data-orden="3" style="margin-top:16px">
     <label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Aspecto del sólido (¿lentejas pegadas, húmedas?), cuánto tardó en disolverse, si quedó sólido en el fondo, temperatura ambiente…"></textarea>
@@ -662,11 +670,11 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     <span>∆<i>H</i><sub>dis</sub></span><span class="up">=</span><span class="up">−</span><span class="frac"><span>(m<sub>solución</sub> c + C<sub>cal</sub>) ∆T</span><span>n<sub>soluto</sub></span></span>
   </div>
   <p>tomando <i>m</i><sub>solución</sub> = 55 g y <i>c</i> ≈ 4,18 J g<sup>−1</sup> K<sup>−1</sup>.</p>
-  <div class="ejemplo"><p><b>Ejemplo.</b> Con 5,00 g de KNO<sub>3</sub> (<i>n</i> = 0,0495 mol), la temperatura baja 6,9 °C en un calorímetro de <i>C</i><sub>cal</sub> = 25 J K<sup>−1</sup>: ∆<i>H</i> = +(55 × 4,18 + 25) × 6,9/0,0495 = 35 kJ mol<sup>−1</sup>.</p></div>
+  <div class="ejemplo"><p><b>Ejemplo.</b> Con 5,00 g de KNO<sub>3</sub> (<i>n</i> = 0,0495 mol), la temperatura baja 6,9 °C en un calorímetro de <i>C</i><sub>cal</sub> = 25 J K<sup>−1</sup>: ∆<i>H</i> = +(55 × 4,18 + 25) × 6,9/0,0495 = 36 kJ mol<sup>−1</sup>.</p></div>
   <p>Valores de referencia aproximados (kJ mol<sup>−1</sup>): NaOH, −44; CaCl<sub>2</sub>, −81; NH<sub>4</sub>Cl, +15; urea, +15; KNO<sub>3</sub>, +35.</p>
   <p><b>Fuentes de error:</b> disolución incompleta o lenta, intercambio de calor con el ambiente, CaCl<sub>2</sub> o NaOH parcialmente hidratados, y la suposición de que la solución tiene el calor específico del agua.</p>
 <div class="nota extra"><p><b>El signo.</b> El calor que gana la solución lo pierde el sistema que se disuelve, y al revés. Por eso la fórmula lleva un menos: si ∆<i>T</i> es positivo, ∆<i>H</i><sub>dis</sub> es negativa (exotérmica). En el ejemplo, ∆<i>T</i> = −6,9 °C y los dos signos menos dan +.</p></div>
-<div class="nota extra obs"><p><b>El redondeo del ejemplo.</b> La cuenta da 35,5 kJ mol<sup>−1</sup>, que con dos cifras se redondea a 36 y no a 35. No cambia la conclusión: la referencia es +35.</p></div>
+
 
   <div class="bloque-extra" id="calc">
     <span class="tag">Complementario</span>
@@ -692,7 +700,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       </div>
       <div class="pila"><div class="readouts chico" id="er-ro"></div><div class="explain" id="er-msg" aria-live="polite"></div></div>
     </div>
-    <p class="note"><b>Modelo.</b> El soluto tiene la entalpía de referencia de 9.7, y la cuenta se hace con la fórmula del manual (55 g; 4,18 J g<sup>−1</sup> K<sup>−1</sup>; 25 J K<sup>−1</sup>). El agua absorbida se toma como monohidrato en el NaOH (−21 kJ mol<sup>−1</sup>) y como dihidrato en el CaCl<sub>2</sub> (−45 kJ mol<sup>−1</sup>): <b>no son datos del manual</b>. No incluye el intercambio con el ambiente, que se corrige con la extrapolación.</p>
+    <p class="note"><b>Modelo.</b> El soluto tiene la entalpía de referencia de 9.7, y la cuenta se hace con la fórmula de la práctica (55 g; 4,18 J g<sup>−1</sup> K<sup>−1</sup>; 25 J K<sup>−1</sup>). El agua absorbida se toma como monohidrato en el NaOH (−21 kJ mol<sup>−1</sup>) y como dihidrato en el CaCl<sub>2</sub> (−45 kJ mol<sup>−1</sup>). No incluye el intercambio con el ambiente, que se corrige con la extrapolación.</p>
   </div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (9.7)" data-orden="6">
     <label for="disc-errores" style="font-weight:600">¿Cuál de las fuentes de error pudo afectar más tus resultados? Justificar.</label>
@@ -730,17 +738,17 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       <details><summary>Pista (complementaria)</summary><p>En el <a href="#energia-libre">gráfico de la energía libre</a>, elegí NH<sub>4</sub>Cl. ¿Qué término compensa a ∆<i>H</i>?</p></details></li>
     <li class="pregunta"><label for="q3">¿Qué sustancias usarías en una compresa fría y en una caliente? Justificar.</label><textarea id="q3" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Probalas en el <a href="#sim-comp">diseño de la compresa</a>. Además de la temperatura, pensá qué pasa si la bolsa se rompe sobre la piel.</p></details></li>
-    <li class="pregunta"><label for="q4">¿Por qué la disolución del CaCl<sub>2</sub> hidratado (CaCl<sub>2</sub> · 6 H<sub>2</sub>O) es mucho menos exotérmica que la del anhidro?</label><textarea id="q4" data-guardar></textarea>
+    <li class="pregunta"><label for="q4">¿Por qué la disolución del CaCl<sub>2</sub> · 6 H<sub>2</sub>O es endotérmica, si la del anhidro es muy exotérmica?</label><textarea id="q4" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>En el hidrato, los iones ya están unidos a moléculas de agua. ¿Qué parte de la energía de hidratación ya se liberó antes de disolverlo?</p></details></li>
     <li class="pregunta"><label for="q5">Comparar los valores obtenidos con los de referencia y explicar las diferencias.</label><textarea id="q5" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Fijate si las diferencias van todas para el mismo lado. Después probá en <a href="#errores">¿cuánto pesa cada fuente de error?</a> cuál las explica.</p></details></li>
   </ol>
-<div class="nota extra obs"><p><b>Observación principal (pregunta 4).</b> El hexahidrato no es “menos exotérmico”: su disolución es <b>endotérmica</b>, de unos +16 kJ mol<sup>−1</sup>. Si se hace el ensayo con CaCl<sub>2</sub> · 6 H<sub>2</sub>O, la solución se <b>enfría</b>. La pregunta quedaría bien como: “¿Por qué la disolución del CaCl<sub>2</sub> · 6 H<sub>2</sub>O es endotérmica, si la del anhidro es muy exotérmica?”.</p></div>
+
   <div class="bloque-extra" id="hidratos">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Entalpía de disolución del CaCl<sub>2</sub> según su agua de cristalización</h3>
     <figure class="grafico" id="hid-graf" style="margin:0"></figure>
-    <p class="note"><b>No son datos del manual.</b> Calculado con los calores de disolución a dilución infinita del manual de cloruro de calcio de OxyChem (−176,2; −96,8; −72,8; −14,2 y +17,2 cal/g para 0, 1, 2, 4 y 6 moléculas de agua). El del anhidro da −82, cerca del −81 de 9.7.</p>
+    <p class="note"> Calculado con los calores de disolución a dilución infinita del manual de cloruro de calcio de OxyChem (−176,2; −96,8; −72,8; −14,2 y +17,2 cal/g para 0, 1, 2, 4 y 6 moléculas de agua). El del anhidro da −82, cerca del −81 de 9.7.</p>
   </div>
 </section>
 
@@ -767,7 +775,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 9, pp. 35–38, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -775,7 +783,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -865,7 +873,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1437,8 +1445,8 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 /* =========================================================
    FQ-009 · Procesos de disolución exotérmicos y endotérmicos
    (Tomo II, capítulo 9) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1459,7 +1467,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 
   /* ---------- Datos ----------
      H: valores de referencia de 9.7. M: masas molares.
-     dS y los campos w* no son del manual (ver las notas de cada bloque). */
+     dS y los campos w* no son de la práctica (ver las notas de cada bloque). */
   const SUS = {
     naoh: { n: 'NaOH', t: 'NaOH', nom: 'Hidróxido de sodio', M: 40.00, H: -44, dS: -16, nu: 2, k: 1, tau: 38, col: '#C2452D', gr: 9, wH: -21, wn: 1 },
     cacl: { n: 'CaCl<sub>2</sub>', t: 'CaCl₂', nom: 'Cloruro de calcio anhidro', M: 110.98, H: -81, dS: -47, nu: 3, k: 4, tau: 20, col: '#B36B00', gr: 6, wH: -45, wn: 2 },
@@ -1520,7 +1528,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     const defs = '<defs><marker id="f9-p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#16222A"/></marker><marker id="f9-a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#1F49D8"/></marker></defs>';
     function arriba(exo) {
       const s = exo ? 'NaOH' : 'NH₄Cl', yT = exo ? 88 : 126;
-      return `<svg viewBox="0 0 470 356" role="img" aria-label="${exo ? 'Exotérmico, disolución de NaOH: aumenta la temperatura y el calor sale' : 'Endotérmico, disolución de cloruro de amonio: disminuye la temperatura y el calor entra'}">${defs}
+      return `<svg viewBox="0 0 470 356" role="img" aria-label="${exo ? 'Exotérmico, disolución de NaOH: aumenta la temperatura y el calor pasa del soluto a la solución' : 'Endotérmico, disolución de cloruro de amonio: disminuye la temperatura y el calor pasa de la solución al soluto'}">${defs}
         ${caja(8, 8, 232, 58, [exo ? 'Exotérmico' : 'Endotérmico', `(disolución de ${s})`], exo ? '#F8D3CF' : '#CFE4F7')}
         <path d="M212 178 L228 338 Q229 346 238 346 H314 Q323 346 324 338 L342 178 Z" fill="#F3F9FC" stroke="#33424A" stroke-width="2.4"/><path d="M220 250 L228.500 336 Q229 343 238 343 H314 Q322 343 323 336 L333 250 Z" fill="#9CD6F2" opacity=".85"/><path d="M220 250 H333" stroke="#4C9CC4" stroke-width="1.6"/>
         <rect x="264" y="20" width="16" height="280" rx="8" fill="#fff" fill-opacity=".9" stroke="#33424A" stroke-width="1.8"/><rect x="269" y="${yT}" width="6" height="${294 - yT}" rx="3" fill="#E0342B"/>${Array.from({ length: 17 }, (_, i) => `<path d="M275 ${36 + i * 8} h4" stroke="#33424A" stroke-width=".9"/>`).join('')}
@@ -1531,7 +1539,8 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
         <path d="M132 188 C150 142 190 136 214 156" fill="none" stroke="#1F49D8" stroke-width="5" marker-end="url(#f9-a)"/>
         ${caja(46, 128, 92, 28, [s + ' (s)'])}${fl('M92 158 L94 196')}${caja(54, 282, 116, 44, ['Calorímetro', '(con agua)'])}${fl('M172 302 L222 288')}
         ${caja(352, 40, 112, 66, [exo ? 'Aumenta la' : 'Disminuye la', 'temperatura', exo ? '(∆T > 0)' : '(∆T < 0)'])}${fl(`M350 76 L284 ${exo ? 92 : 124}`)}
-        ${exo ? '<path d="M346 222 H424 V204 L462 244 L424 284 V266 H350 Z" fill="#E0342B"/>' : '<path d="M462 222 H388 V204 L348 244 L388 284 V266 H462 Z" fill="#1F6FD8"/>'}<text x="${exo ? 396 : 414}" y="240" text-anchor="middle" style="font:600 14px var(--sans);fill:#fff">Calor</text><text x="${exo ? 396 : 414}" y="257" text-anchor="middle" style="font:600 14px var(--sans);fill:#fff">${exo ? '(sale)' : '(entra)'}</text></svg>`;
+        <path d="M232 341 q12 -16 26 0 Z" fill="#fff" stroke="#8A979E" stroke-width="1.4"/><path d="${exo ? 'M240 318 V280 h-7 l13 -17 l13 17 h-7 V318 Z' : 'M240 264 V302 h-7 l13 17 l13 -17 h-7 V264 Z'}" fill="${exo ? '#E0342B' : '#1F6FD8'}"/>
+        ${caja(352, 226, 112, 82, exo ? ['El calor pasa', 'del soluto que', 'se disuelve', 'a la solución'] : ['El calor pasa', 'de la solución', 'al soluto que', 'se disuelve'], exo ? '#F8D3CF' : '#CFE4F7')}</svg>`;
     }
     function abajo(exo) {
       const s = exo ? 'NaOH' : 'NH₄Cl', A = [s + ' (s) + H₂O (l)'], B = [s + ' (aq)'], c = exo ? '#E0342B' : '#1F49D8', x = exo ? 280 : 312, y1 = exo ? 62 : 152, y2 = exo ? 146 : 68;
@@ -1541,7 +1550,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
         <path d="${exo ? 'M84 58 H330 M190 150 H350' : 'M160 62 H390 M90 156 H336'}" stroke="#16222A" stroke-width="1.8" stroke-dasharray="7 4"/>
         <path d="M${x} ${y1} V${y2 + (exo ? -10 : 10)}" stroke="${c}" stroke-width="4"/><path d="M${x} ${y2 + (exo ? 2 : -4)} l-8 ${exo ? -16 : 16} h16 Z" fill="${c}"/>${caja(348, 88, 88, 32, [exo ? '∆H < 0' : '∆H > 0'])}</svg>`;
     }
-    $('#fig91').innerHTML = [arriba(true), arriba(false), abajo(true), abajo(false)].map(s => `<div class="f-p">${s}</div>`).join('') + `<div class="f-avisos"><div>${ALERTA}<span>NaOH corrosivo: anteojos y guantes.</span></div><div>${ALERTA}<span>Pesar el NaOH rápido (absorbe humedad).</span></div></div>`;
+    $('#fig91').innerHTML = [arriba(true), arriba(false), abajo(true), abajo(false)].map(s => `<div class="f-p">${s}</div>`).join('') + `<div class="f-avisos"><div>${ALERTA}<span>NaOH corrosivo: anteojos y guantes.</span></div><div>${ALERTA}<span>Pesar rápido el NaOH y el CaCl₂ (absorben humedad).</span></div></div>`;
   })();
 
   /* ---------- Galería, pictogramas, seguridad ---------- */
@@ -1550,7 +1559,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     calor: '<path d="M22 52 L30 124 Q31 132 40 132 H60 Q69 132 70 124 L78 52 Z" fill="#fff" stroke="#8A9AA2" stroke-width="3"/><path d="M16 42 H84 V52 H16 Z" fill="#E1E3E4" stroke="#4A5A63" stroke-width="1.8"/><rect x="40" y="6" width="7" height="100" rx="3.5" fill="#fff" stroke="#5F7F93" stroke-width="1.4"/><rect x="42.200" y="50" width="2.600" height="52" fill="#C2452D"/><path d="M28 82 H72" stroke="#6FA9C2" stroke-width="1.6" stroke-dasharray="4 3"/>',
     crono: crono(50, 82, '0:00'), naoh: frasco('NaOH', '#D0021B'), cacl: frasco('CaCl₂'), nhcl: frasco('NH₄Cl'), kno: frasco('KNO₃'), urea: frasco('Urea')
   };
-  $('#galeria-materiales').innerHTML = [['calor', 'Calorímetro con tapa y termómetro de 0,1 °C'], ['balanzaDigital', 'Balanza'], ['probeta', 'Probeta de 50 mL'], ['vidrioReloj', 'Vidrio de reloj'], ['espatula', 'Espátula'], ['crono', 'Cronómetro'], ['naoh', 'Hidróxido de sodio en lentejas'], ['cacl', 'Cloruro de calcio anhidro'], ['nhcl', 'Cloruro de amonio'], ['kno', 'Nitrato de potasio'], ['urea', 'Urea'], ['piseta', 'Agua destilada']]
+  $('#galeria-materiales').innerHTML = [['calor', 'Calorímetro con tapa y termómetro de 0,1 °C'], ['balanzaDigital', 'Balanza'], ['probeta', 'Probeta de 50 mL'], ['vidrioReloj', 'Vidrio de reloj'], ['espatula', 'Espátula'], ['crono', 'Cronómetro'], ['varilla', 'Varilla para agitar'], ['naoh', 'Hidróxido de sodio en lentejas'], ['cacl', 'Cloruro de calcio anhidro'], ['nhcl', 'Cloruro de amonio'], ['kno', 'Nitrato de potasio'], ['urea', 'Urea'], ['piseta', 'Agua destilada']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${t}</div>`).join('');
   (function pictos() {
     const N = '#16222A';
@@ -1654,7 +1663,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   const guardar = () => LD.poner('sim', SIM);
   (function simCal() {
     const raiz = $('#sim-cal');
-    raiz.innerHTML = `<h3>1 · Calorímetro <span class="ref manual">Pasos 1 a 3</span></h3>
+    raiz.innerHTML = `<h3>1 · Calorímetro <span class="ref sec">Pasos 1 a 3</span></h3>
       <p class="note">Hacé un ensayo por sustancia. El programa anota la temperatura cada 30 s; vos decidís cuándo agregar el sólido y cuándo terminar.</p>
       <div class="seg" id="sc-sus" role="group" aria-label="Sustancia">${KS.map(k => `<button type="button" data-k="${k}">${SUS[k].n}</button>`).join('')}</div>
       <div class="fases" id="sc-fases"></div>
@@ -1672,7 +1681,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       </div></div>
       <figure class="grafico" id="sc-graf" style="margin:14px 0 0"></figure>
       <div class="botones" style="margin-top:12px"><a class="btn ghost sm" href="#datos">Ir a los cuadros</a><button class="btn ghost sm" type="button" id="b-ej">Completar con cinco ensayos bien hechos</button><button class="btn warn sm" type="button" id="b-cero">Borrar todos los ensayos</button></div>
-      <p class="modelo"><b>Modelo.</b> El calor de disolución sale de los valores de referencia de 9.7 y se reparte entre la solución (4,18 J g<sup>−1</sup> K<sup>−1</sup>) y un calorímetro de 25 J K<sup>−1</sup>, el valor del ejemplo. El sólido se disuelve a una velocidad proporcional a lo que queda, y el calorímetro intercambia calor con el aire (${TAMB} °C) en proporción a la diferencia de temperatura. El termómetro tarda unos segundos en responder y se lee a la media división (0,05 °C). <b>No son datos del manual</b>, y son ilustrativos: las velocidades de disolución (más lenta la del NaOH en lentejas, y nueve veces más lentas sin agitar), la pérdida de calor con tapa y sin ella, y el agua del frasco abierto (5 % en el NaOH y 10 % en el CaCl<sub>2</sub>, como hidratos). No se simulan la evaporación, el calor de la agitación ni que el calor específico real de la solución es algo menor.</p>`;
+      <p class="modelo"><b>Modelo.</b> El calor de disolución sale de los valores de referencia de 9.7 y se reparte entre la solución (4,18 J g<sup>−1</sup> K<sup>−1</sup>) y un calorímetro de 25 J K<sup>−1</sup>, el valor del ejemplo. El sólido se disuelve a una velocidad proporcional a lo que queda, y el calorímetro intercambia calor con el aire (${TAMB} °C) en proporción a la diferencia de temperatura. El termómetro tarda unos segundos en responder y se lee a la media división (0,05 °C). <b>Son ilustrativos</b>: las velocidades de disolución (más lenta la del NaOH en lentejas, y nueve veces más lentas sin agitar), la pérdida de calor con tapa y sin ella, y el agua del frasco abierto (5 % en el NaOH y 10 % en el CaCl<sub>2</sub>, como hidratos). No se simulan la evaporación, el calor de la agitación ni que el calor específico real de la solución es algo menor.</p>`;
     const B = new LD.Balanza({ nombre: 'Balanza de 0,01 g', apreciacion: .01, capacidad: 600, estabilizacion: 700 }); B.encendida = B.nivelada = true;
     let k = 'nhcl', E = null, t = 0, prox = 30, act = false, ult = 0, dib = 0, vel = 15, m = null, w = 0, cur = null, fase = 'inicio', aviso = '', verBal = false, anim = 0;
     const msg = (h, mal) => { $('#sc-msg').innerHTML = h; $('#sc-msg').classList.toggle('mal', !!mal); };
@@ -1789,14 +1798,14 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       nhcl: { n: 'Cloruro de amonio', H: 15, M: 53.49, S: [29.4, 37.2, 45.8] }, kno: { n: 'Nitrato de potasio', H: 35, M: 101.10, S: [13.3, 31.6, 63.9] }, cacl: { n: 'Cloruro de calcio anhidro', H: -81, M: 110.98 }
     };
     const raiz = $('#sim-comp');
-    raiz.innerHTML = `<h3>2 · Diseño de una compresa <span class="ref manual">Pregunta 3</span></h3>
+    raiz.innerHTML = `<h3>2 · Diseño de una compresa <span class="ref sec">Pregunta 3</span></h3>
       <p class="note">La bolsa tiene 100 g de agua y, en otro compartimiento, el sólido. Al apretarla se mezclan.</p>
       <div class="sim-grid"><div class="escena" id="co-esc"></div><div class="pila">
         <label class="campo">Sólido<select id="co-s">${Object.keys(L).map(k => `<option value="${k}">${L[k].n}</option>`).join('')}</select></label>
         <label class="campo"><span>Masa de sólido: <b id="co-mv"></b></span><input type="range" id="co-m" min="5" max="60" step="1" value="30"></label>
         <label class="campo"><span>Temperatura ambiente: <b id="co-av"></b></span><input type="range" id="co-a" min="10" max="35" step="1" value="25"></label>
         <div class="readouts chico" id="co-ro"></div><div class="explain" id="co-msg" aria-live="polite"></div></div></div>
-      <p class="modelo"><b>Modelo.</b> La misma cuenta de 9.7 al revés: se conoce ${DH} y se busca la temperatura final, sin pérdidas de calor, con 4,18 J g<sup>−1</sup> K<sup>−1</sup> para toda la mezcla. Si el sólido no entra en solución a la temperatura final, solo cuenta la parte disuelta. Es el mejor caso posible, y a concentraciones altas es solo orientativo. <b>No son datos del manual</b>: ${DH} del nitrato de amonio (+25,7 ${U}) y las solubilidades (tablas usuales). Las demás ${DH} son las de 9.7. El NaOH no se ofrece porque es corrosivo: si la bolsa se rompe, quema la piel.</p>`;
+      <p class="modelo"><b>Modelo.</b> La misma cuenta de 9.7 al revés: se conoce ${DH} y se busca la temperatura final, sin pérdidas de calor, con 4,18 J g<sup>−1</sup> K<sup>−1</sup> para toda la mezcla. Si el sólido no entra en solución a la temperatura final, solo cuenta la parte disuelta. Es el mejor caso posible, y a concentraciones altas es solo orientativo. <b>Son valores del modelo</b>: ${DH} del nitrato de amonio (+25,7 ${U}) y las solubilidades (tablas usuales). Las demás ${DH} son las de 9.7. El NaOH no se ofrece porque es corrosivo: si la bolsa se rompe, quema la piel.</p>`;
     const sol = (s, T) => { if (!s.S) return Infinity; const u = clamp(T, 0, 40) / 20, i = u < 1 ? 0 : 1, f = u - i; return Math.exp(Math.log(s.S[i]) * (1 - f) + Math.log(s.S[i + 1]) * f); };
     function pintar() {
       const s = L[$('#co-s').value], m = +$('#co-m').value, Ta = +$('#co-a').value, C = (100 + m) * CSOL;
@@ -1841,7 +1850,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     const Ti = a[a.length - 1][1]; let x = d[0]; d.forEach(q => { if (Math.abs(q[1] - Ti) > Math.abs(x[1] - Ti) + 1e-9) x = q; }); return { Ti, x, p, a, d };
   }
   function extrapolar(k) {
-    const e = extremos(k); if (!e) return null; const tA = tAg(k), ini = Math.max(LD.obtener('ini:' + k, e.x[0] + 60), Math.ceil((tA + 1) / 30) * 30), z = e.d.filter(q => q[0] >= ini);
+    const e = extremos(k); if (!e) return null; const tA = tAg(k), ini = Math.max(+LD.obtener('ini:' + k, 0) || e.x[0] + 60, Math.ceil((tA + 1) / 30) * 30), z = e.d.filter(q => q[0] >= ini);
     const pre = e.a.length >= 3 ? recta(e.a) : { a: 0, b: e.Ti }; const r = Object.assign(e, { tA, ini, z, pre }); if (z.length < 3) return r;
     r.post = recta(z); r.T1 = pre.a * tA + pre.b; r.T2 = r.post.a * tA + r.post.b; r.dT = r.T2 - r.T1; return r;
   }

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -494,6 +502,10 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
 .ayuda{font-family:var(--sans);font-size:13.5px;line-height:1.45;color:var(--ink-2);margin:0 0 8px}
 .cua thead th{white-space:nowrap}
 
+.hora{display:block;font-size:13px;color:var(--ink-2,#4A5A63);white-space:nowrap;margin-bottom:4px}
+table.reg.cua .hora input{width:46px;min-width:46px;display:inline-block;padding:2px 3px;font-size:13px;min-height:28px}
+#tvit{min-width:640px}
+
 </style>
 </head>
 <body>
@@ -514,7 +526,7 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -551,8 +563,8 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
     <li>El efecto de la temperatura se expresa con el <b>factor <i>Q</i><sub>10</sub></b>: cuántas veces aumenta la velocidad por cada 10 °C. Entre dos temperaturas,
       <div class="formula ec"><span class="ec-b"><span><i>Q</i><sub>10</sub></span> = <span class="par-g">(</span><span class="frac"><span><i>k</i><sub>2</sub></span><span><i>k</i><sub>1</sub></span></span><span class="par-g">)</span><sup class="expo">10/(<i>T</i><sub>2</sub> − <i>T</i><sub>1</sub>)</sup></span><span class="up eq-n">(57.1)</span></div></li>
   </ul>
-  <p>En la <b>prueba de estufa de Schaal</b>, los aceites se guardan a 60 °C y se mide periódicamente el índice de peróxidos; como regla práctica, un día a 60 °C equivale aproximadamente a un mes a temperatura ambiente. Permite comparar la estabilidad de distintos aceites y la eficacia de los antioxidantes. Los aceites con más ácidos grasos poliinsaturados (girasol común) se oxidan más rápido que los ricos en oleico (oliva, girasol alto oleico).</p>
-  <div class="nota extra obs"><p><b>«Un día equivale a un mes» sirve para comparar aceites, no para poner una fecha.</b> La regla supone un <i>Q</i><sub>10</sub> de 2,6 si el ambiente está a 25 °C, y de 2,3 si está a 20 °C, y cada aceite tiene el suyo. En un ensayo publicado con aceite de lino, seis días a 60 °C dieron cerca de 65 meq/kg y seis meses a 20 °C, 254 meq/kg: el aceite real se oxidó mucho más de lo que anunciaba la estufa. Se puede probar en <a href="#sim-extra">el explorador de extrapolación</a>.</p></div>
+  <p>En la <b>prueba de estufa de Schaal</b>, los aceites se guardan a 60 °C y se mide periódicamente el índice de peróxidos; como regla práctica, un día a 60 °C equivale aproximadamente a un mes a temperatura ambiente. La regla sirve para comparar aceites, no para fijar una fecha. Permite comparar la estabilidad de distintos aceites y la eficacia de los antioxidantes. Los aceites con más ácidos grasos poliinsaturados (girasol común) se oxidan más rápido que los ricos en oleico (oliva, girasol alto oleico).</p>
+  <div class="nota extra"><p><b>Por qué «un día equivale a un mes» no da una fecha.</b> La regla supone un <i>Q</i><sub>10</sub> de 2,6 si el ambiente está a 25 °C, y de 2,3 si está a 20 °C, y cada aceite tiene el suyo. En un ensayo publicado con aceite de lino, seis días a 60 °C dieron cerca de 65 meq/kg y seis meses a 20 °C, 254 meq/kg: el aceite real se oxidó mucho más de lo que anunciaba la estufa. Se puede probar en <a href="#sim-extra">el explorador de extrapolación</a>.</p></div>
   <div class="nota extra"><p>En esta colección, FQ-CIN-004 es la práctica FQ-025 (energía de activación) y FQ-SUP-006 es la FQ-056 (emulsiones).</p></div>
 </section>
 
@@ -568,14 +580,13 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="57.3, 57.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 57</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Frascos de vidrio iguales con tapa (sin llenar, para dejar aire), estufa a 60 °C, heladera, baño o estufa a 50 °C, y los materiales de QAl-011 y QAl-024.</p>
-  <p><b>Reactivos.</b> Aceite de girasol común, aceite de girasol alto oleico o de oliva, aceite de girasol con extracto de romero o vitamina E agregados; jugo de naranja exprimido y filtrado; los reactivos de QAl-011 y QAl-024.</p>
+  <p><b>Materiales.</b> Frascos de vidrio iguales con tapa (sin llenar, para dejar aire), estufa a 60 °C, heladera, baño o estufa a 50 °C, baño o estufa a 25 °C, trece tubos de plástico con tapa a rosca, rótulos, un termómetro por temperatura y los materiales de QAl-011 y QAl-024.</p>
+  <p><b>Reactivos.</b> Aceite de girasol común, aceite de girasol alto oleico o de oliva, aceite de girasol con extracto oleoso de romero o vitamina E agregados; jugo de naranja exprimido y filtrado; los reactivos de QAl-011 y QAl-024.</p>
   <figure><div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Romero o vitamina E no dan lo mismo.</b> El aceite de girasol ya trae mucha vitamina E: en un trabajo publicado, 459 mg/kg de α-tocoferol. En ese estudio, agregarle más tocoferoles bajó los peróxidos solo entre 6 y 10 % después de 12 horas a 90 °C. Para que se note el efecto conviene el extracto de romero.</p>
-    <p><b>El extracto tiene que ser oleoso.</b> Si es una tintura, trae alcohol, y 57.5 prohíbe los solventes inflamables en la estufa.</p></div>
-  <div class="nota extra obs"><p><b>No figuran en la lista</b> los tubos con tapa del paso 3, rótulos, un termómetro para cada temperatura ni un lugar a 25 °C constantes. La figura pone «25 °C (ambiente)», pero un ambiente que oscila entre 18 y 30 °C no sirve para calcular <i>Q</i><sub>10</sub>.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 57.10</span></h3>
+  <div class="nota extra"><p><b>Romero o vitamina E no dan lo mismo.</b> El aceite de girasol ya trae mucha vitamina E: en un trabajo publicado, 459 mg/kg de α-tocoferol. En ese estudio, agregarle más tocoferoles bajó los peróxidos solo entre 6 y 10 % después de 12 horas a 90 °C. Para que se note el efecto conviene el extracto de romero.</p></div>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 57.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Aceite vegetal comestible (mezcla de triglicéridos)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
     <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
@@ -589,33 +600,33 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="57.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 57</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure><div class="fig571" id="fig571"></div>
-    <figcaption><b>Figura 57.1:</b> Ensayos acelerados de estabilidad de alimentos.</figcaption></figure>
+    <figcaption><b>Figura 57.1:</b> Ensayos acelerados de estabilidad de alimentos. Los tiempos son los de los pasos y las rectas de vitamina C, las del ejemplo de 57.7.</figcaption></figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <p class="parte"><span class="num">Parte 1</span> Prueba de Schaal</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 50 g de cada aceite en frascos iguales, tapados flojos. Determinar el índice de peróxidos inicial (QAl-011).<br><a class="ir no-print" href="#sim-schaal">Practicarlo en la estufa virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Guardar los frascos en la estufa a 60 °C, en la oscuridad. Determinar el índice de peróxidos a los 3, 6, 9 y 12 días. Registrar también el olor.<br><a class="ir no-print" href="#cuadro-57-1">Ir al cuadro 57.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Con 50 g alcanza justo.</b> Son cinco determinaciones de 1 a 4 g; por duplicado y con 4 g, 40 g. Cada vez que se saca aceite entra aire y queda menos aceite para el mismo aire. Lo más limpio es preparar un frasco chico por aceite y por fecha, y abrir cada uno una sola vez.</p>
+  <div class="nota extra"><p><b>Con 50 g alcanza justo.</b> Son cinco determinaciones de 1 a 4 g; por duplicado y con 4 g, 40 g. Cada vez que se saca aceite entra aire y queda menos aceite para el mismo aire. Lo más limpio es preparar un frasco chico por aceite y por fecha, y abrir cada uno una sola vez.</p>
 <p><b>Los intervalos de tres días pueden ser largos.</b> La figura muestra un girasol que a los 12 días todavía no llegó a 10 meq/kg. En aceites de girasol prensados en frío guardados a 63 °C se publicaron valores que, con una sola excepción, ya pasaban de 10 en la primera medición, a los 4 días. Si el valor sube mucho entre el día 0 y el 3, conviene medir todos los días.</p></div>
   <p class="parte"><span class="num">Parte 2</span> Degradación de la vitamina C</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Repartir el jugo en tubos tapados y guardarlos a 4, 25 y 50 °C.<br><a class="ir no-print" href="#sim-jugo">Practicarlo con los tubos virtuales →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Determinar la vitamina C (QAl-024) al comienzo y a las 6, 24, 48 y 72 horas.<br><a class="ir no-print" href="#cuadro-vitc">Ir al registro de vitamina C →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Repartir el jugo en trece tubos iguales, llenos hasta la mitad (uno para el comienzo y uno para cada medición), taparlos y guardarlos a 4, 25 y 50 °C.<br><a class="ir no-print" href="#sim-jugo">Practicarlo con los tubos virtuales →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Determinar la vitamina C (QAl-024) al comienzo y según la temperatura: a 4 °C, a las 24, 72, 120 y 168 horas; a 25 °C, a las 6, 24, 48 y 72 horas; a 50 °C, a las 4, 8, 12 y 24 horas.<br><a class="ir no-print" href="#cuadro-vitc">Ir al registro de vitamina C →</a></div></li>
   </ol>
-  <div class="nota extra obs" id="obs-horarios"><p><b>Observación principal: los mismos horarios no sirven para las tres temperaturas.</b> Con las constantes del ejemplo de 57.7, a 50 °C queda 24 % de la vitamina a las 24 h, 6 % a las 48 h y 1 % a las 72 h. Ese último punto gasta 0,13 mL de DCPIP, menos de tres gotas, y arruina la pendiente. A 4 °C pasa lo contrario: a las 6 h se perdió un 3 %, que se confunde con el error de la valoración. Conviene medir a 50 °C a las 2, 4, 8, 12 y 24 h, y a 4 °C una vez por día durante una semana.</p></div>
-  <div class="nota extra obs"><p><b>Falta decir cuánto aire dejar en los tubos de jugo.</b> Para el aceite, 57.3 aclara «sin llenar». Para el jugo no dice nada, y la vitamina C se pierde sobre todo por el oxígeno: cada miligramo de oxígeno puede destruir unos 11 mg. En un tubo lleno hasta el borde solo está el oxígeno disuelto, que alcanza para unos 9 mg por 100 mL. Después la pérdida casi se detiene y la recta se quiebra. Hay que llenar todos los tubos igual, dejando aire, y anotarlo. Está en <a href="#sim-aire">el explorador del aire</a>.</p>
+  <div class="nota extra" id="obs-horarios"><p><b>Por qué no sirven los mismos horarios.</b> Con las constantes del ejemplo de 57.7, a 50 °C queda 24 % de la vitamina a las 24 h, 6 % a las 48 h y 1 % a las 72 h. Ese último punto gasta 0,13 mL de DCPIP, menos de tres gotas, y arruina la pendiente. A 4 °C pasa lo contrario: a las 6 h se perdió un 3 %, que se confunde con el error de la valoración. Son cálculos: si tu jugo se degrada más rápido, acortá los intervalos.</p></div>
+  <div class="nota extra"><p><b>Por qué se deja aire en los tubos de jugo.</b> La vitamina C se pierde sobre todo por el oxígeno: cada miligramo de oxígeno puede destruir unos 11 mg. En un tubo lleno hasta el borde solo está el oxígeno disuelto, que alcanza para unos 9 mg por 100 mL. Después la pérdida casi se detiene y la recta se quiebra. Hay que llenar todos los tubos igual, dejando aire, y anotarlo. Está en <a href="#sim-aire">el explorador del aire</a>.</p>
 <p><b>Un tubo para cada horario.</b> Si se reabre siempre el mismo, entra oxígeno nuevo en cada medición. Con el tubo inicial son 13.</p></div>
-  <div class="nota extra obs"><p><b>La figura 57.1 no coincide con el texto en la parte 2.</b> Mide cada 3 días hasta 15, y el paso 4, a las 6, 24, 48 y 72 horas. Su recta de 50 °C tiene una pendiente de unos 0,15 por día (0,006 h<sup>−1</sup>), diez veces menor que la del ejemplo de 57.7 (0,060 h<sup>−1</sup>). Además parte de ln <i>C</i> = 4,65, que son unos 105 mg por 100 mL: el doble de los 50 del ejemplo. Y grafica ln <i>C</i> en lugar de ln(<i>C</i>/<i>C</i><sub>0</sub>); la pendiente es la misma, la ordenada no. En la parte 1 la figura llega a 15 días y el texto, a 12.</p></div>
+  
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="57.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 57</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">Los de QAl-011 y QAl-024. La estufa no debe contener solventes inflamables mientras se calientan los aceites.</p>
+  <p class="lead">Los de QAl-011 y QAl-024. La estufa no debe contener solventes inflamables mientras se calientan los aceites. El jugo a 25 °C puede fermentar y juntar presión: tubos de plástico, con la tapa floja, y anteojos al abrirlos.</p>
   <p><b>Residuos:</b> los aceites oxidados se reúnen en un recipiente para aceite usado; el resto, como en las prácticas citadas.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección y de la nota que sigue.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El jugo a 25 °C puede fermentar.</b> El jugo exprimido no está pasteurizado. En dos o tres días a 25 °C las levaduras producen dióxido de carbono y un tubo de vidrio bien cerrado junta presión. Conviene usar tubos de plástico con tapa a rosca, no apretarla del todo o aflojarla en cada control, y abrirlos con anteojos. Si hay burbujas u olor a alcohol hay que anotarlo: ese tubo ya no mide solo una reacción química.</p></div>
+  <div class="nota extra"><p><b>El jugo a 25 °C puede fermentar.</b> El jugo exprimido no está pasteurizado. En dos o tres días a 25 °C las levaduras producen dióxido de carbono y un tubo de vidrio bien cerrado junta presión. Si hay burbujas u olor a alcohol hay que anotarlo: ese tubo ya no mide solo una reacción química.</p></div>
 
 </section>
 
@@ -651,7 +662,7 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
     <div data-informe="Registro de la estufa virtual" data-orden="7" style="margin-top:14px"><div class="bitacora" id="s-bit"></div></div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="s-borrar">Empezar de nuevo</button></div>
     <div class="modelo"><p><b>Modelo.</b> El índice crece cada vez más rápido, porque los peróxidos que ya hay ayudan a formar otros: d<i>P</i>/d<i>t</i> = <i>k</i>(<i>P</i> + 2). La velocidad cambia con la temperatura según la regla de «un día a 60 °C, un mes a 25 °C». Cada valor tiene un error al azar de alrededor del 3 %.</p>
-    <p><b>No son del manual y son ilustrativos:</b> los valores iniciales, las velocidades de cada aceite (más rápidas que en la figura 57.1 y más lentas que las publicadas para aceites prensados en frío), el efecto de la luz (tres veces más rápido), el del frasco lleno (un tercio de la velocidad) y los umbrales de olor. No se incluye la descomposición de los peróxidos, que se ve en QAl-011.</p></div>
+    <p><b>Son ilustrativos:</b> los valores iniciales, las velocidades de cada aceite (más rápidas que en la figura 57.1 y más lentas que las publicadas para aceites prensados en frío), el efecto de la luz (tres veces más rápido), el del frasco lleno (un tercio de la velocidad) y los umbrales de olor. No se incluye la descomposición de los peróxidos, que se ve en QAl-011.</p></div>
   </div>
 
   <div class="sim" id="sim-jugo">
@@ -661,23 +672,23 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
       <div class="pila">
         <div class="grupo" id="j-g1"><p>Paso 3 · Repartir el jugo</p>
           <label class="campo"><span>Llenado de los tubos</span><select id="j-r"><option value="1">Hasta la mitad: mucho aire</option><option value="0.1">Casi llenos: 1 mL de aire cada 10 mL</option><option value="0">Hasta el borde, sin aire</option></select></label>
-          <div class="chks"><label class="chk"><input type="checkbox" id="j-uno" checked> Un tubo distinto para cada horario</label></div>
+          <div class="chks"><label class="chk"><input type="checkbox" id="j-uno" checked> Un tubo distinto para cada medición</label></div>
           <div class="botones"><button class="btn sm" type="button" id="j-prep">Repartir y valorar el inicial</button></div>
         </div>
         <div class="grupo" id="j-g2"><p>Paso 4 · Valoración con DCPIP (QAl-024)</p>
           <div id="j-tit"></div>
           <label class="campo"><span id="j-lab">Vitamina C (mg/100 mL)</span><input id="j-c" inputmode="decimal" autocomplete="off"></label>
-          <div class="botones" style="margin-top:8px"><button class="btn sm" type="button" id="j-anotar">Anotar el horario</button></div>
+          <div class="botones" style="margin-top:8px"><button class="btn sm" type="button" id="j-anotar">Anotar la medición</button></div>
         </div>
         <div class="grupo" id="j-g3"><p>Dejar pasar el tiempo</p>
-          <div class="botones"><button class="btn sm" type="button" id="j-pasar">Esperar hasta las 6 h</button><button class="btn ghost sm" type="button" id="j-auto">Completar por mí hasta las 72 h</button></div>
+          <div class="botones"><button class="btn sm" type="button" id="j-pasar">Esperar a la próxima medición</button><button class="btn ghost sm" type="button" id="j-auto">Completar por mí hasta el final</button></div>
         </div>
       </div>
     </div>
     <div data-informe="Registro de los tubos de jugo virtuales" data-orden="8" style="margin-top:14px"><div class="bitacora" id="j-bit"></div></div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="j-borrar">Empezar de nuevo</button></div>
     <div class="modelo"><p><b>Modelo.</b> Con oxígeno, primer orden con las constantes del ejemplo de 57.7: 0,0149 h<sup>−1</sup> a 25 °C y 0,060 h<sup>−1</sup> a 50 °C. A 4 °C, 0,0046 h<sup>−1</sup>, calculada con el <i>Q</i><sub>10</sub> de 1,75. El oxígeno se consume: 1 mg destruye unos 11 mg de vitamina, y 1 mL de aire, unos 3 mg. Sin oxígeno queda una pérdida mucho más lenta. Se valoran 2,00 mL de jugo, con <i>f</i> = 0,102 mg/mL y la bureta leída cada 0,05 mL.</p>
-    <p><b>No son del manual y son ilustrativos:</b> los 8 mg/L de oxígeno disuelto, que el aire de arriba llegue enseguida a todo el jugo (en un tubo quieto tarda) y un error al azar de alrededor del 1 %. La fermentación solo se menciona, no se calcula.</p></div>
+    <p><b>Son ilustrativos:</b> los 8 mg/L de oxígeno disuelto, que el aire de arriba llegue enseguida a todo el jugo (en un tubo quieto tarda) y un error al azar de alrededor del 1 %. La fermentación solo se menciona, no se calcula.</p></div>
   </div>
 
   <div class="sim" id="sim-aire">
@@ -717,13 +728,13 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
   <div id="cuadro-57-1" data-informe="Cuadro 57.1: Índice de peróxidos en la prueba de Schaal" data-orden="1">
     <div class="tabla-wrap"><table class="reg cua" id="t571"></table></div>
     <p class="cuadro-cap"><b>Cuadro 57.1:</b> Índice de peróxidos (meq de O<sub>2</sub> por kg) en la prueba de Schaal. Registrar aparte la vitamina C a cada temperatura y tiempo.</p>
-    <h4 class="sub">Olor <span class="tag">Complementario</span></h4>
+    <h4 class="sub">Olor</h4>
     <div class="tabla-wrap"><table class="reg cua" id="tolor"></table></div>
   </div>
   <div id="cuadro-vitc" data-informe="Registro de vitamina C" data-orden="2" style="margin-top:22px">
-    <h4 class="sub">Vitamina C del jugo (mg/100 mL) <span class="tag">Complementario</span></h4>
+    <h4 class="sub">Vitamina C del jugo (mg/100 mL)</h4>
     <div class="tabla-wrap"><table class="reg cua" id="tvit"></table></div>
-    <p class="cuadro-cap">El contenido inicial es el mismo para las tres temperaturas. Si mediste a otros horarios, cambiá el encabezado.</p>
+    <p class="cuadro-cap">El contenido inicial es el mismo para las tres temperaturas. Si mediste a otros horarios, cambiá las horas de cada fila.</p>
   </div>
   <div class="botones no-print" style="margin-top:14px">
     <button class="btn sm" type="button" id="c-ver">Revisar los datos</button>
@@ -731,7 +742,7 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
     <button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button>
   </div>
   <p class="explain no-print" id="c-msg" aria-live="polite" style="margin-top:12px">Completá los cuadros con lo que mediste. Los gráficos y las cuentas se arman solos en las secciones que siguen.</p>
-  <div class="nota extra obs"><p><b>El paso 2 pide registrar el olor y el cuadro no tiene dónde.</b> Se agregó una segunda tabla. El olor no repite lo que dice el índice: los peróxidos no huelen y los que huelen son los productos en que se descomponen (QAl-011). Se huele acercando el aire con la mano, y nunca se prueba.</p></div>
+  <div class="nota extra"><p><b>Para qué se registra el olor.</b> El olor no repite lo que dice el índice: los peróxidos no huelen y los que huelen son los productos en que se descomponen (QAl-011). Se huele acercando el aire con la mano, y nunca se prueba.</p></div>
   <div class="pregunta" style="margin-top:16px" data-informe="Observaciones de la experiencia" data-orden="3">
     <label for="obs-exp">Observaciones de la experiencia <span class="tag">Complementario</span></label>
     <textarea id="obs-exp" data-guardar placeholder="Marca y tipo de cada aceite, cuánto se llenaron frascos y tubos, temperatura real de la estufa y la heladera, burbujas, color del jugo…"></textarea>
@@ -743,7 +754,7 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
   <p>Para la vitamina C, graficar ln(<i>C</i>/<i>C</i><sub>0</sub>) en función del tiempo a cada temperatura; la pendiente es −<i>k</i>.</p>
   <p><b>Ejemplo.</b> Si a 25 °C la vitamina C baja de 50 a 35 mg por 100 mL en 24 h: <i>k</i> = ln(50/35)/24 = 0,0149 h<sup>−1</sup> y <i>t</i><sub>1/2</sub> = 0,693/0,0149 = 47 h. Si a 50 °C, <i>k</i> = 0,060 h<sup>−1</sup>: <i>Q</i><sub>10</sub> = (0,060/0,0149)<sup>10/25</sup> = 1,75.</p>
   <p><b>Fuentes de error:</b> oxígeno variable en los frascos (llenado y apertura), luz, temperatura no constante, errores de los métodos analíticos (sobre todo a valores bajos), y suponer un orden de reacción que no corresponde.</p>
-  <div class="nota extra obs"><p><b>El DCPIP no ve toda la vitamina C.</b> Al oxidarse, el ácido ascórbico pasa primero a ácido deshidroascórbico, que todavía tiene actividad de vitamina C pero ya no decolora el DCPIP. La <i>k</i> que se obtiene es la del ácido ascórbico; la pérdida de valor nutritivo es algo más lenta.</p></div>
+  <div class="nota extra"><p><b>El DCPIP no ve toda la vitamina C.</b> Al oxidarse, el ácido ascórbico pasa primero a ácido deshidroascórbico, que todavía tiene actividad de vitamina C pero ya no decolora el DCPIP. La <i>k</i> que se obtiene es la del ácido ascórbico; la pérdida de valor nutritivo es algo más lenta.</p></div>
   <div class="bloque-extra" id="tus-k">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus resultados: <i>k</i>, <i>t</i><sub>1/2</sub> y <i>Q</i><sub>10</sub></h3>
@@ -767,8 +778,8 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="57.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 57</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar el índice de peróxidos en función del tiempo para los tres aceites y estimar cuándo cada uno supera el límite del CAA para aceites comestibles (verificar el valor vigente). Graficar ln(<i>C</i>/<i>C</i><sub>0</sub>) de la vitamina C a las tres temperaturas e informar <i>k</i>, <i>t</i><sub>1/2</sub> y <i>Q</i><sub>10</sub>.</p>
-  <div class="nota extra obs"><p><b>No hay un límite único.</b> El Código fija el máximo aceite por aceite: 10 meq/kg para el girasol refinado, sea común o alto oleico, y 15 para el virgen (artículo 528); 20 para los aceites de oliva virgen, 15 para la mezcla de refinado y virgen, y 5 para el refinado (artículo 535). Un oliva virgen de 12 meq/kg cumple y un girasol refinado de 12 no. Se consultó el texto actualizado a julio de 2025.</p></div>
+  <p>Graficar el índice de peróxidos en función del tiempo para los tres aceites y estimar cuándo cada uno supera el límite del CAA para su tipo: 10 meq/kg para el girasol refinado y 15 para el virgen; 20 para el oliva virgen, 15 para la mezcla de refinado y virgen y 5 para el refinado (verificar el valor vigente). Graficar ln(<i>C</i>/<i>C</i><sub>0</sub>) de la vitamina C a las tres temperaturas e informar <i>k</i>, <i>t</i><sub>1/2</sub> y <i>Q</i><sub>10</sub>.</p>
+  <div class="nota extra"><p><b>No hay un límite único.</b> El Código fija el máximo aceite por aceite: 10 meq/kg para el girasol refinado, sea común o alto oleico, y 15 para el virgen (artículo 528); 20 para los aceites de oliva virgen, 15 para la mezcla de refinado y virgen, y 5 para el refinado (artículo 535). Un oliva virgen de 12 meq/kg cumple y un girasol refinado de 12 no. Se consultó el texto actualizado a julio de 2025.</p></div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Los tres aceites en la estufa</h3>
@@ -826,7 +837,7 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 57, pp. 241–244. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -834,7 +845,7 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -924,7 +935,7 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1367,8 +1378,8 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
 /* =========================================================
    QAl-028 · Estabilidad fisicoquímica de alimentos
    (Tomo IV, capítulo 57) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1444,7 +1455,9 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
   const lecturas = (id, l) => { $(id).innerHTML = l.map(([a, b]) => `<div class="readout"><b>${a}</b><span>${b}</span></div>`).join(''); };
   const avisar = id => (t, mal) => { const m = $(id); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
 
-  /* ---------- Figura 57.1 (datos leídos de la figura del manual) ---------- */
+  const KA = { 4: .06 * Math.pow(.06 / .0149, -46 / 25), 25: .0149, 50: .06 }, KN = { 4: 1.6e-6, 25: 2.8e-5, 50: 9e-4 };
+  const HT = { 4: [0, 24, 72, 120, 168], 25: [0, 6, 24, 48, 72], 50: [0, 4, 8, 12, 24] }, FDC = .102;
+  /* ---------- Figura 57.1 (datos leídos de la figura de la práctica) ---------- */
   (function figura() {
     const tit = (x, y, w, ls) => `<rect x="${x}" y="${y}" width="${w}" height="${ls.length * 19 + 9}" rx="7" fill="#D8C5F3" stroke="#6A4C9C"/>${ls.map((l, i) => `<text class="f-t" x="${x + w / 2}" y="${y + 19 + i * 19}" text-anchor="middle">${l}</text>`).join('')}`;
     const rot = (x, y, w, ls) => `<rect x="${x}" y="${y}" width="${w}" height="${ls.length * 17 + 8}" rx="7" fill="#FAF3DF" stroke="#8A7B4D"/>${ls.map((l, i) => `<text class="f-n" style="font-size:14px" x="${x + w / 2}" y="${y + 18 + i * 17}" text-anchor="middle">${l}</text>`).join('')}`;
@@ -1452,15 +1465,16 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
     const AC = '#F4CB2B', F = (x, y, w, h, r) => frasco(x, y, w, h, { nivel: .72, color: AC, tapa: '#3C484F', rot: r, fs: 10.5 });
     const p1 = svg(500, 260, 'Tres frascos iguales, con aceite de girasol común, de girasol alto oleico y de girasol con antioxidante, pasan a una estufa a 60 °C',
       tit(6, 6, 300, ['Prueba de estufa de Schaal', '(estabilidad oxidativa de aceites)']) + F(48, 246, 80, 170, ['Aceite de', 'girasol', '(común)']) + F(136, 246, 80, 170, ['Aceite de', 'girasol', '(alto oleico)']) + F(224, 246, 84, 170, ['Aceite de', 'girasol', '+', 'antioxidante']) + flecha(272, 160, 312, 160, '#2456D6') + estufa(318, 20, 176, 196, '60 °C', [356, 406, 456].map(x => F(x, 156, 38, 86)).join('')) + rot(330, 222, 152, ['Estufa (Schaal) 60 °C']));
-    const p2 = svg(190, 220, 'Seguimiento: índice de peróxido en meq de O2 por kg, cada 3 días', tit(6, 8, 178, ['Seguimiento']) + rot(20, 54, 150, ['Índice de', 'peróxido', '(meq O₂/kg)']) + tit(6, 136, 178, ['cada 3 días', '(0, 3, 6, 9, … días)']));
-    const D = [0, 3, 6, 9, 12, 15];
-    const gf = (t, s, y, ty, tx, lx, ly) => `<div>${svg(340, 34, t, tit(4, 2, 332, [t]))}${graf({ W: 460, H: 330, x: [0, 15.6, 3, 0], y, tx, ty, alt: t + ': ' + s.map(q => q[0] + ' ' + q[2].map((v, i) => `${num(v, 1)} a los ${D[i]} días`).join(', ')).join('; '), puntos: (X, Y) => s.map(([n, c, v, m], j) => `<path d="${v.map((q, i) => (i ? 'L' : 'M') + X(D[i]) + ' ' + Y(q)).join('')}" fill="none" stroke="${c}" stroke-width="2.4"/>${v.map((q, i) => marca(m, X(D[i]), Y(q), c, 5)).join('')}${marca(m, lx, ly + j * 21 - 5, c, 5)}${ley(lx + 14, ly + j * 21, c, n)}`).join('') })}</div>`;
-    const g1 = gf('Índice de peróxido vs. días', [['Girasol (común)', '#D8362A', [.9, 2.3, 4.1, 6.2, 8.8, 11.7], 0], ['Alto oleico', '#2456D6', [.6, 1.4, 2.4, 3.4, 4.3, 5.8], 1], ['Con antioxidante', '#24852E', [.4, .8, 1.3, 1.9, 2.5, 3.2], 2]], [0, 14, 2, 0], 'Índice de peróxido (meq O₂/kg)', 'Días', 90, 34);
+    const p2 = svg(190, 220, 'Seguimiento: índice de peróxido en meq de O2 por kg, cada 3 días', tit(6, 8, 178, ['Seguimiento']) + rot(20, 54, 150, ['Índice de', 'peróxido', '(meq O₂/kg)']) + tit(6, 136, 178, ['cada 3 días', '(0, 3, 6, 9 y 12 días)']));
+    const D = [0, 3, 6, 9, 12];
+    const gf = (t, s, y, ty, tx, lx, ly) => `<div>${svg(340, 34, t, tit(4, 2, 332, [t]))}${graf({ W: 460, H: 330, x: [0, 12.5, 3, 0], y, tx, ty, alt: t + ': ' + s.map(q => q[0] + ' ' + q[2].map((v, i) => `${num(v, 1)} a los ${D[i]} días`).join(', ')).join('; '), puntos: (X, Y) => s.map(([n, c, v, m], j) => `<path d="${v.map((q, i) => (i ? 'L' : 'M') + X(D[i]) + ' ' + Y(q)).join('')}" fill="none" stroke="${c}" stroke-width="2.4"/>${v.map((q, i) => marca(m, X(D[i]), Y(q), c, 5)).join('')}${marca(m, lx, ly + j * 21 - 5, c, 5)}${ley(lx + 14, ly + j * 21, c, n)}`).join('') })}</div>`;
+    const g1 = gf('Índice de peróxido vs. días', [['Girasol (común)', '#D8362A', [.9, 2.3, 4.1, 6.2, 8.8], 0], ['Alto oleico', '#2456D6', [.6, 1.4, 2.4, 3.4, 4.3], 1], ['Con antioxidante', '#24852E', [.4, .8, 1.3, 1.9, 2.5], 2]], [0, 10, 2, 0], 'Índice de peróxido (meq O₂/kg)', 'Días', 90, 34);
     const J = (y, t) => frasco(196, y, 58, 78, { nivel: .62, color: NARA, tapa: '#2F64A3', rot: [t], fs: 12 });
     const p4 = svg(500, 300, 'Jugo de naranja repartido en tres frascos guardados a 4 °C en la heladera, a 25 °C en el ambiente y a 50 °C en la estufa',
       tit(2, 6, 158, ['Estabilidad del jugo', '(vitamina C)']) + `<path d="M22 146 L30 254 H98 L106 146" class="vid" style="fill-opacity:.3"/><path d="M26 180 H103 L97 252 H31 Z" fill="${NARA}"/><text class="f-t" x="64" y="274" text-anchor="middle">Jugo</text><text class="f-t" x="64" y="292" text-anchor="middle">(naranja)</text>` + '<path d="M108 200 H136 M136 92 V264" stroke="#2456D6" stroke-width="3" fill="none"/>' + [[92, '4 °C'], [180, '25 °C'], [264, '50 °C']].map(([y, t]) => flecha(136, y, 162, y, '#2456D6') + J(y + 32, t) + flecha(230, y, 272, y, '#2456D6')).join('') + heladera(290, 54, 54, 84) + rot(376, 80, 90, ['4 °C']) + rot(320, 158, 146, ['25 °C', '(ambiente)']) + estufa(280, 214, 86, 80, '', '') .replace(/<rect[^>]*fill="#16222A"\/><text[^>]*><\/text>/, '') + '<text class="f-n" x="334" y="276" text-anchor="middle">50 °C</text>' + rot(376, 244, 90, ['50 °C']));
-    const p5 = svg(190, 300, 'Seguimiento: vitamina C en mg por 100 mL en el tiempo, a los 0, 3, 6 y 9 días; determinación, por ejemplo, con DCPIP', tit(6, 6, 178, ['Seguimiento']) + rot(20, 42, 150, ['Vitamina C', '(mg/100 mL)']) + tit(6, 92, 178, ['en el tiempo', '(0, 3, 6, 9, … días)']) + `<path d="M34 156 H54 V194 L76 250 Q78 258 68 258 H20 Q10 258 12 250 L34 194 Z" class="vid" style="fill-opacity:.3"/><path d="M27 214 H61 L74 250 Q75 256 68 256 H20 Q13 256 14 250 Z" fill="${AC}"/>` + rot(82, 172, 104, ['Determinación', 'de vitamina C', '(p. ej., DCPIP)']));
-    const g2 = gf('ln[Vitamina C] vs. tiempo', [['4 °C', '#24852E', [4.65, 4.55, 4.45, 4.33, 4.22, 4.1], 0], ['25 °C', '#2456D6', [4.65, 4.35, 4.07, 3.85, 3.67, 3.5], 1], ['50 °C', '#D8362A', [4.65, 4.1, 3.58, 3.12, 2.72, 2.4], 2]], [2, 5, .5, 1], 'ln[Vitamina C] (mg/100 mL)', 'Tiempo (días)', 90, 222);
+    const p5 = svg(190, 300, 'Seguimiento: vitamina C en mg por 100 mL en el tiempo, con horarios distintos para 4, 25 y 50 °C; determinación, por ejemplo, con DCPIP', tit(6, 6, 178, ['Seguimiento']) + rot(20, 42, 150, ['Vitamina C', '(mg/100 mL)']) + tit(6, 92, 178, ['4 °C: 24 a 168 h', '25 °C: 6 a 72 h', '50 °C: 4 a 24 h']) + `<path d="M34 178 H54 V206 L76 262 Q78 270 68 270 H20 Q10 270 12 262 L34 206 Z" class="vid" style="fill-opacity:.3"/><path d="M27 226 H61 L74 262 Q75 268 68 268 H20 Q13 268 14 262 Z" fill="${AC}"/>` + rot(82, 186, 104, ['Determinación', 'de vitamina C', '(p. ej., DCPIP)']));
+    const RV = [[4, '#24852E', 0], [25, '#2456D6', 1], [50, '#D8362A', 2]], tv = 'ln(C/C₀) vs. tiempo';
+    const g2 = `<div>${svg(340, 34, tv, tit(4, 2, 332, [tv]))}${graf({ W: 460, H: 330, x: [0, 174, 24, 0], y: [-1.6, 0, .4, 1], tx: 'Tiempo (h)', ty: 'ln(C/C₀)', alt: tv + ': ' + RV.map(([T]) => `${T} °C, llega a ${num(-KA[T] * HT[T][4], 2)} a las ${HT[T][4]} horas`).join('; '), puntos: (X, Y) => RV.map(([T, c, m], q) => `<path d="M${X(0)} ${Y(0)} L${X(HT[T][4])} ${Y(-KA[T] * HT[T][4])}" stroke="${c}" stroke-width="2.4"/>${HT[T].map(h => marca(m, X(h), Y(-KA[T] * h), c, 5)).join('')}${marca(m, 330, 202 + q * 21, c, 5)}${ley(344, 207 + q * 21, c, T + ' °C')}`).join('') })}</div>`;
     const av = '<svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.4" fill="#E3261B"/></svg>';
     const a1 = '<svg class="gr" viewBox="0 0 200 100" role="img" aria-label="Tres frascos con aire arriba del aceite">' + [30, 74, 118].map(x => F(x, 96, 38, 88)).join('') + '<path d="M8 36 H142" stroke="#E3261B" stroke-width="2" stroke-dasharray="6 4"/>' + flecha(162, 24, 140, 32, '#E3261B') + '<text class="f-n" x="166" y="24">Aire</text></svg>';
     const a2 = '<svg class="gr" viewBox="0 0 270 110" role="img" aria-label="Rótulo del frasco: alto oleico, 60 °C, 10/04/2026. Indica condición, temperatura y fecha de inicio">' + frasco(48, 106, 86, 100, { nivel: .7, color: AC, tapa: '#3C484F', rot: ['Alto oleico', '60 °C', '10/04/2026'], fs: 12 }) + [['Condición', '(aceite y tratamiento)', 4, 34, 50], ['Temperatura', '', 46, 20, 66], ['Fecha de inicio', '', 76, 20, 80]].map(([a, b, y, h, y2]) => `<rect x="124" y="${y}" width="144" height="${h}" rx="5" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-n" x="196" y="${y + 14}" text-anchor="middle">${a}</text>${b ? `<text class="f-n" x="196" y="${y + 28}" text-anchor="middle">${b}</text>` : ''}${flecha(124, y + h / 2, 94, y2, '#E3261B')}`).join('') + '</svg>';
@@ -1493,7 +1507,6 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
   const EA = Math.log(30) / (1 / 298.15 - 1 / 333.15); // «un día a 60 °C, un mes a 25 °C»
   const peroxidos = (i, d, o) => { const a = ACE[i], k = a.k * Math.exp(-EA * (1 / (o.T + 273.15) - 1 / 333.15)) * (o.osc ? 1 : 3) * (o.aire ? 1 : .33) * (o.fac ? o.fac[i] : 1); return (a.p0 + 2) * Math.exp(k * d) - 2; };
   const olor = p => p < 10 ? 'normal' : p < 20 ? 'algo distinto' : 'a rancio';
-  const KA = { 4: .06 * Math.pow(.06 / .0149, -46 / 25), 25: .0149, 50: .06 }, KN = { 4: 1.6e-6, 25: 2.8e-5, 50: 9e-4 };
   const O2 = r => 8.8 + 300 * r; // mg de vitamina C por 100 mL que puede destruir el oxígeno; r = aire/jugo
   /** Vitamina C (mg/100 mL) en los tiempos pedidos. abre: se reabre el mismo tubo en cada tiempo. */
   function vitamina(T, c0, r, ts, abre) {
@@ -1501,7 +1514,6 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
     ts.forEach(te => { while (t < te - 1e-9) { const ox = (KA[T] - KN[T]) * c * o / (o + .5) * dt, an = KN[T] * c * dt; c -= ox + an; o = Math.max(0, o - ox); t += dt; } out.push(c); if (abre && te > 0) { r += .2; o = O2(r); } });
     return out;
   }
-  const HOR = [0, 6, 24, 48, 72], FDC = .102;
   const recta = (x, y) => { // mínimos cuadrados con ordenada
     const n = x.length, mx = x.reduce((a, b) => a + b, 0) / n, my = y.reduce((a, b) => a + b, 0) / n; let sxx = 0, sxy = 0, syy = 0;
     x.forEach((v, i) => { sxx += (v - mx) ** 2; sxy += (v - mx) * (y[i] - my); syy += (y[i] - my) ** 2; });
@@ -1568,28 +1580,28 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
     let e = LD.obtener('jug', null); const msg = avisar('#j-msg'), guardar = () => LD.poner('jug', e);
     const ult = () => e.reg.length - 1, C = V => V * FDC * 50;
     const val = c => +(Math.max(0, Math.round((c * (1 + .01 * azar()) / 50 / FDC) / .05)) * .05).toFixed(2);
-    function medir(i) { const h = HOR.slice(0, i + 1); if (i === 0) { const v = val(e.c0); return [v, v, v]; } return TEM.map(T => val(vitamina(T, e.c0, e.r, h, !e.uno)[i])); }
+    function medir(i) { if (i === 0) { const v = val(e.c0); return [v, v, v]; } return TEM.map(T => val(vitamina(T, e.c0, e.r, HT[T].slice(0, i + 1), !e.uno)[i])); }
     const toca = () => [1, 1, 2, 0, 1][e.pen.i];
-    const ferm = h => h >= 48;
+    const ferm = i => HT[25][i] >= 48;
     function dibujar() {
-      const i = e ? (e.pen ? e.pen.i : Math.max(0, ult())) : 0, h = HOR[i], r = e ? e.r : +$('#j-r').value, niv = r === 0 ? .99 : 1 / (1 + r);
-      const pard = [0, h / 72 * .12, h / 72 * .5];
-      let s = `<rect x="14" y="10" width="130" height="38" rx="6" fill="#16222A"/><text x="79" y="37" text-anchor="middle" class="svg-visor" style="font-size:22px">${h} h</text>` + heladera(16, 66, 120, 228) + '<rect x="160" y="112" width="120" height="182" rx="8" fill="#F3EDE0" stroke="#B8AB8B"/>' + '<rect x="304" y="66" width="122" height="228" rx="10" class="met"/><rect x="314" y="78" width="102" height="170" rx="5" fill="#E39A4B" stroke="#4A5A63"/>';
+      const i = e ? (e.pen ? e.pen.i : Math.max(0, ult())) : 0, h = TEM.map(T => HT[T][i]), r = e ? e.r : +$('#j-r').value, niv = r === 0 ? .99 : 1 / (1 + r);
+      const pard = [0, h[1] / 72 * .12, h[2] / 72 * .5];
+      let s = `<rect x="14" y="10" width="130" height="38" rx="6" fill="#16222A"/><text x="79" y="37" text-anchor="middle" class="svg-visor" style="font-size:19px">${i ? "medición " + i : "comienzo"}</text>` + heladera(16, 66, 120, 228) + '<rect x="160" y="112" width="120" height="182" rx="8" fill="#F3EDE0" stroke="#B8AB8B"/>' + '<rect x="304" y="66" width="122" height="228" rx="10" class="met"/><rect x="314" y="78" width="102" height="170" rx="5" fill="#E39A4B" stroke="#4A5A63"/>';
       s += '<rect x="26" y="126" width="100" height="160" rx="4" fill="#CFE0EA"/>';
-      TEM.forEach((T, k) => { const x = [76, 220, 365][k], y = [274, 282, 240][k]; const b = T === 25 && ferm(h) ? [0, 1, 2, 3, 4, 5].map(q => `<circle cx="${x - 12 + rnd(q) * 24}" cy="${y - 12 - rnd(q + 9) * 46}" r="${1.6 + rnd(q + 4) * 1.6}" fill="#fff"/>`).join('') : ''; s += tubo(x, y, 34, 128, niv, mezcla(NARA, '#8A5A24', pard[k]), b); });
-      s += [[76, '4 °C', 88], [220, '25 °C', 104], [365, '50 °C', 276]].map(([x, t, y]) => `<text class="svg-tb" style="font-size:16px" x="${x}" y="${y}" text-anchor="middle">${t}</text>`).join('');
-      $('#j-esc').innerHTML = `<svg viewBox="0 0 440 304" role="img" aria-label="Tubos de jugo a las ${h} horas: uno en la heladera a 4 °C, uno a 25 °C${ferm(h) ? ', con burbujas,' : ''} y uno en la estufa a 50 °C">${s}</svg>`;
+      TEM.forEach((T, k) => { const x = [76, 220, 365][k], y = [274, 282, 240][k]; const b = T === 25 && ferm(i) ? [0, 1, 2, 3, 4, 5].map(q => `<circle cx="${x - 12 + rnd(q) * 24}" cy="${y - 12 - rnd(q + 9) * 46}" r="${1.6 + rnd(q + 4) * 1.6}" fill="#fff"/>`).join('') : ''; s += tubo(x, y, 34, 128, niv, mezcla(NARA, '#8A5A24', pard[k]), b); });
+      s += [[76, `4 °C · ${h[0]} h`, 88], [220, `25 °C · ${h[1]} h`, 104], [365, `50 °C · ${h[2]} h`, 276]].map(([x, t, y]) => `<text class="svg-tb" style="font-size:16px" x="${x}" y="${y}" text-anchor="middle">${t}</text>`).join('');
+      $('#j-esc').innerHTML = `<svg viewBox="0 0 440 304" role="img" aria-label="Tubos de jugo: uno en la heladera a 4 °C, a las ${h[0]} horas; uno a 25 °C, a las ${h[1]} horas${ferm(i) ? ', con burbujas' : ''}; y uno en la estufa a 50 °C, a las ${h[2]} horas">${s}</svg>`;
     }
     function todo() {
       const f = !e ? 0 : e.pen ? 1 : 2, fin = e && !e.pen && ult() >= 4; ['j-r', 'j-uno', 'j-prep'].forEach(i => { $('#' + i).disabled = f !== 0; }); ['j-c', 'j-anotar'].forEach(i => { $('#' + i).disabled = f !== 1; });
-      $('#j-pasar').disabled = $('#j-auto').disabled = f !== 2 || fin; $('#j-pasar').textContent = f === 2 && !fin ? `Esperar hasta las ${HOR[ult() + 1]} h` : 'Esperar al próximo horario';
+      $('#j-pasar').disabled = $('#j-auto').disabled = f !== 2 || fin; $('#j-pasar').textContent = f === 2 && !fin ? `Esperar a la medición ${ult() + 1}` : 'Esperar a la próxima medición';
       $('#j-g1').classList.toggle('apagado', f !== 0); $('#j-g2').classList.toggle('apagado', f !== 1); $('#j-g3').classList.toggle('apagado', f !== 2 || fin);
-      if (f === 1) { const k = toca(), i = e.pen.i; $('#j-tit').innerHTML = `<table class="mini-t"><thead><tr><th>A las ${HOR[i]} h</th><th>DCPIP (mL)</th></tr></thead><tbody>${i ? TEM.map((T, q) => `<tr${q === k ? ' class="act"' : ''}><td>${T} °C</td><td>${num(e.pen.V[q], 2)}</td></tr>`).join('') : `<tr class="act"><td>Jugo inicial</td><td>${num(e.pen.V[0], 2)}</td></tr>`}</tbody></table><p class="ayuda">2,00 mL de jugo; <i>f</i> = 0,102 mg de vitamina C por mL de DCPIP.${i ? ' Calculá la fila marcada.' : ''}</p>`; $('#j-lab').textContent = `Vitamina C${i ? ' a ' + TEM[k] + ' °C' : ' inicial'} (mg/100 mL)`; } else $('#j-tit').innerHTML = '';
-      $('#j-bit').innerHTML = `<table><thead><tr><th>Tiempo</th>${TEM.map(T => `<th>${T} °C (mg/100 mL)</th>`).join('')}<th>Condiciones</th></tr></thead><tbody>${e && e.reg.length ? e.reg.map((r, i) => `<tr><td>${HOR[i]} h</td>${r.map(V => `<td><b>${num(C(V), 1)}</b>${V < 1 ? ` <span class="err">(${num(V, 2)} mL)</span>` : ''}</td>`).join('')}<td>${e.r === 1 ? 'mucho aire' : e.r ? 'poco aire' : 'sin aire'}${e.uno ? '' : '; mismo tubo'}</td></tr>`).join('') : '<tr><td colspan="5">Todavía no hay mediciones.</td></tr>'}</tbody></table>`;
+      if (f === 1) { const k = toca(), i = e.pen.i; $('#j-tit').innerHTML = `<table class="mini-t"><thead><tr><th>${i ? 'Medición ' + i : 'Al comienzo'}</th><th>DCPIP (mL)</th></tr></thead><tbody>${i ? TEM.map((T, q) => `<tr${q === k ? ' class="act"' : ''}><td>${T} °C, ${HT[T][i]} h</td><td>${num(e.pen.V[q], 2)}</td></tr>`).join('') : `<tr class="act"><td>Jugo inicial</td><td>${num(e.pen.V[0], 2)}</td></tr>`}</tbody></table><p class="ayuda">2,00 mL de jugo; <i>f</i> = 0,102 mg de vitamina C por mL de DCPIP.${i ? ' Calculá la fila marcada.' : ''}</p>`; $('#j-lab').textContent = `Vitamina C${i ? ' a ' + TEM[k] + ' °C' : ' inicial'} (mg/100 mL)`; } else $('#j-tit').innerHTML = '';
+      $('#j-bit').innerHTML = `<table><thead><tr><th>Medición</th>${TEM.map(T => `<th>${T} °C (mg/100 mL)</th>`).join('')}<th>Condiciones</th></tr></thead><tbody>${e && e.reg.length ? e.reg.map((r, i) => `<tr><td>${i || 'comienzo'}</td>${r.map((V, q) => `<td>${i ? HT[TEM[q]][i] + ' h: ' : ''}<b>${num(C(V), 1)}</b>${V < 1 ? ` <span class="err">(${num(V, 2)} mL)</span>` : ''}</td>`).join('')}<td>${e.r === 1 ? 'mucho aire' : e.r ? 'poco aire' : 'sin aire'}${e.uno ? '' : '; mismo tubo'}</td></tr>`).join('') : '<tr><td colspan="5">Todavía no hay mediciones.</td></tr>'}</tbody></table>`;
       dibujar();
     }
     function cierre() {
-      const s = e.r === 1 ? 'Mirá la columna de 50 °C: a las 72 h la bureta gastó dos o tres gotas. Ese punto casi no informa nada.' : e.r ? 'A 25 y 50 °C el oxígeno se fue terminando y la pérdida se frenó: la recta de ln(<i>C</i>/<i>C</i><sub>0</sub>) se va a curvar.' : e.uno ? 'Sin aire, la vitamina bajó un poco al principio y después casi se detuvo. No es un primer orden.' : 'Cada vez que se abrió el tubo entró oxígeno nuevo y la pérdida volvió a arrancar.';
+      const s = e.r === 1 ? 'Con horarios distintos, las tres temperaturas dieron una pérdida medible y ninguna gastó tan poco DCPIP como para arruinar la recta.' : e.r ? 'A 25 y 50 °C el oxígeno se fue terminando y la pérdida se frenó: la recta de ln(<i>C</i>/<i>C</i><sub>0</sub>) se va a curvar.' : e.uno ? 'Sin aire, la vitamina bajó un poco al principio y después casi se detuvo. No es un primer orden.' : 'Cada vez que se abrió el tubo entró oxígeno nuevo y la pérdida volvió a arrancar.';
       return s + ' Ya podés <a href="#cuadro-vitc">llevar los datos al registro</a>.';
     }
     $('#j-r').addEventListener('change', dibujar);
@@ -1597,13 +1609,13 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
     $('#j-anotar').addEventListener('click', () => {
       const x = leer($('#j-c').value), V = e.pen.V[e.pen.i ? toca() : 0], r = C(V); if (!isFinite(x)) return msg('Falta el valor de vitamina C.', true);
       const cer = z => Math.abs(x - z) <= Math.max(.06, z * .012); if (!cer(r)) { const P = [[V * FDC, 'Eso son los miligramos en 2 mL. Falta llevarlo a 100 mL.'], [V * FDC * 100, 'Falta dividir por los 2,00 mL de jugo.'], [V / FDC * 50, 'El factor multiplica al volumen, no lo divide.'], [V * 50, 'Falta multiplicar por el factor del DCPIP.'], [r / 10, 'Hay un corrimiento de la coma: 100 mL son 50 veces 2 mL.']].find(p => cer(p[0])); return msg(P ? P[1] : 'No coincide con la valoración: mg = <i>V</i> · <i>f</i> en 2,00 mL de jugo.', true); }
-      e.reg.push(e.pen.V); e.pen = null; $('#j-c').value = ''; guardar(); todo(); const i = ult(), h = HOR[i];
-      msg(i >= 4 ? cierre() : i === 0 ? 'Anotado. Los tubos van a la heladera, al ambiente y a la estufa.' : h === 6 ? 'Anotado. A 4 °C el cambio es tan chico que se confunde con el error de la bureta.' : ferm(h) ? 'Anotado. En el tubo de 25 °C hay burbujas: el jugo empezó a fermentar. Hay que aflojar la tapa con cuidado.' : 'Anotado. Los tubos siguen guardados.');
+      e.reg.push(e.pen.V); e.pen = null; $('#j-c').value = ''; guardar(); todo(); const i = ult();
+      msg(i >= 4 ? cierre() : i === 0 ? 'Anotado. Los tubos van a la heladera, al ambiente y a la estufa.' : i === 1 ? 'Anotado. A 4 °C, después de un día, el cambio todavía es chico.' : ferm(i) ? 'Anotado. En el tubo de 25 °C hay burbujas: el jugo empezó a fermentar. Hay que aflojar la tapa con cuidado.' : 'Anotado. Los tubos siguen guardados.');
     });
-    $('#j-pasar').addEventListener('click', () => { const i = ult() + 1; e.pen = { i, V: medir(i) }; guardar(); todo(); msg(`Son las ${HOR[i]} h. Se valoró el jugo de las tres temperaturas.`); });
+    $('#j-pasar').addEventListener('click', () => { const i = ult() + 1; e.pen = { i, V: medir(i) }; guardar(); todo(); msg(`Medición ${i}: 4 °C a las ${HT[4][i]} h, 25 °C a las ${HT[25][i]} h y 50 °C a las ${HT[50][i]} h. Se valoró el jugo de las tres temperaturas.`); });
     $('#j-auto').addEventListener('click', () => { while (ult() < 4) e.reg.push(medir(ult() + 1)); guardar(); todo(); msg(cierre()); });
     LD.confirmar($('#j-borrar'), () => { e = null; guardar(); $('#j-c').value = ''; todo(); inicio(); });
-    const inicio = () => msg('Elegí cuánto aire dejar en los tubos. El manual no lo indica: probá más de una opción.');
+    const inicio = () => msg('Elegí cuánto aire dejar en los tubos. El paso 3 pide la mitad: probá también las otras opciones.');
     todo(); if (e) msg(e.pen ? 'Falta calcular la fila marcada.' : ult() >= 4 ? cierre() : 'Los tubos siguen guardados.'); else inicio();
   })();
 
@@ -1611,12 +1623,12 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
   (function aire() {
     let T = 25;
     function pinta() {
-      const p = +$('#a-p').value / 100, r = p / (1 - p), ts = Array.from({ length: 73 }, (_, i) => i), c = vitamina(T, 50, r, ts), k = KA[T], y0 = Math.min(-.5, Math.floor(-k * 72 * 1.05 * 2) / 2), q = HOR.map(h => c[h]), f = recta(HOR, q.map(v => Math.log(v / 50)));
+      const p = +$('#a-p').value / 100, r = p / (1 - p), tm = HT[T][4], ts = Array.from({ length: tm + 1 }, (_, i) => i), c = vitamina(T, 50, r, ts), k = KA[T], y0 = Math.min(-.5, Math.floor(-k * tm * 1.05 * 2) / 2), q = HT[T].map(h => c[h]), f = recta(HT[T], q.map(v => Math.log(v / 50)));
       $('#a-p-v').textContent = num(p * 100, 0) + ' %'; const col = T === 4 ? AZUL : T === 25 ? VERDE : ROJO;
-      $('#a-graf').innerHTML = graf({ W: 480, H: 380, x: [0, 72, 12, 0], y: [y0, 0, y0 < -2 ? 1 : y0 < -1 ? .5 : .1, 1], tx: 'tiempo (h)', ty: 'ln(C/C₀)', alt: `ln(C/C0) a ${T} °C con ${num(p * 100, 0)} % de aire: a las 72 h quedan ${num(c[72], 1)} mg por 100 mL`,
-        curvas: (X, Y) => curva(t => -k * t, 0, 72, X, Y, `stroke="${GRIS}" stroke-width="2.4" stroke-dasharray="8 6"`) + `<path d="${c.map((v, t) => (t ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(Math.log(v / 50)).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="3.4"/>`,
-        puntos: (X, Y) => HOR.map((h, i) => marca(0, X(h), Y(Math.log(q[i] / 50)), col)).join('') + ley(X(1.5), Y(y0) - 34, GRIS, '- - con todo el oxígeno que haga falta') + ley(X(1.5), Y(y0) - 11, col, '— con el aire elegido') });
-      lecturas('#a-ro', [[num(O2(r), 0) + ' mg', 'de vitamina C por 100 mL puede destruir el oxígeno del tubo'], [num(c[72], 1), 'mg/100 mL a las 72 h (al empezar, 50)'], [num(-f.b, 4) + ' h⁻¹', 'k aparente; la real es ' + num(k, 4)], [num(f.r2, 3), 'R² de la recta']]);
+      $('#a-graf').innerHTML = graf({ W: 480, H: 380, x: [0, tm, tm / 6, 0], y: [y0, 0, y0 < -2 ? 1 : y0 < -1 ? .5 : .1, 1], tx: 'tiempo (h)', ty: 'ln(C/C₀)', alt: `ln(C/C0) a ${T} °C con ${num(p * 100, 0)} % de aire: a las ${tm} h quedan ${num(c[tm], 1)} mg por 100 mL`,
+        curvas: (X, Y) => curva(t => -k * t, 0, tm, X, Y, `stroke="${GRIS}" stroke-width="2.4" stroke-dasharray="8 6"`) + `<path d="${c.map((v, t) => (t ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(Math.log(v / 50)).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="3.4"/>`,
+        puntos: (X, Y) => HT[T].map((h, i) => marca(0, X(h), Y(Math.log(q[i] / 50)), col)).join('') + ley(X(tm / 48), Y(y0) - 34, GRIS, '- - con todo el oxígeno que haga falta') + ley(X(tm / 48), Y(y0) - 11, col, '— con el aire elegido') });
+      lecturas('#a-ro', [[num(O2(r), 0) + ' mg', 'de vitamina C por 100 mL puede destruir el oxígeno del tubo'], [num(c[tm], 1), `mg/100 mL a las ${tm} h (al empezar, 50)`], [num(-f.b, 4) + ' h⁻¹', 'k aparente; la real es ' + num(k, 4)], [num(f.r2, 3), 'R² de la recta']]);
       const falta = 1 + f.b / k; $('#a-msg').innerHTML = falta < .08 ? 'Hay oxígeno de sobra: los puntos caen sobre la recta y la pendiente da la <i>k</i> correcta.' : falta < .3 ? `El oxígeno empieza a faltar: la <i>k</i> queda un ${num(100 * falta, 0)} % por debajo.` : `El oxígeno se terminó antes que la vitamina. La curva se aplana y la <i>k</i> aparente queda un ${num(100 * falta, 0)} % por debajo: parecería un jugo mucho más estable.`;
     }
     seg('#a-T', v => { T = +v; pinta(); }); $('#a-p').addEventListener('input', pinta); pinta();
@@ -1645,34 +1657,34 @@ table.reg.cua td input.mal{border-color:var(--heat);background:var(--heat-soft)}
   const cab = p => `<thead><tr><th>${p}</th>${DIAS.map(d => `<th>Día ${d}</th>`).join('')}</tr></thead>`;
   $('#t571').innerHTML = cab('Aceite') + `<tbody>${FN.map((n, i) => `<tr><th scope="row">${n}</th>${DIAS.map((d, j) => `<td>${inp(`p${i}${j}`, `${n}, día ${d}`)}</td>`).join('')}</tr>`).join('')}</tbody>`;
   $('#tolor').innerHTML = cab('Aceite') + `<tbody>${FN.map((n, i) => `<tr><th scope="row">${n}</th>${DIAS.map((d, j) => `<td>${inp(`o${i}${j}`, `Olor de ${n}, día ${d}`, true)}</td>`).join('')}</tr>`).join('')}</tbody>`;
-  $('#tvit').innerHTML = `<thead><tr><th>Temperatura</th><th>0 h</th>${HOR.slice(1).map((h, j) => `<th><input id="h${j + 1}" data-guardar inputmode="decimal" autocomplete="off" value="${h}" aria-label="Horario de la medición ${j + 2}, en horas"> h</th>`).join('')}</tr></thead><tbody>${TEM.map((T, i) => `<tr><th scope="row">${T} °C</th>${i ? '' : `<td rowspan="3">${inp('c0', 'Vitamina C inicial')}</td>`}${HOR.slice(1).map((h, j) => `<td>${inp(`c${i}${j + 1}`, `Vitamina C a ${T} °C, medición ${j + 2}`)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#tvit').innerHTML = `<thead><tr><th>Temperatura</th><th>0 h</th>${[1, 2, 3, 4].map(j => `<th>Medición ${j}</th>`).join('')}</tr></thead><tbody>${TEM.map((T, i) => `<tr><th scope="row">${T} °C</th>${i ? '' : `<td rowspan="3">${inp('c0', 'Vitamina C inicial')}</td>`}${HT[T].slice(1).map((h, j) => `<td><label class="hora">a las <input id="h${i}${j + 1}" data-guardar inputmode="decimal" autocomplete="off" value="${h}" aria-label="Horario de la medición ${j + 1} a ${T} °C, en horas"> h</label>${inp(`c${i}${j + 1}`, `Vitamina C a ${T} °C, medición ${j + 1}`)}</td>`).join('')}</tr>`).join('')}</tbody>`;
   $('#tk').innerHTML = `<thead><tr><th>Magnitud</th>${TEM.map(T => `<th>${T} °C</th>`).join('')}</tr></thead><tbody><tr><th scope="row"><i>k</i> (h<sup>−1</sup>)</th>${TEM.map((T, i) => `<td>${inp('k' + i, 'k a ' + T + ' °C')}</td>`).join('')}</tr><tr><th scope="row"><i>t</i><sub>1/2</sub> (h)</th>${TEM.map((T, i) => `<td>${inp('t' + i, 'Vida media a ' + T + ' °C')}</td>`).join('')}</tr><tr><th scope="row"><i>Q</i><sub>10</sub></th><td colspan="3">entre 4 y 25 °C: <span class="q-i">${inp('q0', 'Q10 entre 4 y 25 °C')}</span> entre 25 y 50 °C: <span class="q-i">${inp('q1', 'Q10 entre 25 y 50 °C')}</span></td></tr></tbody>`;
   ['#t571', '#tolor', '#tvit', '#tk'].forEach(s => LD.vincular($(s)));
   const val = id => { const t = $('#' + id).value; return String(t).trim() ? leer(t) : NaN; };
   const pon = (id, v) => { $('#' + id).value = v; LD.poner('campo:' + id, v); };
   const serieP = i => DIAS.map((d, j) => [d, val(`p${i}${j}`)]).filter(q => isFinite(q[1]) && q[1] >= 0);
   /** Puntos de vitamina C a la temperatura i: [t, C, incluido]. */
-  const serieC = i => { const c0 = val('c0'); if (!(c0 > 0)) return []; const ex = $('#k-excl').checked; return [[0, c0, true]].concat([1, 2, 3, 4].map(j => [val('h' + j), val(`c${i}${j}`)]).filter(q => q[0] > 0 && q[1] > 0).map(q => [q[0], q[1], !(ex && q[1] < 5)])); };
+  const serieC = i => { const c0 = val('c0'); if (!(c0 > 0)) return []; const ex = $('#k-excl').checked; return [[0, c0, true]].concat([1, 2, 3, 4].map(j => [val(`h${i}${j}`), val(`c${i}${j}`)]).filter(q => q[0] > 0 && q[1] > 0).map(q => [q[0], q[1], !(ex && q[1] < 5)])); };
   const ajuste = i => { const s = serieC(i).filter(q => q[2]), t = s.map(q => q[0]); if (new Set(t).size < 2) return null; const c0 = val('c0'), f = recta(t, s.map(q => Math.log(q[1] / c0))), z = recta(t, s.map(q => q[1])); return { k: -f.b, u: f.sb, r2: f.r2, a: f.a, r0: z.r2, n: s.length }; };
 
   $('#c-traer').addEventListener('click', () => {
     const s = LD.obtener('sch', null), j = LD.obtener('jug', null), m = avisar('#c-msg'), hs = s && s.reg.length, hj = j && j.reg.length;
     if (!hs && !hj) return m('No hay mediciones virtuales. Empezá por <a href="#sim-schaal">la estufa</a> o por <a href="#sim-jugo">los tubos de jugo</a>.', true);
     if (hs) DIAS.forEach((_, q) => FN.forEach((_, i) => { const r = s.reg[q]; pon(`p${i}${q}`, r ? num(r.p[i], 1) : ''); pon(`o${i}${q}`, r ? olor(r.p[i]) : ''); }));
-    if (hj) { pon('c0', num(j.reg[0][0] * FDC * 50, 1)); HOR.slice(1).forEach((h, q) => { pon('h' + (q + 1), String(h)); TEM.forEach((_, i) => { const r = j.reg[q + 1]; pon(`c${i}${q + 1}`, r ? num(r[i] * FDC * 50, 1) : ''); }); }); }
+    if (hj) { pon('c0', num(j.reg[0][0] * FDC * 50, 1)); [1, 2, 3, 4].forEach((_, q) => { TEM.forEach((T, i) => { pon(`h${i}${q + 1}`, String(HT[T][q + 1])); const r = j.reg[q + 1]; pon(`c${i}${q + 1}`, r ? num(r[i] * FDC * 50, 1) : ''); }); }); }
     const f = []; if (!hs) f.push('la prueba de Schaal'); else if (s.reg.length < 5) f.push('los días que quedan en la estufa'); if (!hj) f.push('los tubos de jugo'); else if (j.reg.length < 5) f.push('los horarios que quedan del jugo');
     recalcular(); m('Se copiaron los datos virtuales. Son simulados: aclaralo en el informe.' + (f.length ? ' Falta: ' + f.join(' y ') + '.' : ' Ahora calculá <a href="#tus-k"><i>k</i>, <i>t</i><sub>1/2</sub> y <i>Q</i><sub>10</sub></a>.'), f.length > 0);
   });
   $('#c-ver').addEventListener('click', () => {
-    const a = []; let n = 0; $$('#t571 input,#tvit input').forEach(x => { x.classList.remove('mal'); if (x.closest('tbody') && x.value.trim()) { n++; if (!(leer(x.value) >= 0)) { x.classList.add('mal'); a.push(`${x.getAttribute('aria-label')}: no es un número válido.`); } } });
+    const a = []; let n = 0; $$('#t571 input,#tvit input').forEach(x => { x.classList.remove('mal'); if (!x.closest('.hora') && x.value.trim()) { n++; if (!(leer(x.value) >= 0)) { x.classList.add('mal'); a.push(`${x.getAttribute('aria-label')}: no es un número válido.`); } } });
     FN.forEach((f, i) => { const s = serieP(i); s.forEach((q, j) => { if (j && q[1] < s[j - 1][1] * .9 - .3) a.push(`${f}: el índice baja entre el día ${s[j - 1][0]} y el ${q[0]}. Puede ser un error de la titulación o que los peróxidos ya se descomponen: repetila.`); }); if (s.length > 1 && s[0][0] === 0 && s[0][1] > 10) a.push(`${f}: empezó con más de 10 meq/kg. Conviene partir de una botella nueva.`); });
-    const c0 = val('c0'), hs = [1, 2, 3, 4].map(j => val('h' + j)); if (hs.some((h, j) => !(h > 0) || (j && h <= hs[j - 1]))) a.push('Los horarios tienen que ser positivos y crecientes.');
+    const c0 = val('c0'); TEM.forEach((T, i) => { const hs = [1, 2, 3, 4].map(j => val(`h${i}${j}`)); if (hs.some((h, j) => !(h > 0) || (j && h <= hs[j - 1]))) a.push(`${T} °C: los horarios tienen que ser positivos y crecientes.`); });
     TEM.forEach((T, i) => { const s = serieC(i); if (s.some(q => q[1] > c0 * 1.03)) a.push(`${T} °C: hay un valor mayor que el inicial. La vitamina C no aumenta: revisá esa valoración.`); const b = s.filter(q => q[1] < 5); if (b.length) a.push(`${T} °C: ${b.length === 1 ? 'hay un valor' : 'hay ' + b.length + ' valores'} por debajo de 5 mg/100 mL, que son menos de 1 mL de DCPIP. En el logaritmo pesan mucho y son los menos seguros.`); });
     if (!(c0 > 0) && [0, 1, 2].some(i => [1, 2, 3, 4].some(j => val(`c${i}${j}`) > 0))) a.push('Falta la vitamina C inicial: sin ella no se puede calcular <i>C</i>/<i>C</i><sub>0</sub>.');
     avisar('#c-msg')(!n ? 'Los cuadros están vacíos.' : a.length ? a.join('<br>') : 'No se ven valores raros.', a.length > 0 || !n);
   });
   $('#c-csv').addEventListener('click', () => {
-    const g = i => $('#' + i).value, f = [['Aceite'].concat(DIAS.map(d => 'Día ' + d + ' (meq/kg)'), DIAS.map(d => 'Olor día ' + d))]; FN.forEach((n, i) => f.push([n].concat(DIAS.map((_, j) => g(`p${i}${j}`)), DIAS.map((_, j) => g(`o${i}${j}`))))); f.push([]); f.push(['Vitamina C (mg/100 mL)', '0 h'].concat([1, 2, 3, 4].map(j => g('h' + j) + ' h'))); TEM.forEach((T, i) => f.push([T + ' °C', g('c0')].concat([1, 2, 3, 4].map(j => g(`c${i}${j}`)))));
+    const g = i => $('#' + i).value, f = [['Aceite'].concat(DIAS.map(d => 'Día ' + d + ' (meq/kg)'), DIAS.map(d => 'Olor día ' + d))]; FN.forEach((n, i) => f.push([n].concat(DIAS.map((_, j) => g(`p${i}${j}`)), DIAS.map((_, j) => g(`o${i}${j}`))))); f.push([]); f.push(['Temperatura', 'Tiempo (h)', 'Vitamina C (mg/100 mL)']); TEM.forEach((T, i) => { f.push([T + ' °C', '0', g('c0')]); [1, 2, 3, 4].forEach(j => f.push([T + ' °C', g(`h${i}${j}`), g(`c${i}${j}`)])); });
     LD.descargar('QAl-028-datos.csv', '\ufeff' + f.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
   });
 

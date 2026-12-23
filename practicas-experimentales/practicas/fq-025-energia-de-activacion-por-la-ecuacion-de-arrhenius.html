@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -473,7 +481,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -511,7 +519,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <p>donde <i>A</i> es el <b>factor de frecuencia</b>. Un gráfico de ln <i>k</i> en función de 1/<i>T</i> es una recta de pendiente −<i>E</i><sub>a</sub>/<i>R</i>.</p>
   <p>Si en todas las temperaturas se usa la misma mezcla del reloj de yodo (FQ-CIN-003), las concentraciones iniciales son las mismas y la constante de velocidad es proporcional a 1/<i>t</i>. Por eso basta graficar ln(1/<i>t</i>) en función de 1/<i>T</i>: la pendiente es la misma.</p>
   <p>Con la ecuación de Arrhenius se puede justificar la regla práctica según la cual la velocidad se duplica, aproximadamente, cada 10 °C: esa regla corresponde a energías de activación de unos 50 kJ mol<sup>−1</sup> cerca de la temperatura ambiente.</p>
-  <div class="nota extra"><p><b>Los códigos del manual.</b> FQ-CIN-003 es el capítulo 24, <i>Ley de velocidad de la reacción reloj de yodo</i>: en esta colección digital es la práctica <b>FQ-024</b>. La que estás leyendo es FQ-CIN-004.</p></div>
+  <div class="nota extra"><p><b>Prácticas relacionadas.</b> FQ-CIN-003 es el capítulo 24, <i>Ley de velocidad de la reacción reloj de yodo</i>: en esta colección digital es la práctica <b>FQ-024</b>. La que estás leyendo es FQ-CIN-004.</p></div>
   <div class="nota extra"><p><b>Cómo funciona el reloj (resumen de 24.1).</b> El persulfato oxida lentamente al yoduro a yodo: S<sub>2</sub>O<sub>8</sub><sup>2−</sup> + 2 I<sup>−</sup> → 2 SO<sub>4</sub><sup>2−</sup> + I<sub>2</sub>. El tiosulfato reduce ese yodo apenas se forma. Cuando el tiosulfato se agota, el yodo se acumula y da color azul con el almidón. En la mezcla 1, hasta ese instante se consume siempre la misma cantidad de persulfato, a cualquier temperatura: lo único que cambia es cuánto tarda.</p></div>
 
   <div class="bloque-extra" id="colisiones">
@@ -527,7 +535,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       </div>
     </div>
     <div class="readouts chico" id="co-ro" style="margin-top:12px"></div>
-    <p class="note" style="margin-top:10px">Cada recta es la fracción e<sup>−<i>E</i>/<i>RT</i></sup> de colisiones con energía mayor que <i>E</i>. El eje vertical es logarítmico: cada división es cien veces menor que la anterior. La disminución de 15 kJ mol<sup>−1</sup> del catalizador es un valor de ejemplo, no un dato del manual, y se supone que <i>A</i> no cambia.</p>
+    <p class="note" style="margin-top:10px">Cada recta es la fracción e<sup>−<i>E</i>/<i>RT</i></sup> de colisiones con energía mayor que <i>E</i>. El eje vertical es logarítmico: cada división es cien veces menor que la anterior. La disminución de 15 kJ mol<sup>−1</sup> del catalizador es un valor de ejemplo, no un dato de la práctica, y se supone que <i>A</i> no cambia.</p>
   </div>
 </section>
 
@@ -545,7 +553,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="25.3, 25.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 25</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Los de FQ-CIN-003, más tubos de ensayo grandes, baños de agua (hielo y agua, ambiente, y agua templada a unos 30, 40 y 45 °C) y termómetro.</p>
+  <p><b>Materiales.</b> Los de FQ-CIN-003, más tubos de ensayo grandes (25 × 150 mm), gradilla y pinza, baños de agua (agua enfriada con hielo a unos 10 °C, ambiente, y agua templada a unos 30, 40 y 45 °C) y termómetro.</p>
   <p><b>Reactivos.</b> Los de FQ-CIN-003.</p>
   <div class="nota extra"><p><b>La lista de FQ-CIN-003 (24.3).</b> <i>Materiales:</i> erlenmeyers de 100 mL, buretas o pipetas graduadas (una por solución), vasos pequeños, cronómetro y termómetro. <i>Reactivos:</i> yoduro de potasio 0,20 M, peroxodisulfato de potasio 0,10 M (recién preparado), tiosulfato de sodio 0,010 M, almidón al 1 %, cloruro de potasio 0,20 M y sulfato de potasio 0,10 M (para mantener constante la fuerza iónica).</p>
   <p>La mezcla 1 no lleva cloruro de potasio ni sulfato de potasio, así que para esta práctica esas dos soluciones no hacen falta. Los erlenmeyers se reemplazan por los tubos grandes.</p></div>
@@ -553,9 +561,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales que se usan en esta práctica.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>El persulfato de potasio 0,10 M puede cristalizar en el baño de hielo.</b> Una solución 0,10 M tiene 2,7 g cada 100 mL. La solubilidad de tabla es de 4,49 g/100 mL a 20 °C, pero de solo 1,75 g/100 mL a 0 °C (0,065 M). Interpolando entre esos dos valores, el límite se cruza cerca de los 9 °C: a unos 5 °C pueden aparecer cristales en el tubo B, la concentración baja y el reloj tarda de más. Hay dos salidas: tomar como extremo frío unos 10 °C, que es justamente la temperatura del ejemplo de 25.7, o usar persulfato de sodio, mucho más soluble. El <a href="#sim-reloj">simulador</a> permite comparar los dos reactivos.</p></div>
+  <div class="nota extra"><p><b>Por qué no bajar de 10 °C.</b> Una solución 0,10 M tiene 2,7 g cada 100 mL. La solubilidad de tabla es de 4,49 g/100 mL a 20 °C, pero de solo 1,75 g/100 mL a 0 °C (0,065 M). Interpolando, el límite se cruza cerca de los 9 °C. Para llegar a menos temperatura se puede usar persulfato de sodio, mucho más soluble. El <a href="#sim-reloj">simulador</a> permite comparar los dos reactivos y ver qué pasa en el baño de hielo.</p></div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 25.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 25.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Yoduro de potasio (KI)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS08"></span>Sin pictograma o GHS08 según proveedor</dd>
@@ -581,18 +589,16 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 25</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-25-1">
     <div class="fig251" id="fig251"></div>
-    <figcaption><b>Figura 25.1:</b> Reacción reloj a distintas temperaturas y gráfico de Arrhenius.</figcaption>
+    <figcaption><b>Figura 25.1:</b> Reacción reloj a distintas temperaturas y gráfico de Arrhenius. El gráfico es de ln(1/<i>t</i>), con <i>t</i> en segundos, calculado con el ejemplo de 24.7 y 50 kJ mol<sup>−1</sup>.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>¿ln <i>k</i> o ln(1/<i>t</i>)?</b> El eje de la figura dice ln <i>k</i>, pero en esta práctica se grafica ln(1/<i>t</i>) (25.1 y 25.8), y los valores no son iguales. A 24 °C la figura da −4,6. Si fuera ln <i>k</i>, <i>k</i> sería 0,010 M<sup>−1</sup> s<sup>−1</sup>, más del triple de la que calcula 24.7 (3,0 × 10<sup>−3</sup>). Si fuera ln(1/<i>t</i>), el reloj tardaría unos 100 s, el doble de lo que dan los ejemplos de 24.7 y 25.7. La pendiente sí es coherente: corresponde a unos 51 kJ mol<sup>−1</sup>. No esperes que tus puntos caigan a la misma altura, solo con la misma inclinación.</p>
-  </div>
+  <div class="nota extra"><p><b>Por qué da la misma pendiente.</b> ln(1/<i>t</i>) y ln <i>k</i> difieren en una constante, porque la mezcla es siempre la misma. La recta se corre, pero no cambia su inclinación. Es normal que tus puntos queden más arriba o más abajo que los de la figura.</p></div>
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Preparar en un tubo la solución A de la mezcla 1 de FQ-CIN-003 (KI, tiosulfato y almidón) y en otro tubo la solución B (persulfato), reduciendo todos los volúmenes a la mitad.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar ambos tubos en el baño a la temperatura elegida durante 5 minutos, para que alcancen su temperatura. Registrarla.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar ambos tubos en el baño a la temperatura elegida durante 5 minutos, para que alcancen su temperatura. Registrarla con el termómetro limpio dentro del tubo A, justo antes de volcar B. Si todavía cambia, esperar más.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Volcar B sobre A sin sacar los tubos del baño, poner en marcha el cronómetro, agitar y registrar el tiempo hasta la aparición del color azul.<br><a class="ir no-print" href="#sim-reloj">Hacerlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir a las otras temperaturas.<br><a class="ir no-print" href="#datos">Ir al cuadro 25.1 →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir a las otras temperaturas. No bajar de 10 °C: el persulfato de potasio puede cristalizar en el tubo B.<br><a class="ir no-print" href="#datos">Ir al cuadro 25.1 →</a></div></li>
   </ol>
 
   <div class="bloque-extra">
@@ -609,21 +615,21 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       </div>
     </div>
   </div>
-  <div class="nota extra obs"><p><b>Qué tamaño de tubo.</b> El tubo A recibe 13,5 mL, y al volcar B queda con 23,5 mL, que además hay que agitar. Un tubo de 18 × 150 mm queda lleno hasta pocos centímetros del borde y cuesta agitarlo sin derramar; en uno de 25 × 150 mm sobra más de la mitad. Conviene indicar la medida en la lista de materiales.</p></div>
-  <div class="nota extra obs"><p><b>Dónde medir la temperatura.</b> El paso 2 pide registrar la temperatura del baño, y 25.7 advierte que la mezcla puede tener otra. Se evita apoyando el termómetro, limpio, dentro del tubo A: se registra ese valor justo antes de volcar B. Si el tubo A todavía no llegó a la temperatura del baño, se espera más de 5 minutos.</p></div>
-  <div class="nota extra obs"><p><b>El baño de hielo.</b> La figura lo rotula “≈ 5 °C”. Un baño con bastante hielo y bien agitado queda más cerca de 0 °C. El valor que vale es el que marca el termómetro, no el del rótulo.</p></div>
+  
+  
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="25.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 25</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">Ver FQ-CIN-003. El agua templada a 45 °C no produce quemaduras, pero conviene manipular los tubos con pinza.</p>
-  <div class="nota extra"><p><b>Lo que dice FQ-CIN-003 (24.5).</b> El persulfato de potasio es oxidante y sensibilizante respiratorio y cutáneo: pesarlo sin generar polvo, con guantes. Usar anteojos de seguridad. <b>Residuos:</b> las mezclas contienen yodo y sulfatos en baja concentración; decolorar con unas gotas de tiosulfato y descartar con abundante agua.</p></div>
+  <p class="lead">Ver FQ-CIN-003. El agua templada a 45 °C no produce quemaduras, pero conviene manipular los tubos con pinza. Residuos: juntar las mezclas, agregar 0,5 g de tiosulfato de sodio pentahidratado por cada tubo, dejar tapado hasta el día siguiente y descartar con abundante agua solo si sigue incoloro.</p>
+  <div class="nota extra"><p><b>Lo que dice FQ-CIN-003 (24.5).</b> El persulfato de potasio es oxidante y sensibilizante respiratorio y cutáneo: pesarlo sin generar polvo, con guantes. Usar anteojos de seguridad.</p></div>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de 25.5 y 24.5.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Unas gotas de tiosulfato no alcanzan.</b> Cuando aparece el azul se consumió poco más del 1 % del persulfato. El resto sigue formando yodo, así que con unas gotas la mezcla se decolora y al rato vuelve a ponerse azul. Cada tubo tiene 1,0 mmol de persulfato y necesita unos 2 mmol de tiosulfato: cerca de 0,5 g del pentahidrato sólido. Conviene juntar las mezclas, agregar el sólido, dejarlas hasta el día siguiente y descartarlas solo si siguen incoloras. Es un cálculo estequiométrico; el detalle está en <b>FQ-024</b>.</p></div>
+  <div class="nota extra"><p><b>Por qué no alcanzan unas gotas.</b> Cuando aparece el azul se consumió poco más del 1 % del persulfato. El resto sigue formando yodo, así que con unas gotas la mezcla se decolora y al rato vuelve a ponerse azul. Cada tubo tiene 1,0 mmol de persulfato y necesita unos 2 mmol de tiosulfato: cerca de 0,5 g del pentahidrato sólido. Es un cálculo estequiométrico; el detalle está en <b>FQ-024</b>.</p></div>
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
@@ -642,7 +648,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <div class="tabla-wrap"><table class="reg" id="cuadro-25-1">
       <thead><tr><th><i>t</i> (°C)</th><th><i>T</i> (K)</th><th>1/<i>T</i> (K<sup>−1</sup>)</th><th>Tiempo (s)</th><th>1/tiempo (s<sup>−1</sup>)</th><th>ln(1/tiempo)</th></tr></thead>
       <tbody id="c251"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 25.1:</b> Tiempo de reacción a distintas temperaturas.</p>
+    <p class="cuadro-cap"><b>Cuadro 25.1:</b> Tiempo de reacción a distintas temperaturas. Usar una fila para cada medición, aunque la temperatura se repita.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c-traer">Traer lo medido en el laboratorio virtual</button>
@@ -654,7 +660,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   </div>
   <div class="note no-print" id="c-msg" aria-live="polite" style="margin-top:10px">Se miden dos columnas, <i>t</i> y el tiempo. Las otras cuatro se calculan. 1/<i>T</i> se puede escribir como 0,003354 o 3,354e-3.</div>
   <div class="nota extra"><p><b>Dos letras parecidas.</b> En este cuadro, <i>t</i> es la temperatura en °C y <i>T</i> la temperatura en K. En 25.1 y en las ecuaciones, <i>t</i> es el tiempo del reloj. Para evitar la confusión, el cuadro escribe “tiempo” con todas las letras.</p></div>
-  <div class="nota extra obs"><p><b>Lugar para las repeticiones.</b> En 25.7 se aconseja repetir cada medición, pero el cuadro no tiene lugar previsto. Usá una fila para cada medición, aunque la temperatura se repita: el ajuste las toma a todas.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones" data-orden="2" style="margin-top:16px">
     <label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Aspecto de los tubos A y B antes de mezclar (¿cristales en el frío?), cómo apareció el azul, si cambió la temperatura del baño, mediciones descartadas y por qué…"></textarea>
@@ -670,7 +676,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <p>El valor de bibliografía para esta reacción es de unos 50 kJ mol<sup>−1</sup>.</p>
   <p><b>Fuentes de error:</b> temperatura de la mezcla distinta de la del baño (sobre todo en los extremos), enfriamiento o calentamiento durante la reacción, y tiempos muy cortos a temperaturas altas (error relativo grande). Para mejorar el resultado, conviene usar un intervalo amplio de temperaturas y repetir cada medición.</p>
 
-  <div class="nota extra obs"><p><b>Los tiempos reales pueden ser más cortos.</b> Al armar FQ-024 se encontró un trabajo publicado con las mismas soluciones y concentraciones parecidas, en el que la reacción es casi el doble de rápida que en los ejemplos del manual. Si fuera así, a 45 °C el azul aparecería en menos de 10 s, demasiado poco para cronometrar bien. Es una sola fuente: conviene probar la mezcla a la temperatura más alta antes de la clase y, si hace falta, bajar ese extremo a 35 o 40 °C.</p></div>
+  <div class="nota extra"><p><b>Los tiempos reales pueden ser más cortos.</b> Hay un trabajo publicado con las mismas soluciones y concentraciones parecidas en el que la reacción es casi el doble de rápida que en los ejemplos. Si fuera así, a 45 °C el azul aparecería en menos de 10 s, demasiado poco para cronometrar bien. Conviene probar la mezcla a la temperatura más alta antes de la clase y, si hace falta, bajar ese extremo a 35 o 40 °C.</p></div>
 
   <div class="bloque-extra" id="calc">
     <span class="tag">Complementario</span>
@@ -785,7 +791,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 25, pp. 99–102; capítulo 24, pp. 95–98, para la mezcla 1; y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -793,7 +799,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -883,7 +889,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1326,8 +1332,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* =========================================================
    FQ-025 · Energía de activación por la ecuación de Arrhenius
    (Tomo II, capítulo 25) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1411,15 +1417,15 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   /* ---------- Figura 25.1 ---------- */
   (function figura() {
     const bano = (T, h, rot, i) => `<div><svg viewBox="0 0 120 150" aria-hidden="true">${vaso(8, 48, 104, 94, 74)}${tubo(38, 22, { r: 10, L: 100, mL: 9, esc: 4.6, id: 'fa' + i, rot: 'A' })}${tubo(68, 22, { r: 10, L: 100, mL: 9, esc: 4.6, id: 'fb' + i, rot: 'B' })}${h ? hielo(24, 128, 19, 12) + hielo(50, 130, 18, -14) + hielo(76, 128, 19, 20) + hielo(98, 126, 17, -8) : ''}${termo(98, 112, 106, T)}${bordeVaso(8, 48, 104, 94)}</svg><span class="f-rot">${rot}</span></div>`;
-    // Puntos leídos del gráfico original: [1/T, ln k]
-    const P = [[.0031463, -3.29], [.0032067, -3.64], [.0033094, -4.24], [.0033678, -4.62], [.0035993, -6.06]];
-    const g = ejes({ W: 620, H: 330, l: 64, x0: .0031, x1: .0037, y0: -6.5, y1: -3, px: .0001, py: .5, dx: 4, dy: 1, r: 26, tx: '1/T (K⁻¹)', ty: 'ln k' });
+    // Puntos calculados: [1/T, ln(1/t)]
+    const P = [45, 40, 30, 25, 10].map(q => [1 / (q + K0), Math.log(kT(q + K0) / CTE)]);
+    const g = ejes({ W: 620, H: 330, l: 64, x0: .0031, x1: .0037, y0: -5.5, y1: -2, px: .0001, py: .5, dx: 4, dy: 1, r: 26, tx: '1/T (K⁻¹)', ty: 'ln(1/t)' });
     const { X, Y } = g, caja = (x, y, w, h, t) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#FFF3D1" stroke="#4A5A63" stroke-width="1.4"/>${t}`;
-    const graf = `<svg viewBox="0 0 620 330" role="img" aria-label="Gráfico de Arrhenius de la figura original: ln k en función de 1/T, cinco puntos sobre una recta de pendiente menos E a sobre R">${g.s}<path d="${linea([P[0], P[4]], X, Y)}" stroke="#D0021B" stroke-width="2.6"/>${P.map(q => `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#fff" stroke="#D0021B" stroke-width="2.4"/>`).join('')}
+    const graf = `<svg viewBox="0 0 620 330" role="img" aria-label="Gráfico de Arrhenius: ln(1/t) en función de 1/T, cinco puntos sobre una recta de pendiente menos E a sobre R">${g.s}<path d="${linea([P[0], P[4]], X, Y)}" stroke="#D0021B" stroke-width="2.6"/>${P.map(q => `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="6" fill="#fff" stroke="#D0021B" stroke-width="2.4"/>`).join('')}
       ${caja(362, 28, 222, 58, `<text class="gr-tit" x="478" y="62" text-anchor="end" style="font-size:16px;fill:#16222A">Pendiente = −</text><g style="font:italic 600 16px var(--serif)" text-anchor="middle"><text x="512" y="52">E<tspan font-size="11" dy="3">a</tspan></text><text x="512" y="77">R</text></g><path d="M494 59 H530" stroke="#16222A" stroke-width="1.6"/>`)}
       ${caja(84, 222, 202, 40, '<text class="gr-tit" x="185" y="247" text-anchor="middle" style="font-size:16px;fill:#16222A"><tspan font-style="italic">E</tspan><tspan font-size="11" dy="3">a</tspan><tspan dy="-3"> = −</tspan><tspan font-style="italic">R</tspan> × pendiente</text>')}</svg>`;
     $('#fig251').innerHTML = `<div class="f-p f-ancho f-banos"><div><span class="f-rot" style="margin:0 0 6px">Reactivos (reacción reloj de yodo)</span><svg viewBox="0 0 170 118" role="img" aria-label="Frascos con la solución A (yoduro, tiosulfato y almidón) y la solución B (persulfato)">${frasco(0, 0, ['Solución A:', 'I⁻, S₂O₃²⁻', 'y almidón'])}${frasco(88, 0, ['Solución B:', 'S₂O₈²⁻'])}</svg></div>
-        ${[[5, 1, 'Hielo y agua<br>(≈ 5 °C)'], [25, 0, 'Ambiente<br>(≈ 25 °C)'], [30, 0, 'Baño a<br>30 °C'], [40, 0, 'Baño a<br>40 °C'], [45, 0, 'Baño a<br>45 °C']].map((q, i) => bano(...q, i)).join('')}</div>
+        ${[[10, 1, 'Agua con hielo<br>(≈ 10 °C)'], [25, 0, 'Ambiente<br>(≈ 25 °C)'], [30, 0, 'Baño a<br>30 °C'], [40, 0, 'Baño a<br>40 °C'], [45, 0, 'Baño a<br>45 °C']].map((q, i) => bano(...q, i)).join('')}</div>
       <div class="f-p f-ec"><div class="formula" aria-label="k igual a A e a la menos E a sobre R T"><span>k = A e<sup>−E<sub>a</sub>/RT</sup></span></div><div class="formula" aria-label="ln k igual a ln A menos E a sobre R por uno sobre T"><span>ln k = ln A −</span><span class="frac"><span>E<sub>a</sub></span><span>R</span></span><span class="frac"><span class="up">1</span><span>T</span></span></div></div>
       <div class="f-p">${graf}</div>
       <div class="f-aviso"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L37 35 H3 Z" fill="#fff" stroke="#D0021B" stroke-width="3" stroke-linejoin="round"/><path d="M20 14 V25" stroke="#D0021B" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="30.5" r="2" fill="#D0021B"/></svg><span>Llevar los reactivos a la temperatura del baño antes de mezclarlos.</span>
@@ -1435,7 +1441,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     crono: crono(50, 78, '0:00'),
     solA: frasco(10, 14, ['KI', 'tiosulfato', 'almidón']), solB: frasco(10, 14, ['K₂S₂O₈', '0,10 M'])
   };
-  $('#galeria-materiales').innerHTML = [['bureta', 'Bureta o pipeta graduada, una por solución'], ['pipetaGraduada', 'Pipeta graduada'], ['tuboG', 'Tubos de ensayo grandes'], ['gradilla', 'Gradilla'], ['banos', 'Baño de hielo y agua'], ['templ', 'Baños templados: 30, 40 y 45 °C'], ['termo', 'Termómetro'], ['crono', 'Cronómetro'], ['pinzaMadera', 'Pinza para tubos'], ['solA', 'Reactivos de la solución A'], ['solB', 'Persulfato (solución B)']]
+  $('#galeria-materiales').innerHTML = [['bureta', 'Bureta o pipeta graduada, una por solución'], ['pipetaGraduada', 'Pipeta graduada'], ['tuboG', 'Tubos de ensayo de 25 × 150 mm'], ['gradilla', 'Gradilla'], ['banos', 'Baño enfriado con hielo, a unos 10 °C'], ['templ', 'Baños templados: 30, 40 y 45 °C'], ['termo', 'Termómetro'], ['crono', 'Cronómetro'], ['pinzaMadera', 'Pinza para tubos'], ['solA', 'Reactivos de la solución A'], ['solB', 'Persulfato (solución B)']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${t}</div>`).join('');
 
   (function pictos() {
@@ -1452,7 +1458,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     ['Tubos con pinza', 'el agua a 45 °C no quema, pero el vidrio mojado se resbala', `<g transform="translate(20 -6)">${tubo(40, 12, { r: 11, L: 92, mL: 9, esc: 4.6, id: 'sg1' })}<path d="M26 34 H96 M26 42 H96" stroke="#8A6A3F" stroke-width="6" stroke-linecap="round"/></g>`],
     ['Persulfato sin polvo', 'pesarlo con guantes: sensibiliza la piel y las vías respiratorias', '<path class="vid" d="M14 66 Q60 92 106 66 Q60 82 14 66 Z"/><path d="M36 71 Q60 40 84 71 Q60 80 36 71 Z" fill="#fff" stroke="#6F8894" stroke-width="1.8"/><path d="M40 30 q8 -8 16 0 t16 0 t16 0" stroke="#A7B2B7" stroke-width="2.5" fill="none"/><path d="M30 14 L96 46" stroke="#D0021B" stroke-width="4"/>'],
     ['Anteojos de seguridad', 'durante toda la práctica', '<path d="M14 40 H56 Q58 66 42 66 Q35 66 32 55 Q29 66 22 66 Q12 66 14 40 Z M64 40 H106 Q108 66 98 66 Q91 66 88 55 Q85 66 78 66 Q62 66 64 40 Z" fill="#D9ECF5" stroke="#2F64A3" stroke-width="2.4"/><path d="M56 44 H64" stroke="#2F64A3" stroke-width="4"/>'],
-    ['Residuos', 'decolorar con tiosulfato y descartar con abundante agua (ver la observación)', `${tubo(32, 6, { r: 11, L: 82, mL: 9, esc: 4.6, c: OSCURO, id: 'sg2' })}<path d="M52 56 H70 V49 L82 60 L70 71 V64 H52 Z" fill="#1E6B57"/>${tubo(98, 6, { r: 11, L: 82, mL: 9, esc: 4.6, c: '#EDF5F7', id: 'sg3' })}`]
+    ['Residuos', 'tiosulfato sólido, un día tapados, y abundante agua si siguen incoloros', `${tubo(32, 6, { r: 11, L: 82, mL: 9, esc: 4.6, c: OSCURO, id: 'sg2' })}<path d="M52 56 H70 V49 L82 60 L70 71 V64 H52 Z" fill="#1E6B57"/>${tubo(98, 6, { r: 11, L: 82, mL: 9, esc: 4.6, c: '#EDF5F7', id: 'sg3' })}`]
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 100" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
 
   /* ---------- Portada: cinco tubos que viran a distinto tiempo ---------- */
@@ -1514,11 +1520,11 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
      ======================================================= */
   const TAU = 75, TAUM = 90, TAUAIRE = 420, TAUBANO = 7200;     // s: tubo en el baño, mezcla en el baño, tubo en el aire, baño templado
   const solub = t => 1.75 * Math.exp(Math.log(4.49 / 1.75) / 20 * t) / 27.03;   // mol/L de K2S2O8 (1,75 y 4,49 g/100 mL)
-  const BANOS = { hielo: ['Hielo y agua', 3], amb: ['Ambiente', null], b30: ['30 °C', 30], b40: ['40 °C', 40], b45: ['45 °C', 45] };
+  const BANOS = { frio: ['10 °C', 10], amb: ['Ambiente', null], b30: ['30 °C', 30], b40: ['40 °C', 40], b45: ['45 °C', 45], hielo: ['Hielo y agua', 3] };
   class Reloj {
     constructor(b, sal, Tamb) {
       this.b = b; this.sal = sal; this.Tamb = Tamb; const n = BANOS[b][1];
-      this.Tb = n === null ? Tamb : n + (Math.random() - .5) * (b === 'hielo' ? 2 : 2.4);
+      this.Tb = n === null ? Tamb : n + (Math.random() - .5) * (b === 'hielo' || b === 'frio' ? 1.6 : 2.4);
       this.A = this.B = Tamb; this.cB = .10; this.espera = 0; this.t = 0; this.x = 0; this.sum = 0; this.mez = 0; this.azul = null; this.fuera = 0; this.frio = 0;
     }
     get cris() { return clamp((.10 - this.cB) / .035, 0, 1); }
@@ -1566,13 +1572,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
      ======================================================= */
   (function relojes() {
     const raiz = $('#sim-reloj');
-    raiz.innerHTML = `<h3>1 · El reloj en los cinco baños <span class="ref manual">Pasos 1 a 4</span></h3>
+    raiz.innerHTML = `<h3>1 · El reloj en los cinco baños <span class="ref sec">Pasos 1 a 4</span></h3>
       <p class="note">Elegí un baño, esperá a que los tubos tomen su temperatura, mezclá y medí el tiempo hasta el azul. Repetí en los otros baños.</p>
       <div class="campo">Baño<div class="seg" id="sr-b" role="group" aria-label="Baño">${Object.keys(BANOS).map(k => `<button type="button" data-b="${k}">${BANOS[k][0]}</button>`).join('')}</div></div>
       <div class="sim-grid sr-grid" style="margin-top:14px"><div class="pila"><div class="escena" id="sr-esc"></div><div class="readouts chico" id="sr-ro"></div><div class="explain" id="sr-msg" aria-live="polite"></div></div><div class="pila">
         <div class="grupo"><p>Preparación</p><div class="pila">
-          <label class="campo">Dónde se apoya el termómetro<select id="sr-ter"><option value="bano">En el agua del baño</option><option value="A">Dentro del tubo A</option></select></label>
-          <label class="campo">Reactivo del tubo B (0,10 M)<select id="sr-sal"><option value="K">Persulfato de potasio (manual)</option><option value="Na">Persulfato de sodio (complementario)</option></select></label></div></div>
+          <label class="campo">Dónde se apoya el termómetro<select id="sr-ter"><option value="A">Dentro del tubo A</option><option value="bano">En el agua del baño</option></select></label>
+          <label class="campo">Reactivo del tubo B (0,10 M)<select id="sr-sal"><option value="K">Persulfato de potasio</option><option value="Na">Persulfato de sodio (complementario)</option></select></label></div></div>
         <div class="grupo"><p>Medición</p><div class="pila">
           <label class="check"><input type="checkbox" id="sr-agi" checked> Agitar después de mezclar</label>
           <label class="check"><input type="checkbox" id="sr-in" checked> Dejar los tubos dentro del baño</label>
@@ -1582,7 +1588,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       </div></div>
       <div class="bitacora" id="sr-reg"></div>
       <div class="botones" style="margin-top:12px"><a class="btn ghost sm" href="#datos">Ir al cuadro 25.1</a><button class="btn ghost sm" type="button" id="b-ej">Completar con una serie bien hecha</button><button class="btn warn sm" type="button" id="b-cero">Borrar las mediciones</button></div>
-      <p class="modelo"><b>Modelo.</b> Velocidad = <i>k</i> [S<sub>2</sub>O<sub>8</sub><sup>2−</sup>] [I<sup>−</sup>], con las concentraciones de la mezcla 1; el azul aparece cuando se agota el tiosulfato. <i>k</i> sigue la ecuación 25.1 con ${EA} = 50 kJ mol<sup>−1</sup> (el valor de bibliografía de 25.7) un tiempo de 48 s para la mezcla 1 (el del ejemplo de 24.7), que se asignó a 25 °C, igual que en FQ-024, porque el manual no dice a qué temperatura corresponde. <b>No son datos del manual</b>, y son supuestos: los tubos se acercan a la temperatura del baño en un tiempo característico de ${TAU} s (${TAUM} s la mezcla, 7 min en el aire); los baños templados se enfrían despacio y no marcan exactamente el valor del rótulo; sin agitar, la reacción arranca más lenta; quien detiene el cronómetro tarda entre 0,2 y 1,2 s en reaccionar; al medir los volúmenes hay un error al azar de algunos por ciento. La solubilidad del persulfato de potasio se interpola entre dos valores de tabla (1,75 g/100 mL a 0 °C y 4,49 a 20 °C) y la velocidad con que cristaliza es supuesta: en la realidad puede tardar más o no ocurrir. El termómetro tiene divisiones de 1 °C y se lee a la media división.</p>`;
+      <p class="modelo"><b>Modelo.</b> Velocidad = <i>k</i> [S<sub>2</sub>O<sub>8</sub><sup>2−</sup>] [I<sup>−</sup>], con las concentraciones de la mezcla 1; el azul aparece cuando se agota el tiosulfato. <i>k</i> sigue la ecuación 25.1 con ${EA} = 50 kJ mol<sup>−1</sup> (el valor de bibliografía de 25.7) un tiempo de 48 s para la mezcla 1 (el del ejemplo de 24.7), que se asignó a 25 °C, igual que en FQ-024. <b>Son supuestos</b>: los tubos se acercan a la temperatura del baño en un tiempo característico de ${TAU} s (${TAUM} s la mezcla, 7 min en el aire); los baños templados se enfrían despacio y no marcan exactamente el valor del rótulo; sin agitar, la reacción arranca más lenta; quien detiene el cronómetro tarda entre 0,2 y 1,2 s en reaccionar; al medir los volúmenes hay un error al azar de algunos por ciento. La solubilidad del persulfato de potasio se interpola entre dos valores de tabla (1,75 g/100 mL a 0 °C y 4,49 a 20 °C) y la velocidad con que cristaliza es supuesta: en la realidad puede tardar más o no ocurrir. El termómetro tiene divisiones de 1 °C y se lee a la media división.</p>`;
 
     let b = 'amb', E = null, est = 'fuera', vel = 10, act = false, ult = 0, dib = 0, Tl = null, para = 0, ts = null, agito = true, aviso = '', fin = 0;
     const msg = (h, mal) => { $('#sr-msg').innerHTML = h; $('#sr-msg').classList.toggle('mal', !!mal); };
@@ -1644,7 +1650,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         E.esperar(dt); const d = Math.abs(E.A - E.Tb);
         if (E.cris > .06) una('cris', 'En el tubo B aparecieron cristales: a esta temperatura el persulfato de potasio 0,10 M no se mantiene disuelto. Podés medir igual y ver qué pasa, o repetir con persulfato de sodio.', true);
         else if (E.espera >= 300) una('ya', `Pasaron 5 minutos. ${enA() ? 'Fijate si el termómetro del tubo A dejó de moverse y mezclá.' : 'Mezclá cuando quieras: se registra la temperatura del baño.'}`);
-        else if (d > .6) una('esp', 'Los tubos van tomando la temperatura del baño. El manual indica 5 minutos.');
+        else if (d > .6) una('esp', 'Los tubos van tomando la temperatura del baño. La práctica indica 5 minutos.');
         if (E.espera > 1800) { act = false; una('fin30', 'Ya pasaron 30 minutos: el reloj de espera se detuvo. Mezclá cuando quieras.'); }
       } else if (est === 'reac') {
         const v = yo() ? dt / vel : dt; if (!agita()) agito = false;
@@ -1675,8 +1681,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     $('#b-otra').addEventListener('click', () => { nuevo(); todo(); msg('Tubos nuevos, con las mismas soluciones. Podés repetir en este baño o elegir otro.'); });
     $('#b-ej').addEventListener('click', () => {
       nuevo(); SIM.runs = [];
-      Object.keys(BANOS).forEach(k => { const e = new Reloj(k, 'Na', SIM.Tamb); e.esperar(480); const T = medio(e.A); e.volcar(); while (!e.reaccionar(.05, true, true)); SIM.runs.push(cerrar(e, T, 'A', e.t + .2 + Math.random(), true)); });
-      guardar(); registro(); todo(); msg('Serie de ejemplo: ocho minutos en cada baño, termómetro en el tubo A, agitando y con <b>persulfato de sodio</b>, que no cristaliza en el baño de hielo. Reemplazó a las mediciones anteriores. Pasala al <a href="#datos">cuadro 25.1</a>.');
+      Object.keys(BANOS).filter(k => k !== 'hielo').forEach(k => { const e = new Reloj(k, 'K', SIM.Tamb); e.esperar(480); const T = medio(e.A); e.volcar(); while (!e.reaccionar(.05, true, true)); SIM.runs.push(cerrar(e, T, 'A', e.t + .2 + Math.random(), true)); });
+      guardar(); registro(); todo(); msg('Serie de ejemplo: ocho minutos en cada baño, termómetro en el tubo A y agitando. Reemplazó a las mediciones anteriores. Pasala al <a href="#datos">cuadro 25.1</a>.');
     });
     LD.confirmar($('#b-cero'), () => { SIM.runs = []; guardar(); nuevo(); registro(); todo(); msg('Mediciones borradas. Elegí un baño y empezá.'); }, '¿Borrar todas? Tocá de nuevo');
     $('#sr-sal').value = SIM.sal; nuevo(); registro(); todo();
@@ -1689,9 +1695,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   (function diseno() {
     const raiz = $('#sim-diseno');
     raiz.innerHTML = `<h3>2 · Qué temperaturas conviene elegir</h3>
-      <p class="note">Antes de ir al laboratorio: ¿con qué incertidumbre va a salir ${EA}? Empezá con la serie del manual y cambiá una cosa por vez.</p>
+      <p class="note">Antes de ir al laboratorio: ¿con qué incertidumbre va a salir ${EA}? Empezá con la serie de 25.4 y cambiá una cosa por vez.</p>
       <div class="sim-grid di-grid"><div class="pila">
-        <label class="campo"><span>Temperatura más baja: <b id="di-lv"></b></span><input type="range" id="di-l" min="0" max="24" step="1" value="5"></label>
+        <label class="campo"><span>Temperatura más baja: <b id="di-lv"></b></span><input type="range" id="di-l" min="0" max="24" step="1" value="10"></label>
         <label class="campo"><span>Temperatura más alta: <b id="di-hv"></b></span><input type="range" id="di-h" min="26" max="60" step="1" value="45"></label>
         <label class="campo"><span>Cantidad de temperaturas: <b id="di-nv"></b></span><input type="range" id="di-n" min="2" max="8" step="1" value="5"></label>
         <label class="campo"><span>Repeticiones: <b id="di-rv"></b></span><input type="range" id="di-r" min="1" max="4" step="1" value="1"></label>
@@ -1811,7 +1817,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     miEa = E; const f = factor(E, 20, 30), lnA = F.b + Math.log(CTE);
     cr.innerHTML = ro([[signo(F.a, 0) + ' K', 'pendiente <i>a</i>'], [num(E, 1) + (isFinite(u) ? ' ± ' + num(u, 1) : ''), `${EA} (${KJ})${isFinite(u) ? ', ± un error estándar' : ''}`], [isFinite(F.r2) ? num(F.r2, 4) : '—', '<i>R</i><sup>2</sup>'], [(e < 0 ? '−' : '+') + num(Math.abs(e), 1) + ' %', 'error relativo (referencia: 50)'], ['× ' + num(f, 2), 'velocidad de 20 a 30 °C']]);
     let h = `<p>Ajuste con ${F.n} mediciones: ${pend}.</p><p>${EA} = −<i>a R</i> = ${num(-F.a, 0)} K × 8,314 J mol<sup>−1</sup> K<sup>−1</sup> = <b>${num(E, 1)} ${KJ}</b>.</p>`;
-    if (isFinite(ic)) { const ok = Math.abs(E - EBIB) <= ic, d = ic < 10 ? 1 : 0; h += `<p>Con ${gl} ${gl === 1 ? 'grado' : 'grados'} de libertad, el intervalo del 95 % es ${num(E, d)} ± ${num(ic, d)} ${KJ}: ${ok ? '<span class="bien">incluye el valor de bibliografía</span>' : Math.abs(e) <= 6 ? 'no incluye los 50 kJ mol<sup>−1</sup> de bibliografía, pero la diferencia es chica y el manual da ese valor como aproximado (“unos 50”)' : '<span class="err">no incluye los 50 kJ mol<sup>−1</sup> de bibliografía</span>, lo que apunta a un error sistemático'}.${ok && ic > 15 ? ' Pero es tan ancho que no dice mucho: hacen falta más mediciones o un intervalo mayor.' : ''}</p>`; }
+    if (isFinite(ic)) { const ok = Math.abs(E - EBIB) <= ic, d = ic < 10 ? 1 : 0; h += `<p>Con ${gl} ${gl === 1 ? 'grado' : 'grados'} de libertad, el intervalo del 95 % es ${num(E, d)} ± ${num(ic, d)} ${KJ}: ${ok ? '<span class="bien">incluye el valor de bibliografía</span>' : Math.abs(e) <= 6 ? 'no incluye los 50 kJ mol<sup>−1</sup> de bibliografía, pero la diferencia es chica y la práctica da ese valor como aproximado (“unos 50”)' : '<span class="err">no incluye los 50 kJ mol<sup>−1</sup> de bibliografía</span>, lo que apunta a un error sistemático'}.${ok && ic > 15 ? ' Pero es tan ancho que no dice mucho: hacen falta más mediciones o un intervalo mayor.' : ''}</p>`; }
     else h += '<p>Con dos puntos la recta pasa exactamente por los dos, y no hay forma de estimar la incertidumbre a partir del ajuste.</p>';
     h += `<p>Si además se usa la mezcla 1, <i>k</i> = ${num(CTE, 3)}/tiempo (sale de la ecuación 24.3 con [S<sub>2</sub>O<sub>8</sub><sup>2−</sup>] = ${num(P0, 3)} M e [I<sup>−</sup>] = ${num(I0, 3)} M). Tu recta da <i>k</i> = ${potencia(Math.exp(F.a / TREF + lnA))} M<sup>−1</sup> s<sup>−1</sup> a 25 °C y un factor de frecuencia <i>A</i> = ${potencia(Math.exp(lnA))} M<sup>−1</sup> s<sup>−1</sup>. <i>A</i> es una extrapolación muy larga: un cambio chico en la pendiente lo modifica mucho.</p>`;
     cp.innerHTML = h;

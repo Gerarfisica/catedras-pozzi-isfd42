@@ -52,7 +52,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 
 /* ---------- Barra superior ---------- */
 .topbar{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:40;background:var(--night);color:#DDE7E3;display:flex;align-items:center;gap:12px;padding:0 16px;font-family:var(--sans);font-size:15px}
-.topbar .menu{display:none}
+.topbar .ctl.menu{display:none}
 .topbar .code{font-weight:600;color:#5CC9A9;white-space:nowrap}
 .topbar .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#BFD3CB}
 .topbar .ctl{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer;font-family:var(--sans);font-size:14px}
@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -112,7 +113,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
   .hoja{padding:32px 30px 36px}
 }
 @media (max-width:960px){
-  .topbar .menu{display:inline-flex}
+  .topbar .ctl.menu{display:inline-flex}
   .indice{transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   body.indice-abierto .indice{transform:none}
   body.indice-abierto .velo{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(15,26,34,.45);z-index:25}
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -286,6 +288,11 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora th{position:sticky;top:0;background:var(--frasco-soft);font-size:13px}
 .bitacora td.num{text-align:right;font-variant-numeric:tabular-nums}
 .bitacora .err{color:var(--heat)}
+/* En el informe el registro se muestra completo, sin recorte */
+.inf-doc .bitacora{max-height:none}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -301,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -504,7 +517,7 @@ table.reg td small{font-size:12px;margin-left:4px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -571,7 +584,7 @@ table.reg td small{font-size:12px;margin-left:4px}
       <span><i>Q</i></span><span class="up">=</span>
       <span class="frac"><span><i>A</i> · Δ<i>P</i></span><span><i>μ</i> (<i>R</i><sub>papel</sub> + <i>R</i><sub>torta</sub>)</span></span>
     </div>
-    <p class="note">Es la ley de Darcy aplicada a la filtración (ecuación de Ruth). No figura en el manual; es el modelo que usa el simulador de filtración.</p>
+    <p class="note">Es la ley de Darcy aplicada a la filtración (ecuación de Ruth). Es el modelo que usa el simulador de filtración.</p>
   </div>
 </section>
 
@@ -591,19 +604,17 @@ table.reg td small{font-size:12px;margin-left:4px}
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="4.3, 4.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 4</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Embudos de vástago largo, papel de filtro cualitativo, embudo Büchner con papel circular, kitasato con cono de goma, trompa de agua o bomba de vacío con trampa, soporte con aro, vasos de precipitados de 250 mL, varilla policía, piseta, balanza, estufa, vidrio de reloj, desecador y cronómetro.</p>
-  <p><b>Reactivos.</b> Cloruro de calcio 0,5 M, carbonato de sodio 0,5 M, nitrato de plata 0,1 M (para controlar el lavado) y agua destilada.</p>
+  <p><b>Materiales.</b> Embudos de vástago largo, papel de filtro cualitativo, embudo Büchner con papel circular, kitasato con cono de goma, trompa de agua o bomba de vacío con trampa, soporte con aro, vasos de precipitados de 250 mL, varilla policía, piseta, balanza de 0,01 g o mejor, estufa, tres vidrios de reloj, desecador, cronómetro, tubos de ensayo, goteros, manguera de vacío, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Cloruro de calcio 0,5 M, carbonato de sodio 0,5 M, nitrato de plata 0,1 M (para controlar el lavado), ácido nítrico diluido (2 M) y agua destilada.</p>
 
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
 
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> El paso 5 recoge el último lavado “en un tubo”, pero la lista no incluye tubos de ensayo. Tampoco nombra la manguera de vacío, que aparece en la figura 4.1 y en el paso 8. El vidrio de reloj no se menciona en el procedimiento: sirve para llevar cada papel con el precipitado a la estufa y al desecador sin perder sólido.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 4.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 4.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Cloruro de calcio (CaCl<sub>2</sub>)</h4>
@@ -622,10 +633,18 @@ table.reg td small{font-size:12px;margin-left:4px}
       </dl>
     </article>
     <article class="fds">
-      <h4>Nitrato de plata (sólido y solución 0,1 N) (AgNO<sub>3</sub>)</h4>
+      <h4>Nitrato de plata (sólido y solución 0,1 M) (AgNO<sub>3</sub>)</h4>
       <dl>
-        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS09 (ambiente)</dd>
-        <dt>Indicaciones de peligro</dt><dd>H272, H290, H314, H410 para el sólido (preliminar)</dd>
+        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS08 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS08 (salud), GHS09 (ambiente)</dd>
+        <dt>Indicaciones de peligro</dt><dd>Sólido: H272, H290, H314, H360D, H410. Solución 0,1 N: H290, H315, H319, H360D, H410 (preliminar)</dd>
+        <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
+      </dl>
+    </article>
+    <article class="fds">
+      <h4>Ácido nítrico diluido (2 M) (HNO<sub>3</sub>)</h4>
+      <dl>
+        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd>
+        <dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd>
         <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
       </dl>
     </article>
@@ -638,9 +657,7 @@ table.reg td small{font-size:12px;margin-left:4px}
       </dl>
     </article>
   </div>
-  <div class="nota extra obs">
-    <p><b>0,1 M o 0,1 N.</b> La lista de reactivos pide nitrato de plata 0,1 M y la hoja de seguridad habla de solución 0,1 N. Para el AgNO<sub>3</sub> las dos expresiones indican la misma concentración, porque cada mol aporta un solo Ag<sup>+</sup>. Las indicaciones de peligro corresponden al sólido, como aclara la hoja; la solución diluida es menos agresiva, pero igual mancha la piel y es muy tóxica para los organismos acuáticos, y por eso sus restos van al frasco de recuperación de plata.</p>
-  </div>
+  <div class="nota extra"><p><b>La solución de nitrato de plata.</b> Las indicaciones de peligro corresponden al sólido, como aclara la hoja. La solución diluida es menos agresiva, pero igual mancha la piel y es muy tóxica para los organismos acuáticos: sus restos van al frasco de recuperación de plata.</p></div>
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -651,12 +668,8 @@ table.reg td small{font-size:12px;margin-left:4px}
     <div class="fig41" id="fig41"></div>
     <figcaption><b>Figura 4.1:</b> Filtración por gravedad (izquierda) y al vacío (derecha).</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que agrega la figura.</b> La figura incluye dos indicaciones que el texto no repite: entre el kitasato y la trompa va una <i>trampa</i> (frasco de seguridad), y el nivel del líquido en el embudo no debe superar el borde del papel. La lista de materiales nombra la trampa, pero el procedimiento no dice dónde se coloca.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>El recuadro de plegado.</b> El recuadro se titula “Plegado del papel de filtro en cuatro”, pero su última imagen muestra el papel en abanico. Doblando en cuatro (disco, mitad, cuarto) se obtiene el papel <i>liso</i>: se abre dejando tres capas de un lado y una del otro, y forma un cono. El abanico necesita más pliegues alternados. Los dos plegados se muestran paso a paso en el <a href="#sim-plegado">simulador de plegado</a>.</p>
-  </div>
+  
+  <div class="nota extra"><p>Los dos plegados se muestran paso a paso en el <a href="#sim-plegado">simulador de plegado</a>.</p></div>
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
 
@@ -667,35 +680,27 @@ table.reg td small{font-size:12px;margin-left:4px}
 
   <h3 class="parte"><span class="num">Parte 2</span>Filtración por gravedad: papel liso y papel plegado</h3>
   <ol class="pasos" start="2">
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pesar dos papeles de filtro secos. Doblar uno en cuatro (liso) y el otro en abanico (plegado).<br><a class="ir no-print" href="#sim-plegado">Practicar los dos plegados →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Secar los tres papeles (los dos de filtro y el circular) 30 minutos en estufa a 110 °C y enfriarlos en el desecador. Pesar los dos papeles de filtro. Doblar uno en cuatro (liso) y el otro en abanico (plegado).<br><a class="ir no-print" href="#sim-plegado">Practicar los dos plegados →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Colocar cada papel en un embudo, humedecerlo con agua para que se adhiera y armar los equipos sobre el aro.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Filtrar el primer vaso con el papel liso y el segundo con el plegado: verter primero el líquido sobrenadante por la varilla, luego arrastrar el sólido con la piseta y la varilla policía. Medir el tiempo total de cada filtración.<br><a class="ir no-print" href="#sim-filtracion">Filtrar en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Lavar cada precipitado con tres porciones de 10 mL de agua destilada. Recoger unas gotas del último lavado en un tubo y agregar una gota de AgNO<sub>3</sub>: si no hay turbidez, ya no quedan cloruros y el lavado es suficiente.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Filtrar el primer vaso con el papel liso y el segundo con el plegado: verter primero el líquido sobrenadante por la varilla, sin superar el borde del papel, luego arrastrar el sólido con la piseta y la varilla policía. Medir el tiempo total de cada filtración.<br><a class="ir no-print" href="#sim-filtracion">Filtrar en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Lavar cada precipitado con tres porciones de 10 mL de agua destilada. Recoger unas gotas del último lavado en un tubo, acidificarlas con una o dos gotas de HNO<sub>3</sub> diluido y agregar una gota de AgNO<sub>3</sub>: si no hay turbidez, ya no quedan cloruros y el lavado es suficiente. Si la hay, seguir lavando con porciones de 10 mL y repetir el ensayo.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>El ensayo con AgNO<sub>3</sub> y el carbonato.</b> El agua de lavado está en contacto con carbonato de calcio, que es algo soluble y deja el agua levemente alcalina. Con una gota de AgNO<sub>3</sub>, el carbonato y el hidróxido también pueden dar una turbidez (Ag<sub>2</sub>CO<sub>3</sub>, Ag<sub>2</sub>O), aunque ya no queden cloruros. En la práctica habitual se acidifican primero las gotas con una o dos gotas de HNO<sub>3</sub> diluido: el carbonato se descompone y solo el cloruro precipita. El ácido nítrico no figura en la lista de reactivos.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Si hay turbidez.</b> El texto dice qué significa que no haya turbidez, pero no qué hacer si la hay: se sigue lavando con porciones de 10 mL y se repite el ensayo hasta que dé negativo. Tres porciones no siempre alcanzan; el ensayo está para decidirlo.</p>
-  </div>
+  <div class="nota extra"><p><b>Para qué se acidifica.</b> El agua de lavado está en contacto con carbonato de calcio, que es algo soluble y la deja levemente alcalina. Con una gota de AgNO<sub>3</sub>, el carbonato y el hidróxido también pueden dar turbidez (Ag<sub>2</sub>CO<sub>3</sub>, Ag<sub>2</sub>O). El ácido nítrico descompone el carbonato, y solo el cloruro precipita. No sirve el HCl, porque agrega cloruro.</p></div>
+  
 
   <h3 class="parte"><span class="num">Parte 3</span>Filtración al vacío</h3>
   <ol class="pasos" start="6">
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Pesar un papel circular, colocarlo en el Büchner, humedecerlo y abrir el vacío.<br><a class="ir no-print" href="#sim-vacio">Armar el equipo al vacío en el simulador →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Conectar el kitasato a la trampa y la trampa a la trompa o la bomba. Pesar el papel circular ya seco, colocarlo en el Büchner, humedecerlo y abrir el vacío.<br><a class="ir no-print" href="#sim-vacio">Armar el equipo al vacío en el simulador →</a></div></li>
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Filtrar el tercer vaso del mismo modo, medir el tiempo y lavar.</div></li>
     <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Para cortar el vacío, desconectar primero la manguera del kitasato y luego cerrar la trompa.<br><a class="ir no-print" href="#sim-vacio">Ver qué pasa si se invierte el orden →</a></div></li>
   </ol>
 
   <h3 class="parte"><span class="num">Parte 4</span>Secado y rendimiento</h3>
   <ol class="pasos" start="9">
-    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Secar los tres papeles con el precipitado en estufa a 110 °C hasta masa constante, enfriar en desecador y pesar.<br><a class="ir no-print" href="#sim-filtracion">Secar y pesar en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Secar los tres papeles con el precipitado, cada uno en un vidrio de reloj, en estufa a 110 °C hasta masa constante, enfriar en desecador y pesar. La masa es constante cuando dos pesadas consecutivas no difieren en más de 0,02 g.<br><a class="ir no-print" href="#sim-filtracion">Secar y pesar en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Los papeles “secos” del paso 2.</b> El papel de filtro guardado en su caja tiene algo de humedad ambiente (unos pocos por ciento de su masa), que pierde en la estufa del paso 9. Si se pesa tal como sale de la caja, la masa de CaCO<sub>3</sub> sale baja: con un papel de 1 g y 5 % de humedad, 0,05 g menos, un 2 % del rendimiento. Para que el paso 2 y el paso 9 sean comparables, conviene secar antes los papeles vacíos en la misma estufa, enfriarlos en el desecador y recién entonces pesarlos.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>¿Qué es masa constante?</b> El capítulo no da el criterio. En otra práctica de este tomo (capítulo 28, fórmula de una sal hidratada) el manual lo define como dos pesadas consecutivas que no difieren en más de 0,02 g. Con 2,5 g de precipitado, 0,02 g es casi un 1 % del rendimiento; con balanza analítica se suele exigir una diferencia de 0,5 mg o menos.</p>
-  </div>
+  
+  <div class="nota extra"><p><b>Con balanza analítica</b> se suele exigir una diferencia menor, de 0,5 mg. Es el criterio del laboratorio virtual, que pesa con 0,1 mg.</p></div>
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
@@ -789,7 +794,7 @@ table.reg td small{font-size:12px;margin-left:4px}
         </tbody>
       </table>
     </div>
-    <p class="cuadro-cap"><b>Cuadro 4.2</b> <span class="tag">Complementario</span> Lavado (paso 5) y pesadas sucesivas hasta masa constante (paso 9). No figura en el manual.</p>
+    <p class="cuadro-cap"><b>Cuadro 4.2</b> <span class="tag">Complementario</span> Lavado (paso 5) y pesadas sucesivas hasta masa constante (paso 9).</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c42-traer">Traer lo medido en el laboratorio virtual</button>
@@ -819,7 +824,7 @@ table.reg td small{font-size:12px;margin-left:4px}
   <div class="bloque-extra" id="calc-teorica">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Masa teórica y reactivo limitante</h3>
-    <p class="note">Con los valores del manual, los dos reactivos están en cantidades estequiométricas. Cambiá volúmenes o concentraciones para ver cuál limita y cuánto CaCO<sub>3</sub> se puede obtener como máximo. La masa molar de CaCO<sub>3</sub> sale del cuadro A.13: 40,078 + 12,011 + 3 × 15,999 = 100,09 g mol<sup>−1</sup>.</p>
+    <p class="note">Con los valores de la práctica, los dos reactivos están en cantidades estequiométricas. Cambiá volúmenes o concentraciones para ver cuál limita y cuánto CaCO<sub>3</sub> se puede obtener como máximo. La masa molar de CaCO<sub>3</sub> sale del cuadro A.13: 40,078 + 12,011 + 3 × 15,999 = 100,09 g mol<sup>−1</sup>.</p>
     <div class="calc-grid">
       <label class="campo"><span>CaCl<sub>2</sub>: volumen (mL)</span><input id="t-vca" data-guardar="t-vca" inputmode="decimal" value="50"></label>
       <label class="campo"><span>CaCl<sub>2</sub>: concentración (M)</span><input id="t-cca" data-guardar="t-cca" inputmode="decimal" value="0,5"></label>
@@ -862,7 +867,7 @@ table.reg td small{font-size:12px;margin-left:4px}
     </div>
     <figure class="grafico" id="graf-lavado" style="margin:12px 0 0"></figure>
     <p class="note" id="lav-nota"></p>
-    <p class="modelo-c"><b>Modelo.</b> En cada porción, parte del líquido retenido se desplaza sin mezclarse y el resto se mezcla con el agua de lavado. El modelo lo representa con un factor [<i>V</i><sub>r</sub>/(<i>V</i><sub>r</sub> + <i>v</i>)]<sup>1,5</sup> por porción; con exponente 1 sería mezcla perfecta, el caso más desfavorable. El exponente es una elección ilustrativa. Concentración inicial de NaCl en el líquido madre: 0,25 mol L<sup>−1</sup> (0,050 mol en 100 mL). Umbral de turbidez visible con AgNO<sub>3</sub>: unos 2 × 10<sup>−5</sup> mol L<sup>−1</sup> de Cl<sup>−</sup> (orientativo). Los volúmenes retenidos son estimaciones: <b>no son datos del manual</b>.</p>
+    <p class="modelo-c"><b>Modelo.</b> En cada porción, parte del líquido retenido se desplaza sin mezclarse y el resto se mezcla con el agua de lavado. El modelo lo representa con un factor [<i>V</i><sub>r</sub>/(<i>V</i><sub>r</sub> + <i>v</i>)]<sup>1,5</sup> por porción; con exponente 1 sería mezcla perfecta, el caso más desfavorable. El exponente es una elección ilustrativa. Concentración inicial de NaCl en el líquido madre: 0,25 mol L<sup>−1</sup> (0,050 mol en 100 mL). Umbral de turbidez visible con AgNO<sub>3</sub>: unos 2 × 10<sup>−5</sup> mol L<sup>−1</sup> de Cl<sup>−</sup> (orientativo). Los volúmenes retenidos son estimaciones.</p>
   </div>
 
   <div class="pregunta" data-informe="Análisis de las fuentes de error (4.7)" data-orden="5">
@@ -901,7 +906,7 @@ table.reg td small{font-size:12px;margin-left:4px}
     <li class="pregunta"><label for="q2">¿Por qué se decanta el líquido antes de trasvasar el sólido?</label><textarea id="q2" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>En la separación virtual, filtrá un vaso volcando todo junto y compará el tiempo con el que obtuviste decantando primero.</p></details></li>
     <li class="pregunta"><label for="q3">¿Para qué sirve el ensayo con AgNO<sub>3</sub> en el agua de lavado?</label><textarea id="q3" data-guardar></textarea>
-      <details><summary>Pista (complementaria)</summary><p>¿Qué ion acompaña al precipitado en el líquido madre? ¿Qué sólido forma con el Ag<sup>+</sup>? Mirá también la observación sobre el carbonato en el procedimiento.</p></details></li>
+      <details><summary>Pista (complementaria)</summary><p>¿Qué ion acompaña al precipitado en el líquido madre? ¿Qué sólido forma con el Ag<sup>+</sup>? Mirá también la nota sobre el ácido nítrico en el procedimiento.</p></details></li>
     <li class="pregunta"><label for="q4">¿Por qué se lava con varias porciones pequeñas en lugar de una sola grande?</label><textarea id="q4" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Usá la calculadora de lavado de la sección de cálculos: con los mismos 30 mL, compará una porción con tres y con seis.</p></details></li>
     <li class="pregunta"><label for="q5">¿Qué precauciones exige la filtración al vacío?</label><textarea id="q5" data-guardar></textarea>
@@ -932,7 +937,7 @@ table.reg td small{font-size:12px;margin-left:4px}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 4, pp. 15–18, y anexos A.3.2, A.7.2 y A.7.6. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -940,7 +945,7 @@ table.reg td small{font-size:12px;margin-left:4px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -1030,7 +1035,7 @@ table.reg td small{font-size:12px;margin-left:4px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1602,8 +1607,8 @@ table.reg td small{font-size:12px;margin-left:4px}
 /* =========================================================
    TGL-004 · Técnicas de filtración y separación de sólidos y
    líquidos (Tomo I, capítulo 4) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1621,14 +1626,14 @@ table.reg td small{font-size:12px;margin-left:4px}
   LD.iniciar({ codigo: 'TGL-004', titulo: 'Técnicas de filtración y separación de sólidos y líquidos' });
 
   /* =======================================================
-     Datos del manual y constantes
+     Datos de la práctica y constantes
      ======================================================= */
   const M_CACO3 = 100.09;          // g/mol (4.7; cuadro A.13)
   const M_NACL = 22.990 + 35.45;   // g/mol (cuadro A.13)
   const KPS = 3.4e-9;              // CaCO3 (cuadro A.17)
   const N_REAC = 0.5 * 0.050;      // mol de cada reactivo por vaso (4.7)
   const M_TEO = N_REAC * M_CACO3;  // 2,502 g
-  const M_TEO_MANUAL = 2.50;       // g, valor usado en la fórmula del manual
+  const M_TEO_MANUAL = 2.50;       // g, valor usado en la fórmula de la práctica
   const METODOS = ['liso', 'plegado', 'vacio'];
   const NOMBRE = { liso: 'Papel liso', plegado: 'Papel plegado', vacio: 'Vacío' };
   const VASO = { liso: 1, plegado: 2, vacio: 3 };
@@ -1674,13 +1679,14 @@ table.reg td small{font-size:12px;margin-left:4px}
   /* ---------- Galería de materiales (4.3) ---------- */
   $('#galeria-materiales').innerHTML =
     [['embudoLargo'], ['papel'], ['buchner', 'Embudo Büchner con papel circular'], ['kitasatoCono'], ['trompa'], ['trampa'], ['soporte', 'Soporte'], ['aro'],
-     ['vaso', 'Vaso de precipitados de 250 mL'], ['policia'], ['piseta'], ['balanzaDigital'], ['estufa'], ['vidrioReloj'], ['desecador'], ['crono']]
+     ['vaso', 'Vaso de precipitados de 250 mL'], ['policia'], ['piseta'], ['balanzaDigital'], ['estufa'], ['vidrioReloj'], ['desecador'], ['crono'], ['tubo', 'Tubos de ensayo']]
       .map(([k, t]) => `<div>${pieza(k)}${esc(t || nombre(k))}</div>`).join('');
 
   /* ---------- Pictogramas del SGA (4.10) ---------- */
   (function pictos() {
     const rombo = (c, t) => `<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="${t}"><title>${t}</title><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/>${c}</svg>`;
     const G = {
+      GHS08: ['Peligro para la salud', '<circle cx="20" cy="11.5" r="2.6" fill="#16222A"/><path d="M14 31 L14.5 17 Q20 14 25.5 17 L26 31 Z" fill="#16222A"/><path d="M20 19.5 l1.1 2.4 2.6 .3 -1.9 1.8 .5 2.6 -2.3 -1.3 -2.3 1.3 .5 -2.6 -1.9 -1.8 2.6 -.3 Z" fill="#fff"/>'],
       GHS07: ['Exclamación', '<rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/>'],
       GHS03: ['Comburente', '<circle cx="20" cy="26" r="4.6" fill="none" stroke="#16222A" stroke-width="2"/><path d="M20 20.5 C16.5 20.5 15.5 17 17.5 14 C17.8 16 19 16.6 19.6 16 C18.6 13 20.6 10 22.6 9 C22.2 12 25 13.6 25 16.6 C25 19 23 20.5 20 20.5 Z" fill="#16222A"/><rect x="13" y="31.5" width="14" height="1.8" fill="#16222A"/>'],
       GHS05: ['Corrosivo', '<path d="M12 11 l5 2 l-2 5 l-5 -2 Z M23 11 l5 2 l-2 5 l-5 -2 Z" fill="#16222A"/><path d="M14 19 v3 M25 19 v3" stroke="#16222A" stroke-width="1.4" stroke-dasharray="1.5 1.5"/><path d="M10 25 H17 L18 27 H10 Z" fill="#16222A"/><path d="M21 25 H31 V28 H24 L22.5 26.5 Z" fill="#16222A"/>'],
@@ -1786,22 +1792,22 @@ table.reg td small{font-size:12px;margin-left:4px}
       ${T(286, 64, ['Trompa', 'de agua'], 'f41-t', 'middle')}${L(310, 80, 330, 100)}
       ${T(260, 262, ['Trampa'])}${T(250, 276, ['(frasco de seguridad)'], 'f41-n')}
     </svg>`;
-    const plegado = `<svg viewBox="0 0 380 108" role="img" aria-label="Plegado del papel de filtro en cuatro: disco, mitad, cuarto y en abanico dentro del embudo">
-      <circle cx="40" cy="48" r="30" fill="#fff" stroke="#5F7F93" stroke-width="1.6"/>
-      <path d="M78 48 h16 m-6 -6 l6 6 l-6 6" stroke="#2F7FB0" stroke-width="3" fill="none"/>
-      <path d="M102 62 A32 32 0 0 1 166 62 Z" fill="#fff" stroke="#5F7F93" stroke-width="1.6"/>
-      <path d="M174 48 h16 m-6 -6 l6 6 l-6 6" stroke="#2F7FB0" stroke-width="3" fill="none"/>
-      <path d="M204 70 L204 32 A38 38 0 0 1 242 70 Z" fill="#fff" stroke="#5F7F93" stroke-width="1.6"/>
-      <path d="M254 48 h16 m-6 -6 l6 6 l-6 6" stroke="#2F7FB0" stroke-width="3" fill="none"/>
-      <g transform="translate(0 0)">${abanico(322, 22, 40, 8, 322, 76)}</g>
+    const plegado = `<svg viewBox="0 0 380 216" role="img" aria-label="Dos plegados del papel de filtro. En cuatro: disco, mitad, cuarto y cono liso. En abanico: pliegues alternados, dentro del embudo">
+      <circle cx="40" cy="48" r="30" fill="#fff" stroke="#5F7F93" stroke-width="1.6"/><path d="M78 48 h16 m-6 -6 l6 6 l-6 6" stroke="#2F7FB0" stroke-width="3" fill="none"/>
+      <path d="M102 62 A32 32 0 0 1 166 62 Z" fill="#fff" stroke="#5F7F93" stroke-width="1.6"/><path d="M174 48 h16 m-6 -6 l6 6 l-6 6" stroke="#2F7FB0" stroke-width="3" fill="none"/>
+      <path d="M204 70 L204 32 A38 38 0 0 1 242 70 Z" fill="#fff" stroke="#5F7F93" stroke-width="1.6"/><path d="M254 48 h16 m-6 -6 l6 6 l-6 6" stroke="#2F7FB0" stroke-width="3" fill="none"/>
+      <path d="M288 26 L322 76 L356 26 Z" fill="#fff" stroke="#5F7F93" stroke-width="1.6"/><ellipse cx="322" cy="26" rx="34" ry="8" fill="#EAF3F8" stroke="#5F7F93" stroke-width="1.6"/><path d="M344 32 L322 76" stroke="#5F7F93" stroke-width="1"/>
       <text x="40" y="96" text-anchor="middle" class="f41-t">Disco</text><text x="134" y="96" text-anchor="middle" class="f41-t">Mitad</text>
-      <text x="220" y="96" text-anchor="middle" class="f41-t">Cuarto</text><text x="322" y="92" text-anchor="middle" class="f41-t">En abanico</text>
-      <text x="322" y="104" text-anchor="middle" class="f41-n">(dentro del embudo)</text></svg>`;
+      <text x="220" y="96" text-anchor="middle" class="f41-t">Cuarto</text><text x="322" y="96" text-anchor="middle" class="f41-t">Cono liso</text>
+      <text x="322" y="109" text-anchor="middle" class="f41-n">(3 capas y 1)</text>
+      <path d="M10 122 H370" stroke="#B9C3C8" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <g transform="translate(-222 116)">${abanico(322, 22, 40, 8, 322, 76)}</g>
+      <text x="166" y="164" class="f41-t">En abanico: otro plegado,</text><text x="166" y="180" class="f41-t">con más pliegues alternados</text></svg>`;
     const ADV = `<svg viewBox="0 0 60 54" aria-hidden="true"><path d="M30 4 L57 50 L3 50 Z" fill="#FFD21F" stroke="#16222A" stroke-width="3" stroke-linejoin="round"/><rect x="27.5" y="18" width="5" height="18" rx="2" fill="#16222A"/><circle cx="30" cy="42" r="3" fill="#16222A"/></svg>`;
     $('#fig41').innerHTML = `
       <div class="f41-p"><h4>Filtración por gravedad</h4>${grav}</div>
       <div class="f41-p"><h4>Filtración al vacío</h4>${vac}</div>
-      <div class="f41-plegado"><p>Plegado del papel de filtro en cuatro</p>${plegado}</div>
+      <div class="f41-plegado"><p>Plegado del papel de filtro: en cuatro (liso) y en abanico</p>${plegado}</div>
       <div class="f41-aviso">${ADV}<ul>
         <li>El kitasato debe ser de paredes gruesas.</li>
         <li>Para cortar el vacío:<ol><li>Desconectar primero la manguera del kitasato.</li><li>Después cerrar la trompa.</li></ol></li>
@@ -1913,7 +1919,7 @@ table.reg td small{font-size:12px;margin-left:4px}
       liso: [
         ['Disco', 'Partí de un papel circular cualitativo, de un diámetro adecuado al embudo.', () => disco(true)],
         ['Mitad', 'Doblalo por la mitad sobre un diámetro. No marques el doblez con la uña cerca del centro: es la zona que después soporta el peso del líquido.', () => mitad('cuarto')],
-        ['Cuarto', 'Doblá otra vez por la mitad: queda un cuarto de círculo. Este es el papel “doblado en cuatro” del manual.', () => cuarto(false)],
+        ['Cuarto', 'Doblá otra vez por la mitad: queda un cuarto de círculo. Este es el papel “doblado en cuatro”.', () => cuarto(false)],
         ['Esquina rasgada', 'Opcional: rasgá una esquina pequeña de la capa externa. Así esa capa se apoya mejor contra el vidrio y no entra aire por el escalón que forman los dobleces.', () => cuarto(true)],
         ['Cono', 'Abrí el cuarto dejando tres capas de un lado y una del otro: queda un cono liso. La parte de tres capas va contra el lado del embudo por donde baja el líquido de la varilla.', () => cono()],
         ['En el embudo', 'Colocalo en el embudo, humedecelo con agua de la piseta y presioná el borde para que se adhiera sin burbujas (paso 3). El borde del papel queda medio a un centímetro por debajo del borde del embudo.', () => embudo(`<path d="M86 54 L214 54 L150 140 Z" fill="#fff" stroke="#7D8A91" stroke-width="1.6"/><path d="M86 54 L150 140 L150 62 Q118 62 86 54 Z" fill="#E4E9EB"/>${gotas}`)]
@@ -1935,8 +1941,8 @@ table.reg td small{font-size:12px;margin-left:4px}
     ];
 
     raiz.innerHTML = `
-      <h3>1 · Plegado del papel de filtro <span class="ref manual">Paso 2 · figura 4.1</span></h3>
-      <p class="note">El manual nombra los dos plegados pero no describe cómo hacerlos. Recorré cada uno paso a paso y probalo con un papel real.</p>
+      <h3>1 · Plegado del papel de filtro <span class="ref sec">Paso 2 · figura 4.1</span></h3>
+      <p class="note">Recorré cada uno paso a paso y probalo con un papel real.</p>
       <div class="seg" id="pl-tipo" role="group" aria-label="Plegado">
         <button type="button" data-t="liso">Liso (en cuatro)</button><button type="button" data-t="abanico">Plegado (en abanico)</button>
       </div>
@@ -1950,7 +1956,7 @@ table.reg td small{font-size:12px;margin-left:4px}
       </div>
       <h4>¿Liso o plegado?</h4>
       <div class="pl-quiz" id="pl-quiz">${QUIZ.map(([q], i) => `<div class="pl-q" data-q="${i}"><p>${q}</p><div class="botones"><button class="btn ghost sm" type="button" data-r="liso">Liso</button><button class="btn ghost sm" type="button" data-r="plegado">Plegado</button></div><p class="pl-fb" aria-live="polite"></p></div>`).join('')}</div>
-      <p class="modelo"><b>Modelo.</b> Esquemas de los plegados más usados en los laboratorios de enseñanza. El manual describe solo el resultado (“doblar uno en cuatro y el otro en abanico”); la secuencia, la esquina rasgada y la distancia entre el borde del papel y el del embudo son prácticas habituales que <b>no figuran en el manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> Esquemas de los plegados más usados en los laboratorios de enseñanza. La práctica describe solo el resultado (“doblar uno en cuatro y el otro en abanico”); la secuencia, la esquina rasgada y la distancia entre el borde del papel y el del embudo son prácticas habituales.</p>`;
 
     const escena = $('#pl-escena', raiz), msg = $('#pl-msg', raiz);
     function pintar() {
@@ -1999,8 +2005,8 @@ table.reg td small{font-size:12px;margin-left:4px}
     let iv = null;
 
     raiz.innerHTML = `
-      <h3>2 · El equipo al vacío <span class="ref manual">Pasos 6 a 8 · 4.5</span></h3>
-      <p class="note">Armá el equipo, abrí la trompa, conectá la manguera y mirá cómo baja la presión dentro del kitasato. Después cortá el vacío: primero en el orden del manual y después al revés. También podés sacar la trampa, el cono de goma o cambiar el kitasato por un erlenmeyer.</p>
+      <h3>2 · El equipo al vacío <span class="ref sec">Pasos 6 a 8 · 4.5</span></h3>
+      <p class="note">Armá el equipo, abrí la trompa, conectá la manguera y mirá cómo baja la presión dentro del kitasato. Después cortá el vacío: primero en el orden de la práctica y después al revés. También podés sacar la trampa, el cono de goma o cambiar el kitasato por un erlenmeyer.</p>
       <div class="sim-grid vac-grid">
         <div class="pila">
           <div class="escena" id="vac-escena"></div>
@@ -2032,7 +2038,7 @@ table.reg td small{font-size:12px;margin-left:4px}
         <div class="bitacora"><table><thead><tr><th>N.º</th><th>Armado</th><th>Operación</th><th>Presión (kPa)</th><th>Resultado</th></tr></thead><tbody id="vac-bit"></tbody></table></div>
       </div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="vac-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> La trompa de agua, abierta, lleva la presión del sistema hacia 15 kPa absolutos (la presión real depende del caudal y de la temperatura del agua); la presión se acerca a ese valor exponencialmente, en unos pocos segundos. Sin cono de goma entra aire y la presión no baja de unos 92 kPa. Si se cierra la trompa con la manguera conectada, el sistema todavía está en vacío y aspira el agua que queda dentro de la trompa, por debajo de la llave (se toman 60 mL como máximo); después entra aire por la salida de la trompa y la presión se iguala con la atmosférica. Sin trampa, esa agua cae en el kitasato. Un erlenmeyer común se considera en riesgo cuando la presión baja de 60 kPa durante más de 2 s. Todos los valores son ilustrativos: <b>no son datos del manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> La trompa de agua, abierta, lleva la presión del sistema hacia 15 kPa absolutos (la presión real depende del caudal y de la temperatura del agua); la presión se acerca a ese valor exponencialmente, en unos pocos segundos. Sin cono de goma entra aire y la presión no baja de unos 92 kPa. Si se cierra la trompa con la manguera conectada, el sistema todavía está en vacío y aspira el agua que queda dentro de la trompa, por debajo de la llave (se toman 60 mL como máximo); después entra aire por la salida de la trompa y la presión se iguala con la atmosférica. Sin trampa, esa agua cae en el kitasato. Un erlenmeyer común se considera en riesgo cuando la presión baja de 60 kPa durante más de 2 s. Todos los valores son ilustrativos.</p>`;
 
     const escena = $('#vac-escena', raiz), msg = $('#vac-msg', raiz);
     function decir(t, mal) { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); }
@@ -2100,7 +2106,7 @@ table.reg td small{font-size:12px;margin-left:4px}
         st.tBajo += dt;
         if (st.tBajo > 2) {
           st.roto = true; st.trompa = false; st.P = P_ATM;
-          decir('<b>Simulación detenida: el erlenmeyer común no resiste el vacío.</b> Con 40 kPa o más de diferencia de presión, un recipiente de paredes finas puede implotar y proyectar vidrio en todas direcciones. Por eso el manual exige un kitasato de paredes gruesas y en buen estado (sección 4.5).', true);
+          decir('<b>Simulación detenida: el erlenmeyer común no resiste el vacío.</b> Con 40 kPa o más de diferencia de presión, un recipiente de paredes finas puede implotar y proyectar vidrio en todas direcciones. Por eso se exige un kitasato de paredes gruesas y en buen estado (sección 4.5).', true);
           anotar('Vacío sostenido', 'el erlenmeyer se fisuró (implosión)', true);
         }
       }
@@ -2161,7 +2167,7 @@ table.reg td small{font-size:12px;margin-left:4px}
   const fil = (function filtracion() {
     const raiz = $('#sim-filtracion');
     const TEC0 = {
-      reposo: '10', papeles: 'secos', enfriar: 'desecador', acido: 'no', porcion: '10', secado: '60',
+      reposo: '10', papeles: 'secos', enfriar: 'desecador', acido: 'si', porcion: '10', secado: '60',
       liso: { humedecer: 'si', decantar: 'si', policia: 'si' },
       plegado: { humedecer: 'si', decantar: 'si', policia: 'si' },
       vacio: { humedecer: 'si', decantar: 'si', policia: 'si', tamano: 'justo' }
@@ -2181,11 +2187,11 @@ table.reg td small{font-size:12px;margin-left:4px}
 
     const SEL = (k, et, ops) => `<label class="campo">${et}<select data-tec="${k}">${ops.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`;
     raiz.innerHTML = `
-      <h3>3 · Separación del precipitado <span class="ref manual">Pasos 1 a 9</span></h3>
-      <p class="note">Prepará los tres vasos, separá el CaCO<sub>3</sub> con papel liso, papel plegado y al vacío, lavalo, secalo hasta masa constante y pesalo. La técnica viene elegida como indica el manual; cambiala para ver qué error introduce cada descuido.</p>
+      <h3>3 · Separación del precipitado <span class="ref sec">Pasos 1 a 9</span></h3>
+      <p class="note">Prepará los tres vasos, separá el CaCO<sub>3</sub> con papel liso, papel plegado y al vacío, lavalo, secalo hasta masa constante y pesalo. La técnica viene elegida como indica la práctica; cambiala para ver qué error introduce cada descuido.</p>
       <div class="grupo-global">
         <div class="tec">
-          ${SEL('reposo', 'Reposo después de mezclar (paso 1)', [['10', '10 minutos (manual)'], ['0', 'Filtrar enseguida'], ['30', '30 minutos']])}
+          ${SEL('reposo', 'Reposo después de mezclar (paso 1)', [['10', '10 minutos (procedimiento)'], ['0', 'Filtrar enseguida'], ['30', '30 minutos']])}
           ${SEL('papeles', 'Papeles antes de pesarlos (paso 2)', [['secos', 'Secados en estufa y enfriados en desecador'], ['caja', 'Tal como salen de la caja']])}
         </div>
         <div class="botones">
@@ -2225,8 +2231,8 @@ table.reg td small{font-size:12px;margin-left:4px}
             <div class="botones"><button class="btn sm" type="button" data-acc="filtrar">Filtrar y medir el tiempo</button></div></div>
           <div class="grupo"><p>Paso 5 · Lavado</p>
             <div class="tec">
-              ${SEL('porcion', 'Porción de agua destilada', [['5', '5 mL'], ['10', '10 mL (manual)'], ['30', '30 mL']])}
-              ${SEL('acido', 'Gotas para el ensayo', [['no', 'Sin acidificar (como dice el manual)'], ['si', 'Acidificadas con HNO₃ diluido']])}
+              ${SEL('porcion', 'Porción de agua destilada', [['5', '5 mL'], ['10', '10 mL (procedimiento)'], ['30', '30 mL']])}
+              ${SEL('acido', 'Gotas para el ensayo', [['si', 'Acidificadas con HNO₃ diluido'], ['no', 'Sin acidificar']])}
             </div>
             <div class="botones">
               <button class="btn ghost sm" type="button" data-acc="lavar">Lavar con una porción</button>
@@ -2246,7 +2252,7 @@ table.reg td small{font-size:12px;margin-left:4px}
       </div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="fil-borrar">Borrar el registro</button></div>
       <div class="explain" id="fil-modelo" hidden></div>
-      <p class="modelo"><b>Modelo.</b> <i>Tiempo.</i> Ley de Darcy para filtración con formación de torta (ecuación de Ruth): <i>t</i> = <i>μ V</i> (<i>R</i><sub>papel</sub> + <i>α M</i>/2<i>A</i>)/(<i>A</i> Δ<i>P</i>), aplicada por separado al líquido decantado (85 mL, papel limpio) y al trasvase (30 mL, mientras se forma la torta); volcando todo junto, los 115 mL atraviesan la torta. Superficie útil: 12 cm² (liso), 24 cm² (plegado), 38 cm² (Büchner de 7 cm). Δ<i>P</i>: 0,8 kPa por gravedad, 70 kPa al vacío. <i>R</i><sub>papel</sub> = 2,3 × 10<sup>9</sup> m<sup>−1</sup> y <i>α</i> = 1 × 10<sup>10</sup> m kg<sup>−1</sup> con 10 min de reposo; sin reposo, las partículas son más finas y ambos aumentan. Se suman 2 min de manipulación (verter, trasvasar). <i>Pérdidas.</i> Partículas finas que atraviesan el papel: 0,3 a 0,8 % con 10 min de reposo, 2 a 4 % sin reposo, 1,6 veces más al vacío; papel sin humedecer o demasiado grande en el Büchner: 1 a 3 % más; sólido que queda en el vaso: 0,1 a 0,3 % con varilla policía, 1,5 a 3,5 % sin ella; solubilidad según el <i>K</i><sub>ps</sub> del cuadro A.17. <i>Lavado.</i> El papel y la torta retienen 2,0 mL (gravedad) o 0,8 mL (vacío) de líquido; cada porción lo diluye como en la <a href="#calc-lavado">calculadora de lavado</a>; el NaCl que queda se pesa con el precipitado. Ensayo con AgNO<sub>3</sub>: turbidez visible desde unos 2 × 10<sup>−5</sup> mol L<sup>−1</sup> de Cl<sup>−</sup>; sin acidificar, el carbonato da además una opalescencia leve que no desaparece con más lavados. <i>Secado.</i> El agua retenida se evapora exponencialmente, con una constante de 20 min (papel en embudo) o 12 min (Büchner); enfriado al aire, el papel recupera entre 0,4 y 1,2 % de su masa en humedad; el papel “de la caja” tiene 4 a 7 % de humedad. Balanza analítica de 0,1 mg. Papeles: 0,88 a 1,02 g (11 cm) y 0,30 a 0,36 g (7 cm). Todos los valores son ilustrativos: <b>no son datos del manual</b>, salvo las cantidades de reactivos, la masa molar y el <i>K</i><sub>ps</sub>.</p>`;
+      <p class="modelo"><b>Modelo.</b> <i>Tiempo.</i> Ley de Darcy para filtración con formación de torta (ecuación de Ruth): <i>t</i> = <i>μ V</i> (<i>R</i><sub>papel</sub> + <i>α M</i>/2<i>A</i>)/(<i>A</i> Δ<i>P</i>), aplicada por separado al líquido decantado (85 mL, papel limpio) y al trasvase (30 mL, mientras se forma la torta); volcando todo junto, los 115 mL atraviesan la torta. Superficie útil: 12 cm² (liso), 24 cm² (plegado), 38 cm² (Büchner de 7 cm). Δ<i>P</i>: 0,8 kPa por gravedad, 70 kPa al vacío. <i>R</i><sub>papel</sub> = 2,3 × 10<sup>9</sup> m<sup>−1</sup> y <i>α</i> = 1 × 10<sup>10</sup> m kg<sup>−1</sup> con 10 min de reposo; sin reposo, las partículas son más finas y ambos aumentan. Se suman 2 min de manipulación (verter, trasvasar). <i>Pérdidas.</i> Partículas finas que atraviesan el papel: 0,3 a 0,8 % con 10 min de reposo, 2 a 4 % sin reposo, 1,6 veces más al vacío; papel sin humedecer o demasiado grande en el Büchner: 1 a 3 % más; sólido que queda en el vaso: 0,1 a 0,3 % con varilla policía, 1,5 a 3,5 % sin ella; solubilidad según el <i>K</i><sub>ps</sub> del cuadro A.17. <i>Lavado.</i> El papel y la torta retienen 2,0 mL (gravedad) o 0,8 mL (vacío) de líquido; cada porción lo diluye como en la <a href="#calc-lavado">calculadora de lavado</a>; el NaCl que queda se pesa con el precipitado. Ensayo con AgNO<sub>3</sub>: turbidez visible desde unos 2 × 10<sup>−5</sup> mol L<sup>−1</sup> de Cl<sup>−</sup>; sin acidificar, el carbonato da además una opalescencia leve que no desaparece con más lavados. <i>Secado.</i> El agua retenida se evapora exponencialmente, con una constante de 20 min (papel en embudo) o 12 min (Büchner); enfriado al aire, el papel recupera entre 0,4 y 1,2 % de su masa en humedad; el papel “de la caja” tiene 4 a 7 % de humedad. Balanza analítica de 0,1 mg. Papeles: 0,88 a 1,02 g (11 cm) y 0,30 a 0,36 g (7 cm). Todos los valores son ilustrativos: <b>son valores del modelo</b>, salvo las cantidades de reactivos, la masa molar y el <i>K</i><sub>ps</sub>.</p>`;
 
     const escenaEl = $('#fil-escena', raiz), msg = $('#fil-msg', raiz);
     function decir(t, mal) { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); }
@@ -2478,7 +2484,7 @@ table.reg td small{font-size:12px;margin-left:4px}
           o.c *= Math.pow(o.Vr / (o.Vr + v), LAV_K);
           s.lavados.push(v);
           const tl = (o.tw * v * 1e-6) / 60 + 0.3;
-          decir(`Porción ${s.lavados.length}: ${v} mL de agua destilada sobre el precipitado. Escurrió en unos ${num(tl, 1)} min. ${s.lavados.length < 3 && v === 10 ? 'El manual indica tres porciones.' : 'Ahora podés hacer el ensayo con AgNO<sub>3</sub>.'}`);
+          decir(`Porción ${s.lavados.length}: ${v} mL de agua destilada sobre el precipitado. Escurrió en unos ${num(tl, 1)} min. ${s.lavados.length < 3 && v === 10 ? 'La práctica indica tres porciones.' : 'Ahora podés hacer el ensayo con AgNO<sub>3</sub>.'}`);
           anotar(m, 'Lavar (paso 5)', `porción ${s.lavados.length}: ${v} mL`, '');
           break;
         }
@@ -2486,7 +2492,7 @@ table.reg td small{font-size:12px;margin-left:4px}
           const e = ensayo(m);
           s.ensayos.push({ n: s.lavados.length, r: e.r, nivel: e.nivel, acido: F.tec.acido });
           let txt = `Ensayo del último lavado${s.lavados.length ? ` (después de ${s.lavados.length} porciones)` : ' (sin lavar todavía)'}: <b>${e.r}</b>. `;
-          if (e.carbonato && !e.cl) txt += 'Ya casi no quedan cloruros: esta opalescencia leve no disminuye aunque sigas lavando. Puede ser carbonato de plata u óxido de plata, porque las gotas no se acidificaron (ver la observación del paso 5).';
+          if (e.carbonato && !e.cl) txt += 'Ya casi no quedan cloruros: esta opalescencia leve no disminuye aunque sigas lavando. Puede ser carbonato de plata u óxido de plata, porque las gotas no se acidificaron (ver el paso 5).';
           else if (e.cl) txt += 'Todavía quedan cloruros: seguí lavando con porciones pequeñas y repetí el ensayo.';
           else txt += 'No quedan cloruros: el lavado es suficiente.';
           decir(txt, e.cl);
@@ -2617,7 +2623,7 @@ table.reg td small{font-size:12px;margin-left:4px}
       const nmin = Math.min(nca, nna);
       $('#t-nca').textContent = num(nca, 4); $('#t-nna').textContent = num(nna, 4);
       $('#t-lim').textContent = lim; $('#t-m').textContent = num(nmin * M_CACO3, 3) + ' g';
-      $('#t-nota').innerHTML = `${num(nmin, 4)} mol × 100,09 g mol<sup>−1</sup> = ${num(nmin * M_CACO3, 4)} g. ${Math.abs(nca - nna) < 1e-12 ? 'Con 0,025 mol de cada uno, el manual redondea a 2,50 g.' : `Sobra ${num(Math.abs(nca - nna), 4)} mol de ${nca > nna ? 'CaCl₂' : 'Na₂CO₃'}, que queda en el filtrado.`}`;
+      $('#t-nota').innerHTML = `${num(nmin, 4)} mol × 100,09 g mol<sup>−1</sup> = ${num(nmin * M_CACO3, 4)} g. ${Math.abs(nca - nna) < 1e-12 ? 'Con 0,025 mol de cada uno, se redondea a 2,50 g.' : `Sobra ${num(Math.abs(nca - nna), 4)} mol de ${nca > nna ? 'CaCl₂' : 'Na₂CO₃'}, que queda en el filtrado.`}`;
     } else { ['#t-nca', '#t-nna', '#t-lim', '#t-m'].forEach(s => { $(s).textContent = '—'; }); $('#t-nota').textContent = 'Completá los cuatro valores.'; }
 
     // Solubilidad

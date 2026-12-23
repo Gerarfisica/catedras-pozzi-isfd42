@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -534,7 +542,7 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -570,12 +578,12 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
     <div class="def gas"><span class="lbl">Néctar</span>Jugo o pulpa diluidos con agua y endulzados, con un contenido mínimo de fruta.</div>
     <div class="def solid"><span class="lbl">Bebidas y polvos para preparar bebidas</span>Pueden contener poco o nada de fruta, con saborizantes, colorantes, acidulantes y edulcorantes.</div>
   </div>
-  <p>Los análisis fisicoquímicos permiten verificar la identidad y la calidad del producto. <span class="key">Ningún parámetro aislado alcanza: se interpretan en conjunto.</span> Por ejemplo, un jugo natural tiene sólidos solubles, acidez y vitamina C dentro de intervalos característicos de la fruta, una relación °Brix/acidez típica, pulpa y una alcalinidad de cenizas apreciable (sales de potasio de la fruta). Un néctar o una bebida tienen menos fruta: la alcalinidad de las cenizas, la pulpa y la vitamina C natural son menores, mientras que los °Brix pueden ser similares por el azúcar agregado. El agregado de ácido cítrico o ascórbico se detecta comparando varios parámetros entre sí.</p>
+  <p>Los análisis fisicoquímicos permiten verificar la identidad y la calidad del producto. <span class="key">Ningún parámetro aislado alcanza: se interpretan en conjunto.</span> Por ejemplo, un jugo natural tiene sólidos solubles, acidez y vitamina C dentro de intervalos característicos de la fruta, una relación °Brix/acidez típica, pulpa y una alcalinidad de cenizas apreciable (sales de potasio de la fruta). Un néctar o una bebida tienen menos fruta: la alcalinidad de las cenizas, la pulpa y la vitamina C natural son menores, mientras que los °Brix pueden ser similares por el azúcar agregado. Una bebida con edulcorantes, en cambio, puede quedar cerca de 2 °Brix. El agregado de ácido cítrico o ascórbico se detecta comparando varios parámetros entre sí.</p>
   <div class="nota extra">
-    <p><b>Qué pide el Código para el jugo de naranja</b> (artículo 1050, según el texto consultado): al menos 11 °Brix corregidos, relación entre sólidos solubles y acidez de 8 o más, al menos 30 mg de vitamina C por 100 mL y no más de 8 % en volumen de sólidos en suspensión. Las cuatro cosas se miden en esta práctica.</p>
+    <p><b>Qué pide el Código para el jugo de naranja</b> (artículo 1050): al menos 11 °Brix corregidos, relación entre sólidos solubles y acidez de 8 o más, al menos 30 mg de vitamina C por 100 mL y no más de 8 % en volumen de sólidos en suspensión. Las cuatro cosas se miden en esta práctica.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>¿Está el néctar en el Código?</b> En el capítulo XII consultado (artículos 1040 a 1051) hay jugos, jugos endulzados y pulpas, pero no aparece la palabra néctar. El Codex Alimentarius sí lo define, con un mínimo de 50 % de jugo para el de naranja. Antes de usar este párrafo en clase conviene confirmar la norma vigente.</p>
+  <div class="nota extra">
+    <p><b>El néctar en el Código.</b> El artículo 1065 bis lo define para damasco, ciruela, durazno, manzana y pera, con no menos de 50 % en volumen de jugo y pulpa. La naranja no está en esa lista. Para el néctar de naranja, el Codex Alimentarius también pide un mínimo de 50 %. Antes de citar el Código, confirmá la versión vigente.</p>
 
   </div>
 </section>
@@ -613,10 +621,10 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
     </tbody></table></div>
     <p class="note">Con un litro de cada producto alcanza y sobra. La vitamina C se valora apenas se exprime o se abre el envase, porque es lo que más cambia con las horas.</p>
   </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 52.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 52.10</span></h3>
   <p>Ver las fichas de las prácticas QAl-012, 013, 014, 016, 017, 018 y 024.</p>
   <div class="fds-grid">
-    <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo)</h4><dl>
+    <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo, jugos, néctares y bebidas en polvo)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd>
       <dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
@@ -627,17 +635,17 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 52</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure>
     <div class="fig521" id="fig521"></div>
-    <figcaption><b>Figura 52.1:</b> Plan del análisis fisicoquímico de jugos.</figcaption>
+    <figcaption><b>Figura 52.1:</b> Plan del análisis fisicoquímico de jugos. De las cenizas se mide la alcalinidad.</figcaption>
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Exprimir las naranjas y filtrar por colador. Reconstituir la bebida en polvo según el envase. Desgasificar si corresponde. Registrar los datos del rótulo de cada producto.<br><a class="ir no-print" href="#rotulos">Anotar los rótulos →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Cada equipo determina uno o dos parámetros en los cuatro productos, siguiendo la práctica correspondiente: °Brix, pH, acidez titulable (como ácido cítrico), densidad, vitamina C, alcalinidad de las cenizas y color.<br><a class="ir no-print" href="#sim-mesa">Practicarlo en la mesa de análisis →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Pulpa.</b> Centrifugar 10 mL de cada producto en un tubo graduado durante 10 minutos y leer el volumen de sedimento.<br><a class="ir no-print" href="#sim-pulpa">Practicarlo con la centrífuga virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Pulpa.</b> Centrifugar 10 mL de cada producto en un tubo graduado durante 10 minutos, a unas 370 veces la gravedad (unas 1500 rpm con un radio de 15 cm), y leer el volumen de sedimento.<br><a class="ir no-print" href="#sim-pulpa">Practicarlo con la centrífuga virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Reunir todos los resultados en una planilla común.<br><a class="ir no-print" href="#datos">Ir a la planilla →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Falta la velocidad de la centrífuga.</b> Con solo el tiempo, dos equipos pueden dar resultados distintos para el mismo jugo. El método usual del Departamento de Agricultura de Estados Unidos (USDA) fija 370 veces la gravedad durante 10 minutos. En un rotor de 15 cm son unas 1500 vueltas por minuto. Conviene anotar la velocidad y el radio del rotor junto al resultado.</p>
+  <div class="nota extra">
+    <p><b>La velocidad.</b> Los 370 g son los del método usual del Departamento de Agricultura de Estados Unidos (USDA). Conviene anotar la velocidad y el radio del rotor junto al resultado.</p>
     <p><b>Un mismo equipo para los cuatro productos.</b> Así lo pide el paso 2, y tiene una ventaja: los errores del instrumento se repiten en todos y pesan menos al comparar.</p>
   </div>
 </section>
@@ -685,7 +693,7 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="a-borrar">Borrar la planilla</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> El jugo exprimido y el envasado tienen composiciones fijas, coherentes con las de las prácticas QAl-012, 013, 014, 016, 017 y 024. El néctar y la bebida en polvo se calculan mezclando los ingredientes de su rótulo. La composición del jugo problema la tiene el docente. El pH sale de un balance de cargas con los p<i>K</i><sub>a</sub> del cítrico, y la densidad, de tablas de sacarosa. Cada medición lleva un error al azar del tamaño de su instrumento.</p>
-      <p><b>Del manual:</b> los métodos, los volúmenes y las alcalinidades de 34 y 17 mL del ejemplo de 52.7. <b>No es del manual:</b> el resto de la composición, elegida dentro de intervalos usuales. El color es ilustrativo. El DCPIP se supuso valorado en el día, con 0,137 mg por mL.</p>
+      <p><b>Datos de la práctica:</b> los métodos, los volúmenes y las alcalinidades de 34 y 17 mL del ejemplo de 52.7. <b>Valor del modelo:</b> el resto de la composición, elegida dentro de intervalos usuales. El color es ilustrativo. El DCPIP se supuso valorado en el día, con 0,137 mg por mL.</p>
     </div>
   </div>
 
@@ -715,7 +723,7 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
         </div>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> Rotor basculante de 15 cm de radio. La fuerza relativa es 1,118 × 10<sup>−5</sup> · <i>r</i> · <i>n</i><sup>2</sup>, con <i>r</i> en cm y <i>n</i> en vueltas por minuto. Con poca fuerza o poco tiempo la pulpa no termina de bajar; con mucha, el sedimento se compacta y ocupa menos. <b>Del manual:</b> 10 mL, tubo de 15 mL y 10 minutos. <b>No es del manual:</b> la pulpa de cada producto y la velocidad de referencia. <b>Es ilustrativo</b> cuánto cambia la lectura con la fuerza y el tiempo.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Rotor basculante de 15 cm de radio. La fuerza relativa es 1,118 × 10<sup>−5</sup> · <i>r</i> · <i>n</i><sup>2</sup>, con <i>r</i> en cm y <i>n</i> en vueltas por minuto. Con poca fuerza o poco tiempo la pulpa no termina de bajar; con mucha, el sedimento se compacta y ocupa menos. <b>Datos de la práctica:</b> 10 mL, tubo de 15 mL y 10 minutos. <b>Valor del modelo:</b> la pulpa de cada producto y la velocidad de referencia. <b>Es ilustrativo</b> cuánto cambia la lectura con la fuerza y el tiempo.</p></div>
   </div>
 
   <div class="sim" id="sim-receta">
@@ -761,7 +769,7 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 52</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 52.1: Resultados integrados" data-orden="1">
     <div class="tabla-wrap"><table class="reg c521" id="cuadro-52-1"><thead><tr><th>Parámetro</th><th>Exprimido</th><th>Envasado 100 %</th><th>Néctar</th><th>Bebida en polvo</th></tr></thead><tbody id="t1"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 52.1:</b> Resultados integrados.</p>
+    <p class="cuadro-cap"><b>Cuadro 52.1:</b> Resultados integrados. La alcalinidad va en mL de ácido 0,1 M por 100 mL de producto.</p>
   </div>
   <div class="botones no-print">
     <button class="btn sm" type="button" id="t-ver">Revisar la planilla</button>
@@ -769,13 +777,13 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
     <button class="btn ghost sm" type="button" id="t-csv">Descargar CSV</button>
   </div>
   <p class="explain no-print" id="t-msg" aria-live="polite" style="margin-top:12px">Anotá los resultados de cada equipo. El índice de madurez se calcula con los °Brix y la acidez.</p>
-  <div class="nota extra obs">
-    <p><b>Unidades que faltan en el cuadro.</b> La alcalinidad se expresa en mL de ácido 0,1 M por 100 mL de producto, como en el ejemplo de 52.7. El índice de madurez divide °Brix, que son g por 100 g, por una acidez en g por 100 mL. Alcanza para comparar los cuatro productos, pero da un 4 a 5 % menos que con la acidez en g por 100 g.</p>
+  <div class="nota extra">
+    <p><b>El índice de madurez.</b> El índice de madurez divide °Brix, que son g por 100 g, por una acidez en g por 100 mL. Alcanza para comparar los cuatro productos, pero da un 4 a 5 % menos que con la acidez en g por 100 g.</p>
   </div>
   <div class="bloque-extra" id="rotulos">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Datos de los rótulos</h3>
-    <p class="note">Los pide el paso 1 y hacen falta para la conclusión, pero el cuadro 52.1 no les da lugar.</p>
+    <p class="note">Los pide el paso 1 y hacen falta para la conclusión.</p>
     <div data-informe="Datos de los rótulos (52.4)" data-orden="2"><div class="tabla-wrap"><table class="reg rotu"><thead><tr><th>Dato</th><th>Envasado 100 %</th><th>Néctar</th><th>Bebida en polvo</th></tr></thead><tbody id="t2"></tbody></table></div></div>
   </div>
   <div class="pregunta" style="margin-top:16px" data-informe="Observaciones durante la práctica" data-orden="3">
@@ -787,11 +795,11 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="52.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 52</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Los cálculos de cada parámetro son los de su práctica. Además, calcular el índice de madurez y, para el néctar, estimar el porcentaje de jugo a partir de un parámetro propio de la fruta, por ejemplo la alcalinidad de las cenizas.</p>
-  <p><b>Ejemplo.</b> Si la alcalinidad de las cenizas es 34 en el jugo exprimido y 17 en el néctar (mL de ácido 0,1 M por 100 mL), el néctar tendría alrededor de 17/34 × 100 = 50 % de jugo, suponiendo que el agua y el azúcar agregados no aportan sales. La estimación es aproximada, porque la composición de la fruta varía.</p>
+  <p><b>Ejemplo.</b> Si la alcalinidad de las cenizas es 34 en el jugo exprimido y 17 en el néctar (mL de ácido 0,1 M por 100 mL), el néctar tendría alrededor de 17/34 × 100 = 50 % de jugo, suponiendo que el agua, el azúcar y los aditivos agregados no aportan sales. Si la lista de ingredientes nombra citrato de sodio, la cuenta da de más. La estimación es aproximada, porque la composición de la fruta varía: según la fruta, los 17 mL del ejemplo pueden corresponder a entre 37 % y 85 % de jugo.</p>
   <p><b>Fuentes de error:</b> las de cada método, más la variabilidad natural de la fruta (variedad, madurez, origen) y la heterogeneidad entre envases.</p>
-  <div class="nota extra obs">
-    <p><b>También los aditivos pueden aportar sales.</b> El supuesto del ejemplo nombra el agua y el azúcar, pero muchas bebidas llevan citrato de sodio como regulador de la acidez. Al calcinarse deja carbonato de sodio y suma alcalinidad como si fuera fruta: 0,1 g por 100 mL agrega unos 10 mL. Antes de estimar hay que leer la lista de ingredientes.</p>
-    <p><b>Cuánto puede variar la fruta.</b> El potasio del jugo de naranja va de 116 a 265 mg por 100 g según una compilación de Tetra Pak. Si la alcalinidad cambia en la misma proporción, los 17 mL del ejemplo corresponden a entre 37 y 85 % de jugo. Probalo en <a href="#sim-porc">¿Cuánto jugo tiene el néctar?</a></p>
+  <div class="nota extra">
+    <p><b>El citrato de sodio.</b> Muchas bebidas llevan citrato de sodio como regulador de la acidez. Al calcinarse deja carbonato de sodio y suma alcalinidad como si fuera fruta: 0,1 g por 100 mL agrega unos 10 mL. Antes de estimar hay que leer la lista de ingredientes.</p>
+    <p><b>Cuánto puede variar la fruta.</b> El potasio del jugo de naranja va de 116 a 265 mg por 100 g según una compilación de Tetra Pak. Se supuso que la alcalinidad cambia en la misma proporción. Probalo en <a href="#sim-porc">¿Cuánto jugo tiene el néctar?</a></p>
   </div>
   <div class="bloque-extra" id="porcentaje">
     <span class="tag">Complementario</span>
@@ -859,7 +867,7 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 52, pp. 219–221. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -867,7 +875,7 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -957,7 +965,7 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1400,8 +1408,8 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
 /* =========================================================
    QAl-023 · Análisis fisicoquímico de jugos
    (Tomo IV, capítulo 52) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1649,7 +1657,7 @@ table.reg.c521 .lab3 input{min-width:0;padding:6px 3px;text-align:center;font-si
       card('Densidad', pan('0 0 190 140', 'Densímetro en una probeta con jugo', `<rect x="33" y="40" width="34" height="92" fill="${naranjada}"/><g transform="translate(50 32) scale(.62)">${DEN(60)}</g><path d="M31 18 V126 Q31 132 26 134 H74 Q69 132 69 126 V18" class="vid" style="fill-opacity:.12"/>` + rotulo(90, 46, 90, ['Densímetro'], 54, 34))) +
       card('Vitamina C<br><small>(ácido ascórbico)</small>', pan('0 0 190 140', 'Erlenmeyer con DCPIP, 2,6-diclorofenolindofenol', erlen(52, 134, 86, 104, { id: 'f2', nivel: .5, color: '#FFD45E' }) + rotulo(78, 14, 112, ['DCPIP', '(2,6-diclorofenol-', 'indofenol)'], 64, 100))) +
       card('Color', pan('0 0 190 140', 'Colorímetro y cubeta con jugo', `<path d="M10 74 L24 56 H126 L138 74 V118 H10 Z" class="met"/><path d="M30 60 H76 L82 74 H24 Z" fill="#2F64A3" stroke="#16222A"/><rect x="88" y="82" width="42" height="18" rx="3" fill="#BFE4F5" stroke="#4A5A63"/><rect x="152" y="46" width="24" height="72" class="vid" style="fill-opacity:.2"/><rect x="154" y="66" width="20" height="50" fill="${naranjada}"/>`)) +
-      card('Cenizas<br><small>(residuo mineral)</small>', pan('0 0 190 140', 'Mufla a 550 °C con un crisol', mufla(30, 6, 150, 126, 550, crisol(105, 84, 42)))) +
+      card('Cenizas<br><small>(alcalinidad)</small>', pan('0 0 190 140', 'Mufla a 550 °C con un crisol', mufla(30, 6, 150, 126, 550, crisol(105, 84, 42)))) +
       card('Pulpa<br><small>(centrifugación)</small>', pan('0 0 236 140', 'Tubo con jugo antes de centrifugar y tubo con sobrenadante, jugo, y sedimento, pulpa', tubos)) +
       `</div></div><div class="avs"><div class="av">${tri}<span>Usar las mismas condiciones para las cuatro muestras.</span>${pan('0 0 190 84', 'Las cuatro muestras, todas aprobadas', vasoJ(26, 62, 34, 50, .72, naranjada) + `<g transform="translate(58 16) scale(.42)">${carton(0, 0, 74, 106, [])}${carton(114, 0, 74, 106, [], 1)}</g><g transform="translate(152 14) scale(.44)"><path d="M0 0 H74 V106 H0 Z" fill="#F7A53B" stroke="#9A5A10" stroke-width="3"/>${mediaN(37, 53, 22)}</g>` + [26, 74, 122, 168].map(x => ok(x, 72)).join(''))}</div><div class="av">${tri}<span>Las muestras no se consumen.</span>${pan('0 0 110 84', 'Vaso tachado', vasoJ(55, 76, 44, 60, .72, naranjada) + '<circle cx="55" cy="42" r="37" fill="none" stroke="#E3261B" stroke-width="6"/><path d="M29 16 L81 68" stroke="#E3261B" stroke-width="6"/>')}</div></div>`;
   })();

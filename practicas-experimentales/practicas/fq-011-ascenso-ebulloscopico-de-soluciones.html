@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -486,7 +494,7 @@ table.reg .agr{background:var(--extra-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -559,16 +567,16 @@ table.reg .agr{background:var(--extra-soft)}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="11.3, 11.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 11</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balón o erlenmeyer de 250 mL con tapón perforado, termómetro de 0,1 °C o termómetro digital, tubo de vidrio corto como salida de vapor, placa calefactora, perlas de vidrio, balanza y probeta.</p>
+  <p><b>Materiales.</b> Erlenmeyer de 250 mL con tapón perforado, termómetro de 0,1 °C con escala hasta 105 °C o más, o termómetro digital, tubo de vidrio corto como salida de vapor, placa calefactora, perlas de vidrio, balanza, cronómetro, soporte con pinza y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Urea y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>La escala del termómetro tiene que pasar de 100 °C.</b> A nivel del mar, la tercera solución hierve cerca de 100,8 °C. Muchos termómetros divididos en 0,1 °C terminan justo en 100 °C (como el que se pide en QGI-018) y no sirven para esta práctica. Conviene indicar el alcance, por ejemplo hasta 105 °C o más.</p></div>
-  <div class="nota extra obs"><p><b>Otros detalles de la lista.</b> Falta un <b>cronómetro</b>, necesario para leer cada 30 s. La probeta figura, pero ningún paso la usa, porque el agua se pesa. Y si se elige un balón de fondo redondo, hacen falta además un soporte con agarradera y una manta calefactora: sobre la placa plana apoya en un solo punto. El erlenmeyer de la figura es la opción más simple.</p></div>
+  
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 11.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 11.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Urea (CO(NH<sub>2</sub>)<sub>2</sub>)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd>
@@ -586,35 +594,32 @@ table.reg .agr{background:var(--extra-soft)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 11</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-11-1">
     <div class="fig111" id="fig111"></div>
-    <figcaption><b>Figura 11.1:</b> Ascenso ebulloscópico.</figcaption>
+    <figcaption><b>Figura 11.1:</b> Ascenso ebulloscópico. Entre una meseta y la siguiente, la temperatura baja por debajo del gráfico (enfriamiento y agregado de urea) y vuelve a subir.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>El gráfico de la figura está simplificado.</b> Entre una meseta y la siguiente, la línea roja sube directamente. En la práctica la temperatura primero <b>baja</b>, porque el paso 3 pide dejar enfriar y la urea se disuelve absorbiendo calor, y después vuelve a subir hasta la nueva meseta. Además, la figura marca 4, 6, 5 y 5 lecturas; con una cada 30 s durante 3 minutos son 7 por meseta, contando la inicial. Los valores de ∆<i>T</i><sub>e</sub> (0,26; 0,51 y 0,77 °C) son correctos.</p></div>
+  
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar 150,0 g de agua en el balón, agregar perlas de vidrio y colocar el tapón con el termómetro (el bulbo sumergido en el líquido, sin tocar el fondo) y el tubo de salida de vapor.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Calentar hasta ebullición suave y constante. Registrar la temperatura cada 30 s durante 3 minutos y promediar (<i>T</i><sub>0</sub>).<br><a class="ir no-print" href="#sim-ensayo">Hacerlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Dejar enfriar un poco, agregar 4,50 g de urea (unos 0,5 molal), disolver y volver a medir la temperatura de ebullición durante 3 minutos.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Agregar otros 4,50 g y repetir. Hacer un tercer agregado.</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Al final, volver a medir el punto de ebullición de agua pura para verificar que la presión no cambió.<br><a class="ir no-print" href="#datos">Pasar las lecturas a los cuadros →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar el recipiente vacío, con las perlas de vidrio y sin el tapón. Pesar en él 150,0 g de agua y colocar el tapón con el termómetro (el bulbo sumergido en el líquido, sin tocar el fondo) y el tubo de salida de vapor.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Calentar hasta ebullición suave y constante. Registrar la temperatura cada 30 s durante 3 minutos y promediar (<i>T</i><sub>0</sub>). Retirar de la placa, dejar entibiar y pesar sin el tapón: la diferencia con el recipiente vacío es el agua que queda.<br><a class="ir no-print" href="#sim-ensayo">Hacerlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Dejar enfriar por debajo de 80 °C antes de sacar el tapón, agregar 4,50 g de urea (unos 0,5 molal), disolver con movimientos circulares, sin agitar con el termómetro, y volver a medir la temperatura de ebullición durante 3 minutos. Dejar entibiar y pesar otra vez: el agua que queda es esa masa menos la del recipiente y la de la urea agregada.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Agregar otros 4,50 g y repetir, también la pesada final. Hacer un tercer agregado.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Al final, vaciar el recipiente, enjuagarlo varias veces con agua destilada, cargar 150 g de agua y perlas nuevas, y volver a medir el punto de ebullición de agua pura para verificar que la presión no cambió.<br><a class="ir no-print" href="#datos">Pasar las lecturas a los cuadros →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Observación principal: falta medir el agua que se evapora.</b> En 11.7 la evaporación figura como fuente de error, pero ningún paso permite corregirla, y es el error que más pesa. El agua hierve en las cuatro mediciones con la salida de vapor abierta: aun con ebullición suave se pierden unos 2 g por minuto (estimación para unos 75 W netos). Al llegar al tercer agregado pueden faltar unos 30 g. La solución ya no es 1,50 molal sino 1,87, y con los 150,0 g iniciales la masa molar daría cerca de 48 g mol<sup>−1</sup> en lugar de 60.</p>
-    <p><b>Sugerencia:</b> pesar el erlenmeyer vacío con las perlas antes de empezar, y volver a pesarlo con la solución después de cada medición, ya tibio. La diferencia, menos la urea agregada, es el agua que quedó. Probalo en el <a href="#sim-ensayo">simulador</a>.</p>
-  </div>
-  <div class="nota extra obs"><p><b>Paso 5: qué hay que hacer antes.</b> El recipiente todavía tiene la solución de urea. Hay que vaciarlo, enjuagarlo varias veces con agua destilada y cargar 150 g de agua nueva y perlas. Para interpretar el resultado: cerca de 100 °C el punto de ebullición cambia unos 0,028 °C por cada hPa (1 °C cada 3,6 kPa, como en QGI-003). Un cambio de 1 hPa ya es el 11 % del ∆<i>T</i><sub>e</sub> de la primera solución. Si hay barómetro, conviene leerlo en cada medición.</p></div>
-  <div class="nota extra obs"><p><b>Paso 3: cuánto es “enfriar un poco”.</b> Sugerencia: retirar el recipiente de la placa y esperar a que baje de 80 °C antes de sacar el tapón y agregar la urea. Agitar con movimientos circulares, nunca con el termómetro.</p></div>
+  <div class="nota extra"><p><b>Cuánto pesa la evaporación.</b> Aun con ebullición suave se pierden unos 2 g de agua por minuto (estimación para unos 75 W netos). Al llegar al tercer agregado pueden faltar unos 30 g: la solución ya no es 1,50 molal sino 1,87, y con los 150,0 g iniciales la masa molar daría cerca de 48 g mol<sup>−1</sup> en lugar de 60. Probalo en el <a href="#sim-ensayo">simulador</a>.</p></div>
+  <div class="nota extra"><p><b>Cómo interpretar el paso 5.</b> Cerca de 100 °C el punto de ebullición cambia unos 0,028 °C por cada hPa (1 °C cada 3,6 kPa, como en QGI-003). Un cambio de 1 hPa ya es el 11 % del ∆<i>T</i><sub>e</sub> de la primera solución. Si hay barómetro, conviene leerlo en cada medición.</p></div>
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="11.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 11</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El agua hirviendo produce quemaduras: no tocar el balón y dejar enfriar antes de agregar sólidos (si se agrega urea a un líquido hirviendo, puede ebullir bruscamente). El sistema debe tener salida de vapor: nunca calentar un recipiente cerrado. Las soluciones de urea se descartan con abundante agua.</p>
+  <p class="lead">El agua hirviendo produce quemaduras: no tocar el erlenmeyer y dejar enfriar antes de agregar sólidos (si se agrega urea a un líquido hirviendo, puede ebullir bruscamente). El sistema debe tener salida de vapor: nunca calentar un recipiente cerrado. Dirigir la salida de vapor hacia donde no haya personas. Apagar la placa si queda poco líquido: en seco, la urea se descompone y libera amoníaco. Trabajar con ventilación. Las soluciones de urea se descartan con abundante agua.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>No prolongar la ebullición ni llegar a sequedad.</b> La urea se descompone al calentarla y libera amoníaco. En solución hirviendo es un proceso lento, que no molesta en el tiempo de la práctica, pero cada molécula descompuesta aporta más de una partícula. Trabajar con ventilación y apagar la placa si queda poco líquido. Dirigir la salida de vapor hacia donde no haya personas: el vapor también quema.</p></div>
+  <div class="nota extra"><p><b>No prolongar la ebullición.</b> En solución hirviendo la urea también se descompone, pero despacio. No molesta en el tiempo de la práctica, aunque cada molécula descompuesta aporta más de una partícula.</p></div>
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
@@ -639,17 +644,17 @@ table.reg .agr{background:var(--extra-soft)}
     <div class="tabla-wrap"><table class="reg" id="cuadro-11-1">
       <thead><tr><th>Solución</th><th>Masa de urea (g)</th><th class="agr">Urea pesada, total (g)</th><th class="agr">Agua al medir (g)</th><th><i>m</i> (mol kg<sup>−1</sup>)</th><th><i>T</i><sub>e</sub> (°C)</th><th>∆<i>T</i><sub>e</sub> (°C)</th></tr></thead>
       <tbody id="c111"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 11.1:</b> Puntos de ebullición. <span class="tag">Complementario</span> Columnas y fila en violeta.</p>
+    <p class="cuadro-cap"><b>Cuadro 11.1:</b> Puntos de ebullición. Se agregaron las columnas y la fila en violeta.</p>
     <div class="pres"><label class="campo">Presión atmosférica (kPa)<input id="d-pr" data-guardar inputmode="decimal"></label></div>
   </div>
-  <p class="note no-print">Si dejás vacías las columnas violetas, se usan los valores del manual: 4,50, 9,00 y 13,50 g de urea y 150,0 g de agua. <i>T</i><sub>e</sub> es el promedio de las lecturas; sin lecturas, se puede escribir a mano.</p>
+  <p class="note no-print">Si dejás vacías las columnas violetas, se usan los valores nominales: 4,50, 9,00 y 13,50 g de urea y 150,0 g de agua. <i>T</i><sub>e</sub> es el promedio de las lecturas; sin lecturas, se puede escribir a mano.</p>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="d-traer">Traer lo medido en el laboratorio virtual</button>
     <button class="btn ghost sm" type="button" id="d-csv">Descargar CSV</button>
     <button class="btn ghost sm" type="button" id="d-vaciar">Vaciar los cuadros</button>
   </div>
   <p class="note no-print" id="d-msg" aria-live="polite">“Traer” completa solo las celdas vacías.</p>
-  <div class="nota extra obs"><p><b>Falta lugar para dos datos.</b> El cuadro 11.1 no tiene fila para el agua pura del paso 5 ni columna para la masa de agua en cada medición. Se agregaron las dos, y también una tabla para las lecturas cada 30 s que hay que promediar.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones" data-orden="3" style="margin-top:16px">
     <label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Aspecto de la ebullición, cuánto tardó en estabilizarse la temperatura, qué pasó al agregar la urea, cuánto bajó el nivel del líquido…"></textarea>
@@ -661,7 +666,7 @@ table.reg .agr{background:var(--extra-soft)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 11</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="ejemplo"><p><b>Ejemplo.</b> 4,50 g de urea en 150,0 g de agua dan <i>m</i> = (4,50/60,06)/0,1500 = 0,500 mol kg<sup>−1</sup> y un ascenso esperado de 0,512 × 0,500 = 0,26 °C. Si se mide ∆<i>T</i><sub>e</sub> = 0,25 °C:</p>
     <div class="cuenta"><span><i>M</i> =</span><span class="frac"><span>0,512 × 4,50</span><span>0,25 × 0,1500</span></span><span>= 61 g mol<sup>−1</sup>.</span></div></div>
-  <p>Fuentes de error: resolución del termómetro (con 0,1 °C, el error en ∆<i>T</i><sub>e</sub> es del orden del 40 % para la primera solución: por eso conviene usar las de mayor molalidad o un termómetro digital de 0,01 °C), sobrecalentamiento, pérdida de agua por evaporación (que aumenta la molalidad) y variación de la presión atmosférica.</p>
+  <p>Fuentes de error: resolución del termómetro (con 0,1 °C, el error en ∆<i>T</i><sub>e</sub> es del orden del 40 % para la primera solución: por eso conviene usar las de mayor molalidad o un termómetro digital de 0,01 °C), sobrecalentamiento, pérdida de agua por evaporación (que aumenta la molalidad; se corrige con la masa de agua medida en cada solución) y variación de la presión atmosférica.</p>
 
   <div class="bloque-extra" id="calc">
     <span class="tag">Complementario</span>
@@ -678,7 +683,7 @@ table.reg .agr{background:var(--extra-soft)}
     </div>
   </div>
   <div class="nota extra"><p><b>De dónde sale el 40 %.</b> Cada lectura tiene una incertidumbre de media división, ± 0,05 °C (cuadro A.8), y ∆<i>T</i><sub>e</sub> resta dos: sumadas dan ± 0,1 °C sobre 0,26 °C, un 39 %. Combinadas en cuadratura, como indica A.5.6 para el nivel superior, dan ± 0,07 °C, un 28 %. Para la tercera solución son 13 % y 9 %.</p></div>
-  <div class="nota extra obs"><p><b><i>K</i><sub>e</sub> = 0,512 vale a 101,3 kPa.</b> La constante depende de la temperatura de ebullición, y por lo tanto de la altura del lugar. Es alrededor de un 2 % menor en Mendoza y un 7 % menor en La Quiaca (estimado con <i>K</i><sub>e</sub> = <i>R T</i><sup>2</sup><i>M</i>/∆<i>H</i><sub>vap</sub>). Cerca del nivel del mar la diferencia no se nota.</p></div>
+  <div class="nota extra"><p><b><i>K</i><sub>e</sub> = 0,512 vale a 101,3 kPa.</b> La constante depende de la temperatura de ebullición, y por lo tanto de la altura del lugar. Es alrededor de un 2 % menor en Mendoza y un 7 % menor en La Quiaca (estimado con <i>K</i><sub>e</sub> = <i>R T</i><sup>2</sup><i>M</i>/∆<i>H</i><sub>vap</sub>). Cerca del nivel del mar la diferencia no se nota.</p></div>
 
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
@@ -751,7 +756,7 @@ table.reg .agr{background:var(--extra-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 11, pp. 43–45, y anexos A.5 y A.7.9. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -759,7 +764,7 @@ table.reg .agr{background:var(--extra-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -849,7 +854,7 @@ table.reg .agr{background:var(--extra-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1421,8 +1426,8 @@ table.reg .agr{background:var(--extra-soft)}
 /* =========================================================
    FQ-011 · Ascenso ebulloscópico de soluciones
    (Tomo II, capítulo 11) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1441,7 +1446,7 @@ table.reg .agr{background:var(--extra-soft)}
 
   LD.iniciar({ codigo: 'FQ-011', titulo: 'Ascenso ebulloscópico de soluciones' });
 
-  /* Datos del manual */
+  /* Datos de la práctica */
   const KE = 0.512, KCA = 1.86, MU = 60.06, AGUA0 = 150, UREA = [0, 4.5, 9, 13.5];
   const NOMB = ['Agua pura', 'Solución 1', 'Solución 2', 'Solución 3', 'Agua pura, al final'];
   const COL = ['#2F64A3', '#C9801B', '#C2452D', '#6A4C9C', '#138A82'];
@@ -1508,14 +1513,15 @@ table.reg .agr{background:var(--extra-soft)}
       ${L(110, 108, 'Termómetro|(0,1 °C)', 197, 122, 'end')}${L(318, 108, 'Salida de|vapor', 270, 142)}${L(98, 196, 'Tapón|perforado|(con salida|de vapor)', 175, 196, 'end')}${L(92, 292, 'Erlenmeyer|(250 mL)', 152, 300, 'end')}${L(84, 362, 'Perlas|de vidrio', 134, 380, 'end')}${L(318, 296, 'Agua|(o solución|de urea)', 262, 344)}${L(84, 424, 'Placa|calefactora', 104, 424, 'end')}</svg>`;
     const g = ejes({ W: 520, H: 330, x0: 0, x1: 25, y0: -.3, y1: 1.15, py: .2, dy: 1, l: 84, tx: 'Tiempo (min)', ty: 'Temperatura (°C)' }), { X, Y } = g;
     const base = g.s.replace(/(text-anchor="end">)(−|-)?([\d,]+)</g, (m, a, sg, v) => `${a}T₀${v === '0,0' ? '' : (sg ? ' − ' : ' + ') + v}<`);
-    const N = [[0, 0, 4], [.26, 5.6, 6], [.51, 13.1, 5], [.77, 19.4, 5]], pts = [];
-    N.forEach(([v, x, n]) => { for (let i = 0; i < n; i++) pts.push([x + i * 1.22, v]); });
+    const N = [[0, .4, 7], [.26, 7, 7], [.51, 14, 7], [.77, 21, 7]], pts = [];
+    N.forEach(([v, x, n]) => { for (let i = 0; i < n; i++) pts.push([x + i * .5, v]); });
+    const baja = -.295, tramos = N.map(([v, x], i) => linea([...(i ? [[x - 1.1, baja]] : []), [x, v], [x + 3, v], ...(i < 3 ? [[x + 4.2, baja]] : [])], X, Y)).join(' ');
     const et = (x, y, a, b, px, py) => `<path class="f-lin" d="M${x} ${y + 20} L${px} ${py}"/><rect x="${x - 58}" y="${y - 15}" width="116" height="35" rx="7" fill="#F7EDCB" stroke="#8A7A45"/><text class="f-lab" x="${x}" y="${y - 1}" text-anchor="middle">${a}</text><text class="f-lab" x="${x}" y="${y + 14}" text-anchor="middle" style="font-weight:500">${b}</text>`;
-    const curva = `<svg viewBox="0 0 520 330" role="img" aria-label="Temperatura en función del tiempo: mesetas en T0, T0 más 0,26, T0 más 0,51 y T0 más 0,77 °C">${base}
+    const curva = `<svg viewBox="0 0 520 330" role="img" aria-label="Temperatura en función del tiempo: mesetas en T0, T0 más 0,26, T0 más 0,51 y T0 más 0,77 °C, con un enfriamiento entre una y otra">${base}
       ${N.map(([v]) => `<path d="M${X(0)} ${Y(v)} H${X(24.5)}" stroke="#2F4FD0" stroke-width="1.4" stroke-dasharray="8 5"/>`).join('')}
-      <path d="${linea(pts, X, Y)}" fill="none" stroke="#D0021B" stroke-width="2.4"/>${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.2" fill="#fff" stroke="#D0021B" stroke-width="2"/>`).join('')}
-      ${et(X(10.6), Y(-.14), 'Solvente puro', '(T₀)', X(3.7), Y(0) + 6).replace(/<path class="f-lin"[^>]+>/, `<path class="f-lin" d="M${X(10.6) - 58} ${Y(-.14)} L${X(3.7) + 5} ${Y(0) + 5}"/>`)}
-      ${et(X(6.6), Y(.55), '1.<tspan dy="-4" font-size="9">er</tspan><tspan dy="4"> agregado</tspan>', '(T₀ + 0,26 °C)', X(8), Y(.26) - 6)}${et(X(11.7), Y(.83), '2.<tspan dy="-4" font-size="9">o</tspan><tspan dy="4"> agregado</tspan>', '(T₀ + 0,51 °C)', X(15), Y(.51) - 6)}${et(X(21), Y(1.05), '3.<tspan dy="-4" font-size="9">er</tspan><tspan dy="4"> agregado</tspan>', '(T₀ + 0,77 °C)', X(21.8), Y(.77) - 6)}</svg>`;
+      <path d="${tramos}" fill="none" stroke="#D0021B" stroke-width="2.4"/>${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.2" fill="#fff" stroke="#D0021B" stroke-width="2"/>`).join('')}
+      ${et(X(3.6), Y(.18), 'Solvente puro', '(T₀)', X(1.9), Y(0) - 6)}
+      ${et(X(8.5), Y(.45), '1.<tspan dy="-4" font-size="9">er</tspan><tspan dy="4"> agregado</tspan>', '(T₀ + 0,26 °C)', X(8.5), Y(.26) - 6)}${et(X(15.5), Y(.69), '2.<tspan dy="-4" font-size="9">o</tspan><tspan dy="4"> agregado</tspan>', '(T₀ + 0,51 °C)', X(15.5), Y(.51) - 6)}${et(X(21.4), Y(1), '3.<tspan dy="-4" font-size="9">er</tspan><tspan dy="4"> agregado</tspan>', '(T₀ + 0,77 °C)', X(22.5), Y(.77) - 6)}</svg>`;
     const marca = (x, ok) => `<circle cx="${x}" cy="33" r="8" fill="${ok ? '#2E9E3F' : '#D0021B'}"/><path d="${ok ? `M${x - 4} 33 l3 3 l5 -6` : `M${x - 3} 30 l6 6 M${x + 3} 30 l-6 6`}" stroke="#fff" stroke-width="2" fill="none"/>`;
     $('#fig111').innerHTML = `<div class="f-p">${montaje}</div><div class="f-col"><div class="f-p">${curva}</div><div class="f-p f-ec"><b>∆T<sub>e</sub> = K<sub>e</sub> · m</b><span>∆<i>T</i><sub>e</sub>: ascenso ebulloscópico<br><i>K</i><sub>e</sub>: constante ebulloscópica<br><i>m</i>: molalidad de la solución</span></div></div>
       <div class="f-avisos"><div>${ALERTA}<span>El tapón debe tener salida de vapor: nunca calentar un recipiente cerrado.</span><svg class="ico" viewBox="0 0 92 44" aria-hidden="true">${TAPON(2)}${marca(36, false)}<path d="M66 22 V8 Q66 4 70 4 H84" fill="none" stroke="#5F7F93" stroke-width="4"/>${TAPON(50)}${marca(83, true)}</svg></div>
@@ -1524,6 +1530,7 @@ table.reg .agr{background:var(--extra-soft)}
 
   /* ---------- Galería y seguridad ---------- */
   const PROPIOS = {
+    crono: '<circle cx="50" cy="86" r="36" fill="#fff" stroke="#4A5A63" stroke-width="4"/><rect x="45" y="36" width="10" height="14" class="met"/><path d="M50 86 V62 M50 86 L64 94" stroke="#C2452D" stroke-width="3"/>',
     tapon: '<path d="M24 58 H76 L68 112 H32 Z" fill="#D9B98C" stroke="#8A6A3F" stroke-width="2"/><ellipse cx="50" cy="58" rx="26" ry="8" fill="#E8D0AA" stroke="#8A6A3F" stroke-width="1.6"/><ellipse cx="42" cy="58" rx="5" ry="2.4" fill="#5E4526"/><ellipse cx="60" cy="58" rx="5" ry="2.4" fill="#5E4526"/>',
     termo: '<rect x="45" y="6" width="10" height="114" rx="5" fill="#fff" stroke="#5F7F93" stroke-width="1.8"/><rect x="48.500" y="40" width="3" height="82" fill="#C2452D"/><circle cx="50" cy="124" r="8" fill="#C2452D" stroke="#5F7F93" stroke-width="1.6"/>' + Array.from({ length: 24 }, (_, i) => `<path d="M46 ${14 + i * 4} h${i % 5 ? 3 : 5}" stroke="#4A5A63" stroke-width=".7"/>`).join(''),
     digital: '<rect x="28" y="10" width="44" height="40" rx="7" class="met"/><rect x="33" y="17" width="34" height="17" rx="2" fill="#16222A"/><text x="50" y="30" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#7CF0C8">99,87</text><circle cx="50" cy="42" r="3" fill="#C2452D"/><rect x="48" y="50" width="4" height="82" class="met"/>',
@@ -1531,11 +1538,11 @@ table.reg .agr{background:var(--extra-soft)}
     perlas: [[34, 118], [50, 120], [66, 117], [42, 104], [58, 104], [50, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#EAF3F8" stroke="#5F7F93" stroke-width="1.8"/>`).join(''),
     urea: '<path d="M26 44 H74 V122 Q74 132 64 132 H36 Q26 132 26 122 Z" fill="#fff" stroke="#5F7F93" stroke-width="2"/><rect x="30" y="26" width="40" height="18" rx="3" class="met"/><rect x="29" y="66" width="42" height="30" fill="#E3EFE9" stroke="#1E6B57"/><text x="50" y="85" text-anchor="middle" class="svg-tb">Urea</text>'
   };
-  $('#galeria-materiales').innerHTML = [['balon', 'Balón de 250 mL'], ['erlenmeyer', 'Erlenmeyer de 250 mL'], ['tapon', 'Tapón perforado'], ['termo', 'Termómetro de 0,1 °C'], ['digital', 'Termómetro digital'], ['salida', 'Tubo de vidrio corto (salida de vapor)'], ['placaCalefactora', 'Placa calefactora'], ['perlas', 'Perlas de vidrio'], ['balanzaDigital', 'Balanza'], ['probeta', 'Probeta'], ['urea', 'Urea'], ['piseta', 'Agua destilada']]
+  $('#galeria-materiales').innerHTML = [['erlenmeyer', 'Erlenmeyer de 250 mL'], ['tapon', 'Tapón perforado'], ['termo', 'Termómetro de 0,1 °C, hasta 105 °C'], ['digital', 'Termómetro digital'], ['salida', 'Tubo de vidrio corto (salida de vapor)'], ['placaCalefactora', 'Placa calefactora'], ['perlas', 'Perlas de vidrio'], ['balanzaDigital', 'Balanza'], ['crono', 'Cronómetro'], ['soporte', 'Soporte'], ['urea', 'Urea'], ['piseta', 'Agua destilada']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${t}</div>`).join('');
 
   $('#seg-cards').innerHTML = [
-    ['Quemaduras', 'no tocar el balón caliente', '<path d="M46 16 V38 L26 84 Q25 90 32 90 H88 Q95 90 94 84 L74 38 V16" fill="#FBEAE6" stroke="#C2452D" stroke-width="2.6"/><path d="M34 70 H86" stroke="#C2452D"/><path d="M50 62 q5 -6 0 -12 M60 62 q5 -6 0 -12 M70 62 q5 -6 0 -12" fill="none" stroke="#C2452D" stroke-width="2.4"/>'],
+    ['Quemaduras', 'no tocar el erlenmeyer caliente', '<path d="M46 16 V38 L26 84 Q25 90 32 90 H88 Q95 90 94 84 L74 38 V16" fill="#FBEAE6" stroke="#C2452D" stroke-width="2.6"/><path d="M34 70 H86" stroke="#C2452D"/><path d="M50 62 q5 -6 0 -12 M60 62 q5 -6 0 -12 M70 62 q5 -6 0 -12" fill="none" stroke="#C2452D" stroke-width="2.4"/>'],
     ['Enfriar y después agregar', 'la urea puede hacer ebullir bruscamente el líquido hirviendo', '<path d="M46 30 V44 L28 84 Q27 90 34 90 H86 Q93 90 92 84 L74 44 V30" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.6"/><path d="M36 68 H84 L91 85 Q91 88 86 88 H34 Q29 88 29 85 Z" fill="#9CD0E6" opacity=".7"/><path d="M80 8 L62 22" stroke="#4A5A63" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="30" r="2.500" fill="#fff" stroke="#6B7B83"/><circle cx="57" cy="40" r="2.500" fill="#fff" stroke="#6B7B83"/><circle cx="62" cy="50" r="2.500" fill="#fff" stroke="#6B7B83"/>'],
     ['Salida de vapor abierta', 'nunca calentar un recipiente cerrado', '<path d="M46 34 V46 L28 84 Q27 90 34 90 H86 Q93 90 92 84 L74 46 V34" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.6"/><path d="M66 40 V18 Q66 12 72 12 H90" fill="none" stroke="#5F7F93" stroke-width="5"/><path d="M42 26 H78 L73 42 H47 Z" fill="#D9B98C" stroke="#8A6A3F" stroke-width="2"/><circle cx="100" cy="11" r="6" fill="#DCEBF2" stroke="#A9C6D4"/><circle cx="109" cy="6" r="5" fill="#DCEBF2" stroke="#A9C6D4"/>'],
     ['Residuos', 'soluciones de urea: con abundante agua', '<path d="M18 56 H102 L94 88 H26 Z" fill="#EEF3F5" stroke="#4A5A63" stroke-width="2.4"/><path d="M36 56 V30 Q36 20 46 20 H58 V30" fill="none" stroke="#8C989E" stroke-width="7"/><path d="M58 34 V70" stroke="#6FB4D2" stroke-width="6" stroke-linecap="round"/><path d="M32 72 H92" stroke="#6FB4D2" stroke-width="3"/>']
@@ -1650,7 +1657,7 @@ table.reg .agr{background:var(--extra-soft)}
   const SIM = Object.assign(nuevoSim(), LD.obtener('sim', {}));
   (function ensayo() {
     const raiz = $('#sim-ensayo');
-    raiz.innerHTML = `<h3>1 · Ensayo completo <span class="ref manual">Pasos 1 a 5</span></h3>
+    raiz.innerHTML = `<h3>1 · Ensayo completo <span class="ref sec">Pasos 1 a 5</span></h3>
       <p class="note">Elegí las condiciones, calentá hasta ebullición y registrá. El agua que se va como vapor no vuelve.</p>
       <div class="fases" id="en-fases"></div>
       <div class="cond">
@@ -1675,7 +1682,7 @@ table.reg .agr{background:var(--extra-soft)}
       </div></div>
       <figure class="grafico" id="en-graf" style="margin:14px 0 0"></figure>
       <div class="botones" style="margin-top:12px"><a class="btn ghost sm" href="#datos">Ir a los cuadros</a><button class="btn ghost sm" type="button" id="b-ej">Completar con un ensayo de ejemplo</button><button class="btn warn sm" type="button" id="b-cero">Empezar de nuevo</button></div>
-      <p class="modelo"><b>Modelo.</b> Balance de calor del líquido: lo que entrega la placa menos lo que se pierde al aire calienta el agua y, en ebullición, la evapora. Todo el vapor sale por el tubo. La temperatura de ebullición sale de la presión del momento (ecuación de Antoine, como en QGI-003) más la ecuación 11.1, con la molalidad real del líquido que queda y <i>K</i><sub>e</sub> = 0,512 ${KU} a 100 °C, ajustada con la altura. La urea absorbe 15 kJ mol<sup>−1</sup> al disolverse (valor aproximado del capítulo 9). <b>No son datos del manual</b>, y son ilustrativos: las potencias (${POT.slice(1).join(', ')} W), las pérdidas de calor, el sobrecalentamiento con y sin perlas, el error propio de cada termómetro, los cambios de presión y lo que se pierde al salpicar. No se simulan la descomposición de la urea, el vapor que se condensa en el cuello ni el efecto de la profundidad del bulbo.</p>`;
+      <p class="modelo"><b>Modelo.</b> Balance de calor del líquido: lo que entrega la placa menos lo que se pierde al aire calienta el agua y, en ebullición, la evapora. Todo el vapor sale por el tubo. La temperatura de ebullición sale de la presión del momento (ecuación de Antoine, como en QGI-003) más la ecuación 11.1, con la molalidad real del líquido que queda y <i>K</i><sub>e</sub> = 0,512 ${KU} a 100 °C, ajustada con la altura. La urea absorbe 15 kJ mol<sup>−1</sup> al disolverse (valor aproximado del capítulo 9). <b>Son ilustrativos</b>: las potencias (${POT.slice(1).join(', ')} W), las pérdidas de calor, el sobrecalentamiento con y sin perlas, el error propio de cada termómetro, los cambios de presión y lo que se pierde al salpicar. No se simulan la descomposición de la urea, el vapor que se condensa en el cuello ni el efecto de la profundidad del bulbo.</p>`;
 
     const B = new LD.Balanza({ nombre: 'Balanza de 0,01 g', apreciacion: .01, capacidad: 600, estabilizacion: 700 }); B.encendida = B.nivelada = true;
     let E = null, pot = 0, vel = 30, act = false, ult = 0, dib = 0, reg = null, prox = 0, vista = 'mesa', aviso = '', salp = 0, dP = 0;

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -479,7 +487,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -496,7 +504,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
 <section class="portada" id="portada" data-titulo="Portada">
   <canvas id="portada-canvas" aria-hidden="true"></canvas>
   <div class="in">
-    <p class="serie"><b>FQ-035</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span><span>·</span><span>En el manual: FQ-ELE-002</span></p>
+    <p class="serie"><b>FQ-035</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span><span>·</span><span>Código del capítulo: FQ-ELE-002</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
     <p class="cat">Tomo II · Capítulo 35</p>
     <h1>Pilas electroquímicas</h1>
@@ -527,8 +535,8 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
     <p class="explain" id="ne-fb" aria-live="polite" style="margin-top:12px"></p>
     <p class="note" style="margin-top:10px">Usa la ecuación 35.1 con <i>n</i> = 2 y <i>E</i>° = 1,10 V, con concentraciones en lugar de actividades.</p>
   </div>
-  <p>Las pilas con frutas o verduras funcionan del mismo modo: dos metales distintos (cinc y cobre) en contacto con un electrolito ácido (el jugo del limón o de la papa).</p>
-  <div class="nota extra obs"><p><b>En el limón no se reduce Cu<sup>2+</sup>: se reduce H<sup>+</sup>.</b> El ánodo es el mismo (el cinc se oxida), pero el jugo no contiene iones cobre. En el cátodo la reacción es 2 H<sup>+</sup>(aq) + 2 e<sup>−</sup> ⟶ H<sub>2</sub>(g), y el cobre solo conduce los electrones. <a href="https://files.backyardbrains.com/retired/files/Observations_Lemon_Cells.pdf" rel="noopener">Goodisman, “Observations on Lemon Cells”</a> lo comprobó: agregar Cu<sup>2+</sup> no cambió la tensión, sobre el cobre se junta hidrógeno y la lámina no pierde masa. Midió 0,914 V con limón. Por eso la f.e.m. de 1,10 V no es la referencia para el limón ni para la papa.</p></div>
+  <p>Las pilas con frutas o verduras también convierten energía química en eléctrica: dos metales distintos (cinc y cobre) en contacto con un electrolito ácido (el jugo del limón o de la papa). El cinc se oxida, pero en el cátodo se reducen los iones H<sup>+</sup> del jugo: 2 H<sup>+</sup>(aq) + 2 e<sup>−</sup> ⟶ H<sub>2</sub>(g). El cobre solo conduce los electrones.</p>
+  <div class="nota extra"><p><b>1,10 V no es la referencia para el limón ni para la papa.</b> <a href="https://files.backyardbrains.com/retired/files/Observations_Lemon_Cells.pdf">Goodisman, “Observations on Lemon Cells”</a> midió 0,914 V con limón.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="35.2">
@@ -543,25 +551,25 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="35.3, 35.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Dos vasos de precipitados de 250 mL, tubo de goma o de vidrio en U, algodón, lámina de cinc, alambre o lámina de cobre, lija fina, cables con pinzas cocodrilo, voltímetro (multímetro), limón, papa y, opcionalmente, un LED de bajo consumo.</p>
+  <p><b>Materiales.</b> Dos vasos de precipitados de 250 mL, tubo de goma o de vidrio en U, algodón, lámina de cinc, alambre o lámina de cobre, lija fina, cables con pinzas cocodrilo, voltímetro (multímetro), limón, papa, balanza, espátula, varilla, probeta o matraz aforado, guantes y anteojos de seguridad y, opcionalmente, un LED rojo de bajo consumo.</p>
   <p><b>Reactivos.</b> Sulfato de cobre(II) 1 M, sulfato de cinc 1 M y cloruro de sodio (solución saturada).</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Faltan en la lista.</b> El paso 1 pide preparar las soluciones: hacen falta balanza, espátula, varilla y material para llevar a volumen (probeta o matraz aforado). También los guantes y los anteojos de 35.5.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 35.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 35.10</span></h3>
   <div class="fds-grid">
-<article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Sulfato de cinc y nitrato de cinc (ZnSO<sub>4</sub> · 7 H<sub>2</sub>O, Zn(NO<sub>3</sub>)<sub>2</sub> · 6 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05, GHS07, GHS09 (y GHS03 el nitrato)</dd><dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (sulfato); H272, H302, H315, H319, H410 (nitrato) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
 <article class="fds"><h4>Metales en limaduras, cinta, granallas o láminas (Zn, Cu, Fe, Mg) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 para el magnesio y el cinc en polvo fino</dd><dt>Indicaciones de peligro</dt><dd>H228 (Mg); el resto no suele clasificarse en estas presentaciones (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Al sulfato de cobre le faltaría H318 (lesiones oculares graves) y el pictograma GHS05.</b> Así lo clasifica una <a href="https://teaching.ch.ntu.edu.tw/gclab/eng/wp-content/uploads/sds-7758-99-8.pdf" rel="noopener">ficha de proveedor del pentahidrato</a>. Los anteojos son imprescindibles con las dos sales. Las fichas también incluyen nitrato de cinc, hierro y magnesio, que esta práctica no usa.</p></div>
+  <div class="nota extra"><p>Las fichas también incluyen nitrato de cinc, hierro y magnesio, que esta práctica no usa.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="35.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-35-1"><div class="fig351" id="fig351"></div>
     <figcaption><b>Figura 35.1:</b> Pila de Daniell y pila de limón.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El LED de la figura brilla más de lo que se puede esperar.</b> Tres limones alcanzan la tensión de un LED rojo, pero cada uno agrega su resistencia interna (cerca de 500 Ω en una <a href="https://expeyes.scischool.in/experiments/GetStart/lemon-cell.html" rel="noopener">medición publicada</a>). Con ese dato la corriente queda por debajo de 1 mA: el brillo es débil y conviene mirarlo a oscuras. Un LED blanco o azul necesita más tensión y puede no encender.</p></div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <p class="parte"><span class="num">Parte 1</span> Pila de Daniell</p>
   <ol class="pasos">
@@ -576,16 +584,16 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
   <p class="parte"><span class="num">Parte 2</span> Pilas con limón y con papa</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Clavar en un limón una lámina de cinc y otra de cobre, separadas unos 2 cm, y medir la diferencia de potencial. Repetir con una papa.<br><a class="ir no-print" href="#sim-lim">Hacerlo en el simulador →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Conectar en serie tres o cuatro limones y medir. Intentar encender un LED.<br><a class="ir no-print" href="#sim-lim">Hacerlo en el simulador →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Conectar en serie tres o cuatro limones y medir. Intentar encender un LED rojo y mirarlo a oscuras.<br><a class="ir no-print" href="#sim-lim">Hacerlo en el simulador →</a></div></li>
   </ol>
   <div class="nota extra"><p>Un LED conduce en un solo sentido: la pata larga va del lado del cobre (+). Si no enciende, probá invertirlo antes de sumar limones.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="35.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El sulfato de cobre(II) y el sulfato de cinc son nocivos y muy tóxicos para la vida acuática. Usar guantes y anteojos de seguridad. No consumir los limones ni las papas usados. Residuos: las soluciones de cobre y de cinc se guardan para reutilizarlas o se recogen en el frasco de metales pesados (anexo A.3); nunca se descartan por la pileta.</p>
+  <p>El sulfato de cobre(II) y el sulfato de cinc son nocivos y muy tóxicos para la vida acuática. Usar guantes y anteojos de seguridad. No consumir los limones ni las papas usados. Residuos: las soluciones de cobre y de cinc se guardan para reutilizarlas o se recogen en el frasco de metales pesados (anexo A.3); nunca se descartan por la pileta. La solución del puente va al mismo frasco. Los limones y las papas no van a la compostera ni a los animales: se descartan según indique el docente.</p>
   <div class="bloque-anexo"><p><b>Anexo A.3.2, metales pesados.</b> Precipitar como hidróxido (pH 9 a 10), decantar; entregar el sólido a gestor.</p></div>
-  <div class="nota extra obs"><p><b>Falta decir qué hacer con la solución del puente y con los limones.</b> El NaCl del puente estuvo en contacto con las dos soluciones y puede tener cobre y cinc: conviene que vaya al frasco de metales pesados. Los limones y las papas quedan con cinc disuelto: además de no comerlos, no deberían ir a la compostera ni a los animales. El destino final lo define el docente.</p></div>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -600,10 +608,10 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <p class="note">Las columnas en violeta son complementarias.</p>
   <div data-informe="Cuadro 35.1: Diferencias de potencial medidas" data-orden="1"><div class="tabla-wrap"><table class="reg" id="cuadro-35-1"><thead><tr><th>Pila</th><th>Diferencia de potencial medida (V)</th><th>Observaciones</th><th class="cx"><i>e</i>% respecto de 1,10 V</th></tr></thead><tbody id="c-cuerpo"></tbody></table></div>
-  <p class="cuadro-cap"><b>Cuadro 35.1:</b> Diferencias de potencial medidas.</p></div>
+  <p class="cuadro-cap"><b>Cuadro 35.1:</b> Diferencias de potencial medidas, con la cantidad de limones en serie.</p></div>
   <div class="botones no-print"><button class="btn ghost" type="button" id="c-traer">Traer del laboratorio virtual</button><button class="btn ghost" type="button" id="c-csv">Descargar CSV</button></div>
   <p class="note" id="c-fb" aria-live="polite" style="margin-top:10px"></p>
-  <div class="nota extra obs"><p><b>El cuadro 35.1 no pide cuántos limones se conectaron.</b> El paso 8 permite tres o cuatro, y sin ese número la lectura de la última fila no se puede comparar con la de un solo limón. Se agregó un campo para anotarlo.</p></div>
+  
 </section>
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="35.7">
@@ -616,15 +624,15 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
     <p class="note" style="margin-top:10px">Los 150 mL son de <b>solución</b>: se disuelve la sal en menos agua y después se completa el volumen. Las masas son de las sales hidratadas; si el frasco dice “anhidro”, la masa molar es otra.</p>
   </div>
   <p><b>f.e.m. estándar:</b> 1,10 V. Error relativo: <i>e</i>% = (<i>E</i><sub>medida</sub> − 1,10)/1,10 × 100.</p>
-  <p>La f.e.m. medida suele ser algo menor que la teórica por la resistencia interna (sobre todo del puente salino), la oxidación superficial de los metales, la diferencia entre concentración y actividad, y un voltímetro de baja impedancia, que deja circular corriente.</p>
+  <p>La f.e.m. medida suele ser algo menor que la teórica por la oxidación superficial de los metales, por concentraciones distintas de 1 M y, si el voltímetro es de baja impedancia y deja circular corriente, por la resistencia interna (sobre todo del puente salino).</p>
   <div class="bloque-extra" id="perdida"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Cuánto se pierde en la resistencia interna?</h3>
     <div class="campos2"><label class="campo">Resistencia interna de la pila (Ω)<input id="r-i" inputmode="decimal" value="250"></label><label class="campo">Aparato conectado<select id="r-v"><option value="1e7">Multímetro digital (10 MΩ)</option><option value="2500">Voltímetro de baja impedancia (2,5 kΩ)</option><option value="100">Resistencia de 100 Ω</option></select></label></div>
     <div class="readouts" id="r-ro" style="margin-top:12px"></div><p class="explain" id="r-fb" aria-live="polite" style="margin-top:12px"></p>
-    <p class="note" style="margin-top:10px">Lectura = <i>E</i> × <i>R</i><sub>aparato</sub> / (<i>R</i><sub>aparato</sub> + <i>R</i><sub>interna</sub>). Los 250 Ω son una estimación para un puente de unos 20 cm; no es un dato del manual.</p>
+    <p class="note" style="margin-top:10px">Lectura = <i>E</i> × <i>R</i><sub>aparato</sub> / (<i>R</i><sub>aparato</sub> + <i>R</i><sub>interna</sub>). Los 250 Ω son una estimación para un puente de unos 20 cm; no es un dato de la práctica.</p>
   </div>
-  <div class="nota extra obs"><p><b>La resistencia interna y el voltímetro de baja impedancia no son dos causas separadas.</b> La resistencia interna solo baja la lectura si circula corriente. Con un multímetro digital de 10 MΩ, 250 Ω internos quitan 0,03 mV: para perder 0,01 V harían falta unos 90 kΩ. Si se mide 1,05 V con un multímetro digital, conviene buscar la causa en los metales sin lijar, en las concentraciones o en una burbuja del puente.</p></div>
-  <div class="nota extra obs"><p><b>La actividad casi no influye con las dos soluciones 1 M.</b> En la ecuación 35.1 aparece el cociente entre Zn<sup>2+</sup> y Cu<sup>2+</sup>. Son dos sulfatos de iones 2+, a la misma concentración, así que sus coeficientes de actividad son parecidos y se compensan. Para cambiar 0,01 V, uno debería ser 2,2 veces el otro.</p></div>
+  <div class="nota extra"><p><b>Cuánto pesa la resistencia interna.</b> Con un multímetro digital de 10 MΩ, para perder 0,01 V harían falta unos 90 kΩ. Si se mide 1,05 V con un multímetro digital, conviene buscar la causa en los metales sin lijar, en las concentraciones o en una burbuja del puente.</p></div>
+  <div class="nota extra"><p><b>Por qué no se nombra la actividad.</b> En la ecuación 35.1 aparece el cociente entre Zn<sup>2+</sup> y Cu<sup>2+</sup>. Son dos sulfatos de iones 2+, a la misma concentración, y sus coeficientes de actividad se compensan. Para cambiar 0,01 V, uno debería ser 2,2 veces el otro.</p></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (35.7)" data-orden="5"><label for="disc-errores" style="font-weight:600">¿Cuál de estas causas explica mejor la diferencia de tu medición con 1,10 V? ¿Cómo lo comprobarías?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
 </section>
 
@@ -670,7 +678,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 35, pp. 139–142, y anexo A.3. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -678,7 +686,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -768,7 +776,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1210,8 +1218,8 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
 /* practicas/FQ-035-pilas-electroquimicas/practica.js */
 /* =========================================================
    FQ-035 · Pilas electroquímicas (Tomo II, capítulo 35) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1232,7 +1240,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
 
   /* =======================================================
      Datos y modelo
-     Del manual: E° = 1,10 V, ecuación 35.1, masas molares y volúmenes.
+     Datos de la práctica: E° = 1,10 V, ecuación 35.1, masas molares y volúmenes.
      El resto son supuestos declarados en cada simulador.
      ======================================================= */
   const E0 = 1.10, M_CU = 249.69, M_ZN = 287.56, VOL = 0.150, F = 96485, MA_ZN = 65.38;
@@ -1278,8 +1286,9 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
     ['Dos vasos de precipitados de 250 mL', vaso(12, 24, 42, 52, 46, '#D6EEF7') + vaso(66, 24, 42, 52, 46, '#3FA9DD')], ['Tubo en U', puente(36, 84, 20, 64, '', 12).replace(/<g[^]*<\/g>/, '')], ['Algodón', `<g transform="translate(60 40) scale(2)">${ALG(0, -4)}</g>`],
     ['Lámina de cinc', lamina(48, 6, 24, 70, 'Zn')], ['Lámina de cobre', lamina(48, 6, 24, 70, 'Cu')], ['Lija fina', '<path d="M22 24 L84 12 L98 54 L36 68 Z" fill="#A9574A" stroke="#5E2A22" stroke-width="2"/><path d="M34 34 l4 4 M52 26 l4 4 M70 24 l4 4 M44 50 l4 4 M62 44 l4 4 M80 42 l4 4" stroke="#7A3A30" stroke-width="2"/>'],
     ['Cables con pinzas cocodrilo', cable('M36 26 Q60 0 84 26 Q108 60 60 58') + `<g transform="translate(60 58) scale(.8)">${pinza(-52, 0, -1, '#C2292D')}</g>`], ['Voltímetro (multímetro)', multimetro(37, 2, .47, '1,10', 'V', -60)],
-    ...[['Limón', false], ['Papa', true]].map(([t, p]) => [t, `<g transform="translate(60 40) scale(.82)">${limon(0, 0, p)}</g>`]), ['LED de bajo consumo', led(60, 48, 0)]
+    ...[['Limón', false], ['Papa', true]].map(([t, p]) => [t, `<g transform="translate(60 40) scale(.82)">${limon(0, 0, p)}</g>`]), ['LED rojo de bajo consumo', led(60, 48, 0)]
   ].map(([t, d]) => `<div><svg viewBox="0 0 120 80" aria-hidden="true">${d}</svg>${t}</div>`).join('');
+  $('#galeria-materiales').insertAdjacentHTML('beforeend', `<div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><g fill="#8DB6EA" stroke="#2F64A3" stroke-width="2.4" stroke-linejoin="round"><path d="M30 128 V84 L20 62 Q18 55 24 54 Q29 54 32 61 L36 70 V30 Q36 24 41 24 Q46 24 46 30 V22 Q46 16 51 16 Q56 16 56 22 V28 Q57 23 62 24 Q66 25 66 31 V40 Q67 36 71 37 Q75 38 75 44 V88 Q75 96 70 102 V128 Z"/><path d="M46 30 V60 M56 28 V60 M66 40 V64" fill="none"/><path d="M28 116 H72 V130 H28 Z" fill="#6F9BD6"/></g></svg>Guantes</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M10 58 H90 V68 Q88 92 70 92 Q55 92 53 75 H47 Q45 92 30 92 Q12 92 10 68 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/></svg>Anteojos de seguridad</div><div>${LD.svg.pieza('balanzaDigital')}Balanza</div><div>${LD.svg.pieza('espatula')}Espátula</div><div>${LD.svg.pieza('varilla')}Varilla</div><div>${LD.svg.pieza('probeta')}Probeta o matraz aforado</div>`);
 
   /* ---------- Pictogramas del SGA (35.10) ---------- */
   const GHS = {
@@ -1310,10 +1319,10 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
       ${rot(60, 230, ['Lámina', 'de cinc', '(Zn)'], 84)}${fl(102, 254, 154, 290)}${rot(560, 230, ['Lámina', 'de cobre', '(Cu)'], 84)}${fl(518, 254, 468, 290)}
       ${rot(62, 346, ['Sulfato', 'de cinc', '(ZnSO₄, aq)'], 96)}${fl(110, 368, 142, 388)}${rot(558, 346, ['Sulfato', 'de cobre', '(CuSO₄, aq)'], 96)}${fl(510, 368, 478, 388)}
       ${rot(310, 402, ['Algodón'], 68)}${fl(276, 398, 250, 380)}${fl(344, 398, 370, 380)}</svg>`;
-    const b = `<svg viewBox="0 0 440 330" role="img" aria-label="Tres limones en serie, cada uno con una lámina de cinc y una de cobre, conectados a un LED encendido">${DEFS}
+    const b = `<svg viewBox="0 0 440 330" role="img" aria-label="Tres limones en serie, cada uno con una lámina de cinc y una de cobre, conectados a un LED rojo que brilla débilmente">${DEFS}
       ${cable('M211 92 Q211 112 190 112 H70 Q50 112 50 132 V166', '#3A464D')}${cable('M229 92 Q229 112 250 112 H370 Q390 112 390 132 V166')}${cable('M106 166 Q106 142 122 142 H176 Q192 142 192 166')}${cable('M248 166 Q248 142 264 142 H318 Q334 142 334 166')}
-      ${led(220, 66, 1)}${[78, 220, 362].map(x => limon(x, 226) + `<g transform="translate(${x - 28} 166)"><rect x="-7" width="14" height="38" fill="#B4BEC4" stroke="#4A5A63" stroke-width="1.8"/></g><g transform="translate(${x + 28} 166)"><rect x="-7" width="14" height="38" fill="#E0915A" stroke="#7A4A22" stroke-width="1.8"/></g>`).join('')}
-      ${rot(330, 44, ['LED'], 50)}${fl(304, 44, 250, 50)}${rot(44, 296, ['Cinc', '(Zn)'], 54)}${fl(44, 280, 50, 208)}${rot(112, 296, ['Cobre', '(Cu)'], 60)}${fl(110, 280, 106, 208)}</svg>`;
+      ${led(220, 66, .12)}${[78, 220, 362].map(x => limon(x, 226) + `<g transform="translate(${x - 28} 166)"><rect x="-7" width="14" height="38" fill="#B4BEC4" stroke="#4A5A63" stroke-width="1.8"/></g><g transform="translate(${x + 28} 166)"><rect x="-7" width="14" height="38" fill="#E0915A" stroke="#7A4A22" stroke-width="1.8"/></g>`).join('')}
+      ${rot(334, 44, ['LED rojo'], 74)}${fl(304, 44, 250, 50)}${rot(44, 296, ['Cinc', '(Zn)'], 54)}${fl(44, 280, 50, 208)}${rot(112, 296, ['Cobre', '(Cu)'], 60)}${fl(110, 280, 106, 208)}</svg>`;
     $('#fig351').innerHTML = `<div class="f-p f-a">${a}</div><div class="f-p f-b">${b}</div>
       <div class="f-p f-e"><div><div class="an"><b>Ánodo (oxidación):</b>Zn(s) ⟶ ${ZN}(aq) + 2 e<sup>−</sup></div><div class="ca"><b>Cátodo (reducción):</b>${CU}(aq) + 2 e<sup>−</sup> ⟶ Cu(s)</div></div><div class="gl"><b style="padding:0">Reacción global:</b><br>Zn(s) + ${CU}(aq) ⟶ ${ZN}(aq) + Cu(s)</div></div>
       <div class="f-p f-w">${AVISO}Lijar las láminas.<svg class="an2" viewBox="0 0 80 50" aria-hidden="true"><rect x="8" y="2" width="22" height="46" fill="#B4BEC4" stroke="#4A5A63" stroke-width="2"/><rect x="44" y="2" width="22" height="46" fill="#E0915A" stroke="#7A4A22" stroke-width="2"/><path d="M22 34 L50 26 L58 40 L30 48 Z" fill="#A9574A" stroke="#5E2A22" stroke-width="1.6"/></svg></div>
@@ -1367,7 +1376,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
   const D = { mc: 37.5, mz: 43.1, lc: false, lz: false, cruz: false, p: 'lleno', on: false, ap: 'dig', inv: false, r0: U(.004, .016) };
   const REG = LD.obtener('reg-dan', []), REGL = LD.obtener('reg-lim', []);
 
-  $('#sim-dan').innerHTML = `<h3>1 · La pila de Daniell <span class="tag">Simulador</span> <span class="ref manual">Pasos 1 a 6</span></h3>
+  $('#sim-dan').innerHTML = `<h3>1 · La pila de Daniell <span class="tag">Simulador</span> <span class="ref sec">Pasos 1 a 6</span></h3>
     <p class="note">Armá la pila, apoyá el puente y leé. Después retirá el puente, como pide el paso 6, y registrá las dos lecturas.</p>
     <div class="sim-grid"><div class="pila mo-izq"><div class="escena" id="d-esc"></div><div class="readouts" id="d-ro"></div><p class="explain" id="d-fb" aria-live="polite"></p></div>
     <div class="pila">
@@ -1382,7 +1391,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
     </div></div>
     <div class="pie-tabla"><div data-informe="Laboratorio virtual: pila de Daniell" data-orden="10"><div class="bitacora"><table><thead><tr><th>Puente</th><th>Condiciones</th><th>Lectura (V)</th></tr></thead><tbody id="d-log"></tbody></table></div></div>
     <div class="botones" style="margin-top:8px"><button class="btn ghost sm" type="button" id="d-borrar">Borrar registro</button></div></div>
-    <p class="modelo"><b>Modelo.</b> f.e.m. con la ecuación 35.1 y las concentraciones que salen de las masas pesadas; lectura = f.e.m. × <i>R</i><sub>aparato</sub>/(<i>R</i><sub>aparato</sub> + <i>R</i><sub>interna</sub>). Del manual: 1,10 V, las masas molares, los 150 mL y la ecuación. <b>No son del manual</b>, son estimaciones propias: resistencia interna de 250 Ω (600 Ω con una burbuja chica), 0,03 V menos por el cinc sin lijar, 0,02 V menos por el cobre sin lijar y una diferencia al azar de 4 a 16 mV por pila. Sin puente, el multímetro digital muestra unos milivoltios sin significado. No se modelan la temperatura, la difusión en el puente ni el desgaste. Las partículas se mueven mucho más rápido que en la realidad y su cantidad no está a escala.</p>`;
+    <p class="modelo"><b>Modelo.</b> f.e.m. con la ecuación 35.1 y las concentraciones que salen de las masas pesadas; lectura = f.e.m. × <i>R</i><sub>aparato</sub>/(<i>R</i><sub>aparato</sub> + <i>R</i><sub>interna</sub>). Datos de la práctica: 1,10 V, las masas molares, los 150 mL y la ecuación. <b>Valores del modelo:</b>, son estimaciones propias: resistencia interna de 250 Ω (600 Ω con una burbuja chica), 0,03 V menos por el cinc sin lijar, 0,02 V menos por el cobre sin lijar y una diferencia al azar de 4 a 16 mV por pila. Sin puente, el multímetro digital muestra unos milivoltios sin significado. No se modelan la temperatura, la difusión en el puente ni el desgaste. Las partículas se mueven mucho más rápido que en la realidad y su cantidad no está a escala.</p>`;
 
   function daniell() {
     const cc = D.mc / M_CU / VOL, cz = D.mz / M_ZN / VOL, Rv = APA[D.ap][1], Ri = D.on ? PUE[D.p][1] : Infinity;
@@ -1463,7 +1472,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
   const L = { f: 'lim', n: 1, d: 2, m: 'zc', inv: 0, sal: 'v', pol: 0, dv: [] };
   const sorteo = () => { L.dv = Array.from({ length: 6 }, () => U(-.03, .03)); }; sorteo();
   const LED = { r: ['LED rojo', 1.8], b: ['LED blanco', 2.9] };
-  $('#sim-lim').innerHTML = `<h3>2 · Pilas con limón y con papa <span class="tag">Simulador</span> <span class="ref manual">Pasos 7 y 8</span></h3>
+  $('#sim-lim').innerHTML = `<h3>2 · Pilas con limón y con papa <span class="tag">Simulador</span> <span class="ref sec">Pasos 7 y 8</span></h3>
     <p class="note">Empezá con un limón y el voltímetro. Después sumá limones en serie y cambiá el voltímetro por un LED.</p>
     <div class="sim-grid"><div class="pila mo-izq"><div class="escena" id="l-esc"></div><div class="readouts" id="l-ro"></div><p class="explain" id="l-fb" aria-live="polite"></p></div>
     <div class="pila">
@@ -1477,7 +1486,7 @@ table.reg .n-lim input{width:52px;border:1px solid var(--rule)}
     </div></div>
     <div class="pie-tabla"><div data-informe="Laboratorio virtual: limones y papas" data-orden="11"><div class="bitacora"><table><thead><tr><th>Pila</th><th>Conectado a</th><th>Tensión (V)</th><th>LED</th></tr></thead><tbody id="l-log"></tbody></table></div></div>
     <div class="botones" style="margin-top:8px"><button class="btn ghost sm" type="button" id="l-borrar">Borrar registro</button></div></div>
-    <p class="modelo"><b>Modelo.</b> Cada pila tiene una f.e.m. y una resistencia interna, y en serie se suman. <b>Los valores no son del manual.</b> Limón: 0,914 V (<a href="https://files.backyardbrains.com/retired/files/Observations_Lemon_Cells.pdf" rel="noopener">Goodisman</a>) y 500 Ω a 2 cm (<a href="https://expeyes.scischool.in/experiments/GetStart/lemon-cell.html" rel="noopener">ExpEYES</a>, que no informa la separación). Papa: 0,72 V, de una batería de 23 papas hervidas que dio 16,55 V (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6352923/" rel="noopener">estudio con chicos</a>), y 3000 Ω estimados para láminas chicas; el mínimo de ese estudio, con placas de 5 × 10 cm, fue 1424 Ω. La variación con la separación (la mitad de la resistencia es fija y la otra mitad proporcional a la distancia) y la diferencia de ±0,03 V entre muestras son estimadas. El LED rojo tiene 1,8 V a 1 mA, como en QGI-029, y el blanco, 2,9 V (estimado); “enciende” desde 2 mA y “brillo débil” desde 0,1 mA. No se modela la caída de la tensión con el tiempo por el hidrógeno que se junta en el cobre.</p>`;
+    <p class="modelo"><b>Modelo.</b> Cada pila tiene una f.e.m. y una resistencia interna, y en serie se suman. <b>Los valores son del modelo.</b> Limón: 0,914 V (<a href="https://files.backyardbrains.com/retired/files/Observations_Lemon_Cells.pdf" rel="noopener">Goodisman</a>) y 500 Ω a 2 cm (<a href="https://expeyes.scischool.in/experiments/GetStart/lemon-cell.html" rel="noopener">ExpEYES</a>, que no informa la separación). Papa: 0,72 V, de una batería de 23 papas hervidas que dio 16,55 V (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6352923/" rel="noopener">estudio con chicos</a>), y 3000 Ω estimados para láminas chicas; el mínimo de ese estudio, con placas de 5 × 10 cm, fue 1424 Ω. La variación con la separación (la mitad de la resistencia es fija y la otra mitad proporcional a la distancia) y la diferencia de ±0,03 V entre muestras son estimadas. El LED rojo tiene 1,8 V a 1 mA, como en QGI-029, y el blanco, 2,9 V (estimado); “enciende” desde 2 mA y “brillo débil” desde 0,1 mA. No se modela la caída de la tensión con el tiempo por el hidrógeno que se junta en el cobre.</p>`;
   function frutas() {
     const e1 = L.dv.slice(0, L.n).map(x => FR[L.f][2] + x), E = L.m !== 'zc' || L.d === 0 ? 0 : e1.reduce((a, b, i) => a + (L.inv && L.n > 1 && i === L.n - 1 ? -b : b), 0), R = L.n * FR[L.f][3] * (.5 + L.d / 4);
     if (L.sal === 'v') return { E, R, V: E * 1e7 / (1e7 + R), I: E / 1e7 };

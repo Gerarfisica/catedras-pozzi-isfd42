@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -544,7 +552,7 @@ table.reg.interp{min-width:0}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -574,20 +582,17 @@ table.reg.interp{min-width:0}
 
 <section class="hoja" id="fundamento" data-titulo="Fundamento" data-ref="48.1">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 48</p><h2>Fundamento</h2></div><div class="meta"></div></header>
-  <p>La leche de vaca contiene, aproximadamente, un 87 % de agua y un 13 % de sólidos: grasa (3 % a 4 %), proteínas (3,3 %, mayoritariamente caseína), lactosa (4,8 %) y minerales (0,7 %).</p>
+  <p>La leche de vaca contiene, aproximadamente, un 87 % a 88 % de agua y un 12 % a 13 % de sólidos: grasa (3 % a 4 %), proteínas (3,3 %, mayoritariamente caseína), lactosa (4,8 %) y minerales (0,7 %).</p>
   <ul class="orig">
     <li>Los <b>sólidos totales</b> (extracto seco) son el residuo que queda al evaporar el agua. Varían entre 9,8 % y 18 %, con un valor medio cercano al 11,7 %, según la alimentación y la salud del animal. El aguado, el agregado de soluciones y el desnatado los modifican. Se agregan unas gotas de ácido acético para coagular la caseína y evitar la nata superficial que impide la evaporación.</li>
     <li>Los <b>sólidos no grasos</b> (SNG) son los sólidos totales menos la grasa. Son más constantes que la grasa y, por eso, más útiles para detectar el aguado.</li>
     <li>También pueden estimarse con <b>fórmulas empíricas</b> a partir de la densidad y la grasa. Si <i>D</i> son las dos últimas cifras de la densidad a 15 °C (por ejemplo, <i>D</i> = 31 para 1,031 g mL<sup>−1</sup>) y <i>G</i> es el porcentaje de grasa:</li>
   </ul>
-  <div class="formula ec fund"><span><span class="up">ST ≈ </span><span class="frac"><span><i>D</i></span><span class="up">4</span></span><span class="up"> + 1,2 </span><i>G</i></span><span><span class="up">SNG ≈ </span><span class="frac"><span><i>D</i></span><span class="up">4</span></span><span class="up"> + 0,2 </span><i>G</i></span></div>
+  <div class="formula ec fund"><span><span class="up">ST ≈ </span><span class="frac"><span><i>D</i></span><span class="up">4</span></span><span class="up"> + 1,2 </span><i>G</i><span class="up"> + 0,14</span></span><span><span class="up">SNG ≈ </span><span class="frac"><span><i>D</i></span><span class="up">4</span></span><span class="up"> + 0,2 </span><i>G</i><span class="up"> + 0,14</span></span></div>
   <ul class="orig">
     <li>La <b>prueba de la reductasa</b> estima la carga microbiana. Los microorganismos consumen el oxígeno disuelto y reducen el azul de metileno a su forma incolora (leuco). Cuanto más rápido se decolora la mezcla a 37 °C, mayor es la cantidad de bacterias y peor la calidad higiénica.</li>
   </ul>
-  <div class="nota extra obs" id="obs-formula">
-    <p><b>A las fórmulas les falta una constante.</b> La fórmula de Richmond, casi idéntica, suma además 0,14: ST = <i>D</i>/4 + 1,21 <i>G</i> + 0,14 y SNG = <i>D</i>/4 + 0,21 <i>G</i> + 0,14. Sin ese término, los dos valores dan alrededor de 0,15 puntos menos. Se comprueba en <a href="#sim-form">Fórmulas, aguado y desnatado</a>.</p>
-    <p><b>Los números del primer párrafo son aproximados.</b> La suma de los componentes da entre 11,8 % y 12,8 % de sólidos, según la grasa, y no 13 %.</p>
-  </div>
+  <div class="nota extra"><p id="obs-formula"><b>De dónde sale el 0,14.</b> Es la constante de la fórmula de Richmond: ST = <i>D</i>/4 + 1,21 <i>G</i> + 0,14 y SNG = <i>D</i>/4 + 0,21 <i>G</i> + 0,14. Se puede comprobar en <a href="#sim-form">Fórmulas, aguado y desnatado</a>, que la compara con la suma de los componentes.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="48.2">
@@ -602,17 +607,14 @@ table.reg.interp{min-width:0}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="48.3, 48.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 48</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Cápsula de porcelana o de aluminio, pipeta aforada de 5 mL, balanza analítica, baño María, estufa a 100 °C, desecador, pinza metálica, tubos de ensayo estériles con tapa, pipetas estériles de 10 mL y 1 mL, y baño o estufa a 37 °C a 38 °C.</p>
-  <p><b>Reactivos.</b> Muestras de leche (cruda o pasteurizada), ácido acético concentrado y solución de azul de metileno para reductasa (aproximadamente 1:25 000).</p>
+  <p><b>Materiales.</b> Cápsula de porcelana o de aluminio, pipeta aforada de 5 mL, balanza analítica, baño María, estufa a 100 °C, desecador, pinza metálica, tubos de ensayo estériles con tapa, pipetas estériles de 10 mL y 1 mL, y baño o estufa a 37 °C a 38 °C. Gotero, guantes, anteojos de seguridad y campana para el ácido acético.</p>
+  <p><b>Reactivos.</b> Muestras de leche (cruda o pasteurizada), ácido acético concentrado y solución de azul de metileno para reductasa (aproximadamente 1:25 000). Lavandina diluida para los tubos usados.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> Un gotero para el ácido acético, los guantes que pide 48.5, anteojos y campana para el ácido acético concentrado, y lavandina para los tubos.</p>
-    <p><b>Leche pasteurizada.</b> Recién abierta tiene pocas bacterias y puede no decolorarse en toda la jornada. Para ver el cambio hace falta leche cruda o una leche dejada varias horas sin frío.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 48.10</span></h3>
+  <div class="nota extra"><p><b>Leche pasteurizada.</b> Recién abierta tiene pocas bacterias y puede no decolorarse en toda la jornada. Para ver el cambio hace falta leche cruda o una leche dejada varias horas sin frío.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 48.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Leche (muestra alimentaria)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd>
@@ -633,7 +635,7 @@ table.reg.interp{min-width:0}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 48</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure>
     <div class="fig481" id="fig481"></div>
-    <figcaption><b>Figura 48.1:</b> Parámetros generales de la leche.</figcaption>
+    <figcaption><b>Figura 48.1:</b> Parámetros generales de la leche. La prueba del alcohol del panel central se hace en QAl-020.</figcaption>
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span>Sólidos totales</h3>
@@ -645,34 +647,26 @@ table.reg.interp{min-width:0}
   </ol>
   <h3 class="parte"><span class="num">Parte 2</span>Sólidos no grasos</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Calcular los SNG por diferencia, usando el porcentaje de grasa obtenido por el método de Gerber (QAl-021).</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Calcular los SNG por diferencia, usando el porcentaje de grasa obtenido por el método de Gerber (QAl-021), pasado a g cada 100 g (dividir por la densidad).</div></li>
     <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Calcular ST y SNG con las fórmulas, usando la densidad de QAl-020, y comparar.<br><a class="ir no-print" href="#cuadro-48-1">Ir al cuadro 48.1 →</a></div></li>
   </ol>
   <h3 class="parte"><span class="num">Parte 3</span>Prueba de la reductasa</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>En un tubo estéril, colocar 10 mL de leche y 1 mL de azul de metileno. Tapar e invertir suavemente para mezclar.</div></li>
-    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Colocar el tubo a 37 °C a 38 °C, sin agitar. Cuando la muestra alcance esa temperatura, invertirlo tres veces. Si se decolora en ese momento, la leche es de muy mala calidad.</div></li>
-    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Si no se decolora, observar cada 30 minutos, invirtiendo el tubo una vez en cada control. Registrar el tiempo en que la leche queda blanca (una franja azul de hasta 5 mm en la superficie se considera decolorada).<br><a class="ir no-print" href="#sim-red">Practicarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Colocar el tubo a 37 °C a 38 °C, protegido de la luz y sin agitar. Cuando la muestra alcance esa temperatura, invertirlo tres veces. Si se decolora en ese momento, la leche es de muy mala calidad.</div></li>
+    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Si no se decolora, observar cada 30 minutos, invirtiendo el tubo una vez en cada control. Seguir hasta que se decolore o hasta pasar las 5 horas. Registrar el tiempo en que la leche queda blanca (una franja azul de hasta 5 mm en la superficie se considera decolorada).<br><a class="ir no-print" href="#sim-red">Practicarlo en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>La figura trae un ensayo que este capítulo no pide.</b> La prueba del alcohol del panel central se hace en <b>QAl-020</b> (Acidez y densidad de leche). Acá no tiene pasos ni lugar en el cuadro de datos.</p>
-    <p><b>El ácido va después de <i>m</i><sub>1</sub>, y conviene respetarlo.</b> Se evapora durante el secado. Si se agrega antes de pesar, cuenta como leche y los sólidos totales dan bajos.</p>
-    <p><b>Proteger el tubo de la luz.</b> El paso 8 no lo dice, pero la luz también decolora el azul de metileno.</p>
-    <p><b>Tiempo.</b> Para poder decir «más de 5 horas» hay que seguir los tubos durante 5 horas. Hay que preverlo al organizar la clase.</p>
-  </div>
+  <div class="nota extra"><p><b>El ácido va después de <i>m</i><sub>1</sub>, y conviene respetarlo.</b> Se evapora durante el secado. Si se agrega antes de pesar, cuenta como leche y los sólidos totales dan bajos.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="48.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 48</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>La leche cruda puede contener microorganismos patógenos: no consumirla, usar guantes y lavarse las manos. El ácido acético concentrado es corrosivo. Manipular la cápsula caliente con pinza. Residuos: los tubos de reductasa se esterilizan (o se tratan con lavandina diluida) antes de descartarlos; la leche sobrante se descarta con abundante agua.</p>
+  <p>La leche cruda puede contener microorganismos patógenos: no consumirla, usar guantes y lavarse las manos. El ácido acético concentrado es corrosivo: medirlo en campana, con guantes y anteojos. No juntarlo con la lavandina, porque se libera cloro, un gas tóxico. Manipular la cápsula caliente con pinza. Residuos: los tubos de reductasa se esterilizan (o se tratan con lavandina diluida) antes de descartarlos; la leche pasteurizada sobrante se descarta con abundante agua; la cruda se inactiva (autoclave o lavandina diluida) y se descarta en bolsa cerrada.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>No juntar el ácido acético con la lavandina.</b> Los ácidos liberan cloro, un gas tóxico, de la lavandina. Los restos de ácido no van al recipiente donde se tratan los tubos.</p>
-    <p><b>Leche cruda sobrante.</b> El cuadro A.4 del manual la clasifica como residuo biológico: se inactiva y se descarta en bolsa cerrada. Es más exigente que esta sección, que la descarta con abundante agua.</p>
-  </div>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -748,7 +742,7 @@ table.reg.interp{min-width:0}
         <p class="explain" id="w-msg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> Es el mismo de QAl-020: parte de una leche con 3,6 % de grasa, 3,3 % de proteínas, 4,8 % de lactosa y 0,7 % de minerales, saca grasa y agrega agua en porcentaje de la masa final. La densidad sale de 1/ρ = Σ (<i>w</i>/ρ) con las densidades del capítulo 49. <b>No son del manual:</b> la densidad de los minerales, 5,5 g/mL, y la constante 0,14.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Es el mismo de QAl-020: parte de una leche con 3,6 % de grasa, 3,3 % de proteínas, 4,8 % de lactosa y 0,7 % de minerales, saca grasa y agrega agua en porcentaje de la masa final. La densidad sale de 1/ρ = Σ (<i>w</i>/ρ) con las densidades del capítulo 49. <b>Valores del modelo:</b> la densidad de los minerales, 5,5 g/mL, y la constante 0,14.</p></div>
   </div>
 </section>
 
@@ -758,7 +752,7 @@ table.reg.interp{min-width:0}
     <div class="tabla-wrap"><table class="reg c481" id="cuadro-48-1"><thead><tr><th></th><th>Muestra 1</th><th>Muestra 2</th></tr></thead><tbody id="c1"></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 48.1:</b> Datos de sólidos totales y reductasa.</p>
   </div>
-  <p class="note">Las filas en violeta no están en el cuadro del manual: identifican la muestra, traen los datos de QAl-020 y QAl-021 y guardan los cálculos de 48.7. El tiempo se anota en horas (2,5), en minutos (150 min) o como «más de 5 h».</p>
+  <p class="note">Las filas en violeta no están en el cuadro de la práctica: identifican la muestra, traen los datos de QAl-020 y QAl-021 y guardan los cálculos de 48.7. El tiempo se anota en horas (2,5), en minutos (150 min) o como «más de 5 h».</p>
   <div class="botones no-print" style="margin-top:14px">
     <button class="btn sm" type="button" id="c-ver">Comprobar mis cálculos</button>
     <button class="btn ghost sm" type="button" id="c-traer">Traer los datos del laboratorio virtual</button>
@@ -774,11 +768,10 @@ table.reg.interp{min-width:0}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="48.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 48</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula ec"><span class="up">ST (% m/m) = </span><span class="frac"><span><i>m</i><sub class="up">2</sub> − <i>m</i><sub class="up">0</sub></span><span><i>m</i><sub class="up">1</sub> − <i>m</i><sub class="up">0</sub></span></span><span class="up">× 100</span><span class="up par">SNG = ST − <i>G</i></span><span class="up eq-n">(48.1)</span></div>
-  <p><b>Ejemplo.</b> Si <i>m</i><sub>1</sub> − <i>m</i><sub>0</sub> = 5,152 g y <i>m</i><sub>2</sub> − <i>m</i><sub>0</sub> = 0,620 g: ST = 12,03 %. Con <i>G</i> = 3,4 %, SNG = 8,63 %. Por fórmula, con <i>D</i> = 31: ST ≈ 7,75 + 4,08 = 11,83 % y SNG ≈ 7,75 + 0,68 = 8,43 %.</p>
-  <p><b>Escala orientativa de la reductasa:</b> más de 5 horas, buena; de 2 a 5 horas, regular; de 30 minutos a 2 horas, mala; menos de 30 minutos, muy mala.</p>
+  <p><b>Ejemplo.</b> Si <i>m</i><sub>1</sub> − <i>m</i><sub>0</sub> = 5,152 g y <i>m</i><sub>2</sub> − <i>m</i><sub>0</sub> = 0,620 g: ST = 12,03 %. Con <i>G</i> = 3,4 %, SNG = 8,63 %. Por fórmula, con <i>D</i> = 31: ST ≈ 7,75 + 4,08 + 0,14 = 11,97 % y SNG ≈ 7,75 + 0,68 + 0,14 = 8,57 %.</p>
+  <p><b>Escala orientativa de la reductasa:</b> más de 5 horas, buena; de 2 a 5 horas, regular; de 30 minutos a menos de 2 horas, mala; menos de 30 minutos, muy mala. Se toma la hora del control en que se la ve blanca.</p>
   <p><b>Fuentes de error:</b> secado incompleto o caramelización de la lactosa por sobrecalentamiento; residuo higroscópico que gana agua al pesarse; material no estéril en la reductasa; e inversión excesiva del tubo, que reoxigena la muestra.</p>
-  <div class="nota extra obs">
-    <p><b>En el ejemplo, la medida y la fórmula difieren en 0,20 puntos.</b> Con la constante 0,14 la diferencia baja a 0,06.</p>
+  <div class="nota extra">
     <p><b>El secado coincide con la norma en lo principal.</b> La ISO 6731, el método que cita el Código, también repite hasta que dos pesadas difieran en 1 mg o menos. Usa 102 °C ± 2 °C, con un primer secado de 2 horas y repeticiones de 1 hora.</p>
   </div>
   <div class="bloque-extra" id="incertidumbre">
@@ -806,9 +799,9 @@ table.reg.interp{min-width:0}
     </div>
     <p class="note">La comparación se arma con tus datos. La interpretación la escribís vos.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Artículo y valores.</b> El mínimo está en el artículo 555: 8,2 g de extracto seco no graso cada 100 g, y 3,0 g de grasa cada 100 cm³. El artículo no fija un mínimo de sólidos totales. Se leyó en el texto actualizado a enero de 2023.</p>
-    <p><b>El Código también habla del azul de metileno.</b> El artículo 556, inciso 7, considera no apta la leche que se decolora en menos de 1 hora. En la escala del manual, ese límite cae dentro de «mala».</p>
+  <div class="nota extra">
+    <p><b>Artículo y valores.</b> El mínimo está en el artículo 555: 8,2 g de extracto seco no graso cada 100 g, y 3,0 g de grasa cada 100 cm³. El artículo no fija un mínimo de sólidos totales. (Texto actualizado a enero de 2023.)</p>
+    <p><b>El Código también habla del azul de metileno.</b> El artículo 556, inciso 7, considera no apta la leche que se decolora en menos de 1 hora. En la escala de la práctica, ese límite cae dentro de «mala».</p>
     <p><b>Una reductasa lenta no garantiza pocas bacterias.</b> Las que crecen en frío reducen muy poco el colorante, así que una leche guardada varios días en el tanque puede dar bien. Por eso el Código controla la leche cruda con un recuento: hasta 200 000 ufc/cm³ (artículo 556 tris).</p>
   </div>
   <div class="pregunta" data-informe="Comparación con el Código Alimentario Argentino (48.8)" data-orden="8">
@@ -830,7 +823,7 @@ table.reg.interp{min-width:0}
     <li class="pregunta"><label for="q4">¿Por qué la leche con muchos microorganismos decolora más rápido el azul de metileno?</label><textarea id="q4" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>¿Qué hay disuelto en la leche que mantiene azul al colorante? ¿Quién lo consume?</p></details></li>
     <li class="pregunta"><label for="q5">¿Coinciden los valores medidos con los estimados por fórmula? Explicar las diferencias.</label><textarea id="q5" data-guardar></textarea>
-      <details><summary>Pista (complementaria)</summary><p>Compará la diferencia con la incertidumbre de la fórmula, que sale de la densidad. Después leé la <a href="#obs-formula">observación sobre la constante</a>.</p></details></li>
+      <details><summary>Pista (complementaria)</summary><p>Compará la diferencia con la incertidumbre de la fórmula, que sale de la densidad. Después leé la <a href="#obs-formula">nota sobre la constante</a>.</p></details></li>
   </ol>
 </section>
 
@@ -857,7 +850,7 @@ table.reg.interp{min-width:0}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 48, pp. 201–204, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -865,7 +858,7 @@ table.reg.interp{min-width:0}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -955,7 +948,7 @@ table.reg.interp{min-width:0}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1398,8 +1391,8 @@ table.reg.interp{min-width:0}
 /* =========================================================
    QAl-019 · Parámetros fisicoquímicos generales de leche
    (Tomo IV, capítulo 48) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1419,7 +1412,7 @@ table.reg.interp{min-width:0}
      Modelo de la leche (común con QAl-020 y QAl-021)
      Composición en g cada 100 g: G grasa, P proteínas, L lactosa, M minerales.
      ======================================================= */
-  const RHO = { agua: 1.000, G: 0.930, L: 1.666, P: 1.346, M: 5.5 }; // 49.1; minerales: no es del manual
+  const RHO = { agua: 1.000, G: 0.930, L: 1.666, P: 1.346, M: 5.5 }; // 49.1; minerales: no es de la práctica
   const BASE = { G: 3.6, P: 3.3, L: 4.8, M: 0.7 };               // valores de 48.1
   const sng = c => c.P + c.L + c.M;
   /** Densidad a 15 °C (g/mL): se suman volúmenes, 1/ρ = Σ w/ρ. */
@@ -1427,8 +1420,8 @@ table.reg.interp{min-width:0}
   /** Deja la grasa en g % y después agrega agua hasta w % de la masa final. */
   function adulterar(c, g, w) { const k = (100 - g) / (100 - c.G), q = 1 - w / 100; return { G: g * q, P: c.P * k * q, L: c.L * k * q, M: c.M * k * q }; }
   const D15 = c => (rho15(c) - 1) * 1000;
-  const fST = (D, G) => D / 4 + 1.2 * G, fSNG = (D, G) => D / 4 + .2 * G; // 48.1
-  const K_RICH = 0.14;                                           // constante de Richmond: no es del manual
+  const fST = (D, G) => D / 4 + 1.2 * G + K_RICH, fSNG = (D, G) => D / 4 + .2 * G + K_RICH; // 48.1
+  const K_RICH = 0.14;                                           // constante de Richmond
   const CAA = { G: 3.0, S: 8.2 };                                // art. 555
   const U_BAL = 0.0001, U_CTE = 0.001, U_G = Math.SQRT2 * .05, U_D = 1; // A.8; paso 4; QAl-021; QAl-020
 
@@ -1549,7 +1542,7 @@ table.reg.interp{min-width:0}
   ].map(([n, s]) => `<div>${s}${n}</div>`).join('');
   $('#seg-cards').innerHTML = [
     ['Leche cruda', 'No consumirla. Guantes y manos lavadas.', `<path d="M42 16 L46 78 H74 L78 16 Z" fill="#fff" stroke="#5F7F93" stroke-width="3"/><path d="M44 32 L47 76 H73 L76 32 Z" fill="${COL}"/><circle cx="60" cy="46" r="38" fill="none" stroke="#C2452D" stroke-width="6"/><path d="M33 19 L87 73" stroke="#C2452D" stroke-width="6"/>`],
-    ['Ácido acético', 'Concentrado, es corrosivo.', '<rect x="34" y="18" width="52" height="52" transform="rotate(45 60 44)" fill="#fff" stroke="#D0021B" stroke-width="5"/><path d="M42 30 l10 4 l-3 8 l-10 -4 Z M66 30 l10 4 l-3 8 l-10 -4 Z" fill="#16222A"/><path d="M46 45 v6 M70 45 v6" stroke="#16222A" stroke-width="2.500"/><path d="M38 58 H54 V63 H38 Z M62 58 H82 V64 H68 L64 60 Z" fill="#16222A"/>'],
+    ['Ácido acético', 'Corrosivo. En campana, y lejos de la lavandina.', '<rect x="34" y="18" width="52" height="52" transform="rotate(45 60 44)" fill="#fff" stroke="#D0021B" stroke-width="5"/><path d="M42 30 l10 4 l-3 8 l-10 -4 Z M66 30 l10 4 l-3 8 l-10 -4 Z" fill="#16222A"/><path d="M46 45 v6 M70 45 v6" stroke="#16222A" stroke-width="2.500"/><path d="M38 58 H54 V63 H38 Z M62 58 H82 V64 H68 L64 60 Z" fill="#16222A"/>'],
     ['Cápsula caliente', 'Siempre con pinza.', capsula(48, 80, 72, { seco: '#F2E3B5' }) + '<path d="M80 60 L112 24 M80 60 L106 14" stroke="#4A5A63" stroke-width="5" stroke-linecap="round"/><path d="M32 46 q-5 -7 0 -13 q5 -7 0 -13 M50 46 q-5 -7 0 -13 q5 -7 0 -13" fill="none" stroke="#C2452D" stroke-width="3"/>'],
     ['Tubos usados', 'Esterilizar o tratar con lavandina diluida.', `${bano(60, 84, 84, 60, .75, `<g transform="rotate(62 56 60)">${tuboC(56, 84, 18, 56, .5, COL)}</g>`)}<text x="60" y="16" text-anchor="middle" style="font:600 13px var(--sans)" fill="#1E6B57">lavandina diluida</text>`]
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 88" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
@@ -1682,10 +1675,10 @@ table.reg.interp{min-width:0}
     });
     $('#r-anotar').addEventListener('click', () => {
       if (!listo()) return; const cl = $('#r-cl').value, b = blanca(); if (!b && e.t <= 5) return msg('Todavía no se decoloró, y no pasaron más de 5 horas: no se puede clasificar.', true); if (cl === '') return msg('Falta elegir la calidad según la escala de 48.7.', true);
-      const pos = !b || e.t > 5 ? [0] : e.t > 2 ? [1] : e.t === 2 ? [1, 2] : e.t > .5 ? [2] : [2, 3], bien = +cl; if (!pos.includes(bien)) return msg(`Revisá la escala: ${b ? `se decoloró en el control de las ${num(e.t, 1)} h, es decir, entre las ${num(e.t - .5, 1)} y las ${num(e.t, 1)} h` : `a las ${num(e.t, 1)} h seguía azul`}.`, true);
+      const pos = !b || e.t > 5 ? [0] : e.t >= 2 ? [1] : e.t >= .5 ? [2] : [3], bien = +cl; if (!pos.includes(bien)) return msg(`Revisá la escala: ${b ? `se decoloró en el control de las ${num(e.t, 1)} h, es decir, entre las ${num(e.t - .5, 1)} y las ${num(e.t, 1)} h` : `a las ${num(e.t, 1)} h seguía azul`}.`, true);
       const cond = []; if (!e.est) cond.push('material no estéril'); if (e.lug === 'sol') cond.push('al sol'); if (e.lug === 'mesa') cond.push('a 22 °C'); if (e.fuerte) cond.push('agitada fuerte');
       ult = mue; anotar({ t: 'red', m: mue, v: e.t, no: !b, cl: bien, cond }); $('#r-lug').disabled = $('#r-est').disabled = false; const v = e.t; e = null; dibujar();
-      msg(`Anotado: ${b ? num(v, 1) + ' h' : 'más de 5 h'}, calidad ${ESCALA[bien]}.` + (pos.length > 1 ? ` Cae justo en el límite entre ${ESCALA[pos[0]]} y ${ESCALA[pos[1]]}: como los controles son cada 30 minutos, se decoloró antes de esa hora.` : '') + (cond.length ? ` Pero el ensayo tuvo desvíos (${cond.join(', ')}): ${!cond.some(c => /22|agitada/.test(c)) ? 'el tiempo sale más corto y la leche parece peor' : cond.length === 1 ? 'el tiempo sale más largo y la leche parece mejor' : 'el tiempo no sirve para clasificar'}.` : b && v <= 1 ? ' Con menos de 1 hora, además, el artículo 556 del Código no la considera apta.' : ' Podés pedir el recuento en placa para comparar.'), cond.length > 0);
+      msg(`Anotado: ${b ? num(v, 1) + ' h' : 'más de 5 h'}, calidad ${ESCALA[bien]}.` + (b && (v === 2 || v === .5) ? ' Cae justo en el borde: se toma la hora del control, aunque se haya decolorado un poco antes.' : '') + (cond.length ? ` Pero el ensayo tuvo desvíos (${cond.join(', ')}): ${!cond.some(c => /22|agitada/.test(c)) ? 'el tiempo sale más corto y la leche parece peor' : cond.length === 1 ? 'el tiempo sale más largo y la leche parece mejor' : 'el tiempo no sirve para clasificar'}.` : b && v <= 1 ? ' Con menos de 1 hora, además, el artículo 556 del Código no la considera apta.' : ' Podés pedir el recuento en placa para comparar.'), cond.length > 0);
     });
     $('#r-placa').addEventListener('click', () => {
       if (ult !== mue) return msg('Primero terminá y anotá la reductasa de esta muestra. Después compará.', true); const l = leche(); if (!l.N) return msg('El laboratorio no encontró bacterias: el tratamiento UAT las destruyó. La reductasa no se usa para controlar esta leche.');
@@ -1705,9 +1698,9 @@ table.reg.interp{min-width:0}
       const cur = (f, col, wd) => `<path d="${linea(Array.from({ length: 26 }, (_, i) => [i, f(adulterar(BASE, g, i))]), E.X, E.Y)}" fill="none" stroke="${col}" stroke-width="3" ${wd || ''}/>`, pto = (v, col) => `<circle cx="${E.X(w)}" cy="${E.Y(v)}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/>`, lm = (v, t, col) => `<path d="M${E.X(0)} ${E.Y(v)} H${E.X(25)}" stroke="${col}" stroke-width="1.6" stroke-dasharray="6 5"/><text class="gr-tit" x="${E.X(24.8)}" y="${E.Y(v) - 6}" text-anchor="end" style="fill:${col}">${t}</text>`;
       const rot = (v, t, col) => `<text class="gr-tit" x="${E.X(.4)}" y="${E.Y(v) - 9}" style="fill:${col};paint-order:stroke;stroke:#fff;stroke-width:4px">${t}</text>`, o = adulterar(BASE, g, 0);
       $('#w-graf').innerHTML = `<svg viewBox="0 0 480 400" role="img" aria-label="Con ${num(w, 1)} por ciento de agua y ${num(g, 1)} por ciento de grasa: sólidos totales ${num(ST, 1)}, no grasos ${num(S, 1)}, grasa ${num(c.G, 1)} por ciento">${E.g}${lm(CAA.S, 'mínimo de SNG', '#1E6B57')}${lm(CAA.G / rho15(c), 'mínimo de grasa', '#A8620C')}${cur(x => x.G + sng(x), '#2F64A3')}${cur(sng, '#1E6B57')}${cur(x => x.G, '#C9801B')}${pto(ST, '#2F64A3')}${pto(S, '#1E6B57')}${pto(c.G, '#C9801B')}${o.G > .8 ? rot(o.G + sng(o), 'sólidos totales', '#2F64A3') : ''}${o.G > .8 ? `<text class="gr-tit" x="${E.X(.4)}" y="${E.Y(sng(o)) + 34}" style="fill:#1E6B57">no grasos</text>` : `<text class="gr-tit" x="${E.X(.4)}" y="${E.Y(sng(o)) - 14}" style="fill:#1E6B57">no grasos, casi iguales a los totales</text>`}${rot(o.G, 'grasa', '#A8620C')}</svg>`;
-      $('#w-tab').innerHTML = `<div class="tabla-wrap"><table class="reg fina interp-s"><thead><tr><th>%</th><th>Composición</th><th>Fórmula de 48.1</th><th>Con + 0,14</th></tr></thead><tbody>${[['Sólidos totales', ST, fST(D, c.G)], ['Sólidos no grasos', S, fSNG(D, c.G)]].map(([n, a, b]) => `<tr><th scope="row">${n}</th><td>${num(a, 2)}</td><td>${num(b, 2)}</td><td>${num(b + K_RICH, 2)}</td></tr>`).join('')}</tbody></table></div><p class="note">Densidad a 15 °C: ${num(rho15(c), 4)} g/mL (<i>D</i> = ${num(D, 1)}). Artículo 555: SNG ${si(S >= CAA.S)}, grasa ${si(Gv >= CAA.G)}.</p>`;
+      $('#w-tab').innerHTML = `<div class="tabla-wrap"><table class="reg fina interp-s"><thead><tr><th>%</th><th>Composición</th><th>Fórmula de 48.1</th><th>Sin la constante 0,14</th></tr></thead><tbody>${[['Sólidos totales', ST, fST(D, c.G)], ['Sólidos no grasos', S, fSNG(D, c.G)]].map(([n, a, b]) => `<tr><th scope="row">${n}</th><td>${num(a, 2)}</td><td>${num(b, 2)}</td><td>${num(b - K_RICH, 2)}</td></tr>`).join('')}</tbody></table></div><p class="note">Densidad a 15 °C: ${num(rho15(c), 4)} g/mL (<i>D</i> = ${num(D, 1)}). Artículo 555: SNG ${si(S >= CAA.S)}, grasa ${si(Gv >= CAA.G)}.</p>`;
       const m = $('#w-msg'), a = S >= CAA.S, b = Gv >= CAA.G; m.classList.toggle('mal', !(a && b));
-      m.innerHTML = !w && g === 3.6 ? 'Leche genuina. La fórmula de 48.1 da unos 0,15 puntos menos que la composición; con la constante, coincide.' : a && b ? 'Cambió la composición, pero los dos valores siguen cumpliendo: una adulteración chica no se detecta con estos límites.' : !a && b ? 'Los SNG delatan el agua, aunque la grasa todavía cumple.' : a && !b ? `Falta grasa, pero los SNG ${w ? 'siguen cumpliendo' : 'no bajaron: al sacar grasa hasta suben un poco'}. Para ver el desnatado hay que medir la grasa.` : 'No cumple ninguno de los dos: hay desnatado, aguado o las dos cosas.';
+      m.innerHTML = !w && g === 3.6 ? 'Leche genuina. La fórmula de 48.1 coincide con la composición; sin la constante, da unos 0,15 puntos menos.' : a && b ? 'Cambió la composición, pero los dos valores siguen cumpliendo: una adulteración chica no se detecta con estos límites.' : !a && b ? 'Los SNG delatan el agua, aunque la grasa todavía cumple.' : a && !b ? `Falta grasa, pero los SNG ${w ? 'siguen cumpliendo' : 'no bajaron: al sacar grasa hasta suben un poco'}. Para ver el desnatado hay que medir la grasa.` : 'No cumple ninguno de los dos: hay desnatado, aguado o las dos cosas.';
     }
     $('#w-lim').addEventListener('click', () => {
       const g = +$('#w-g').value / 10, f = (h) => { let a = 0, b = 60; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (h(adulterar(BASE, g, m))) a = m; else b = m; } return a; };
@@ -1762,7 +1755,7 @@ table.reg.interp{min-width:0}
       pon('st', q.ok && mas(q.st, q.ust, 2), q.st < 9.8 ? '<span class="no">por debajo del intervalo</span>' : q.st > 18 ? '<span class="no">por encima del intervalo</span>' : 'dentro del intervalo natural');
       pon('sng', q.sng !== undefined && mas(q.sng, q.usng, 2), Math.abs(q.sng - CAA.S) < q.usng ? 'a menos de una incertidumbre del mínimo' : q.sng > CAA.S ? '<span class="si">cumple</span>' : '<span class="no">por debajo del mínimo</span>');
       const d = q.fst !== undefined && q.ok ? q.st - q.fst : null; pon('f', q.fst !== undefined && `${num(q.fst, 2)} y ${num(q.fsng, 2)}`, d === null ? 'falta la medida' : `medido − fórmula = ${num(d, 2)}; ${Math.abs(d) <= Math.hypot(q.ust, q.ufst) ? 'dentro de la incertidumbre' : '<span class="no">más que la incertidumbre</span>'}`);
-      const c = q.t && clase(q.t), bor = q.t && !q.t.mas && (q.t.h === 2 ? 'límite entre mala y regular' : q.t.h === .5 ? 'límite entre muy mala y mala' : ''); pon('t', q.t && esc(q.tx + (/^[\d.,]+$/.test(q.tx) ? ' h' : '')), c === null || c === undefined ? 'faltan horas de control' : `<span class="${c < 1 ? 'si' : c > 1 ? 'no' : ''}">${bor || ESCALA[c]}</span>${!q.t.mas && q.t.h < 1 ? '. No apta según el art. 556' : ''}`);
+      const c = q.t && clase(q.t), bor = q.t && !q.t.mas && (q.t.h === 2 ? 'regular, justo en el borde' : q.t.h === .5 ? 'mala, justo en el borde' : ''); pon('t', q.t && esc(q.tx + (/^[\d.,]+$/.test(q.tx) ? ' h' : '')), c === null || c === undefined ? 'faltan horas de control' : `<span class="${c < 1 ? 'si' : c > 1 ? 'no' : ''}">${bor || ESCALA[c]}</span>${!q.t.mas && q.t.h < 1 ? '. No apta según el art. 556' : ''}`);
     });
     const R = Q.filter(q => q.ok || q.fst !== undefined), c = (x, u) => x !== undefined ? mas(x, u, 2) : '—';
     $('#u-tab').innerHTML = !R.length ? '<p class="vacia">Completá el cuadro 48.1 y esta parte se arma sola.</p>' : `<div class="tabla-wrap"><table class="reg fina"><thead><tr><th></th>${R.map(q => `<th>${nombre(q.s)}</th>`).join('')}</tr></thead><tbody>${[['Masa de leche (g)', q => q.ok ? num(q.ml, 4) : '—'], ['Masa de residuo (g)', q => q.ok ? `<span class="nw">${num(q.mr, 3)} ± 0,001</span>` : '—'], ['ST medidos (%)', q => c(q.st, q.ust)], ['SNG por diferencia (%)', q => c(q.sng, q.usng)], ['ST por fórmula (%)', q => c(q.fst, q.ufst)], ['SNG por fórmula (%)', q => c(q.fsng, q.ufsng)]].map(([n, f]) => `<tr><th scope="row">${n}</th>${R.map(q => `<td>${f(q)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -1787,9 +1780,9 @@ table.reg.interp{min-width:0}
       if ($(`#t-${s}d`).value.trim() && !isFinite(q.D)) av.push(don + 'la densidad tiene que ser, por ejemplo, 1,031 o 31.'); if (q.tx && !q.t) av.push(don + 'el tiempo tiene que ser, por ejemplo, 2,5 o 150 min.'); if (q.tx && q.t && q.t.h > 12) av.push(`${don}el tiempo se lee como ${num(q.t.h, 0)} horas. Si son minutos, agregá «min».`);
       ver('st', q.st, .0151, [[100 - q.st, 'eso es el agua. Los sólidos son lo que quedó en la cápsula.'], [100 * q.mr / 5, 'dividiste por 5. Va la masa de leche, <i>m</i><sub>1</sub> − <i>m</i><sub>0</sub>, no el volumen.'], [100 * q.mr / q.m1, 'falta restar la cápsula en el denominador.']], 'ST medidos', 'la ecuación 48.1.');
       ver('sng', q.sng, .0151, [[q.st + q.G, 'la grasa se resta, no se suma.']], 'SNG por diferencia', 'SNG = ST − <i>G</i>.');
-      const a = K_RICH, T = [a, .01 * q.G + a].map(w => [w]); const con = v => T.map(([w]) => [v + w, 'está hecho con la constante 0,14. Es una buena corrección, pero la fórmula de 48.1 no la lleva: aclaralo.']);
-      ver('fst', q.fst, .0151, [[q.fsng, 'usaste la de SNG: para ST el factor de <i>G</i> es 1,2.'], ...con(q.fst)], 'ST por fórmula', '<i>D</i>/4 + 1,2 <i>G</i>.');
-      ver('fsng', q.fsng, .0151, [[q.fst, 'usaste la de ST: para SNG el factor de <i>G</i> es 0,2.'], ...con(q.fsng)], 'SNG por fórmula', '<i>D</i>/4 + 0,2 <i>G</i>.');
+      const a = K_RICH, T = [a, .01 * q.G + a].map(w => [w]); const con = v => T.map(([w]) => [w === a ? v - w : v + w - a, w === a ? 'falta sumar la constante 0,14.' : 'usaste los factores 1,21 y 0,21 de Richmond. Sirven, pero la fórmula de 48.1 lleva 1,2 y 0,2.']);
+      ver('fst', q.fst, .0151, [[q.fsng, 'usaste la de SNG: para ST el factor de <i>G</i> es 1,2.'], ...con(q.fst)], 'ST por fórmula', '<i>D</i>/4 + 1,2 <i>G</i> + 0,14.');
+      ver('fsng', q.fsng, .0151, [[q.fst, 'usaste la de ST: para SNG el factor de <i>G</i> es 0,2.'], ...con(q.fsng)], 'SNG por fórmula', '<i>D</i>/4 + 0,2 <i>G</i> + 0,14.');
     });
     m.classList.toggle('mal', av.length > 0);
     m.innerHTML = av.length ? av.join('<br>') : bien ? `Las cuentas están bien${faltan ? '. Quedan casilleros sin completar.' : '. Seguí con la interpretación en <a href="#resultados">Gráficos y resultados</a>.'}` : 'Todavía no hay resultados para comprobar. Completá los datos y calculá como en 48.7.';

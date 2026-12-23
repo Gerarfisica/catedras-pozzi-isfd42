@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -501,7 +509,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -522,7 +530,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <p class="cat">Prácticas de Laboratorio para Química Experimental</p>
     <p class="cat">Tomo II · Capítulo 54</p>
     <h1>Preparación de coloides y efecto Tyndall</h1>
-    <p class="cat" style="margin-top:14px;font-size:16px">En el manual: FQ-SUP-004</p>
+    <p class="cat" style="margin-top:14px;font-size:16px">Código del capítulo: FQ-SUP-004</p>
   </div>
   <div class="pie">
     <a class="btn" href="#fundamento">Comenzar</a>
@@ -541,9 +549,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <p>Los coloides se clasifican según el estado de la fase dispersa y del medio dispersante: <b>soles</b> (sólido en líquido, como el sol de hidróxido de hierro), <b>emulsiones</b> (líquido en líquido, como la leche y la mayonesa, ver FQ-SUP-006), <b>espumas</b> (gas en líquido), <b>aerosoles</b> (niebla, humo) y <b>geles</b> (red sólida que retiene un líquido, como la gelatina).</p>
   <p>Un sol de hidróxido de hierro(III) se prepara volcando cloruro férrico en agua hirviendo; el ion hierro se hidroliza y forma partículas coloidales de color rojizo:</p>
   <div class="formula" aria-label="FeCl3 más 3 H2O, con calor, da Fe(OH)3 coloidal más 3 HCl. Ecuación 54.1"><span class="up">FeCl<sub>3</sub> + 3 H<sub>2</sub>O</span><span class="up flecha"><small>Δ</small>⟶</span><span class="up">Fe(OH)<sub>3</sub> <small>(coloidal)</small> + 3 HCl</span><span class="up eq-n">(54.1)</span></div>
-  <div class="nota extra obs"><p><b>El límite de 1000 nm no coincide con el del papel ni con el de la sedimentación.</b> Un papel de filtro común retiene partículas de unos 11 µm (Whatman 1), 20 a 25 µm (Whatman 4) o 2,5 µm (Whatman 5): entre 1 µm y ese tamaño, una partícula de suspensión pasa. Y una partícula de arcilla de 1 µm cae solo 1,6 mm en 30 minutos. Los tres criterios de la tabla ordenan bien los casos extremos, pero no los intermedios. Se ve en <a href="#sim-tam">la escala de tamaños</a>.</p></div>
-  <div class="nota extra obs"><p><b>Los faros en la niebla.</b> Es dispersión de luz, como en un coloide, pero las gotas de niebla suelen medir de 10 a 20 µm: por el tamaño de la tabla quedarían entre las suspensiones. Se las llama aerosol igual, porque esa palabra no depende del límite de 1000 nm.</p></div>
-  <div class="nota extra obs"><p><b>Fe(OH)<sub>3</sub> es una fórmula simplificada.</b> En las soluciones de cloruro férrico hidrolizadas en caliente se identifica un oxihidróxido, β-FeOOH (akaganeíta), que equivale a Fe(OH)<sub>3</sub> con una molécula de agua menos. No cambia la práctica ni la cantidad de HCl.</p></div>
+  <div class="nota extra"><p><b>El límite de 1000 nm no coincide con el del papel ni con el de la sedimentación.</b> Un papel de filtro común retiene partículas de unos 11 µm (Whatman 1), 20 a 25 µm (Whatman 4) o 2,5 µm (Whatman 5): entre 1 µm y ese tamaño, una partícula de suspensión pasa. Y una partícula de arcilla de 1 µm cae solo 1,6 mm en 30 minutos. Los tres criterios de la tabla ordenan bien los casos extremos, pero no los intermedios. Se ve en <a href="#sim-tam">la escala de tamaños</a>.</p></div>
+  <div class="nota extra"><p><b>Los faros en la niebla.</b> Es dispersión de luz, como en un coloide, pero las gotas de niebla suelen medir de 10 a 20 µm: por el tamaño de la tabla quedarían entre las suspensiones. Se las llama aerosol igual, porque esa palabra no depende del límite de 1000 nm.</p></div>
+  <div class="nota extra"><p><b>Fe(OH)<sub>3</sub> es una fórmula simplificada.</b> En las soluciones de cloruro férrico hidrolizadas en caliente se identifica un oxihidróxido, β-FeOOH (akaganeíta), que equivale a Fe(OH)<sub>3</sub> con una molécula de agua menos. No cambia la práctica ni la cantidad de HCl.</p></div>
 
 </section>
 
@@ -559,23 +567,23 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="54.3, 54.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 54</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Vasos de precipitados de 100 mL y 250 mL, frascos o tubos de vidrio transparentes de caras planas, puntero láser de clase 2 (o linterna con un cartón con un orificio), placa calefactora, embudos y papel de filtro, gotero y fondo negro.</p>
-  <p><b>Reactivos.</b> Cloruro férrico al 10 %, almidón, gelatina sin sabor, cloruro de sodio, sacarosa, sulfato de cobre(II) diluido, leche, tierra o arcilla y agua destilada.</p>
+  <p><b>Materiales.</b> Vasos de precipitados de 100 mL y 250 mL, frascos o tubos de vidrio transparentes de caras planas, puntero láser de clase 2 (o linterna con un cartón con un orificio), placa calefactora, embudos y papel de filtro, gotero, fondo negro, balanza, probeta, varilla, cronómetro, pinza y guantes térmicos, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Cloruro férrico al 10 % (16,7 g de FeCl<sub>3</sub> · 6 H<sub>2</sub>O cada 100 mL de solución), almidón, gelatina sin sabor, cloruro de sodio, sacarosa, sulfato de cobre(II) diluido, leche, tierra o arcilla y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Falta en la lista</b> lo que piden los pasos y la sección 54.5: balanza, probeta, varilla para agitar, cronómetro, guantes y anteojos de seguridad. La figura 54.1 agrega pinza y guantes térmicos para el agua hirviendo.</p></div>
-  <div class="nota extra obs"><p><b>Un puntero puede emitir más de lo que dice su etiqueta.</b> La clase 2 llega a 1 mW de luz visible. En 122 punteros medidos por el NIST de Estados Unidos (2013), cerca del 90 % de los verdes y el 44 % de los rojos superaban los límites permitidos allí. Si no se conoce el origen del puntero, es más segura la linterna con el cartón, que el manual da como alternativa.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 54.10</span></h3>
+  
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 54.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Cloruro de hierro(III) hexahidratado (FeCl<sub>3</sub> · 6 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H302, H315, H318 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Almidón soluble (solución indicadora al 1 %) ((C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
     <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
     <article class="fds"><h4>Sacarosa (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
-    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Leche (muestra alimentaria)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; descartar si está alterada</dd><dt>Estado de verificación</dt><dd>no requiere FDS; no consumir muestras manipuladas en el laboratorio</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Sulfato de cobre:</b> las fichas consultadas para las otras prácticas con cobre indican H318 (lesiones oculares graves) con el pictograma GHS05, más severo que el H319 de 54.10. Confirmar contra la FDS del frasco y usar anteojos también con esta sal.</p></div>
-  <div class="nota extra obs"><p><b>Sin ficha:</b> la gelatina y la tierra no figuran en 54.10. La tierra de jardín puede tener microorganismos: usar guantes y lavarse las manos al terminar.</p></div>
+  
+  
 
 </section>
 
@@ -592,24 +600,24 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   </ol>
   <p class="parte"><span class="num">Parte 2</span> Comparación de mezclas</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Preparar frascos con: NaCl disuelto en agua, sacarosa en agua, sulfato de cobre diluido, sol de hierro, sol de almidón, gelatina líquida, leche diluida 1:20 y tierra agitada en agua.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Preparar frascos con: NaCl disuelto en agua, sacarosa en agua, sulfato de cobre diluido, sol de hierro, sol de almidón, gelatina líquida y tibia (30 a 40 °C) hasta terminar de filtrarla, leche diluida 1:2000 (1 mL de una dilución 1:20, en 100 mL) y tierra agitada en agua. Agregar un frasco de control, con la misma agua destilada sola.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>En un ambiente oscurecido, hacer pasar el haz de luz por cada frasco, sobre un fondo negro, y observar desde el costado si se ve el camino del haz.<br><a class="ir no-print" href="#sim-haz">Observarlo en el banco oscuro →</a></div></li>
     <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Filtrar una parte de cada mezcla y repetir la observación con el filtrado.</div></li>
-    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Dejar los frascos en reposo y observar al cabo de 30 minutos si algo sedimentó.<br><a class="ir no-print" href="#sim-tam">Ver qué tamaños alcanzan a caer →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Dejar los frascos en reposo y observar al cabo de 30 minutos si algo sedimentó. El agua con tierra puede seguir turbia, también filtrada: además de la suspensión hay un coloide de arcilla.<br><a class="ir no-print" href="#sim-tam">Ver qué tamaños alcanzan a caer →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El agua con tierra no se comporta como una sola categoría.</b> La tierra tiene partículas desde menos de 2 µm (arcilla) hasta granos de arena. En 30 minutos, a 5 cm de profundidad, solo terminan de caer las mayores de unos 5,6 µm (ley de Stokes, densidad 2,65 g/cm³), y el papel común deja pasar las menores de unos 11 µm. Por eso el líquido de arriba sigue turbio y el filtrado también muestra el haz: hay una suspensión y, además, un coloide de arcilla. Es el mismo coloide que el capítulo 55 separa decantando una hora.</p></div>
-  <div class="nota extra obs"><p><b>La leche 1:20 es demasiado opaca para ver un haz.</b> La leche cruda dispersa la luz con un coeficiente de 120 a 950 cm<sup>−1</sup> (Aernouts y otros). Diluida 1:20 quedan entre 6 y 48 cm<sup>−1</sup>: la luz cambia de dirección cada 0,2 a 2 mm y el frasco se ilumina entero, sin que se distinga un camino. Para ver el haz conviene partir de la 1:20 y diluirla otra vez, por ejemplo 1 mL en 100 mL de agua. Se pueden comparar las dos en <a href="#sim-haz">el banco oscuro</a>.</p></div>
-  <div class="nota extra obs"><p><b>Falta un frasco de control.</b> 54.7 advierte que el polvo y las burbujas dan un débil efecto Tyndall. Conviene mirar primero un frasco con la misma agua destilada, sin nada disuelto: si ahí ya se ve el haz, el agua hay que filtrarla. En la versión digital, el frasco de control está siempre al lado de la muestra.</p></div>
-  <div class="nota extra obs"><p><b>La gelatina tiene que estar tibia en los pasos 4 a 6.</b> Gelifica cerca de los 25 °C (24,4 °C medidos para una al 10 %; al 4 % de la práctica, algo menos). Si se enfría, tapa el papel de filtro. Por lo mismo, en un día caluroso el tubo del paso 3 puede no gelificar a temperatura ambiente: ponerlo en agua con hielo o en la heladera.</p></div>
-  <div class="nota extra obs"><p><b>Detalles de la figura 54.1.</b> El haz rojo se ve en el aire, entre los vasos, y eso solo pasa si hay polvo o humo. La placa calefactora está dibujada con llamas y el texto pide solo placa. La solución verdadera es celeste, como el sulfato de cobre: esa sal absorbe parte de la luz roja, así que el haz sale más débil de lo que entró, sin que se vea el camino.</p></div>
+  <div class="nota extra"><p><b>El agua con tierra no se comporta como una sola categoría.</b> La tierra tiene partículas desde menos de 2 µm (arcilla) hasta granos de arena. En 30 minutos, a 5 cm de profundidad, solo terminan de caer las mayores de unos 5,6 µm (ley de Stokes, densidad 2,65 g/cm³), y el papel común deja pasar las menores de unos 11 µm. Por eso el líquido de arriba sigue turbio y el filtrado también muestra el haz: hay una suspensión y, además, un coloide de arcilla. Es el mismo coloide que el capítulo 55 separa decantando una hora.</p></div>
+  <div class="nota extra"><p><b>La leche 1:20 es demasiado opaca para ver un haz.</b> La leche cruda dispersa la luz con un coeficiente de 120 a 950 cm<sup>−1</sup> (Aernouts y otros). Diluida 1:20 quedan entre 6 y 48 cm<sup>−1</sup>: la luz cambia de dirección cada 0,2 a 2 mm y el frasco se ilumina entero, sin que se distinga un camino. Por eso se la diluye otra vez. Se pueden comparar las dos en <a href="#sim-haz">el banco oscuro</a>.</p></div>
+  
+  <div class="nota extra"><p><b>Si el tubo del paso 3 no gelifica.</b> En un día caluroso el tubo del paso 3 puede seguir líquido a temperatura ambiente: ponerlo en agua con hielo o en la heladera.</p></div>
+  <div class="nota extra"><p><b>El láser rojo y el sulfato de cobre.</b> La solución verdadera de la figura es celeste, como la de esa sal, que absorbe parte de la luz roja, así que el haz sale más débil de lo que entró, sin que se vea el camino.</p></div>
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="54.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 54</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El cloruro férrico es corrosivo y mancha: usar guantes y anteojos de seguridad. Usar solo punteros láser de clase 2, sin mirar el haz ni dirigirlo a los ojos, y cuidar los reflejos en el vidrio. El agua hirviendo produce quemaduras. Residuos: el sol de hierro sobrante se neutraliza y se descarta con abundante agua (o se guarda para FQ-SUP-005); el sulfato de cobre va al frasco de metales pesados; el resto, con agua.</p>
-  <div class="nota extra obs"><p><b>El sol de hierro es ácido, y el anexo A.3 le da otro destino.</b> La reacción 54.1 forma tres HCl por cada hierro: con 2 mL de FeCl<sub>3</sub> al 10 % en 100 mL, si se completa, queda HCl 0,036 M (pH cercano a 1,4). Hay que manejarlo con guantes también después de preparado. Al neutralizarlo, el sol coagula y aparece un barro pardo. El cuadro A.4 pone el hierro entre los metales pesados: precipitar, decantar y entregar el sólido. Lo coherente con las dos indicaciones es neutralizar, dejar decantar, descartar el líquido y guardar el barro con los metales pesados.</p></div>
-  <div class="nota extra obs"><p><b>“El resto, con agua” no conviene para la tierra ni para la gelatina.</b> La tierra se deposita en la cañería y la gelatina gelifica al enfriarse. Dejar decantar la tierra y tirar el barro a la basura, igual que la gelatina ya gelificada.</p></div>
+  <p>El cloruro férrico es corrosivo y mancha: usar guantes y anteojos de seguridad, también con el sol ya preparado, que es ácido (pH cercano a 1,4). Usar solo punteros láser de clase 2, sin mirar el haz ni dirigirlo a los ojos, y cuidar los reflejos en el vidrio. Si no se conoce el origen del puntero, usar la linterna con el cartón. Manipular la tierra con guantes y lavarse las manos al terminar. El agua hirviendo produce quemaduras. Residuos: el sol de hierro sobrante se neutraliza, se deja decantar, el líquido se descarta con abundante agua y el barro pardo va al frasco de metales pesados (o se guarda para FQ-SUP-005); el sulfato de cobre va al frasco de metales pesados; el barro de la tierra decantada y la gelatina gelificada, a la basura; el resto, con agua.</p>
+  
+  
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿A dónde va cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada uno.</p></div>
@@ -630,11 +638,11 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 54</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 54.1: Clasificación de las mezclas" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-54-1"><thead><tr><th>Mezcla</th><th>¿Efecto Tyndall?</th><th>¿Pasa el filtro?</th><th>¿Sedimenta?</th><th>Clasificación</th></tr></thead><tbody></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 54.1:</b> Clasificación de las mezclas.</p>
+    <p class="cuadro-cap"><b>Cuadro 54.1:</b> Clasificación de las mezclas. Se agrega el agua destilada, como control.</p>
   </div>
   <div class="botones no-print"><button class="btn sm" type="button" id="c-rev">Revisar la coherencia</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <div id="c-fb" class="note" aria-live="polite"></div>
-  <div class="nota extra obs"><p><b>Dos agregados al cuadro.</b> La fila del agua destilada es el control. En las respuestas se agregó “débil” para el efecto Tyndall y “en parte” para el filtro y la sedimentación, porque con la tierra y con la gelatina un sí o un no se queda corto.</p></div>
+  <div class="nota extra"><p><b>Opciones intermedias.</b> En las respuestas hay “débil” para el efecto Tyndall y “en parte” para el filtro y la sedimentación, porque con la tierra y con la gelatina un sí o un no se queda corto.</p></div>
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="5" style="margin-top:24px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Fuente de luz y color, tipo de papel de filtro, aspecto del filtrado, qué se vio en el agua sola…"></textarea></div>
 </section>
 
@@ -697,7 +705,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II (Fisicoquímica), capítulo 54, pp. 215–218, y anexo A.3. Gerardo Adrián Pozzi. Diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -705,7 +713,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -795,7 +803,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1366,9 +1374,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* practicas/FQ-054-preparacion-de-coloides-y-efecto-tyndall/practica.js */
 /* =========================================================
    FQ-054 · Preparación de coloides y efecto Tyndall
-   (Tomo II, capítulo 54; en el manual, FQ-SUP-004) — recursos propios.
+   (Tomo II, capítulo 54; en la práctica, FQ-SUP-004) — recursos propios.
    Todo lo que se arma aquí es material complementario, salvo el
-   redibujo de la figura 54.1; el texto del manual está en index.html.
+   redibujo de la figura 54.1; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1417,7 +1425,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     gel: { n: 'Gelatina', p: [{ d: 30, s: 1.4, n: 1.345, r: 1100, f: .2 }], ua: [0, .01, .06], c: [238, 226, 176], a: .5 },
     lec: { n: 'Leche diluida', p: [{ d: 1000, s: 1.6, n: 1.46, r: 930, f: .0355 / 20 }, { d: 170, s: 1.4, n: 1.37, r: 1080, f: .1 / 20 }], ua: [0, 0, 0], c: [246, 246, 240], a: .96 },
     tie: { n: 'Tierra en agua', p: [{ d: 8000, s: 4, n: 1.55, r: 2650, f: 3 / 2650 }], ua: [.05, .15, .4], c: [150, 108, 66], a: .92 },
-    le2: { n: 'Leche 1:20, diluida 1:100', p: [{ d: 1000, s: 1.6, n: 1.46, r: 930, f: .0355 / 2000 }, { d: 170, s: 1.4, n: 1.37, r: 1080, f: .1 / 2000 }], ua: [0, 0, 0], c: [214, 228, 234], a: .32 },
+    le2: { n: 'Leche 1:2000', p: [{ d: 1000, s: 1.6, n: 1.46, r: 930, f: .0355 / 2000 }, { d: 170, s: 1.4, n: 1.37, r: 1080, f: .1 / 2000 }], ua: [0, 0, 0], c: [214, 228, 234], a: .32 },
     agu: { n: 'Agua destilada (control)', p: [], ua: [0, 0, 0], c: [200, 222, 232], a: .2 }
   };
   const ORD = ['nacl', 'sac', 'cu', 'fe', 'alm', 'gel', 'lec', 'tie', 'agu'], MEZ = ORD.slice(0, 8);
@@ -1455,7 +1463,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   const papelF = '<circle cx="50" cy="76" r="40" fill="#fff" stroke="#8A9BA5" stroke-width="2"/><path d="M50 36 V116 M10 76 H90" stroke="#C9D3D8" stroke-dasharray="5 4"/>';
   const gotero = '<path d="M38 14 Q50 4 62 14 L60 44 H40 Z" fill="#C2452D" stroke="#7A2A1B" stroke-width="2"/><path d="M42 44 H58 V96 L52 120 H48 L42 96 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/><path d="M44 72 H56 V96 L51 116 H49 L44 96 Z" fill="#E0A02A"/>';
   const fondo = '<path d="M14 30 H86 V112 H14 Z" fill="#101820" stroke="#4A5A63" stroke-width="2"/><path d="M14 112 L4 130 H96 L86 112" fill="#26343D"/>';
-  $('#galeria-materiales').innerHTML = [['vaso', 'Vasos de 100 y 250 mL'], [null, 'Frascos de caras planas', frasco], [null, 'Puntero láser de clase 2', laser], [null, 'Linterna y cartón con orificio', linterna], [null, 'Placa calefactora', placa], ['embudo', 'Embudos'], [null, 'Papel de filtro', papelF], [null, 'Gotero', gotero], [null, 'Fondo negro', fondo]]
+  $('#galeria-materiales').innerHTML = [['vaso', 'Vasos de 100 y 250 mL'], [null, 'Frascos de caras planas', frasco], [null, 'Puntero láser de clase 2', laser], [null, 'Linterna y cartón con orificio', linterna], [null, 'Placa calefactora', placa], ['embudo', 'Embudos'], [null, 'Papel de filtro', papelF], [null, 'Gotero', gotero], [null, 'Fondo negro', fondo], [null, 'Balanza', '<rect x="10" y="88" width="80" height="30" rx="5" fill="#DCE4E8" stroke="#5F7F93" stroke-width="2"/><rect x="20" y="78" width="60" height="7" rx="3" fill="#A7B0B5" stroke="#5F7F93"/><rect x="28" y="96" width="44" height="14" rx="2" fill="#CFE9C6" stroke="#33424A"/>'], ['probeta', 'Probeta'], [null, 'Varilla para agitar', '<path d="M30 124 L70 16" stroke="#8FB8CC" stroke-width="7" stroke-linecap="round"/><path d="M31 122 L70 18" stroke="#EAF6FB" stroke-width="2.6" stroke-linecap="round"/>'], [null, 'Cronómetro', '<circle cx="50" cy="78" r="36" fill="#fff" stroke="#33424A" stroke-width="4"/><path d="M44 30 H56 M50 30 V42 M50 78 V54 M50 78 L64 86" stroke="#33424A" stroke-width="4" stroke-linecap="round"/>'], [null, 'Guantes', '<path d="M30 122 V78 L20 58 q-3 -8 4 -9 q5 0 8 7 l4 9 V34 q0 -6 5 -6 t5 6 V26 q0 -6 5 -6 t5 6 V32 q0 -5 5 -5 t5 6 V42 q0 -5 4 -5 t5 6 V84 L68 122 Z" fill="#8FC7E8" stroke="#2F64A3" stroke-width="2"/><path d="M30 110 H69" stroke="#2F64A3" stroke-width="2"/>'], [null, 'Anteojos de seguridad', '<path d="M8 58 H92 V78 Q90 92 74 92 Q58 92 54 78 H46 Q42 92 26 92 Q10 92 8 78 Z" fill="#DCEFF7" stroke="#33424A" stroke-width="3"/><path d="M8 62 L2 52 M92 62 L98 52" stroke="#33424A" stroke-width="3"/>']]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t}</div>`).join('');
   const GHS = {
     GHS05: ['Corrosivo', '<path d="M12 11 l5 2 l-2 5 l-5 -2 Z M23 11 l5 2 l-2 5 l-5 -2 Z" fill="#16222A"/><path d="M14 19 v3 M25 19 v3" stroke="#16222A" stroke-width="1.4" stroke-dasharray="1.5 1.5"/><path d="M10 25 H17 L18 27 H10 Z" fill="#16222A"/><path d="M21 25 H31 V28 H24 L22.5 26.5 Z" fill="#16222A"/>'],
@@ -1474,15 +1482,15 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const cuerpoL = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="38" rx="6" fill="#8A9097" stroke="#16222A" stroke-width="2"/><path d="M${x + w - 26} ${y} V${y + 38} M${x + 12} ${y} V${y + 38}" stroke="#16222A" stroke-width="2"/>` + `<path d="M${x + w - 66} ${y + 5} l17 28 h-34 Z" fill="#F6D21F" stroke="#16222A" stroke-width="1.6"/>` + sol(x + w - 66, y + 23, 8);
     const av = (x, y) => `<path d="M${x + 32} ${y} L${x + 62} ${y + 54} H${x + 2} Z" fill="#fff" stroke="#E3191B" stroke-width="7" stroke-linejoin="round"/><text x="${x + 32}" y="${y + 47}" text-anchor="middle" style="font:700 32px var(--sans)" fill="#E3191B">!</text>`;
     let s = '<defs><linearGradient id="f-c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF2A2A" stop-opacity=".95"/><stop offset="1" stop-color="#FF2A2A" stop-opacity=".55"/></linearGradient><linearGradient id="f-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF5A64" stop-opacity=".7"/><stop offset="1" stop-color="#FF1030" stop-opacity=".12"/></linearGradient></defs>';
-    s += marco(6, 6, 756, 216, '#2F7BE0', '#04070A') + `<path d="M176 168 H242 M352 168 H416" stroke="#FF2A2A" stroke-width="5"/>`;
+    s += marco(6, 6, 756, 216, '#2F7BE0', '#04070A') + `<path d="M178 168 H238 M357 168 H412 M531 168 H586 M705 168 H756" stroke="#FF6A6A" stroke-width="2.4" stroke-dasharray="2 6" stroke-linecap="round"/>`;
     s += cuerpoL(18, 149, 158) + '<rect x="58" y="142" width="28" height="9" rx="3" fill="#D8241F" stroke="#16222A"/>';
     s += vaso(240, 82, 114, 130, 'rgba(76,150,190,.85)', 36, '#BFE3F5') + vaso(414, 82, 114, 130, 'rgba(176,82,28,.95)', 36, '#BFE3F5');
-    s += '<path d="M418 166 L524 160 V176 L418 170 Z" fill="url(#f-c)"/><path d="M528 160 L588 157 V180 L528 176 Z" fill="#FF2A2A" opacity=".8"/>';
-    s += vaso(588, 82, 114, 130, 'rgba(250,226,222,.95)', 36, '#BFE3F5') + '<path d="M591 158 L699 150 V188 L591 179 Z" fill="url(#f-s)"/><path d="M702 148 L754 136 V204 L702 190 Z" fill="url(#f-s)"/>';
+    s += '<path d="M418 166 L524 160 V176 L418 170 Z" fill="url(#f-c)"/>';
+    s += vaso(588, 82, 114, 130, 'rgba(250,226,222,.95)', 36, '#BFE3F5') + '<path d="M591 158 L699 150 V188 L591 179 Z" fill="url(#f-s)"/>';
     s += caja(38, 80, 122, ['Puntero láser']) + flecha(98, 108, 90, 142, '#fff') + caja(194, 12, 170, ['Solución verdadera', '(el rayo no se ve)']) + flecha(280, 58, 300, 116, '#fff') + caja(396, 12, 150, ['Coloide', '(efecto Tyndall)']) + flecha(471, 58, 470, 122, '#fff') + caja(576, 12, 176, ['Suspensión', '(dispersión intensa)']) + flecha(660, 58, 648, 118, '#fff');
     s += marco(6, 230, 756, 206, '#2F7BE0') + caja(18, 268, 138, ['Preparación', 'del sol de', 'hidróxido', 'de hierro(III)']);
     s += '<rect x="284" y="246" width="8" height="150" fill="#A9B2B8" stroke="#26343D" stroke-width="1.6"/><path d="M272 392 H410 L418 428 H264 Z" fill="#8A9097" stroke="#16222A" stroke-width="2"/><rect x="296" y="380" width="92" height="12" rx="4" fill="#5B6670" stroke="#16222A" stroke-width="1.6"/><circle cx="292" cy="410" r="5" fill="#E3191B"/><circle cx="384" cy="410" r="10" fill="#fff" stroke="#16222A" stroke-width="2"/><path d="M384 410 V402" stroke="#16222A" stroke-width="2"/>';
-    s += [304, 318, 332, 346, 360, 374].map(x => `<path d="M${x} 382 q-7 -9 0 -19 q7 10 0 19" fill="#2F7BE0"/>`).join('') + vaso(304, 296, 76, 78, 'rgba(120,200,235,.9)', 18, '#5F7F93') + [[316, 344], [330, 330], [345, 350], [362, 336], [352, 324], [322, 360], [368, 356], [338, 362]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="none" stroke="#fff" stroke-width="1.6"/>`).join('') + '<path d="M288 318 H300 M298 312 H386 V324 H298 Z" fill="#7C8790" stroke="#26343D" stroke-width="1.6"/>';
+    s += vaso(304, 296, 76, 84, 'rgba(120,200,235,.9)', 18, '#5F7F93') + [[316, 344], [330, 330], [345, 350], [362, 336], [352, 324], [322, 360], [368, 356], [338, 362]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="none" stroke="#fff" stroke-width="1.6"/>`).join('') + '<path d="M288 318 H300 M298 312 H386 V324 H298 Z" fill="#7C8790" stroke="#26343D" stroke-width="1.6"/>';
     s += '<g transform="rotate(20 352 262)"><path d="M344 236 q8 -10 16 0 v14 h-16 Z" fill="#D8241F" stroke="#16222A" stroke-width="1.4"/><path d="M346 250 H358 V274 L354 286 H350 L346 274 Z" fill="#F3C64B" stroke="#16222A" stroke-width="1.4"/></g><path d="M342 292 q-4 7 0 10 q4 -3 0 -10" fill="#E0A02A"/><path d="M342 306 q-4 6 0 9 q4 -3 0 -9" fill="#E0A02A"/>';
     s += caja(166, 316, 92, ['Agua', 'hirviendo'], 13.5) + flecha(258, 340, 308, 346, '#16222A') + caja(412, 238, 134, ['Cloruro férrico', '(FeCl₃, acuoso)'], 13.5) + flecha(412, 260, 364, 268, '#16222A') + '<path d="M436 348 h26 v-10 l22 18 l-22 18 v-10 h-26 Z" fill="#1F5BFF"/>';
     s += vaso(512, 304, 92, 116, 'rgba(176,82,28,.97)', 34, '#5F7F93') + caja(634, 296, 120, ['Sol de', 'hidróxido', 'de hierro(III)', '(Fe(OH)₃)'], 13.5) + flecha(634, 340, 582, 366, '#16222A');
@@ -1491,7 +1499,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     s += marco(380, 444, 382, 120, '#E3191B') + av(386, 474) + ['Agua hirviendo:', 'pinza y guantes', 'térmicos.'].map((t, i) => T(462, 486 + i * 22, t, 15.5, 'start')).join('');
     const gu = '<path d="M0 34 Q-10 14 -4 12 Q2 10 6 26 L4 2 Q5 -5 11 0 L14 22 L15 -4 Q18 -10 23 -3 L22 22 L27 0 Q32 -5 35 2 L31 28 L40 14 Q48 12 45 21 L34 52 L34 78 H4 V52 Z" fill="#F6C81F" stroke="#7A5A08" stroke-width="2"/><path d="M4 66 H34" stroke="#7A5A08" stroke-width="2"/>';
     s += `<g transform="translate(604 466)">${gu}</g><g transform="translate(696 466) scale(-1 1)">${gu}</g><path d="M752 462 L712 552 M756 470 L728 556" stroke="#7C8790" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M752 462 Q762 458 756 470" fill="none" stroke="#7C8790" stroke-width="6"/>`;
-    $('#fig541').innerHTML = `<svg viewBox="0 0 768 570" role="img" aria-label="Un haz láser atraviesa una solución verdadera, donde el rayo no se ve; un coloide, con efecto Tyndall; y una suspensión, con dispersión intensa. Debajo, la preparación del sol de hidróxido de hierro(III): cloruro férrico agregado con gotero al agua hirviendo. Advertencias: no mirar el láser y usar pinza y guantes térmicos con el agua hirviendo.">${s}</svg>`;
+    $('#fig541').innerHTML = `<svg viewBox="0 0 768 570" role="img" aria-label="Un haz láser, marcado con puntos en el aire, atraviesa una solución verdadera, donde el rayo no se ve; un coloide, con efecto Tyndall; y una suspensión, con dispersión intensa. Debajo, la preparación del sol de hidróxido de hierro(III): cloruro férrico agregado con gotero al agua hirviendo. Advertencias: no mirar el láser y usar pinza y guantes térmicos con el agua hirviendo.">${s}</svg>`;
   })();
 
   (function residuos() {
@@ -1549,7 +1557,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     </div></div>
     <div class="readouts" id="so-num"></div>
     <div class="explain" id="so-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> <b>Del manual:</b> 100 mL de agua, 2 mL de FeCl₃ al 10 %, gota a gota y agitando, y la ecuación 54.1. <b>No son del manual:</b> los cálculos toman 10 g de FeCl₃ anhidro cada 100 mL de solución (el manual no aclara si es anhidro o hexahidrato; con el hexahidrato hay un 40 % menos de hierro) y que la reacción se completa. El efecto de la temperatura, del agregado rápido y del exceso es cualitativo: los límites y los colores son ilustrativos.</p>`;
+    <p class="modelo"><b>Modelo.</b> <b>Datos de la práctica:</b> 100 mL de agua, 2 mL de FeCl₃ al 10 %, gota a gota y agitando, y la ecuación 54.1. <b>Valores del modelo:</b> los cálculos toman 10 g de FeCl₃ (16,7 g del hexahidrato) cada 100 mL de solución y que la reacción se completa. El efecto de la temperatura, del agregado rápido y del exceso es cualitativo: los límites y los colores son ilustrativos.</p>`;
   const SO = { t: 100, v: 2, m: 'g', a: true, p: 0, haz: false, neu: false, corre: false };
   function resSol() {
     if (SO.t < 60) return { k: 'nada', c: [226, 170, 60], a: .7, t: `A ${SO.t} °C la hidrólisis es muy lenta: queda una solución amarilla anaranjada, casi sin partículas coloidales. Hace falta agua en ebullición.` };
@@ -1613,7 +1621,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
   $('#sim-haz').innerHTML = `<h3>Parte 2: el banco oscuro <span class="tag">Complementario</span></h3>
     <p class="note">La luz entra por la izquierda, cruza un frasco de control con agua y después la muestra. Se mira desde el costado, contra un fondo negro.</p>
-    <div class="barra"><label class="campo">Muestra<select id="hz-k">${ORD.slice(0, 7).concat('le2', 'tie', 'agu').map(k => `<option value="${k}">${M[k].n}</option>`).join('')}</select></label>
+    <div class="barra"><label class="campo">Muestra<select id="hz-k">${ORD.slice(0, 6).concat('le2', 'lec', 'tie', 'agu').map(k => `<option value="${k}">${k === 'lec' ? 'Leche 1:20' : M[k].n}</option>`).join('')}</select></label>
       <div class="seg" id="hz-e" role="group" aria-label="Estado de la muestra"><button type="button" data-v="o">Recién agitada</button><button type="button" data-v="f">Filtrado</button><button type="button" data-v="r">Tras 30 min</button></div></div>
     <div class="escena osc" id="hz-esc"><canvas id="hz-cv" width="880" height="320" role="img"></canvas></div>
     <div class="se-ctl">
@@ -1627,7 +1635,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
         <div class="campos2">${COLS.map(([c, t, L]) => `<label class="campo">${t}<select id="hz-r-${c}"><option value="">Elegir…</option>${opc(L)}</select></label>`).join('')}</div>
         <div class="botones"><button class="btn sm" type="button" id="hz-ok">Anotar en el cuadro 54.1</button></div></div></div>
     <div class="explain fb-fijo" id="hz-fb" aria-live="polite"></div>
-    <p class="modelo"><b>Modelo.</b> Frascos de 4 cm de lado. La dispersión sale de la teoría de Mie para esferas y la caída, de la ley de Stokes a 20 °C, con el haz a 2,2 cm de profundidad. <b>Del manual:</b> las concentraciones de almidón, gelatina, leche 1:20 y sol de hierro. <b>No son del manual:</b> la leche diluida otra vez, los diámetros medios (sol de hierro 40 nm, almidón 150 nm, gelatina 30 nm, caseína de la leche 170 nm, grasa 1 µm, tierra 8 µm con una distribución muy ancha), los índices de refracción, el sulfato de cobre 0,05 M, la tierra 3 g/L y la absorción del sol y de la tierra. Los de la leche son del orden de los publicados; los demás son ilustrativos. El brillo se muestra en escala logarítmica, parecida a la del ojo. No se incluyen microorganismos, ni los restos de grano del almidón, que en la práctica pueden quedar en el papel.</p>`;
+    <p class="modelo"><b>Modelo.</b> Frascos de 4 cm de lado. La dispersión sale de la teoría de Mie para esferas y la caída, de la ley de Stokes a 20 °C, con el haz a 2,2 cm de profundidad. <b>Datos de la práctica:</b> las concentraciones de almidón, gelatina y sol de hierro, y la leche 1:20. <b>Valores del modelo:</b> la leche 1:2000, los diámetros medios (sol de hierro 40 nm, almidón 150 nm, gelatina 30 nm, caseína de la leche 170 nm, grasa 1 µm, tierra 8 µm con una distribución muy ancha), los índices de refracción, el sulfato de cobre 0,05 M, la tierra 3 g/L y la absorción del sol y de la tierra. Los de la leche son del orden de los publicados; los demás son ilustrativos. El brillo se muestra en escala logarítmica, parecida a la del ojo. No se incluyen microorganismos, ni los restos de grano del almidón, que en la práctica pueden quedar en el papel.</p>`;
   const HZ = Object.assign({ k: 'nacl', e: 'o', l: 'r', a: '1', w: '1', p: '11' }, LD.obtener('haz', {}));
   const visto = new Set(LD.obtener('visto', []));
   const FUENTE = { r: [1, 0, 0], v: [0, 1, 0], b: [.8, .75, .62] };
@@ -1692,7 +1700,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     if (HZ.k === 'fe' && HZ.l === 'v') t += ' El sol absorbe la luz verde. Probá con la roja.';
     if (HZ.k === 'tie' && HZ.e === 'f') t += ' El filtrado todavía dispersa: ¿qué partículas pasaron?';
     if (HZ.k === 'tie' && HZ.e === 'r') t += ` Se formó un depósito, pero arriba quedó cerca del ${num(o.queda * 100, 0)} % del sólido.`;
-    if (HZ.k === 'lec') t += HZ.e === 'r' ? ' No hay depósito. La grasa es más liviana que el agua: con el tiempo sube, no baja.' : ' Elegí la leche diluida otra vez y compará.';
+    if (HZ.k === 'lec') t += HZ.e === 'r' ? ' No hay depósito. La grasa es más liviana que el agua: con el tiempo sube, no baja.' : ' Elegí la leche 1:2000 y compará.';
     e.innerHTML = t;
   }
   /** En pantallas chicas, deja a la vista el frasco de la muestra */
@@ -1728,7 +1736,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
         <label class="campo" style="margin-top:8px">Material<select id="ta-r"><option value="2650">mineral (2,65 g/cm³)</option><option value="1100">hidratada, como almidón (1,1 g/cm³)</option><option value="930">grasa de leche (0,93 g/cm³)</option></select></label></div></div>
     <div class="readouts" id="ta-num"></div>
     <div class="explain" id="ta-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Ley de Stokes para esferas en agua a 20 °C, con 5 cm de altura, y movimiento browniano por Stokes-Einstein. <b>Del manual:</b> los límites de 1 y 1000 nm, y 0,3 nm por molécula de agua. <b>No son del manual:</b> la retención de los papeles y los intervalos de cada mezcla. Sacarosa, caseína, grasa y arcilla salen de la bibliografía; los iones hidratados, el sol de hierro, el almidón y la gelatina son aproximados. En la leche se dibuja la homogeneizada. No se considera que las partículas choquen y se unan.</p>`;
+    <p class="modelo"><b>Modelo.</b> Ley de Stokes para esferas en agua a 20 °C, con 5 cm de altura, y movimiento browniano por Stokes-Einstein. <b>Datos de la práctica:</b> los límites de 1 y 1000 nm, y 0,3 nm por molécula de agua. <b>Valores del modelo:</b> la retención de los papeles y los intervalos de cada mezcla. Sacarosa, caseína, grasa y arcilla salen de la bibliografía; los iones hidratados, el sol de hierro, el almidón y la gelatina son aproximados. En la leche se dibuja la homogeneizada. No se considera que las partículas choquen y se unan.</p>`;
   const TA = Object.assign({ t: 26, p: '11', d: 50, r: '2650' }, LD.obtener('tam', {}));
   const segs = v => v === 26 ? 1800 : 60 * 10 ** (v / 100 * Math.log10(525960)), diam = v => 10 ** (Math.round(v / 100 * 6 * 20) / 20 - 1);
   const tiempo = t => t < 5400 ? num(t / 60, t < 600 ? 1 : 0) + ' min' : t < 172800 ? num(t / 3600, t < 36000 ? 1 : 0) + ' h' : t < 5184000 ? num(t / 86400, 0) + ' días' : num(t / 2629800, 0) + ' meses';
@@ -1762,7 +1770,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="se-ctl"><label class="campo"><span>Diámetro de las partículas: <b id="ci-ld"></b></span><input type="range" id="ci-d" min="0" max="100" step="1"></label>
       <label class="campo"><span>Cantidad de partículas: <b id="ci-lc"></b></span><input type="range" id="ci-c" min="0" max="100" step="1"></label></div>
     <div class="explain" id="ci-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Teoría de Mie para esferas de tamaño parecido, de índice 1,46 (como la grasa de la leche), en agua. Vaso de 10 cm, sin contar la luz que se desvía dos veces. <b>No es del manual:</b> es un recurso para la pregunta 5. La leche real mezcla tamaños más distintos: por eso el celeste es más pálido. Los colores en pantalla son aproximados.</p>`;
+    <p class="modelo"><b>Modelo.</b> Teoría de Mie para esferas de tamaño parecido, de índice 1,46 (como la grasa de la leche), en agua. Vaso de 10 cm, sin contar la luz que se desvía dos veces. <b>Valor del modelo:</b> es un recurso para la pregunta 5. La leche real mezcla tamaños más distintos: por eso el celeste es más pálido. Los colores en pantalla son aproximados.</p>`;
   const CI = Object.assign({ d: 30, c: 45 }, LD.obtener('cielo', {})), LR = [610, 550, 465];
   const dCi = v => 10 ** (1.3 + v / 100 * 2.4);
   function pintarCielo() {

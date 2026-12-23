@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -495,7 +503,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -550,8 +558,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="24.3, 24.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 24</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Erlenmeyers de 100 mL, buretas o pipetas graduadas (una por solución), vasos pequeños, cronómetro y termómetro.</p>
-  <p><b>Reactivos.</b> Yoduro de potasio 0,20 M, peroxodisulfato de potasio 0,10 M (recién preparado), tiosulfato de sodio 0,010 M, almidón al 1 %, cloruro de potasio 0,20 M y sulfato de potasio 0,10 M (para mantener constante la fuerza iónica).</p>
+  <p><b>Materiales.</b> Erlenmeyers de 100 mL, buretas o pipetas graduadas (una por solución), vasos pequeños, cronómetro y termómetro, propipeta, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Yoduro de potasio 0,20 M, peroxodisulfato de potasio 0,10 M (recién preparado), tiosulfato de sodio 0,010 M, almidón al 1 %, cloruro de potasio 0,20 M y sulfato de potasio 0,10 M (para mantener constante la fuerza iónica), y tiosulfato de sodio pentahidratado sólido, para los residuos.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
@@ -559,10 +567,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <div class="nota extra">
     <p><b>Cuánto preparar.</b> Las cinco mezclas por duplicado usan 150 mL de KI, 150 mL de persulfato (4,05 g de K<sub>2</sub>S<sub>2</sub>O<sub>8</sub>), 50 mL de KCl, 50 mL de K<sub>2</sub>SO<sub>4</sub>, 50 mL de tiosulfato y 20 mL de almidón. Conviene sumar algo más para enjuagar el material.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> Los anteojos y los guantes de 24.5, propipeta si se usan pipetas y tiosulfato de sodio sólido para tratar los residuos (ver <a href="#seguridad">Seguridad y residuos</a>). En 24.10 falta la ficha del cloruro de potasio.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 24.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 24.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Yoduro de potasio (KI)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS08"></span>Sin pictograma o GHS08 según proveedor</dd>
@@ -580,6 +586,10 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna</dd>
       <dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
+    <article class="fds"><h4>Cloruro de potasio (KCl)</h4><dl>
+      <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
+      <dt>Indicaciones de peligro</dt><dd>Ninguna (preliminar)</dd>
+      <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Sulfato de potasio (K<sub>2</sub>SO<sub>4</sub>)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna (preliminar)</dd>
@@ -592,11 +602,9 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 24</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure>
     <div class="fig241" id="fig241"></div>
-    <figcaption><b>Figura 24.1:</b> Reacción reloj de yodo.</figcaption>
+    <figcaption><b>Figura 24.1:</b> Reacción reloj de yodo. La tabla tiene las mezclas 1 a 5 y los tiempos calculados con el ejemplo de 24.7; los tuyos dependen de la temperatura.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>La tabla de la figura no corresponde a esta práctica.</b> Sus concentraciones (0,010 y 0,020 M) no son las del cuadro 24.1, y sus tiempos tampoco son compatibles con el ejemplo de 24.7: con el tiosulfato de este capítulo, 30,2 s con 0,010 M de cada reactivo daría <i>k</i> ≈ 0,18 M<sup>−1</sup> s<sup>−1</sup>, unas 60 veces el valor del ejemplo. Sirve para ver que al duplicar una concentración el tiempo baja a la mitad, no para comparar tiempos.</p>
-  </div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Para cada mezcla de la <a href="#cuadro-24-1">tabla 24.1</a>, colocar en un erlenmeyer el KI, el KCl, 5,0 mL de tiosulfato y 2 mL de almidón. En un vaso aparte, colocar el persulfato y el K<sub>2</sub>SO<sub>4</sub>.</div></li>
@@ -613,14 +621,14 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="24.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 24</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El persulfato de potasio es oxidante y sensibilizante respiratorio y cutáneo: pesarlo sin generar polvo, con guantes. Usar anteojos de seguridad.</p>
-  <p><b>Residuos:</b> las mezclas contienen yodo y sulfatos en baja concentración; decolorar con unas gotas de tiosulfato y descartar con abundante agua.</p>
+  <p><b>Residuos:</b> las mezclas contienen yodo y sulfatos, y persulfato que sigue formando yodo durante horas. Juntarlas, agregar 7,5 g de tiosulfato de sodio pentahidratado para las diez corridas (cerca de 1 g para una mezcla 1), dejar tapado hasta el día siguiente y descartar con abundante agua solo si sigue incoloro.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs" id="obs-residuos">
-    <p><b>Observación principal: unas gotas de tiosulfato no alcanzan.</b> Cuando aparece el azul se consumió apenas el 1 al 5 % del persulfato. El resto sigue formando yodo, así que las gotas solo ponen en marcha otra vez el reloj: la mezcla se decolora y vuelve a ponerse azul. Si se la deja, el yodo tampoco queda en baja concentración: en la mezcla 1 puede llegar a 0,04 M.</p>
-    <p>Para decolorarla de manera definitiva hacen falta 2 moles de tiosulfato por cada mol de persulfato. En la mezcla 1 son 4,0 mmol: 400 mL de la solución 0,010 M, o cerca de 1 g de Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>·5H<sub>2</sub>O sólido. Para las diez corridas, unos 7,5 g. Además hay que esperar, porque el persulfato se agota en horas. Sugerencia: juntar las mezclas en un recipiente, agregar el sólido, dejarlo tapado hasta el día siguiente y descartarlo solo si sigue incoloro. Es un cálculo estequiométrico: conviene probarlo antes con una mezcla.</p>
+  <div class="nota extra" id="obs-residuos">
+    <p><b>Por qué no alcanzan unas gotas.</b> Cuando aparece el azul se consumió apenas el 1 al 5 % del persulfato. El resto sigue formando yodo, así que las gotas solo ponen en marcha otra vez el reloj: la mezcla se decolora y vuelve a ponerse azul. Si se la deja, el yodo tampoco queda en baja concentración: en la mezcla 1 puede llegar a 0,04 M.</p>
+    <p>Para decolorarla de manera definitiva hacen falta 2 moles de tiosulfato por cada mol de persulfato. En la mezcla 1 son 4,0 mmol: 400 mL de la solución 0,010 M, o cerca de 1 g de Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>·5H<sub>2</sub>O sólido. Para las diez corridas, unos 7,5 g. Además hay que esperar, porque el persulfato se agota en horas. Es un cálculo estequiométrico: conviene probarlo antes con una mezcla.</p>
     <p class="no-print"><a href="#sim-residuo">Comprobarlo en el laboratorio virtual →</a></p>
   </div>
 </section>
@@ -661,8 +669,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <div data-informe="Corridas del laboratorio virtual" data-orden="7" style="margin-top:14px"><div class="bitacora" id="r-bit"></div></div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="r-borrar">Borrar el registro</button></div>
     <div class="modelo">
-      <p><b>Modelo.</b> Velocidad de primer orden en cada reactivo. La constante se ajustó al ejemplo de 24.7: 3,06 × 10<sup>−3</sup> M<sup>−1</sup> s<sup>−1</sup> para que la mezcla 1 tarde 48 s, <b>suponiendo que el ejemplo es a 25 °C</b> (el manual no lo dice). La temperatura actúa con <i>E</i><sub>a</sub> = 48 kJ mol<sup>−1</sup>, del ejemplo de 25.7. Sin sales, <i>k</i> cambia con la fuerza iónica según la ecuación de Brønsted-Bjerrum con √<i>I</i>/(1 + √<i>I</i>), sin contar pares iónicos.</p>
-      <p><b>No son del manual y son ilustrativos:</b> la dispersión de los volúmenes (± 0,03 mL) y del momento de arranque (± 0,3 s), el efecto de no agitar, el 80 % del persulfato viejo y la intensidad del azul. “Adelantar” acelera el tiempo diez veces y vuelve solo a la velocidad normal unos segundos antes del cambio de color.</p>
+      <p><b>Modelo.</b> Velocidad de primer orden en cada reactivo. La constante se ajustó al ejemplo de 24.7: 3,06 × 10<sup>−3</sup> M<sup>−1</sup> s<sup>−1</sup> para que la mezcla 1 tarde 48 s, <b>suponiendo que el ejemplo es a 25 °C</b>. La temperatura actúa con <i>E</i><sub>a</sub> = 48 kJ mol<sup>−1</sup>, del ejemplo de 25.7. Sin sales, <i>k</i> cambia con la fuerza iónica según la ecuación de Brønsted-Bjerrum con √<i>I</i>/(1 + √<i>I</i>), sin contar pares iónicos.</p>
+      <p><b>Son ilustrativos:</b> la dispersión de los volúmenes (± 0,03 mL) y del momento de arranque (± 0,3 s), el efecto de no agitar, el 80 % del persulfato viejo y la intensidad del azul. “Adelantar” acelera el tiempo diez veces y vuelve solo a la velocidad normal unos segundos antes del cambio de color.</p>
     </div>
   </div>
 
@@ -679,7 +687,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <figure class="grafico" id="d-graf"></figure>
     <div class="readouts" id="d-ro"></div>
     <p class="explain" id="d-msg" aria-live="polite" style="margin-top:12px"></p>
-    <div class="modelo"><p><b>Modelo.</b> El mismo de la mesada, a 25 °C y sin dispersión. La reacción 24.2 se toma como instantánea. El yodo libre incluye el que está unido al almidón y al yoduro. Las concentraciones distintas de 0,010 M de tiosulfato no son del manual.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> El mismo de la mesada, a 25 °C y sin dispersión. La reacción 24.2 se toma como instantánea. El yodo libre incluye el que está unido al almidón y al yoduro. Las concentraciones de tiosulfato distintas de 0,010 M son para explorar.</p></div>
   </div>
 
   <div class="sim" id="sim-residuo">
@@ -705,7 +713,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
         <p class="explain" id="z-msg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> 25 °C, con la misma constante. 20 gotas son 1 mL. Se cuentan todos los moles de persulfato, yoduro, yodo y tiosulfato, y la dilución. No se incluyen la reacción directa entre persulfato y tiosulfato, la descomposición del persulfato ni la evaporación del yodo. No hay datos del manual sobre esta etapa.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> 25 °C, con la misma constante. 20 gotas son 1 mL. Se cuentan todos los moles de persulfato, yoduro, yodo y tiosulfato, y la dilución. No se incluyen la reacción directa entre persulfato y tiosulfato, la descomposición del persulfato ni la evaporación del yodo. No hay datos de la práctica sobre esta etapa.</p></div>
   </div>
 </section>
 
@@ -715,7 +723,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <div data-informe="Cuadro 24.1: Composición de las mezclas y tiempos" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-24-1"><thead><tr><th>Mezcla</th><th>KI (mL)</th><th>KCl (mL)</th><th>K<sub>2</sub>S<sub>2</sub>O<sub>8</sub> (mL)</th><th>K<sub>2</sub>SO<sub>4</sub> (mL)</th><th><i>t</i><sub>1</sub> (s)</th><th><i>t</i><sub>2</sub> (s)</th><th><i>v</i> (M s<sup>−1</sup>)</th></tr></thead><tbody id="c241"></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 24.1:</b> Composición de las mezclas (se agregan además 5,0 mL de tiosulfato y 2 mL de almidón; volumen total, 47 mL).</p>
-    <p class="note">Temperatura: <input id="c241-T" class="t-in" data-guardar inputmode="decimal" aria-label="Temperatura en grados Celsius"> °C. El paso 3 pide registrarla y el cuadro no tiene dónde. <span class="tag">Complementario</span></p>
+    <p class="note">Temperatura: <input id="c241-T" class="t-in" data-guardar inputmode="decimal" aria-label="Temperatura en grados Celsius"> °C. Anotarla en cada corrida y poner acá el promedio.</p>
   </div>
   <div class="botones no-print" style="margin-top:14px">
     <button class="btn sm" type="button" id="c241-ver">Comprobar mis velocidades</button>
@@ -736,9 +744,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <p>Comparando las mezclas 1, 2 y 3 (solo cambia [I<sup>−</sup>]) se obtiene <i>n</i>; comparando 1, 4 y 5 (solo cambia [S<sub>2</sub>O<sub>8</sub><sup>2−</sup>]) se obtiene <i>m</i>. Con los órdenes, <i>k</i> = <i>v</i>/([S<sub>2</sub>O<sub>8</sub><sup>2−</sup>]<sup><i>m</i></sup>[I<sup>−</sup>]<sup><i>n</i></sup>), usando las concentraciones iniciales en la mezcla.</p>
   <p><b>Ejemplo.</b> Si la mezcla 1 tarda 48 s y la 2, 97 s, al reducir [I<sup>−</sup>] a la mitad la velocidad se reduce a la mitad: <i>n</i> = 1. Con [I<sup>−</sup>]<sub>0</sub> = 0,085 y [S<sub>2</sub>O<sub>8</sub><sup>2−</sup>]<sub>0</sub> = 0,043 M en la mezcla 1, <i>v</i> = 5,3 × 10<sup>−4</sup>/48 = 1,1 × 10<sup>−5</sup> M s<sup>−1</sup> y, si <i>m</i> = <i>n</i> = 1, <i>k</i> = 1,1 × 10<sup>−5</sup>/(0,043 × 0,085) = 3,0 × 10<sup>−3</sup> M<sup>−1</sup> s<sup>−1</sup>.</p>
   <p><b>Fuentes de error:</b> persulfato descompuesto (preparar en el día), temperatura distinta entre mezclas, mezclado lento y apreciación del instante de cambio de color.</p>
-  <div class="nota extra obs">
-    <p><b>El ejemplo no dice a qué temperatura es, y puede que tus tiempos sean más cortos.</b> <i>k</i> solo tiene sentido junto con su temperatura. Un trabajo con estas mismas soluciones y concentraciones parecidas informa <i>k</i> = 6,2 × 10<sup>−3</sup> M<sup>−1</sup> s<sup>−1</sup> a 27 °C. Llevado a 25 °C son unos 5,4 × 10<sup>−3</sup>, y la mezcla 1 tardaría cerca de 27 s. Los 48 s del ejemplo corresponderían a unos 17 °C. Es una sola fuente, sin revisión de pares confirmada: conviene cronometrar la mezcla 1 antes de la clase.</p>
-  </div>
+  <div class="nota extra"><p><b>Tus tiempos pueden ser más cortos.</b> <i>k</i> solo tiene sentido junto con su temperatura. Un trabajo con estas mismas soluciones y concentraciones parecidas informa <i>k</i> = 6,2 × 10<sup>−3</sup> M<sup>−1</sup> s<sup>−1</sup> a 27 °C. Llevado a 25 °C son unos 5,4 × 10<sup>−3</sup>, y la mezcla 1 tardaría cerca de 27 s. Los 48 s del ejemplo corresponderían a unos 17 °C. Por eso conviene cronometrar la mezcla 1 antes de la clase y anotar siempre la temperatura.</p></div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Concentraciones iniciales y <i>k</i> de cada mezcla</h3>
@@ -767,7 +773,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 <!-- ============ 10 · RESULTADOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="24.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 24</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar log <i>v</i> en función de log[I<sup>−</sup>] (mezclas 1 a 3) y en función de log[S<sub>2</sub>O<sub>8</sub><sup>2−</sup>] (mezclas 1, 4 y 5). Obtener los órdenes de las pendientes y escribir la ley de velocidad con el valor de <i>k</i>.</p>
+  <p>Graficar log <i>v</i> en función de log[I<sup>−</sup>] (mezclas 1 a 3) y en función de log[S<sub>2</sub>O<sub>8</sub><sup>2−</sup>] (mezclas 1, 4 y 5). Obtener los órdenes de las pendientes y escribir la ley de velocidad con el valor de <i>k</i> y la temperatura a la que se midió.</p>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus gráficos</h3>
@@ -826,7 +832,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, capítulo 24, pp. 95–98, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -834,7 +840,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -924,7 +930,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1367,8 +1373,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* =========================================================
    FQ-024 · Ley de velocidad de la reacción reloj de yodo
    (Tomo II, capítulo 24) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1463,12 +1469,12 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     const fl = x => `<path d="M${x} 128 h24 v-9 l20 16 l-20 16 v-9 h-24 z" fill="#1F5FD0"/>`;
     const jarra = (x, y, a, c) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-27 -10 H27 V28 H-27 Z" fill="${c}"/><path d="M-32 -30 L-27 -25 V28 H27 V-25 L32 -30" class="vid" style="fill-opacity:.2"/></g>`;
     const p2 = vaso(104, 180, 88, 100, .5, '#E2ECEE') + jarra(48, 40, 62, '#E9EFE6') + jarra(160, 40, -62, '#DCEAF8') + '<path d="M80 52 Q94 62 95 128" stroke="#D9E3B8" stroke-width="5" fill="none"/><path d="M128 52 Q114 62 113 128" stroke="#A9CDEE" stroke-width="5" fill="none"/>' + fl(188) + vaso(298, 180, 88, 100, .5, '#DCEAF8') + fl(384) + vaso(494, 180, 88, 100, .5, '#1F3FA8') +
-      rotulo(50, 190, 108, ['Mezcla', '(inicio)']) + rotulo(222, 190, 152, ['Solución incolora', '(reacción en curso)']) + rotulo(406, 190, 176, ['Aparición súbita', 'del color azul oscuro', '(tiempo <tspan font-style="italic">t</tspan>)']) + crono(104, 306, 38, '0:00,0') + crono(298, 306, 38, '0:15,4') + crono(494, 306, 38, '0:15,7');
+      rotulo(50, 190, 108, ['Mezcla', '(inicio)']) + rotulo(222, 190, 152, ['Solución incolora', '(reacción en curso)']) + rotulo(406, 190, 176, ['Aparición súbita', 'del color azul oscuro', '(tiempo <tspan font-style="italic">t</tspan>)']) + crono(104, 306, 38, '0:00,0') + crono(298, 306, 38, '0:47,7') + crono(494, 306, 38, '0:48,0');
     const av = '<svg class="tri" viewBox="0 0 44 40" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.400" fill="#E3261B"/></svg>';
     const got = (x, c) => `<g transform="translate(${x} 20) rotate(18)"><rect x="-6" y="0" width="12" height="32" rx="5" fill="${c}" stroke="#16222A"/><path d="M-4 32 V84 L-1 104 h2 L4 84 V32 Z" class="vid"/></g>`;
-    $('#fig241').innerHTML = pan('a', '332 350', 'Solución A con yoduro, tiosulfato y almidón, y solución B con peroxodisulfato', p1) + pan('b', '590 350', 'Mezcla al inicio, 0:00,0; solución incolora con la reacción en curso, 0:15,4; aparición súbita del color azul oscuro, 0:15,7', p2) +
+    $('#fig241').innerHTML = pan('a', '332 350', 'Solución A con yoduro, tiosulfato y almidón, y solución B con peroxodisulfato', p1) + pan('b', '590 350', 'Mezcla al inicio, 0:00,0; solución incolora con la reacción en curso, 0:47,7; aparición súbita del color azul oscuro, 0:48,0', p2) +
       `<div class="c"><div class="ec1"><p>${PER} + 2 ${YOD} ⟶ I<sub>2</sub> + 2 SO<sub>4</sub><sup>2−</sup></p><p>I<sub>2</sub> + 2 ${TIO} ⟶ 2 ${YOD} + S<sub>4</sub>O<sub>6</sub><sup>2−</sup></p><p class="gl"><b>Reacción global:</b> ${PER} + 2 ${TIO} ⟶ 2 SO<sub>4</sub><sup>2−</sup> + S<sub>4</sub>O<sub>6</sub><sup>2−</sup></p></div><p class="ec2"><b>Ley de velocidad:</b> <i>v</i> = <i>k</i> [${PER}]<sup><i>m</i></sup> [${YOD}]<sup><i>n</i></sup></p></div>` +
-      `<div class="d"><table><thead><tr><th>[${PER}]<br>(mol L<sup>−1</sup>)</th><th>[${YOD}]<br>(mol L<sup>−1</sup>)</th><th><i>t</i><br>(s)</th><th><i>v</i> ∝ 1/<i>t</i><br>(s<sup>−1</sup>)</th></tr></thead><tbody>${[['0,010', '0,010', '30,2', '0,033'], ['0,020', '0,010', '15,1', '0,066'], ['0,010', '0,020', '15,0', '0,067'], ['0,020', '0,020', '7,5', '0,133']].map(f => '<tr>' + f.map(x => `<td>${x}</td>`).join('') + '</tr>').join('')}</tbody></table></div>` +
+      `<div class="d"><table><thead><tr><th>[${PER}]<br>(mol L<sup>−1</sup>)</th><th>[${YOD}]<br>(mol L<sup>−1</sup>)</th><th><i>t</i><br>(s)</th><th><i>v</i> ∝ 1/<i>t</i><br>(s<sup>−1</sup>)</th></tr></thead><tbody>${[['0,043', '0,085', '48', '0,021'], ['0,043', '0,043', '96', '0,010'], ['0,043', '0,021', '192', '0,005'], ['0,021', '0,085', '96', '0,010'], ['0,011', '0,085', '192', '0,005']].map(f => '<tr>' + f.map(x => `<td>${x}</td>`).join('') + '</tr>').join('')}</tbody></table></div>` +
       `<div class="av">${av}<span>Medir los volúmenes con buretas o pipetas distintas para cada solución.</span><svg class="gr" viewBox="0 0 210 156" role="img" aria-label="Una bureta para la solución A, otra para la B y dos goteros">${buretaMini(42, '#BFE0F2')}${buretaMini(116, '#F3C6E4')}<text class="f-n" x="40" y="148" text-anchor="middle">Solución A</text><text class="f-n" x="114" y="148" text-anchor="middle">Solución B</text>${got(172, '#2F7FD0')}${got(200, '#F0A9A9')}</svg></div>` +
       `<div class="av">${av}<span>Preparar el peroxodisulfato en el día.</span><svg class="gr fr" viewBox="0 0 130 156" role="img" aria-label="Frasco de peroxodisulfato de potasio en solución acuosa"><rect x="40" y="4" width="50" height="22" rx="4" fill="#2F7FD0" stroke="#16222A"/><path d="M44 26 V40 Q10 46 10 66 V140 Q10 150 20 150 H110 Q120 150 120 140 V66 Q120 46 86 40 V26" fill="#CFE6F5" stroke="#5F7F93" stroke-width="2"/><rect x="12" y="66" width="106" height="60" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-n" x="65" y="84" text-anchor="middle">Peroxodisulfato</text><text class="f-n" x="65" y="101" text-anchor="middle">de potasio</text><text class="f-n" x="65" y="118" text-anchor="middle">(K${sub(2)}S${sub(2)}O${sub(8)}, <tspan font-style="italic">aq</tspan>)</text></svg></div>`;
   })();
@@ -1491,7 +1497,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     ['Sin polvo', 'Pesar el persulfato despacio: sensibiliza por inhalación.', '<path d="M34 78 L40 42 H80 L86 78 Z" fill="#fff" stroke="#5F7F93" stroke-width="3"/><path d="M44 64 H77 L79 76 H42 Z" fill="#E7ECEE"/><g fill="#B9C6CC"><circle cx="48" cy="28" r="6"/><circle cx="62" cy="18" r="8"/><circle cx="76" cy="28" r="5"/></g><path d="M34 8 L90 40" stroke="#C2452D" stroke-width="6"/>'],
     ['Guantes', 'También sensibiliza por contacto con la piel.', '<path d="M42 82 V52 L30 40 Q26 34 33 32 L46 42 V14 Q50 8 54 14 V36 V9 Q59 4 63 9 V36 V13 Q68 8 72 13 V40 V22 Q77 17 80 23 V56 Q80 70 74 82 Z" fill="#6FA8D8" stroke="#1F4A73" stroke-width="3" stroke-linejoin="round"/>'],
     ['Anteojos', 'Durante toda la práctica.', '<path d="M10 40 Q12 26 30 26 H90 Q108 26 110 40 Q110 62 88 62 Q70 62 60 46 Q50 62 32 62 Q10 62 10 40 Z" fill="#DCEFF7" stroke="#16222A" stroke-width="4"/>'],
-    ['Residuos', 'Decolorar con tiosulfato y descartar con abundante agua.', '<path d="M18 24 H50 L47 80 H21 Z" fill="#1A2560" stroke="#5F7F93" stroke-width="3"/><path d="M54 48 h10 v-7 l12 11 l-12 11 v-7 h-10 z" fill="#4A5A63"/><path d="M80 24 H112 L109 80 H83 Z" fill="#E3F0F4" stroke="#5F7F93" stroke-width="3"/>']
+    ['Residuos', 'Tiosulfato sólido, un día tapado, y abundante agua si sigue incoloro.', '<path d="M18 24 H50 L47 80 H21 Z" fill="#1A2560" stroke="#5F7F93" stroke-width="3"/><path d="M54 48 h10 v-7 l12 11 l-12 11 v-7 h-10 z" fill="#4A5A63"/><path d="M80 24 H112 L109 80 H83 Z" fill="#E3F0F4" stroke="#5F7F93" stroke-width="3"/>']
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 88" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
 
   const reloj = t => `${Math.floor(t / 60)}:${num(Math.floor((t % 60) * 10) / 10, 1).padStart(4, '0')}`;

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -464,8 +472,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 .escala svg{display:block;width:100%;height:auto}
 .grupo .campo+.botones,.grupo .botones+.campo,.grupo .botones+.botones{margin-top:8px}
 @media print{.tab-al.con{display:block}.tab-al{break-inside:avoid}}
-@media (max-width:760px){.fig321{grid-template-columns:minmax(0,1fr)}.fig321 .desl{overflow-x:auto}.fig321 .desl svg{width:560px;max-width:none}.escala svg{width:680px;max-width:none}}
-@media (max-width:640px){.c321{min-width:520px!important;font-size:14px}.f-t{font-size:15px}}
+@media (max-width:760px){.fig321{grid-template-columns:minmax(0,1fr)}.fig321 .desl{overflow-x:auto}.fig321 .desl svg{width:640px;max-width:none}.escala svg{width:680px;max-width:none}}
+@media (max-width:640px){.c321{min-width:620px!important;font-size:14px}.f-t{font-size:15px}}
 
 </style>
 </head>
@@ -487,7 +495,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -520,9 +528,9 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <p class="lead">El contenido de agua de un alimento (su humedad, QAl-002) no alcanza para predecir su estabilidad: lo que importa es cuánta agua está <b>disponible</b> para los microorganismos y las reacciones químicas. Esa disponibilidad se expresa con la <b>actividad acuosa</b> (<i>a</i><sub>w</sub>):</p>
   <div class="formula ec"><span class="ec-b"><i>a</i><sub>w</sub> = <span class="frac"><span>p</span><span>p°</span></span> = <span class="frac"><span class="up">HRE</span><span class="up">100</span></span></span><span class="up eq-n">(32.1)</span></div>
   <p>donde <i>p</i> es la presión de vapor del agua en equilibrio con el alimento, <i>p</i>° la del agua pura a la misma temperatura y HRE la humedad relativa de equilibrio del aire que rodea al alimento. El agua pura tiene <i>a</i><sub>w</sub> = 1; los solutos (sal, azúcar) y la unión del agua a proteínas y almidón la reducen.</p>
-  <p>La mayoría de las bacterias no crece por debajo de <i>a</i><sub>w</sub> = 0,91, la mayoría de los mohos por debajo de 0,80 y casi ningún microorganismo por debajo de 0,60. Por eso los alimentos se conservan salándolos, azucarándolos o secándolos: la miel (<i>a</i><sub>w</sub> ≈ 0,6), la leche en polvo (0,2), el dulce de leche (0,85) o el charqui.</p>
+  <p>La mayoría de las bacterias no crece por debajo de <i>a</i><sub>w</sub> = 0,91, la mayoría de los mohos por debajo de 0,80 y casi ningún microorganismo por debajo de 0,60. Por eso los alimentos se conservan salándolos, azucarándolos o secándolos: la miel (<i>a</i><sub>w</sub> ≈ 0,6), la leche en polvo (0,2), el dulce de leche (0,80 a 0,85) o el charqui.</p>
   <p>Las soluciones saturadas de ciertas sales mantienen sobre ellas una humedad relativa fija, que depende solo de la sal y de la temperatura. Si se coloca un alimento en un recipiente cerrado sobre una de esas soluciones, gana agua si su <i>a</i><sub>w</sub> es menor que la de la sal y pierde agua si es mayor. La <i>a</i><sub>w</sub> en que el alimento no cambiaría de masa se obtiene por interpolación.</p>
-  <div class="nota extra obs"><p><b>«La mayoría» deja afuera casos importantes.</b> <i>Staphylococcus aureus</i>, que produce intoxicaciones, puede crecer hasta <i>a</i><sub>w</sub> 0,86, y algunos mohos y levaduras adaptados a la sequedad o al azúcar, hasta cerca de 0,61. Los límites del texto sirven para orientarse, no para decidir si un alimento es seguro.</p></div>
+  <div class="nota extra"><p><b>«La mayoría» deja afuera casos importantes.</b> <i>Staphylococcus aureus</i>, que produce intoxicaciones, puede crecer hasta <i>a</i><sub>w</sub> 0,86, y algunos mohos y levaduras adaptados a la sequedad o al azúcar, hasta cerca de 0,61. Los límites del texto sirven para orientarse, no para decidir si un alimento es seguro.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="32.2">
@@ -537,20 +545,18 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="32.3, 32.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 32</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Cinco frascos de vidrio de boca ancha con tapa hermética por cada alimento, soportes pequeños (tapitas o cápsulas de aluminio) para la muestra, balanza analítica, termómetro, medidor de <i>a</i><sub>w</sub> (opcional).</p>
-  <p><b>Reactivos.</b> Soluciones saturadas (con exceso de sólido) de cloruro de litio, cloruro de magnesio, cloruro de sodio, cloruro de potasio y nitrato de potasio; alimentos: galletitas, pan, queso duro, dulce de leche, miel, pasas de uva.</p>
+  <p><b>Materiales.</b> Seis frascos de vidrio de boca ancha con tapa hermética por cada alimento, soportes pequeños (tapitas o cápsulas de aluminio) para la muestra, balanza analítica, termómetro, medidor de <i>a</i><sub>w</sub> (opcional), estufa de cultivo a 25 °C o caja aislante cerrada, guantes, pinza y cuchillo.</p>
+  <p><b>Reactivos.</b> Soluciones saturadas (con exceso de sólido) de cloruro de litio, cloruro de magnesio, nitrato de magnesio, cloruro de sodio, cloruro de potasio y nitrato de potasio; alimentos: galletitas, pan, queso duro, dulce de leche, miel, pasas de uva.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Son 30 frascos.</b> Seis alimentos con cinco sales dan 30 frascos con 20 mL de solución cada uno, sin repetir ninguno. Conviene que cada grupo trabaje con un alimento y comparar al final. Si alcanzan los frascos, un duplicado sobre las dos sales del cruce es lo que más mejora el resultado.</p>
-    <p><b>Falta con qué mantener la temperatura.</b> El paso 3 pide unos 25 °C constantes durante uno o dos días y la lista solo trae el termómetro. Hace falta una estufa de cultivo o, si no hay, una caja aislante cerrada, lejos del sol. Tampoco figuran los guantes de 32.5, la pinza para mover los soportes ni un cuchillo para cortar las muestras.</p></div>
+  <div class="nota extra"><p><b>Son 36 frascos.</b> Seis alimentos con seis sales dan 36 frascos con 20 mL de solución cada uno, sin repetir ninguno. Conviene que cada grupo trabaje con un alimento y comparar al final. Si alcanzan los frascos, un duplicado sobre las dos sales del cruce es lo que más mejora el resultado.</p></div>
   <div class="bloque-extra">
-    <span class="tag">Complementario</span>
-    <h3 style="margin-top:4px">Cómo reconocer una solución saturada que sirve</h3>
-    <p>El manual no indica cómo prepararlas. Se agrega sal al agua, agitando, hasta que quede una capa de cristales que ya no se disuelve, y se deja tapada de un día para otro a la temperatura del ensayo. Al día siguiente tiene que seguir habiendo sólido en el fondo. El cloruro de litio calienta la solución al disolverse: agregarlo de a poco.</p>
+    <h3 style="margin-top:4px">Cómo preparar las soluciones saturadas</h3>
+    <p>Se agrega sal al agua, agitando, hasta que quede una capa de cristales que ya no se disuelve, y se deja tapada de un día para otro a la temperatura del ensayo. Al día siguiente tiene que seguir habiendo sólido en el fondo. El cloruro de litio calienta la solución al disolverse: agregarlo de a poco.</p>
   </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 32.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 32.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Cloruro de litio (LiCl)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd>
@@ -560,6 +566,10 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       <dt>Pictogramas</dt><dd>Sin pictograma según clasificación habitual</dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Nitrato de magnesio hexahidratado (Mg(NO<sub>3</sub>)<sub>2</sub> · 6 H<sub>2</sub>O)</h4><dl>
+      <dt>Pictogramas</dt><dd>Sin pictograma en la ficha consultada; otras lo rotulan como comburente</dd>
+      <dt>Indicaciones de peligro</dt><dd>Varía según el proveedor: tratarlo como comburente, igual que el nitrato de potasio</dd>
+      <dt>Estado de verificación</dt><dd><a href="https://labbox.es/wp-content/uploads/FDS/SDS_ES_10315.pdf">ficha de Labbox</a>; confirmar contra FDS del proveedor</dd></dl></article>
     <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl>
       <dt>Pictogramas</dt><dd>Sin pictograma según clasificación habitual</dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd>
@@ -588,17 +598,17 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar en cada frasco unos 20 mL de una solución saturada con abundante sólido sin disolver.<br><a class="ir no-print" href="#sim-mesada">Practicarlo en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pesar exactamente unos 2 g del alimento (en trozos pequeños) sobre un soporte tarado y colocarlo en el frasco, sin que toque la solución. Tapar herméticamente. Repetir con las cinco sales.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Marcar cada soporte y anotar su masa antes de tarar. Pesar exactamente unos 2 g del alimento (en trozos pequeños) sobre un soporte tarado y colocarlo en el frasco, sin que toque la solución. Tapar herméticamente. Repetir con las seis sales.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Mantener los frascos a temperatura constante (unos 25 °C) durante 24 a 48 horas.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pesar rápidamente cada muestra y calcular el cambio de masa por gramo de muestra inicial.<br><a class="ir no-print" href="#cuadro-32-1">Ir al cuadro 32.1 →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pesar rápidamente cada muestra, restar la masa del soporte y calcular el cambio de masa por gramo de muestra inicial.<br><a class="ir no-print" href="#cuadro-32-1">Ir al cuadro 32.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Hay que anotar la masa de cada soporte.</b> El paso 2 pesa sobre un soporte tarado, pero la segunda pesada es uno o dos días después y la balanza ya perdió esa tara. Si la muestra queda pegada, como la miel, no se puede pasar a otro soporte. Antes de tarar hay que marcar cada soporte y anotar su masa. El cuadro 32.1 no tiene columna para ese dato.</p></div>
-  <div class="nota extra obs"><p><b>El pan de la figura 32.1 no parece pan fresco.</b> La figura pone «Pan, quesos semiduros» entre 0,70 y 0,85. Las tablas publicadas dan 0,91 a 0,98 para el pan. Con ese valor puede perder agua en los cinco frascos, incluso sobre KNO<sub>3</sub> (0,94): la línea no corta el cero y solo se puede informar «mayor que 0,94».</p></div>
+  
+  <div class="nota extra"><p><b>Si la muestra pierde agua en todos los frascos.</b> Le puede pasar al pan fresco (0,91 a 0,98), incluso sobre KNO<sub>3</sub> (0,94): la línea no corta el cero y solo se puede informar «mayor que 0,94».</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="32.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 32</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">Las sales usadas son de bajo riesgo, salvo el cloruro de litio (nocivo por ingestión) y el nitrato de potasio (comburente). Usar guantes al preparar las soluciones. Los alimentos no se consumen.</p>
+  <p class="lead">Las sales usadas son de bajo riesgo, salvo el cloruro de litio (nocivo por ingestión) y el nitrato de potasio (comburente). El nitrato de magnesio se trata también como comburente. Usar guantes al preparar las soluciones. Los alimentos no se consumen.</p>
   <p><b>Residuos:</b> las soluciones saturadas se rotulan y se guardan para volver a usarlas; los alimentos se desechan como residuo orgánico.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
@@ -628,7 +638,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
             <label class="chk"><input type="checkbox" id="k-herm" checked> Con tapa hermética</label>
             <label class="chk"><input type="checkbox" id="k-alto" checked> Con el soporte por encima de la solución</label>
           </div>
-          <div class="botones"><button class="btn sm" type="button" id="k-prep">Preparar los cinco frascos</button></div>
+          <div class="botones"><button class="btn sm" type="button" id="k-prep">Preparar los seis frascos</button></div>
         </div>
         <div class="grupo" id="k-g2">
           <p>Paso 2 · Pesar unos 2 g sobre cada soporte</p>
@@ -657,8 +667,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     </div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="k-borrar">Borrar el registro</button></div>
     <div class="modelo">
-      <p><b>Modelo.</b> Cada alimento tiene una isoterma de sorción de tipo GAB, que relaciona su contenido de agua con su <i>a</i><sub>w</sub>. El agua pasa del aire al alimento con una velocidad proporcional a la diferencia entre la <i>a</i><sub>w</sub> del aire y la del alimento. La humedad sobre cada sal y su cambio con la temperatura son los de Greenspan (1977); a 25 °C: 0,113; 0,328; 0,753; 0,843 y 0,936, que redondeados son los del cuadro 32.1. Cada pesada final tiene un error al azar de hasta 0,6 mg/g, y la <i>a</i><sub>w</sub> de cada juego de muestras varía hasta 0,012.</p>
-      <p><b>No son del manual y son ilustrativos:</b> las isotermas y las velocidades de los alimentos (la de la miel sale de un trabajo publicado; las demás se eligieron para dar una humedad y una <i>a</i><sub>w</sub> habituales), la humedad del ambiente (50 %), la entrada de aire por la tapa floja (25 %), los 15 minutos de la pesada lenta, la salpicadura y el momento en que aparecen los mohos. No se tiene en cuenta que la <i>a</i><sub>w</sub> del alimento también cambia un poco con la temperatura.</p>
+      <p><b>Modelo.</b> Cada alimento tiene una isoterma de sorción de tipo GAB, que relaciona su contenido de agua con su <i>a</i><sub>w</sub>. El agua pasa del aire al alimento con una velocidad proporcional a la diferencia entre la <i>a</i><sub>w</sub> del aire y la del alimento. La humedad sobre cada sal y su cambio con la temperatura son los de Greenspan (1977); a 25 °C: 0,113; 0,328; 0,529; 0,753; 0,843 y 0,936, que redondeados son los del cuadro 32.1. Cada pesada final tiene un error al azar de hasta 0,6 mg/g, y la <i>a</i><sub>w</sub> de cada juego de muestras varía hasta 0,012.</p>
+      <p><b>Son ilustrativos:</b> las isotermas y las velocidades de los alimentos (la de la miel sale de un trabajo publicado; las demás se eligieron para dar una humedad y una <i>a</i><sub>w</sub> habituales), la humedad del ambiente (50 %), la entrada de aire por la tapa floja (25 %), los 15 minutos de la pesada lenta, la salpicadura y el momento en que aparecen los mohos. No se tiene en cuenta que la <i>a</i><sub>w</sub> del alimento también cambia un poco con la temperatura.</p>
     </div>
   </div>
 
@@ -669,7 +679,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
         <div class="grupo dos">
           <label class="campo"><span>Alimento</span><select id="f-al"></select></label>
           <label class="campo"><span>Tiempo en el frasco: <b id="f-t-v"></b></span><input type="range" id="f-t" min="0" max="8" step="1" value="5"></label>
-          <label class="chk"><input type="checkbox" id="f-mg"> <span>Agregar un sexto frasco: Mg(NO<sub>3</sub>)<sub>2</sub>, 0,53</span></label>
+          <label class="chk"><input type="checkbox" id="f-mg"> <span>Quitar el Mg(NO<sub>3</sub>)<sub>2</sub> (quedan cinco sales)</span></label>
         </div>
         <div class="escena" id="f-esc"></div>
         <div class="dos"><figure class="grafico" id="f-g1"></figure><figure class="grafico" id="f-g2"></figure></div>
@@ -677,7 +687,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
         <p class="explain" id="f-msg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> El mismo de la mesada, a 25 °C y sin errores. La banda verde marca las 24 a 48 horas del paso 3. El sexto frasco no es del manual: el nitrato de magnesio saturado da 0,529 a 25 °C (Greenspan). Después de unos días sobre KCl y KNO<sub>3</sub> una muestra real tendría mohos, que el modelo no incluye.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> El mismo de la mesada, a 25 °C y sin errores. La banda verde marca las 24 a 48 horas del paso 3. El nitrato de magnesio saturado da 0,529 a 25 °C (Greenspan). Después de unos días sobre KCl y KNO<sub>3</sub> una muestra real tendría mohos, que el modelo no incluye.</p></div>
   </div>
 
   <div class="sim" id="sim-humedad">
@@ -699,7 +709,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="datos" data-titulo="Datos y observaciones" data-ref="32.6">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 32</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
-  <p class="no-print"><span class="tag">Complementario</span> Elegí el alimento. Cada uno tiene su propio cuadro, como pide el manual.</p>
+  <p class="no-print"><span class="tag">Complementario</span> Elegí el alimento. Cada uno tiene su propio cuadro, como pide la práctica.</p>
   <div class="seg no-print" id="c-al" role="group" aria-label="Alimento"></div>
   <div id="cuadro-32-1" data-informe="Cuadro 32.1: Cambio de masa sobre soluciones saturadas" data-orden="1">
     <div class="tablas" id="tablas"></div>
@@ -711,7 +721,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button>
   </div>
   <p class="explain no-print" id="c-msg" aria-live="polite" style="margin-top:12px"></p>
-  <div class="nota extra obs"><p><b>El cuadro no tiene lugar para la temperatura ni para el tiempo.</b> La <i>a</i><sub>w</sub> de las sales vale para 25 °C, y entre 20 y 30 °C la del KNO<sub>3</sub> baja de 0,946 a 0,923. Si los frascos estuvieron a otra temperatura hay que usar los valores de esa temperatura. Por eso se agregaron los casilleros de abajo de cada tabla.</p></div>
+  <div class="nota extra"><p>Se anotan la temperatura, el tiempo y la humedad debajo de cada tabla. La <i>a</i><sub>w</sub> de las sales vale para 25 °C, y entre 20 y 30 °C la del KNO<sub>3</sub> baja de 0,946 a 0,923. Si los frascos estuvieron a otra temperatura hay que usar los valores de esa temperatura.</p></div>
   <div class="pregunta" style="margin-top:16px" data-informe="Observaciones de la experiencia" data-orden="2">
     <label for="obs-exp">Observaciones de la experiencia <span class="tag">Complementario</span></label>
     <textarea id="obs-exp" data-guardar placeholder="Masa de cada soporte, si quedó sólido en el fondo, aspecto y textura de las muestras, gotas en la tapa, mohos…"></textarea>
@@ -721,20 +731,18 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="32.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 32</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Graficar Δ<i>m</i>/<i>m</i><sub>0</sub> en función de la <i>a</i><sub>w</sub> de cada sal y hallar por interpolación lineal la <i>a</i><sub>w</sub> en que Δ<i>m</i> = 0.</p>
-  <p><b>Ejemplo.</b> Si un dulce de leche pierde 12 mg g<sup>−1</sup> sobre NaCl (<i>a</i><sub>w</sub> = 0,75) y gana 18 mg g<sup>−1</sup> sobre KCl (0,84): <i>a</i><sub>w</sub> = 0,75 + (0,84 − 0,75) × 12/(12 + 18) = 0,786. Con ese valor, el dulce de leche está protegido de la mayoría de las bacterias, pero no de mohos y levaduras.</p>
-  <p><b>Fuentes de error:</b> frascos no herméticos, temperatura variable (cambia la <i>a</i><sub>w</sub> de las sales), tiempo insuficiente para llegar cerca del equilibrio, muestras que se pegan o pierden componentes volátiles, y soluciones sin exceso de sólido (dejan de estar saturadas).</p>
-  <div class="nota extra obs" id="obs-hueco">
-    <p><b>Observación principal: entre MgCl<sub>2</sub> (0,33) y NaCl (0,75) no hay ninguna sal, y ahí pueden caer tres de los seis alimentos.</b> La miel, las pasas y muchas galletitas tienen una <i>a</i><sub>w</sub> entre esos dos valores. La interpolación supone una recta en un tramo de 0,42, pero la relación real es curva, y el resultado sale bajo. Con el modelo de esta práctica, una miel de 0,60 da 0,58 a las 48 horas y 0,51 a los 14 días. Un sexto frasco con una sal intermedia corrige casi todo: con nitrato de magnesio (0,53) la misma miel da 0,595 a las 48 horas. Se puede ver en <a href="#sim-tiempo">el explorador</a>.</p>
-  </div>
-  <div class="nota extra obs"><p><b>La conclusión del ejemplo no coincide con 32.1.</b> El Fundamento dice que la mayoría de los mohos no crece por debajo de 0,80, y 0,786 está por debajo. Con ese valor el dulce de leche queda protegido de la mayoría de las bacterias <i>y</i> de la mayoría de los mohos, pero no de los mohos y levaduras que toleran mucha azúcar. Además, 32.1 da 0,85 para el dulce de leche. Las muestras comerciales argentinas publicadas tienen entre 0,80 y 0,85.</p></div>
-  <div class="nota extra obs"><p><b>No hace falta llegar al equilibrio.</b> Lo que se busca es la <i>a</i><sub>w</sub> en la que la masa no cambia, y ese punto se reconoce por el cambio de signo, aunque las muestras todavía estén ganando o perdiendo agua. El tiempo tiene que alcanzar para que los cambios se midan bien. Esperar mucho más trae dos problemas: la curva se aparta más de la recta y aparecen mohos sobre KCl y KNO<sub>3</sub>.</p></div>
+  <p><b>Ejemplo.</b> Si un dulce de leche pierde 12 mg g<sup>−1</sup> sobre NaCl (<i>a</i><sub>w</sub> = 0,75) y gana 18 mg g<sup>−1</sup> sobre KCl (0,84): <i>a</i><sub>w</sub> = 0,75 + (0,84 − 0,75) × 12/(12 + 18) = 0,786. Con ese valor, el dulce de leche está protegido de la mayoría de las bacterias y de los mohos, pero no de los mohos y levaduras que toleran mucha azúcar.</p>
+  <p><b>Fuentes de error:</b> frascos no herméticos, temperatura variable (cambia la <i>a</i><sub>w</sub> de las sales), tiempo insuficiente para que los cambios de masa se midan bien, muestras que se pegan o pierden componentes volátiles, y soluciones sin exceso de sólido (dejan de estar saturadas).</p>
+  
+  
+  <div class="nota extra"><p><b>No hace falta llegar al equilibrio.</b> Lo que se busca es la <i>a</i><sub>w</sub> en la que la masa no cambia, y ese punto se reconoce por el cambio de signo, aunque las muestras todavía estén ganando o perdiendo agua. El tiempo tiene que alcanzar para que los cambios se midan bien. Esperar mucho más trae dos problemas: la curva se aparta más de la recta y aparecen mohos sobre KCl y KNO<sub>3</sub>.</p></div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Incertidumbre de la <i>a</i><sub>w</sub> interpolada</h3>
     <p class="note" id="u-nota"></p>
     <label class="campo no-print" style="max-width:340px"><span>Repetibilidad de Δ<i>m</i>/<i>m</i><sub>0</sub> (mg/g)</span><input id="u-r" data-guardar inputmode="decimal" autocomplete="off" placeholder="2"></label>
     <div data-informe="Incertidumbre de la actividad acuosa" data-orden="5"><div id="u-tab"></div></div>
-    <p class="note">La balanza analítica aporta unos 0,1 mg/g: pesa mucho más cuánto difieren dos muestras iguales, que es lo que se escribe en el casillero (vacío: 2 mg/g, un valor supuesto). Se agregan ± 0,003 por el redondeo de la <i>a</i><sub>w</sub> de cada sal. El cálculo no incluye el error de tomar por recta un tramo curvo, que en el intervalo de 0,33 a 0,75 puede ser mayor que todo lo demás.</p>
+    <p class="note">La balanza analítica aporta unos 0,1 mg/g: pesa mucho más cuánto difieren dos muestras iguales, que es lo que se escribe en el casillero (vacío: 2 mg/g, un valor supuesto). Se agregan ± 0,003 por el redondeo de la <i>a</i><sub>w</sub> de cada sal. El cálculo no incluye el error de tomar por recta un tramo curvo, que es mayor cuanto más separadas están las dos sales.</p>
   </div>
   <div class="bloque-extra" id="efectos">
     <span class="tag">Complementario</span>
@@ -814,7 +822,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 32, pp. 135–138, y anexo A.3. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -822,7 +830,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -912,7 +920,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1355,8 +1363,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* =========================================================
    QAl-003 · Determinación de actividad acuosa
    (Tomo IV, capítulo 32) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1376,10 +1384,10 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
      Modelo. Contenido de agua X en g de agua por g de sólido seco
      (isoterma GAB); tiempo en días; cambios de masa en mg/g.
      ======================================================= */
-  const SAL = [['LiCl', 'LiCl', .11], ['MgCl2', 'MgCl<sub>2</sub>', .33], ['NaCl', 'NaCl', .75], ['KCl', 'KCl', .84], ['KNO3', 'KNO<sub>3</sub>', .94]];
+  const SAL = [['LiCl', 'LiCl', .11], ['MgCl2', 'MgCl<sub>2</sub>', .33], ['Mg(NO3)2', 'Mg(NO<sub>3</sub>)<sub>2</sub>', .53], ['NaCl', 'NaCl', .75], ['KCl', 'KCl', .84], ['KNO3', 'KNO<sub>3</sub>', .94]];
   const AWM = SAL.map(s => s[2]);
-  // Humedad relativa de equilibrio a 15, 20, 25, 30 y 35 °C (Greenspan, 1977). El sexto es Mg(NO3)2.
-  const GR = [[11.30, 11.31, 11.30, 11.28, 11.25], [33.30, 33.07, 32.78, 32.44, 32.05], [75.61, 75.47, 75.29, 75.09, 74.87], [85.92, 85.11, 84.34, 83.62, 82.95], [95.41, 94.62, 93.58, 92.31, 90.79], [55.87, 54.38, 52.89, 51.40, 49.91]];
+  // Humedad relativa de equilibrio a 15, 20, 25, 30 y 35 °C (Greenspan, 1977). El tercero es Mg(NO3)2.
+  const GR = [[11.30, 11.31, 11.30, 11.28, 11.25], [33.30, 33.07, 32.78, 32.44, 32.05], [55.87, 54.38, 52.89, 51.40, 49.91], [75.61, 75.47, 75.29, 75.09, 74.87], [85.92, 85.11, 84.34, 83.62, 82.95], [95.41, 94.62, 93.58, 92.31, 90.79]];
   const awSal = (i, T) => { const u = lim((T - 15) / 5, 0, 4), k = Math.min(3, Math.floor(u)); return (GR[i][k] + (GR[i][k + 1] - GR[i][k]) * (u - k)) / 100; };
   // m0, C y K de la isoterma; aw inicial; k de intercambio (g/g por día y por unidad de aw)
   const AL = {
@@ -1494,17 +1502,17 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
   /* ---------- Figura 32.1 ---------- */
   (function figura() {
-    const HR = ['11', '33', '75', '84', '94'], rot = ['LiCl', 'MgCl' + sb(2), 'NaCl', 'KCl', 'KNO' + sb(3)];
+    const HR = ['11', '33', '53', '75', '84', '94'], rot = ['LiCl', 'MgCl' + sb(2), 'Mg(NO' + sb(3) + ')' + sb(2), 'NaCl', 'KCl', 'KNO' + sb(3)];
     const p1 = HR.map((h, i) => { const x = 128 + i * 90; return caja(x - 40, 8, 80, [`HR = ${h} %`, `(a${sb('w')} = 0,${h})`], '#F6E7AE') + frasco(x, 206, 74, 150, { k: 'gall' }) + caja(x - 40, 214, 80, [rot[i], '(saturada)'], '#F6E7AE'); }).join('') +
       [['Muestra', '(pesada)', 70, 116, 137], ['Soporte', '', 118, 104, 142], ['Solución', 'salina', 156, 104, 182]].map(([a, b, y, x2, y2]) => `<path class="f-l" d="M72 ${y + 12} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="2.4" fill="#16222A"/>` + caja(4, y, 70, a === 'Solución' ? [a, b, 'saturada'] : b ? [a, b] : [a], '#F6E7AE')).join('');
-    const X = v => 62 + (v - .1) / .9 * 330, Y = v => 40 + (.3 - v) / .6 * 170, P = [[.11, -.28], [.33, -.2], [.75, .04], [.84, .1], [.94, .22]];
+    const X = v => 62 + (v - .1) / .9 * 330, Y = v => 40 + (.3 - v) / .6 * 170, P = [[.11, -.28], [.33, -.2], [.53, -.086], [.75, .04], [.84, .1], [.94, .22]];
     let p2 = ''; for (let i = -3; i < 4; i++) p2 += `<text class="f-n" x="56" y="${Y(i / 10) + 4}" text-anchor="end">${men(i / 10, 2)}</text><path d="M58 ${Y(i / 10)} h4" stroke="#16222A"/>`;
     for (let i = 1; i <= 10; i++) p2 += `<text class="f-n" x="${X(i / 10)}" y="228" text-anchor="middle" style="font-size:11px">${num(i / 10, 2)}</text><path d="M${X(i / 10)} 210 v4" stroke="#16222A"/>`;
     p2 += `<path d="M62 34 V210 H396" fill="none" stroke="#16222A" stroke-width="1.6"/><path d="M62 ${Y(0)} H396" stroke="#7B878D"/><path d="${P.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="#1F6FE0" stroke-width="2"/>${P.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.6" fill="#1F6FE0"/>`).join('')}<path d="M${X(.68)} ${Y(0)} V210" stroke="#E3261B" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M196 88 L${X(.68) - 5} ${Y(0) - 6}" stroke="#E3261B" stroke-width="1.6"/><circle cx="${X(.68)}" cy="${Y(0)}" r="5.6" fill="#E3261B"/>${caja(104, 52, 130, [`a${sb('w')} de la muestra`, `(a${sb('w')} ≈ 0,68)`], '#F6E7AE')}<text class="f-t" x="229" y="250" text-anchor="middle">a${sb('w')}</text><text class="f-t" transform="translate(16 125) rotate(-90)" text-anchor="middle">Δm (g)</text>${caja(94, 4, 270, ['Cambio de masa vs. humedad relativa'], '#DDD0F2')}`;
-    const T = [['LiCl', '0,11', '1,720', '−0,280'], ['MgCl<sub>2</sub>', '0,33', '1,800', '−0,200'], ['NaCl', '0,75', '2,040', '+0,040'], ['KCl', '0,84', '2,100', '+0,100'], ['KNO<sub>3</sub>', '0,94', '2,220', '+0,220']];
-    const A = [['Alimentos deshidratados (harina, leche en polvo)', '≤ 0,30'], ['Galletas, cereales', '0,30 – 0,60'], ['Frutos secos, desecados', '0,60 – 0,70'], ['Pan, quesos semiduros', '0,70 – 0,85'], ['Carnes frescas, frutas, verduras', '≥ 0,90']];
+    const T = [['LiCl', '0,11', '1,720', '−0,280'], ['MgCl<sub>2</sub>', '0,33', '1,800', '−0,200'], ['Mg(NO<sub>3</sub>)<sub>2</sub>', '0,53', '1,914', '−0,086'], ['NaCl', '0,75', '2,040', '+0,040'], ['KCl', '0,84', '2,100', '+0,100'], ['KNO<sub>3</sub>', '0,94', '2,220', '+0,220']];
+    const A = [['Alimentos deshidratados (harina, leche en polvo)', '≤ 0,30'], ['Galletas, cereales', '0,30 – 0,60'], ['Frutos secos, desecados', '0,60 – 0,70'], ['Quesos semiduros', '0,70 – 0,85'], ['Pan fresco', '0,91 – 0,98'], ['Carnes frescas, frutas, verduras', '≥ 0,90']];
     const av = '<svg viewBox="0 0 44 40" class="tri" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.4" fill="#E3261B"/></svg>';
-    $('#fig321').innerHTML = `<div class="desl"><svg viewBox="0 0 540 262" role="img" aria-label="Cinco frascos cerrados con soluciones saturadas de LiCl, MgCl2, NaCl, KCl y KNO3; en cada uno, la muestra pesada sobre un soporte">${p1}</svg></div><div><svg viewBox="0 0 410 262" role="img" aria-label="Cambio de masa en gramos en función de la actividad acuosa: la línea corta el cero en 0,68">${p2}</svg></div>` +
+    $('#fig321').innerHTML = `<div class="desl"><svg viewBox="0 0 630 262" role="img" aria-label="Seis frascos cerrados con soluciones saturadas de LiCl, MgCl2, Mg(NO3)2, NaCl, KCl y KNO3; en cada uno, la muestra pesada sobre un soporte">${p1}</svg></div><div><svg viewBox="0 0 410 262" role="img" aria-label="Cambio de masa en gramos en función de la actividad acuosa: la línea corta el cero en 0,68">${p2}</svg></div>` +
       `<div class="ft"><table><thead><tr><th>Sal</th><th>a<sub>w</sub></th><th>m<sub>0</sub> (g)</th><th>m<sub>f</sub> (g)</th><th>Δm (g)</th></tr></thead><tbody>${T.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>2,000</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p>Actividad acuosa de la muestra: a<sub>w</sub> ≈ 0,68</p></div><div class="ft al"><table><caption>Alimentos según su a<sub>w</sub></caption><thead><tr><th>Alimento</th><th>a<sub>w</sub> (aprox.)</th></tr></thead><tbody>${A.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>` +
       `<div class="av">${av}<span>Frascos bien cerrados y a temperatura constante.</span><svg class="gr" viewBox="0 0 150 110" aria-hidden="true">${frasco(40, 104, 58, 98, { k: 'gall' })}${termo(96, 74, 62, .6)}${caja(76, 82, 72, ['T = cte.'], '#F6E7AE')}</svg></div><div class="av">${av}<span>Pesar rápido.</span><svg class="gr" viewBox="50 16 260 230" aria-hidden="true">${balanza('2,000 g', comida('gall', 180, 143, .8) + capsula(180, 144, 56))}</svg></div>`;
   })();
@@ -1514,17 +1522,17 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   const pote = t => mini(`<path class="vid" d="M26 58 Q26 46 38 44 L62 44 Q74 46 74 58 L74 126 Q74 132 68 132 L32 132 Q26 132 26 126 Z"/><path d="M28 78 H72 V126 Q72 130 68 130 H32 Q28 130 28 126 Z" fill="#fff"/><rect x="33" y="30" width="34" height="15" rx="3" class="pla"/><rect x="22" y="86" width="56" height="18" rx="2" fill="#fff" stroke="#4A5A63"/><text x="50" y="99" text-anchor="middle" class="svg-n" style="font-weight:600;font-size:12px">${t}</text>`);
   const plato = k => mini(`<ellipse cx="50" cy="104" rx="42" ry="11" class="por"/>${comida(k, 50, 102, 1.25, 1)}`);
   $('#galeria-materiales').innerHTML = [
-    ['Frascos de boca ancha con tapa hermética (5 por alimento)', mini(frasco(50, 132, 76, 118, { sop: false, exc: false }))],
+    ['Frascos de boca ancha con tapa hermética (6 por alimento)', mini(frasco(50, 132, 76, 118, { sop: false, exc: false }))],
     ['Soportes pequeños (tapitas o cápsulas de aluminio)', mini(capsula(50, 74, 60) + capsula(36, 110, 52) + '<ellipse cx="70" cy="112" rx="20" ry="7" fill="#D5DCE0" stroke="#4A5A63"/>')],
     ['Balanza analítica', `<svg viewBox="50 14 260 232" class="ilus" aria-hidden="true">${balanza('0,0000 g', '')}</svg>`],
     ['Termómetro', mini(termo(50, 130, 118, .55))],
     ['Medidor de <i>a</i><sub>w</sub> (opcional)', mini('<rect x="12" y="66" width="76" height="52" rx="7" class="met"/><rect x="20" y="74" width="44" height="20" rx="3" fill="#0F1A22"/><text x="60" y="89" text-anchor="end" style="font:600 13px sans-serif;fill:#7CF0C8">0,753</text><circle cx="76" cy="84" r="6" fill="#1E6B57"/><path d="M22 66 V50 Q50 38 78 50 V66 Z" class="met oscuro"/>')],
-    ['Cloruro de litio', pote('LiCl')], ['Cloruro de magnesio', pote('MgCl' + sb(2))], ['Cloruro de sodio', pote('NaCl')], ['Cloruro de potasio', pote('KCl')], ['Nitrato de potasio', pote('KNO' + sb(3))],
+    ['Cloruro de litio', pote('LiCl')], ['Cloruro de magnesio', pote('MgCl' + sb(2))], ['Nitrato de magnesio', pote('MgNO' + sb(3)).replace('MgNO', 'Mg(NO').replace('</text>', ')' + sb(2) + '</text>').replace('font-size:12px', 'font-size:11px')], ['Cloruro de sodio', pote('NaCl')], ['Cloruro de potasio', pote('KCl')], ['Nitrato de potasio', pote('KNO' + sb(3))],
     ['Galletitas', plato('gall')], ['Pan', plato('pan')], ['Queso duro', plato('queso')], ['Dulce de leche', plato('ddl')], ['Miel', plato('miel')], ['Pasas de uva', plato('pasas')]
   ].map(([n, s]) => `<div>${s}${n}</div>`).join('');
   $('#seg-cards').innerHTML = [
     ['Guantes', 'Al preparar las soluciones.', '<path d="M40 82 V46 L30 34 Q28 28 34 28 L46 38 V14 Q50 8 54 14 V34 V10 Q58 4 62 10 V34 V13 Q66 8 70 13 V36 V20 Q74 15 78 20 V56 L74 82 Z" fill="#9CC8E8" stroke="#2F64A3" stroke-width="2.5" stroke-linejoin="round"/>'],
-    ['Litio y nitrato', 'LiCl: nocivo por ingestión. KNO₃: comburente.', '<g transform="translate(8 14) scale(1.4)"><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/><rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/></g><g transform="translate(58 14) scale(1.4)"><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/><circle cx="20" cy="26" r="4.6" fill="none" stroke="#16222A" stroke-width="2"/><path d="M20 20.5 C16.5 20.5 15.5 17 17.5 14 C17.8 16 19 16.6 19.6 16 C18.6 13 20.6 10 22.6 9 C22.2 12 25 13.6 25 16.6 C25 19 23 20.5 20 20.5 Z" fill="#16222A"/></g>'],
+    ['Litio y nitrato', 'LiCl: nocivo por ingestión. Nitratos: comburentes.', '<g transform="translate(8 14) scale(1.4)"><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/><rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/></g><g transform="translate(58 14) scale(1.4)"><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/><circle cx="20" cy="26" r="4.6" fill="none" stroke="#16222A" stroke-width="2"/><path d="M20 20.5 C16.5 20.5 15.5 17 17.5 14 C17.8 16 19 16.6 19.6 16 C18.6 13 20.6 10 22.6 9 C22.2 12 25 13.6 25 16.6 C25 19 23 20.5 20 20.5 Z" fill="#16222A"/></g>'],
     ['No se consumen', 'Los alimentos del laboratorio no se comen.', comida('gall', 60, 60, 1.5) + '<ellipse cx="60" cy="64" rx="48" ry="8" class="por"/><path d="M22 14 L98 80" stroke="#C2452D" stroke-width="6"/>'],
     ['Residuos', 'Soluciones: rotular y guardar. Alimentos: residuo orgánico.', frasco(36, 84, 44, 74, { sop: false }) + '<path d="M72 32 H108 L104 84 H76 Z" fill="#7FA98F" stroke="#17543F" stroke-width="2.5"/><path d="M68 24 H112 V32 H68 Z" fill="#17543F"/>']
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 88" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
@@ -1543,21 +1551,21 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     const lect = () => pl ? r4(pl.sop + pl.m - pl.tara) : 0;
     function dibujar() {
       let s;
-      if (!L) s = [0, 1, 2, 3, 4].map(i => frasco(52 + i * 84, 206, 70, 140, { sop: false, exc: false }) + `<text class="svg-tb" x="${52 + i * 84}" y="228" text-anchor="middle">${i + 1}</text>`).join('') + '<rect x="0" y="206" width="440" height="6" fill="#D9CDB8"/>';
+      if (!L) s = [0, 1, 2, 3, 4, 5].map(i => frasco(40 + i * 72, 206, 62, 140, { sop: false, exc: false }) + `<text class="svg-tb" x="${40 + i * 72}" y="228" text-anchor="middle">${i + 1}</text>`).join('') + '<rect x="0" y="206" width="440" height="6" fill="#D9CDB8"/>';
       else {
         const bal = et === 'pesar' || et === 'final';
-        s = '<g>' + L.f.map((f, i) => { const x = bal ? 52 + i * 84 : 44 + i * 80, y = bal ? 128 : 206, h = bal ? 104 : 150; const den = et === 'pesar' ? f.m0 : et === 'final' ? !(pl && fr === i) && !f.mf : true;
-          return frasco(x, y, bal ? 58 : 74, h, { k: den ? L.al : null, exc: L.exc, floja: !L.herm, toca: L.toca, tapa: et !== 'pesar' || !!f.m0, moho: et === 'final' && L.t >= 7 && L.T >= 20 && f.s > .8 }) + `<text class="svg-tb" x="${x}" y="${y + 17}" text-anchor="middle" ${bal && i === fr ? 'style="fill:#1E6B57"' : ''}>${bal && i === fr ? '▲ ' : ''}${['LiCl', 'MgCl' + sb(2), 'NaCl', 'KCl', 'KNO' + sb(3)][i]}</text>`; }).join('') + '</g>';
+        s = '<g>' + L.f.map((f, i) => { const x = bal ? 40 + i * 72 : 37 + i * 69, y = bal ? 128 : 206, h = bal ? 104 : 150; const den = et === 'pesar' ? f.m0 : et === 'final' ? !(pl && fr === i) && !f.mf : true;
+          return frasco(x, y, bal ? 54 : 62, h, { k: den ? L.al : null, exc: L.exc, floja: !L.herm, toca: L.toca, tapa: et !== 'pesar' || !!f.m0, moho: et === 'final' && L.t >= 7 && L.T >= 20 && f.s > .8 }) + `<text class="svg-tb" x="${x}" y="${y + 17}" text-anchor="middle" ${bal && i === fr ? 'style="fill:#1E6B57"' : ''}>${bal && i === fr ? '▲ ' : ''}${['LiCl', 'MgCl' + sb(2), 'Mg(NO' + sb(3) + ')' + sb(2), 'NaCl', 'KCl', 'KNO' + sb(3)][i]}</text>`; }).join('') + '</g>';
         if (bal) s += `<g transform="translate(66 146) scale(.86)">${balanza(g4(lect()) + ' g', pl ? comida(L.al, 180, 143, .85, pl.m / 2) + capsula(180, 144, 60) : '')}</g>`;
         else s += `<rect x="0" y="230" width="440" height="6" fill="#D9CDB8"/>${termo(424, 200, 120, (L.T || +$('#k-T').value) / 45)}`;
       }
       const H = L && (et === 'pesar' || et === 'final') ? 360 : 250;
-      $('#k-esc').innerHTML = `<svg viewBox="0 0 440 ${H}" role="img" aria-label="${!L ? 'Cinco frascos con soluciones saturadas' : et === 'guardar' ? 'Los cinco frascos con las muestras, listos para guardar' : et === 'fin' ? 'Los cinco frascos, ya pesados' : 'Balanza analítica: ' + g4(lect()) + ' gramos'}">${s}</svg>`;
+      $('#k-esc').innerHTML = `<svg viewBox="0 0 440 ${H}" role="img" aria-label="${!L ? 'Seis frascos con soluciones saturadas' : et === 'guardar' ? 'Los seis frascos con las muestras, listos para guardar' : et === 'fin' ? 'Los seis frascos, ya pesados' : 'Balanza analítica: ' + g4(lect()) + ' gramos'}">${s}</svg>`;
       botones();
     }
     function botones() {
       const on = (id, v) => { $('#' + id).disabled = !v; }, p = et === 'pesar', q = et === 'final';
-      $('#k-prep').textContent = L ? 'Empezar con frascos nuevos' : 'Preparar los cinco frascos';
+      $('#k-prep').textContent = L ? 'Empezar con frascos nuevos' : 'Preparar los seis frascos';
       ['k-al', 'k-exc', 'k-herm', 'k-alto'].forEach(i => on(i, !L));
       on('k-sop', p && !pl); on('k-tar', p && pl && !pl.tara); on('k-mas', p && pl); on('k-gota', p && pl); on('k-men', p && pl && pl.m > 0); on('k-m0', p && pl); on('k-an0', p && pl);
       on('k-auto0', p && !pl && hechos('m0') > 0);
@@ -1585,12 +1593,12 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       if (!isFinite(v)) return msg('Falta escribir la masa inicial, con las cuatro cifras decimales.', true);
       if (Math.abs(v - pl.m) > .00015) return msg(!pl.tara && Math.abs(v - lect()) < .00015 ? 'Esa lectura incluye el soporte, porque no lo taraste. Restale su masa: ' + g4(pl.sop) + ' g.' : 'Ese número no coincide con la masa de la muestra. Revisá el visor.', true);
       L.f[fr].m0 = pl.m; pl = null; $('#k-m0').value = ''; if (sigue('m0') < 0) et = 'guardar'; dibujar();
-      msg(et === 'guardar' ? 'Los cinco frascos están listos y tapados. Elegí la temperatura y el tiempo.' : 'Anotada. La muestra va a su frasco y se tapa enseguida. Seguí con la próxima, o dejá que el simulador pese las demás.');
+      msg(et === 'guardar' ? 'Los seis frascos están listos y tapados. Elegí la temperatura y el tiempo.' : 'Anotada. La muestra va a su frasco y se tapa enseguida. Seguí con la próxima, o dejá que el simulador pese las demás.');
     });
-    $('#k-auto0').addEventListener('click', () => { L.f.forEach(f => { if (!f.m0) f.m0 = r4(2 + azar(.06)); }); et = 'guardar'; dibujar(); msg('Los cinco frascos están listos y tapados. Elegí la temperatura y el tiempo.'); });
+    $('#k-auto0').addEventListener('click', () => { L.f.forEach(f => { if (!f.m0) f.m0 = r4(2 + azar(.06)); }); et = 'guardar'; dibujar(); msg('Los seis frascos están listos y tapados. Elegí la temperatura y el tiempo.'); });
     $('#k-guar').addEventListener('click', () => {
       L.t = +$('#k-t').value; L.T = +$('#k-T').value; et = 'final'; fr = 0; L.f.forEach((f, i) => { f.s = aire(i, L); }); dibujar();
-      msg(`Pasaron ${horas(L.t)} a ${L.T} °C.${L.t >= 7 && L.T >= 20 ? ' Sobre KCl y KNO<sub>3</sub>, donde el aire es más húmedo, aparecieron mohos: esas masas ya no sirven. El manual pide 24 a 48 h.' : ''} Ahora se pesa cada muestra con su soporte.`, L.t >= 7 && L.T >= 20);
+      msg(`Pasaron ${horas(L.t)} a ${L.T} °C.${L.t >= 7 && L.T >= 20 ? ' Sobre KCl y KNO<sub>3</sub>, donde el aire es más húmedo, aparecieron mohos: esas masas ya no sirven. La práctica pide 24 a 48 h.' : ''} Ahora se pesa cada muestra con su soporte.`, L.t >= 7 && L.T >= 20);
     });
     function final(i) {
       const f = L.f[i], d = cambio(AL[L.al], L.aw, i, { T: L.T, t: L.t, exc: L.exc, herm: L.herm, lento: !L.rap }) + azar(.6);
@@ -1601,7 +1609,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       const c = []; if (L.t !== 1 && L.t !== 2) c.push(horas(L.t)); if (L.T !== 25) c.push(L.T + ' °C'); if (!L.exc) c.push('sin exceso de sólido'); if (!L.herm) c.push('tapa floja'); if (L.toca) c.push('tocó la solución'); if (!L.rap) c.push('pesada lenta');
       bit.push({ lote: L.id, al: L.al, i: L.f.indexOf(f), sop: f.sop, m0: f.m0, mf: f.mf, t: L.t, T: L.T, c }); LD.poner('bit', bit); pinta();
     };
-    const cierre = () => { et = 'fin'; dibujar(); msg(`Listo. Las cinco pesadas de ${AL[L.al].n.toLowerCase()} están en el registro: <a href="#cuadro-32-1">pasalas al cuadro 32.1</a> y calculá Δ<i>m</i>/<i>m</i><sub>0</sub>.`); };
+    const cierre = () => { et = 'fin'; dibujar(); msg(`Listo. Las seis pesadas de ${AL[L.al].n.toLowerCase()} están en el registro: <a href="#cuadro-32-1">pasalas al cuadro 32.1</a> y calculá Δ<i>m</i>/<i>m</i><sub>0</sub>.`); };
     $('#k-an1').addEventListener('click', () => {
       const v = leer($('#k-mf').value);
       if (!isFinite(v)) return msg('Falta escribir la masa final de la muestra.', true);
@@ -1621,13 +1629,13 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
      Explorador · el frasco a lo largo del tiempo
      ======================================================= */
   (function tiempo() {
-    const TT = [1 / 24, 3 / 24, .25, .5, 1, 2, 4, 7, 14], O = { T: 25, exc: true, herm: true }, C = ['#2F64A3', '#138A82', '#C9801B', '#C2452D', '#6A4C9C', '#4A5A63'];
-    const ORD = [0, 1, 5, 2, 3, 4], NS = i => i === 5 ? 'Mg(NO₃)₂' : SAL[i][0].replace('2', '₂').replace('3', '₃'), AR = i => i === 5 ? .53 : AWM[i];
+    const TT = [1 / 24, 3 / 24, .25, .5, 1, 2, 4, 7, 14], O = { T: 25, exc: true, herm: true }, C = ['#2F64A3', '#138A82', '#4A5A63', '#C9801B', '#C2452D', '#6A4C9C'];
+    const ORD = [0, 1, 2, 3, 4, 5], NS = i => i === 2 ? 'Mg(NO₃)₂' : SAL[i][0].replace('2', '₂').replace('3', '₃'), AR = i => AWM[i];
     $('#f-al').innerHTML = opAl; $('#f-al').value = 'miel';
     function pinta() {
-      const al = AL[$('#f-al').value], t = TT[+$('#f-t').value], mg = $('#f-mg').checked, S = ORD.filter(i => i !== 5 || mg);
+      const al = AL[$('#f-al').value], t = TT[+$('#f-t').value], mg = !$('#f-mg').checked, S = ORD.filter(i => i !== 2 || mg);
       $('#f-t-v').textContent = horas(t);
-      const D = S.map(i => cambio(al, al.aw, i, { ...O, t })), P = S.map((i, n) => [AR(i), D[n]]), c = cruce(P)[0], pp = S.filter(i => i !== 5).map(i => [AWM[i], D[S.indexOf(i)]]);
+      const D = S.map(i => cambio(al, al.aw, i, { ...O, t })), P = S.map((i, n) => [AR(i), D[n]]), c = cruce(P)[0], pp = S.filter(i => i !== 2).map(i => [AWM[i], D[S.indexOf(i)]]);
       // Esquema de frascos con el sentido del agua
       const w = 520 / S.length;
       $('#f-esc').innerHTML = `<svg viewBox="0 0 520 218" role="img" aria-label="Sentido en que pasa el agua en cada frasco">${S.map((i, n) => { const x = w * (n + .5), d = D[n], g = d > 0, k = 5 + Math.min(6, Math.abs(d) / 22); return frasco(x, 176, Math.min(76, w - 10), 146, { k: $('#f-al').value }) + (Math.abs(d) < 1 ? '' : `<path d="${g ? `M${x} 74 v18 h-${k} l${k} 11 l${k} -11 h-${k}` : `M${x} 103 v-18 h-${k} l${k} -11 l${k} 11 h-${k}`}" fill="${g ? '#2F64A3' : '#C2452D'}" stroke="${g ? '#2F64A3' : '#C2452D'}" stroke-width="3"/>`) + `<text class="svg-tb" x="${x}" y="194" text-anchor="middle">${NS(i)} · ${num(AR(i), 2)}</text><text class="svg-tb" x="${x}" y="212" text-anchor="middle" style="fill:${g ? '#2F64A3' : '#C2452D'}">${(d > 0 ? '+' : '') + men(d, 0)} mg/g</text>`; }).join('')}</svg>`;
@@ -1640,7 +1648,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       $('#f-g2').innerHTML = gAw([{ p: P, c: VERDE }], mk, { alt: `Cambio de masa a las ${horas(t)}; ${c ? 'la interpolación da ' + num(c.a, 3) : 'la línea no corta el cero'}` });
       const c5 = cruce(pp)[0];
       $('#f-ro').innerHTML = [[num(al.aw, 2), '<i>a</i><sub>w</sub> del modelo'], [c ? num(c.a, 3) : '> 0,94', 'por interpolación'], [c ? (c.a > al.aw ? '+' : '') + men(c.a - al.aw, 3) : '—', 'diferencia'], [num(humed(al.aw, al.g), 0) + ' %', 'humedad']].map(([x, y]) => `<div class="readout"><b>${x}</b><span>${y}</span></div>`).join('');
-      $('#f-msg').innerHTML = !c ? 'Pierde agua en todos los frascos: la línea no corta el cero. Con estas sales solo se puede decir que su <i>a</i><sub>w</sub> es mayor que 0,94.' : c.i === 1 && !mg ? `El cruce cae entre MgCl<sub>2</sub> y NaCl, separados por 0,42. En ese tramo la relación real es curva y la recta la corta antes. ${t > 2 ? 'Cuanto más se acerca al equilibrio, más se curva.' : ''} Probá agregar el frasco de Mg(NO<sub>3</sub>)<sub>2</sub>.` : mg && c5 && Math.abs(c5.a - c.a) > .002 ? `Con el sexto frasco el tramo se acorta y el resultado pasa de ${num(c5.a, 3)} a ${num(c.a, 3)}.` : 'El cruce cae entre dos sales cercanas, y la interpolación se aparta poco del valor del modelo.';
+      $('#f-msg').innerHTML = !c ? 'Pierde agua en todos los frascos: la línea no corta el cero. Con estas sales solo se puede decir que su <i>a</i><sub>w</sub> es mayor que 0,94.' : c.i === 1 && !mg ? `El cruce cae entre MgCl<sub>2</sub> y NaCl, separados por 0,42. En ese tramo la relación real es curva y la recta la corta antes. ${t > 2 ? 'Cuanto más se acerca al equilibrio, más se curva.' : ''} Volvé a poner el frasco de Mg(NO<sub>3</sub>)<sub>2</sub> y compará.` : mg && c5 && Math.abs(c5.a - c.a) > .002 ? `Con el frasco de Mg(NO<sub>3</sub>)<sub>2</sub> el tramo se acorta: sin él, el resultado sería ${num(c5.a, 3)} en vez de ${num(c.a, 3)}.` : 'El cruce cae entre dos sales cercanas, y la interpolación se aparta poco del valor del modelo.';
     }
     ['f-al', 'f-mg'].forEach(i => $('#' + i).addEventListener('change', pinta)); $('#f-t').addEventListener('input', pinta); pinta();
   })();
@@ -1671,8 +1679,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
      ======================================================= */
   const KT = KA.concat('otro'), nomb = k => k === 'otro' ? ($('#t-otro-n').value.trim() || 'Otro alimento') : AL[k].n;
   $('#tablas').innerHTML = KT.map(k => `<div class="tab-al" data-al="${k}"><h4 class="sub">${k === 'otro' ? 'Otro alimento: <input id="t-otro-n" class="t-in ancho" data-guardar aria-label="Nombre del alimento">' : AL[k].n}</h4>
-    <div class="tabla-wrap"><table class="reg c321"><thead><tr><th>Sal saturada</th><th><i>a</i><sub>w</sub> a 25 °C</th><th>Masa inicial (g)</th><th>Masa final (g)</th><th>Δ<i>m</i>/<i>m</i><sub>0</sub> (mg g<sup>−1</sup>)</th></tr></thead><tbody>${SAL.map((s, i) => `<tr><th scope="row">${s[1]}</th><td>${num(s[2], 2)}</td>${[['a', 'Masa inicial'], ['b', 'Masa final'], ['d', 'Cambio de masa por gramo']].map(([c, n]) => `<td><input id="t-${k}-${c}${i}" data-guardar inputmode="${c === 'd' ? 'text' : 'decimal'}" autocomplete="off" aria-label="${n}, ${s[0]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="note"><span class="tag">Complementario</span> Temperatura: <input id="t-${k}-T" class="t-in" data-guardar inputmode="decimal" aria-label="Temperatura en grados Celsius"> °C. Tiempo: <input id="t-${k}-t" class="t-in" data-guardar inputmode="decimal" aria-label="Tiempo en horas"> h. Humedad (QAl-002): <input id="t-${k}-h" class="t-in" data-guardar inputmode="decimal" aria-label="Humedad en porcentaje"> %. <b>Tu <i>a</i><sub>w</sub>:</b> <input id="t-${k}-w" class="t-in" data-guardar autocomplete="off" aria-label="Actividad acuosa obtenida por interpolación"></p></div>`).join('');
+    <div class="tabla-wrap"><table class="reg c321"><thead><tr><th>Sal saturada</th><th><i>a</i><sub>w</sub> a 25 °C</th><th>Masa del soporte (g)</th><th>Masa inicial (g)</th><th>Masa final (g)</th><th>Δ<i>m</i>/<i>m</i><sub>0</sub> (mg g<sup>−1</sup>)</th></tr></thead><tbody>${SAL.map((s, i) => `<tr><th scope="row">${s[1]}</th><td>${num(s[2], 2)}</td>${[['s', 'Masa del soporte'], ['a', 'Masa inicial'], ['b', 'Masa final'], ['d', 'Cambio de masa por gramo']].map(([c, n]) => `<td><input id="t-${k}-${c}${i}" data-guardar inputmode="${c === 'd' ? 'text' : 'decimal'}" autocomplete="off" aria-label="${n}, ${s[0]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="note">Temperatura: <input id="t-${k}-T" class="t-in" data-guardar inputmode="decimal" aria-label="Temperatura en grados Celsius"> °C. Tiempo: <input id="t-${k}-t" class="t-in" data-guardar inputmode="decimal" aria-label="Tiempo en horas"> h. Humedad (QAl-002): <input id="t-${k}-h" class="t-in" data-guardar inputmode="decimal" aria-label="Humedad en porcentaje"> %. <b>Tu <i>a</i><sub>w</sub>:</b> <input id="t-${k}-w" class="t-in" data-guardar autocomplete="off" aria-label="Actividad acuosa obtenida por interpolación"></p></div>`).join('');
   $('#c-al').innerHTML = KT.map(k => `<button type="button" data-k="${k}">${k === 'otro' ? 'Otro' : AL[k].n}</button>`).join('');
   LD.vincular($('#tablas'));
   let act = LD.obtener('alimento', 'ddl');
@@ -1706,13 +1714,13 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   $('#c-traer').addEventListener('click', () => {
     const bit = LD.obtener('bit', []), m = $('#c-msg'), u = bit.filter(b => b.al === act).pop();
     if (!u) { m.classList.add('mal'); m.innerHTML = `No hay pesadas virtuales de ${nomb(act).toLowerCase()}. Hacelas en <a href="#sim-mesada">la mesada virtual</a>.`; return; }
-    const l = bit.filter(b => b.lote === u.lote); SAL.forEach((s, i) => { const b = l.find(z => z.i === i); pon(`t-${act}-a${i}`, b ? num(b.m0, 4) : ''); pon(`t-${act}-b${i}`, b ? num(b.mf, 4) : ''); pon(`t-${act}-d${i}`, ''); });
+    const l = bit.filter(b => b.lote === u.lote); SAL.forEach((s, i) => { const b = l.find(z => z.i === i); pon(`t-${act}-s${i}`, b ? num(b.sop, 4) : ''); pon(`t-${act}-a${i}`, b ? num(b.m0, 4) : ''); pon(`t-${act}-b${i}`, b ? num(b.mf, 4) : ''); pon(`t-${act}-d${i}`, ''); });
     pon(`t-${act}-T`, String(u.T)); pon(`t-${act}-t`, String(Math.round(u.t * 24))); pon(`t-${act}-w`, ''); $$('#tablas input').forEach(e => e.classList.remove('bien', 'mal'));
     m.classList.remove('mal'); m.innerHTML = `Se copiaron ${l.length} pesadas del último juego de frascos. Son datos simulados: aclaralo en el informe. Ahora hacé las cuentas.`; recalcular();
   });
   $('#c-csv').addEventListener('click', () => {
-    const f = [['Alimento', 'Sal', 'aw a 25 °C', 'Masa inicial (g)', 'Masa final (g)', 'dm/m0 (mg/g)', 'Temperatura (°C)', 'Tiempo (h)', 'Humedad (%)', 'aw del alimento']], v = (k, c) => $(`#t-${k}-${c}`).value;
-    KT.filter(k => k === act || datos(k).length).forEach(k => SAL.forEach((s, i) => f.push([nomb(k), s[0], num(s[2], 2), v(k, 'a' + i), v(k, 'b' + i), v(k, 'd' + i), v(k, 'T'), v(k, 't'), v(k, 'h'), v(k, 'w')])));
+    const f = [['Alimento', 'Sal', 'aw a 25 °C', 'Masa del soporte (g)', 'Masa inicial (g)', 'Masa final (g)', 'dm/m0 (mg/g)', 'Temperatura (°C)', 'Tiempo (h)', 'Humedad (%)', 'aw del alimento']], v = (k, c) => $(`#t-${k}-${c}`).value;
+    KT.filter(k => k === act || datos(k).length).forEach(k => SAL.forEach((s, i) => f.push([nomb(k), s[0], num(s[2], 2), v(k, 's' + i), v(k, 'a' + i), v(k, 'b' + i), v(k, 'd' + i), v(k, 'T'), v(k, 't'), v(k, 'h'), v(k, 'w')])));
     LD.descargar('QAl-003-cuadro-32-1.csv', '\ufeff' + f.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
   });
 
@@ -1761,7 +1769,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     function pinta() {
       const [n, o, t] = E[k], P = pts(o), c = cruce(P)[0], a = c ? c.a : NaN;
       $('#e-graf').innerHTML = gAw([{ p: A, c: GRIS, h: true, est: 'stroke-dasharray="6 5"' }, { p: P, c: ROJO }], [[a0, GRIS, 'sin errores: ' + num(a0, 3)]].concat(c ? [[a, ROJO, n.toLowerCase() + ': ' + num(a, 3)]] : []), { W: 640, H: 380, alt: `Sin errores el cruce está en ${num(a0, 3)}; con «${n}», ${c ? 'en ' + num(a, 3) : 'no hay cruce'}` });
-      $('#e-ro').innerHTML = [[num(a0, 3) + ' → ' + (c ? num(a, 3) : 'sin cruce'), '<i>a</i><sub>w</sub> interpolada'], [c ? (a > a0 ? '+' : '') + men(a - a0, 3) : '—', 'diferencia'], [men(A[2][1], 0) + ' → ' + men(P[2][1], 0), 'mg/g sobre NaCl'], [(A[4][1] > 0 ? '+' : '') + men(A[4][1], 0) + ' → ' + (P[4][1] > 0 ? '+' : '') + men(P[4][1], 0), 'mg/g sobre KNO<sub>3</sub>']].map(([x, y]) => `<div class="readout"><b>${x}</b><span>${y}</span></div>`).join('');
+      $('#e-ro').innerHTML = [[num(a0, 3) + ' → ' + (c ? num(a, 3) : 'sin cruce'), '<i>a</i><sub>w</sub> interpolada'], [c ? (a > a0 ? '+' : '') + men(a - a0, 3) : '—', 'diferencia'], [men(A[3][1], 0) + ' → ' + men(P[3][1], 0), 'mg/g sobre NaCl'], [(A[5][1] > 0 ? '+' : '') + men(A[5][1], 0) + ' → ' + (P[5][1] > 0 ? '+' : '') + men(P[5][1], 0), 'mg/g sobre KNO<sub>3</sub>']].map(([x, y]) => `<div class="readout"><b>${x}</b><span>${y}</span></div>`).join('');
       $('#e-msg').innerHTML = t;
     }
     $('#e-sel').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; k = +b.dataset.i; $$('#e-sel button').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(); }); pinta();

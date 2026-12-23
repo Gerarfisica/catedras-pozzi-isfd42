@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -453,7 +463,7 @@ table.reg.angosta{min-width:0}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -484,7 +494,7 @@ table.reg.angosta{min-width:0}
 <!-- ============ 2 · FUNDAMENTO ============ -->
 <section class="hoja" id="fundamento" data-titulo="Fundamento" data-ref="38.1">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Fundamento</h2></div><div class="meta"></div></header>
-  <p class="lead">Los <b class="term">halógenos</b> (flúor, cloro, bromo, yodo) tienen siete electrones de valencia y tienden a ganar uno para formar iones haluro: son <b class="term">oxidantes</b>. Su poder oxidante disminuye al descender en el grupo, porque el electrón que se incorpora queda cada vez más lejos del núcleo:</p>
+  <p class="lead">Los <b class="term">halógenos</b> (flúor, cloro, bromo, yodo) tienen siete electrones de valencia y tienden a ganar uno para formar iones haluro: son <b class="term">oxidantes</b>. Su poder oxidante disminuye al descender en el grupo, porque, al aumentar el tamaño, el ion atrae menos al electrón incorporado y también se hidrata menos:</p>
   <div class="tabla-wrap" style="max-width:460px;margin:14px auto"><table class="reg angosta"><thead><tr><th>Semirreacción</th><th><i>E</i>° (V)</th></tr></thead><tbody>
   <tr><td>Cl<sub>2</sub> + 2 e<sup>−</sup> ⟶ 2 Cl<sup>−</sup></td><td>+1,36</td></tr><tr><td>Br<sub>2</sub> + 2 e<sup>−</sup> ⟶ 2 Br<sup>−</sup></td><td>+1,07</td></tr><tr><td>I<sub>2</sub> + 2 e<sup>−</sup> ⟶ 2 I<sup>−</sup></td><td>+0,54</td></tr></tbody></table></div>
   <p>En consecuencia, <span class="key">un halógeno desplaza de sus sales a los halógenos que están por debajo de él en el grupo</span>: el cloro oxida al bromuro y al yoduro; el bromo oxida al yoduro; el yodo no oxida a ninguno de los dos.</p>
@@ -499,16 +509,16 @@ table.reg.angosta{min-width:0}
     </div>
     <p class="note">Potenciales de 38.1, en condiciones estándar. Los valores de Δ<i>E</i>° se calculan en <a href="#calculos">Cálculos</a>.</p>
   </div>
-<div class="nota extra obs"><p><b>La distancia al núcleo no alcanza como explicación.</b> Si solo contara lo que se libera al captar el electrón, el cloro (349 kJ mol<sup>−1</sup>) sería mejor oxidante que el flúor (328 kJ mol<sup>−1</sup>). En solución también cuentan la energía para romper la molécula X<sub>2</sub> y la hidratación del ion, que es mucho mayor en los iones chicos. Sugerencia: “… porque, al aumentar el tamaño, el ion atrae menos al electrón incorporado y también se hidrata menos”. Importa para la pregunta 4.</p></div>
+
   <div class="bloque-extra" id="ciclo"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Por qué el flúor es el más oxidante?</h3>
     <div class="seg" id="ci-modo" role="group" aria-label="Qué se compara"><button type="button" data-m="ae">Solo captar el electrón</button><button type="button" data-m="tot">Ciclo completo en agua</button></div>
     <figure class="grafico" id="graf-ciclo" style="margin:12px 0"></figure>
     <p class="note" id="ci-msg" aria-live="polite"></p>
-    <p class="note">Energía liberada por mol de ion X<sup>−</sup>(aq) formado: atomización de ½ X<sub>2</sub> (+79, +121, +112, +107), captura del electrón (−328, −349, −324, −295) e hidratación (−506, −364, −335, −293), en kJ mol<sup>−1</sup> para F, Cl, Br, I. Valores de chemguide.co.uk, consultados en diciembre de 2026; <b>no son del manual</b>. No incluyen la entropía.</p>
+    <p class="note">Energía liberada por mol de ion X<sup>−</sup>(aq) formado: atomización de ½ X<sub>2</sub> (+79, +121, +112, +107), captura del electrón (−328, −349, −324, −295) e hidratación (−506, −364, −335, −293), en kJ mol<sup>−1</sup> para F, Cl, Br, I. Valores de chemguide.co.uk, consultados en diciembre de 2026; <b>Valores del modelo:</b>. No incluyen la entropía.</p>
   </div>
-  <p>Para reconocer el halógeno formado se agita la solución con un solvente no polar (aceite o ciclohexano), en el que los halógenos son mucho más solubles que en agua y muestran colores característicos: el bromo, anaranjado; el yodo, violeta (en agua, el yodo se ve pardo).</p>
-<div class="nota extra obs"><p><b>En aceite, el yodo puede no verse violeta.</b> El violeta es propio de solventes que no interactúan con el yodo, como el ciclohexano o la vaselina líquida. En solventes donores de electrones vira al pardo, y los triglicéridos tienen grupos éster y dobles enlaces. No encontré el dato medido para aceite de cocina: conviene probarlo antes de la clase. El paso 1 sirve justamente para fijar ese color de referencia.</p></div>
+  <p>Para reconocer el halógeno formado se agita la solución con un solvente no polar (vaselina líquida o ciclohexano), en el que los halógenos son mucho más solubles que en agua y muestran colores característicos: el bromo, anaranjado; el yodo, violeta (en agua, el yodo se ve pardo).</p>
+<div class="nota extra"><p><b>El color del yodo depende del solvente.</b> El violeta es propio de solventes que no interactúan con el yodo, como el ciclohexano o la vaselina líquida. En solventes donores de electrones vira al pardo. En aceite vegetal, con grupos éster y dobles enlaces, también podría pasar; no encontré el dato medido.</p></div>
   <p>La lavandina (hipoclorito de sodio) acidificada se comporta como el cloro y es una fuente práctica y segura, en pequeñas cantidades, de este oxidante.</p>
 <div class="nota extra"><p><b>Qué pasa al acidificar.</b> ClO<sup>−</sup> + Cl<sup>−</sup> + 2 H<sup>+</sup> ⟶ Cl<sub>2</sub> + H<sub>2</sub>O. Si ya hay bromuro en el tubo, el resultado neto es el de QOB-003: ClO<sup>−</sup> + 2 Br<sup>−</sup> + 2 H<sup>+</sup> ⟶ Br<sub>2</sub> + Cl<sup>−</sup> + H<sub>2</sub>O. Por eso el haluro va primero: el cloro se gasta a medida que se forma.</p></div>
 
@@ -530,11 +540,11 @@ table.reg.angosta{min-width:0}
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="38.3, 38.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
   <p><b>Materiales.</b> Tubos de ensayo pequeños con tapón y gradilla, goteros, campana.</p>
-  <p><b>Reactivos.</b> Lavandina diluida 1:10, HCl 1 M, soluciones 0,1 M de KCl, KBr y KI, solución de yodo (lugol diluido), aceite vegetal (o ciclohexano, bajo campana), tiosulfato de sodio (para neutralizar los restos); para el bromo <i>in situ</i> (docente): los reactivos de QOB-003.</p>
+  <p><b>Reactivos.</b> Lavandina diluida 1:10, HCl 1 M, soluciones 0,1 M de KCl, KBr y KI, solución de yodo (lugol diluido 1:10), vaselina líquida (o ciclohexano, bajo campana), tiosulfato de sodio (para neutralizar los restos); para el bromo <i>in situ</i> (docente): los reactivos de QOB-003.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption></figure>
-<div class="nota extra"><p><b>Datos de otros capítulos.</b> Lugol: 5 g de yodo y 10 g de KI en 100 mL de agua; para los ensayos, diluir 1:10 (cuadro A.7, que no nombra a QGI-027). Bromo <i>in situ</i> (Tomo IV, QOB-003): KBr 0,5 M, lavandina diluida 1:10 y HCl 1 M; se mezclan 2 mL de KBr y 2 mL de lavandina diluida, y se agrega HCl gota a gota hasta color amarillo anaranjado.</p></div>
-<div class="nota extra obs"><p><b>Observación principal: el aceite vegetal consume el bromo.</b> Tiene dobles enlaces, y el bromo se les adiciona y se decolora: es el ensayo de insaturación de QOB-003 y QOB-004. Con el índice de yodo del girasol que da el Tomo IV (130), 1 mL de aceite (unos 0,92 g) tiene 4,7 mmol de dobles enlaces, y las 5 gotas de lavandina diluida forman como máximo 0,019 mmol de Br<sub>2</sub>: hay unas 240 veces más dobles enlaces que bromo. El anaranjado puede verse apenas se agita y desaparecer enseguida, y el estudiante concluiría que el cloro no oxida al bromuro. Para los tubos con bromo conviene ciclohexano, o vaselina líquida, que en el Tomo IV figura con índice de yodo 0 y no necesita el cuidado de un solvente volátil e inflamable.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 38.10</span></h3>
+<div class="nota extra"><p><b>Datos de otros capítulos.</b> Lugol: 5 g de yodo y 10 g de KI en 100 mL de agua; para los ensayos, diluir 1:10 (cuadro A.7). Bromo <i>in situ</i> (Tomo IV, QOB-003): KBr 0,5 M, lavandina diluida 1:10 y HCl 1 M; se mezclan 2 mL de KBr y 2 mL de lavandina diluida, y se agrega HCl gota a gota hasta color amarillo anaranjado.</p></div>
+<div class="nota extra"><p><b>Por qué no aceite vegetal.</b> Consume el bromo: en el <a href="#sim-tubos">simulador</a> se puede comparar con la vaselina líquida.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 38.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Hipoclorito de sodio (lavandina, unos 55 g Cl/L) (NaClO)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS09"></span>GHS05, GHS09</dd><dt>Indicaciones de peligro</dt><dd>H314 (concentrado) o H315, H319 (diluido), H410; EUH031: libera gas tóxico en contacto con ácidos</dd><dt>Estado de verificación</dt><dd>no mezclar con ácidos ni con amoníaco fuera del procedimiento indicado</dd></dl></article>
 <article class="fds"><h4>Ácido clorhídrico y ácido sulfúrico diluidos (0,1 N a 1 N) (HCl, H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd><dt>Indicaciones de peligro</dt><dd>H290; H314 o H315/H319 según concentración (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
@@ -542,11 +552,13 @@ table.reg.angosta{min-width:0}
 <article class="fds"><h4>Bromuro de potasio (KBr)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07</dd><dt>Indicaciones de peligro</dt><dd>H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Yoduro de potasio (KI)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS08"></span>Sin pictograma o GHS08 según proveedor</dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones o H372 (tiroides) según proveedor (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Yodo (I<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS08 GHS09"></span>GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H312, H332, H315, H319, H335, H372, H400 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Aceite vegetal comestible (mezcla de triglicéridos)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
+<article class="fds"><h4>Vaselina líquida (aceite mineral)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma, o GHS08 según la viscosidad</dd><dt>Indicaciones de peligro</dt><dd>Ninguna, o H304 según la viscosidad (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Bromo (Br<sub>2</sub>), se genera en el tubo</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS06 GHS09"></span>GHS05, GHS06, GHS09</dd><dt>Indicaciones de peligro</dt><dd>H330, H314, H400</dd><dt>Estado de verificación</dt><dd>cotejado con la ficha del INRS</dd></dl></article>
+<article class="fds"><h4>Cloro (Cl<sub>2</sub>), se genera en el tubo</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS06 GHS09"></span>GHS03, GHS06, GHS09</dd><dt>Indicaciones de peligro</dt><dd>H270, H315, H319, H331, H335, H400</dd><dt>Estado de verificación</dt><dd>cotejado con la ficha del INRS</dd></dl></article>
 <article class="fds"><h4>Ciclohexano (C<sub>6</sub>H<sub>12</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07 GHS08 GHS09"></span>GHS02, GHS07, GHS08, GHS09</dd><dt>Indicaciones de peligro</dt><dd>H225, H304, H315, H336, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Tiosulfato de sodio pentahidratado (Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-<div class="nota extra obs"><p><b>Faltan las fichas del bromo y del cloro.</b> No se compran, pero se generan en la práctica y son lo más peligroso que hay en ella. Clasificación armonizada europea (anexo VI del reglamento CLP), según las fichas toxicológicas 27 y 51 del INRS, consultadas en diciembre de 2026: bromo, H330, H314 y H400 (GHS05, GHS06, GHS09); cloro, H270, H315, H319, H331, H335 y H400 (GHS03, GHS06, GHS09, y GHS04 si está envasado a presión). Es una clasificación mínima: para el cloro, la FDS de Air Liquide es más severa y da H330 (mortal si se inhala) y H410.</p></div>
+
 
 </section>
 
@@ -554,15 +566,15 @@ table.reg.angosta{min-width:0}
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="38.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-38-1"><div class="fig381" id="fig381"></div><figcaption><b>Figura 38.1:</b> Desplazamiento de halógenos: color de la capa orgánica.</figcaption></figure>
-<div class="nota extra obs"><p><b>Cuatro puntos para revisar en la figura 38.1.</b></p><ul><li>La figura ensaya KCl con cloro; el paso 2, solo KBr y KI. Conviene agregarlo al paso: es el blanco que muestra que el cloro no da color.</li><li>El color no aparece recién al agitar: la reacción ocurre en el agua, que se pone amarilla o parda apenas se agrega el HCl. Agitar solo pasa el halógeno a la otra fase.</li><li>En el tubo con KI, la fase acuosa no queda incolora. Las 5 gotas oxidan como máximo el 39 % del yoduro; el resto retiene yodo como I<sub>3</sub><sup>−</sup>, amarillo pardo. Además, en los tubos con KBr y KI el agua contiene también el Cl<sup>−</sup> formado.</li><li>El frasco de “agua de cloro (lavandina acidificada)” sugiere prepararla en cantidad, justo lo que 38.5 prohíbe. Debería mostrar dos goteros, lavandina diluida y HCl.</li></ul><p></p></div>
+
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Referencia de colores.</b> Agitar 1 mL de lugol diluido con 1 mL de aceite y observar el color de cada fase.<br><a class="ir no-print" href="#sim-tubos">Hacer los ensayos en el laboratorio virtual →</a></div></li>
-<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Cloro</b> (bajo campana). A 1 mL de KBr agregar 5 gotas de lavandina diluida y 2 gotas de HCl; agregar 1 mL de aceite, tapar, agitar y observar el color de la fase superior. Repetir con KI.</div></li>
-<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Bromo</b> (demostración del docente, bajo campana). Generar bromo <i>in situ</i> (QOB-003) y repartirlo en tubos con KI y con KCl; extraer con aceite y observar.</div></li>
-<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Yodo.</b> A 1 mL de KBr y de KCl agregar 5 gotas de lugol diluido y 1 mL de aceite; agitar y observar.</div></li>
+<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Referencia de colores.</b> Agitar 1 mL de lugol diluido con 1 mL de vaselina líquida y observar el color de cada fase.<br><a class="ir no-print" href="#sim-tubos">Hacer los ensayos en el laboratorio virtual →</a></div></li>
+<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Cloro</b> (bajo campana). A 1 mL de KBr agregar 5 gotas de lavandina diluida y 2 gotas de HCl; observar el color del agua; agregar 1 mL de vaselina líquida, tapar, agitar y observar el color de la fase superior. Repetir con KI y con KCl (blanco).</div></li>
+<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Bromo</b> (demostración del docente, bajo campana). Generar bromo <i>in situ</i> (QOB-003) y repartir 0,5 mL en tubos con 1 mL de KI y con 1 mL de KCl; extraer con 1 mL de vaselina líquida y observar.</div></li>
+<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Yodo.</b> A 1 mL de KBr y de KCl agregar 5 gotas de lugol diluido y 1 mL de vaselina líquida; agitar y observar.</div></li>
   </ol>
-<div class="nota extra obs"><p><b>Paso 3: faltan los volúmenes.</b> Una propuesta: 0,5 mL de la solución de bromo sobre 1 mL de KI o de KCl 0,1 M, y 1 mL de solvente. La preparación de QOB-003 es adecuada para este ensayo porque el bromuro está en exceso (1 mmol frente a 0,16 mmol de hipoclorito): no queda cloro libre que oxide al yoduro en lugar del bromo.</p></div>
+
 <div class="nota extra"><p><b>En los pasos 3 y 4, ver color no quiere decir que hubo reacción.</b> El bromo con KCl da anaranjado y el yodo con KBr o KCl da violeta porque ese halógeno es el que agregaste. Compará con un tubo de agua y el mismo halógeno: si se ve igual, no hubo desplazamiento.</p></div>
 
 </section>
@@ -571,10 +583,10 @@ table.reg.angosta{min-width:0}
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="38.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p>La lavandina acidificada libera cloro, tóxico: usar solo las gotas indicadas y trabajar bajo campana; nunca mezclar lavandina con ácidos en cantidad ni con amoníaco. El bromo lo genera y manipula solo el docente. Usar guantes y anteojos.</p>
-  <p><b>Residuos:</b> agregar tiosulfato a los tubos hasta decolorar; la fase de aceite o de ciclohexano va al frasco de solventes orgánicos (halogenados, si contiene bromo); la acuosa, con abundante agua (anexo A.3).</p>
+  <p><b>Residuos:</b> agregar tiosulfato a los tubos gota a gota, bajo campana, hasta decolorar; la fase de vaselina líquida o de ciclohexano va al frasco de solventes orgánicos (halogenados, si tuvo bromo, aunque se haya decolorado); la acuosa, neutralizada a pH 6 a 9, con abundante agua (anexo A.3).</p>
   <figure><div class="residuos" id="residuos"></div><figcaption><span class="tag">Complementario</span> Destino de cada fase según el párrafo anterior.</figcaption></figure>
 <div class="nota extra"><p><b>Cuánto cloro hay en juego.</b> Con 55 g de cloro activo por litro, 5 gotas (0,25 mL) de lavandina 1:10 liberan como máximo 1,4 mg de cloro, unos 0,5 mL de gas. Sin diluir son diez veces más. En el tubo con KCl nada lo consume: es el que hay que tener tapado.</p></div>
-<div class="nota extra obs"><p><b>Residuos y anexo A.3.</b> El cuadro A.4 tiene un recipiente propio para “Aceites” y dice que los solventes halogenados no se usan en el libro, pero esta práctica y QOB-003 los generan. El aceite que tomó bromo es un producto bromado aunque el tiosulfato lo haya decolorado: corresponde a halogenados. Además, los tubos están ácidos, y el tiosulfato en ácido se enturbia con azufre y desprende algo de SO<sub>2</sub>: agregarlo gota a gota, bajo campana, y llevar la fase acuosa a pH 6 a 9 antes de volcarla (A.3.1).</p></div>
+
 
 </section>
 
@@ -592,7 +604,7 @@ table.reg.angosta{min-width:0}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 38.1: Reacciones de desplazamiento" data-orden="1"><div class="tabla-wrap"><table class="reg" id="cuadro-38-1">
   <thead><tr><th>Halógeno agregado</th><th>Cl<sup>−</sup></th><th>Br<sup>−</sup></th><th>I<sup>−</sup></th></tr></thead><tbody>
-  <tr><th scope="row">Cloro (lavandina acidificada)</th><td class="guion">–</td><td><select id="c-cl-br-c" data-guardar aria-label="Color de la fase no polar"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select><select id="c-cl-br-r" data-guardar aria-label="Conclusión"><option value="">Conclusión…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select></td><td><select id="c-cl-i-c" data-guardar aria-label="Color de la fase no polar"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select><select id="c-cl-i-r" data-guardar aria-label="Conclusión"><option value="">Conclusión…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select></td></tr>
+  <tr><th scope="row">Cloro (lavandina acidificada)</th><td><select id="c-cl-cl-c" data-guardar aria-label="Color de la fase no polar"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select><select id="c-cl-cl-r" data-guardar aria-label="Conclusión"><option value="">Conclusión…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select>blanco</td><td><select id="c-cl-br-c" data-guardar aria-label="Color de la fase no polar"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select><select id="c-cl-br-r" data-guardar aria-label="Conclusión"><option value="">Conclusión…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select></td><td><select id="c-cl-i-c" data-guardar aria-label="Color de la fase no polar"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select><select id="c-cl-i-r" data-guardar aria-label="Conclusión"><option value="">Conclusión…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select></td></tr>
   <tr><th scope="row">Bromo (docente)</th><td><select id="c-br-cl-c" data-guardar aria-label="Color de la fase no polar"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select><select id="c-br-cl-r" data-guardar aria-label="Conclusión"><option value="">Conclusión…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select></td><td class="guion">–</td><td><select id="c-br-i-c" data-guardar aria-label="Color de la fase no polar"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select><select id="c-br-i-r" data-guardar aria-label="Conclusión"><option value="">Conclusión…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select></td></tr>
   <tr><th scope="row">Yodo</th><td><select id="c-i-cl-c" data-guardar aria-label="Color de la fase no polar"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select><select id="c-i-cl-r" data-guardar aria-label="Conclusión"><option value="">Conclusión…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select></td><td><select id="c-i-br-c" data-guardar aria-label="Color de la fase no polar"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select><select id="c-i-br-r" data-guardar aria-label="Conclusión"><option value="">Conclusión…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select></td><td class="guion">–</td></tr></tbody></table></div>
   <p class="cuadro-cap"><b>Cuadro 38.1:</b> Reacciones de desplazamiento (color de la fase no polar y conclusión).</p></div>
@@ -610,8 +622,8 @@ table.reg.angosta{min-width:0}
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus cálculos</h3>
   <div data-informe="F.e.m. estándar de cada combinación (38.7)" data-orden="3"><div class="tabla-wrap"><table class="reg" id="tabla-fem"><thead><tr><th>Combinación</th><th>Δ<i>E</i>° (V)</th><th>¿Espontánea?</th><th>Revisión</th></tr></thead><tbody><tr data-o="cl" data-h="br"><th scope="row">Cl<sub>2</sub> con Br<sup>−</sup></th><td class="num"><input id="de-cl-br" data-guardar inputmode="decimal" aria-label="Diferencia de potencial en volt"></td><td><select id="es-cl-br" data-guardar aria-label="¿Espontánea?"><option value="">Elegir…</option><option value="si">Espontánea</option><option value="no">No espontánea</option></select></td><td class="rev" aria-live="polite"></td></tr><tr data-o="cl" data-h="i"><th scope="row">Cl<sub>2</sub> con I<sup>−</sup></th><td class="num"><input id="de-cl-i" data-guardar inputmode="decimal" aria-label="Diferencia de potencial en volt"></td><td><select id="es-cl-i" data-guardar aria-label="¿Espontánea?"><option value="">Elegir…</option><option value="si">Espontánea</option><option value="no">No espontánea</option></select></td><td class="rev" aria-live="polite"></td></tr><tr data-o="br" data-h="cl"><th scope="row">Br<sub>2</sub> con Cl<sup>−</sup></th><td class="num"><input id="de-br-cl" data-guardar inputmode="decimal" aria-label="Diferencia de potencial en volt"></td><td><select id="es-br-cl" data-guardar aria-label="¿Espontánea?"><option value="">Elegir…</option><option value="si">Espontánea</option><option value="no">No espontánea</option></select></td><td class="rev" aria-live="polite"></td></tr><tr data-o="br" data-h="i"><th scope="row">Br<sub>2</sub> con I<sup>−</sup></th><td class="num"><input id="de-br-i" data-guardar inputmode="decimal" aria-label="Diferencia de potencial en volt"></td><td><select id="es-br-i" data-guardar aria-label="¿Espontánea?"><option value="">Elegir…</option><option value="si">Espontánea</option><option value="no">No espontánea</option></select></td><td class="rev" aria-live="polite"></td></tr><tr data-o="i" data-h="cl"><th scope="row">I<sub>2</sub> con Cl<sup>−</sup></th><td class="num"><input id="de-i-cl" data-guardar inputmode="decimal" aria-label="Diferencia de potencial en volt"></td><td><select id="es-i-cl" data-guardar aria-label="¿Espontánea?"><option value="">Elegir…</option><option value="si">Espontánea</option><option value="no">No espontánea</option></select></td><td class="rev" aria-live="polite"></td></tr><tr data-o="i" data-h="br"><th scope="row">I<sub>2</sub> con Br<sup>−</sup></th><td class="num"><input id="de-i-br" data-guardar inputmode="decimal" aria-label="Diferencia de potencial en volt"></td><td><select id="es-i-br" data-guardar aria-label="¿Espontánea?"><option value="">Elegir…</option><option value="si">Espontánea</option><option value="no">No espontánea</option></select></td><td class="rev" aria-live="polite"></td></tr></tbody></table></div></div>
   <p class="note" id="fem-nota" aria-live="polite"></p></div>
-  <p><b>Fuentes de resultados ambiguos:</b> exceso de lavandina (oxida el yodo formado hasta yodato, incoloro, y el color violeta desaparece), cantidades excesivas que enmascaran colores, y aceite coloreado que dificulta la observación (usar uno claro o ciclohexano).</p>
-<div class="nota extra obs"><p><b>Cuánto es “exceso” y qué falta en la lista.</b> Oxidar 1 mL de KI 0,1 M hasta yodato lleva 0,30 mmol de hipoclorito: unas 77 gotas de lavandina 1:10, pero solo unas 8 si no se la diluyó. El error probable es olvidar la dilución, no pasarse en una o dos gotas (<a href="#sim-exceso">simulador 2</a>). A la lista le falta la causa más importante para el bromo: el aceite lo decolora, aunque sea claro (ver la <a href="#materiales">observación principal</a>).</p></div>
+  <p><b>Fuentes de resultados ambiguos:</b> exceso de lavandina, sobre todo si no se diluyó (oxida el yodo formado hasta yodato, incoloro, y el color violeta desaparece), cantidades excesivas que enmascaran colores, y solvente con dobles enlaces, como el aceite vegetal, que decolora el bromo (usar vaselina líquida o ciclohexano).</p>
+<div class="nota extra"><p><b>Cuánto es “exceso”.</b> Se puede ver gota a gota en el <a href="#sim-exceso">simulador 2</a>.</p></div>
   <div class="pregunta" data-informe="Análisis de resultados ambiguos (38.7)" data-orden="4"><label for="disc-errores" style="font-weight:600">¿Algún tubo dio un resultado distinto del que predice Δ<i>E</i>°? ¿Qué causa lo explica?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
 </section>
 
@@ -630,9 +642,9 @@ table.reg.angosta{min-width:0}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Preguntas de discusión</h2></div><div class="meta"></div></header>
   <ol class="preguntas" data-informe="Preguntas de discusión (38.9)" data-orden="7">
 <li class="pregunta"><label for="q1">¿Por qué el cloro desplaza al bromo y al yodo, y el yodo no desplaza a ninguno?</label><textarea id="q1" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Mirá en <a href="#escala">la escala de potenciales</a> qué haluros quedan por debajo de cada halógeno.</p></details></li>
-<li class="pregunta"><label for="q2">¿Por qué se extrae el halógeno con aceite?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-tubos">simulador</a>, compará el color del agua antes de agitar en los tubos con bromo y con yodo. ¿Se distinguen bien?</p></details></li>
+<li class="pregunta"><label for="q2">¿Por qué se extrae el halógeno con vaselina líquida?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-tubos">simulador</a>, compará el color del agua antes de agitar en los tubos con bromo y con yodo. ¿Se distinguen bien?</p></details></li>
 <li class="pregunta"><label for="q3">¿Cómo se relaciona el poder oxidante con la posición en la tabla periódica?</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Pensá en el tamaño del átomo y del ion al bajar en el grupo.</p></details></li>
-<li class="pregunta"><label for="q4">¿Dónde ubicaría al flúor en la serie? ¿Por qué no se usa en el laboratorio escolar?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Usá <a href="#ciclo">el ciclo de energía</a>. Para la segunda parte: su potencial (+2,87 V, no es del manual) supera al del oxígeno, +1,23 V. ¿Qué le haría al agua?</p></details></li>
+<li class="pregunta"><label for="q4">¿Dónde ubicaría al flúor en la serie? ¿Por qué no se usa en el laboratorio escolar?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Usá <a href="#ciclo">el ciclo de energía</a>. Para la segunda parte: su potencial (+2,87 V) supera al del oxígeno, +1,23 V. ¿Qué le haría al agua?</p></details></li>
 <li class="pregunta"><label for="q5">¿Por qué la lavandina blanquea y desinfecta?</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>¿Qué les pasa a un colorante y a las proteínas de un microorganismo frente a un oxidante?</p></details></li>
   </ol>
 </section>
@@ -660,7 +672,7 @@ table.reg.angosta{min-width:0}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 38, pp. 163–166, y anexos A.3 y A.4. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -668,7 +680,7 @@ table.reg.angosta{min-width:0}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -758,7 +770,7 @@ table.reg.angosta{min-width:0}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1330,7 +1342,7 @@ table.reg.angosta{min-width:0}
 /* =========================================================
    QGI-027 · Poder oxidante de los halógenos (Tomo I, capítulo 38)
    Recursos propios. Todo lo que se arma aquí es material
-   complementario; el texto del manual está en index.html.
+   complementario; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1344,7 +1356,7 @@ table.reg.angosta{min-width:0}
 
   LD.iniciar({ codigo: 'QGI-027', titulo: 'Poder oxidante de los halógenos' });
 
-  /* E°: manual, 38.1 */
+  /* E°: 38.1 */
   const HAL = {
     cl: { n: 'cloro', x: 'Cl₂', h: 'Cl⁻', hn: 'cloruro', E: 1.36, c: '#A9B83A' },
     br: { n: 'bromo', x: 'Br₂', h: 'Br⁻', hn: 'bromuro', E: 1.07, c: '#D9741A' },
@@ -1384,18 +1396,18 @@ table.reg.angosta{min-width:0}
   (function figura() {
     const caja = (x, y, w, h, f, l) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${f}" stroke="#4A5A63"/>` + l.map((t, i) => `<text x="${x + w / 2}" y="${y + h / 2 + 4.5 + (i - (l.length - 1) / 2) * 15}" text-anchor="middle" class="${f === '#CFE6F8' ? 'f-lab' : 'f-n'}">${t}</text>`).join('');
     const AZ = '#CFE6F8', CR = '#FBEFC9', AG = '#BFE4F5', ORG = '#EDF1E4';
-    let s = `<path d="M34 78 H86 V92 Q116 100 116 126 V228 Q116 236 108 236 H12 Q4 236 4 228 V126 Q4 100 34 92 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/><path d="M5 130 H115 V228 Q115 235 108 235 H12 Q5 235 5 228 Z" fill="#F2E27A"/><rect x="32" y="62" width="56" height="18" rx="4" fill="#2F64A3"/>`;
-    s += caja(8, 146, 104, 66, '#FFFFFF', ['Agua de cloro', '(lavandina', 'acidificada)']) + `<text x="60" y="268" text-anchor="middle" style="font-size:30px;font-weight:600" class="f-lab">+</text>`;
-    s += `<path d="M46 282 H74 V318 L104 382 H16 L46 318 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/><path d="M32 348 H88 L103 381 H17 Z" fill="#F2E27A"/>` + caja(4, 384, 112, 66, CR, ['Aceite o', 'ciclohexano', '(fase orgánica)']);
+    const got = (x, c) => `<rect x="${x - 11}" y="14" width="22" height="34" rx="9" fill="#C2452D" stroke="#7C2A1B" stroke-width="1.4"/><path d="M${x - 8} 48 H${x + 8} V108 L${x + 3} 130 H${x - 3} L${x - 8} 108 Z" fill="${c}" stroke="#5F7F93" stroke-width="1.8"/><path d="M${x} 136 q-5 8 0 11 q5 -3 0 -11" fill="${c}" stroke="#5F7F93"/>`;
+    let s = got(32, '#F6F2C8') + got(92, '#DDEFF7') + caja(2, 156, 60, 82, '#FFFFFF', ['Lavan-', 'dina 1:10', '(5 gotas)']) + caja(66, 156, 58, 82, '#FFFFFF', ['HCl', '1 M', '(2 gotas)']) + `<text x="60" y="272" text-anchor="middle" style="font-size:30px;font-weight:600" class="f-lab">+</text>`;
+    s += `<path d="M46 282 H74 V318 L104 382 H16 L46 318 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/><path d="M32 348 H88 L103 381 H17 Z" fill="#F1F4F1"/>` + caja(4, 384, 112, 66, CR, ['Vaselina líquida', 'o ciclohexano', '(fase orgánica)']);
     s += `<path d="M130 70 Q144 70 144 90 V240 Q144 256 156 256 Q144 256 144 272 V430 Q144 450 130 450" fill="none" stroke="#2F64A3" stroke-width="2.5"/>`;
-    s += caja(226, 8, 108, 40, AZ, ['Solución del', 'haluro']) + caja(362, 8, 176, 40, AZ, ['+ Agua de cloro', '+ Aceite (o ciclohexano)']) + caja(566, 8, 128, 40, AZ, ['Después de agitar', 'y decantar']);
-    [['KCl', ORG, 'incolora', 'Cl⁻'], ['KBr', '#F2992E', 'anaranjada, Br₂', 'Br⁻'], ['KI', '#B0379C', 'violeta, I₂', 'I⁻']].forEach(([n, c, t, a], i) => {
+    s += caja(226, 8, 108, 40, AZ, ['Solución del', 'haluro']) + caja(362, 8, 176, 40, AZ, ['+ Lavandina y HCl', '+ Vaselina (o ciclohexano)']) + caja(566, 8, 128, 40, AZ, ['Después de agitar', 'y decantar']);
+    [['KCl', ORG, 'incolora', 'Cl⁻', AG, AG], ['KBr', '#F2992E', 'anaranjada, Br₂', 'Cl⁻, Br⁻', '#F5DC8C', '#F1EDCF'], ['KI', '#B0379C', 'violeta, I₂', 'Cl⁻, I⁻, I₃⁻', '#B9793A', '#E6C48A']].forEach(([n, c, t, a, w1, w2], i) => {
       const y = 62 + i * 134;
-      s += caja(164, y + 38, 62, 44, CR, [n, '(ac)']) + tubo(280, y, 44, 118, [{ c: AG, h: 54 }]) + flecha(340, y + 60) + tubo(450, y, 44, 118, [{ c: AG, h: 46 }, { c: ORG, h: 30 }]) + flecha(516, y + 60) + tubo(630, y, 44, 118, [{ c: AG, h: 46 }, { c, h: 30 }]);
+      s += caja(164, y + 38, 62, 44, CR, [n, '(ac)']) + tubo(280, y, 44, 118, [{ c: AG, h: 54 }]) + flecha(340, y + 60) + tubo(450, y, 44, 118, [{ c: w1, h: 46 }, { c: ORG, h: 30 }]) + flecha(516, y + 60) + tubo(630, y, 44, 118, [{ c: w2, h: 46 }, { c, h: 30 }]);
       s += `<path d="M654 ${y + 57} L708 ${y + 30} M654 ${y + 94} L708 ${y + 88}" stroke="#16222A" stroke-width="1.3"/>` + caja(708, y + 10, 130, 40, CR, ['Fase orgánica', `(${t})`]) + caja(708, y + 68, 130, 40, CR, ['Fase acuosa', `(${a})`]);
     });
     const al = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L37 35 H3 Z" fill="#fff" stroke="#D0021B" stroke-width="3" stroke-linejoin="round"/><rect x="18.4" y="14" width="3.2" height="11" rx="1.5" fill="#D0021B"/><circle cx="20" cy="29.5" r="2" fill="#D0021B"/></svg>';
-    $('#fig381').innerHTML = `<div class="f-scroll"><svg viewBox="0 0 842 462" role="img" aria-label="Agua de cloro y aceite o ciclohexano agregados a KCl, KBr y KI. Después de agitar, la fase orgánica queda incolora con KCl, anaranjada (bromo) con KBr y violeta (yodo) con KI">${s}</svg></div>
+    $('#fig381').innerHTML = `<div class="f-scroll"><svg viewBox="0 0 842 462" role="img" aria-label="Lavandina diluida, ácido clorhídrico y vaselina líquida o ciclohexano agregados a KCl, KBr y KI. El agua queda incolora, amarilla y parda. Después de agitar, la fase orgánica queda incolora con KCl, anaranjada (bromo) con KBr y violeta (yodo) con KI">${s}</svg></div>
       <div class="f-serie"><span>Poder oxidante de los halógenos (en agua)</span><b>Cl₂ &gt; Br₂ &gt; I₂</b><span>Un halógeno más oxidante oxida al haluro del halógeno menos oxidante.</span></div>
       <div class="f-av"><div>${al}Generar el cloro en pequeña cantidad y bajo campana.</div><div>${al}Nunca mezclar lavandina con ácido fuera de la campana.</div><div>${al}Tapar los tubos antes de agitar.</div></div>`;
   })();
@@ -1407,15 +1419,15 @@ table.reg.angosta{min-width:0}
     const gotero = '<path d="M42 10 Q50 0 58 10 L56 44 H44 Z" fill="#C2452D" stroke="#8F2F1E"/><path d="M45 44 H55 V100 L51 122 H49 L45 100 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="1.6"/><path d="M50 126 q-4 6 0 8 q4 -2 0 -8" fill="#5B8FD8"/>';
     const campana = '<path d="M30 8 H70 V22 H30 Z M12 22 H88 L94 46 H6 Z" fill="#C9D1D6" stroke="#4A5A63" stroke-width="1.8"/><rect x="8" y="46" width="84" height="66" fill="#EAF3F8" stroke="#4A5A63" stroke-width="1.8"/><path d="M14 74 H86" stroke="#4A5A63" stroke-width="2.4"/><rect x="4" y="112" width="92" height="20" fill="#C9D1D6" stroke="#4A5A63" stroke-width="1.8"/><circle cx="76" cy="122" r="3" fill="#1E6B57"/>';
     const lista = [[svg(tubo(50, 24, 32, 106, [{ c: '#BFE4F5', h: 48 }], true), 'Tubo con tapón'), 'Tubos pequeños con tapón'], [LD.svg.pieza('gradilla', { titulo: 'Gradilla' }), 'Gradilla'], [svg(gotero, 'Gotero'), 'Goteros'], [svg(campana, 'Campana'), 'Campana']]
-      .concat([['#F6F2C8', 'NaClO', 'Lavandina diluida 1:10'], ['#DDEFF7', 'HCl', 'HCl 1 M'], ['#DDEFF7', 'KCl', 'KCl 0,1 M'], ['#DDEFF7', 'KBr', 'KBr 0,1 M'], ['#DDEFF7', 'KI', 'KI 0,1 M'], ['#A8560F', 'Lugol', 'Lugol diluido'], ['#F3E08A', 'Aceite', 'Aceite vegetal'], ['#EEF4F5', 'C₆H₁₂', 'Ciclohexano (alternativa)'], ['#DDEFF7', 'Na₂S₂O₃', 'Tiosulfato de sodio']].map(([c, r, t]) => [svg(frasco(c, r), t), t]));
+      .concat([['#F6F2C8', 'NaClO', 'Lavandina diluida 1:10'], ['#DDEFF7', 'HCl', 'HCl 1 M'], ['#DDEFF7', 'KCl', 'KCl 0,1 M'], ['#DDEFF7', 'KBr', 'KBr 0,1 M'], ['#DDEFF7', 'KI', 'KI 0,1 M'], ['#A8560F', 'Lugol', 'Lugol diluido'], ['#F4F6F4', 'Vaselina', 'Vaselina líquida'], ['#EEF4F5', 'C₆H₁₂', 'Ciclohexano (alternativa)'], ['#DDEFF7', 'Na₂S₂O₃', 'Tiosulfato de sodio']].map(([c, r, t]) => [svg(frasco(c, r), t), t]));
     $('#galeria-materiales').innerHTML = lista.map(([d, t]) => `<div>${d}${esc(t)}</div>`).join('');
   })();
 
   $('#residuos').innerHTML = [
-    ['#4A5A63', 'Todos los tubos', 'primero, tiosulfato hasta decolorar'],
-    ['#D9741A', 'Aceite o ciclohexano con bromo', 'frasco de solventes halogenados'],
-    ['#8A2F9C', 'Aceite o ciclohexano sin bromo', 'frasco de solventes orgánicos'],
-    ['#138A82', 'Fase acuosa', 'con abundante agua']
+    ['#4A5A63', 'Todos los tubos', 'primero, tiosulfato gota a gota hasta decolorar, bajo campana'],
+    ['#D9741A', 'Vaselina o ciclohexano que tuvo bromo', 'frasco de solventes halogenados'],
+    ['#8A2F9C', 'Vaselina o ciclohexano sin bromo', 'frasco de solventes orgánicos'],
+    ['#138A82', 'Fase acuosa', 'neutralizar a pH 6 a 9; con abundante agua']
   ].map(([c, t, d]) => `<div class="residuo" style="--c:${c}"><b>${t}</b>${d}</div>`).join('');
 
   /* ---------- Portada: moléculas diatómicas ---------- */
@@ -1562,7 +1574,7 @@ table.reg.angosta{min-width:0}
     const raiz = $('#sim-tubos');
     let t = nuevo('br'), campana = true, ocupado = false, aviso = '';
     raiz.innerHTML = `
-      <h3>1 · Los tubos de desplazamiento <span class="ref manual">Pasos 1 a 4 · cuadro 38.1</span></h3>
+      <h3>1 · Los tubos de desplazamiento <span class="ref sec">Pasos 1 a 4 · cuadro 38.1</span></h3>
       <p class="note">Elegí el haluro, agregá un halógeno y extraelo con el solvente. Mirá las dos fases, decidí si hubo reacción y registralo. Seguí los pasos del procedimiento o probá variantes.</p>
       <div class="sim-grid">
         <div class="pila"><div class="escena tb-escena" id="tb-esc"></div><div class="explain" id="tb-msg" aria-live="polite"></div></div>
@@ -1572,7 +1584,7 @@ table.reg.angosta{min-width:0}
             <div class="botones"><button class="btn sm" type="button" data-a="lav">+1 gota de lavandina</button><button class="btn sm" type="button" data-a="hcl">+1 gota de HCl 1 M</button></div>
             <label class="chk"><input type="checkbox" id="tb-sin"> Lavandina sin diluir</label>
             <div class="botones"><button class="btn sm" type="button" data-a="bro">0,5 mL de bromo (docente)</button><button class="btn sm" type="button" data-a="lug">5 gotas de lugol 1:10</button></div></div>
-          <div class="grupo"><p>Extraer</p><div class="botones"><button class="btn sm" type="button" data-a="ace">1 mL de aceite</button><button class="btn sm" type="button" data-a="cic">1 mL de ciclohexano</button><button class="btn ghost sm" type="button" data-a="tap"></button><button class="btn ghost sm" type="button" data-a="agi">Agitar 10 s</button><button class="btn ghost sm" type="button" data-a="rep">Dejar 1 min</button></div>
+          <div class="grupo"><p>Extraer</p><div class="botones"><button class="btn sm" type="button" data-a="vas">1 mL de vaselina líquida</button><button class="btn sm" type="button" data-a="cic">1 mL de ciclohexano</button><button class="btn ghost sm" type="button" data-a="ace">1 mL de aceite vegetal</button><button class="btn ghost sm" type="button" data-a="tap"></button><button class="btn ghost sm" type="button" data-a="agi">Agitar 10 s</button><button class="btn ghost sm" type="button" data-a="rep">Dejar 1 min</button></div>
             <label class="chk"><input type="checkbox" id="tb-cam" checked> Trabajar bajo campana</label></div>
           <div class="grupo"><p>Registrar</p><div class="dos"><label class="campo">Fase superior<select id="tb-col"><option value="">Color…</option><option>Incolora o amarillo muy pálido</option><option>Anaranjada</option><option>Violeta</option><option>Parda</option></select></label><label class="campo">Conclusión<select id="tb-con"><option value="">Elegir…</option><option value="si">Hubo reacción</option><option value="no">No hubo reacción</option></select></label></div>
             <div class="botones" style="margin-top:8px"><button class="btn sm" type="button" id="tb-reg">Registrar</button><button class="btn ghost sm" type="button" data-a="tio">Tiosulfato, 5 gotas</button></div></div>
@@ -1582,7 +1594,7 @@ table.reg.angosta{min-width:0}
       <div data-informe="Registro del laboratorio virtual" data-orden="20"><div class="gradilla" id="tb-gra"></div>
         <div class="bitacora"><table><thead><tr><th>Tubo</th><th>Agregado</th><th>Solvente</th><th>Fase superior</th><th>Conclusión</th><th>Revisión</th></tr></thead><tbody id="tb-bit"></tbody></table></div></div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="tb-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Balance de cantidades: el oxidante reacciona de inmediato y por completo, primero con el yoduro y después con el bromuro; el cloro que sobra lleva el yodo a yodato. Sin ácido suficiente la lavandina no libera halógeno. Gota de 0,05 mL; lavandina de 55 g de cloro activo por litro (38.10) y lugol del cuadro A.7. El bromo es el de QOB-003, unos 36 mM. El yodo y el bromo se reparten entre las fases con coeficientes aproximados de 80 y 25 a favor del solvente, y forman I₃⁻ y Br₃⁻ en el agua (constantes de unos 700 y 16 L mol<sup>−1</sup>). En aceite, el bromo se consume con un tiempo de mitad supuesto de 20 s; en ciclohexano no se consume. El álcali de la lavandina (0,1 M sin diluir), el tiosulfato (0,5 M) y la pérdida de cloro son supuestos. Salvo donde se indica, estos valores <b>no son del manual</b>. El yodo se dibuja violeta también en aceite, como dice 38.1, y los colores están atenuados: un tubo real con 5 gotas de lavandina y KI se ve mucho más oscuro.</p>`;
+      <p class="modelo"><b>Modelo.</b> Balance de cantidades: el oxidante reacciona de inmediato y por completo, primero con el yoduro y después con el bromuro; el cloro que sobra lleva el yodo a yodato. Sin ácido suficiente la lavandina no libera halógeno. Gota de 0,05 mL; lavandina de 55 g de cloro activo por litro (38.10) y lugol del cuadro A.7. El bromo es el de QOB-003, unos 36 mM. El yodo y el bromo se reparten entre las fases con coeficientes aproximados de 80 y 25 a favor del solvente, y forman I₃⁻ y Br₃⁻ en el agua (constantes de unos 700 y 16 L mol<sup>−1</sup>). En aceite vegetal, el bromo se consume con un tiempo de mitad supuesto de 20 s; en vaselina líquida y en ciclohexano no se consume, y a los dos se les asigna el mismo reparto. El álcali de la lavandina (0,1 M sin diluir), el tiosulfato (0,5 M) y la pérdida de cloro son supuestos. Salvo donde se indica, estos valores <b>Valores del modelo:</b>. El yodo se dibuja violeta también en aceite vegetal, y los colores están atenuados: un tubo real con 5 gotas de lavandina y KI se ve mucho más oscuro.</p>`;
 
     const dib = (t, w, h, x, y, tw, th, mm) => { const c = colores(t), capas = [{ c: c.agua, h: tw * .2 + t.vA * mm }]; if (t.vO) capas.push({ c: c.org, h: t.vO * mm }); return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Tubo: fase acuosa ${nomAg(t)}${t.vO ? '; fase superior ' + nomOrg(t).toLowerCase() : ''}"><g class="tb-cuerpo">${tubo(x, y, tw, th, capas, t.tapado)}</g>`; };
     function describir() {
@@ -1594,7 +1606,7 @@ table.reg.angosta{min-width:0}
       const mm = 46, yA = 330 - (74 * .2 + t.vA * mm) / 2, yO = 330 - 74 * .2 - (t.vA + t.vO / 2) * mm;
       let s = dib(t, 300, 360, 110, 40, 74, 290, mm);
       s += `<path d="M150 ${yA} H188" stroke="#16222A"/><text class="svg-tb" x="192" y="${yA + 4}">Fase acuosa</text>`;
-      if (t.vO) s += `<path d="M150 ${yO} H188" stroke="#16222A"/><text class="svg-tb" x="192" y="${yO + 4}">${t.solv === 'aceite' ? 'Aceite' : 'Ciclohexano'}</text>`;
+      if (t.vO) s += `<path d="M150 ${yO} H188" stroke="#16222A"/><text class="svg-tb" x="192" y="${yO + 4}">${{ aceite: 'Aceite vegetal', vaselina: 'Vaselina', ciclohexano: 'Ciclohexano' }[t.solv]}</text>`;
       s += `<text class="svg-t" x="110" y="352" text-anchor="middle">${t.lugol ? 'Lugol 1:10' : HALN[t.hal]}</text></svg>`;
       $('#tb-esc').innerHTML = s;
       $('#tb-msg').innerHTML = describir() + (aviso ? ' ' + aviso : '');
@@ -1602,9 +1614,8 @@ table.reg.angosta{min-width:0}
       const q = a => $(`[data-a="${a}"]`, raiz);
       q('tap').textContent = t.tapado ? 'Destapar' : 'Tapar';
       const lleno = t.vA + t.vO > 5;
-      ['lav', 'hcl', 'bro', 'lug', 'ace', 'cic', 'tio'].forEach(a => { q(a).disabled = t.tapado || lleno; });
-      if (t.solv === 'aceite') q('cic').disabled = true;
-      if (t.solv === 'ciclohexano') q('ace').disabled = true;
+      ['lav', 'hcl', 'bro', 'lug', 'ace', 'vas', 'cic', 'tio'].forEach(a => { q(a).disabled = t.tapado || lleno; });
+      if (t.solv) [['aceite', 'ace'], ['vaselina', 'vas'], ['ciclohexano', 'cic']].forEach(([s, a]) => { if (t.solv !== s) q(a).disabled = true; });
       ['agi', 'rep', 'tap'].forEach(a => { q(a).disabled = ocupado; });
     }
     const mal = x => `<b class="al">${x}</b>`;
@@ -1619,7 +1630,7 @@ table.reg.angosta{min-width:0}
       hcl() { t.H += 1000 * GOTA; vol(GOTA); t.gH++; aviso = `HCl: ${t.gH} ${t.gH > 1 ? 'gotas' : 'gota'}.`; },
       bro() { if (!campana) { aviso = mal('El docente no reparte bromo fuera de la campana.'); return; } t.a.br += BRO.Br2 * .5; t.X.br += BRO.Br * .5; vol(.5); t.ag.br = 1; aviso = 'El docente agregó 0,5 mL de la solución de bromo.'; },
       lug() { t.a.i += LUG.I2 * .25; t.X.i += LUG.KI * .25; vol(.25); t.ag.i = 1; aviso = 'Agregaste 5 gotas de lugol diluido.'; },
-      ace() { t.solv = 'aceite'; t.vO += 1; aviso = ''; }, cic() { t.solv = 'ciclohexano'; t.vO += 1; aviso = campana ? '' : mal('El ciclohexano es inflamable y volátil: va bajo campana.'); },
+      ace() { t.solv = 'aceite'; t.vO += 1; aviso = ''; }, vas() { t.solv = 'vaselina'; t.vO += 1; aviso = ''; }, cic() { t.solv = 'ciclohexano'; t.vO += 1; aviso = campana ? '' : mal('El ciclohexano es inflamable y volátil: va bajo campana.'); },
       tap() { t.tapado = !t.tapado; aviso = ''; },
       tio() { t.tio += 125; aviso = 'Agregaste tiosulfato' + (t.vO ? ': agitá para que llegue a la fase superior.' : '.'); t.tratado = true; }
     };
@@ -1646,7 +1657,7 @@ table.reg.angosta{min-width:0}
       if (col !== nomOrg(t)) nota.push(`El modelo da la fase superior ${nomOrg(t).toLowerCase()}.`);
       if (t.lugol || t.hal === 'agua') return [nota.length || con === 'si' ? 'no' : 'si', nota.concat(con === 'si' ? 'No hay otro haluro que oxidar: el color es el del halógeno agregado.' : 'Sirve de referencia de color.').join(' ')];
       if (ox[0] === 'cl' && t.hal !== 'cl' && !real) nota.push('Sin ácido suficiente la lavandina no oxidó al haluro: revisá las gotas de HCl.');
-      else if ((con === 'si') !== real) nota.push(real ? (t.comido > 5 ? 'Sí hubo reacción: el bromo se formó (lo viste en el agua antes de agitar) y el aceite lo consumió. Repetí con ciclohexano.' : t.IO3 > 0 && t.o.i < .15 ? 'Sí hubo reacción: el exceso de oxidante llevó el yodo a yodato, incoloro.' : 'Sí hubo reacción: ese halógeno no estaba en lo que agregaste.') : 'No hubo reacción: el color es el del halógeno que agregaste.');
+      else if ((con === 'si') !== real) nota.push(real ? (t.comido > 5 ? 'Sí hubo reacción: el bromo se formó (lo viste en el agua antes de agitar) y el aceite lo consumió. Repetí con vaselina líquida o ciclohexano.' : t.IO3 > 0 && t.o.i < .15 ? 'Sí hubo reacción: el exceso de oxidante llevó el yodo a yodato, incoloro.' : 'Sí hubo reacción: ese halógeno no estaba en lo que agregaste.') : 'No hubo reacción: el color es el del halógeno que agregaste.');
       else if (real && t.comido > 5) nota.push('Bien concluido. Ojo: el aceite ya consumió buena parte del bromo.');
       const ok = col === nomOrg(t) && (con === 'si') === real;
       return [ok ? 'si' : 'no', nota.join(' ') || 'Coincide con el modelo.'];
@@ -1671,7 +1682,7 @@ table.reg.angosta{min-width:0}
      ======================================================= */
   (function exceso() {
     $('#sim-exceso').innerHTML = `
-      <h3>2 · ¿Cuánta lavandina es demasiada? <span class="ref manual">38.7</span></h3>
+      <h3>2 · ¿Cuánta lavandina es demasiada? <span class="ref sec">38.7</span></h3>
       <p class="note">1 mL de KI 0,1 M con ácido suficiente. Agregá lavandina y seguí en qué se convierte el yodo.</p>
       <div class="dos"><div class="seg" id="ex-dil" role="group" aria-label="Dilución de la lavandina"><button type="button" data-d="10">Diluida 1:10</button><button type="button" data-d="1">Sin diluir</button></div>
       <label class="campo"><span>Gotas: <b id="ex-n"></b></span><input type="range" id="ex-g" min="0" max="90" step="1" value="5"></label></div>
@@ -1704,7 +1715,7 @@ table.reg.angosta{min-width:0}
   /* =======================================================
      Cuadro 38.1, cálculos y resultados
      ======================================================= */
-  const PARES = [['cl', 'br'], ['cl', 'i'], ['br', 'cl'], ['br', 'i'], ['i', 'cl'], ['i', 'br']];
+  const PARES = [['cl', 'cl'], ['cl', 'br'], ['cl', 'i'], ['br', 'cl'], ['br', 'i'], ['i', 'cl'], ['i', 'br']];
   const fijar = (el, v) => { el.value = v; LD.poner('campo:' + el.id, v); };
   $('#c-traer').addEventListener('click', () => {
     let n = 0;

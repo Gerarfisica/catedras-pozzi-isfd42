@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -467,7 +475,7 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -486,7 +494,7 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
   <div class="in">
     <p class="serie"><b>FQ-037</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 37 · En el manual: FQ-ELE-004</p>
+    <p class="cat">Tomo II · Capítulo 37 · Código del capítulo: FQ-ELE-004</p>
     <h1>Electrodeposición de cobre y leyes de Faraday</h1>
   </div>
   <div class="pie"><a class="btn" href="#fundamento">Comenzar</a><span>Tus respuestas y datos se guardan en este navegador.</span></div>
@@ -534,44 +542,43 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="37.3, 37.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Fuente de corriente continua regulable (o batería de 6 V con reóstato), amperímetro (o multímetro en escala de 1 A), dos láminas de cobre de unos 2 cm × 8 cm, vaso de precipitados de 250 mL, cables con pinzas cocodrilo, lija fina, balanza analítica, cronómetro, secador o estufa.</p>
-  <p><b>Reactivos.</b> Solución de sulfato de cobre(II) 0,5 M con 10 mL de H<sub>2</sub>SO<sub>4</sub> concentrado por litro, etanol (para secar) y agua destilada.</p>
+  <p><b>Materiales.</b> Fuente de corriente continua regulable (o batería de 6 V con reóstato), amperímetro de 1 A (con un multímetro que pasa de 200 mA a 10 A, trabajar con 0,15 A en la escala de 200 mA), dos láminas de cobre de unos 2 cm × 8 cm, vaso de precipitados de 250 mL, cables con pinzas cocodrilo, lija fina, balanza analítica, cronómetro, secador o estufa, guantes, anteojos de seguridad y un sostén para las láminas.</p>
+  <p><b>Reactivos.</b> Solución de sulfato de cobre(II) 0,5 M con 10 mL de H<sub>2</sub>SO<sub>4</sub> concentrado por litro (la prepara el docente antes de la clase, agregando el ácido sobre el agua, de a poco y agitando), etanol (para secar) y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El multímetro puede ser el punto débil de la práctica.</b> Muchos no tienen escala de 1 A: pasan de 200 mA a 10 A. En la de 10 A, 0,30 A se lee de a 0,01 A y con una exactitud de ±(1,2 % + 2 dígitos), según la <a href="https://static.rapidonline.com/pdf/90-6559.pdf" rel="noopener">hoja de datos de un modelo escolar</a>. Son ±0,024 A, un <b>8 %</b> de la corriente, y ese 8 % pasa entero a <i>F</i>. En la de 200 mA, 0,30 A la supera y puede quemar el fusible. Una salida es trabajar con 0,15 A en la escala de 200 mA: la incertidumbre baja a 1,3 % y en 20 min se depositan 0,059 g, que la balanza analítica pesa sin problema. Se puede comparar en <a href="#incertidumbre">37.7</a>.</p></div>
-  <div class="nota extra"><p>Faltan en la lista los guantes y anteojos que pide 37.5, y algo que sostenga las láminas: miden 8 cm y en el vaso el líquido llega a cerca de 6 cm. Las pinzas tienen que quedar fuera de la solución, porque también se disuelven o se recubren.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 37.10</span></h3>
+  <div class="nota extra"><p><b>Cuánto pesa el instrumento.</b> Muchos multímetros no tienen escala de 1 A. En la de 10 A, 0,30 A se lee de a 0,01 A y con una exactitud de ±(1,2 % + 2 dígitos). Se puede comparar en <a href="#incertidumbre">37.7</a>.</p></div>
+  <div class="nota extra"><p>Las láminas miden 8 cm y en el vaso el líquido llega a cerca de 6 cm. Las pinzas tienen que quedar fuera de la solución, porque también se disuelven o se recubren.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 37.10</span></h3>
   <div class="fds-grid">
-    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Metales en limaduras, cinta, granallas o láminas (Zn, Cu, Fe, Mg) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 para el magnesio y el cinc en polvo fino</dd><dt>Indicaciones de peligro</dt><dd>H228 (Mg); el resto no suele clasificarse en estas presentaciones (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Peligro ocular del sulfato de cobre.</b> La hoja trae H319. El comité de evaluación de riesgos de la <a href="https://poisoncentres.echa.europa.eu/documents/10162/0f1731a7-2002-75a6-6f1b-dbf19f902d9d" rel="noopener">ECHA</a> lo clasifica H318 (lesiones oculares graves), con GHS05. Conviene confirmarlo contra la ficha del frasco y no trabajar sin anteojos.</p></div>
-  <div class="nota extra obs"><p><b>Falta decir cómo se prepara la solución.</b> Lleva ácido sulfúrico concentrado, el reactivo más peligroso de la lista, y 37.5 solo habla del diluido. Se agrega siempre el ácido sobre el agua, de a poco y agitando, y conviene que lo haga el docente antes de la clase.</p></div>
+  
+  
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="37.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-37-1"><div class="fig371" id="fig371"></div>
     <figcaption><b>Figura 37.1:</b> Electrodeposición de cobre.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Tres diferencias entre la figura y el texto.</b> La figura llama <i>n</i> al número de electrones y la ecuación 37.1 lo llama <i>z</i>. La figura pesa solo el cátodo, pero el paso 1 y el cuadro 37.1 piden las dos láminas. Y su balanza muestra 0,001 g, no los 0,0001 g de una analítica: con 0,119 g depositados, eso es cerca de 1 % en lugar de 0,1 %.</p></div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Lijar las láminas, enjuagarlas con agua y con etanol, secarlas y pesarlas en la balanza analítica. Marcar cuál será el cátodo.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar 200 mL de la solución en el vaso e introducir las láminas enfrentadas, a unos 3 cm, sin que se toquen. Armar el circuito en serie: fuente, amperímetro y celda. El cátodo va al polo negativo.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Encender la fuente, ajustar la corriente a unos 0,30 A y poner en marcha el cronómetro. Mantener la corriente constante durante 20 min, corrigiéndola si hace falta y registrando su valor cada 2 minutos.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Apagar la fuente, retirar las láminas con cuidado (el depósito puede desprenderse), enjuagarlas con agua y con etanol, secarlas y pesarlas.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Lijar las láminas, enjuagarlas con agua y con etanol, dejar evaporar el etanol al aire, secarlas con aire tibio y pesarlas en la balanza analítica. Marcar cuál será el cátodo.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar 200 mL de la solución en el vaso e introducir las láminas enfrentadas, a unos 3 cm, sin que se toquen, con unos 5 cm sumergidos y las pinzas fuera de la solución. Armar el circuito en serie: fuente, amperímetro y celda. El cátodo va al polo negativo.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Encender la fuente, ajustar la corriente a unos 0,30 A (0,15 A en la escala de 200 mA) y poner en marcha el cronómetro. Mantener la corriente constante durante 20 min, corrigiéndola si hace falta y registrando su valor cada 2 minutos.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Apagar la fuente, retirar las láminas con cuidado (el depósito puede desprenderse), enjuagarlas con agua y con etanol, dejar evaporar el etanol al aire, secarlas con aire tibio y pesarlas.</div></li>
   </ol>
   <p class="no-print" style="margin-top:12px"><a class="btn ghost" href="#sim-celda">Hacerlo en la celda virtual</a></p>
-  <div class="nota extra obs"><p><b>Falta decir cuánto se sumergen las láminas.</b> Que el depósito quede firme depende de la corriente por unidad de área, no solo de la corriente. Con 5 cm sumergidos, 0,30 A son 30 mA/cm² si se cuenta solo la cara enfrentada (10 cm²). Para una solución 0,5 M sin agitar, el máximo que el Cu<sup>2+</sup> puede sostener ronda los 40 mA/cm² (estimado con la correlación de <a href="https://scispace.com/pdf/correlation-of-limiting-currents-under-free-convection-4vbvj3yc73.pdf" rel="noopener">Wilke, Eisenberg y Tobias</a>). Si se sumergen solo 2 cm, 0,30 A ya lo superan en esa cara y el cobre sale esponjoso. Conviene agregar “sumergir unos 5 cm”.</p></div>
+  <div class="nota extra"><p><b>Por qué importa la profundidad.</b> El depósito depende de la corriente por unidad de área, no solo de la corriente. Se puede probar con 2 cm en la <a href="#sim-celda">celda virtual</a>.</p></div>
   <div class="nota extra"><p>Al terminar, no dejes las láminas en la solución con la fuente apagada: con ácido y aire disuelto, el cobre se vuelve a disolver lentamente.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="37.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>La solución contiene ácido sulfúrico diluido y sulfato de cobre, nocivo y muy tóxico para la vida acuática: usar guantes y anteojos de seguridad. No tocar los electrodos con la fuente encendida. El etanol es inflamable: secar lejos de llamas. Residuos: la solución de cobre se guarda para reutilizarla; nunca se descarta por la pileta (anexo A.3).</p>
-  <div class="nota extra obs"><p><b>El secador y la estufa también cuentan.</b> La lista los propone para secar láminas mojadas con etanol, y los dos tienen partes calientes que pueden encender el vapor. Primero hay que dejar evaporar el etanol al aire, en un lugar ventilado, y recién después usar aire tibio. Además, el calor fuerte oxida el cobre y suma masa.</p></div>
-  <div class="nota extra"><p>El agua del primer enjuague también lleva cobre: va al recipiente de metales pesados (cuadro A.4), no a la pileta.</p></div>
+  <p>La solución contiene ácido sulfúrico diluido y sulfato de cobre, nocivo y muy tóxico para la vida acuática: usar guantes y anteojos de seguridad. No tocar los electrodos con la fuente encendida. El etanol es inflamable: secar lejos de llamas y dejarlo evaporar al aire, en un lugar ventilado, antes de usar el secador o la estufa. Residuos: la solución de cobre se guarda para reutilizarla; nunca se descarta por la pileta (anexo A.3). El agua del primer enjuague va al recipiente de metales pesados.</p>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -586,9 +593,9 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
   <div data-informe="Cuadro 37.1: Variación de masa de los electrodos" data-orden="1">
     <div class="tabla-wrap"><table class="reg angosta" id="c371"><thead><tr><th></th><th>Cátodo</th><th>Ánodo</th></tr></thead><tbody id="c371-b"></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 37.1:</b> Variación de masa de los electrodos. Corriente media: <input class="enlinea" id="d-I" data-guardar inputmode="decimal" aria-label="Corriente media (A)"> A; tiempo: <input class="enlinea" id="d-t" data-guardar inputmode="decimal" aria-label="Tiempo (s)"> s.</p></div>
-  <div class="nota extra obs"><p><b>El cuadro no tiene lugar para las lecturas de corriente.</b> El paso 3 pide anotarla cada 2 minutos y el cuadro 37.1 solo tiene la corriente media. La tabla que sigue es complementaria.</p></div>
-  <div class="bloque-extra"><span class="tag">Complementario</span>
-    <h3 style="margin-top:4px">Corriente cada 2 minutos</h3>
+  
+  <div>
+    <h3 style="margin-top:16px">Corriente cada 2 minutos</h3>
     <div data-informe="Corriente cada 2 minutos (paso 3)" data-orden="2"><div class="tabla-wrap"><table class="reg cI" id="tI"><thead><tr id="tI-h"></tr></thead><tbody><tr id="tI-b"></tr></tbody></table></div></div>
   </div>
   <div class="botones no-print"><button class="btn ghost" type="button" id="d-traer">Traer de la celda virtual</button><button class="btn ghost" type="button" id="d-ver">Comprobar cuentas</button><button class="btn ghost" type="button" id="d-csv">Descargar CSV</button></div>
@@ -599,8 +606,8 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="37.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula tres"><span class="up"><i>Q</i> = <span class="media">I</span> <i>t</i></span><span class="up grupo-f"><i>F</i> = <span class="frac"><span><i>Q M</i></span><span><i>z</i> ∆<i>m</i></span></span></span><span class="up grupo-f"><span><i>N</i><sub>A</sub></span> = <span class="frac"><span><i>F</i></span><span><i>e</i></span></span></span></div>
-  <p><b>Ejemplo.</b> Con 0,300 A durante 1200 s, <i>Q</i> = 360 C y la masa teórica es 360 × 63,55/(2 × 96485) = 0,1186 g. Si el cátodo ganó 0,1162 g: <i>F</i> = 360 × 63,55/(2 × 0,1162) = 98 400 C mol<sup>−1</sup> (error del 2 %) y <i>N</i><sub>A</sub> = 98400/1,602 × 10<sup>−19</sup> = 6,14 × 10<sup>23</sup> mol<sup>−1</sup>.</p>
-  <div class="nota extra"><p>En la última cuenta se divide por todo el valor de <i>e</i>: 98400/(1,602 × 10<sup>−19</sup>). En la calculadora hacen falta los paréntesis.</p></div>
+  <p>Calcular <i>F</i> con los dos electrodos e informar cada valor.</p>
+  <p><b>Ejemplo.</b> Con 0,300 A durante 1200 s, <i>Q</i> = 360 C y la masa teórica es 360 × 63,55/(2 × 96485) = 0,1186 g. Si el cátodo ganó 0,1162 g: <i>F</i> = 360 × 63,55/(2 × 0,1162) = 98 400 C mol<sup>−1</sup> (error del 2 %, menor que la incertidumbre de un amperímetro de 1 A clase 1,5, que es del 5 %: no se distingue de 96 485) y <i>N</i><sub>A</sub> = 98400/(1,602 × 10<sup>−19</sup>) = 6,14 × 10<sup>23</sup> mol<sup>−1</sup>.</p>
   <div class="bloque-extra" id="tus-cuentas"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus cuentas</h3>
     <p class="note">Usá los datos del cuadro 37.1. <i>M</i> = 63,55 g mol<sup>−1</sup>, <i>z</i> = 2, <i>e</i> = 1,602 × 10<sup>−19</sup> C.</p>
@@ -608,7 +615,7 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
     <div class="botones no-print"><button class="btn ghost" type="button" id="k-ver">Comprobar</button></div>
     <p class="note" id="k-fb" aria-live="polite" style="margin-top:10px"></p>
   </div>
-  <div class="nota extra obs"><p><b>¿Con cuál electrodo se calcula <i>F</i>?</b> La fórmula dice ∆<i>m</i> y no lo aclara; el ejemplo usa el cátodo. No hay acuerdo general: la guía de la <a href="https://edu.rsc.org/experiments/quantitative-electrolysis-of-aqueous-copperii-sulfate/1883.article" rel="noopener">Royal Society of Chemistry</a> desconfía del cátodo porque el depósito esponjoso se desprende, y la de la <a href="https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_4A_Lab%3A_General_Chemistry_for_Majors_I/Chem_4A%3A_Laboratory_Manual/05_2%3A_Charge_and_Mass_of_an_Electron_(Experiment)" rel="noopener">Universidad de California en Davis</a> desconfía del ánodo por reacciones que lo complican. Conviene calcular con los dos e informar cuál se usó.</p></div>
+  <div class="nota extra"><p><b>Por qué con los dos.</b> La <a href="https://edu.rsc.org/experiments/quantitative-electrolysis-of-aqueous-copperii-sulfate/1883.article">guía de la Royal Society of Chemistry</a> desconfía del cátodo porque el depósito esponjoso se desprende, y la <a href="https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_4A_Lab%3A_General_Chemistry_for_Majors_I/Chem_4A%3A_Laboratory_Manual/05_2%3A_Charge_and_Mass_of_an_Electron_(Experiment)">guía de la Universidad de California en Davis</a> desconfía del ánodo por reacciones que lo complican.</p></div>
   <p>Fuentes de error: corriente variable, depósito esponjoso que se desprende al enjuagar, oxidación del cobre al secar, láminas húmedas al pesar y corrientes secundarias (por ejemplo, reducción de H<sup>+</sup> si la corriente es muy alta).</p>
   <div class="bloque-extra" id="incertidumbre"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Qué medición limita el resultado?</h3>
@@ -616,15 +623,15 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
       <label class="campo"><span>Corriente (A)</span><input id="u-I" inputmode="decimal" value="0,300"></label>
       <label class="campo"><span>Tiempo (s)</span><input id="u-t" inputmode="decimal" value="1200"></label>
       <label class="campo"><span>∆<i>m</i> (g)</span><input id="u-m" inputmode="decimal" value="0,1162"></label>
-      <label class="campo"><span>Instrumento</span><select id="u-a"><option value="mm10">Multímetro, escala de 10 A</option><option value="amp">Amperímetro de 1 A, clase 1,5</option><option value="mm200">Multímetro, escala de 200 mA</option></select></label>
+      <label class="campo"><span>Instrumento</span><select id="u-a"><option value="amp">Amperímetro de 1 A, clase 1,5</option><option value="mm10">Multímetro, escala de 10 A</option><option value="mm200">Multímetro, escala de 200 mA</option></select></label>
       <label class="campo"><span>Balanza</span><select id="u-b"><option value="0.0001">Analítica, 0,0001 g</option><option value="0.001">0,001 g</option><option value="0.01">Granataria, 0,01 g</option></select></label>
       <label class="campo"><span>Propagación (A.5.6)</span><select id="u-p"><option value="c">En cuadratura</option><option value="s">Suma (secundario)</option></select></label>
     </div>
     <div class="botones no-print" style="margin:12px 0"><button class="btn ghost sm" type="button" id="u-mis">Usar mis datos del cátodo</button></div>
     <div data-informe="Incertidumbre de F (37.7)" data-orden="5"><figure class="grafico" id="u-fig" style="margin:0"></figure><p class="explain" id="u-fb" aria-live="polite" style="margin-top:12px"></p></div>
-    <p class="note" style="margin-top:10px">Se propaga con las reglas de A.5.6 y ±1 s de cronómetro. Exactitudes: multímetro, de la hoja de datos citada en 37.3; amperímetro, clase 1,5 (1,5 % del fondo de escala), un valor supuesto. No son del manual. La clase de tu instrumento está escrita en el cuadrante.</p>
+    <p class="note" style="margin-top:10px">Se propaga con las reglas de A.5.6 y ±1 s de cronómetro. Exactitudes: multímetro, de la hoja de datos citada en 37.3; amperímetro, clase 1,5 (1,5 % del fondo de escala), un valor supuesto. La clase de tu instrumento está escrita en el cuadrante.</p>
   </div>
-  <div class="nota extra obs"><p><b>El 2 % del ejemplo puede no significar nada.</b> Con un multímetro en la escala de 10 A, la incertidumbre de <i>F</i> es de 8 %, así que 98 400 y 96 485 no se distinguen. El ejemplo escribe la corriente como 0,300 A, con tres decimales, pero el instrumento de la figura 37.1 muestra dos.</p></div>
+  
   <div class="pregunta" data-informe="Análisis de las fuentes de error (37.7)" data-orden="7"><label for="disc-errores">De las fuentes de error de la lista, ¿cuáles hacen que <i>F</i> salga más grande y cuáles más chica? ¿Cuál explica mejor tu resultado?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
 </section>
 
@@ -669,7 +676,7 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 37, pp. 147–150, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -677,7 +684,7 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -767,7 +774,7 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1210,8 +1217,8 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
 /* =========================================================
    FQ-037 · Electrodeposición de cobre y leyes de Faraday
    (Tomo II, capítulo 37) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1260,12 +1267,13 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
   /* Galería (37.3) */
   const gota = c => `<path d="M34 40 H66 V52 Q82 60 82 76 V126 Q82 132 76 132 H24 Q18 132 18 126 V76 Q18 60 34 52 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/><path d="M20 82 H80 V125 Q80 130 75 130 H25 Q20 130 20 125 Z" fill="${c}"/><rect x="31" y="24" width="38" height="17" rx="3" fill="#3F8C7A" stroke="#235E50" stroke-width="1.6"/>`;
   $('#galeria-materiales').innerHTML = [
-    ['Fuente regulable de corriente continua', VB(fuente(4, 10, '2,0 V', 20), '0 0 180 145')], ['Amperímetro', VB(amperimetro(10, 28, '0,30 A'), '0 0 140 130')],
+    ['Fuente regulable de corriente continua', VB(fuente(4, 10, '2,0 V', 20), '0 0 180 145')], ['Amperímetro de 1 A', VB(amperimetro(10, 28, '0,30 A'), '0 0 140 130')],
     ['Dos láminas de cobre de 2 cm × 8 cm', VB(lamina(32, 72, -6) + lamina(68, 72, 6))], ['Vaso de precipitados de 250 mL', LD.svg.pieza('vaso')],
     ['Cables con pinzas cocodrilo', VB(cable('M24 82 Q20 24 50 24 Q80 24 76 82', ROJO) + pinza(24, 104, ROJO) + pinza(76, 104, ROJO))], ['Lija fina', VB('<path d="M10 96 L58 40 L94 74 L46 128 Z" fill="#C0475A" stroke="#7E2434" stroke-width="2"/><g fill="#7E2434"><circle cx="40" cy="92" r="1.6"/><circle cx="56" cy="70" r="1.6"/><circle cx="64" cy="88" r="1.6"/><circle cx="50" cy="106" r="1.6"/><circle cx="74" cy="72" r="1.6"/><circle cx="30" cy="96" r="1.6"/></g>')],
     ['Balanza analítica', LD.svg.pieza('balanzaDigital')], ['Cronómetro', VB(crono(50, 82, .85, '20:00'))], ['Estufa de secado', LD.svg.pieza('estufa')],
     ['Sulfato de cobre(II) 0,5 M con ácido', VB(gota('#4FB3E3'))], ['Etanol', VB(gota('#E8F4F8') + '<path d="M50 90 l14 24 h-28 Z" fill="#fff" stroke="#D0021B" stroke-width="2.4"/>')], ['Agua destilada', LD.svg.pieza('piseta')]
   ].map(a => `<div>${a[1]}${a[0]}</div>`).join('');
+  $('#galeria-materiales').insertAdjacentHTML('beforeend', `<div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><g fill="#8DB6EA" stroke="#2F64A3" stroke-width="2.4" stroke-linejoin="round"><path d="M30 128 V84 L20 62 Q18 55 24 54 Q29 54 32 61 L36 70 V30 Q36 24 41 24 Q46 24 46 30 V22 Q46 16 51 16 Q56 16 56 22 V28 Q57 23 62 24 Q66 25 66 31 V40 Q67 36 71 37 Q75 38 75 44 V88 Q75 96 70 102 V128 Z"/><path d="M46 30 V60 M56 28 V60 M66 40 V64" fill="none"/><path d="M28 116 H72 V130 H28 Z" fill="#6F9BD6"/></g></svg>Guantes</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M10 58 H90 V68 Q88 92 70 92 Q55 92 53 75 H47 Q45 92 30 92 Q12 92 10 68 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/></svg>Anteojos de seguridad</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M14 128 H76 V120 H14 Z" fill="#8FA0A8" stroke="#4A5A63" stroke-width="2"/><path d="M26 120 V10" stroke="#4A5A63" stroke-width="5"/><path d="M22 46 H62 M22 84 H62" stroke="#8FA0A8" stroke-width="5"/><path d="M62 36 q14 10 0 20 M62 74 q14 10 0 20" fill="none" stroke="#4A5A63" stroke-width="4"/></svg>Sostén para las láminas</div>`);
 
   const GHS = {
     GHS02: ['Llama', '<path d="M20 30 C13 30 12 23 16 19 C16 22 18 23 19 22 C17 17 20 12 23 10 C22 15 27 17 27 23 C27 27 24 30 20 30 Z" fill="#16222A"/><rect x="12" y="30" width="16" height="2" fill="#16222A"/>'],
@@ -1293,17 +1301,17 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
     s += caja(16, 270, 146, 58, 'Ánodo:|pierde cobre|(se disuelve).', 'f-c') + fl(162, 306, 262, 330) + caja(16, 344, 146, 92, 'Sulfato de cobre|(CuSO₄, <tspan font-style="italic">aq</tspan>)|acidificado|(H₂SO₄, diluido)', 'f-c') + fl(162, 392, 244, 420) + caja(428, 290, 138, 58, 'Cátodo:|gana cobre|(se deposita).', 'f-c') + fl(428, 324, 376, 344);
     s += `<path d="M286 352 H354" stroke="${LINEA}" stroke-width="1.6"/><path d="M284 352 l8 -4 v8 Z M356 352 l-8 -4 v8 Z" fill="${LINEA}"/><rect x="298" y="324" width="44" height="22" rx="5" fill="#FBF3DC" stroke="#B7A877"/>` + T(320, 340, '3 cm');
     /* fórmula */
-    s += `<rect x="594" y="14" width="232" height="82" rx="8" fill="#BFE6F5" stroke="${LINEA}" stroke-width="1.4"/><text class="f-m" x="628" y="64">m =</text><text class="f-m" x="752" y="46" text-anchor="middle">M · I · t</text><path d="M694 56 H810" stroke="${LINEA}" stroke-width="2"/><text class="f-m" x="752" y="84" text-anchor="middle">n · F</text>`;
-    s += [['m', 'masa depositada (g)'], ['M', 'masa molar del metal (g·mol⁻¹)'], ['I', 'corriente (A)'], ['t', 'tiempo (s)'], ['n', 'número de electrones (Cu²⁺: <tspan font-style="italic">n</tspan> = 2)'], ['F', 'constante de Faraday'], ['', '(96 485 C·mol⁻¹)']].map((a, i) => `<text class="f-c" x="596" y="${115 + i * 17.5}" style="font-size:12.4px"><tspan font-style="italic" font-weight="600">${a[0]}</tspan></text><text class="f-c" x="612" y="${115 + i * 17.5}" style="font-size:12.4px">${a[0] ? ': ' : '&#160;&#160;'}${a[1]}</text>`).join('');
+    s += `<rect x="594" y="14" width="232" height="82" rx="8" fill="#BFE6F5" stroke="${LINEA}" stroke-width="1.4"/><text class="f-m" x="628" y="64">m =</text><text class="f-m" x="752" y="46" text-anchor="middle">M · I · t</text><path d="M694 56 H810" stroke="${LINEA}" stroke-width="2"/><text class="f-m" x="752" y="84" text-anchor="middle">z · F</text>`;
+    s += [['m', 'masa depositada (g)'], ['M', 'masa molar del metal (g·mol⁻¹)'], ['I', 'corriente (A)'], ['t', 'tiempo (s)'], ['z', 'número de electrones (Cu²⁺: <tspan font-style="italic">z</tspan> = 2)'], ['F', 'constante de Faraday'], ['', '(96 485 C·mol⁻¹)']].map((a, i) => `<text class="f-c" x="596" y="${115 + i * 17.5}" style="font-size:12.4px"><tspan font-style="italic" font-weight="600">${a[0]}</tspan></text><text class="f-c" x="612" y="${115 + i * 17.5}" style="font-size:12.4px">${a[0] ? ': ' : '&#160;&#160;'}${a[1]}</text>`).join('');
     /* balanzas */
     const lb = c => `<g transform="translate(58 -26) rotate(14)"><rect x="-13" y="-42" width="26" height="76" fill="${c}" stroke="${CUB}" stroke-width="1.8"/></g>`;
-    s += balanzaMini(590, 340, '10,000 g', lb(CU)) + balanzaMini(714, 340, '10,119 g', lb(DEP)) + '<path d="M698 300 h12 v-8 l14 14 l-14 14 v-8 h-12 Z" fill="#2F64D3"/>' + T(648, 432, 'Cátodo|(antes)') + T(772, 432, 'Cátodo|(después)');
+    s += balanzaMini(590, 340, '10,0000 g', lb(CU)) + balanzaMini(714, 340, '10,1186 g', lb(DEP)) + '<path d="M698 300 h12 v-8 l14 14 l-14 14 v-8 h-12 Z" fill="#2F64D3"/>' + T(648, 432, 'Cátodo|(antes)') + T(772, 432, 'Cátodo|(después)') + T(710, 266, 'Pesar también el ánodo');
     /* avisos */
     s += marco(4, 484, 270, 160, '#D0021B') + marco(282, 484, 206, 160, '#D0021B') + marco(496, 484, 340, 160, '#D0021B') + av(42, 498) + av(320, 498) + av(534, 498);
-    s += '<text class="f-t" x="80" y="512">Lijar y pesar<tspan x="80" dy="18">el cátodo seco.</tspan></text><text class="f-t" x="358" y="512">Mantener<tspan x="358" dy="18">la corriente</tspan><tspan x="358" dy="18">constante.</tspan></text><text class="f-t" x="572" y="512">Enjuagar y secar<tspan x="572" dy="18">con suavidad:</tspan><tspan x="572" dy="18">el depósito</tspan><tspan x="572" dy="18">se desprende.</tspan></text>';
-    s += `<g transform="translate(40 598) scale(.62)">${lamina(0, 0, 12)}</g><path d="M52 612 L92 578 L124 600 L84 634 Z" fill="#C0475A" stroke="#7E2434" stroke-width="1.8"/>` + balanzaMini(142, 566, '10,000 g', `<path d="M24 4 L30 -12 H92 L98 4 Z" fill="${CU}" stroke="${CUB}" stroke-width="1.6"/>`) + amperimetro(325, 562, '0,30 A');
+    s += '<text class="f-t" x="80" y="512">Lijar y pesar las<tspan x="80" dy="18">dos láminas secas.</tspan></text><text class="f-t" x="358" y="512">Mantener<tspan x="358" dy="18">la corriente</tspan><tspan x="358" dy="18">constante.</tspan></text><text class="f-t" x="572" y="512">Enjuagar y secar<tspan x="572" dy="18">con suavidad:</tspan><tspan x="572" dy="18">el depósito</tspan><tspan x="572" dy="18">se desprende.</tspan></text>';
+    s += `<g transform="translate(40 598) scale(.62)">${lamina(0, 0, 12)}</g><path d="M52 612 L92 578 L124 600 L84 634 Z" fill="#C0475A" stroke="#7E2434" stroke-width="1.8"/>` + balanzaMini(142, 566, '10,0000 g', `<path d="M24 4 L30 -12 H92 L98 4 Z" fill="${CU}" stroke="${CUB}" stroke-width="1.6"/>`) + amperimetro(325, 562, '0,30 A');
     s += `<g transform="translate(704 594) scale(.7)">${lamina(0, 0, 14)}</g><path d="M722 634 L728 602 Q744 610 768 598 L762 634 Q742 626 722 634 Z" fill="#fff" stroke="#8A979E" stroke-width="1.6"/><g transform="translate(778 566)"><path d="M12 -4 V-22 Q12 -44 -12 -40 L-56 -14" fill="none" stroke="${LINEA}" stroke-width="7" stroke-linecap="round"/><path d="M12 -4 V-22 Q12 -44 -12 -40 L-56 -14" fill="none" stroke="#CFE9F4" stroke-width="4" stroke-linecap="round"/><rect x="2" y="-10" width="20" height="10" fill="#5FB4D8" stroke="${LINEA}" stroke-width="1.6"/><path d="M4 0 H20 Q36 6 36 20 V60 Q36 68 28 68 H-4 Q-12 68 -12 60 V20 Q-12 6 4 0 Z" fill="#EAF6FB" stroke="${LINEA}" stroke-width="1.8"/></g><g fill="#5FB4E6"><path d="M716 560 q-5 8 0 11 q5 -3 0 -11 M702 554 q-5 8 0 11 q5 -3 0 -11 M724 546 q-5 8 0 11 q5 -3 0 -11"/></g>`;
-    $('#fig371').innerHTML = `<svg viewBox="0 0 840 648" role="img" aria-label="Fuente regulable en 2,0 V, amperímetro en serie que marca 0,30 A, cronómetro en 20:00 y vaso con dos láminas de cobre a 3 cm: el ánodo pierde cobre y el cátodo gana. Fórmula m = M I t sobre n F. El cátodo pesa 10,000 g antes y 10,119 g después. Avisos: lijar y pesar el cátodo seco; mantener la corriente constante; enjuagar y secar con suavidad">${s}</svg>`;
+    $('#fig371').innerHTML = `<svg viewBox="0 0 840 648" role="img" aria-label="Fuente regulable en 2,0 V, amperímetro en serie que marca 0,30 A, cronómetro en 20:00 y vaso con dos láminas de cobre a 3 cm: el ánodo pierde cobre y el cátodo gana. Fórmula m = M I t sobre z F. El cátodo pesa 10,0000 g antes y 10,1186 g después; también se pesa el ánodo. Avisos: lijar y pesar las dos láminas secas; mantener la corriente constante; enjuagar y secar con suavidad">${s}</svg>`;
   })();
 
   /* ---------- Lienzos: tamaño y densidad ---------- */
@@ -1399,7 +1407,7 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
 
   /* =======================================================
      Celda virtual
-     Del manual: masas de unos 10 g, 0,30 A con 2,0 V (figura 37.1), 3 cm.
+     Datos de la práctica: masas de unos 10 g, 0,30 A con 2,0 V (figura 37.1), 3 cm.
      Lo demás son supuestos declarados al pie del simulador.
      ======================================================= */
   const JLIM = h => 0.040 * Math.pow(5 / h, 0.25);              // A/cm2, correlación de convección natural
@@ -1420,7 +1428,7 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
         <div class="botones"><button class="btn sm" type="button" data-a="pesar">Pesar las dos láminas</button></div></div>
       <div class="grupo" data-g="armar"><p class="g-t">2 · Armar el circuito</p>
         <label class="campo">Lámina marcada como cátodo<select id="ce-pol"><option value="ok">Al polo negativo</option><option value="inv">Al polo positivo</option></select></label>
-        <label class="campo">Instrumento en serie<select id="ce-amp">${Object.keys(AMP).map(k => `<option value="${k}">${AMP[k].t}</option>`).join('')}</select></label>
+        <label class="campo">Instrumento en serie<select id="ce-amp">${['amp', ...Object.keys(AMP).filter(k => k !== 'amp')].map(k => `<option value="${k}">${AMP[k].t}</option>`).join('')}</select></label>
         <label class="campo"><span id="ce-ld"></span><input type="range" id="ce-d" min="1" max="5" step="0.5" value="3" aria-label="Distancia entre láminas (cm)"></label>
         <label class="campo"><span id="ce-lh"></span><input type="range" id="ce-h" min="1.5" max="5.5" step="0.5" value="5" aria-label="Profundidad sumergida (cm)"></label></div>
       <div class="grupo" data-g="corre"><p class="g-t">3 · Electrólisis</p>
@@ -1436,7 +1444,7 @@ table.reg td .conun{display:flex;align-items:center;gap:6px;white-space:nowrap}
     <figure class="grafico ancho" id="ce-graf" style="margin:14px 0 0"></figure>
     <h4>Registro de ensayos</h4><div data-informe="Registro de la celda virtual" data-orden="10"><div class="bitacora" id="ce-bit"></div></div>
     <div class="botones" style="margin-top:8px"><button class="btn warn sm" type="button" id="ce-borrar">Vaciar registro</button><a class="btn ghost sm" href="#datos">Pasar los datos al cuadro 37.1</a></div>
-    <p class="modelo"><b>Modelo.</b> La masa sale de la ecuación 37.1 con la corriente real, integrada en el tiempo. El instrumento agrega un error fijo durante todo el ensayo, dentro de su exactitud (la misma tabla de 37.7). La resistencia de la celda está ajustada para dar 0,30 A con 2,0 V, como en la <b>figura 37.1</b>, y baja un poco durante el ensayo. <b>No son del manual:</b> la corriente límite (40 mA/cm² con 5 cm sumergidos, calculada con la correlación citada en 37.4); el área efectiva (la cara enfrentada y la mitad de la otra); y, estimados sin una fuente, cuánto depósito se desprende, el 1 % de más que pierde el ánodo, la masa del agua y la del óxido. Sirven para ver en qué sentido actúa cada error, no como valores de referencia.</p>`;
+    <p class="modelo"><b>Modelo.</b> La masa sale de la ecuación 37.1 con la corriente real, integrada en el tiempo. El instrumento agrega un error fijo durante todo el ensayo, dentro de su exactitud (la misma tabla de 37.7). La resistencia de la celda está ajustada para dar 0,30 A con 2,0 V, como en la <b>figura 37.1</b>, y baja un poco durante el ensayo. <b>Valores del modelo:</b> la corriente límite (40 mA/cm² con 5 cm sumergidos, calculada con la correlación citada en 37.4); el área efectiva (la cara enfrentada y la mitad de la otra); y, estimados sin una fuente, cuánto depósito se desprende, el 1 % de más que pierde el ánodo, la masa del agua y la del óxido. Sirven para ver en qué sentido actúa cada error, no como valores de referencia.</p>`;
   let S;
   const val1 = id => $('#ce-' + id).value;
   const decir = (t, mal) => { $('#ce-fb').innerHTML = t; $('#ce-fb').classList.toggle('mal', !!mal); };

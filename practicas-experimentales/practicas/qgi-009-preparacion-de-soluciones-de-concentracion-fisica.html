@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -462,7 +472,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -507,10 +517,10 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       <figure class="panel" id="fig-pct" style="margin:0"></figure>
       <div class="pila">
         <div class="seg" id="pct-pre" role="group" aria-label="Solución de ejemplo"></div>
-        <label class="campo">% m/m <input type="range" id="pct-w" min="0.5" max="99" step="0.1" value="1.5"></label>
+        <label class="campo">% m/m <input type="range" id="pct-w" min="0.5" max="100" step="0.1" value="1.5"></label>
         <label class="campo"><span>Densidad (g mL<sup>−1</sup>)</span> <input type="range" id="pct-r" min="0.8" max="1.9" step="0.001" value="1.009"></label>
         <div class="readouts" id="pct-ro"></div>
-        <p class="note">% m/v = % m/m × <i>ρ</i>. En una solución acuosa diluida los dos números casi coinciden; en un reactivo concentrado, no. El % m/v puede pasar de 100: 100 mL de un líquido denso pesan más de 100 g. Los controles son libres: no toda combinación de % y densidad existe. Las densidades de los ejemplos con NaCl saturado y etanol son aproximadas, a 20 °C, y no son datos del manual.</p>
+        <p class="note">% m/v = % m/m × <i>ρ</i>. En una solución acuosa diluida los dos números casi coinciden; en un reactivo concentrado, no. El % m/v puede pasar de 100: 100 mL de un líquido denso pesan más de 100 g. Los controles son libres: no toda combinación de % y densidad existe. Las densidades de los ejemplos con NaCl saturado y etanol son aproximadas, a 20 °C, y son valores del modelo.</p>
       </div>
     </div>
   </div>
@@ -520,13 +530,9 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     <div class="def liquid"><span class="lbl">Por dilución</span><p>se toma un volumen medido de una solución más concentrada (o del reactivo concentrado) y se lleva a un volumen mayor con solvente. La masa de soluto se conserva:</p></div>
   </div>
   <div class="formula" aria-label="masa de soluto igual a c1 V1 igual a c2 V2. Ecuación 20.1"><span><i>m</i><sub>soluto</sub></span><span class="up">=</span><span><i>c</i><sub>1</sub> <i>V</i><sub>1</sub></span><span class="up">=</span><span><i>c</i><sub>2</sub> <i>V</i><sub>2</sub></span><span class="up eq-n">(20.1)</span></div>
+  <p>Las dos concentraciones van en masa sobre volumen. El producto da gramos con <i>c</i> en g mL<sup>−1</sup>; con % m/v hay que dividir por 100. Si la etiqueta está en % m/m, primero se multiplica por <i>ρ</i>.</p>
   <p>El matraz aforado es un instrumento de contención calibrado para contener exactamente su volumen nominal cuando la parte inferior del menisco toca la marca de aforo, a la temperatura indicada en el vidrio.</p>
-  <div class="nota extra obs">
-    <p><b>La ecuación 20.1 con porcentajes.</b> La igualdad <i>c</i><sub>1</sub><i>V</i><sub>1</sub> = <i>c</i><sub>2</sub><i>V</i><sub>2</sub> vale para cualquier unidad de masa por volumen, pero el producto da gramos solo si <i>c</i> está en g mL<sup>−1</sup>; con % m/v hay que dividir por 100. Además, las dos concentraciones tienen que ser masa/<i>volumen</i>, y la etiqueta del ácido acético está en % <i>m/m</i>. Primero se convierte: 99 × 1,051 = 104,0 % m/v, y entonces <i>V</i><sub>1</sub> = 4,5 × 100/104,0 = 4,32 mL. Usar 99 directamente da 4,55 mL, un 5 % de más. Conviene que el texto lo advierta.</p>
-  </div>
-  <div class="nota extra">
-    <p><b>% v/v.</b> El capítulo lo define pero no prepara ninguna solución en esa unidad. Al prepararla vale la misma regla: se completa <i>hasta</i> el volumen final, no se suman volúmenes, porque al mezclar líquidos distintos (por ejemplo etanol y agua) el volumen total no es la suma.</p>
-  </div>
+  <div class="nota extra"><p><b>% v/v.</b> Al preparar una solución en esta unidad vale la misma regla: se completa <i>hasta</i> el volumen final, no se suman volúmenes, porque al mezclar líquidos distintos (por ejemplo etanol y agua) el volumen total no es la suma.</p></div>
 
 </section>
 
@@ -545,22 +551,19 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="20.3, 20.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 20</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza, matraces aforados de 50 mL y 100 mL, vasos de precipitados, vidrio de reloj, espátula, varilla de vidrio, embudo pequeño, pipeta graduada de 5 mL con propipeta, piseta con agua destilada y frascos para guardar las soluciones con sus rótulos.</p>
-  <p><b>Reactivos.</b> Sulfato de cobre(II) (anhidro o pentahidratado), cloruro de sodio, ácido acético glacial (99 % m/m, <i>ρ</i> = 1,051 g mL<sup>−1</sup>) y agua destilada.</p>
+  <p><b>Materiales.</b> Balanza de 0,01 g o mejor, matraces aforados de 50 mL y 100 mL, vasos de precipitados, vidrio de reloj, espátula, varilla de vidrio, embudo pequeño, pipeta graduada de 5 mL con propipeta, piseta con agua destilada, pipeta Pasteur, guantes, anteojos de seguridad y frascos para guardar las soluciones con sus rótulos.</p>
+  <p><b>Reactivos.</b> Sulfato de cobre(II) (anhidro o pentahidratado), cloruro de sodio, ácido acético glacial (99,8 % m/m, <i>ρ</i> = 1,05 g mL<sup>−1</sup>) y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que falta en la lista.</b> El paso 4 termina el enrase con la piseta o una pipeta Pasteur (en la figura 20.1, un gotero), que no está entre los materiales. Tampoco se indica la apreciación de la balanza: la figura muestra 0,750 g (0,001 g) y el texto pide 0,75 g. Importa: 0,75 g pesados con una granataria de 0,1 g tienen un 13 % de incertidumbre; con una de 0,01 g, 1,3 %.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 20.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 20.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4>
       <dl>
-        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd>
-        <dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd>
+        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd>
+        <dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd>
         <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
       </dl>
     </article>
@@ -589,11 +592,9 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       </dl>
     </article>
   </div>
-  <div class="nota extra obs">
-    <p><b>Sulfato de cobre pentahidratado: revisar el peligro ocular.</b> El comité de evaluación de riesgos de la agencia química europea (ECHA, dictamen del 4/12/2014) lo clasifica con H318, provoca lesiones oculares graves, además de H302 y H410, y con el pictograma GHS05 (corrosión). Hay fichas de proveedores que ya lo indican así. La hoja del manual, marcada como preliminar, trae H319 (irritación ocular grave), sin GHS05. Hasta confirmarlo contra la FDS del frasco, conviene usar anteojos de seguridad también en la parte 1. La lista de reactivos admite la sal anhidra, que no tiene hoja propia.</p>
-  </div>
+  <div class="nota extra"><p><b>Sal anhidra.</b> Si se usa la sal anhidra, tomar las mismas precauciones y leer la ficha del frasco.</p></div>
   <div class="nota extra">
-    <p><b>Qué dicen los códigos.</b> H226: líquidos y vapores inflamables. H302: nocivo en caso de ingestión. H314: provoca quemaduras graves en la piel y lesiones oculares graves. H315: provoca irritación cutánea. H318: provoca lesiones oculares graves. H319: provoca irritación ocular grave. H410: muy tóxico para los organismos acuáticos, con efectos duraderos.</p>
+    <p><b>Qué dicen los códigos.</b> H226: líquidos y vapores inflamables. H302: nocivo en caso de ingestión. H314: provoca quemaduras graves en la piel y lesiones oculares graves. H315: provoca irritación cutánea. H318: provoca lesiones oculares graves. H410: muy tóxico para los organismos acuáticos, con efectos duraderos.</p>
   </div>
 
 </section>
@@ -604,9 +605,6 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     <div class="fig201" id="fig201"></div>
     <figcaption><b>Figura 20.1:</b> Preparación de una solución en matraz aforado.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Sobre la figura 20.1.</b> (1) En “Disolución en un vaso” el original muestra un vaso de 250 mL con unos 125 mL de líquido y la leyenda “con poca agua”: es más del doble de los 50 mL de la solución de NaCl que se está preparando, y contradice el paso 2 (menos de la mitad del volumen final). Aquí se redibujó un vaso de 100 mL con unos 20 mL. (2) El rótulo tiene nombre, concentración y fecha, pero le falta quién la preparó, que pide el paso 6. En esta versión se agregó.</p>
-  </div>
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte">Técnica general de preparación en matraz aforado</h3>
@@ -623,16 +621,10 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
   </div>
   <h3 class="parte"><span class="num">Parte 1</span>Soluciones a partir de un soluto sólido</h3>
   <ol class="pasos" start="7">
-    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Preparar 100 mL de solución acuosa de sulfato de cobre(II) al 2 % m/v. Realizar los cálculos antes de pesar.<br><a class="ir no-print" href="#sim-mesa" data-sol="cu">Prepararla en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Preparar una solución acuosa de cloruro de sodio al 1,5 % m/v a partir de 0,75 g de soluto. Calcular el volumen de solución que corresponde y elegir el matraz adecuado.<br><a class="ir no-print" href="#sim-mesa" data-sol="na">Prepararla en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Para determinar la densidad de la solución de cloruro de sodio, pesar el matraz vacío y seco antes de prepararla, y luego pesarlo enrasado.</div></li>
+    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Preparar 100 mL de solución acuosa de sulfato de cobre(II) al 2 % m/v, expresado como sal anhidra (aclararlo en el rótulo). Realizar los cálculos antes de pesar.<br><a class="ir no-print" href="#sim-mesa" data-sol="cu">Prepararla en la mesada virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Preparar una solución acuosa de cloruro de sodio al 1,5 % m/v a partir de 0,75 g de soluto. Calcular el volumen de solución que corresponde y elegir el matraz adecuado. Pesarlo vacío, seco y con su tapón antes de usarlo.<br><a class="ir no-print" href="#sim-mesa" data-sol="na">Prepararla en la mesada virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Para determinar la densidad de la solución de cloruro de sodio, usar la masa del matraz vacío tomada en el paso 8 y pesarlo ahora enrasado, con el mismo tapón y seco por fuera.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>El paso 9 va antes que el 8.</b> Quien sigue los pasos en orden prepara la solución en el paso 8 y recién en el 9 lee que tenía que pesar antes el matraz vacío y seco. Sugerencia: pasar esa pesada al comienzo del paso 8. Además, las dos pesadas deben hacerse en las mismas condiciones (las dos con tapón o las dos sin él) y secando el matraz por fuera.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>“Sulfato de cobre al 2 %” es ambiguo.</b> El paso 7 no dice si el 2 % se refiere a la sal anhidra o a la pentahidratada; la sección 20.7 aclara que es la anhidra. Conviene decirlo en el paso 7 y en el rótulo: “CuSO<sub>4</sub> 2 % m/v (expresado como sal anhidra)”.</p>
-  </div>
   <h3 class="parte"><span class="num">Parte 2</span>Solución a partir de un soluto líquido</h3>
   <ol class="pasos" start="10">
     <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>A partir de ácido acético glacial, preparar 100 mL de solución al 4,5 % m/v. Calcular el volumen de ácido concentrado necesario.</div></li>
@@ -643,7 +635,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="20.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 20</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El ácido acético glacial es corrosivo e inflamable, y sus vapores son irritantes: manipularlo bajo campana, con guantes y anteojos de seguridad, y lejos de la llama. Agregar siempre el ácido sobre el agua. El sulfato de cobre(II) es nocivo por ingestión, irritante para piel y ojos, y muy tóxico para los organismos acuáticos. Las soluciones preparadas se guardan rotuladas para usarlas en otras prácticas. Los restos de sulfato de cobre se recogen en un frasco de metales pesados (anexo A.3) y no se descartan por la pileta. La solución de ácido acético al 4,5 % puede neutralizarse con bicarbonato de sodio y descartarse con agua. La solución de cloruro de sodio se descarta con agua.</p>
+  <p>El ácido acético glacial es corrosivo e inflamable, y sus vapores son irritantes: manipularlo bajo campana, con guantes y anteojos de seguridad, y lejos de la llama. Agregar siempre el ácido sobre el agua. El sulfato de cobre(II) es nocivo por ingestión, puede causar lesiones oculares graves (usar anteojos también en la parte 1) y es muy tóxico para los organismos acuáticos. Las soluciones preparadas se guardan rotuladas para usarlas en otras prácticas. Los restos de sulfato de cobre se recogen en un frasco de metales pesados (anexo A.3) y no se descartan por la pileta. La solución de ácido acético al 4,5 % puede neutralizarse con bicarbonato de sodio y descartarse con agua. La solución de cloruro de sodio se descarta con agua.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
@@ -671,7 +663,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     <div class="tabla-wrap"><table class="reg" id="cuadro-20-1" style="min-width:680px">
       <thead><tr><th>Solución</th><th>Masa o volumen de soluto</th><th>Volumen final (mL)</th><th>Observaciones</th></tr></thead>
       <tbody>
-        <tr><th scope="row">CuSO<sub>4</sub> 2 % m/v</th><td class="num"><span class="con-u"><input id="d-cu" data-guardar inputmode="decimal" aria-label="Masa de sulfato de cobre (g)"><span>g</span></span></td><td class="num">100</td><td><input id="d-cuo" data-guardar aria-label="Observaciones del sulfato de cobre"></td></tr>
+        <tr><th scope="row">CuSO<sub>4</sub> 2 % m/v (como sal anhidra)</th><td class="num"><span class="con-u"><input id="d-cu" data-guardar inputmode="decimal" aria-label="Masa de sulfato de cobre (g)"><span>g</span></span></td><td class="num">100</td><td><input id="d-cuo" data-guardar aria-label="Observaciones del sulfato de cobre"></td></tr>
         <tr><th scope="row">NaCl 1,5 % m/v</th><td class="num">0,75 g</td><td class="num"><input id="d-nav" data-guardar inputmode="decimal" aria-label="Volumen final de la solución de NaCl (mL)"></td><td><input id="d-nao" data-guardar aria-label="Observaciones del cloruro de sodio"></td></tr>
         <tr><th scope="row">CH<sub>3</sub>COOH 4,5 % m/v</th><td class="num"><span class="con-u"><input id="d-ac" data-guardar inputmode="decimal" aria-label="Volumen de ácido acético glacial (mL)"><span>mL</span></span></td><td class="num">100</td><td><input id="d-aco" data-guardar aria-label="Observaciones del ácido acético"></td></tr>
       </tbody></table></div>
@@ -700,20 +692,16 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
   <p><b>Sulfato de cobre(II) al 2 % m/v.</b> <i>m</i> = 2/100 × 100 mL = 2,00 g de CuSO<sub>4</sub> anhidro. Con la sal pentahidratada hay que corregir por la masa molar: <i>m</i> = 2,00 × 249,69/159,61 = 3,13 g de CuSO<sub>4</sub> · 5 H<sub>2</sub>O.</p>
   <p><b>Cloruro de sodio al 1,5 % m/v.</b> El volumen de solución es <i>V</i> = 0,75 × 100/1,5 = 50 mL. La densidad se calcula como <i>ρ</i> = <i>m</i><sub>solución</sub>/50,0 mL y, con ese dato, la concentración en masa resulta</p>
   <div class="formula"><span class="up">% m/m =</span><span class="frac"><span><span class="up" style="border:0;padding:0">% m/v</span></span><span><i>ρ</i></span></span></div>
-  <p><b>Ácido acético al 4,5 % m/v.</b> Se necesitan 4,5 g de ácido puro. Como el reactivo tiene 99 % m/m, la masa de reactivo es 4,5/0,99 = 4,55 g, y su volumen, <i>V</i> = 4,55/1,051 = 4,33 mL.</p>
+  <p>A esta dilución los dos valores casi coinciden: 1,50 % m/v y 1,49 % m/m. En los reactivos concentrados la diferencia es grande: el ácido acético glacial tiene 99,8 % m/m y 104,8 % m/v.</p>
+  <p><b>Ácido acético al 4,5 % m/v.</b> Se necesitan 4,5 g de ácido puro. Como el reactivo tiene 99,8 % m/m y densidad 1,05 g mL<sup>−1</sup>, su volumen es <i>V</i> = 4,5/(0,998 × 1,05) = 4,29 mL. Usar siempre los datos de la etiqueta del frasco.</p>
   <p><b>Fuentes de error:</b> soluto húmedo o hidratado (concentración menor que la calculada), pérdidas en el trasvase, enrase incorrecto y lectura con paralaje, y temperatura de la solución distinta de la de calibración del matraz.</p>
-  <div class="nota extra obs">
-    <p><b>¿4,33 o 4,32 mL?</b> El 4,33 sale de redondear el paso intermedio (4,545 → 4,55). Sin redondear: 4,5/(0,99 × 1,051) = 4,325 → 4,32 mL. En la pipeta no se nota, porque aprecia 0,05 mL, pero el anexo A.5.3 pide redondear solo el resultado final.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Dos ácidos acéticos glaciales.</b> El capítulo usa 99 % m/m y 1,051 g mL<sup>−1</sup>; el cuadro A.15 da 99,8 % y 1,05 g mL<sup>−1</sup>. Con esos datos el volumen es 4,29 mL (0,7 % menos). No es un error, pero conviene unificar o recordar aquí lo que dice A.15: usar siempre los datos de la etiqueta.</p>
-  </div>
+  <div class="nota extra"><p><b>Si la etiqueta dice otra cosa.</b> Con 99 % m/m y 1,051 g mL<sup>−1</sup>, el volumen es 4,32 mL. La diferencia (0,7 %) es menor que la que aprecia la pipeta de 5 mL.</p></div>
   <div class="bloque-extra" id="calculadora">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Con los datos de tu etiqueta</h3>
     <div class="calc-z">
-      <label class="campo">Ácido acético, % m/m<input id="et-w" data-guardar inputmode="decimal" value="99"></label>
-      <label class="campo"><span>Densidad del ácido (g mL<sup>−1</sup>)</span><input id="et-r" data-guardar inputmode="decimal" value="1,051"></label>
+      <label class="campo">Ácido acético, % m/m<input id="et-w" data-guardar inputmode="decimal" value="99,8"></label>
+      <label class="campo"><span>Densidad del ácido (g mL<sup>−1</sup>)</span><input id="et-r" data-guardar inputmode="decimal" value="1,05"></label>
       <label class="campo">Sal de cobre usada<select id="et-sal" data-guardar><option value="penta">Pentahidratada</option><option value="anh">Anhidra</option></select></label>
     </div>
     <div class="readouts" id="et-ro" style="margin-top:12px"></div>
@@ -744,16 +732,14 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       <figure class="grafico" id="graf-res" style="margin:10px 0 0"></figure>
       <p class="note" id="res-nota"></p>
     </div>
-    <p class="note">Tolerancias de los matraces: ± 0,10 mL (100 mL) y ± 0,15 mL (250 mL), del cuadro A.8; ± 0,06 mL para el de 50 mL, que no figura en ese cuadro (norma ISO 1042, clase A). El cuadro A.8 trae la pipeta graduada de 10 mL (± 0,05 mL), no la de 5 mL que usa la práctica. La “concentración real” sale de lo pesado y lo medido: no incluye pérdidas en el trasvase.</p>
+    <p class="note">Tolerancias de los matraces: ± 0,10 mL (100 mL) y ± 0,15 mL (250 mL), del cuadro A.8; ± 0,06 mL para el de 50 mL (norma ISO 1042, clase A). La “concentración real” sale de lo pesado y lo medido: no incluye pérdidas en el trasvase.</p>
   </div>
   <div class="bloque-extra" id="densidad-res">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Densidad y % m/m de la solución de NaCl</h3>
     <div data-informe="Densidad y % m/m de la solución de NaCl" data-orden="4"><div class="readouts" id="den-ro"></div><p class="note" id="den-nota" style="margin-top:10px"></p></div>
   </div>
-  <div class="nota extra obs">
-    <p><b>Observación principal: a esta dilución, % m/v y % m/m no se distinguen.</b> El tercer objetivo es relacionar las dos unidades, pero con <i>ρ</i> ≈ 1,009 g mL<sup>−1</sup> el 1,5 % m/v equivale a 1,49 % m/m: difieren un 0,9 %. La incertidumbre de la concentración es mayor: solo por pesar 0,75 g con una balanza de 0,01 g ya hay un 1,3 %. El estudiante obtiene (1,50 ± 0,02) % m/v y (1,49 ± 0,02) % m/m, y puede concluir que son lo mismo. La densidad en sí se puede medir bien (con 0,01 g, alrededor de ± 0,002 g mL<sup>−1</sup>, distinguible del agua), aunque con una balanza de 0,1 g apenas se separa de ella. Sugerencia: agregar una solución más concentrada, por ejemplo NaCl al 20 % m/v (<i>ρ</i> ≈ 1,13 g mL<sup>−1</sup>, 17,7 % m/m), o señalar que la diferencia se vuelve importante en los reactivos concentrados de la pregunta 5.</p>
-  </div>
+  <div class="nota extra"><p><b>Para ver la diferencia en la mesada.</b> Se puede agregar una solución más concentrada: con NaCl al 20 % m/v (<i>ρ</i> ≈ 1,13 g mL<sup>−1</sup>) el valor en masa es 17,7 % m/m. La densidad de la solución al 1,5 % se distingue de la del agua con una balanza de 0,01 g, y apenas con una de 0,1 g.</p></div>
   <div class="pregunta" data-informe="Comentario de los resultados (20.8)" data-orden="5">
     <label for="disc-res" style="font-weight:600">Comentar los resultados: ¿alguna solución quedó fuera de lo buscado, teniendo en cuenta su incertidumbre? <span class="tag">Complementario</span></label>
     <textarea id="disc-res" data-guardar></textarea>
@@ -807,7 +793,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 20, pp. 83–86, y anexos A.2, A.3, A.5 y A.7. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -815,7 +801,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -905,7 +891,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1477,8 +1463,8 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 /* =========================================================
    QGI-009 · Preparación de soluciones de concentración física
    (Tomo I, capítulo 20) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1594,7 +1580,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 
   /* ---------- Una solución, dos porcentajes ---------- */
   (function porcentajes() {
-    const PRE = [['NaCl de la práctica', 1.487, 1.009], ['NaCl saturado', 26.4, 1.198], ['Ácido acético glacial', 99, 1.051], ['Etanol 96 % v/v', 93.8, 0.807]];
+    const PRE = [['NaCl de la práctica', 1.487, 1.009], ['NaCl saturado', 26.4, 1.198], ['Ácido acético glacial', 99.8, 1.05], ['Etanol 96 % v/v', 93.8, 0.807]];
     const w = $('#pct-w'), r = $('#pct-r'), seg = $('#pct-pre');
     seg.innerHTML = PRE.map((p, i) => `<button type="button" data-i="${i}">${p[0]}</button>`).join('');
     let act = 0, W = PRE[0][1], R = PRE[0][2];
@@ -1651,7 +1637,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     ac: { n: 'CH₃COOH 4,5 % m/v', c: 4.5, V: 100, col: '#B5DDEE', est: ['calculo', 'acido', 'enrase', 'homog', 'rotulo'] }
   };
   const NEST = { calculo: 'Cálculo', vacio: 'Matraz vacío', pesada: 'Pesada', disolucion: 'Disolución', trasvase: 'Trasvase', acido: 'Agua y ácido', enrase: 'Enrase', lleno: 'Matraz enrasado', homog: 'Homogeneizar', rotulo: 'Rótulo y resultado' };
-  const AC = { w: 0.99, rho: 1.051 };              // etiqueta del manual (20.3)
+  const AC = { w: 0.998, rho: 1.05 };              // cuadro A.15
   const FILM = 1.0, ENJ = 8, GOTA = 0.05, PAR = 2;  // mL, mL, mL, mm: ilustrativos
   const nuevo = k => {
     const V = SOL[k].V;
@@ -1665,7 +1651,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 
   (function mesada() {
     const raiz = $('#sim-mesa');
-    raiz.innerHTML = `<h3>1 · Mesada virtual <span class="ref manual">Figura 20.1 · pasos 1 a 11</span></h3>
+    raiz.innerHTML = `<h3>1 · Mesada virtual <span class="ref sec">Figura 20.1 · pasos 1 a 11</span></h3>
       <div class="seg" id="ms-sol" role="group" aria-label="Solución a preparar">${Object.entries(SOL).map(([k, s]) => `<button type="button" data-sol="${k}">${s.n}</button>`).join('')}</div>
       <div class="ms-est" id="ms-est" role="group" aria-label="Estaciones"></div>
       <div class="sim-grid ms-grid"><div class="escena" id="ms-esc"></div><div class="pila ms-ctl" id="ms-ctl"></div></div>
@@ -1674,7 +1660,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       <h4>Soluciones terminadas</h4>
       <div data-informe="Registro de la mesada virtual" data-orden="9"><div class="tabla-wrap"><table class="reg" style="min-width:620px"><thead><tr><th>Solución</th><th>Soluto medido</th><th>Matraz</th><th>Concentración obtenida</th><th>Diferencia</th></tr></thead><tbody id="ms-reg"></tbody></table></div></div>
       <div class="botones no-print"><button class="btn ghost sm" type="button" id="ms-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Balance de masa del soluto y volumen final. La sal pentahidratada aporta 159,61/249,69 de su masa como CuSO<sub>4</sub>; el ácido, <i>V</i> × 1,051 × 0,99 (datos del manual). Todo a 20 °C. <b>No son datos del manual</b>, sino valores ilustrativos: en el vaso, la varilla y el embudo queda 1 mL de solución y cada enjuague lleva 8 mL de agua; gota de 0,05 mL; cuello de 11, 13 y 15 mm de diámetro interno para 50, 100 y 250 mL; el paralaje corre el menisco hasta 2 mm; en cada agitación se disuelve la mitad del sólido (o más); cada matraz tiene un error propio dentro de la tolerancia. Densidad de la solución de NaCl ajustada a valores tabulados a 20 °C (1,0053 y 1,0125 g mL<sup>−1</sup> al 1 y 2 % m/m). No se modelan la contracción de volumen al mezclar, el calor de disolución ni la humedad de las sales.</p>`;
+      <p class="modelo"><b>Modelo.</b> Balance de masa del soluto y volumen final. La sal pentahidratada aporta 159,61/249,69 de su masa como CuSO<sub>4</sub>; el ácido, <i>V</i> × 1,05 × 0,998 (cuadro A.15). Todo a 20 °C. <b>Son valores ilustrativos</b>: en el vaso, la varilla y el embudo queda 1 mL de solución y cada enjuague lleva 8 mL de agua; gota de 0,05 mL; cuello de 11, 13 y 15 mm de diámetro interno para 50, 100 y 250 mL; el paralaje corre el menisco hasta 2 mm; en cada agitación se disuelve la mitad del sólido (o más); cada matraz tiene un error propio dentro de la tolerancia. Densidad de la solución de NaCl ajustada a valores tabulados a 20 °C (1,0053 y 1,0125 g mL<sup>−1</sup> al 1 y 2 % m/m). No se modelan la contracción de volumen al mezclar, el calor de disolución ni la humedad de las sales.</p>`;
     const esce = $('#ms-esc'), ctl = $('#ms-ctl'), msg = $('#ms-msg');
     const S = () => MS.st[MS.sol], D = () => SOL[MS.sol], E = () => D().est[S().et];
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
@@ -1705,7 +1691,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
         const s = S();
         return `<svg viewBox="0 0 460 340" role="img" aria-label="Matraz de ${s.V} mL vacío junto al frasco del reactivo"><rect width="460" height="340" fill="#FBFCFC"/><rect y="306" width="460" height="34" fill="#E6ECE9"/>
           <g transform="translate(40 92) scale(1.6)">${FRASCO(MS.sol === 'cu' ? 'CuSO₄' : MS.sol === 'na' ? 'NaCl' : 'Ácido', MS.sol === 'cu' ? (s.sal === 'penta' ? '· 5 H₂O' : 'anhidro') : MS.sol === 'na' ? 'sal' : 'acético')}</g>
-          ${MS.sol === 'ac' ? '<text class="ms-rot" x="120" y="78" text-anchor="middle">99 % m/m · 1,051 g/mL</text>' : MS.sol === 'cu' ? `<text class="ms-rot" x="120" y="78" text-anchor="middle">M = ${s.sal === 'penta' ? '249,69' : '159,61'} g/mol</text>` : ''}
+          ${MS.sol === 'ac' ? '<text class="ms-rot" x="120" y="78" text-anchor="middle">99,8 % m/m · 1,05 g/mL</text>' : MS.sol === 'cu' ? `<text class="ms-rot" x="120" y="78" text-anchor="middle">M = ${s.sal === 'penta' ? '249,69' : '159,61'} g/mol</text>` : ''}
           ${matraz(s.V === 50 ? 260 : s.V === 100 ? 240 : 222, s.V === 50 ? 84 : s.V === 100 ? 38 : 0, s.V === 50 ? 1.68 : s.V === 100 ? 2.02 : 2.3, {})}<text class="ms-rot" x="345" y="332" text-anchor="middle">Matraz de ${s.V} mL · 20 °C</text></svg>`;
       },
       vacio() {
@@ -1771,7 +1757,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
         const ent = (k, l) => `<label class="campo">${l}<input data-c="${k}" id="ms-c-${k}" inputmode="decimal" value="${esc(c[k] || '')}"></label>`;
         if (MS.sol === 'cu') return `<p>Hay que preparar 100 mL de CuSO₄ al 2 % m/v. Elegí la sal del frasco y calculá la masa que vas a pesar.</p>${sel('sal', 'Sal disponible', [['penta', 'CuSO₄ · 5 H₂O (249,69 g/mol)'], ['anh', 'CuSO₄ anhidro (159,61 g/mol)']], s.sal, s.pes || s.gr > 0)}<div class="ms-dos">${selMat(s)}${ent('m', 'Masa que vas a pesar (g)')}</div><div class="botones">${btn('ver-calc', 'Comprobar el cálculo', { p: 1 })}</div>`;
         if (MS.sol === 'na') return `<p>Tenés 0,75 g de NaCl y querés una solución al 1,5 % m/v. ¿Qué volumen de solución resulta? Elegí el matraz.</p><div class="ms-dos">${ent('v', 'Volumen de solución (mL)')}${selMat(s)}</div><div class="botones">${btn('ver-calc', 'Comprobar el cálculo', { p: 1 })}</div>`;
-        return `<p>Hay que preparar 100 mL de ácido acético al 4,5 % m/v. En la etiqueta del ácido glacial dice 99 % m/m y ρ = 1,051 g/mL.</p><div class="ms-dos">${selMat(s)}${ent('v', 'Volumen de ácido (mL)')}</div><div class="botones">${btn('ver-calc', 'Comprobar el cálculo', { p: 1 })}</div>`;
+        return `<p>Hay que preparar 100 mL de ácido acético al 4,5 % m/v. En la etiqueta del ácido glacial dice 99,8 % m/m y ρ = 1,05 g/mL.</p><div class="ms-dos">${selMat(s)}${ent('v', 'Volumen de ácido (mL)')}</div><div class="botones">${btn('ver-calc', 'Comprobar el cálculo', { p: 1 })}</div>`;
       },
       vacio() {
         const s = S();
@@ -1861,11 +1847,11 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
         let t = 'No coincide. Revisá la definición de % m/v: gramos de soluto cada 100 mL de solución.';
         if (MS.sol === 'cu' && s.sal === 'penta' && cerca(2)) t = 'Esos 2,00 g son de CuSO₄ anhidro. En la sal pentahidratada parte de la masa es agua: hay que corregir por la masa molar.';
         if (MS.sol === 'cu' && s.sal === 'anh' && cerca(3.129)) t = 'Esa masa corresponde a la sal pentahidratada; la del frasco es anhidra.';
-        if (MS.sol === 'ac') t = cerca(4.5) ? 'Son 4,5 gramos de ácido puro, no 4,5 mL: falta usar la pureza y la densidad.' : cerca(4.545) ? 'Esos son los gramos de reactivo: falta pasar a volumen con la densidad.' : cerca(4.5 / 1.051) ? 'Falta tener en cuenta que el reactivo es 99 % m/m.' : t;
+        if (MS.sol === 'ac') t = cerca(4.5) ? 'Son unos 4,5 gramos, no 4,5 mL: falta pasar a volumen con la densidad.' : t;
         decir(t + ' Podés seguir igual y ver qué concentración resulta.', true);
       },
       'reg-vacio'(s) {
-        if (usado(s)) return decir('El matraz ya tiene solución: la masa del matraz vacío había que tomarla antes. Es el inconveniente de leer el paso 9 después del 8.', true);
+        if (usado(s)) return decir('El matraz ya tiene solución: la masa del matraz vacío había que tomarla antes. Por eso el paso 8 empieza con esa pesada.', true);
         s.mv = { l: lectura(masaM(s) + (s.mojado ? .5 : 0), s.ap), ap: s.ap };
         decir(s.mojado ? 'Registrado, pero con agua adentro: esa agua se cuenta como vidrio y la densidad va a dar menor.' : 'Registrado. Dejá esta misma balanza para la segunda pesada.', s.mojado);
       },
@@ -1979,7 +1965,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     const raiz = $('#sim-cuello'), R = [['Matraz aforado', 13], ['Probeta', 28], ['Vaso de precipitados', 50]];
     raiz.innerHTML = `<h3>2 · Matraz, probeta o vaso</h3><p class="note">Tres recipientes de 100 mL. Equivocate en la altura del menisco la misma cantidad de milímetros en los tres y mirá cuánto cambia el volumen.</p>
       <div class="sim-grid"><div class="escena" id="cu-esc"></div><div class="pila"><label class="campo">Error en la altura del menisco (mm)<input type="range" id="cu-mm" min="-3" max="3" step="0.1" value="1"></label><div class="readouts" id="cu-ro"></div><p class="note">El error de volumen es (sección del recipiente) × (error de altura), y el de la concentración, casi el mismo porcentaje con signo contrario.</p></div></div>
-      <p class="modelo"><b>Modelo.</b> Δ<i>V</i> = π<i>d</i>²/4 · Δ<i>h</i>, con diámetros internos ilustrativos (<b>no son del manual</b>): 13 mm el cuello del matraz, 28 mm la probeta y 50 mm el vaso. Solo compara el efecto del ancho: el vaso, además, tiene marcas orientativas de ± 5 % (cuadro A.8).</p>`;
+      <p class="modelo"><b>Modelo.</b> Δ<i>V</i> = π<i>d</i>²/4 · Δ<i>h</i>, con diámetros internos ilustrativos (<b>Valores del modelo:</b>): 13 mm el cuello del matraz, 28 mm la probeta y 50 mm el vaso. Solo compara el efecto del ancho: el vaso, además, tiene marcas orientativas de ± 5 % (cuadro A.8).</p>`;
     const sl = $('#cu-mm');
     function pintar() {
       const d = +sl.value, x = [78, 230, 382];

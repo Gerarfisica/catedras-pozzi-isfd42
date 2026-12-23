@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -502,7 +510,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -539,14 +547,14 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
     <li><i>a</i>*: eje verde (−) a rojo (+);</li>
     <li><i>b</i>*: eje azul (−) a amarillo (+).</li>
   </ul>
-  <p>A partir de ellas se calculan el croma <i>C</i>* = <span class="raiz"><i>a</i>*² + <i>b</i>*²</span> (saturación), el ángulo de tono <i>h</i> = arctan(<i>b</i>*/<i>a</i>*) y la diferencia de color entre dos muestras:</p>
+  <p>A partir de ellas se calculan el croma <i>C</i>* = <span class="raiz"><i>a</i>*² + <i>b</i>*²</span> (saturación), el ángulo de tono <i>h</i> = arctan(<i>b</i>*/<i>a</i>*) (si <i>a</i>* es negativo, se le suman 180°) y la diferencia de color entre dos muestras:</p>
   <div class="formula"><span>Δ<i>E</i></span><span class="up">=</span><span class="raiz">(Δ<i>L</i>*)² + (Δ<i>a</i>*)² + (Δ<i>b</i>*)²</span><span class="up eq-n">(47.1)</span></div>
-  <p>Como referencia práctica, una diferencia Δ<i>E</i> menor que 1 no se percibe, entre 2 y 3 la percibe un observador atento y mayor que 5 se percibe claramente.</p>
-  <p>Los colorímetros miden estas coordenadas directamente. Con una iluminación controlada, una fotografía digital y un programa que convierta los valores RGB de la imagen a CIELab puede obtenerse una medición comparativa aceptable.</p>
-  <div class="nota extra obs"><p><b>arctan(<i>b</i>*/<i>a</i>*) da mal el ángulo cuando <i>a</i>* es negativo.</b> La manzana recién cortada del ejemplo tiene <i>a</i>* = −1,5 y <i>b</i>* = 22,0. La calculadora da −86,1°, que sería un azul violáceo. El tono real es 93,9°, un amarillo apenas verdoso: hay que sumar 180° cuando <i>a</i>* &lt; 0. En una planilla lo resuelve <code>=GRADOS(ATAN2(a;b))</code>, con <i>a</i>* primero. Si el resultado es negativo, se le suman 360°.</p></div>
-  <div class="nota extra obs"><p><b>Δ<i>E</i> no vale lo mismo en todos los colores.</b> La ecuación 47.1 es la fórmula de 1976. En colores muy saturados, como los del jugo y el aceite usado, exagera las diferencias de croma: en un jugo, 10 unidades de diferencia solo en <i>C</i>* equivalen a unas 3 con la fórmula CIEDE2000, mientras que 10 unidades solo en <i>L</i>* siguen valiendo unas 9. Se pueden comparar las dos en <a href="#sim-esp">el explorador</a>.</p></div>
-  <div class="nota extra obs"><p><b>La escala de percepción deja huecos</b> (de 1 a 2 y de 3 a 5) y es orientativa. Otras publicadas ponen los cortes en lugares distintos: la de Schläpfer, por ejemplo, llama visible a la diferencia de 1 a 3, claramente visible de 3 a 6 y evidente a más de 6. Depende del color, del tamaño de las muestras y de que estén una al lado de la otra. Podés medir tu propio umbral en <a href="#sim-ojo">¿Iguales o distintos?</a>.</p></div>
-  <div class="nota extra obs"><p><b>“Directamente” es una forma de decir.</b> El colorímetro mide cuánta luz refleja la muestra y calcula las coordenadas para un iluminante y un observador elegidos (por ejemplo, D65 y 10°). Dos equipos con ajustes distintos dan números distintos para la misma muestra: conviene anotar esos ajustes junto con los resultados.</p></div>
+  <p>Como referencia práctica, una diferencia Δ<i>E</i> menor que 1 no se percibe, entre 1 y 5 la percibe un observador atento y mayor que 5 se percibe claramente.</p>
+  <p>Los colorímetros dan estas coordenadas directamente, calculadas para un iluminante y un observador (por ejemplo, D65 y 10°) que se informan junto con el resultado. Con una iluminación controlada, una fotografía digital y un programa que convierta los valores RGB de la imagen a CIELab puede obtenerse una medición comparativa aceptable.</p>
+  <div class="nota extra"><p><b>El ángulo de tono en una planilla.</b> La manzana recién cortada del ejemplo tiene <i>a</i>* = −1,5 y <i>b</i>* = 22,0. La calculadora da −86,1°; con los 180° queda 93,9°, un amarillo apenas verdoso. En una planilla lo resuelve <code>=GRADOS(ATAN2(a;b))</code>, con <i>a</i>* primero. Si el resultado es negativo, se le suman 360°.</p></div>
+  <div class="nota extra"><p><b>Δ<i>E</i> no vale lo mismo en todos los colores.</b> La ecuación 47.1 es la fórmula de 1976. En colores muy saturados, como los del jugo y el aceite usado, exagera las diferencias de croma: en un jugo, 10 unidades de diferencia solo en <i>C</i>* equivalen a unas 3 con la fórmula CIEDE2000, mientras que 10 unidades solo en <i>L</i>* siguen valiendo unas 9. Se pueden comparar las dos en <a href="#sim-esp">el explorador</a>.</p></div>
+  <div class="nota extra"><p><b>La escala de percepción es orientativa.</b> Otras publicadas ponen los cortes en lugares distintos: la de Schläpfer, por ejemplo, llama visible a la diferencia de 1 a 3, claramente visible de 3 a 6 y evidente a más de 6. Depende del color, del tamaño de las muestras y de que estén una al lado de la otra. Podés medir tu propio umbral en <a href="#sim-ojo">¿Iguales o distintos?</a>.</p></div>
+  
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="47.2">
@@ -561,12 +569,12 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="47.3, 47.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 47</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Colorímetro (si se dispone) o caja de luz (caja blanca por dentro con una lámpara LED fija y un orificio para la cámara), teléfono celular en un soporte fijo, carta blanca y gris de referencia, aplicación o planilla para convertir RGB a CIELab, cuchillo, platos blancos, cubetas o vasos transparentes iguales.</p>
-  <p><b>Reactivos.</b> Manzanas, ácido ascórbico al 1 %, aceite vegetal nuevo y usado, jugos de naranja de distintas marcas.</p>
+  <p><b>Materiales.</b> Colorímetro (si se dispone) o caja de luz (caja blanca por dentro con una lámpara LED fija y un orificio para la cámara), teléfono celular en un soporte fijo, carta blanca y gris de referencia, aplicación o planilla para convertir RGB a CIELab, cuchillo, platos blancos, cubetas o vasos transparentes iguales. Cronómetro, pinza, papel absorbente, balanza y matraz aforado de 100 mL.</p>
+  <p><b>Reactivos.</b> Manzanas, ácido ascórbico al 1 % (1 g en agua hasta 100 mL, preparado en el momento), aceite vegetal nuevo y usado, jugos de naranja de distintas marcas. Agua destilada y bicarbonato de sodio.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Faltan en la lista</b> un cronómetro (el paso 2 mide a tiempos fijos), una pinza para sacar las rodajas, papel absorbente para secar la superficie, y agua destilada y balanza para preparar el ácido ascórbico: 1 g en agua hasta 100 mL. Conviene prepararlo en el momento, porque el aire lo oxida.</p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 47.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 47.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Ácido ascórbico (vitamina C) y comprimidos comerciales (C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; no consumir muestras de laboratorio</dd></dl></article>
     <article class="fds"><h4>Aceite vegetal comestible (mezcla de triglicéridos)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
@@ -580,21 +588,21 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
   <figure id="figura-47-1"><div class="escena" id="fig471"></div>
     <figcaption><b>Figura 47.1:</b> Medición del color con caja de luz y celular.</figcaption></figure>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Calibrar: fotografiar o medir la carta blanca en las mismas condiciones que las muestras, sin flash y con la exposición y el balance de blancos fijos (modo manual).<br><a class="ir no-print" href="#sim-mesa">Hacerlo en la caja de luz virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Cortar una manzana en rodajas; sumergir la mitad 1 minuto en ácido ascórbico y dejar la otra mitad sin tratar. Medir el color de ambas a los 0, 15, 30 y 60 minutos, siempre en la misma zona.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir el color del aceite nuevo y del usado, y de los jugos, en cubetas iguales sobre fondo blanco.<br><a class="ir no-print" href="#sim-altura">¿Por qué iguales y sobre blanco? →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Calibrar: fotografiar o medir la carta blanca en las mismas condiciones que las muestras, sin flash y con la exposición y el balance de blancos fijos (modo manual). Ajustar la exposición para que la carta dé entre 200 y 240 en los tres canales. Después, dividir los RGB de cada muestra por los de la carta, canal por canal y en valores lineales, multiplicar por la reflectancia de la carta y convertir a CIELab.<br><a class="ir no-print" href="#sim-mesa">Hacerlo en la caja de luz virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Cortar una manzana en rodajas; sumergir la mitad 1 minuto en ácido ascórbico y la otra mitad, sin tratar, 1 minuto en agua destilada. Secar las dos con papel. Medir el color de ambas a los 0, 15, 30 y 60 minutos, siempre en la misma zona.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir el color del aceite nuevo y del usado, y de los jugos, en cubetas iguales, con la misma altura de líquido (por ejemplo, 2 cm, y anotarla), sobre fondo blanco.<br><a class="ir no-print" href="#sim-altura">¿Por qué iguales y sobre blanco? →</a></div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Observar visualmente las muestras y ordenarlas por color antes de calcular las diferencias.<br><a class="ir no-print" href="#percepcion">Anotar lo que se percibe →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Falta decir qué se hace con la foto de la carta blanca.</b> Fotografiarla no corrige nada por sí solo. Hay que pasar los RGB de la muestra y de la carta a valores lineales, dividir canal por canal y multiplicar por la reflectancia de la carta. Recién después se convierte a CIELab. El <a href="#sim-foto">medidor de color</a> lo hace, y <a href="#k-rgb">acá está la cuenta</a>.</p></div>
-  <div class="nota extra obs"><p><b>La carta blanca no tiene que salir en 255.</b> Si un canal llega al máximo, la cámara recortó la luz que sobraba y ese número ya no sirve para corregir. Conviene bajar la exposición hasta que la carta dé entre 200 y 240 en los tres canales, y dejarla fija.</p></div>
-  <div class="nota extra obs"><p><b>A la rodaja sin tratar le falta el baño.</b> Una mitad se sumerge y la otra no: el agua sola ya lava parte del jugo que sale de las células cortadas, con enzima y polifenoles. Para atribuir el efecto al ácido ascórbico, el testigo debería pasar 1 minuto en agua destilada y secarse igual. Se puede agregar como tercera serie.</p></div>
-  <div class="nota extra obs"><p><b>“Cubetas iguales” no alcanza: también tienen que tener la misma altura de líquido.</b> El aceite es transparente, así que la luz lo atraviesa, rebota en el fondo y vuelve. Con el doble de altura se ve más oscuro y amarillo aunque sea el mismo aceite. Fijá una altura (por ejemplo, 2 cm) y anotala.</p></div>
-  <div class="nota extra obs"><p><b>Detalles de la figura 47.1.</b> El celular mira de costado, a través del frente, y la lámpara está arriba. En un líquido o en una fruta húmeda, esa posición puede devolver un reflejo de la lámpara o de las paredes: hay que elegir una zona sin brillo. Además, el orificio debería ser apenas mayor que la lente, para que no entre luz de la sala.</p></div>
+  <div class="nota extra"><p><b>La corrección con la carta blanca.</b> El <a href="#sim-foto">medidor de color</a> lo hace, y <a href="#k-rgb">acá está la cuenta</a>.</p></div>
+  
+  
+  
+  <div class="nota extra"><p><b>Cómo evitar los reflejos.</b> En un líquido o en una fruta húmeda, la lámpara o las paredes pueden reflejarse hacia el celular: elegí una zona sin brillo. El orificio de la caja tiene que ser apenas mayor que la lente, para que no entre luz de la sala.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="47.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 47</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>Cuidado con el cuchillo. Los alimentos usados no se consumen. Residuos: los restos se desechan como residuo orgánico; el aceite, en un recipiente para aceite usado.</p>
+  <p>Cuidado con el cuchillo. Los alimentos usados no se consumen. Residuos: los restos se desechan como residuo orgánico; el aceite, en un recipiente para aceite usado; el resto del ácido ascórbico se neutraliza con bicarbonato de sodio (pH entre 6 y 9) y va a la pileta con abundante agua.</p>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Dónde va cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada uno.</p></div>
@@ -615,11 +623,11 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 47</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 47.1: Coordenadas de color" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-47-1"><thead><tr><th>Muestra</th><th><i>L</i>*</th><th><i>a</i>*</th><th><i>b</i>*</th><th><i>C</i>*</th><th><i>h</i> (°)</th><th>Δ<i>E</i></th><th class="no-print"></th></tr></thead><tbody></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 47.1:</b> Coordenadas de color (una fila por medición; Δ<i>E</i> respecto de la medición inicial).</p>
+    <p class="cuadro-cap"><b>Cuadro 47.1:</b> Coordenadas de color (una fila por medición; Δ<i>E</i> respecto de la medición inicial; en los aceites, respecto del nuevo, y en los jugos, respecto de la marca 1). Las filas con fondo violeta son agregadas.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-ver">Verificar C*, h y ΔE</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <p class="note no-print" id="c-fb" aria-live="polite" style="margin-top:10px">Los datos pueden venir del laboratorio real o de la caja de luz virtual. <i>C</i>*, <i>h</i> y Δ<i>E</i> los calculás vos.</p>
-  <div class="nota extra obs"><p><b>Al cuadro le faltan filas.</b> El original trae solo 0 y 60 minutos, junta los dos aceites en una fila y no tiene lugar para los jugos, que se miden en el paso 3. Como dice “una fila por medición”, acá se desplegaron: las filas con fondo violeta son agregadas. Para aceites y jugos no hay “medición inicial”; se tomaron como referencia el aceite nuevo y el jugo 1.</p></div>
+  
 
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="3" style="margin-top:24px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Variedad de manzana, marcas, ajustes de la cámara, RGB de la carta blanca, altura del líquido, orden de las muestras a simple vista…"></textarea></div>
 </section>
@@ -636,7 +644,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
     <p class="note">Los seis valores van de 0 a 255, como los da la aplicación. Para una planilla, las fórmulas son estas mismas.</p>
     <div class="cols c-11"><div><p class="note"><b>Muestra</b></p><div class="campos3"><label class="campo">R<input id="r-R" data-guardar inputmode="numeric" value="204"></label><label class="campo">G<input id="r-G" data-guardar inputmode="numeric" value="186"></label><label class="campo">B<input id="r-B" data-guardar inputmode="numeric" value="132"></label></div><p class="note" style="margin-top:10px"><b>Carta blanca</b></p><div class="campos3"><label class="campo">R<input id="w-R" data-guardar inputmode="numeric" value="232"></label><label class="campo">G<input id="w-G" data-guardar inputmode="numeric" value="226"></label><label class="campo">B<input id="w-B" data-guardar inputmode="numeric" value="212"></label></div><label class="campo" style="margin-top:8px">Reflectancia de la carta (%)<input id="w-ref" data-guardar inputmode="decimal" value="90"></label></div><div id="r-ro"></div></div>
   </div>
-  <div class="nota extra obs"><p><b>El cambio del ejemplo es grande, y puede no repetirse.</b> En un estudio con manzana Golden Delicious, el Δ<i>E</i> informado pasó de 2,4 a 4,1 entre los 0 y los 60 minutos; acá llega a 11,0. Depende de la variedad, la madurez, la temperatura y el corte. Un valor menor no es necesariamente un error.</p></div>
+  <div class="nota extra"><p><b>El cambio del ejemplo es grande, y puede no repetirse.</b> En un estudio con manzana Golden Delicious, el Δ<i>E</i> informado pasó de 2,4 a 4,1 entre los 0 y los 60 minutos; acá llega a 11,0. Depende de la variedad, la madurez, la temperatura y el corte. Un valor menor no es necesariamente un error.</p></div>
   <div class="nota extra"><p><b>¿Cuánto vale tu incertidumbre?</b> Fotografiá tres veces la misma muestra, sacándola y volviéndola a poner. Si las repeticiones difieren en Δ<i>E</i> = 1,5, una diferencia de 2 entre dos muestras no dice mucho. Ojo: Δ<i>E</i> nunca da negativo, así que el puro azar siempre suma y dos muestras idénticas dan un valor mayor que cero.</p></div>
 
   <div class="pregunta" data-informe="Análisis de las fuentes de error (47.7)" data-orden="6"><label for="disc-errores" style="font-weight:600">¿Cuál de las fuentes de error enumeradas pudo afectar más a tus resultados? ¿Cambiaría alguna conclusión?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
@@ -686,7 +694,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV (Química Orgánica, Biológica y de los Alimentos), capítulo 47, pp. 197–200, y anexos A.3 y A.5. Gerardo Adrián Pozzi. Diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -694,7 +702,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -784,7 +792,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1356,8 +1364,8 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
 /* =========================================================
    QAl-018 · Medición instrumental del color
    (Tomo IV, capítulo 47) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1474,7 +1482,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
     const DS = { org: 'Residuo orgánico', ace: 'Recipiente para aceite usado', pil: 'Neutralizar y a la pileta, con agua', com: 'Se come: está sano' };
     const R = [['Rodajas de manzana, tratadas y sin tratar', 'org', 'Estuvieron en el laboratorio: no se consumen, aunque se vean bien.'],
       ['Aceite nuevo y aceite usado de las cubetas', 'ace', 'Los dos: el nuevo ya estuvo en contacto con el material. El cuadro A.4 lo deriva a un gestor de aceites.'],
-      ['Resto del ácido ascórbico al 1 %', 'pil', 'El manual no lo menciona. Es ácido (pH cercano a 3) y el anexo A.3 pide pH entre 6 y 9 para la pileta: alcanza con un poco de bicarbonato de sodio.']];
+      ['Resto del ácido ascórbico al 1 %', 'pil', 'Es ácido (pH cercano a 3) y el anexo A.3 pide pH entre 6 y 9 para la pileta: alcanza con un poco de bicarbonato de sodio.']];
     $('#residuos').innerHTML = R.map((r, i) => `<label><span>${r[0]}</span><select data-i="${i}"><option value="">Elegir…</option>${Object.entries(DS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><b aria-hidden="true"></b></label>`).join('');
     $$('#residuos select').forEach(s => s.addEventListener('change', () => {
       const r = R[+s.dataset.i], ok = s.value === r[1], b = s.nextElementSibling;
@@ -1524,7 +1532,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
   const ACEITE = { nuevo: l => .030 * Math.exp(-(l - 420) / 38), usado: l => .20 * Math.exp(-(l - 420) / 72) };
   const aceite = (k, cm, fondo) => COL.espectro(l => fondo * 10 ** (-2 * cm * ACEITE[k](l)));
   const MU = [
-    { id: 'm', n: 'Manzana sin tratar', d: 'rodaja', tipo: 'rodaja' }, { id: 'a', n: 'Manzana con ascórbico', d: 'rodaja, 1 min en la solución', tipo: 'rodaja' },
+    { id: 'm', n: 'Manzana sin tratar', d: 'rodaja, 1 min en agua', tipo: 'rodaja' }, { id: 'a', n: 'Manzana con ascórbico', d: 'rodaja, 1 min en la solución', tipo: 'rodaja' },
     { id: 'on', n: 'Aceite nuevo', d: 'cubeta, 2 cm', tipo: 'cubeta' }, { id: 'ou', n: 'Aceite usado', d: 'cubeta, 2 cm', tipo: 'cubeta' },
     { id: 'j1', n: 'Jugo, marca 1', d: 'cubeta, 2 cm', tipo: 'cubeta' }, { id: 'j2', n: 'Jugo, marca 2', d: 'cubeta, 2 cm', tipo: 'cubeta' }, { id: 'j3', n: 'Jugo, marca 3', d: 'cubeta, 2 cm', tipo: 'cubeta' }];
   const DM = Object.fromEntries(MU.map(m => [m.id, m])), FRUTA = id => id === 'm' || id === 'a', TIEMPOS = [0, 15, 30, 60];
@@ -1574,7 +1582,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
     <h4>Registro</h4>
     <label class="chk no-print"><input type="checkbox" id="me-ver">Mostrar el color verdadero según el modelo</label>
     <div class="bitacora" id="me-bit" data-informe="Registro de la caja de luz virtual" data-orden="7"></div>
-    <p class="modelo"><b>Modelo.</b> La luz que llega a la cámara es reflectancia × iluminación, canal por canal, más el brillo de la superficie. La cámara aplica exposición y balance de blancos, mezcla un poco los canales (su perfil de color), recorta en 255 y guarda en sRGB. Los ajustes automáticos dependen de lo que haya en la foto. <b>Del manual:</b> tiempos, tratamientos y, para la manzana sin tratar, valores alrededor del ejemplo de 47.7. <b>No es del manual:</b> la forma de las curvas de pardeamiento; que la manzana tratada cambie entre un 20 y un 34 % de lo que cambia la otra; los aceites, que son ilustrativos; los jugos, tomados del intervalo publicado para cinco variedades de naranja; la reflectancia de la carta (90 %) y el tamaño de los errores.</p>`;
+    <p class="modelo"><b>Modelo.</b> La luz que llega a la cámara es reflectancia × iluminación, canal por canal, más el brillo de la superficie. La cámara aplica exposición y balance de blancos, mezcla un poco los canales (su perfil de color), recorta en 255 y guarda en sRGB. Los ajustes automáticos dependen de lo que haya en la foto. <b>Datos de la práctica:</b> tiempos, tratamientos y, para la manzana sin tratar, valores alrededor del ejemplo de 47.7. <b>Valor del modelo:</b> la forma de las curvas de pardeamiento; que la manzana tratada cambie entre un 20 y un 34 % de lo que cambia la otra; los aceites, que son ilustrativos; los jugos, tomados del intervalo publicado para cinco variedades de naranja; la reflectancia de la carta (90 %) y el tamaño de los errores.</p>`;
 
   const decir = (t, mal) => { const e = $('#me-fb'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
   const op = () => ({ ins: $('#me-ins').value, exp: $('#me-exp').value, wb: $('#me-wb').value, flash: $('#me-flash').checked, cer: $('#me-cer').checked, sec: $('#me-sec').checked, zona: $('#me-zona').checked, conv: $('#me-conv').value });
@@ -1618,7 +1626,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
     const o = op(), F = foto(null, false, o); S.carta = F.w; S.ult = { id: null, F }; pintarMesa(); guardarS(); const sat = Math.max(...F.w) >= 254;
     decir(`Carta blanca: RGB ${F.w.join(', ')}. ${sat ? 'Hay un canal saturado: con ese valor no se puede corregir.' : o.exp === 'auto' || o.wb === 'auto' ? 'Pero la cámara está en automático: con la próxima muestra va a elegir otros ajustes y esta foto no va a servir.' : 'No está saturada y los ajustes quedan fijos: sirve para corregir todas las fotos.'}`, sat || o.exp === 'auto' || o.wb === 'auto');
   });
-  $('#me-cortar').addEventListener('click', () => { S.man = manzana(); S.t = 0; S.ult = null; S.reg = S.reg.filter(r => !FRUTA(r.id)); if (!FRUTA(S.i)) S.i = 'm'; pintarMesa(); guardarS(); decir('Manzana cortada en rodajas; la mitad pasó 1 minuto por el ácido ascórbico al 1 %. Medí las dos ahora: es el tiempo 0. Si no, ese dato se pierde.'); });
+  $('#me-cortar').addEventListener('click', () => { S.man = manzana(); S.t = 0; S.ult = null; S.reg = S.reg.filter(r => !FRUTA(r.id)); if (!FRUTA(S.i)) S.i = 'm'; pintarMesa(); guardarS(); decir('Manzana cortada en rodajas; la mitad pasó 1 minuto por el ácido ascórbico al 1 %, y la otra, por agua destilada. Medí las dos ahora: es el tiempo 0. Si no, ese dato se pierde.'); });
   $$('#me-reloj ~ .botones [data-min]').forEach(b => b.addEventListener('click', () => {
     if (S.t === null) return decir('Primero cortá la manzana.', true);
     if (S.t >= 90) return decir('Pasó una hora y media: la serie ya terminó. Podés cortar otra manzana.', true);
@@ -1685,7 +1693,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
       <label class="campo">Reflectancia de la carta (%)<input id="fo-ref" data-guardar inputmode="decimal" value="90"></label></div>
       <div class="readouts" id="fo-ro"></div><div class="explain" id="fo-fb" aria-live="polite"></div></div></div>
     <div data-informe="Mediciones sobre fotos propias" data-orden="7"><div class="tabla-wrap" style="margin-top:14px"><table class="reg" id="fo-tab"><thead><tr><th>Zona</th><th>RGB</th><th>${LS} / ${AS} / ${BS}</th><th>${DE} con la 1.ª</th><th class="no-print">Pasar al cuadro 47.1</th><th class="no-print"></th></tr></thead><tbody></tbody></table></div></div>
-    <p class="modelo"><b>Cómo calcula.</b> Promedia los píxeles de la zona en valores lineales, los divide por los de la carta blanca, multiplica por la reflectancia de la carta y convierte a CIELab (sRGB, blanco D65). Sin carta marcada, convierte directamente. <b>No es del manual:</b> la reflectancia del 90 %, que es una suposición razonable para un papel blanco mate; si tu carta trae el dato, ponelo. El resultado sirve para <b>comparar</b> fotos hechas en las mismas condiciones, no reemplaza a un colorímetro. Una luz LED de baja calidad o una foto con filtros o retoque automático alteran el resultado.</p>`;
+    <p class="modelo"><b>Cómo calcula.</b> Promedia los píxeles de la zona en valores lineales, los divide por los de la carta blanca, multiplica por la reflectancia de la carta y convierte a CIELab (sRGB, blanco D65). Sin carta marcada, convierte directamente. <b>Valor del modelo:</b> la reflectancia del 90 %, que es una suposición razonable para un papel blanco mate; si tu carta trae el dato, ponelo. El resultado sirve para <b>comparar</b> fotos hechas en las mismas condiciones, no reemplaza a un colorímetro. Una luz LED de baja calidad o una foto con filtros o retoque automático alteran el resultado.</p>`;
   const cvF = $('#fo-cv'), cxF = cvF.getContext('2d', { willReadFrequently: true }); let imgF = null, mira = [320, 210], cartaF = null, posW = null, marcas = [], teclado = false, FO = LD.obtener('fotos', []);
   if (!Array.isArray(FO)) FO = [];
   const refF = () => { const v = leer($('#fo-ref').value); return v > 20 && v <= 100 ? v / 100 : .9; };
@@ -1755,7 +1763,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
       <div class="sel-ab">${[['L', LS, 0, 100], ['a', AS, -60, 80], ['b', BS, -60, 90]].map(([k, t, a, b], i) => `<label class="desl"><span>${t}</span><input type="range" min="${a}" max="${b}" step="0.1" data-e="${i}"><output id="es-o${k}"></output></label>`).join('')}</div>
       <div class="par-ojo" id="es-par" style="height:104px;border-width:12px"><div></div><div></div></div>
       <div class="readouts" id="es-ro"></div><div class="explain" id="es-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Ecuación 47.1 del manual. <b>No son del manual:</b> ${D0} (CIEDE2000, con los tres factores <i>k</i> iguales a 1) y las coordenadas de los jugos, que están entre las publicadas para jugos de cinco variedades de naranja. La conversión supone una pantalla sRGB.</p>`;
+    <p class="modelo"><b>Modelo.</b> Ecuación 47.1. <b>Valores del modelo:</b> ${D0} (CIEDE2000, con los tres factores <i>k</i> iguales a 1) y las coordenadas de los jugos, que están entre las publicadas para jugos de cinco variedades de naranja. La conversión supone una pantalla sRGB.</p>`;
   let ES = [EJ.ej[1].slice(), EJ.ej[2].slice()], esM = 0, esL = null, esIm = null;
   const cvE = $('#es-cv'), cxE = cvE.getContext('2d'), eX = a => 30 + (a + 70) / 170 * 440, eY = b => 450 - (b + 70) / 170 * 440;
   function plano(L) {
@@ -1774,7 +1782,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
     const [A, B] = ES, e = COL.dE(A, B), z = COL.d00(A, B), cr = q => COL.C(q[1], q[2]), h = q => cr(q) < .05 ? '—' : num(COL.h(q[1], q[2]), 1) + '°', g = ES.map(COL.gamut);
     $('#es-ro').innerHTML = RO(num(e, 1), DE + ' (47.1)') + RO(num(z, 1), D0) + RO(`${num(cr(A), 1)} · ${num(cr(B), 1)}`, '<i>C</i>* de A y B') + RO(`${h(A)} · ${h(B)}`, '<i>h</i> de A y B');
     const D = B.map((v, i) => Math.abs(v - A[i])), mx = D.indexOf(Math.max(...D));
-    $('#es-fb').innerHTML = !g[0] || !g[1] ? `El color ${!g[0] ? 'A' : 'B'} no existe en una pantalla sRGB: se muestra el más parecido. Una foto tampoco lo registraría bien.` : e < .05 ? 'Los dos colores son iguales.' : e > 2 && z < e * .5 ? `La fórmula de 1976 da ${num(e, 1)} y CIEDE2000 ${num(z, 1)}. En un color saturado, el ojo distingue peor las diferencias de croma.` : z > e * 1.3 ? 'Cerca del gris ocurre lo contrario: el ojo distingue muy bien un cambio de tono, y CIEDE2000 da más que la fórmula 47.1.' : `Lo que más cambia es ${[LS, AS, BS][mx]} (${num(D[mx], 1)}). ${e < 1 ? 'Según la referencia del manual, no se percibe.' : e > 5 ? 'Según la referencia del manual, se percibe claramente.' : 'Está en la zona intermedia: se nota con las muestras juntas.'}`;
+    $('#es-fb').innerHTML = !g[0] || !g[1] ? `El color ${!g[0] ? 'A' : 'B'} no existe en una pantalla sRGB: se muestra el más parecido. Una foto tampoco lo registraría bien.` : e < .05 ? 'Los dos colores son iguales.' : e > 2 && z < e * .5 ? `La fórmula de 1976 da ${num(e, 1)} y CIEDE2000 ${num(z, 1)}. En un color saturado, el ojo distingue peor las diferencias de croma.` : z > e * 1.3 ? 'Cerca del gris ocurre lo contrario: el ojo distingue muy bien un cambio de tono, y CIEDE2000 da más que la fórmula 47.1.' : `Lo que más cambia es ${[LS, AS, BS][mx]} (${num(D[mx], 1)}). ${e < 1 ? 'Según la referencia de la práctica, no se percibe.' : e > 5 ? 'Según la referencia de la práctica, se percibe claramente.' : 'Está en la zona intermedia: se nota con las muestras juntas.'}`;
   }
   $$('#sim-esp [data-e]').forEach(r => r.addEventListener('input', () => { ES[esM][+r.dataset.e] = +r.value; pintarEsp(); }));
   $$('#sim-esp [data-m]').forEach(b => b.addEventListener('click', () => { esM = +b.dataset.m; pintarEsp(); }));
@@ -1827,7 +1835,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
       <label class="campo"><span>Altura del aceite usado: <b id="al-lu"></b></span><input type="range" id="al-u" min="0.5" max="6" step="0.1" value="2"></label>
       <label class="campo">Fondo<select id="al-f"><option value="0.9">blanco</option><option value="0.18">gris</option><option value="0.04">negro</option></select></label>
       <div class="readouts" id="al-ro"></div><div class="explain" id="al-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> El aceite absorbe según la ley de Lambert-Beer y la luz recorre dos veces la altura, de ida y de vuelta. El color se integra entre 400 y 700 nm con luz D65. <b>No es del manual:</b> los dos espectros de absorción, que son ilustrativos (más absorción hacia el violeta, mayor en el usado), y las reflectancias de los fondos. No incluye el reflejo de la superficie ni la turbidez. El jugo es turbio: buena parte de la luz vuelve desde la pulpa sin llegar al fondo, así que la altura lo afecta menos.</p>`;
+    <p class="modelo"><b>Modelo.</b> El aceite absorbe según la ley de Lambert-Beer y la luz recorre dos veces la altura, de ida y de vuelta. El color se integra entre 400 y 700 nm con luz D65. <b>Valor del modelo:</b> los dos espectros de absorción, que son ilustrativos (más absorción hacia el violeta, mayor en el usado), y las reflectancias de los fondos. No incluye el reflejo de la superficie ni la turbidez. El jugo es turbio: buena parte de la luz vuelve desde la pulpa sin llegar al fondo, así que la altura lo afecta menos.</p>`;
   function pintarAlt() {
     const n = +$('#al-n').value, u = +$('#al-u').value, f = +$('#al-f').value, A = aceite('nuevo', n, f), B = aceite('usado', u, f), e = COL.dE(A, B), r = COL.dE(aceite('nuevo', 2, .9), aceite('usado', 2, .9)), cf = COL.css(COL.linLab([f, f, f]));
     $('#al-ln').textContent = num(n, 1) + ' cm'; $('#al-lu').textContent = num(u, 1) + ' cm';
@@ -1888,7 +1896,7 @@ code{font-size:.9em;background:var(--sheet);border-radius:5px;padding:1px 6px;ov
       if (!hay) { $('#d-' + k).textContent = $('#z-' + k).textContent = '—'; return; } if (!s) { $('#d-' + k).textContent = $('#z-' + k).textContent = 'tapado'; return; }
       const e = COL.dE(p, q); $('#d-' + k).textContent = num(e, 1); $('#z-' + k).textContent = num(COL.d00(p, q), 1); n++; if ((e < 1 ? '0' : e <= 5 ? '1' : '2') === s) c++; else dif.push(t.toLowerCase());
     });
-    $('#per-fb').innerHTML = n ? `Tu apreciación coincide con la escala del manual en ${c} de ${n} pares.${dif.length ? ` No coincide en: ${dif.join('; ')}. Puede ser el ojo, la pantalla o la fórmula: mirá ${D0}.` : ''} Entre 1 y 5 se tomó “se nota mirando con atención”.` : 'Las muestras de color salen del cuadro 47.1.';
+    $('#per-fb').innerHTML = n ? `Tu apreciación coincide con la escala de la práctica en ${c} de ${n} pares.${dif.length ? ` No coincide en: ${dif.join('; ')}. Puede ser el ojo, la pantalla o la fórmula: mirá ${D0}.` : ''} Entre 1 y 5 se tomó “se nota mirando con atención”.` : 'Las muestras de color salen del cuadro 47.1.';
   }
 
   /* ---------- Cálculo guiado ---------- */

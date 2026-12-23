@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -462,7 +470,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -495,9 +503,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <p class="lead">El ion hierro(III) y el ion tiocianato forman un complejo de color rojo sangre:</p>
   <div class="formula ec" aria-label="Fe 3+ acuoso más SCN − acuoso, en equilibrio con FeSCN 2+ acuoso. Kf igual a la concentración de FeSCN 2+ sobre el producto de las concentraciones de Fe 3+ y SCN −. Ecuación 17.1"><span class="up">Fe<sup>3+</sup>(aq) + SCN<sup>−</sup>(aq) ⇌ FeSCN<sup>2+</sup>(aq)</span><span><i>K</i><sub>f</sub> =</span><span class="frac"><span><span class="up br">[FeSCN<sup>2+</sup>]</span></span><span><span class="up br">[Fe<sup>3+</sup>][SCN<sup>−</sup>]</span></span></span><span class="up eq-n">(17.1)</span></div>
   <p>Como solo el complejo absorbe luz de manera apreciable a 447 nm, su concentración en el equilibrio se mide con un colorímetro o espectrofotómetro, aplicando la ley de Lambert-Beer (<i>A</i> = <i>ε b</i> [FeSCN<sup>2+</sup>]).</p>
-  <p>Para calibrar se preparan soluciones con un gran exceso de Fe<sup>3+</sup>: el equilibrio queda tan desplazado hacia la derecha que prácticamente todo el tiocianato pasa a complejo, y [FeSCN<sup>2+</sup>] ≈ [SCN<sup>−</sup>]<sub>inicial</sub>. Luego se preparan mezclas con concentraciones comparables de ambos reactivos, se mide su absorbancia, se obtiene [FeSCN<sup>2+</sup>]<sub>eq</sub> con la curva de calibración y, con un cuadro de concentraciones iniciales, cambio y equilibrio, se calcula <i>K</i><sub>f</sub>.</p>
+  <p>Para calibrar se preparan soluciones con un gran exceso de Fe<sup>3+</sup>: el equilibrio queda tan desplazado hacia la derecha que casi todo el tiocianato (cerca del 93 %) pasa a complejo, y [FeSCN<sup>2+</sup>] ≈ [SCN<sup>−</sup>]<sub>inicial</sub>. El 7 % que falta se corrige en los <a href="#correccion">cálculos</a>. Luego se preparan mezclas con concentraciones comparables de ambos reactivos, se mide su absorbancia, se obtiene [FeSCN<sup>2+</sup>]<sub>eq</sub> con la curva de calibración y, con un cuadro de concentraciones iniciales, cambio y equilibrio, se calcula <i>K</i><sub>f</sub>.</p>
   <div class="bloque-extra"><span class="tag">Complementario</span>
-    <h3 style="margin-top:4px">¿Cuánto es “prácticamente todo”?</h3>
+    <h3 style="margin-top:4px">¿Cuánto es “casi todo”?</h3>
     <div class="cols c-11"><div class="pila">
       <label class="campo"><span>[Fe<sup>3+</sup>] inicial en el patrón: <b id="ex-l"></b></span><input type="range" id="ex-fe" min="0" max="24" step="1" value="19" aria-label="Concentración inicial de hierro(III) en el patrón"></label>
       <label class="campo"><span><i>K</i><sub>f</sub> supuesta: <b id="ex-kl"></b></span><input type="range" id="ex-k" min="100" max="200" step="10" value="160" aria-label="Constante supuesta"></label>
@@ -505,9 +513,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <div class="escena" id="ex-fig"></div></div>
     <p class="note" id="ex-nota" aria-live="polite"></p>
   </div>
-  <p>Si el cálculo es correcto, todas las mezclas deben dar aproximadamente el mismo valor de <i>K</i><sub>f</sub>, aunque sus concentraciones iniciales sean distintas: esa es la prueba experimental de que <i>K</i> es constante a temperatura constante. El hierro(III) se usa en medio de ácido nítrico para evitar su hidrólisis.</p>
-  <div class="nota extra obs"><p><b>“Prácticamente todo” es cerca del 93 %.</b> Los patrones tienen [Fe<sup>3+</sup>] = 10,0 × 0,200/25 = 0,0800 mol L<sup>−1</sup>. Con el <i>K</i><sub>f</sub> = 160 del ejemplo de 17.7, el tiocianato complejado es 160 × 0,0800/(1 + 160 × 0,0800) = 93 %. Falta un 7 % en todos los patrones por igual: la recta sale perfecta, pero su pendiente es un 7 % menor que <i>ε b</i>. Con esa recta, cada <i>x</i> resulta un 8 % mayor y <i>K</i><sub>f</sub>, un 10 % mayor (176 en vez de 160). En <a href="#correccion">Cálculos</a> hay una forma de corregirlo.</p></div>
-  <div class="nota extra obs"><p><b>Que <i>K</i><sub>f</sub> dé constante no prueba que sea correcta.</b> El error anterior sube las cinco constantes en la misma proporción: siguen siendo iguales entre sí, y las cinco están corridas. La constancia es una prueba necesaria, no suficiente. Probalo en <a href="#sim-k">¿Constante o correcta?</a></p></div>
+  <p>Si el cálculo es correcto, todas las mezclas deben dar aproximadamente el mismo valor de <i>K</i><sub>f</sub>, aunque sus concentraciones iniciales sean distintas. Eso apoya que <i>K</i> es constante a temperatura constante, pero no prueba que su valor sea correcto: un error de la calibración corre los cinco por igual. El hierro(III) se usa en medio de ácido nítrico para evitar su hidrólisis.</p>
+  <div class="nota extra"><p><b>De dónde sale el 93 %.</b> Los patrones tienen [Fe<sup>3+</sup>] = 10,0 × 0,200/25 = 0,0800 mol L<sup>−1</sup>. Con el <i>K</i><sub>f</sub> = 160 del ejemplo de 17.7, el tiocianato complejado es 160 × 0,0800/(1 + 160 × 0,0800) = 93 %. Falta un 7 % en todos los patrones por igual: la recta sale perfecta, pero su pendiente es un 7 % menor que <i>ε b</i>. Con esa recta, cada <i>x</i> resulta un 8 % mayor y <i>K</i><sub>f</sub>, un 10 % mayor (176 en vez de 160). En <a href="#correccion">Cálculos</a> hay una forma de corregirlo.</p></div>
+  <div class="nota extra"><p><b>Que <i>K</i><sub>f</sub> dé constante no prueba que sea correcta.</b> El error anterior sube las cinco constantes en la misma proporción: siguen siendo iguales entre sí, y las cinco están corridas. La constancia es una prueba necesaria, no suficiente. Probalo en <a href="#sim-k">¿Constante o correcta?</a></p></div>
 
 </section>
 
@@ -523,51 +531,51 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="17.3, 17.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 17</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Colorímetro o espectrofotómetro con cubetas de 1 cm (o tubos de Nessler para el método visual), matraces aforados de 25 mL, pipetas graduadas de 5 mL y 10 mL con propipeta, buretas y vasos pequeños.</p>
-  <p><b>Reactivos.</b> Nitrato de hierro(III) 0,200 M y 0,002 00 M, ambos en HNO<sub>3</sub> 0,5 M; tiocianato de potasio o de amonio 0,002 00 M; HNO<sub>3</sub> 0,5 M.</p>
+  <p><b>Materiales.</b> Colorímetro o espectrofotómetro con cubetas de 1 cm (o tubos de Nessler para el método visual), matraces aforados de 25 mL (siete), pipetas graduadas de 5 mL y 10 mL con propipeta, buretas y vasos pequeños, cinco tubos de ensayo con gradilla, termómetro y papel tissue.</p>
+  <p><b>Reactivos.</b> Nitrato de hierro(III) 0,200 M y 0,002 00 M, ambos en HNO<sub>3</sub> 0,5 M; tiocianato de potasio o de amonio 0,002 00 M, preparado el mismo día en HNO<sub>3</sub> 0,5 M; HNO<sub>3</sub> 0,5 M.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>¿En qué se disuelve el tiocianato?</b> El manual aclara que el hierro va en HNO<sub>3</sub> 0,5 M, pero del tiocianato no dice nada. Si va en agua, las mezclas no tienen todas el mismo ácido: el tubo 1 queda con HNO<sub>3</sub> 0,45 M y el tubo 5, con 0,25 M. Cambia la fuerza iónica, y con ella <i>K</i><sub>f</sub>: con valores de bibliografía se estima un aumento cercano al 30 % del tubo 1 al 5, justo lo que la práctica quiere demostrar que no ocurre. Se evita preparando el tiocianato 0,002 00 M también en HNO<sub>3</sub> 0,5 M, el mismo día.</p></div>
-  <div class="nota extra obs"><p><b>Faltan en la lista:</b> cinco tubos de ensayo con gradilla (paso 3), un termómetro (<i>K</i> es constante solo a temperatura constante) y papel tissue para secar las cubetas. El método visual con tubos de Nessler se nombra acá, pero el procedimiento no lo desarrolla.</p></div>
-  <div class="nota extra obs"><p><b>Conviene medir el tiocianato con la bureta.</b> El primer patrón lleva 1 mL. Con la pipeta graduada de 10 mL (± 0,05 mL, cuadro A.8) la incertidumbre es del 5 %; con la bureta de 25 mL (± 0,03 mL), del 3 %. Las cifras de “5,00 mL” y “10,00 mL” del paso 3 también piden bureta o pipeta aforada.</p></div>
+  <div class="nota extra"><p><b>Por qué el tiocianato también va en ácido.</b> Si fuera en agua, las mezclas no tienen todas el mismo ácido: el tubo 1 queda con HNO<sub>3</sub> 0,45 M y el tubo 5, con 0,25 M. Cambia la fuerza iónica, y con ella <i>K</i><sub>f</sub>: con valores de bibliografía se estima un aumento cercano al 30 % del tubo 1 al 5, justo lo que la práctica quiere demostrar que no ocurre. Podés comprobarlo en la <a href="#sim-mesa">mesada virtual</a>.</p></div>
+  <div class="nota extra"><p><b>El método visual</b> con tubos de Nessler es otra forma de hacerlo. Esta práctica se hace con el colorímetro.</p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 17.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 17.10</span></h3>
   <div class="fds-grid">
-    <article class="fds"><h4>Nitrato de hierro(III) nonahidratado (Fe(NO<sub>3</sub>)<sub>3</sub> · 9 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS07"></span>GHS03 (comburente), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H272, H315, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Tiocianato de amonio (NH<sub>4</sub>SCN)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302, H312, H332, H412; libera gas tóxico en contacto con ácidos (EUH032) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Ácido nítrico concentrado (65 % a 70 %) (HNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico) a partir del 70 %</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314; H331 a partir del 70 % (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Nitrato de hierro(III) nonahidratado (Fe(NO<sub>3</sub>)<sub>3</sub> · 9 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05"></span>GHS03 (comburente), GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H272, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Tiocianato de amonio (NH<sub>4</sub>SCN) o de potasio (KSCN)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302, H312, H332, H318, H412; libera gas tóxico en contacto con ácidos (EUH032) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Ácido nítrico concentrado (65 % a 70 %) (HNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico)</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314, H331, EUH071 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Tres datos para confirmar contra la FDS del frasco.</b> (1) Nitrato de hierro(III): la ficha de Sigma-Aldrich (producto 216828) indica H314, quemaduras graves en la piel y lesiones oculares, y no H315 y H319. (2) Tiocianatos: las fichas de MilliporeSigma para el de amonio y el de potasio agregan H318, lesiones oculares graves; además, el manual permite usar el de potasio pero no trae su hoja. (3) Ácido nítrico: la clasificación europea ya asigna H331 (tóxico por inhalación) y EUH071 a las soluciones de hasta 70 %, no a partir del 70 %. En los tres casos, los anteojos no son opcionales.</p></div>
+  <div class="nota extra"><p><b>Confirmar con la FDS de cada frasco.</b> Las fichas consultadas coinciden en que los tres reactivos pueden dañar los ojos. Usar siempre anteojos.</p></div>
 
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="17.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 17</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-17-1"><div class="escena" id="fig171"></div>
-    <figcaption><b>Figura 17.1:</b> Equilibrio hierro(III)-tiocianato medido por colorimetría.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Sobre la figura 17.1.</b> Se redibujó con los datos y las formas del original. Tres detalles para tener en cuenta: (1) la línea se curva hacia arriba, pero <i>A</i> = <i>ε b c</i> es una recta; (2) los matraces aparecen llenos hasta la mitad del bulbo, y el enrase va en la marca del cuello; (3) los tubos de la parte 2 tienen los mismos rojos que los patrones, cuando en realidad son bastante más claros: contienen entre 25 y 150 µmol L<sup>−1</sup> de complejo, contra 80 a 400 de los patrones.</p></div>
+    <figcaption><b>Figura 17.1:</b> Equilibrio hierro(III)-tiocianato medido por colorimetría. Calibración en línea recta, matraces enrasados en la marca y mezclas más claras que los patrones.</figcaption></figure>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <p class="parte"><span class="num">Parte 1</span>Curva de calibración</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>En cinco matraces de 25 mL, colocar 10,0 mL de Fe<sup>3+</sup> 0,200 M y 1, 2, 3, 4 y 5 mL de SCN<sup>−</sup> 0,002 00 M. Enrasar con HNO<sub>3</sub> 0,5 M y mezclar.<br><a class="ir no-print" href="#sim-mesa">Prepararlos en la mesada virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>En siete matraces de 25 mL, colocar 10,0 mL de Fe<sup>3+</sup> 0,200 M y 0,25; 0,50; 1, 2, 3, 4 y 5 mL de SCN<sup>−</sup> 0,002 00 M, medidos con bureta. Enrasar con HNO<sub>3</sub> 0,5 M y mezclar.<br><a class="ir no-print" href="#sim-mesa">Prepararlos en la mesada virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Medir la absorbancia de cada una a 447 nm, usando HNO<sub>3</sub> 0,5 M como blanco.<br><a class="ir no-print" href="#sim-lambda">¿Por qué 447 nm? →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Los patrones no cubren las mezclas.</b> El primer patrón tiene 80 µmol L<sup>−1</sup>, y el propio ejemplo de 17.7 (tubo 3, <i>x</i> = 77 µmol L<sup>−1</sup>) queda por debajo; los tubos 1 y 2, mucho más. Con los datos del ejemplo, tres de las cinco mezclas se leen fuera del intervalo medido. En el otro extremo, los patrones 4 y 5 dan absorbancias altas (cerca de 1,4 y 1,7), donde muchos colorímetros pierden linealidad. Sugerencia: agregar dos patrones con 0,25 y 0,50 mL de SCN<sup>−</sup> (20 y 40 µmol L<sup>−1</sup>).</p></div>
-  <div class="nota extra obs"><p><b>El blanco no tiene hierro.</b> Los patrones llevan Fe<sup>3+</sup> 0,0800 M, que puede absorber algo a 447 nm; el blanco de HNO<sub>3</sub> no lo descuenta. Si absorbe, sube todos los patrones por igual: el efecto aparece en la ordenada al origen, no en la pendiente. Por eso conviene usar la pendiente, como pide 17.8, y no forzar la recta por el origen. La práctica hermana del Tomo III (capítulo 12) usa un blanco de HNO<sub>3</sub> con hierro. Si se hace así, la concentración de hierro del blanco debe ser la de las soluciones que se miden: 0,0800 M para los patrones y 0,001 00 M para las mezclas.</p></div>
+  <div class="nota extra"><p><b>Por qué hay patrones de 0,25 y 0,50 mL.</b> El patrón de 1 mL tiene 80 µmol L<sup>−1</sup>, y el propio ejemplo de 17.7 (tubo 3, <i>x</i> = 77 µmol L<sup>−1</sup>) queda por debajo; los tubos 1 y 2, mucho más. Sin los patrones de 20 y 40 µmol L<sup>−1</sup>, tres de las cinco mezclas se leerían fuera del intervalo medido. En el otro extremo, los patrones 4 y 5 dan absorbancias altas (cerca de 1,4 y 1,7), donde muchos colorímetros pierden linealidad. Si eso ocurre en el tuyo, trazá la recta sin ellos.</p></div>
+  <div class="nota extra"><p><b>El blanco no tiene hierro.</b> Los patrones llevan Fe<sup>3+</sup> 0,0800 M, que puede absorber algo a 447 nm; el blanco de HNO<sub>3</sub> no lo descuenta. Si absorbe, sube todos los patrones por igual: el efecto aparece en la ordenada al origen, no en la pendiente. Por eso conviene usar la pendiente, como pide 17.8, y no forzar la recta por el origen. La práctica hermana del Tomo III (capítulo 12) usa un blanco de HNO<sub>3</sub> con hierro. Si se hace así, la concentración de hierro del blanco debe ser la de las soluciones que se miden: 0,0800 M para los patrones y 0,001 00 M para las mezclas.</p></div>
   <p class="parte"><span class="num">Parte 2</span>Mezclas en equilibrio</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>En cinco tubos rotulados, mezclar 5,00 mL de Fe<sup>3+</sup> 0,002 00 M con 1, 2, 3, 4 y 5 mL de SCN<sup>−</sup> 0,002 00 M, y completar a 10,00 mL con HNO<sub>3</sub> 0,5 M.<br><a class="ir no-print" href="#sim-mesa">Preparar las mezclas →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Mezclar, esperar 5 minutos y medir la absorbancia de cada una.<br><a class="ir no-print" href="#sim-mesa">Medirlas →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>En cinco tubos rotulados, mezclar 5,00 mL de Fe<sup>3+</sup> 0,002 00 M con 1, 2, 3, 4 y 5 mL de SCN<sup>−</sup> 0,002 00 M, y completar a 10,00 mL con HNO<sub>3</sub> 0,5 M (4, 3, 2, 1 y 0 mL, en ese orden, medidos con bureta).<br><a class="ir no-print" href="#sim-mesa">Preparar las mezclas →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Mezclar, esperar 5 minutos y medir la absorbancia de cada una. Medir los patrones y las mezclas en la misma hora, lejos del sol, y anotar la temperatura.<br><a class="ir no-print" href="#sim-mesa">Medirlas →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>“Completar a 10,00 mL” en un tubo sin marca.</b> Un tubo de ensayo no tiene aforo: hay que calcular y medir el volumen de HNO<sub>3</sub> de cada uno (4, 3, 2, 1 y 0 mL). Es lo que pide la <a href="#sim-mesa">mesada virtual</a>.</p></div>
-  <div class="nota extra obs"><p><b>Cinco minutos, pero los mismos para todos.</b> 17.7 avisa que el complejo se decolora con el tiempo y la luz. Conviene medir los patrones y las mezclas dentro de un mismo lapso corto después de prepararlos, no dejarlos para la clase siguiente, y anotar la temperatura, que el cuadro 17.1 no pide.</p></div>
+  
+  
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="17.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 17</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p>El ácido nítrico 0,5 M es irritante y el nitrato de hierro(III) es comburente: usar guantes y anteojos de seguridad. El tiocianato libera gases tóxicos con ácidos fuertes concentrados o en caliente: no calentar las mezclas.</p>
-  <p><b>Residuos:</b> reunir las soluciones, neutralizar y recoger en el frasco de metales pesados (anexo A.3).</p>
-  <div class="nota extra obs"><p><b>Nunca lavandina.</b> El anexo A.3.3 trata los cianuros con hipoclorito, y alguien podría extender la receta al tiocianato por el parecido del nombre. No corresponde: el tiocianato con lavandina desprende gases tóxicos. Se neutraliza con bicarbonato o carbonato de sodio, de a poco porque burbujea, y va a metales pesados. Tampoco enjuagar la pileta o el material con lavandina mientras haya restos.</p></div>
+  <p><b>Residuos:</b> reunir las soluciones, neutralizar de a poco con bicarbonato de sodio (burbujea) y recoger en el frasco de metales pesados (anexo A.3). No usar lavandina: con el tiocianato desprende gases tóxicos.</p>
+  <div class="nota extra"><p><b>Nunca lavandina.</b> El anexo A.3.3 trata los cianuros con hipoclorito, y alguien podría extender la receta al tiocianato por el parecido del nombre. No corresponde: el tiocianato con lavandina desprende gases tóxicos. Se neutraliza con bicarbonato o carbonato de sodio, de a poco porque burbujea, y va a metales pesados. Tampoco enjuagar la pileta o el material con lavandina mientras haya restos.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Qué se hace con cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada uno.</p></div>
@@ -650,7 +658,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <p class="note" id="k-txt" style="margin-top:10px"></p>
   </div>
   <div class="pregunta" data-informe="¿Es constante Kf?" data-orden="8" style="margin-top:18px"><label for="disc-k" style="font-weight:600">Comentá si <i>K</i><sub>f</sub> es constante. ¿Hay una tendencia del tubo 1 al 5 o los valores se dispersan al azar?</label><textarea id="disc-k" data-guardar></textarea></div>
-  <div class="nota extra"><p><b>Para comparar.</b> A 25 °C, la bibliografía da entre 138 y 146 con fuerza iónica 0,5 M, y alrededor de 120 con 1 M (valores reunidos por Below, Connick y Coppel, <i>J. Am. Chem. Soc.</i> 1958, 80, 2961). El manual no da un valor de referencia. Un resultado de 160 a 210 siguiendo el procedimiento al pie de la letra es esperable: se explica por el exceso insuficiente y por la fuerza iónica.</p></div>
+  <div class="nota extra"><p><b>Para comparar.</b> A 25 °C, la bibliografía da entre 138 y 146 con fuerza iónica 0,5 M, y alrededor de 120 con 1 M (valores reunidos por Below, Connick y Coppel, <i>J. Am. Chem. Soc.</i> 1958, 80, 2961). Con el tiocianato en HNO<sub>3</sub> 0,5 M y sin corregir el exceso insuficiente, son esperables valores de 155 a 165; con la <a href="#correccion">corrección</a>, cercanos a 140. Con el tiocianato en agua, los valores suben de un tubo al siguiente.</p></div>
 </section>
 
 <section class="hoja" id="preguntas" data-titulo="Preguntas de discusión" data-ref="17.9">
@@ -687,7 +695,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 17, pp. 67–70, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -695,7 +703,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -785,7 +793,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1357,8 +1365,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* =========================================================
    FQ-017 · Constante de equilibrio del complejo hierro(III)-tiocianato
    por colorimetría (Tomo II, capítulo 17) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1378,11 +1386,11 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Modelo químico
      ======================================================= */
-  // Del manual (17.3 y 17.4): concentraciones y volúmenes
+  // De la práctica (17.3 y 17.4): concentraciones y volúmenes
   const C_FE = 0.2, C_FE2 = 2e-3, C_S = 2e-3, C_AC = 0.5, V_M = 25, L_NM = 447;
   // Tomo III, ejemplo de 12.7
   const EPS = 4700;
-  // Supuestos (no son del manual)
+  // Supuestos
   const EPS_FE = 0.2;          // absortividad del Fe(III) en HNO3 a 447 nm
   const DESV = 0.0006;         // fracción de color que se pierde por minuto
   /** Complejo en equilibrio: raíz física de x = K (a − x)(b − x). */
@@ -1432,7 +1440,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const f = `M${L} ${y} L${L} ${bot - r} A${r} ${r} 0 0 0 ${R} ${bot - r} L${R} ${y}`;
     return `<path d="${f} Z" fill="#fff" fill-opacity=".6"/>${hl > 0 ? `<clipPath id="${id}"><path d="${f} Z"/></clipPath><rect x="${L}" y="${bot - hl}" width="${w}" height="${hl}" fill="${col}" clip-path="url(#${id})"/><path d="M${L} ${bot - hl} H${R}" stroke="#8A6A5E" stroke-width="1"/>` : ''}<path d="M${L - 3} ${y - 3} L${L} ${y + 1} L${L} ${bot - r} A${r} ${r} 0 0 0 ${R} ${bot - r} L${R} ${y + 1} L${R + 3} ${y - 3} Z" fill="none" stroke="#5F7F93" stroke-width="1.8" stroke-linejoin="round"/>`;
   }
-  /** Matraz aforado; nivel: 'aforo' o 'medio' (como en la figura del manual). */
+  /** Matraz aforado; nivel: 'aforo' o 'medio'. */
   function matraz(x, y, col, nivel, txt) {
     const b = `M${x - 6} ${y + 14} V${y + 58} C${x - 14} ${y + 66} ${x - 34} ${y + 78} ${x - 34} ${y + 104} Q${x - 34} ${y + 126} ${x - 20} ${y + 126} H${x + 20} Q${x + 34} ${y + 126} ${x + 34} ${y + 104} C${x + 34} ${y + 78} ${x + 14} ${y + 66} ${x + 6} ${y + 58} V${y + 14}`, id = 'mz' + (++nClip), yy = nivel === 'medio' ? y + 78 : y + 36;
     return `<path d="${b} Z" fill="#EAF3F8" fill-opacity=".7"/>${col ? `<clipPath id="${id}"><path d="${b} Z"/></clipPath><rect x="${x - 36}" y="${yy}" width="72" height="${y + 128 - yy}" fill="${col}" clip-path="url(#${id})"/>` : ''}<path d="${b}" fill="none" stroke="#16222A" stroke-width="1.7"/><path d="M${x - 8} ${y + 36} H${x + 8}" stroke="#C2452D" stroke-width="1.8"/><path d="M${x - 9} ${y} H${x + 9} L${x + 6} ${y + 15} H${x - 6} Z" fill="#fff" stroke="#16222A" stroke-width="1.5"/>${txt ? `<text class="f-t" x="${x}" y="${y + 108}" text-anchor="middle">${txt}</text>` : ''}`;
@@ -1445,7 +1453,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     nes: [30, 70].map((x, i) => `<path d="M${x - 11} 12 V128 H${x + 11} V12" fill="#EAF3F8" stroke="#5F7F93" stroke-width="1.8"/><rect x="${x - 10}" y="36" width="20" height="91" fill="${i ? '#E8694A' : '#F6C3A8'}"/>`).join(''),
     pro: '<ellipse cx="50" cy="46" rx="24" ry="26" fill="#C2452D" stroke="#8F2F1E" stroke-width="1.5"/><rect x="45" y="70" width="10" height="50" rx="3" fill="#C2452D" stroke="#8F2F1E" stroke-width="1.3"/><circle cx="50" cy="34" r="4" fill="#8F2F1E"/><circle cx="38" cy="54" r="4" fill="#8F2F1E"/><circle cx="50" cy="92" r="4" fill="#8F2F1E"/>'
   };
-  $('#galeria-materiales').innerHTML = [[null, 'Colorímetro o espectrofotómetro', PIEZA.esp], [null, 'Cubetas de 1 cm', PIEZA.cub], [null, 'Tubos de Nessler (método visual)', PIEZA.nes], ['matrazAforado', 'Matraces aforados de 25 mL'], ['pipetaGraduada', 'Pipetas graduadas de 5 y 10 mL'], [null, 'Propipeta', PIEZA.pro], ['bureta', 'Buretas'], ['vaso', 'Vasos pequeños']]
+  $('#galeria-materiales').innerHTML = [[null, 'Colorímetro o espectrofotómetro', PIEZA.esp], [null, 'Cubetas de 1 cm', PIEZA.cub], [null, 'Tubos de Nessler (método visual)', PIEZA.nes], ['matrazAforado', 'Matraces aforados de 25 mL'], ['pipetaGraduada', 'Pipetas graduadas de 5 y 10 mL'], [null, 'Propipeta', PIEZA.pro], ['bureta', 'Buretas'], ['vaso', 'Vasos pequeños'], ['gradilla', 'Tubos de ensayo con gradilla']]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t}</div>`).join('');
 
   const GHS = {
@@ -1456,7 +1464,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   };
   $$('[data-picto]').forEach(el => { el.innerHTML = el.dataset.picto.split(' ').map(k => `<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="${k}: ${GHS[k][0]}"><title>${k}: ${GHS[k][0]}</title><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/>${GHS[k][1]}</svg>`).join(''); });
 
-  /* ---------- Figura 17.1 (redibujo; datos, niveles y colores del original) ---------- */
+  /* ---------- Figura 17.1 ---------- */
   (function figura() {
     const T = (x, y, t, a, z) => `<text class="f-t" x="${x}" y="${y}" text-anchor="${a || 'middle'}"${z ? ` style="font-size:${z}px"` : ''}>${t}</text>`;
     const caja = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f || '#FBF0D0'}" stroke="#4A5A63" stroke-width="1.2"/>`;
@@ -1464,19 +1472,19 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const AZ = '#1F6FE0', RJ = '#D0021B';
     let s = `<defs><marker id="f7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker><marker id="f7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="${AZ}"/></marker></defs>`;
     s += marco(4, 4, 892, 250, AZ) + caja(14, 60, 288, 76) + T(56, 92, 'Fe³⁺', 0, 20) + T(94, 92, '+', 0, 20) + T(136, 92, 'SCN⁻', 0, 20) + T(177, 93, '⇌', 0, 24) + T(242, 92, 'FeSCN²⁺', 0, 20) + T(56, 118, '(acuoso)') + T(136, 118, '(acuoso)') + T(242, 118, '(complejo rojo)');
-    [['#F3F8FC', 'Blanco', '(HNO₃ 0,5 M)'], ['#F8D3C6', '1,0 mL'], ['#F2A57F', '2,0 mL'], ['#F29682', '3,0 mL'], ['#EF6A5C', '4,0 mL'], ['#EA3A22', '5,0 mL']].forEach((q, i) => { const x = 356 + i * 97; s += matraz(x, 14, q[0], 'medio', '25 mL') + caja(x - 45, 150, 90, 44) + T(x, 168, q[1]) + T(x, 186, q[2] || 'SCN⁻', 0, q[2] ? 12.5 : 14); });
+    [['#F3F8FC', 'Blanco', '(HNO₃ 0,5 M)'], ['#FDF0EA', '0,25 mL'], ['#FBE3D8', '0,50 mL'], ['#F8D3C6', '1,0 mL'], ['#F2A57F', '2,0 mL'], ['#F29682', '3,0 mL'], ['#EF6A5C', '4,0 mL'], ['#EA3A22', '5,0 mL']].forEach((q, i) => { const x = 348 + i * 73; s += matraz(x, 14, q[0], 'aforo', '25 mL') + caja(x - 34, 150, 68, 44) + T(x, 168, q[1], 0, 13) + T(x, 186, q[2] || 'SCN⁻', 0, q[2] ? 10.5 : 13); });
     s += '<path d="M312 200 q0 10 10 10 H588 q10 0 10 8 q0 -8 10 -8 H876 q10 0 10 -10" fill="none" stroke="#16222A" stroke-width="1.7"/>' + caja(480, 219, 236, 26) + T(598, 237, 'Patrones (curva de calibración)');
     s += marco(4, 262, 390, 268, AZ) + aparato(16, 352, '', '<tspan font-style="italic">A</tspan> = 0,000') + caja(60, 272, 158, 46) + T(139, 291, 'Espectrofotómetro') + T(139, 310, '(λ = 447 nm)') + '<path d="M130 318 L112 356" stroke="#16222A" stroke-width="1.6" marker-end="url(#f7)"/>' + caja(284, 272, 96, 46) + T(332, 291, 'Cubeta') + T(332, 310, '(1,00 cm)') + '<path d="M334 318 V346" stroke="#16222A" stroke-width="1.6" marker-end="url(#f7)"/>' + `<g transform="translate(300 364) scale(1.24)">${cubeta(0, 0, '#F06A50', 72)}</g>`;
     const X = c => 460 + c * .945, Y = a => 478 - a;
     s += marco(402, 262, 494, 268, AZ) + '<path d="M460 478 V276" stroke="#16222A" stroke-width="2" marker-end="url(#f7)"/><path d="M460 478 H884" stroke="#16222A" stroke-width="2" marker-end="url(#f7)"/>' + `<text class="f-t" transform="translate(436 380) rotate(-90)" text-anchor="middle">Absorbancia (A)</text>` + T(664, 519, 'Concentración de FeSCN²⁺ (mol L⁻¹)');
-    const P = [[0, 0], [80, 25], [160, 57], [240, 100], [320, 146], [400, 194]];
+    const P = [0, 20, 40, 80, 160, 240, 320, 400].map(c => [c, c * .47]);
     ['0', '8,0 × 10⁻⁵', '1,6 × 10⁻⁴', '2,4 × 10⁻⁴', '3,2 × 10⁻⁴', '4,0 × 10⁻⁴'].forEach((t, i) => { s += `<path d="M${X(i * 80)} 478 v6" stroke="#16222A" stroke-width="1.6"/>` + T(X(i * 80), 499, t, 0, 12.5); });
     s += `<path d="${P.map((p, i) => (i ? 'L' : 'M') + X(p[0]) + ' ' + Y(p[1])).join(' ')}" fill="none" stroke="#E0332B" stroke-width="2.2"/>${P.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5.5" fill="#fff" stroke="#E0332B" stroke-width="2.2"/>`).join('')}`;
-    s += caja(476, 270, 204, 112) + T(578, 288, 'Parte 2: Mezclas en equilibrio', 0, 13) + ['#F7A766', '#F68B1E', '#F2701F', '#EF4F22', '#E8301C'].map((c, i) => T(502 + i * 38, 307, i + 1) + tubo(502 + i * 38, 316, 18, 58, 48, c)).join('') + caja(756, 416, 126, 38) + `<text x="819" y="441" text-anchor="middle" style="font:italic 600 19px var(--serif)">A = ε · b · c</text>`;
+    s += caja(476, 270, 204, 112) + T(578, 288, 'Parte 2: Mezclas en equilibrio', 0, 13) + ['#FCEBE3', '#FADFD4', '#F8D1C3', '#F6C2AD', '#F4B39A'].map((c, i) => T(502 + i * 38, 307, i + 1) + tubo(502 + i * 38, 316, 18, 58, 48, c)).join('') + caja(756, 416, 126, 38) + `<text x="819" y="441" text-anchor="middle" style="font:italic 600 19px var(--serif)">A = ε · b · c</text>`;
     const av = (x, y) => `<path d="M${x} ${y} L${x + 38} ${y + 66} H${x - 38} Z" fill="#fff" stroke="${RJ}" stroke-width="7" stroke-linejoin="round"/><text x="${x}" y="${y + 58}" text-anchor="middle" style="font:700 44px var(--sans)" fill="${RJ}">!</text>`;
     s += marco(4, 538, 440, 128, RJ, '#FEF9EC') + av(62, 566) + T(114, 596, 'Cubetas por las', 'start', 19) + T(114, 620, 'caras esmeriladas.', 'start', 19) + cubeta(344, 554, '#F06A50', 66) + `<path d="M306 612 H338" stroke="${AZ}" stroke-width="3" marker-end="url(#f7a)"/><path d="M432 612 H400" stroke="${AZ}" stroke-width="3" marker-end="url(#f7a)"/>`;
     s += marco(452, 538, 444, 128, RJ, '#FEF9EC') + av(510, 566) + T(562, 596, 'Ajustar el cero', 'start', 19) + T(562, 620, 'con el blanco.', 'start', 19) + '<rect x="716" y="552" width="168" height="100" rx="9" fill="#CDD3D6" stroke="#3A4750" stroke-width="3"/><rect x="732" y="564" width="136" height="38" rx="6" fill="#CFE9C6" stroke="#16222A" stroke-width="1.6"/><text x="800" y="590" text-anchor="middle" style="font:600 19px var(--sans)"><tspan font-style="italic">A</tspan> = 0,000</text><rect x="766" y="614" width="68" height="28" rx="6" fill="#8CC3F0" stroke="#16222A" stroke-width="1.5"/>' + T(800, 633, 'Cero', 0, 15);
-    $('#fig171').innerHTML = `<svg viewBox="0 0 900 670" role="img" aria-label="Fe 3+ más SCN − en equilibrio con FeSCN 2+. Blanco de HNO3 0,5 M y cinco patrones de 25 mL con 1,0 a 5,0 mL de SCN −. Espectrofotómetro a 447 nm con cubeta de 1,00 cm. Gráfico de absorbancia en función de la concentración, de 0 a 4,0 × 10⁻⁴ mol/L, y cinco mezclas en equilibrio. Avisos: tomar las cubetas por las caras esmeriladas y ajustar el cero con el blanco.">${s}</svg>`;
+    $('#fig171').innerHTML = `<svg viewBox="0 0 900 670" role="img" aria-label="Fe 3+ más SCN − en equilibrio con FeSCN 2+. Blanco de HNO3 0,5 M y siete patrones de 25 mL con 0,25 a 5,0 mL de SCN −. Espectrofotómetro a 447 nm con cubeta de 1,00 cm. Recta de absorbancia en función de la concentración, de 0 a 4,0 × 10⁻⁴ mol/L, y cinco mezclas en equilibrio. Avisos: tomar las cubetas por las caras esmeriladas y ajustar el cero con el blanco.">${s}</svg>`;
   })();
 
   (function residuos() {
@@ -1521,7 +1529,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
      Fundamento: ¿cuánto es "prácticamente todo"?
      ======================================================= */
   (function exceso() {
-    // 25 posiciones en escala logarítmica de 0,0010 a 0,20 mol/L; la 19 es la del manual
+    // 25 posiciones en escala logarítmica de 0,0010 a 0,20 mol/L; la 19 es la de la práctica
     const fe = i => (i === 19 ? 0.08 : Number((0.08 * 10 ** ((i - 19) / 10)).toPrecision(2)));
     function pintar() {
       const c = fe(+$('#ex-fe').value), K = +$('#ex-k').value, s = 2.4e-4, x = eqx(c, s, K), f = x / s;
@@ -1537,8 +1545,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Simulador 1: mesada
      ======================================================= */
-  const VP = [1, 2, 3, 4, 5, 0.25, 0.5], NOM = VP.map(v => v * C_S / V_M);   // patrones: 1 a 5 del manual; 6 y 7, agregados
-  const INI = () => ({ v: 1, ses: { pip: +U(-.025, .025).toFixed(3), bur: +U(-.01, .01).toFixed(3) }, ins: 'pip', scn: 'agua', fe: '10', ext: false, T: 25, hno: ['', '', '', '', ''], P: [], E: [], t: 0, tP: 0, tE: 0, sel: 'B', bl: 'hno3', enj: true, ap: 'lab', l: 500, cero: null, prev: 0, lect: [], ult: null });
+  const VP = [1, 2, 3, 4, 5, 0.25, 0.5], NOM = VP.map(v => v * C_S / V_M);   // patrones: 1 a 5 de la práctica; 6 y 7, agregados
+  const INI = () => ({ v: 1, ses: { pip: +U(-.025, .025).toFixed(3), bur: +U(-.01, .01).toFixed(3) }, ins: 'pip', scn: 'ac', fe: '10', ext: true, T: 25, hno: ['', '', '', '', ''], P: [], E: [], t: 0, tP: 0, tE: 0, sel: 'B', bl: 'hno3', enj: true, ap: 'lab', l: 500, cero: null, prev: 0, lect: [], ult: null });
   const D = Object.assign(INI(), LD.obtener('mesa', {}));
   const guardar = () => LD.poner('mesa', D);
   $('#sim-mesa').innerHTML = `<h3>Mesada: preparar y medir <span class="tag">Complementario</span></h3>
@@ -1547,8 +1555,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="se-ctl">
       <div class="grupo"><p class="g-t">1 · Patrones (25 mL)</p>
         <label class="campo">Medir los volúmenes con<select id="me-ins"><option value="pip">pipeta graduada (± 0,05 mL)</option><option value="bur">bureta (± 0,03 mL)</option></select></label>
-        <label class="campo">Tiocianato 0,002 00 M disuelto en<select id="me-scn"><option value="agua">agua</option><option value="ac">HNO₃ 0,5 M</option></select></label>
-        <label class="campo">Fe³⁺ 0,200 M en cada matraz<select id="me-fe"><option value="10">10,0 mL (manual)</option><option value="5">5,0 mL</option><option value="2">2,0 mL</option><option value="1">1,0 mL</option></select></label>
+        <label class="campo">Tiocianato 0,002 00 M disuelto en<select id="me-scn"><option value="ac">HNO₃ 0,5 M</option><option value="agua">agua</option></select></label>
+        <label class="campo">Fe³⁺ 0,200 M en cada matraz<select id="me-fe"><option value="10">10,0 mL (procedimiento)</option><option value="5">5,0 mL</option><option value="2">2,0 mL</option><option value="1">1,0 mL</option></select></label>
         <label class="chk" style="margin-top:6px"><input type="checkbox" id="me-ext">Agregar patrones de 0,25 y 0,50 mL</label>
         <div class="botones"><button class="btn sm" type="button" data-a="pat">Preparar los patrones</button></div></div>
       <div class="grupo"><p class="g-t">2 · Mezclas (10,00 mL)</p>
@@ -1562,7 +1570,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
         <label class="campo"><span>Longitud de onda: <b id="me-ll"></b></span><input type="range" id="me-l" min="400" max="600" step="1"></label>
         <div class="botones"><button class="btn ghost sm" type="button" data-a="lm">− 1 nm</button><button class="btn ghost sm" type="button" data-a="lM">+ 1 nm</button></div>
         <label class="campo">Aparato<select id="me-aps"><option value="lab">de laboratorio (luz parásita 0,1 %)</option><option value="edu">educativo (luz parásita 0,6 %)</option></select></label>
-        <label class="campo">Blanco<select id="me-bl"><option value="hno3">HNO₃ 0,5 M (manual)</option><option value="feP">HNO₃ con Fe³⁺ 0,0800 M</option><option value="feE">HNO₃ con Fe³⁺ 0,001 00 M</option></select></label>
+        <label class="campo">Blanco<select id="me-bl"><option value="hno3">HNO₃ 0,5 M (procedimiento)</option><option value="feP">HNO₃ con Fe³⁺ 0,0800 M</option><option value="feE">HNO₃ con Fe³⁺ 0,001 00 M</option></select></label>
         <div class="botones"><button class="btn sm" type="button" data-a="cero">Poner el blanco y ajustar el cero</button></div>
         <label class="campo">Solución en la cubeta<select id="me-sel"></select></label>
         <label class="chk" style="margin-top:4px"><input type="checkbox" id="me-enj">Enjuagar la cubeta con la solución</label>
@@ -1570,7 +1578,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <h4>Lecturas</h4>
     <div class="bitacora" id="me-bit" data-informe="Registro del laboratorio virtual" data-orden="10"></div>
     <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" data-a="pasar">Pasar las lecturas al cuadro 17.1</button><button class="btn warn sm" type="button" id="me-nuevo">Empezar de nuevo</button></div>
-    <p class="modelo"><b>Modelo.</b> Cada solución lleva su balance de moles y se resuelve el equilibrio 1:1, que se supone inmediato. <b>Del manual:</b> concentraciones, volúmenes, 447 nm y cubeta de 1 cm; <i>ε</i> = 4700 L mol<sup>−1</sup> cm<sup>−1</sup> es el del ejemplo del Tomo III, capítulo 12. <b>No son del manual:</b> ${KF} aparente según la fuerza iónica, con una ecuación de tipo Davies ajustada a valores de bibliografía entre 0,4 y 1 M (138 a 146 con 0,5 M; ajuste dentro del 5 %) y extrapolada por debajo; Δ<i>H</i> = −6,7 kJ mol<sup>−1</sup>; absortividad del Fe<sup>3+</sup> de 0,2 L mol<sup>−1</sup> cm<sup>−1</sup>, pérdida de color del 3,6 % por hora, 4 % de resto en la cubeta sin enjuagar, luz parásita y sesgo de las pipetas, todos supuestos ilustrativos. No se simulan la hidrólisis ni los complejos superiores. Cada lectura tarda 1 minuto. El dibujo no está a escala.</p>`;
+    <p class="modelo"><b>Modelo.</b> Cada solución lleva su balance de moles y se resuelve el equilibrio 1:1, que se supone inmediato. <b>Datos de la práctica:</b> concentraciones, volúmenes, 447 nm y cubeta de 1 cm; <i>ε</i> = 4700 L mol<sup>−1</sup> cm<sup>−1</sup> es el del ejemplo del Tomo III, capítulo 12. <b>Valores del modelo:</b> ${KF} aparente según la fuerza iónica, con una ecuación de tipo Davies ajustada a valores de bibliografía entre 0,4 y 1 M (138 a 146 con 0,5 M; ajuste dentro del 5 %) y extrapolada por debajo; Δ<i>H</i> = −6,7 kJ mol<sup>−1</sup>; absortividad del Fe<sup>3+</sup> de 0,2 L mol<sup>−1</sup> cm<sup>−1</sup>, pérdida de color del 3,6 % por hora, 4 % de resto en la cubeta sin enjuagar, luz parásita y sesgo de las pipetas, todos supuestos ilustrativos. No se simulan la hidrólisis ni los complejos superiores. Cada lectura tarda 1 minuto. El dibujo no está a escala.</p>`;
   const nomS = k => (k[0] === 'P' ? `Patrón ${k === 'P6' ? '0,25 mL' : k === 'P7' ? '0,50 mL' : k[1]}` : `Mezcla ${k[1]}`);
   const sol = k => (k[0] === 'P' ? D.P : D.E).find(q => q.k === k);
   const xDe = q => { const t0 = q.k[0] === 'P' ? D.tP : D.tE; return eqx(q.fe, q.s, Kf(q.I, D.T)) * Math.max(0, 1 - DESV * (D.t - t0)); };
@@ -1580,7 +1588,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const vf = +D.fe; D.tP = D.t;
     D.P = VP.map((v, i) => { const vs = Math.max(.01, v + errV()), f = C_FE * (vf + errV()) / V_M; return { k: 'P' + (i + 1), s: C_S * vs / V_M, fe: f, I: C_AC * (D.scn === 'ac' ? 1 : 1 - vs / V_M) + 6 * f }; }).slice(0, D.ext ? 7 : 5);
     D.lect = D.lect.filter(r => r.k[0] !== 'P'); if (D.sel === 'B') D.sel = 'P1';
-    fbM(`Patrones enrasados y mezclados. ${vf === 10 ? '' : `Con ${num(vf, 1)} mL de Fe³⁺ el exceso es menor que el del manual: mirá qué pasa con la pendiente y con ${KF}. `}Los volúmenes reales se apartan un poco de los nominales, como en el laboratorio. ${D.cero ? 'Ya podés medir.' : 'Ahora ajustá el cero con el blanco.'}`);
+    fbM(`Patrones enrasados y mezclados. ${vf === 10 ? '' : `Con ${num(vf, 1)} mL de Fe³⁺ el exceso es menor que el del procedimiento: mirá qué pasa con la pendiente y con ${KF}. `}Los volúmenes reales se apartan un poco de los nominales, como en el laboratorio. ${D.cero ? 'Ya podés medir.' : 'Ahora ajustá el cero con el blanco.'}`);
   }
   function prepE() {
     const h = D.hno.map(leer); const falta = h.findIndex(v => !(v >= 0));
@@ -1596,7 +1604,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   function cero() {
     const resto = D.enj ? 0 : .04 * D.prev, cf = { hno3: 0, feP: .08, feE: .001 }[D.bl];
     D.cero = { l: D.l, A: crudo(eps(D.l) * resto + epsFe(D.l) * cf), bl: D.bl, ap: D.ap, sucio: resto * EPS > .002 }; D.prev = resto; D.t += 1; D.ult = { A: 0, k: 'B' };
-    fbM(`Cero ajustado a ${D.l} nm con ${$('#me-bl').selectedOptions[0].text}. ${D.cero.sucio ? 'La cubeta tenía restos coloridos: ese color se va a restar de todas las lecturas.' : D.l !== L_NM ? 'El manual pide medir a 447 nm.' : D.bl === 'hno3' ? 'Es el blanco del manual.' : ''}`, D.cero.sucio || D.l !== L_NM);
+    fbM(`Cero ajustado a ${D.l} nm con ${$('#me-bl').selectedOptions[0].text}. ${D.cero.sucio ? 'La cubeta tenía restos coloridos: ese color se va a restar de todas las lecturas.' : D.l !== L_NM ? 'La práctica pide medir a 447 nm.' : D.bl === 'hno3' ? 'Es el blanco que pide el procedimiento.' : ''}`, D.cero.sucio || D.l !== L_NM);
   }
   function medir(k) {
     const q = sol(k), x = xDe(q), c = D.enj ? x : .96 * x + .04 * D.prev, ob = [];
@@ -1669,7 +1677,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <label class="campo"><span>Longitud de onda: <b id="la-l"></b></span><input type="range" id="la-x" min="400" max="650" step="1" value="560"></label>
       <div class="botones"><button class="btn ghost sm" type="button" id="la-447">Ir a 447 nm</button></div>
       <div class="escena" id="la-f"></div><div class="readouts" id="la-ro"></div><div class="explain" id="la-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Mezcla 3 del ejemplo de 17.7: 77 µmol L<sup>−1</sup> de complejo y [${FE}]<sub>eq</sub> = 923 µmol L<sup>−1</sup>, en cubeta de 1 cm. <b>No es del manual:</b> la forma de la banda, una curva suave con máximo cerca de 450 nm y sin detalle fino; la altura se fijó con <i>ε</i> = 4700 L mol<sup>−1</sup> cm<sup>−1</sup> a 447 nm. Los colores de la luz son aproximados.</p>`;
+    <p class="modelo"><b>Modelo.</b> Mezcla 3 del ejemplo de 17.7: 77 µmol L<sup>−1</sup> de complejo y [${FE}]<sub>eq</sub> = 923 µmol L<sup>−1</sup>, en cubeta de 1 cm. <b>Valor del modelo:</b> la forma de la banda, una curva suave con máximo cerca de 450 nm y sin detalle fino; la altura se fijó con <i>ε</i> = 4700 L mol<sup>−1</sup> cm<sup>−1</sup> a 447 nm. Los colores de la luz son aproximados.</p>`;
   function pintarL() {
     const l = +$('#la-x').value, c = 7.7e-5, A = eps(l) * c, W = 600, H = 320, x0 = 62, x1 = 580, y0 = 262, y1 = 24, X = v => x0 + (v - 400) / 250 * (x1 - x0), Y = a => y0 - a / .4 * (y0 - y1);
     let s = `<defs><linearGradient id="la-gr">${Array.from({ length: 26 }, (_, i) => `<stop offset="${i / 25}" stop-color="${COLOR.luz(400 + i * 10)}"/>`).join('')}</linearGradient></defs><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="10" fill="url(#la-gr)"/>`;
@@ -1696,7 +1704,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <button class="btn sm" type="button" id="lc-ir">Hacer el cambio</button><button class="btn ghost sm" type="button" id="lc-0">Empezar de nuevo</button></div>
     <div class="sim-grid"><div class="escena" id="lc-f"></div><figure class="grafico" id="lc-g" style="margin:0"></figure></div>
     <div class="explain" id="lc-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> <i>Q</i> = [${FS}]/([${FE}][${SCN}]). Justo después del cambio las cantidades de cada ion todavía no cambiaron; después el sistema avanza hasta que <i>Q</i> = ${KF}. <b>No son del manual:</b> ${KF} a fuerza iónica 0,5 M constante, su variación con la temperatura (Δ<i>H</i> = −6,7 kJ mol<sup>−1</sup>) y los volúmenes agregados. El eje de tiempo es esquemático: en el tubo, el equilibrio se restablece en segundos. El frío se simula porque el manual pide no calentar las mezclas.</p>`;
+    <p class="modelo"><b>Modelo.</b> <i>Q</i> = [${FS}]/([${FE}][${SCN}]). Justo después del cambio las cantidades de cada ion todavía no cambiaron; después el sistema avanza hasta que <i>Q</i> = ${KF}. <b>Valores del modelo:</b> ${KF} a fuerza iónica 0,5 M constante, su variación con la temperatura (Δ<i>H</i> = −6,7 kJ mol<sup>−1</sup>) y los volúmenes agregados. El eje de tiempo es esquemático: en el tubo, el equilibrio se restablece en segundos. El frío se simula porque la práctica pide no calentar las mezclas.</p>`;
   let LC;
   const eqLC = q => { const a = q.fe / q.V, b = q.s / q.V, x = eqx(a, b, Kf(.5, q.T)); return { a: a - x, b: b - x, x }; };   // fe, s en mol; V en L
   function lc0() { LC = { q: { fe: 1e-5, s: 6e-6, V: .01, T: 25 }, H: [], u: null }; const e = eqLC(LC.q); LC.H = [{ i: e, f: e, t: 'inicio' }]; $('#lc-p').value = ''; $('#lc-fb').classList.remove('mal'); $('#lc-fb').innerHTML = 'Mezcla 3 en equilibrio a 25 °C. Hacé tu primera predicción.'; pintarLC(); }
@@ -1737,14 +1745,14 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
      ======================================================= */
   $('#sim-k').innerHTML = `<h3>¿Constante o correcta? <span class="tag">Complementario</span></h3>
     <p>Los cinco tubos sin errores al azar. Introducí un error sistemático por vez y mirá si ${KF} se corre pareja o cambia de un tubo a otro.</p>
-    <div class="botones" style="margin-bottom:12px"><button class="btn ghost sm" type="button" data-p="man">Procedimiento del manual, tiocianato en agua</button><button class="btn ghost sm" type="button" data-p="ac">Tiocianato en HNO₃ 0,5 M</button><button class="btn ghost sm" type="button" data-p="poco">Poco exceso de hierro</button><button class="btn ghost sm" type="button" data-p="bl">Blanco sucio en las mezclas</button><button class="btn ghost sm" type="button" data-p="scn">Tiocianato mal preparado</button></div>
+    <div class="botones" style="margin-bottom:12px"><button class="btn ghost sm" type="button" data-p="man">Tiocianato en agua</button><button class="btn ghost sm" type="button" data-p="ac">Tiocianato en HNO₃ 0,5 M</button><button class="btn ghost sm" type="button" data-p="poco">Poco exceso de hierro</button><button class="btn ghost sm" type="button" data-p="bl">Blanco sucio en las mezclas</button><button class="btn ghost sm" type="button" data-p="scn">Tiocianato mal preparado</button></div>
     <div class="sim-grid"><figure class="grafico ancho" id="kk-g" style="margin:0"></figure><div class="pila">
       <label class="campo"><span>[Fe³⁺] en los patrones: <b id="kk-lf"></b></span><input type="range" id="kk-f" min="0" max="4" step="1" value="4"></label>
       <label class="campo"><span>Error en la concentración real del tiocianato: <b id="kk-ls"></b></span><input type="range" id="kk-s" min="-10" max="10" step="1" value="0"></label>
       <label class="campo"><span>Error fijo en la absorbancia de las mezclas: <b id="kk-la"></b></span><input type="range" id="kk-o" min="-20" max="20" step="2" value="0"></label>
-      <label class="campo">Tiocianato disuelto en<select id="kk-ac"><option value="0">agua</option><option value="1">HNO₃ 0,5 M</option></select></label></div></div>
+      <label class="campo">Tiocianato disuelto en<select id="kk-ac"><option value="1">HNO₃ 0,5 M</option><option value="0">agua</option></select></label></div></div>
     <div class="readouts" id="kk-ro" style="margin-top:12px"></div><div class="explain" id="kk-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> El mismo de la mesada, a 25 °C y sin errores al azar; <i>x</i> = <i>A</i>/(<i>ε b</i>) con la pendiente de los cinco patrones. La “verdadera” es la ${KF} que el modelo asigna a la fuerza iónica de cada tubo. <b>No son del manual</b> los errores propuestos ni la dependencia con la fuerza iónica, que por debajo de 0,4 M es una extrapolación.</p>`;
+    <p class="modelo"><b>Modelo.</b> El mismo de la mesada, a 25 °C y sin errores al azar; <i>x</i> = <i>A</i>/(<i>ε b</i>) con la pendiente de los cinco patrones. La “verdadera” es la ${KF} que el modelo asigna a la fuerza iónica de cada tubo. <b>Valores del modelo:</b> los errores propuestos ni la dependencia con la fuerza iónica, que por debajo de 0,4 M es una extrapolación.</p>`;
   const FES = [.002, .008, .02, .04, .08];
   function calcK(fe, es, o, ac) {
     const m = recta([1, 2, 3, 4, 5].map(v => { const c = v * 8e-5; return [c, EPS * eqx(fe, c * (1 + es), Kf(C_AC * (ac ? 1 : 1 - v / 25) + 6 * fe))]; })).m;
@@ -1752,7 +1760,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   }
   function pintarK() {
     const fe = FES[+$('#kk-f').value], es = +$('#kk-s').value / 100, o = +$('#kk-o').value / 1000, ac = $('#kk-ac').value === '1', R = calcK(fe, es, o, ac), v = R.map(r => r.k).filter(isFinite), st = LD.inc.estadistica(v), kv = R.reduce((s, r) => s + r.K, 0) / 5;
-    $('#kk-lf').textContent = num(fe, 4) + ' mol L⁻¹' + (fe === .08 ? ' (manual)' : ''); $('#kk-ls').textContent = `${es > 0 ? '+' : es < 0 ? '−' : ''}${num(Math.abs(es * 100), 0)} %`; $('#kk-la').textContent = `${o > 0 ? '+' : o < 0 ? '−' : ''}${num(Math.abs(o), 3)}`;
+    $('#kk-lf').textContent = num(fe, 4) + ' mol L⁻¹' + (fe === .08 ? ' (procedimiento)' : ''); $('#kk-ls').textContent = `${es > 0 ? '+' : es < 0 ? '−' : ''}${num(Math.abs(es * 100), 0)} %`; $('#kk-la').textContent = `${o > 0 ? '+' : o < 0 ? '−' : ''}${num(Math.abs(o), 3)}`;
     const W = 600, H = 320, x0 = 56, x1 = 584, y0 = 262, y1 = 40, top = Math.max(250, Math.ceil(Math.max(...v, 200) / 50) * 50), paso = top > 600 ? Math.ceil(top / 300) * 50 : 50, X = i => x0 + 50 + i * (x1 - x0 - 100) / 4, Y = k => y0 - lim(k, 0, top) / top * (y0 - y1); let s = '';
     for (let k = 0; k <= top; k += paso) s += `<path class="gr-grid" d="M${x0} ${Y(k)} H${x1}"/><text class="gr-eje" x="${x0 - 8}" y="${Y(k) + 4}" text-anchor="end">${k}</text>`;
     s += `<path d="M${x0} ${Y(st.promedio)} H${x1}" stroke="#1E6B57" stroke-dasharray="6 4" stroke-width="1.5"/>`;
@@ -1810,7 +1818,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   function ice() {
     const i = +$('#ice-t').value, q = xs(), n = isFinite(campo('kx' + i)) ? campo('kx' + i) * 1e-6 : NaN, hay = n > 0 && n < cero0(i), x = hay ? n : i === 3 ? 7.7e-5 : NaN, m = v => (isFinite(v) ? num(v * 1000, 3) : '—'), b = cero0(i);
     $('#ice').innerHTML = `<thead><tr><th>mmol L<sup>−1</sup></th><th>${FE}</th><th>${SCN}</th><th>${FS}</th></tr></thead><tbody><tr><th scope="row">Inicial</th><td class="num">1,000</td><td class="num">${m(b)}</td><td class="num">0</td></tr><tr><th scope="row">Cambio</th><td class="num">−<i>x</i></td><td class="num">−<i>x</i></td><td class="num">+<i>x</i></td></tr><tr><th scope="row">Equilibrio</th><td class="num">${m(1e-3 - x)}</td><td class="num">${m(b - x)}</td><td class="num">${m(x)}</td></tr></tbody>`;
-    $('#ice-fb').innerHTML = hay ? `Con tu <i>x</i> del tubo ${i}. ${KF} se calcula con estas concentraciones pasadas a mol L<sup>−1</sup>.` : i === 3 ? 'Con la <i>x</i> del ejemplo del manual, 0,077 mmol L<sup>−1</sup>. Cuando anotes tu <i>x</i>, el cuadro la usa.' : 'Anotá tu <i>x</i> de este tubo, más abajo, para completar la última fila.';
+    $('#ice-fb').innerHTML = hay ? `Con tu <i>x</i> del tubo ${i}. ${KF} se calcula con estas concentraciones pasadas a mol L<sup>−1</sup>.` : i === 3 ? 'Con la <i>x</i> del ejemplo del 0,077 mmol L<sup>−1</sup>. Cuando anotes tu <i>x</i>, el cuadro la usa.' : 'Anotá tu <i>x</i> de este tubo, más abajo, para completar la última fila.';
     return q;
   }
   $('#ice-t').addEventListener('change', ice);
@@ -1846,9 +1854,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   }
   function filaIt(m, fr) { const K = mezA().map((A, i) => kDe(A / m, 1e-3, cero0(i + 1))).filter(k => k > 0 && isFinite(k)), s = LD.inc.estadistica(K); return { m, fr, K: s.promedio, s: s.desvio }; }
   function pintarIt() {
-    $('#it-tab').innerHTML = `<thead><tr><th>Vuelta</th><th>SCN<sup>−</sup> complejado en los patrones</th><th><i>ε b</i> (L mol<sup>−1</sup>)</th><th>${KF} promedio</th></tr></thead><tbody>${IT.f.length ? IT.f.map((f, i) => `<tr><td>${i ? i : 'manual'}</td><td class="num">${num(100 * f.fr, 1)} %</td><td class="num">${num(f.m, 0)}</td><td class="num">${num(f.K, 0)}</td></tr>`).join('') : '<tr><td colspan="4">Completá el cuadro 17.1 para empezar.</td></tr>'}</tbody>`;
+    $('#it-tab').innerHTML = `<thead><tr><th>Vuelta</th><th>SCN<sup>−</sup> complejado en los patrones</th><th><i>ε b</i> (L mol<sup>−1</sup>)</th><th>${KF} promedio</th></tr></thead><tbody>${IT.f.length ? IT.f.map((f, i) => `<tr><td>${i ? i : 'inicial'}</td><td class="num">${num(100 * f.fr, 1)} %</td><td class="num">${num(f.m, 0)}</td><td class="num">${num(f.K, 0)}</td></tr>`).join('') : '<tr><td colspan="4">Completá el cuadro 17.1 para empezar.</td></tr>'}</tbody>`;
     const n = IT.f.length, u = IT.f[n - 1]; $('#it-paso').disabled = !n; const fin = n > 2 && Math.abs(u.K / IT.f[n - 2].K - 1) < .002;
-    $('#it-fb').innerHTML = !n ? '' : n === 1 ? 'La primera fila supone que todo el tiocianato de los patrones está complejado, como en el manual.' : `${KF} pasó de ${num(IT.f[0].K, 0)} a ${num(u.K, 0)}. ${fin ? 'Ya no cambia. ' : ''}Esta corrección usa la misma ${KF} para patrones y mezclas, aunque no tengan la misma fuerza iónica: mejora el resultado, no lo vuelve exacto.`;
+    $('#it-fb').innerHTML = !n ? '' : n === 1 ? 'La primera fila supone que todo el tiocianato de los patrones está complejado.' : `${KF} pasó de ${num(IT.f[0].K, 0)} a ${num(u.K, 0)}. ${fin ? 'Ya no cambia. ' : ''}Esta corrección usa la misma ${KF} para patrones y mezclas, aunque no tengan la misma fuerza iónica: mejora el resultado, no lo vuelve exacto.`;
   }
   $('#it-paso').addEventListener('click', () => { const u = IT.f[IT.f.length - 1]; if (!u || !(u.K > 0) || IT.f.length > 8) return; const P = calib().map(p => [eqx(.08, p[0], u.K), p[1], p[0]]), r = recta(P); IT.f.push(filaIt(r.m, P.reduce((s, p) => s + p[0] / p[2], 0) / P.length)); pintarIt(); });
   $('#it-cero').addEventListener('click', reiniciarIt);

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -498,7 +506,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -531,7 +539,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   <p class="lead">Las propiedades coligativas dependen del número de partículas disueltas. Un no electrolito como la urea aporta una partícula por molécula. Un electrolito se disocia: el NaCl aporta dos iones (Na<sup>+</sup> y Cl<sup>−</sup>) y el CaCl<sub>2</sub>, tres. Para incluir este efecto se usa el <b>factor de van ’t Hoff</b>, <i>i</i>:</p>
   <div class="formula" aria-label="Delta T c igual a i por K c por m. Ecuación 15.1"><span>∆T<sub>c</sub></span><span class="up">=</span><span>i K<sub>c</sub> m</span><span class="up eq-n">(15.1)</span></div>
   <p>Para el agua, <i>K</i><sub>c</sub> = 1,86 K kg mol<sup>−1</sup>.</p>
-  <p>Si la disociación fuera completa y los iones se comportaran como partículas independientes, <i>i</i> sería 1 para la urea, 2 para el NaCl y 3 para el CaCl<sub>2</sub>. En la práctica, los valores medidos son algo menores, porque los iones de carga opuesta se atraen y una fracción se comporta como <b>pares iónicos</b>. El efecto aumenta con la concentración y con la carga de los iones.</p>
+  <p>Si la disociación fuera completa y los iones se comportaran como partículas independientes, <i>i</i> sería 1 para la urea, 2 para el NaCl y 3 para el CaCl<sub>2</sub>. En la práctica, los valores medidos son algo menores, porque los iones de carga opuesta se atraen y una fracción se comporta como <b>pares iónicos</b>. El efecto aumenta con la carga de los iones y, en soluciones diluidas, también con la concentración. En soluciones más concentradas la tendencia puede invertirse.</p>
   <p>Este fenómeno explica el uso de sal para derretir el hielo de las rutas y de mezclas de hielo y sal como baños refrigerantes.</p>
   <div class="bloque-extra" id="particulas"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Contar partículas</h3>
@@ -542,7 +550,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     <p class="note">Un par iónico (recuadro punteado) cuenta como una sola partícula. Es un esquema: no están dibujadas las moléculas de agua, y en la solución los pares se forman y se separan todo el tiempo.</p>
   </div>
   <div class="nota extra"><p><b><i>m</i> es la molalidad</b>: moles de soluto por kilogramo de <b>agua</b>, no de solución. No confundirla con una masa ni con la molaridad.</p></div>
-  <div class="nota extra obs"><p><b>Observación principal: el efecto de la concentración no es siempre el mismo.</b> El texto dice que la diferencia con el ideal aumenta con la concentración. Se cumple en soluciones diluidas, pero no en todo el intervalo. Para el CaCl<sub>2</sub>, los datos publicados dan <i>i</i> ≈ 2,55 a 0,1 molal y 2,74 a 0,5 molal: al concentrar, <i>i</i> <b>sube</b>, y por encima de unos 0,85 molal supera 3. Recién por debajo de 0,1 molal el valor vuelve a acercarse a 3 al diluir. Conviene tenerlo en cuenta al corregir la pregunta 3; se puede recorrer en el <a href="#sim-conc">simulador 2</a>.</p></div>
+  <div class="nota extra"><p><b>El caso del CaCl<sub>2</sub>.</b> Para el CaCl<sub>2</sub>, los datos publicados dan <i>i</i> ≈ 2,55 a 0,1 molal y 2,74 a 0,5 molal: al concentrar, <i>i</i> <b>sube</b>, y por encima de unos 0,85 molal supera 3. Recién por debajo de 0,1 molal el valor vuelve a acercarse a 3 al diluir. Se puede recorrer en el <a href="#sim-conc">simulador 2</a>.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="15.2">
@@ -557,36 +565,36 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="15.3, 15.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 15</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubo de ensayo grande, termómetro de 0,1 °C (o digital) con agitador de alambre, vaso de precipitados de 600 mL para el baño refrigerante, balanza, probeta, cronómetro y soporte.</p>
+  <p><b>Materiales.</b> Tubo de ensayo grande, termómetro de 0,1 °C con escala desde −15 °C (o digital) con agitador de alambre, vaso de precipitados de 600 mL para el baño refrigerante, balanza (0,01 g), probeta, cronómetro, soporte y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Urea, cloruro de sodio, cloruro de calcio anhidro (o dihidratado, corrigiendo la masa), hielo picado, sal gruesa y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El termómetro tiene que llegar bajo cero.</b> La lista pide divisiones de 0,1 °C, pero no el intervalo. Un termómetro de 0 °C a 100 °C no sirve: las lecturas llegan a unos −5 °C y el baño, a −12 °C.</p><p><b>Qué balanza usar.</b> Tampoco se indica. Las masas de 15.7 están al miligramo; con una balanza de 0,01 g, los 0,584 g de NaCl se pesan con un 1 % de incertidumbre, que alcanza porque el error del termómetro es mayor.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 15.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 15.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Urea (CO(NH<sub>2</sub>)<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
     <article class="fds"><h4>Cloruro de calcio (CaCl<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>El CaCl<sub>2</sub> anhidro puede figurar con peligros mayores.</b> La ficha internacional ICSC 1184 clasifica la sal anhidra como corrosiva para la piel y los ojos, además de irritante para las vías respiratorias. El manual da H319 como preliminar: hay que confirmarlo con la FDS del frasco que se use.</p></div>
+  <div class="nota extra"><p><b>Cuidado con el CaCl<sub>2</sub> anhidro.</b> La ficha internacional ICSC 1184 lo clasifica como corrosivo para la piel y los ojos, además de irritante para las vías respiratorias. Usar guantes y anteojos, no levantar polvo y leer la ficha del frasco.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="15.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 15</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure id="figura-15-1"><div class="fig151" id="fig151"></div><figcaption><b>Figura 15.1:</b> Crioscopía para el factor de van ’t Hoff.</figcaption></figure>
-  <div class="nota extra obs"><p><b>La curva del CaCl<sub>2</sub> no coincide con su etiqueta.</b> En el original, la meseta violeta está dibujada cerca de −2,9 °C, pero la etiqueta y la referencia dicen −2,4 °C. Las otras tres curvas coinciden con las suyas. Se conservó el trazo.</p><p><b>El valor de referencia del CaCl<sub>2</sub>.</b> La figura da ∆<i>T</i> ≈ 2,4 °C e <i>i</i> ≈ 2,6. Las medidas crioscópicas publicadas para 0,5 molal dan alrededor de 2,55 °C e <i>i</i> ≈ 2,74. Un resultado cercano a 2,7 no es un error del estudiante.</p><p><b>Mesetas horizontales.</b> Las tres soluciones aparecen con mesetas planas, como el agua. En la experiencia siguen bajando despacio, como aclara 15.7.</p></div>
+  <figure id="figura-15-1"><div class="fig151" id="fig151"></div><figcaption><b>Figura 15.1:</b> Crioscopía para el factor de van ’t Hoff. Las etiquetas dan la temperatura al comienzo de cada meseta.</figcaption></figure>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Preparar el baño refrigerante mezclando hielo picado con sal gruesa (unas tres partes de hielo por una de sal). Debe alcanzar entre −8 °C y −12 °C.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar 20 g de agua destilada en el tubo, con el termómetro y el agitador, y sumergirlo en el baño. Agitar de forma continua y registrar la temperatura cada 15 s hasta que se mantenga constante durante un minuto. Esa es la temperatura de congelación del agua pura (incluye el error del termómetro).<br><a class="ir no-print" href="#sim-curvas">Registrar las curvas en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Preparar 20 g de soluciones 0,50 molal de urea, de NaCl y de CaCl<sub>2</sub> (ver los <a href="#calculos">cálculos</a>) y repetir el registro con cada una.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Preparar soluciones 0,50 molal de urea, de NaCl y de CaCl<sub>2</sub> con 20,0 g de agua (ver los <a href="#calculos">cálculos</a>) y repetir el registro con cada una, siempre con el mismo termómetro. En las soluciones la temperatura no se mantiene constante: registrar 3 minutos después del subenfriamiento y tomar el comienzo de la meseta.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>¿20 g de agua o 20 g de solución?</b> El paso 3 pide 20 g de solución, pero las masas de 15.7 son para 20,0 g de <b>agua</b>. Hay que seguir 15.7: agregar el soluto a 20,0 g de agua. Si se completa a 20 g de solución con esas mismas masas, la molalidad sube a 0,516 (urea) o 0,53 (CaCl<sub>2</sub>), y <i>i</i> sale entre un 3 % y un 6 % más alto.</p><p><b>Cuándo terminar con las soluciones.</b> “Constante durante un minuto” sirve para el agua. En las soluciones la temperatura nunca deja de bajar: con el baño a −10 °C, las sales bajan alrededor de 0,1 °C por minuto. Conviene registrar 2 o 3 minutos después del subenfriamiento y tomar el comienzo de la meseta, como indica 15.7.</p><p><b>Usar siempre el mismo termómetro.</b> El paso 2 aclara que la lectura del agua incluye el error del termómetro. Ese error se cancela en la resta solo si no se cambia de termómetro.</p></div>
+  <div class="nota extra"><p><b>Por qué siempre el mismo termómetro.</b> La lectura del agua incluye el error del termómetro. Ese error se cancela en la resta solo si no se cambia de termómetro.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="15.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 15</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El baño de hielo y sal alcanza temperaturas bajo cero: no tocarlo con las manos por mucho tiempo. El cloruro de calcio irrita los ojos. Usar anteojos de seguridad. Las soluciones y el baño se descartan con abundante agua.</p>
+  <p class="lead">El baño de hielo y sal alcanza temperaturas bajo cero: no tocarlo con las manos por mucho tiempo. El cloruro de calcio irrita los ojos. El anhidro también daña la piel e irrita las vías respiratorias: no tocarlo ni levantar polvo. Usar anteojos de seguridad. Las soluciones y el baño se descartan con abundante agua.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption></figure>
   <div class="nota extra"><p><b>El CaCl<sub>2</sub> anhidro calienta el agua al disolverse.</b> Con 1,110 g en 20 g de agua la temperatura sube unos 7 °C. Conviene agregarlo de a poco y esperar a que la solución vuelva a la temperatura ambiente antes de sumergir el tubo.</p></div>
 </section>
@@ -624,14 +632,14 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c151-ver">Comprobar mis cálculos</button><a class="btn ghost sm" href="#leer"><span>Leer <i>T</i><sub>c</sub> en el gráfico</span></a></div>
   <div class="note no-print" id="c151-msg" aria-live="polite"></div>
-  <div class="nota extra obs"><p><b>Falta dónde anotar las curvas.</b> El paso 2 pide una lectura cada 15 s y 15.8 pide graficarlas, pero 15.6 solo trae el cuadro de resultados. Se agregó la tabla de registro. También conviene anotar las masas pesadas, porque el cuadro supone que todas las soluciones son exactamente 0,50 molal.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones" data-orden="4" style="margin-top:16px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Temperatura del baño, masas pesadas, momento en que apareció el hielo, subenfriamiento, cuándo se trabó el agitador…"></textarea></div>
 </section>
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="15.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 15</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p><b>Preparación</b> (20,0 g de agua, 0,0100 mol de soluto): urea, 0,601 g; NaCl, 0,584 g; CaCl<sub>2</sub> anhidro, 1,110 g.</p>
+  <p><b>Preparación</b> (20,0 g de agua, 0,0100 mol de soluto): urea, 0,601 g; NaCl, 0,584 g; CaCl<sub>2</sub> anhidro, 1,110 g (o CaCl<sub>2</sub> · 2 H<sub>2</sub>O, 1,470 g con solo 19,64 g de agua, porque la sal aporta el resto).</p>
   <p><b>Factor de van ’t Hoff:</b> <i>i</i> = ∆<i>T</i><sub>c</sub>/(<i>K</i><sub>c</sub> <i>m</i>).</p>
   <div class="ejemplo"><p><b>Ejemplo.</b> Si la solución de NaCl congela 1,72 °C por debajo del agua pura:</p><div class="cuenta"><span><i>i</i> =</span><span class="frac"><span>1,72</span><span>1,86 × 0,50</span></span><span>= 1,85,</span><span>menor que el valor ideal de 2.</span></div></div>
   <p><b>Fuentes de error:</b> subenfriamiento (leer la meseta posterior, no el mínimo), concentración de la solución remanente a medida que congela el agua (la temperatura sigue bajando; tomar el valor al comienzo de la meseta), CaCl<sub>2</sub> hidratado tomado como anhidro y resolución del termómetro.</p>
@@ -641,7 +649,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       <label class="campo">Molalidad (mol/kg)<input id="pr-m" inputmode="decimal" value="0,50"></label><label class="campo">Agua total (g)<input id="pr-w" inputmode="decimal" value="20,0"></label></div>
     <div class="readouts" id="pr-ro"></div><p class="note" id="pr-msg" aria-live="polite"></p>
   </div>
-  <div class="nota extra obs"><p><b>Falta la masa del dihidratado.</b> 15.3 pide corregir la masa si se usa CaCl<sub>2</sub> · 2 H<sub>2</sub>O, pero 15.7 solo da la del anhidro. Para 0,0100 mol son 1,470 g, que traen 0,36 g de agua: se agregan 19,64 g de agua en lugar de 20,0 g. Con 1,110 g del dihidratado la solución queda 0,37 molal y el <i>i</i> calculado baja a cerca de 2, como si fuera NaCl.</p></div>
+  
   <div class="bloque-extra" id="calc"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tu factor <i>i</i>, con incertidumbre</h3>
     <div class="cond no-print">
@@ -718,7 +726,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 15, pp. 59–61, y anexos A.5 y A.7.9. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -726,7 +734,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -816,7 +824,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1388,8 +1396,8 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 /* =========================================================
    FQ-015 · Factor de van ’t Hoff de electrolitos por crioscopía
    (Tomo II, capítulo 15) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html. El tubo, el vaso y el soporte vienen de QGI-018.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html. El tubo, el vaso y el soporte vienen de QGI-018.
    ========================================================= */
 (function () {
   'use strict';
@@ -1407,7 +1415,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 
   LD.iniciar({ codigo: 'FQ-015', titulo: 'Factor de van ’t Hoff de electrolitos por crioscopía' });
 
-  /* Datos del manual */
+  /* Datos de la práctica */
   const KC = 1.86;
   /* Muestras, con el color de la figura 15.1. masa: gramos para 0,0100 mol (15.7) */
   const MU = {
@@ -1504,20 +1512,20 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       ${soporte(100, 40, 450, 176, cx)}${hielo(cx, base, 186, 200, 48)}
       ${tubo(cx, 146, { g: 20, T: 14, id: 'fig' })}${agarra(cx, 176)}${vasoBano(cx, base, 186, 200)}
       ${L(204, 20, 'Termómetro|(0,1 °C)', 211, 78, 'end')}${L(290, 96, 'Agitador|(de alambre)', 236, 118)}${L(330, 168, 'Tubo de ensayo|(grande)', 248, 198)}${L(330, 260, 'Solución|(acuosa)', 236, 290)}${L(330, 370, 'Baño|refrigerante|(hielo y sal)', 296, 384)}${L(76, 330, 'Vaso de|600 mL', 127, 346, 'end')}</svg>`;
-    // Curvas del original, leídas del dibujo (tiempo en min, temperatura en °C)
-    const V = [[4, 6, 8, 10, 12], { agua: [.05, .05, .05, .05, .05], urea: [-1.2, -1, -1, -1, -1], nacl: [-2, -1.85, -1.85, -1.85, -1.85], cacl2: [-3, -2.85, -2.85, -2.85, -2.85] }];
+    // Curvas de la figura (tiempo en min, temperatura en °C)
+    const V = [[4, 6, 8, 10, 12], { agua: [0, 0, 0, 0, 0], urea: [-.93, -1, -1.07, -1.15, -1.23], nacl: [-1.72, -1.9, -2.08, -2.27, -2.46], cacl2: [-2.55, -2.78, -3.02, -3.27, -3.52] }];
     const g = ejes({ W: 560, H: 360, x0: 0, x1: 18, y0: -10, y1: 8, px: 2, py: 2, tx: 'Tiempo (min)', ty: 'Temperatura (°C)' }), { X, Y } = g;
     let s = g.s;
     KS.forEach(k => {
       const v = V[1][k], c = MU[k].c;
       s += `<path d="M${X(0)} ${Y(6)} C${X(1.2)} ${Y(4)} ${X(2.4)} ${Y(v[0])} ${X(4)} ${Y(v[0])} ${v.slice(1).map((q, i) => `L${X(V[0][i + 1])} ${Y(q)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.6"/>` + v.map((q, i) => `<circle cx="${X(V[0][i])}" cy="${Y(q)}" r="3.8" fill="#fff" stroke="${c}" stroke-width="1.8"/>`).join('');
     });
-    [['agua', '(agua) = 0,00 °C', 1.9], ['urea', '(urea) ≈ −0,93 °C', -.5], ['nacl', '(NaCl) ≈ −1,7 °C', -2.9], ['cacl2', '(CaCl₂) ≈ −2,4 °C', -5.3]].forEach(([k, t, y]) => { const v = V[1][k][4]; s += `<path class="f-lin" d="M${X(12) + 6} ${Y(v)} L${X(13) - 4} ${Y(y)}"/><text class="f-lab" style="font-size:12px" x="${X(13)}" y="${Y(y) + 4}">T<tspan dy="3" font-size="9">f</tspan><tspan dy="-3"> ${t}</tspan></text>`; });
-    s += `<g transform="translate(330 34)"><rect x="-12" y="-14" width="222" height="80" rx="8" fill="#fff" stroke="#D7DEDB"/>${[['agua', 'Agua (∆T = 0,00 °C)'], ['urea', 'Urea (∆T ≈ 0,93 °C)'], ['nacl', 'NaCl (∆T ≈ 1,7 °C)'], ['cacl2', 'CaCl₂ (∆T ≈ 2,4 °C)']].map(([k, t], i) => `<path d="M0 ${i * 18} H26" stroke="${MU[k].c}" stroke-width="3"/><text class="gr-ley" x="34" y="${i * 18 + 4}">${t}</text>`).join('')}</g>`;
-    const curvas = `<svg viewBox="0 0 560 360" role="img" aria-label="Curvas de enfriamiento desde 6 °C. Las etiquetas indican temperaturas de congelación de 0,00 °C para el agua, −0,93 °C para la urea, −1,7 °C para el NaCl y −2,4 °C para el CaCl₂">${s}</svg>`;
+    [['agua', '(agua) = 0,00 °C', 1.9], ['urea', '(urea) ≈ −0,93 °C', -.5], ['nacl', '(NaCl) ≈ −1,7 °C', -2.9], ['cacl2', '(CaCl₂) ≈ −2,55 °C', -5.3]].forEach(([k, t, y]) => { const v = V[1][k][4]; s += `<path class="f-lin" d="M${X(12) + 6} ${Y(v)} L${X(13) - 4} ${Y(y)}"/><text class="f-lab" style="font-size:12px" x="${X(13)}" y="${Y(y) + 4}">T<tspan dy="3" font-size="9">f</tspan><tspan dy="-3"> ${t}</tspan></text>`; });
+    s += `<g transform="translate(330 34)"><rect x="-12" y="-14" width="222" height="80" rx="8" fill="#fff" stroke="#D7DEDB"/>${[['agua', 'Agua (∆T = 0,00 °C)'], ['urea', 'Urea (∆T ≈ 0,93 °C)'], ['nacl', 'NaCl (∆T ≈ 1,7 °C)'], ['cacl2', 'CaCl₂ (∆T ≈ 2,55 °C)']].map(([k, t], i) => `<path d="M0 ${i * 18} H26" stroke="${MU[k].c}" stroke-width="3"/><text class="gr-ley" x="34" y="${i * 18 + 4}">${t}</text>`).join('')}</g>`;
+    const curvas = `<svg viewBox="0 0 560 360" role="img" aria-label="Curvas de enfriamiento desde 6 °C. Las etiquetas indican temperaturas de congelación de 0,00 °C para el agua, −0,93 °C para la urea, −1,7 °C para el NaCl y −2,55 °C para el CaCl₂">${s}</svg>`;
     const sub = '<svg viewBox="0 0 300 120" aria-hidden="true" class="f-sub"><path d="M20 10 V104 H280" class="f-lin"/><text x="6" y="16" class="f-lab">T</text><text x="284" y="112" class="f-lab">t</text><path d="M22 14 C38 60 46 88 56 88 C68 88 70 46 90 46 H172" fill="none" stroke="#C2452D" stroke-width="2.6"/><circle cx="56" cy="88" r="11" fill="none" stroke="#16222A" stroke-dasharray="3 3"/><path class="f-lin" d="M70 88 H112 M138 42 L176 28"/><text class="f-lab" x="180" y="24">Meseta</text><text class="gr-eje" x="180" y="39">(temperatura de</text><text class="gr-eje" x="180" y="52">congelación)</text><text class="f-lab" x="116" y="86">Mínimo</text><text class="gr-eje" x="116" y="100">(sobreenfriamiento)</text></svg>';
     const agit = '<svg viewBox="0 0 100 70" aria-hidden="true" style="width:84px;height:60px"><path d="M58 4 L50 44" stroke="#4A5A63" stroke-width="4"/><ellipse cx="46" cy="47" rx="9" ry="5" fill="none" stroke="#4A5A63" stroke-width="3"/><path d="M22 40 C4 50 20 64 46 64 C74 64 90 50 70 40" fill="none" stroke="#2F64A3" stroke-width="2.4"/><path d="M66 35 l10 4 l-8 7 Z" fill="#2F64A3"/></svg>';
-    $('#fig151').innerHTML = `<div class="f-p">${montaje}</div><div class="f-p f-col">${curvas}<div class="f-cajas"><div class="f-i"><i>i</i> = <span class="frac"><span>∆<i>T</i> (sal)</span><span>∆<i>T</i> (urea)</span></span></div><div><b>Factor de van ’t Hoff</b><br>para NaCl: <i>i</i> ≈ 1,85<br>para CaCl<sub>2</sub>: <i>i</i> ≈ 2,6</div></div></div><div class="f-avisos"><div>${ALERTA}<span>Agitar de forma continua.</span>${agit}</div><div>${ALERTA}<span>Considerar el sobreenfriamiento: tomar la temperatura de la meseta, no el mínimo.</span>${sub}</div></div>`;
+    $('#fig151').innerHTML = `<div class="f-p">${montaje}</div><div class="f-p f-col">${curvas}<div class="f-cajas"><div class="f-i"><i>i</i> = <span class="frac"><span>∆<i>T</i> (sal)</span><span>∆<i>T</i> (urea)</span></span></div><div><b>Factor de van ’t Hoff</b><br>para NaCl: <i>i</i> ≈ 1,85<br>para CaCl<sub>2</sub>: <i>i</i> ≈ 2,7</div></div></div><div class="f-avisos"><div>${ALERTA}<span>Agitar de forma continua.</span>${agit}</div><div>${ALERTA}<span>Considerar el sobreenfriamiento: tomar la temperatura de la meseta, no el mínimo.</span>${sub}</div></div>`;
   })();
 
   /* ---------- Galería, pictogramas, seguridad ---------- */
@@ -1535,7 +1543,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   $$('[data-picto]').forEach(el => { el.innerHTML = '<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="GHS07: Exclamación"><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/><rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/></svg>'; });
   $('#seg-cards').innerHTML = [
     ['Baño bajo cero', 'no tocarlo con las manos por mucho tiempo', `<g transform="translate(18 -4) scale(.84)">${hielo(50, 116, 92, 90, 12)}${vasoBano(50, 118, 96, 84)}</g>`],
-    ['Cloruro de calcio', 'irrita los ojos', '<path d="M18 50 Q60 12 102 50 Q60 88 18 50 Z" fill="#fff" stroke="#16222A" stroke-width="2.4"/><circle cx="60" cy="50" r="16" fill="#8CC7E8" stroke="#2F64A3" stroke-width="2"/><circle cx="60" cy="50" r="7" fill="#16222A"/><path d="M24 40 l12 8 M22 60 l12 -5 M98 40 l-12 8 M98 60 l-12 -5" stroke="#C2452D" stroke-width="3"/>'],
+    ['Cloruro de calcio', 'irrita los ojos; el anhidro, también la piel', '<path d="M18 50 Q60 12 102 50 Q60 88 18 50 Z" fill="#fff" stroke="#16222A" stroke-width="2.4"/><circle cx="60" cy="50" r="16" fill="#8CC7E8" stroke="#2F64A3" stroke-width="2"/><circle cx="60" cy="50" r="7" fill="#16222A"/><path d="M24 40 l12 8 M22 60 l12 -5 M98 40 l-12 8 M98 60 l-12 -5" stroke="#C2452D" stroke-width="3"/>'],
     ['Anteojos de seguridad', 'durante toda la práctica', '<path d="M14 36 H106 V48 Q104 72 82 72 Q66 72 60 56 Q54 72 38 72 Q16 72 14 48 Z" fill="#D9ECF5" stroke="#2F64A3" stroke-width="3"/>'],
     ['Residuos', 'soluciones y baño, con abundante agua', '<path d="M56 10 H82 V26 H70 V34 H60 V26 H56 Z" class="met"/><path d="M65 36 V66" stroke="#6FA9C2" stroke-width="6" stroke-linecap="round"/><path d="M16 60 H104 L96 88 H24 Z" fill="#E9EEF0" stroke="#4A5A63" stroke-width="2"/><path d="M24 70 H98 L94 85 H27 Z" fill="#9CD0E6" opacity=".6"/>']
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 100" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
@@ -1656,7 +1664,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   const M2H = 147.01;
   (function curvas() {
     const raiz = $('#sim-curvas');
-    raiz.innerHTML = `<h3>1 · Las cuatro curvas de enfriamiento <span class="ref manual">Pasos 1 a 3</span></h3>
+    raiz.innerHTML = `<h3>1 · Las cuatro curvas de enfriamiento <span class="ref sec">Pasos 1 a 3</span></h3>
       <p class="note">Prepará cada muestra, sumergila en el baño y registrá la temperatura. El programa la anota cada 15 s.</p>
       <div class="fases" id="sc-fases"></div>
       <div class="sim-grid sc-grid"><div class="pila"><div class="escena" id="sc-esc"></div><div class="readouts chico" id="sc-ro"></div><div class="explain" id="sc-msg" aria-live="polite"></div></div><div class="pila">
@@ -1678,7 +1686,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       </div></div>
       <figure class="grafico" id="sc-graf" style="margin:14px 0 0"></figure>
       <div class="botones" style="margin-top:12px"><a class="btn ghost sm" href="#datos">Ir a los cuadros</a><button class="btn ghost sm" type="button" id="b-ej">Completar con un ensayo bien hecho</button><button class="btn warn sm" type="button" id="b-cero">Empezar de nuevo</button></div>
-      <p class="modelo"><b>Modelo.</b> El tubo cede calor al baño en proporción a la diferencia de temperatura. El hielo aparece al pasar el punto de congelación en un margen al azar (0,5 a 1,3 °C agitando; 2,2 a 3,8 °C sin agitar) y libera 334 J por gramo. Se congela solo agua, y la solución que queda se concentra: su temperatura es la de la ecuación 15.1 con <i>K</i><sub>c</sub> = 1,86 K kg mol<sup>−1</sup>. <b>No son datos del manual:</b> el factor <i>i</i> de las sales, que sale de coeficientes osmóticos calculados con la ecuación de Pitzer a 25 °C (para el CaCl<sub>2</sub> coinciden dentro del 0,5 % con los valores recomendados por Staples y Nuttall, 1977); el de la urea (0,98, estimado); y, como valores ilustrativos, los márgenes de subenfriamiento, la velocidad de enfriamiento y el error del termómetro. No se simulan la capa de hielo que se pega a la pared ni el baño que se entibia.</p>`;
+      <p class="modelo"><b>Modelo.</b> El tubo cede calor al baño en proporción a la diferencia de temperatura. El hielo aparece al pasar el punto de congelación en un margen al azar (0,5 a 1,3 °C agitando; 2,2 a 3,8 °C sin agitar) y libera 334 J por gramo. Se congela solo agua, y la solución que queda se concentra: su temperatura es la de la ecuación 15.1 con <i>K</i><sub>c</sub> = 1,86 K kg mol<sup>−1</sup>. <b>Son valores del modelo:</b> el factor <i>i</i> de las sales, que sale de coeficientes osmóticos calculados con la ecuación de Pitzer a 25 °C (para el CaCl<sub>2</sub> coinciden dentro del 0,5 % con los valores recomendados por Staples y Nuttall, 1977); el de la urea (0,98, estimado); y, como valores ilustrativos, los márgenes de subenfriamiento, la velocidad de enfriamiento y el error del termómetro. No se simulan la capa de hielo que se pega a la pared ni el baño que se entibia.</p>`;
     let mu = 'agua', E = null, act = false, t = 0, prox = 15, vel = 15, ult = 0, dib = 0, corr = null, aviso = '';
     const msg = (h, mal) => { $('#sc-msg').innerHTML = h; $('#sc-msg').classList.toggle('mal', !!mal); };
     const agita = () => $('#sc-agi').checked, div = () => +$('#sc-div').value, Tb = () => +$('#r-b').value;
@@ -1796,11 +1804,11 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   (function concentracion() {
     const raiz = $('#sim-conc');
     const CU = [['urea', 'Urea', '#1E6B57', 1], ['nacl', 'NaCl', '#C2452D', 2], ['cacl2', 'CaCl₂', '#6A4C9C', 3], ['mgso4', 'MgSO₄', '#9A6A12', 2]];
-    raiz.innerHTML = `<h3><span>2 · ¿De qué depende <i>i</i>?</span> <span class="ref manual">Preguntas 2 y 3</span></h3>
-      <p class="note">Mové la molalidad y compará cada soluto con su valor ideal (línea punteada). El MgSO<sub>4</sub> no está en el manual: se agrega porque también da dos iones, como el NaCl, pero con el doble de carga cada uno.</p>
+    raiz.innerHTML = `<h3><span>2 · ¿De qué depende <i>i</i>?</span> <span class="ref sec">Preguntas 2 y 3</span></h3>
+      <p class="note">Mové la molalidad y compará cada soluto con su valor ideal (línea punteada). El MgSO<sub>4</sub> se agrega porque también da dos iones, como el NaCl, pero con el doble de carga cada uno.</p>
       <label class="campo"><span>Molalidad: <b id="co-v"></b></span><input type="range" id="co-m" min="-3" max="0" step="0.01" value="-0.301"></label>
       <figure class="grafico" id="co-graf" style="margin:12px 0"></figure><div class="readouts chico" id="co-ro"></div><div class="explain" id="co-msg" aria-live="polite" style="margin-top:12px"></div>
-      <p class="modelo"><b>Modelo.</b> <i>i</i> = ν φ, con ν iones por fórmula y el coeficiente osmótico φ de la ecuación de Pitzer a 25 °C; cerca de 0 °C cambia poco. <b>Los valores no son del manual.</b> Para el CaCl<sub>2</sub> se contrastaron con los recomendados por Staples y Nuttall (J. Phys. Chem. Ref. Data, 1977), que incluyen medidas de crioscopía. Para el MgSO<sub>4</sub> 0,05 molal el modelo da 1,27, y las tablas de los textos, 1,3. La recta de la urea es una estimación.</p>`;
+      <p class="modelo"><b>Modelo.</b> <i>i</i> = ν φ, con ν iones por fórmula y el coeficiente osmótico φ de la ecuación de Pitzer a 25 °C; cerca de 0 °C cambia poco. <b>Los valores son del modelo.</b> Para el CaCl<sub>2</sub> se contrastaron con los recomendados por Staples y Nuttall (J. Phys. Chem. Ref. Data, 1977), que incluyen medidas de crioscopía. Para el MgSO<sub>4</sub> 0,05 molal el modelo da 1,27, y las tablas de los textos, 1,3. La recta de la urea es una estimación.</p>`;
     const sl = $('#co-m');
     function pintar() {
       const lm = +sl.value, m = Math.pow(10, lm), W = 760, H = 360, l = 52, r = 78, t = 14, b = 46, X = v => l + (v + 3) / 3 * (W - l - r), Y = v => H - b - (v - .8) / 2.5 * (H - t - b);
@@ -1825,11 +1833,11 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
      ======================================================= */
   (function vereda() {
     const raiz = $('#sim-vereda'), LIM = { nacl: -21.1, cacl2: -51 };
-    raiz.innerHTML = `<h3>3 · Hielo en la vereda <span class="ref manual">Pregunta 5</span></h3>
+    raiz.innerHTML = `<h3>3 · Hielo en la vereda <span class="ref sec">Pregunta 5</span></h3>
       <p class="note">¿Cuánta sal hace falta para derretir por completo 1 kg de hielo a cada temperatura?</p>
       <label class="campo"><span>Temperatura de la vereda: <b id="ve-v"></b></span><input type="range" id="ve-t" min="-25" max="-1" step="1" value="-5"></label>
       <div class="ve-dos" id="ve-c"></div><div class="explain" id="ve-msg" aria-live="polite"></div>
-      <p class="modelo"><b>Modelo.</b> Masa de sal anhidra que lleva el punto de congelación de 1 kg de agua hasta la temperatura elegida, con la ecuación 15.1 y el mismo <i>i</i> del simulador 2. A esas concentraciones es orientativo: a −10 °C da 13 % de NaCl y 14 % de CaCl<sub>2</sub> en masa, y la administración vial de Estados Unidos (FHWA) informa 13,5 % y 12,5 %. <b>No son datos del manual</b> los límites de cada sal (−21 °C y −51 °C, sus puntos eutécticos) ni el calor de disolución. No tiene en cuenta el tiempo que tarda en actuar, el precio ni el daño al hormigón y a las plantas.</p>`;
+      <p class="modelo"><b>Modelo.</b> Masa de sal anhidra que lleva el punto de congelación de 1 kg de agua hasta la temperatura elegida, con la ecuación 15.1 y el mismo <i>i</i> del simulador 2. A esas concentraciones es orientativo: a −10 °C da 13 % de NaCl y 14 % de CaCl<sub>2</sub> en masa, y la administración vial de Estados Unidos (FHWA) informa 13,5 % y 12,5 %. <b>Son valores del modelo</b> los límites de cada sal (−21 °C y −51 °C, sus puntos eutécticos) ni el calor de disolución. No tiene en cuenta el tiempo que tarda en actuar, el precio ni el daño al hormigón y a las plantas.</p>`;
     const masa = (k, T) => { let a = 0, b = 8; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (descenso(k, m) < -T) a = m; else b = m; } return a; };
     function pintar() {
       const T = +$('#ve-t').value, r = {};

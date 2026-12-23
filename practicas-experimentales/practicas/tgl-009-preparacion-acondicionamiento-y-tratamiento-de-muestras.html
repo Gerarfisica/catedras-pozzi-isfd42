@@ -52,7 +52,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 
 /* ---------- Barra superior ---------- */
 .topbar{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:40;background:var(--night);color:#DDE7E3;display:flex;align-items:center;gap:12px;padding:0 16px;font-family:var(--sans);font-size:15px}
-.topbar .menu{display:none}
+.topbar .ctl.menu{display:none}
 .topbar .code{font-weight:600;color:#5CC9A9;white-space:nowrap}
 .topbar .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#BFD3CB}
 .topbar .ctl{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer;font-family:var(--sans);font-size:14px}
@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -112,7 +113,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
   .hoja{padding:32px 30px 36px}
 }
 @media (max-width:960px){
-  .topbar .menu{display:inline-flex}
+  .topbar .ctl.menu{display:inline-flex}
   .indice{transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   body.indice-abierto .indice{transform:none}
   body.indice-abierto .velo{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(15,26,34,.45);z-index:25}
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -286,6 +288,11 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora th{position:sticky;top:0;background:var(--frasco-soft);font-size:13px}
 .bitacora td.num{text-align:right;font-variant-numeric:tabular-nums}
 .bitacora .err{color:var(--heat)}
+/* En el informe el registro se muestra completo, sin recorte */
+.inf-doc .bitacora{max-height:none}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -301,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -485,7 +498,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -552,34 +565,31 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
   <div class="nota extra">
     <p>Cada parte del procedimiento tiene su simulador en el laboratorio virtual: la <a href="#sim-mezcla">toma al azar y el cuarteo</a> sobre la mezcla de arroz y lentejas de tu grupo, <a href="#sim-curso">el curso completo</a> (muchos grupos a la vez, para ver la dispersión de cada método) y la <a href="#sim-tamiz">molienda y el tamizado</a> de la sal gruesa. Los resultados pasan al cuadro 9.1, al cálculo de la sección 9.7 y a los gráficos de la 9.8.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>El tercer objetivo y la parte experimental.</b> El procedimiento no tiene ninguna actividad sobre la vía seca y la vía húmeda: aparecen solo en la sección 9.1 y en la pregunta 4. “Reconocerlas” queda a cargo de la lectura y de las prácticas que se citan (QAl-035, QAl-036, QAl-038 y QOB-023), que en el catálogo están en el Tomo IV. En la versión digital se agregó un esquema de las dos vías en el <a href="#fundamento">fundamento</a>.</p>
+  <div class="nota extra">
+    <p><b>El tercer objetivo.</b> La vía seca y la vía húmeda no tienen una actividad en esta práctica: se estudian en la sección 9.1 y en la pregunta 4, y se hacen en QAl-035, QAl-036, QAl-038 y QOB-023 (Tomo IV). El <a href="#fundamento">fundamento</a> trae un esquema de las dos.</p>
   </div>
 </section>
 
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="9.3, 9.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 9</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza, bandeja grande o papel madera, regla o espátula ancha, vasos, cuchara, mortero con pilón, juego de tamices (o coladores de distinta malla) y bolsas o frascos rotulados.</p>
-  <p><b>Reactivos.</b> Mezcla preparada por el docente de 900 g de arroz y 100 g de lentejas (10 % m/m de lentejas), sin mezclar a fondo; sal gruesa.</p>
+  <p><b>Materiales.</b> Balanza (0,1 g o mejor), bandeja grande o papel madera, regla o espátula ancha, vasos, cuchara, mortero con pilón, juego de tamices de 4,00; 2,00; 1,00; 0,50 y 0,25 mm con fondo (o coladores de distinta malla), pincel y bolsas o frascos rotulados.</p>
+  <p><b>Reactivos.</b> Mezcla preparada por el docente de 900 g de arroz y 100 g de lentejas (10 % m/m de lentejas), sin mezclar a fondo, una por grupo; sal gruesa.</p>
 
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
   </figure>
 
-  <div class="nota extra obs">
-    <p><b>Una mezcla por grupo.</b> La lista habla de “la” mezcla del docente, pero el paso 2 indica volcar todo el contenido del recipiente y cuartearlo, y el paso 5 reúne los resultados de todos los grupos. Si los grupos compartieran un mismo kilogramo, el primero que lo cuartea lo deja mezclado y los demás ya no hacen la toma al azar sobre una mezcla “sin mezclar a fondo”. Para que la comparación tenga sentido hace falta un recipiente de 1 kg preparado igual para cada grupo (5 kg de mezcla para cinco grupos, por ejemplo).</p>
-    <p><b>Lo que la lista no detalla.</b> No se indica la apreciación de la balanza: con unos 3 g de lentejas en la porción final, una balanza de 0,1 g da una incertidumbre de alrededor de 3 % sobre esa masa (unos 0,3 puntos sobre el 10 %), que es aceptable; una de 0,01 g es mejor. Las aberturas de los tamices aparecen solo en la figura 9.1 (4,00; 2,00; 1,00; 0,50 y 0,25 mm). Falta un fondo o colector debajo del último tamiz (ver la observación del procedimiento) y un pincel para pasar a la balanza lo retenido en cada malla.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 9.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 9.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
-      <h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo)</h4>
+      <h4>Arroz y lentejas secos</h4>
       <dl>
         <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
-        <dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd>
+        <dt>Indicaciones de peligro</dt><dd>Ninguna</dd>
         <dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd>
       </dl>
     </article>
@@ -592,9 +602,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
       </dl>
     </article>
   </div>
-  <div class="nota extra obs">
-    <p><b>La entrada de alimentos.</b> La hoja 9.10 enumera leche, queso, aceites, carnes, embutidos, miel y huevo, que no se usan en esta práctica; el arroz y las lentejas no figuran, aunque les corresponde lo mismo: sin pictograma y prohibido consumirlos. La sal gruesa es cloruro de sodio: le corresponde la segunda entrada.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -618,7 +626,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
 
   <h3 class="parte"><span class="num">Parte 2</span>Cuarteo</h3>
   <ol class="pasos" start="2">
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Volcar todo el contenido sobre la bandeja y formar un cono. Aplanarlo y dividirlo en cuatro partes iguales con la espátula.<br><a class="ir no-print" href="#sim-mezcla">Cuartear en el simulador →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Devolver al recipiente la cucharada de la parte 1, con sus lentejas. Volcar todo el contenido sobre la bandeja y formar un cono. Aplanarlo y dividirlo en cuatro partes iguales con la espátula.<br><a class="ir no-print" href="#sim-mezcla">Cuartear en el simulador →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Descartar dos cuartos opuestos (volverlos al recipiente) y reunir los otros dos. Mezclar y repetir el cuarteo hasta obtener unos 30 g.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pesar la porción final, separar y pesar las lentejas.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Reunir los resultados de todos los grupos.<br><a class="ir no-print" href="#todos-grupos">Cargar los resultados del curso →</a></div></li>
@@ -628,21 +636,17 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
     <p><b>Por qué cuartos opuestos.</b> Al volcar la mezcla y formar el cono, las lentejas no quedan repartidas por igual: puede haber más de un lado que del otro, y las que ruedan se juntan en el borde. Dos cuartos opuestos toman un poco de cada lado y de cada distancia al centro, así que esas diferencias se compensan. Dos cuartos vecinos forman media torta: si un lado tenía más lentejas, la porción hereda ese exceso.</p>
     <p><b>Que no ruede nada fuera de la bandeja.</b> Las lentejas, chatas y redondas, ruedan más que el arroz. Si al aplanar o al separar los cuartos caen fuera de la bandeja, se pierden más lentejas que arroz y el resultado queda bajo: es la “pérdida de material durante el cuarteo” de la sección 9.7.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>¿Y la cucharada de la parte 1?</b> El procedimiento no dice qué hacer con la cucharada de la toma al azar antes de volcar todo para el cuarteo. Si no se devuelve (con sus lentejas) al recipiente, el cuarteo se hace con unos 970 g cuya composición ya no es exactamente 10,0 %: si la cucharada tenía, por ejemplo, 18 % de lentejas, lo que queda tiene (100 − 5,4)/970 = 9,75 %. La diferencia es chica frente a la dispersión de la toma al azar, pero se suma al error del cuarteo, que es mucho más preciso. Conviene devolver la cucharada completa antes del paso 2; el <a href="#sim-mezcla">simulador 1</a> permite hacerlo o no.</p>
-  </div>
+  
 
   <h3 class="parte"><span class="num">Parte 3</span>Molienda y tamizado</h3>
   <ol class="pasos" start="6">
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Moler en el mortero unos 20 g de sal gruesa y pasarla por los tamices, de mayor a menor malla. Pesar la fracción retenida en cada tamiz.<br><a class="ir no-print" href="#sim-tamiz">Moler y tamizar en el simulador →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Moler en el mortero unos 20 g de sal gruesa, de a tandas de unos 5 g, 2 minutos cada una, y pasarla por los tamices, de mayor a menor malla, sacudiendo unos 3 minutos. Pesar la fracción retenida en cada tamiz y en el fondo. La suma debe dar la masa inicial.<br><a class="ir no-print" href="#sim-tamiz">Moler y tamizar en el simulador →</a></div></li>
   </ol>
   <div class="nota extra">
     <p><b>Cómo se arma la columna de tamices.</b> Como en la figura 9.1: la malla más gruesa arriba y la más fina abajo. La sal molida se pone en el tamiz de arriba, se tapa y se sacude la columna con movimientos circulares y golpecitos durante unos minutos. Cada grano baja hasta el primer tamiz cuyos agujeros son más chicos que él. Después se separan los tamices de a uno y se vuelca lo retenido en un papel o un vaso tarado, ayudándose con un pincel.</p>
     <p><b>Moler de a poco.</b> En el mortero no se golpea: se aprieta y se gira el pilón contra el fondo. Conviene moler de a tandas pequeñas, porque los granos grandes que quedan arriba no reciben el pilón.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Un tamiz que falta y datos que no se piden.</b> La columna de la figura 9.1 termina en el tamiz de 0,25 mm, sin fondo debajo: lo que pasa por esa malla (el polvo fino, que en sal molida en mortero es una fracción importante) cae fuera y no se pesa. Hace falta un <i>fondo</i> (un recipiente que encaje debajo del último tamiz, o un papel) para recogerlo y para que la suma de las fracciones se pueda comparar con los 20 g iniciales. Además, la sección 9.6 no tiene un cuadro para el tamizado aunque la 9.8 pide su histograma, el texto no da las aberturas (solo la figura) y no se dice cuánto moler ni cuánto tiempo sacudir los tamices, dos cosas que cambian mucho el resultado. La versión digital agrega el fondo y un cuadro para registrar el tamizado.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
@@ -662,7 +666,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
   <p>Tres simuladores. El primero es la mezcla de arroz y lentejas de tu grupo: tomás la cucharada de la superficie y después cuarteás todo, grano por grano. El segundo repite lo mismo para un curso entero, para ver cómo se reparten los resultados de cada método. El tercero muele y tamiza la sal gruesa. Cada uno responde a un modelo explícito, descripto al pie, y deja equivocarse: tomar dos cuartos vecinos, no mezclar entre cuarteos, perder lentejas por el borde, detenerse con una porción demasiado chica, ordenar mal los tamices o sacudir poco.</p>
-  <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Formar un cono parejo, cortar cuatro partes iguales con la espátula o sacudir bien una columna de tamices se aprende en el laboratorio, bajo la supervisión del docente. Los tamaños y masas de los granos del simulador son valores típicos, no datos del manual.</p></div>
+  <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Formar un cono parejo, cortar cuatro partes iguales con la espátula o sacudir bien una columna de tamices se aprende en el laboratorio, bajo la supervisión del docente. Los tamaños y masas de los granos del simulador son valores típicos, no datos de la práctica.</p></div>
 
   <div class="sim" id="sim-mezcla"></div>
   <div class="sim" id="sim-curso"></div>
@@ -714,7 +718,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
   <div class="bloque-extra" id="tamiz-datos">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Masa retenida en cada tamiz (parte 3)</h3>
-    <p class="note">La sección 9.6 no tiene cuadro para el tamizado; este sirve para hacer el histograma de la sección 9.8. Las aberturas son las de la figura 9.1, más el fondo.</p>
+    <p class="note">Con este cuadro se hace el histograma de la sección 9.8.</p>
     <div class="calc-grid" style="margin-bottom:10px">
       <label class="campo"><span>Masa de sal molida puesta en los tamices (g)</span><input id="tz-m0" data-guardar inputmode="decimal" placeholder="20,00"></label>
     </div>
@@ -739,11 +743,11 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="9.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 9</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Con los resultados de todos los grupos, calcular para cada método el promedio, el desvío estándar y la diferencia con el valor verdadero (10,0 %). Ver el anexo A.5.</p>
-  <p><b>Ejemplo.</b> Si con la toma al azar los grupos obtienen 4, 15, 7, 18 y 6 % (promedio 10 %, <i>s</i> = 6 %) y con el cuarteo 9, 11, 10, 12 y 9 % (promedio 10,2 %, <i>s</i> = 1,3 %), ambos métodos dan promedios cercanos al valor verdadero, pero el cuarteo es mucho más preciso: cada resultado individual es representativo.</p>
+  <p><b>Ejemplo.</b> Si con la toma al azar los grupos obtienen 4, 15, 7, 18 y 6 % (promedio 10 %, <i>s</i> = 6 %) y con el cuarteo 9, 11, 10, 12 y 9 % (promedio 10,2 %, <i>s</i> = 1,3 %), ambos métodos dan promedios cercanos al valor verdadero, pero el cuarteo es mucho más preciso: cada resultado individual es representativo. Esto vale si las lentejas están en manchones repartidos al azar. Si se acumularon arriba o abajo (segregación), todas las cucharadas de la superficie fallan en el mismo sentido: es un error sistemático y no disminuye al promediar.</p>
   <p><b>Fuentes de error:</b> segregación de las partículas por tamaño y densidad (las lentejas se acumulan en una zona), porción final demasiado pequeña frente al tamaño de las partículas y pérdida de material durante el cuarteo.</p>
 
-  <div class="nota extra obs">
-    <p><b>El ejemplo y la segregación.</b> En el ejemplo, la toma al azar falla para un lado y para el otro, y el promedio de los grupos cae sobre el valor verdadero: así se comporta una mezcla con manchones repartidos al azar. Pero la primera fuente de error de la lista, la segregación (“las lentejas se acumulan en una zona”), produce otra cosa: si las lentejas se juntaron arriba o abajo, todas las cucharadas de la superficie fallan en el mismo sentido y el promedio de los grupos también queda lejos del 10 %. Es un error sistemático (anexo A.5.1), que no disminuye al promediar. Es justamente lo que pregunta la pregunta 1 (por qué la superficie no representa a la mezcla). La conclusión del ejemplo, “ambos métodos dan promedios cercanos al valor verdadero”, vale para la mezcla con manchones, no en general. En el <a href="#sim-curso">simulador 2</a> se pueden comparar los dos casos.</p>
+  <div class="nota extra">
+    <p>En el <a href="#sim-curso">simulador 2</a> se pueden comparar los dos casos: una mezcla con manchones y otra con las lentejas acumuladas en una zona.</p>
   </div>
 
   <div class="bloque-extra" id="calc-est">
@@ -808,7 +812,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
       <details><summary>Pista (complementaria)</summary><p>¿De cuántos lugares de la mezcla original vienen los granos de la porción final de un cuarteo? ¿Y los de una cucharada? En el simulador 1 los granos de la porción final se marcan en el recipiente original.</p></details></li>
     <li class="pregunta"><label for="q3">¿Qué es la segregación? ¿Qué materiales la sufren más?</label><textarea id="q3" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Releé la lista de fuentes de error de la sección 9.7: segregación “por tamaño y densidad”. Pensá en un paquete de cereales con frutas secas, en el polvo que queda al fondo de una bolsa de galletitas o en un camión de granos que viajó por un camino de tierra.</p></details></li>
-    <li class="pregunta"><label for="q4">¿Qué diferencia hay entre la vía seca y la vía húmeda? Dar un ejemplo de cada una de las prácticas del libro.</label><textarea id="q4" data-guardar></textarea>
+    <li class="pregunta"><label for="q4">¿Qué diferencia hay entre la vía seca y la vía húmeda? Dar un ejemplo de cada una de otras prácticas de laboratorio.</label><textarea id="q4" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>La sección 9.1 cita QAl-035 y QAl-036 para la vía seca y QAl-038 para la húmeda. ¿Qué agente destruye la materia orgánica en cada caso: el calor y el oxígeno del aire o un ácido concentrado? ¿Qué queda al final?</p></details></li>
     <li class="pregunta"><label for="q5">¿Cómo se tomaría una muestra representativa de la leche de un tanque? ¿Y de un camión de granos?</label><textarea id="q5" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Releé la etapa 1 de la sección 9.1: líquidos bien mezclados frente a materiales heterogéneos. ¿Se puede mezclar el contenido de un tanque antes de tomar la muestra? ¿Y el de un camión? ¿De cuántos puntos y a qué profundidades habría que sacar porciones?</p></details></li>
@@ -838,7 +842,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 9, pp. 35–38, y anexo A.5. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -846,7 +850,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -936,7 +940,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1379,8 +1383,8 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
 /* =========================================================
    TGL-009 · Preparación, acondicionamiento y tratamiento de muestras
    (Tomo I, capítulo 9) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1502,7 +1506,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
     [0, 5, 10, 15, 20, 25, 30].forEach(v => { s += `<text x="${x(v)}" y="${34 + 2 * 62 + 52}" text-anchor="middle" class="gr-eje">${v}</text>`; });
     s += `<text x="${x(15)}" y="${34 + 2 * 62 + 70}" text-anchor="middle" class="gr-eje">Lentejas en la porción (% m/m)</text>`;
     $('#diana').innerHTML = `<svg viewBox="0 0 ${W} 270" role="img" aria-label="Tres series de resultados: cuarteo, toma con manchones y toma con segregación">${s}</svg>
-      <p class="note">Cada punto es un grupo; la raya negra es el promedio de los diez. Valores ilustrativos, generados con el modelo del laboratorio virtual: no son datos del manual.</p>`;
+      <p class="note">Cada punto es un grupo; la raya negra es el promedio de los diez. Valores ilustrativos, generados con el modelo del laboratorio virtual: son valores del modelo.</p>`;
   })();
 
   /* ---------- Figura 9.1 (redibujada) ---------- */
@@ -1529,6 +1533,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
     const p4b = `<g transform="translate(0 0)">${bandejaSVG(250, 118, 120, 26)}${cono(310, 130, 80, 50, 80)}</g>` + T(262, 26, ['Muestra', 'reducida', '(para repetir', 'el cuarteo)'], 'start', 'f91-n');
     const p5 = bandejaSVG(20, 116, 200, 34) + cono(120, 130, 80, 42, 70) + `<rect x="150" y="36" width="62" height="28" rx="6" fill="#FFF4C8" stroke="#C9A227" stroke-width="1.6"/><text x="181" y="56" text-anchor="middle" class="f91-t" style="font-size:15px">≈ 30 g</text>` + fl(150, 60, 132, 92);
     const pt = [0, 1, 2, 3, 4].map(i => tamizSVG(30, 22 + i * 58, 120, 34, ['4,00 mm', '2,00 mm', '1,00 mm', '0,50 mm', '0,25 mm'][i], [8, 6, 4.2, 3, 2][i])).join('')
+      + `<path d="M30 316 L30 344 Q90 353 150 344 L150 316" fill="#C9D1D6" stroke="#6E7B82" stroke-width="1.6"/><ellipse cx="90" cy="316" rx="60" ry="7" fill="#F7F4EC" stroke="#6E7B82" stroke-width="1.4"/><rect x="65" y="328" width="50" height="15" rx="3" fill="#fff" stroke="#6E7B82" stroke-width=".8"/><text x="90" y="339" text-anchor="middle" class="f91-n" style="font-weight:600">Fondo</text>`
       + `<path d="M196 72 V300" stroke="#D0021B" stroke-width="3" marker-end="url(#f91-ro)"/>`
       + `<rect x="160" y="14" width="82" height="52" rx="7" fill="#FFF8E6" stroke="#C9A227"/>${T(201, 32, ['Mayor', 'abertura'], 'middle', 'f91-t')}${T(201, 60, ['(malla más gruesa)'], 'middle', 'f91-n')}`
       + `<rect x="160" y="304" width="82" height="52" rx="7" fill="#FFF8E6" stroke="#C9A227"/>${T(201, 322, ['Menor', 'abertura'], 'middle', 'f91-t')}${T(201, 350, ['(malla más fina)'], 'middle', 'f91-n')}`;
@@ -1595,7 +1600,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
   /* =======================================================
      Modelo de la mezcla de arroz y lentejas
      ======================================================= */
-  const MR = 0.020, ML = 0.060, CVM = 0.12;           // g por grano (valores típicos, no del manual)
+  const MR = 0.020, ML = 0.060, CVM = 0.12;           // g por grano (valores típicos)
   const NR = 45000, NL = Math.round(100 / ML);       // 900 g y 100 g
   const PREP = {
     manchones: { n: 'Sin mezclar a fondo (manchones)', s: 1.2, v: 0 },
@@ -1712,7 +1717,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
     let cucharas = [], pVolcado = NaN, final = null, cfgC = { vecinos: [], mezclar: [], apuro: false };
 
     raiz.innerHTML = `
-      <h3>1 · La mezcla de tu grupo: toma al azar y cuarteo <span class="ref manual">Partes 1 y 2 · pasos 1 a 4</span></h3>
+      <h3>1 · La mezcla de tu grupo: toma al azar y cuarteo <span class="ref sec">Partes 1 y 2 · pasos 1 a 4</span></h3>
       <p class="note">Un kilogramo de mezcla, grano por grano: 45 000 granos de arroz y unas 1700 lentejas. A la izquierda, un corte del recipiente; a la derecha, la bandeja. Tomá la cucharada de la superficie y después cuarteá todo hasta unos 30 g. Los resultados pasan al cuadro 9.1.</p>
       <div class="mz-grid">
         <div class="pila">
@@ -1749,7 +1754,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
       <h4>Registro</h4>
       <div class="bitacora"><table><thead><tr><th>N.º</th><th>Mezcla</th><th>Evento</th></tr></thead><tbody id="mz-bit"></tbody></table></div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="mz-borrar">Borrar resultados y registro</button></div>
-      <p class="modelo"><b>Modelo.</b> 900 g de arroz y 100 g de lentejas, como en la sección 9.3, con granos de 0,020 g y lentejas de 0,060 g en promedio (12 % de variación de un grano a otro; son valores típicos, no del manual): 45 000 granos y 1667 lentejas. Cada grano tiene un lugar en un corte del recipiente; la fracción de lentejas de cada zona sigue un campo al azar. “Sin mezclar a fondo”: manchones de distintos tamaños, con una composición local que va de casi 0 a más de 30 % (calibrado para que las cucharadas den un desvío parecido al del ejemplo de la sección 9.7). “Segregada”: además, un gradiente de arriba abajo de 17 % a 3 % (o al revés). La cuchara toma los granos más cercanos a la superficie alrededor del lugar elegido hasta unos 30 g (±3 g). Al volcar, cada grano queda en la torta en un ángulo que conserva en parte el lado del recipiente de donde vino; al formar cada cono, la mitad de las lentejas rueda y se reparte con una preferencia por un lado (densidad 1 + 0,5 cos θ) y hacia el borde. “Mezclar” sortea de nuevo el lugar de cada grano y forma un cono nuevo; “sin mezclar”, cada mitad se estira sobre media torta. Con apuro, al aplanar se cae de la bandeja el 12 % de las lentejas del borde y el 1 % del arroz del borde. La separación apurada deja el 8 % de las lentejas en el arroz. La balanza aprecia 0,01 g. <b>No son datos del manual</b>: solo lo son las masas de arroz y de lentejas, la cucharada de unos 30 g y el procedimiento.</p>`;
+      <p class="modelo"><b>Modelo.</b> 900 g de arroz y 100 g de lentejas, como en la sección 9.3, con granos de 0,020 g y lentejas de 0,060 g en promedio (12 % de variación de un grano a otro; son valores típicos): 45 000 granos y 1667 lentejas. Cada grano tiene un lugar en un corte del recipiente; la fracción de lentejas de cada zona sigue un campo al azar. “Sin mezclar a fondo”: manchones de distintos tamaños, con una composición local que va de casi 0 a más de 30 % (calibrado para que las cucharadas den un desvío parecido al del ejemplo de la sección 9.7). “Segregada”: además, un gradiente de arriba abajo de 17 % a 3 % (o al revés). La cuchara toma los granos más cercanos a la superficie alrededor del lugar elegido hasta unos 30 g (±3 g). Al volcar, cada grano queda en la torta en un ángulo que conserva en parte el lado del recipiente de donde vino; al formar cada cono, la mitad de las lentejas rueda y se reparte con una preferencia por un lado (densidad 1 + 0,5 cos θ) y hacia el borde. “Mezclar” sortea de nuevo el lugar de cada grano y forma un cono nuevo; “sin mezclar”, cada mitad se estira sobre media torta. Con apuro, al aplanar se cae de la bandeja el 12 % de las lentejas del borde y el 1 % del arroz del borde. La separación apurada deja el 8 % de las lentejas en el arroz. La balanza aprecia 0,01 g. <b>Son valores del modelo</b>: solo lo son las masas de arroz y de lentejas, la cucharada de unos 30 g y el procedimiento.</p>`;
 
     const cv = $('#mz-cv', raiz), ctx = cv.getContext('2d');
     const msg = $('#mz-msg', raiz);
@@ -1929,7 +1934,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
       cfgC.vecinos.push(vec);
       const m = masa(R, P.idx);
       anotar(`Cuarteo ${nC + 1}: se descartaron dos cuartos ${vec ? 'vecinos' : 'opuestos'}; quedan ${num(m, 0)} g.`, vec);
-      decir(vec ? 'Descartaste dos cuartos <b>vecinos</b>: te quedás con media torta. Si las lentejas estaban más de un lado, la porción hereda ese exceso (o esa falta). El manual pide cuartos opuestos.' :
+      decir(vec ? 'Descartaste dos cuartos <b>vecinos</b>: te quedás con media torta. Si las lentejas estaban más de un lado, la porción hereda ese exceso (o esa falta). La práctica pide cuartos opuestos.' :
         `Descartaste dos cuartos opuestos (vuelven al recipiente). Quedan unos ${num(m, 0)} g. Ahora, reunirlos y mezclar.`, vec);
       todo();
     }
@@ -1954,12 +1959,12 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
       if (cfgC.apuro) malos.push('con apuro');
       if (apur) malos.push('separación apurada');
       if (cucharas.some(x => !x.dev)) malos.push('cucharada aparte');
-      const det = `Mezcla ${D.n}, ${PREP[D.prep].n.toLowerCase()}; ${nC} cuarteos${malos.length ? '; ' + malos.join(', ') : ', como indica el manual'}`;
+      const det = `Mezcla ${D.n}, ${PREP[D.prep].n.toLowerCase()}; ${nC} cuarteos${malos.length ? '; ' + malos.join(', ') : ', como indica la práctica'}`;
       D.res.push({ n: D.n, met: 'Cuarteo', m, l, p, det, real: pVolcado });
       anotar(`Porción final: ${num(m, 2)} g, ${num(l, 2)} g de lentejas (${num(p, 1)} %).`, m0 < 20 || malos.length > 0);
       P = null; fase = 'final';
       let t = `La porción final pesa ${num(m, 2)} g y tiene ${num(l, 2)} g de lentejas: <b>${num(p, 1)} %</b>. `;
-      if (m0 > 45) t += 'Es más de lo que pide el manual: sirve igual, pero separar las lentejas lleva más trabajo. ';
+      if (m0 > 45) t += 'Es más de lo que pide el procedimiento: sirve igual, pero separar las lentejas lleva más trabajo. ';
       if (m0 < 20) t += 'Es una porción chica: tiene pocas lentejas y el resultado puede variar mucho de una porción a otra (sección 9.7). ';
       t += `Lo que se cuarteó tenía en realidad ${num(pVolcado, 2)} % de lentejas. En el corte del recipiente se marcan los granos que terminaron en la porción: vienen de todos lados.`;
       decir(t, malos.length > 0 || m0 < 20);
@@ -2031,7 +2036,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
     const guardar = () => LD.poner('curso', D);
     const sel = (id, t, ops, v) => `<label class="campo"><span>${t}</span><select id="${id}">${ops.map(([k, n]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
     raiz.innerHTML = `
-      <h3>2 · El curso completo <span class="ref manual">Paso 5 · secciones 9.7 y 9.8</span></h3>
+      <h3>2 · El curso completo <span class="ref sec">Paso 5 · secciones 9.7 y 9.8</span></h3>
       <p class="note">Cada grupo recibe su propio kilogramo de mezcla, preparado de la misma manera, hace la toma al azar en un lugar cualquiera de la superficie y después el cuarteo. Elegí cómo está la mezcla y cómo trabajan los grupos, y compará la dispersión de los dos métodos.</p>
       <div class="cu-ctl">
         ${sel('cu-prep', 'Mezcla de cada grupo', Object.entries(PREP).map(([k, v]) => [k, v.n]), D.cfg.prep)}
@@ -2039,7 +2044,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
         ${sel('cu-vec', 'Cuartos que se descartan', [[0, 'Opuestos'], [1, 'Vecinos']], D.cfg.vecinos ? 1 : 0)}
         ${sel('cu-mez', 'Entre cuarteos', [[1, 'Mezclar'], [0, 'No mezclar']], D.cfg.mezclar ? 1 : 0)}
         ${sel('cu-apu', 'Al aplanar', [[0, 'Con cuidado'], [1, 'Con apuro (se caen granos)']], D.cfg.apuro ? 1 : 0)}
-        ${sel('cu-meta', 'Porción final', [[30, 'Unos 30 g (como el manual)'], [60, 'Unos 60 g'], [15, 'Unos 15 g'], [8, 'Unos 8 g']], D.cfg.meta)}
+        ${sel('cu-meta', 'Porción final', [[30, 'Unos 30 g (como el procedimiento)'], [60, 'Unos 60 g'], [15, 'Unos 15 g'], [8, 'Unos 8 g']], D.cfg.meta)}
         ${sel('cu-dev', 'La cucharada de la parte 1', [[1, 'Se devuelve antes de volcar'], [0, 'Queda aparte']], D.cfg.dev ? 1 : 0)}
         ${sel('cu-sep', 'Separación de las lentejas', [[0, 'Cuidadosa'], [1, 'Apurada']], D.cfg.sep ? 1 : 0)}
       </div>
@@ -2057,7 +2062,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
         </div>
       </div>
       <div class="explain" id="cu-msg" aria-live="polite" style="margin-top:12px"></div>
-      <p class="modelo"><b>Modelo.</b> El mismo del simulador 1, con un recipiente distinto para cada grupo (mismo tipo de preparación, distinto azar). Cada grupo toma una cucharada de unos 30 g en un lugar al azar de la superficie y cuartea hasta que la porción baja de 1,5 veces la masa elegida (para “unos 30 g”: cinco cuarteos, de 1000 g a unos 31 g). Los resultados son porcentajes calculados con las lecturas de la balanza (0,01 g). <b>No son datos del manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> El mismo del simulador 1, con un recipiente distinto para cada grupo (mismo tipo de preparación, distinto azar). Cada grupo toma una cucharada de unos 30 g en un lugar al azar de la superficie y cuartea hasta que la porción baja de 1,5 veces la masa elegida (para “unos 30 g”: cinco cuarteos, de 1000 g a unos 31 g). Los resultados son porcentajes calculados con las lecturas de la balanza (0,01 g).</p>`;
 
     const msg = $('#cu-msg', raiz);
     function leerCfg() {
@@ -2158,7 +2163,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
     const guardar = () => LD.poner('tamiz', D);
     if (!D.w) { D.m0 = Math.round((19.6 + 0.8 * R0()) * 100) / 100; D.w = salInicial(D.m0); }
     raiz.innerHTML = `
-      <h3>3 · Molienda y tamizado <span class="ref manual">Parte 3 · paso 6</span></h3>
+      <h3>3 · Molienda y tamizado <span class="ref sec">Parte 3 · paso 6</span></h3>
       <p class="note">Unos 20 g de sal gruesa en el mortero. Molé de a poco, armá la columna de tamices y sacudila. Después se pesa lo retenido en cada tamiz. El resultado pasa al cuadro del tamizado y al histograma de la sección 9.8.</p>
       <div class="sim-grid tz-grid">
         <div class="pila">
@@ -2176,7 +2181,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
           <div class="grupo"><p>Columna de tamices</p>
             <div class="cr-dos">
               <label class="campo"><span>Orden</span><select id="tz-orden"><option value="1">De mayor a menor malla, de arriba abajo</option><option value="0">Al revés (la más fina arriba)</option></select></label>
-              <label class="campo"><span>Debajo del tamiz de 0,25 mm</span><select id="tz-fondo"><option value="1">Un fondo que recoge lo que pasa</option><option value="0">Nada, como en la figura 9.1</option></select></label>
+              <label class="campo"><span>Debajo del tamiz de 0,25 mm</span><select id="tz-fondo"><option value="1">Un fondo que recoge lo que pasa</option><option value="0">Nada</option></select></label>
             </div>
             <label class="campo"><span>Tiempo de tamizado: <b id="tz-tv">3 min</b></span><input type="range" id="tz-t" min="0.5" max="10" step="0.5" value="3"></label>
             <div class="botones"><button class="btn sm" type="button" data-acc="tamizar">Tamizar y pesar cada fracción</button></div></div>
@@ -2188,7 +2193,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
       </div>
       <h4>Registro</h4>
       <div class="bitacora"><table><thead><tr><th>N.º</th><th>Evento</th></tr></thead><tbody id="tz-bit"></tbody></table></div>
-      <p class="modelo"><b>Modelo.</b> Sal gruesa con granos de 2,8 mm de mediana (distribución log-normal, σ = 0,32; valor típico, no del manual), descripta en 60 intervalos de tamaño de 0,01 a 10 mm. Molienda como balance de población: en cada instante se rompe una fracción <i>S</i> = <i>s</i><sub>0</sub> <i>d</i><sup>1,1</sup> de cada tamaño (<i>d</i> en mm; <i>s</i><sub>0</sub> = 0,4 por minuto de a tandas y 0,15 con los 20 g juntos, porque los granos de arriba no reciben el pilón; 20 % menos con sal húmeda), y los fragmentos se reparten entre los tamaños menores que 0,7 <i>d</i>, más hacia los grandes. Tamizado: un grano mayor que la abertura queda retenido; uno menor pasa con probabilidad 1 − e<sup>−<i>k t</i></sup>, con <i>k</i> = 6 (1 − <i>d</i>/<i>a</i>) por minuto, de modo que los granos apenas más chicos que la malla tardan en pasar. Con sal húmeda, el 40 % de los finos menores de 0,5 mm forma grumos de 1,2 mm y el 3 % queda pegado en las mallas. Al pasar cada fracción a la balanza se pierde el 0,5 % (granos que quedan en la malla). Sin fondo, lo que atraviesa el último tamiz cae a la mesada y no se pesa. Balanza de 0,01 g. <b>No son datos del manual</b>, salvo los 20 g de sal, el orden de los tamices y sus aberturas (figura 9.1).</p>`;
+      <p class="modelo"><b>Modelo.</b> Sal gruesa con granos de 2,8 mm de mediana (distribución log-normal, σ = 0,32; valor típico), descripta en 60 intervalos de tamaño de 0,01 a 10 mm. Molienda como balance de población: en cada instante se rompe una fracción <i>S</i> = <i>s</i><sub>0</sub> <i>d</i><sup>1,1</sup> de cada tamaño (<i>d</i> en mm; <i>s</i><sub>0</sub> = 0,4 por minuto de a tandas y 0,15 con los 20 g juntos, porque los granos de arriba no reciben el pilón; 20 % menos con sal húmeda), y los fragmentos se reparten entre los tamaños menores que 0,7 <i>d</i>, más hacia los grandes. Tamizado: un grano mayor que la abertura queda retenido; uno menor pasa con probabilidad 1 − e<sup>−<i>k t</i></sup>, con <i>k</i> = 6 (1 − <i>d</i>/<i>a</i>) por minuto, de modo que los granos apenas más chicos que la malla tardan en pasar. Con sal húmeda, el 40 % de los finos menores de 0,5 mm forma grumos de 1,2 mm y el 3 % queda pegado en las mallas. Al pasar cada fracción a la balanza se pierde el 0,5 % (granos que quedan en la malla). Sin fondo, lo que atraviesa el último tamiz cae a la mesada y no se pesa. Balanza de 0,01 g. <b>Son valores del modelo</b>, salvo los 20 g de sal, el orden de los tamices y sus aberturas (figura 9.1).</p>`;
 
     const msg = $('#tz-msg', raiz);
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
@@ -2419,7 +2424,7 @@ table.reg td.calc-c,table.reg tr.calc td{text-align:right;white-space:nowrap}
         <label class="campo"><span>Masa de una lenteja: <b id="fu-lv"></b></span><input type="range" id="fu-l" min="0.02" max="0.10" step="0.005" value="0.06"></label>
         <div class="readouts" id="fu-ro"></div>
       </div><figure class="grafico" id="fu-graf" style="margin:0"></figure>
-      <p class="note" style="grid-column:1/-1">Cuenta: la porción tiene <i>N</i> granos y cada uno es lenteja con probabilidad <i>q</i> (la fracción en número). El número de lentejas varía de una porción a otra con un desvío de √(<i>N q</i> (1 − <i>q</i>)), y con él el porcentaje en masa. Granos de arroz de 0,020 g; mezcla de 10 % m/m. Es el desvío mínimo, el de un cuarteo perfecto: valores típicos de masa de los granos, no datos del manual.</p>`;
+      <p class="note" style="grid-column:1/-1">Cuenta: la porción tiene <i>N</i> granos y cada uno es lenteja con probabilidad <i>q</i> (la fracción en número). El número de lentejas varía de una porción a otra con un desvío de √(<i>N q</i> (1 − <i>q</i>)), y con él el porcentaje en masa. Granos de arroz de 0,020 g; mezcla de 10 % m/m. Es el desvío mínimo, el de un cuarteo perfecto: valores típicos de masa de los granos, no datos de la práctica.</p>`;
     const sMin = (M, ml) => {
       const f = 0.1, mr = MR;
       const nl = f * M / ml, nr = (1 - f) * M / mr, N = nl + nr, q = nl / N, Em = M / N;

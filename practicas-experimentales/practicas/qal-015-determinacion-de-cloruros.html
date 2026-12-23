@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -482,7 +490,7 @@ table.reg.c441{min-width:0;table-layout:fixed}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -534,38 +542,27 @@ table.reg.c441{min-width:0;table-layout:fixed}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="44.3, 44.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 44</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Mortero o procesadora, vasos de 250 mL, placa calefactora, matraz aforado de 250 mL, embudos y papel de filtro, pipetas aforadas de 25 y 50 mL, bureta de 25 mL, erlenmeyers, balanza analítica.</p>
-  <p><b>Reactivos.</b> Nitrato de plata 0,0500 M valorado, tiocianato de potasio (o de amonio) 0,0500 M valorado frente al nitrato de plata, ácido nítrico 6 M, nitrato de hierro(III) (o alumbre férrico) al 10 % en HNO<sub>3</sub> diluido; muestras: papas fritas de paquete, manteca salada, queso.</p>
+  <p><b>Materiales.</b> Mortero o procesadora, vasos de 250 mL, placa calefactora, matraz aforado de 250 mL, embudos y papel de filtro, pipetas aforadas de 25 y 50 mL, bureta de 25 mL y de 50 mL, erlenmeyers, balanza analítica.</p>
+  <p><b>Reactivos.</b> Nitrato de plata 0,0500 M valorado, tiocianato de potasio (o de amonio) 0,0500 M valorado frente al nitrato de plata, ácido nítrico 6 M, nitrato de hierro(III) (o alumbre férrico) al 10 % en HNO<sub>3</sub> diluido, agua destilada; muestras: papas fritas de paquete, manteca salada, queso.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs">
-    <p><b>El agua tiene que ser destilada.</b> La lista no la nombra y el paso 1 dice solo “agua caliente”; la figura 44.1 sí dice destilada. Con un agua de red de 20,5 mg/L de cloruro (el ejemplo del capítulo 61), los 50 mL de alícuota aportan 0,029 mmol: un 11 % del cloruro del ejemplo de 44.7.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 44.10</span></h3>
-  <div class="fds-grid"><article class="fds"><h4>Nitrato de plata (sólido y solución 0,1 N) (AgNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314, H410 para el sólido (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Tiocianato de amonio (NH<sub>4</sub>SCN)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302, H312, H332, H412; libera gas tóxico en contacto con ácidos (EUH032) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Ácido nítrico concentrado (65 % a 70 %) (HNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico) a partir del 70 %</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314; H331 a partir del 70 % (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Nitrato de hierro(III) nonahidratado (Fe(NO<sub>3</sub>)<sub>3</sub> · 9 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS07"></span>GHS03 (comburente), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H272, H315, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article></div>
-  <div class="nota extra obs">
-    <p><b>Tiocianato de amonio: puede faltar una indicación.</b> En el inventario europeo hay fichas que agregan H318, lesiones oculares graves, con el pictograma GHS05. Hay que mirar la del envase. Si se usa la sal de potasio, corresponde su propia ficha.</p>
-    <p><b>La ficha del ácido nítrico es la del concentrado</b>, del que se prepara el 6 M. El 6 M sigue siendo corrosivo.</p>
-  </div>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 44.10</span></h3>
+  <div class="fds-grid"><article class="fds"><h4>Nitrato de plata (sólido y solución 0,1 N) (AgNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS08 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>Sólido: H272, H290, H314, H360D, H410. Solución 0,1 N: H290, H315, H319, H360D, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Tiocianato de amonio (NH<sub>4</sub>SCN)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302, H312, H318, H332, H412; libera gas tóxico en contacto con ácidos (EUH032) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Ácido nítrico concentrado (65 % a 70 %) (HNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico)</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314, H331, EUH071 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Nitrato de hierro(III) nonahidratado (Fe(NO<sub>3</sub>)<sub>3</sub> · 9 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS07"></span>GHS03 (comburente), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H272, H315, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article></div>
+  <div class="nota extra"><p>La ficha del ácido nítrico es la del concentrado, del que se prepara el 6 M. El 6 M sigue siendo corrosivo. Si se usa tiocianato de potasio, corresponde su propia ficha.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="44.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 44</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure><div class="fig441" id="fig441"></div><figcaption><b>Figura 44.1:</b> Determinación de cloruros en alimentos por el método de Volhard.</figcaption></figure>
-  <div class="nota extra obs">
-    <p><b>La fórmula de la figura no da el porcentaje.</b> Con los volúmenes en mL hay que dividir por 1000, y falta multiplicar por 5, porque se valora una alícuota de 50 mL de los 250. Con los datos del ejemplo de 44.7 la fórmula de la figura da 301; el resultado correcto es 1,50 %. Para calcular, seguí <a href="#calculos">44.7</a>.</p>
-    <p><b>Concentraciones.</b> La figura dice 0,1 N para las dos soluciones y el texto, 0,0500 M. El procedimiento y el ejemplo usan 0,0500 M.</p>
-  </div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Moler la muestra y pesar exactamente unos 5 g. Agregar 100 mL de agua caliente, agitar 10 minutos (la grasa funde y libera la sal), enfriar, llevar a 250 mL y filtrar.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
+<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Moler la muestra y pesar exactamente unos 5 g. Agregar 100 mL de agua destilada caliente, agitar 10 minutos (la grasa funde y libera la sal), enfriar, filtrar al matraz de 250 mL, lavar el sólido con agua destilada y enrasar.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
 <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar 50,00 mL del filtrado en un erlenmeyer, agregar 5 mL de HNO<sub>3</sub> 6 M y 25,00 mL de AgNO<sub>3</sub> 0,0500 M. Agitar, calentar suavemente para coagular el precipitado, enfriar y filtrar, lavando el precipitado con agua acidulada con HNO<sub>3</sub>.<br><a class="ir no-print" href="#sim-plata">Ver adónde va la plata →</a></div></li>
 <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Al filtrado agregar 1 mL de indicador férrico y valorar con tiocianato hasta color rojizo persistente.<br><a class="ir no-print" href="#sim-filtro">Ver por qué se filtra antes →</a></div></li>
-<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Hacer un blanco con agua en lugar de muestra. Por duplicado.<br><a class="ir no-print" href="#cuadro-44-1">Ir al cuadro 44.1 →</a></div></li>
+<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Hacer un blanco con agua destilada en lugar de muestra. Gasta 25 mL o algo más: usar la bureta de 50 mL, o recargar la de 25 y sumar las lecturas. Por duplicado.<br><a class="ir no-print" href="#cuadro-44-1">Ir al cuadro 44.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>El blanco no entra cómodo en la bureta.</b> Sin cloruro, los 25,00 mL de AgNO<sub>3</sub> piden 25,00 mL de tiocianato y algo más para ver el rojo: justo la capacidad de la bureta. Si el tiocianato está apenas más diluido que la plata, no alcanza. Conviene tener más solución preparada y recargar, o usar una bureta de 50 mL.</p>
-    <p><b>La grasa y el sólido ocupan lugar en el matraz.</b> Si se enrasa con ellos adentro, hay menos de 250 mL de solución. Con 5 g de papas fritas pueden ser unos 4 mL, y el resultado sale cerca de 1,6 % más alto. Es una estimación. Se evita filtrando y lavando antes de enrasar.</p>
-  </div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="44.5">
@@ -603,7 +600,7 @@ table.reg.c441{min-width:0;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> Balance de plata: lo que no precipita con el cloruro reacciona con el tiocianato, uno a uno. El rojo se ve cuando sobran unos 0,003 mmol de tiocianato, estimados con <i>K</i><sub>f</sub> = 188 (ejemplo de QA-COM-001) y el hierro que aporta 1 mL de indicador. Si queda AgCl, el tiocianato lo transforma de a poco. Una gota son 0,05 mL. No se simula el volumen que ocupan la grasa y el sólido en el matraz.</p>
-      <p><b>No son del manual:</b> el contenido de sal de las muestras, los rótulos y las concentraciones 0,0502 M y 0,0496 M, que son ejemplos de soluciones valoradas. <b>Son ilustrativos:</b> cuánta sal se extrae en cada condición, la plata que retiene el filtro sin lavar, el AgCl que pasa si no se coagula y la velocidad con que se transforma.</p>
+      <p><b>Valores del modelo:</b> el contenido de sal de las muestras, los rótulos y las concentraciones 0,0502 M y 0,0496 M, que son ejemplos de soluciones valoradas. <b>Son ilustrativos:</b> cuánta sal se extrae en cada condición, la plata que retiene el filtro sin lavar, el AgCl que pasa si no se coagula y la velocidad con que se transforma.</p>
     </div>
   </div>
 
@@ -641,7 +638,7 @@ table.reg.c441{min-width:0;table-layout:fixed}
     <p class="cuadro-cap"><b>Cuadro 44.1:</b> Valoración de Volhard. Muestra: <input id="n-1" class="t-in ancho" data-guardar aria-label="Muestra">.</p>
     <p class="note"><span class="tag">Complementario</span> Concentraciones reales: AgNO<sub>3</sub> <input id="c-ag" class="t-in" data-guardar inputmode="decimal" aria-label="Concentración de AgNO3 en mol por litro"> M; KSCN <input id="c-sc" class="t-in" data-guardar inputmode="decimal" aria-label="Concentración de KSCN en mol por litro"> M.</p>
   </div>
-  <p class="note">Las dos últimas filas, en violeta, no están en el cuadro del manual: son para anotar los cálculos de 44.7.</p>
+  <p class="note">Las dos últimas filas, en violeta, no están en el cuadro de la práctica: son para anotar los cálculos de 44.7.</p>
   <div class="botones no-print" style="margin-top:14px"><button class="btn sm" type="button" id="c-ver">Comprobar mis cálculos</button><button class="btn ghost sm" type="button" id="c-traer">Traer los datos del laboratorio virtual</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <p class="explain no-print" id="c-msg" aria-live="polite" style="margin-top:12px">Completá las masas, los volúmenes y las concentraciones, y calculá como en 44.7.</p>
   <div class="pregunta" style="margin-top:16px" data-informe="Observaciones durante la práctica" data-orden="3"><label for="obs-prac">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-prac" data-guardar placeholder="Aspecto del filtrado, del precipitado, color al final y si persistió…"></textarea></div>
@@ -649,14 +646,11 @@ table.reg.c441{min-width:0;table-layout:fixed}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="44.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 44</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <div class="formula ec"><span><i>n</i><sub>Cl<sup>−</sup></sub> <span class="up">(alícuota) =</span> <i>c</i><sub>Ag</sub> <i>V</i><sub>Ag</sub> <span class="up">−</span> <i>c</i><sub>SCN</sub> <i>V</i><sub>SCN</sub></span></div>
-  <p>Se multiplica por 5 (alícuota de 50 de 250 mL).</p>
-  <p><b>Ejemplo.</b> 5,000 g de papas fritas; se gastan 19,85 mL de KSCN 0,0500 M. Plata agregada: 25,00 × 0,0500 = 1,250 mmol; sobrante: 19,85 × 0,0500 = 0,9925 mmol; cloruro en la alícuota: 0,2575 mmol; en la muestra: 1,2875 mmol, es decir, 1,2875 × 58,44 = 75,2 mg de NaCl (1,50 %) y 29,6 mg de sodio en 5 g: 592 mg de sodio por 100 g.</p>
+  <div class="formula ec"><span><i>n</i><sub>Cl<sup>−</sup></sub> <span class="up">(alícuota) =</span> <i>c</i><sub>SCN</sub> (<i>V</i><sub>blanco</sub> <span class="up">−</span> <i>V</i><sub>muestra</sub>)</span></div>
+  <p><i>V</i><sub>blanco</sub> y <i>V</i><sub>muestra</sub> son los volúmenes de tiocianato gastados. Se multiplica por 5 (alícuota de 50 de 250 mL).</p>
+  <p><b>Ejemplo.</b> 5,000 g de papas fritas; se gastan 19,85 mL de KSCN 0,0500 M y en el blanco, 25,00 mL. Cloruro en la alícuota: (25,00 − 19,85) × 0,0500 = 0,2575 mmol; en la muestra: 1,2875 mmol, es decir, 1,2875 × 58,44 = 75,2 mg de NaCl (1,50 %) y 29,6 mg de sodio en 5 g: 592 mg de sodio por 100 g.</p>
   <p><b>Fuentes de error:</b> extracción incompleta de la sal (sobre todo en alimentos grasos), AgCl no filtrado (consume tiocianato: resultado bajo), punto final tardío, cloruros de otro origen (resultado expresado como NaCl por convención) y soluciones mal valoradas.</p>
-  <div class="nota extra obs">
-    <p><b>El blanco se mide, pero la cuenta no lo usa.</b> Con el blanco, <i>n</i><sub>Cl<sup>−</sup></sub> = <i>c</i><sub>SCN</sub> (<i>V</i><sub>blanco</sub> − <i>V</i><sub>muestra</sub>). Esa resta descuenta el tiocianato que hace falta para ver el rojo y el cloruro del agua y de los reactivos.</p>
-    <p><b>Y evita un error que se agranda.</b> En el ejemplo, si el AgNO<sub>3</sub> fuera 1 % más diluido de lo que dice el frasco, la cuenta de 44.7 daría 4,9 % de más, porque se restan dos números parecidos. Con el blanco, la concentración de la plata ni siquiera aparece. Abajo se muestran las dos cuentas.</p>
-  </div>
+  <div class="nota extra"><p><b>Por qué se resta el blanco.</b> Descuenta el tiocianato que hace falta para ver el rojo y el cloruro del agua y de los reactivos. Además evita un error que se agranda: sin blanco, el cloruro es <i>c</i><sub>Ag</sub> <i>V</i><sub>Ag</sub> − <i>c</i><sub>SCN</sub> <i>V</i><sub>SCN</sub>, dos números parecidos, y si el AgNO<sub>3</sub> fuera 1 % más diluido de lo que dice el frasco el resultado daría 4,9 % de más. Abajo se muestran las dos cuentas.</p></div>
   <div class="bloque-extra" id="incertidumbre"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus resultados con y sin blanco</h3>
     <div data-informe="Resultados con y sin blanco" data-orden="5"><div id="u-tab"></div></div>
     <p class="note">Pipeta de 25 mL: ± 0,03 mL; bureta: ± 0,03 mL (cuadro A.8). Punto final: una gota, 0,05 mL (supuesto). Se combinan como en A.5.6. Con el blanco se cuentan dos lecturas de bureta y no la pipeta, que es la misma en los dos. No se incluyó la incertidumbre de las concentraciones.</p></div>
@@ -666,14 +660,14 @@ table.reg.c441{min-width:0;table-layout:fixed}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="44.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 44</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Informar la sal y el sodio por 100 g y por porción, y compararlos con el rótulo. Calcular qué fracción de la ingesta diaria recomendada de sodio aporta una porción.</p>
+  <p>Informar la sal y el sodio por 100 g y por porción, y compararlos con el rótulo. Calcular qué fracción de la ingesta diaria recomendada de sodio aporta una porción. Para los snacks, comparar con el máximo de 855 mg de sodio por 100 g (artículo 760 tris del Código).</p>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tu resultado frente al rótulo</h3>
     <div data-informe="Resultados (44.8)" data-orden="4">
       <div class="lecturas tres"><label class="campo">Sodio del rótulo (mg por 100 g)<input id="r-rot" data-guardar inputmode="decimal"></label><label class="campo">Porción del rótulo (g)<input id="r-por" data-guardar inputmode="decimal"></label><label class="campo">Límite legal que corresponde<select id="r-lim" data-guardar></select></label></div>
       <div id="r-tab"></div><figure class="grafico" id="r-graf"></figure></div>
     <p class="note">Si el rótulo da el sodio por porción, pasalo a 100 g. El reglamento de rotulado admite ± 20 % entre lo declarado y lo real (Res. GMC 46/03). La ingesta máxima de la OMS es de 2000 mg de sodio por día; el valor diario del rótulo se calcula sobre 2400 mg.</p>
     <details class="abre"><summary>Ver los límites de sodio usados acá</summary><div id="lim-tab"></div><p class="note">Ley 26.905, anexo I, salvo los dos de copetín, que son los de la Resolución Conjunta 26/2023. Otros valores de la ley también pueden haber cambiado: antes de citarlos en el informe, confirmalos en el Código vigente.</p></details></div>
-  <div class="nota extra obs"><p><b>El límite para las papas fritas cambió.</b> La Ley 26.905 fijaba 950 mg de sodio por 100 g para los snacks; el artículo 760 tris del Código lo bajó a 855 mg. El ejemplo de 44.7, con 592 mg, cumple. En la lista de la ley no están ni la manteca ni el queso.</p></div>
+  <div class="nota extra"><p><b>El límite para las papas fritas cambió.</b> La Ley 26.905 fijaba 950 mg de sodio por 100 g para los snacks; el artículo 760 tris del Código lo bajó a 855 mg. El ejemplo de 44.7, con 592 mg, cumple. En la lista de la ley no están ni la manteca ni el queso.</p></div>
   <div class="pregunta" data-informe="Comparación con el rótulo y la ingesta diaria (44.8)" data-orden="8"><label for="disc-res">¿El sodio medido coincide con el del rótulo? ¿Qué parte de la ingesta diaria aporta una porción?</label><textarea id="disc-res" data-guardar></textarea>
     <details><summary>Pista (complementaria)</summary><p>Compará la diferencia con tu incertidumbre y con la tolerancia del rotulado. Después pensá si la porción del rótulo es la que comés de verdad.</p></details></div>
 </section>
@@ -685,7 +679,7 @@ table.reg.c441{min-width:0;table-layout:fixed}
 <li class="pregunta"><label for="q2">¿Por qué se filtra el cloruro de plata antes de valorar el exceso?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Compará los dos productos de solubilidad y probá las dos opciones en <a href="#sim-filtro">¿Por qué se filtra?</a></p></details></li>
 <li class="pregunta"><label for="q3">¿Qué ventajas tiene el método de Volhard frente al de Mohr?</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Pensá en el pH, en qué otros aniones precipitan con la plata y en los residuos que deja cada indicador.</p></details></li>
 <li class="pregunta"><label for="q4">¿Por qué el resultado expresado como sodio puede no coincidir exactamente con el sodio real del alimento?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>¿Hay sales de sodio sin cloruro en los alimentos? ¿Y cloruros sin sodio? Leé la lista de ingredientes de un paquete.</p></details></li>
-<li class="pregunta"><label for="q5">¿Qué alimentos procesados tienen límites de sodio en la Argentina? (Ley 26.905).</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Buscá los grupos del anexo I y fijate si el Código Alimentario actualizó alguno.</p></details></li>
+<li class="pregunta"><label for="q5">¿Qué alimentos procesados tienen límites de sodio en la Argentina? (Ley 26.905 y artículos 760 tris y 760 quater del Código Alimentario).</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Buscá los grupos del anexo I y fijate si el Código Alimentario actualizó alguno.</p></details></li>
   </ol>
 </section>
 
@@ -712,7 +706,7 @@ table.reg.c441{min-width:0;table-layout:fixed}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 44, pp. 185–188, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -720,7 +714,7 @@ table.reg.c441{min-width:0;table-layout:fixed}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -810,7 +804,7 @@ table.reg.c441{min-width:0;table-layout:fixed}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1253,8 +1247,8 @@ table.reg.c441{min-width:0;table-layout:fixed}
 /* =========================================================
    QAl-015 · Determinación de cloruros
    (Tomo IV, capítulo 44) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1271,7 +1265,7 @@ table.reg.c441{min-width:0;table-layout:fixed}
   /* =======================================================
      Datos y cuentas
      ======================================================= */
-  const M_NACL = 58.44, M_NA = 22.99;                 // manual, 44.7
+  const M_NACL = 58.44, M_NA = 22.99;                 // 44.7
   const GOTA = 0.05, U_BUR = 0.03, U_PIP = 0.03, U_V = Math.hypot(U_BUR, GOTA); // cuadro A.8 y una gota
   /** Máximos de sodio, mg por 100 g. Ley 26.905, anexo I; copetín, Resolución Conjunta 26/2023. */
   const LEY = 'Ley 26.905';
@@ -1348,14 +1342,14 @@ table.reg.c441{min-width:0;table-layout:fixed}
     const vapor = '<path d="M46 170 q-7 -10 0 -20 t0 -20 M66 170 q-7 -10 0 -20 t0 -20 M86 170 q-7 -10 0 -20 t0 -20" fill="none" stroke="#5B6A72" stroke-width="2"/>';
     const papas = [[44, 268], [60, 272], [76, 270], [90, 268], [52, 256], [70, 257], [84, 256], [64, 246]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#F3D34E" stroke="#B08A17"/>`).join('');
     const p1 = vapor + placa(68, 284, 112) + vaso(68, 284, 88, 100, .62, AGUA) + papas + rotulo(100, 88, 96, ['Muestra', '(papas fritas,', 'manteca salada', 'o queso)'], 76, 246) + rotulo(128, 202, 70, ['Agua', 'destilada', '(caliente)'], 104, 236);
-    const p2 = `<path d="M62 92 q8 -14 16 0 v18 h-16 z" fill="#2F64A3"/><path d="M66 110 h8 v26 l-4 10 l-4 -10 z" class="vid"/><path d="M70 152 q-5 8 0 11 q5 -3 0 -11 M70 206 q-5 8 0 11 q5 -3 0 -11" fill="#5AA9D6"/>` + erlen(70, 330, 122, 150, { id: 'f2', nivel: .62 }) + granos(70, 312, 66, 22, 16) + rotulo(104, 82, 94, ['Exceso', 'conocido de', 'AgNO₃', '(0,1 N)'], 73, 128) + rotulo(130, 176, 68, ['HNO₃', 'diluido'], 84, 272) + rotulo(142, 254, 54, ['AgCl', '(s)'], 90, 314);
+    const p2 = `<path d="M62 92 q8 -14 16 0 v18 h-16 z" fill="#2F64A3"/><path d="M66 110 h8 v26 l-4 10 l-4 -10 z" class="vid"/><path d="M70 152 q-5 8 0 11 q5 -3 0 -11 M70 206 q-5 8 0 11 q5 -3 0 -11" fill="#5AA9D6"/>` + erlen(70, 330, 122, 150, { id: 'f2', nivel: .62 }) + granos(70, 312, 66, 22, 16) + rotulo(104, 82, 94, ['Exceso', 'conocido de', 'AgNO₃', '(0,0500 M)'], 73, 128) + rotulo(130, 176, 68, ['HNO₃', 'diluido'], 84, 272) + rotulo(142, 254, 54, ['AgCl', '(s)'], 90, 314);
     const p3 = soporte(12, 330, 230, 176) + '<path d="M16 176 H60" stroke="#4A5A63" stroke-width="6"/>' + erlen(98, 328, 96, 108, { id: 'f3', nivel: .55 }) + embudo(98, 150, 92, 94, 1) + rotulo(140, 84, 56, ['AgCl', '(s)'], 100, 168);
-    const p4 = soporte(12, 330, 240, 176) + '<path d="M16 130 H72" stroke="#4A5A63" stroke-width="6"/>' + bureta(80, 62, 172, 5) + erlen(80, 328, 96, 98, { id: 'f4', nivel: .6, color: '#F6E27A' }) + rotulo(118, 78, 76, ['KSCN', '(0,1 N)'], 86, 104) + rotulo(112, 178, 86, ['Alumbre', 'férrico', '(indicador)'], 92, 306);
+    const p4 = soporte(12, 330, 240, 176) + '<path d="M16 130 H72" stroke="#4A5A63" stroke-width="6"/>' + bureta(80, 62, 172, 5) + erlen(80, 328, 96, 98, { id: 'f4', nivel: .6, color: '#F6E27A' }) + rotulo(118, 78, 76, ['KSCN', '(0,0500 M)'], 86, 104) + rotulo(112, 178, 86, ['Alumbre', 'férrico', '(indicador)'], 92, 306);
     const p5 = erlen(48, 226, 82, 110, { id: 'f5', nivel: .55, color: '#F6E27A' }) + erlen(150, 226, 82, 110, { id: 'f6', nivel: .55, color: '#F58A80' }) + `<path d="M84 142 h14 v-7 l14 12 l-14 12 v-7 h-14 z" fill="#1F5FD0"/>` + rotulo(6, 240, 84, ['Inicio', '(amarillo)']) + rotulo(108, 240, 84, ['Punto final', '(primer', 'rojo)']);
     const av = '<svg viewBox="0 0 44 40" class="tri" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.4" fill="#E3261B"/></svg>';
-    const V = (a, b) => `<i>${a}</i><sub>${b}</sub>`, ag = 'AgNO₃';
+    const V = (a, b) => `<i>${a}</i><sub>${b}</sub>`;
     $('#fig441').innerHTML = pan(1, 'Extracto acuoso de la muestra: vaso con papas y agua destilada caliente sobre una placa', ['Extracto acuoso', 'de la muestra', '(caliente)'], p1) + pan(2, 'Precipitación del cloruro de plata: erlenmeyer con ácido nítrico diluido al que se agrega un exceso conocido de nitrato de plata', ['Precipitación', 'del cloruro', 'de plata'], p2) + pan(3, 'Filtración del cloruro de plata en embudo con papel', ['Filtración', 'del AgCl'], p3) + pan(4, 'Valoración del exceso de plata con tiocianato en la bureta y alumbre férrico como indicador', ['Valoración', 'del exceso de Ag⁺'], p4) + pan(5, 'Punto final: de amarillo al primer rojo', ['Punto final'], p5) +
-      `<div class="calc"><h5>Cálculo del cloruro como NaCl</h5><div class="f"><span>% NaCl =</span><span class="frac"><span>(${V('V', ag)} × ${V('N', ag)} − ${V('V', 'KSCN')} × ${V('N', 'KSCN')}) × 58,44 × 100</span><span><i>m</i></span></span></div>${V('V', ag)}: volumen de AgNO₃ agregado (mL)<br>${V('N', ag)}: normalidad del AgNO₃ (eq/L)<br>${V('V', 'KSCN')}: volumen de KSCN gastado (mL)<br>${V('N', 'KSCN')}: normalidad del KSCN (eq/L)<br><i>m</i>: masa de muestra (g)<br>58,44: masa molar del NaCl (g/mol)</div>` +
+      `<div class="calc"><h5>Cálculo del cloruro como NaCl</h5><div class="f"><span>% NaCl =</span><span class="frac"><span>(${V('V', 'blanco')} − ${V('V', 'KSCN')}) × ${V('N', 'KSCN')} × 58,44 × 5 × 100</span><span>1000 × <i>m</i></span></span></div>${V('V', 'blanco')}: volumen de KSCN gastado en el blanco (mL)<br>${V('V', 'KSCN')}: volumen de KSCN gastado (mL)<br>${V('N', 'KSCN')}: normalidad del KSCN (eq/L)<br><i>m</i>: masa de muestra (g)<br>58,44: masa molar del NaCl (g/mol)<br>5: alícuota de 50 mL de los 250 mL</div>` +
       `<div class="calc c2"><h5>Cálculo del sodio</h5><div class="f"><span>% Na =</span><span class="frac"><span>% NaCl × 22,99</span><span>58,44</span></span></div>22,99: masa molar del Na (g/mol)<br>58,44: masa molar del NaCl (g/mol)</div>` +
       `<div class="av">${av}<span>Nitrato de plata (AgNO₃): guantes.</span><svg viewBox="0 0 76 60" class="gr" aria-hidden="true">${GUANTE}</svg></div><div class="av">${av}<span>Ácido nítrico diluido: anteojos.</span><svg viewBox="8 8 104 60" class="gr" aria-hidden="true">${ANTEOJOS}</svg></div><div class="av">${av}<span>Sin cromato.</span><svg viewBox="0 0 76 60" class="gr" aria-hidden="true"><rect x="26" y="2" width="24" height="9" rx="2" fill="#C9801B"/><rect x="18" y="12" width="40" height="46" rx="6" fill="#F3D34E" stroke="#8A6A3F" stroke-width="2"/><rect x="19" y="26" width="38" height="16" fill="#FAF3DF"/><text x="38" y="38" text-anchor="middle" class="f-n" style="font-size:11px">K₂CrO₄</text><path d="M12 6 L64 56 M64 6 L12 56" stroke="#D0021B" stroke-width="3" opacity=".75"/></svg></div>`;
   })();
@@ -1536,12 +1530,12 @@ table.reg.c441{min-width:0;table-layout:fixed}
   const pm = (v, u, d) => `<span class="nw">${num(v, d)} ± ${num(u, d)}</span>`;
   function recalcular() {
     const R = ['1', '2'].map(res).filter(Boolean), no = '<p class="vacia">Completá las masas, los volúmenes y las concentraciones del cuadro 44.1, y esta parte se arma sola.</p>', A = prom(R, 's', 'us'), B = prom(R, 'sb', 'ub'), T = B || A;
-    $('#u-tab').innerHTML = !T ? no : tab(['Réplica', 'NaCl con la cuenta de 44.7 (%)', 'NaCl restando el blanco (%)'], R.map(r => `<tr><th scope="row">${r.d}</th><td>${isFinite(r.s) ? pm(r.s, r.us, 2) : 'falta <i>c</i> del AgNO₃'}</td><td>${isFinite(r.sb) ? pm(r.sb, r.ub, 2) : 'falta el blanco'}</td></tr>`).join('') + (R.length > 1 ? `<tr><th scope="row">Promedio</th><td>${A ? num(A.s, 2) : '—'}</td><td>${B ? num(B.s, 2) : '—'}</td></tr>` : ''));
+    $('#u-tab').innerHTML = !T ? no : tab(['Réplica', 'NaCl sin usar el blanco (%)', 'NaCl restando el blanco (%)'], R.map(r => `<tr><th scope="row">${r.d}</th><td>${isFinite(r.s) ? pm(r.s, r.us, 2) : 'falta <i>c</i> del AgNO₃'}</td><td>${isFinite(r.sb) ? pm(r.sb, r.ub, 2) : 'falta el blanco'}</td></tr>`).join('') + (R.length > 1 ? `<tr><th scope="row">Promedio</th><td>${A ? num(A.s, 2) : '—'}</td><td>${B ? num(B.s, 2) : '—'}</td></tr>` : ''));
     const fg = $('#r-graf'); if (!T) { $('#r-tab').innerHTML = no; fg.hidden = true; return; }
     const na = T.s * RNA, u = T.u * RNA, rot = val('#r-rot'), por = val('#r-por'), lm = LIM[$('#r-lim').value], nm = esc($('#n-1').value.trim() || 'Muestra'), fila = (a, b, c) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`;
     const enRot = !isFinite(rot) ? 'Completá el sodio del rótulo' : na + u < .8 * rot || na - u > 1.2 * rot ? `Fuera del ± 20 % (${num(.8 * rot, 0)} a ${num(1.2 * rot, 0)} mg)` : na - u < .8 * rot || na + u > 1.2 * rot ? 'El borde del ± 20 % cae dentro de la incertidumbre: no se puede decidir' : 'Dentro del ± 20 %';
     const enLim = !lm ? 'Elegí el límite' : !lm[1] ? 'Sin límite en la Ley 26.905' : na + u <= lm[1] ? 'No supera el máximo' : na - u > lm[1] ? 'Supera el máximo' : 'El límite cae dentro de la incertidumbre: no se puede decidir';
-    $('#r-tab').innerHTML = `<p class="note">${nm}. ${B ? 'Resultados con el blanco restado.' : 'Resultados con la cuenta de 44.7, sin blanco.'}${T.n > 1 ? ` Las réplicas difieren en ${num(100 * T.dif / T.s, 1)} %.` : ' Falta el duplicado.'}</p>` + tab(['', 'Por 100 g', isFinite(por) ? `Por porción de ${num(por, por % 1 ? 1 : 0)} g` : 'Por porción'], fila('Sal (g de NaCl)', pm(T.s, T.u, 2), isFinite(por) ? num(T.s * por / 100, 2) : '—') + fila('Sodio (mg)', `<b>${pm(na, u, 0)}</b>`, isFinite(por) ? `<b>${num(na * por / 100, 0)}</b>` : '—') + fila('De los 2000 mg diarios de la OMS', '—', isFinite(por) ? num(na * por / 2000, 1) + ' %' : '—') + fila('Del valor diario del rótulo, 2400 mg', '—', isFinite(por) ? num(na * por / 2400, 1) + ' %' : '—')) + tab(['Comparación', 'Referencia (mg/100 g)', 'Resultado'], fila('Rótulo', isFinite(rot) ? num(rot, 0) : '—', enRot) + fila('Límite legal', lm && lm[1] ? `${num(lm[1], 0)} (${lm[2]})` : '—', enLim));
+    $('#r-tab').innerHTML = `<p class="note">${nm}. ${B ? 'Resultados con el blanco restado.' : 'Resultados sin blanco: falta medirlo.'}${T.n > 1 ? ` Las réplicas difieren en ${num(100 * T.dif / T.s, 1)} %.` : ' Falta el duplicado.'}</p>` + tab(['', 'Por 100 g', isFinite(por) ? `Por porción de ${num(por, por % 1 ? 1 : 0)} g` : 'Por porción'], fila('Sal (g de NaCl)', pm(T.s, T.u, 2), isFinite(por) ? num(T.s * por / 100, 2) : '—') + fila('Sodio (mg)', `<b>${pm(na, u, 0)}</b>`, isFinite(por) ? `<b>${num(na * por / 100, 0)}</b>` : '—') + fila('De los 2000 mg diarios de la OMS', '—', isFinite(por) ? num(na * por / 2000, 1) + ' %' : '—') + fila('Del valor diario del rótulo, 2400 mg', '—', isFinite(por) ? num(na * por / 2400, 1) + ' %' : '—')) + tab(['Comparación', 'Referencia (mg/100 g)', 'Resultado'], fila('Rótulo', isFinite(rot) ? num(rot, 0) : '—', enRot) + fila('Límite legal', lm && lm[1] ? `${num(lm[1], 0)} (${lm[2]})` : '—', enLim));
     fg.hidden = false; const W = 640, L = 24, H = 170, mx = Math.max(400, na + u, isFinite(rot) ? 1.2 * rot : 0, lm && lm[1] || 0) * 1.12, paso = mx > 2500 ? 1000 : mx > 1200 ? 400 : 200, X = v => L + v / mx * (W - 2 * L); let g = '';
     for (let v = 0; v <= mx; v += paso) g += `<line class="gr-grid" x1="${X(v)}" x2="${X(v)}" y1="34" y2="118"/><text class="gr-eje" x="${X(v)}" y="138" text-anchor="middle">${v}</text>`;
     if (isFinite(rot)) g += `<rect x="${X(.8 * rot)}" y="40" width="${X(1.2 * rot) - X(.8 * rot)}" height="72" fill="#EFEAF7"/><path d="M${X(rot)} 40 V112" stroke="#6A4C9C" stroke-width="2.5"/><text class="gr-tit" x="${X(rot)}" y="24" text-anchor="middle" style="fill:#6A4C9C">rótulo ± 20 %</text>`;
@@ -1560,7 +1554,7 @@ table.reg.c441{min-width:0;table-layout:fixed}
         const el = $(`#t-${d}${f}`), k = leer(el.value); if (!el.value.trim()) { faltan++; return; }
         const es = w => isFinite(w) && Math.abs(k - w) <= Math.max(f === 's' ? .0051 : 1.01, .004 * Math.abs(w)), ok = es(v) || es(vb); if (ok && !es(v)) blanco = true; el.classList.add(ok ? 'bien' : 'mal'); if (ok) { bien++; return; }
         const c = w => [v, vb].some(z => isFinite(z) && Math.abs(k / (z * w) - 1) < .012), N0 = M_NACL / M_NA;
-        const p = c(.2) ? 'falta multiplicar por 5, porque valoraste 50 mL de los 250.' : c(200) ? 'usaste la fórmula de la figura 44.1: falta dividir por 1000 y multiplicar por 5.' : c(1000) || c(10) || c(.1) || c(.001) ? 'hay un error de potencia de diez: revisá las unidades.' : f === 's' && c(1 / N0) ? 'ese es el porcentaje de sodio, no el de NaCl.' : f === 'n' && c(N0) ? 'falta pasar de NaCl a sodio (× 0,393).' : c(r.m / 100) ? 'esos son los miligramos en toda la muestra; falta llevar a 100 g.' : 'revisá la cuenta con 44.7.';
+        const p = c(.2) ? 'falta multiplicar por 5, porque valoraste 50 mL de los 250.' : c(200) ? 'falta dividir por 1000 y multiplicar por 5.' : c(1000) || c(10) || c(.1) || c(.001) ? 'hay un error de potencia de diez: revisá las unidades.' : f === 's' && c(1 / N0) ? 'ese es el porcentaje de sodio, no el de NaCl.' : f === 'n' && c(N0) ? 'falta pasar de NaCl a sodio (× 0,393).' : c(r.m / 100) ? 'esos son los miligramos en toda la muestra; falta llevar a 100 g.' : 'revisá la cuenta con 44.7.';
         av.push(`${don}${n}, ${p}`);
       });
     });

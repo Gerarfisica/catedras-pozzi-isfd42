@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -516,7 +524,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -535,7 +543,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
   <div class="in">
     <p class="serie"><b>FQ-038</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Prácticas de Laboratorio para Química Experimental</p>
-    <p class="cat">Tomo II · Capítulo 38 · En el manual: FQ-ELE-005</p>
+    <p class="cat">Tomo II · Capítulo 38 · Código del capítulo: FQ-ELE-005</p>
     <h1>Corrosión del hierro y protección catódica</h1>
   </div>
   <div class="pie">
@@ -549,7 +557,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p>La corrosión del hierro es un proceso electroquímico. En la superficie del metal se forman pequeñas pilas: en unas zonas (<span class="term">anódicas</span>) el hierro se oxida, y en otras (<span class="term">catódicas</span>) se reduce el oxígeno disuelto en el agua:</p>
   <div class="formula ec etapas"><span class="eq-n">Ánodo:</span><span class="up">Fe<small>(s)</small> ⟶ Fe<sup>2+</sup><small>(aq)</small> + 2 e<sup>−</sup></span><span class="eq-n">Cátodo:</span><span class="up">O<sub>2</sub><small>(g)</small> + 2 H<sub>2</sub>O<small>(l)</small> + 4 e<sup>−</sup> ⟶ 4 OH<sup>−</sup><small>(aq)</small></span></div>
-  <p>Luego el Fe<sup>2+</sup> se oxida a Fe<sup>3+</sup> y precipita como óxido hidratado, el herrumbre. Para que haya corrosión se necesitan <span class="key">agua y oxígeno</span>; las sales disueltas la aceleran porque aumentan la conductividad.</p>
+  <p>Luego el Fe<sup>2+</sup> se oxida a Fe<sup>3+</sup> y precipita como óxido hidratado, la herrumbre. Para que haya corrosión se necesitan <span class="key">agua y oxígeno</span>; las sales disueltas la aceleran porque aumentan la conductividad.</p>
   <p>El <span class="term">indicador de ferroxilo</span> permite ver las zonas anódicas y catódicas: el ferricianuro forma con el Fe<sup>2+</sup> un precipitado azul (azul de Turnbull), y la fenolftaleína se vuelve rosa donde se forma OH<sup>−</sup>.</p>
   <p>La corrosión se previene aislando el metal (pinturas, aceites, galvanizado) o mediante <span class="term">protección catódica</span>: se pone el hierro en contacto con un metal más activo (cinc, magnesio), que se oxida en su lugar como <span class="term">ánodo de sacrificio</span>. En cambio, el contacto con un metal menos activo (cobre) acelera la corrosión del hierro (ver la serie de actividad, FQ-ELE-003).</p>
 
@@ -571,11 +579,9 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
     <p class="note"><b>Modelo.</b> Es un esquema: separa en dos lugares fijos un ánodo y un cátodo que en un clavo real son muchos y pueden cambiar de sitio. Por cada O<sub>2</sub> que se reduce pasan 4 electrones, los que entregan 2 átomos de hierro.</p>
   </div>
   <div class="nota extra">
-    <p><b>Los códigos del manual.</b> FQ-ELE-003 es la «Serie de actividad de los metales», capítulo 36 de este tomo, que en el laboratorio digital lleva el código FQ-036.</p>
+    <p><b>Prácticas relacionadas.</b> FQ-ELE-003 es la «Serie de actividad de los metales», capítulo 36 de este tomo, que en el laboratorio digital lleva el código FQ-036.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Una corrección de lengua.</b> «Herrumbre» es un sustantivo femenino: <i>la</i> herrumbre.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 3 · OBJETIVOS ============ -->
@@ -592,20 +598,18 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="38.3, 38.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Clavos de hierro (sin galvanizar) lijados y desengrasados, tubos de ensayo con tapón, cajas de Petri, alambre de cobre, tiras de cinc o de magnesio, pinza, placa calefactora y vaso de precipitados.</p>
-  <p><b>Reactivos.</b> Cloruro de calcio anhidro (desecante), aceite, cloruro de sodio, agar, ferricianuro de potasio al 1 %, fenolftaleína y agua destilada.</p>
+  <p><b>Materiales.</b> Nueve clavos de hierro (sin galvanizar) lijados y desengrasados, tubos de ensayo con tapón, cajas de Petri, alambre de cobre, tiras de cinc o de magnesio, pinza, placa calefactora, vaso de precipitados, termómetro, lija, alcohol, algodón, balanza, probeta, pipetas, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Cloruro de calcio anhidro (desecante), aceite, cloruro de sodio, agar, ferricianuro de potasio al 1 %, fenolftaleína al 0,5 % en etanol y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que falta en la lista.</b> Un termómetro para los 50 °C del paso 3, la lija y el alcohol que muestra la figura 38.1, balanza, probeta y pipetas para medir, guantes y anteojos. El manual no da la concentración de la fenolftaleína; la del anexo A.4.3 es al 1 % en etanol al 60 %.</p>
-  </div>
+  
   <div class="nota extra">
-    <p><b>Cantidades.</b> En total hacen falta 8 clavos: 4 para los tubos y 4 para las cajas. Los 200 mL de agar al 1 % llevan 2 g de agar. Repartidos en cuatro cajas de 9 cm son 50 mL en cada una, una capa de unos 8 mm que cubre bien un clavo de hasta 4 mm de grosor. Para 100 mL de NaCl al 3 %, 3 g de sal y 97 g de agua.</p>
+    <p><b>Cantidades.</b> En total hacen falta 9 clavos: 5 para los tubos y 4 para las cajas. Los 200 mL de agar al 1 % llevan 2 g de agar. Repartidos en cuatro cajas de 9 cm son 50 mL en cada una, una capa de unos 8 mm que cubre bien un clavo de hasta 4 mm de grosor. Para 100 mL de NaCl al 3 %, 3 g de sal y 97 g de agua destilada.</p>
   </div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 38.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 38.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Metales en limaduras, cinta, granallas o láminas (Zn, Cu, Fe, Mg) (—)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 para el magnesio y el cinc en polvo fino</dd>
@@ -624,21 +628,18 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
       <dt>Indicaciones de peligro</dt><dd>Ninguna</dd>
       <dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
     <article class="fds"><h4>Hexacianoferrato(III) de potasio (ferricianuro) (K<sub>3</sub>[Fe(CN)<sub>6</sub>])</h4><dl>
-      <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd>
-      <dt>Indicaciones de peligro</dt><dd>H412; no calentar con ácidos concentrados (libera HCN) (preliminar)</dd>
+      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H319, H411, EUH032 (en contacto con ácidos libera gases muy tóxicos) (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Fenolftaleína (solución indicadora en etanol) (C<sub>20</sub>H<sub>14</sub>O<sub>4</sub>)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS08"></span>GHS02 (llama), GHS08 (salud)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H225, H341, H350, H361f (preliminar; la clasificación depende de la concentración de la solución)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H225 al 0,5 %; H350 a partir del 1 % (preliminar; la clasificación depende de la concentración de la solución)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS de la solución usada</dd></dl></article>
   </div>
   <div class="nota extra">
-    <p><b>Qué dicen esos códigos.</b> H225: líquido y vapores muy inflamables. H228: sólido inflamable. H319: provoca irritación ocular grave. H341: se sospecha que provoca defectos genéticos. H350: puede provocar cáncer. H361f: se sospecha que perjudica la fertilidad. H412: nocivo para los organismos acuáticos, con efectos nocivos duraderos.</p>
+    <p><b>Qué dicen esos códigos.</b> H225: líquido y vapores muy inflamables. H228: sólido inflamable. H319: provoca irritación ocular grave. H350: puede provocar cáncer. H411: tóxico para los organismos acuáticos, con efectos nocivos duraderos.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Ferricianuro.</b> La <a href="https://deca.upc.edu/en/laboratories/latem/security/reactius-quimics/potassium-hexacyanoferrate-iii-fisher-scientific.pdf" target="_blank" rel="noopener">ficha de Fisher Scientific</a> del sólido es más exigente que la del manual: H319 (GHS07), H411 y la frase EUH032, «en contacto con ácidos libera gases muy tóxicos», sin hablar de concentración ni de calentamiento. Conviene tomar ese criterio: ningún ácido cerca, tampoco frío ni diluido.</p>
-    <p><b>Fenolftaleína.</b> El H350 corresponde a partir del 1 % (<a href="https://deca.upc.edu/en/laboratories/latem/security/reactius-quimics/phenolphthalein-panreac.pdf" target="_blank" rel="noopener">ficha de Panreac</a>), justo la concentración del anexo A.4.3. Usarla con guantes, o prepararla al 0,5 % y agregar 2 mL en lugar de 1.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -648,24 +649,17 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
     <div class="fig381" id="fig381"></div>
     <figcaption><b>Figura 38.1:</b> Corrosión del hierro y protección catódica.</figcaption>
   </figure>
-  <div class="nota extra obs" id="obs-cinc">
-    <p><b>Observación principal: la caja con cinc no queda «sin manchas».</b> El clavo protegido es el <i>cátodo</i>: sobre él se reduce el oxígeno y se forma OH<sup>−</sup>, así que el gel se pone <b>rosa a lo largo del clavo</b>. Lo que falta es el azul. En la <a href="https://edu.rsc.org/exhibition-chemistry/nailing-corrosion-demonstrations/2000054.article" target="_blank" rel="noopener">demostración de la Royal Society of Chemistry</a>, el clavo con magnesio es el que da el rosa más rápido, en pocos minutos. Si alguien espera una caja sin color, puede creer que el ensayo le salió mal, cuando el rosa es la prueba de que la protección funciona. La figura se redibujó como está en el manual.</p>
-    <p><b>Cómo resolverlo.</b> Cambiar el cartel por «Protegido (sin azul; rosa sobre el clavo)».</p>
-  </div>
+  <div class="nota extra"><p><b>Por qué aparece el rosa.</b> En la <a href="https://edu.rsc.org/exhibition-chemistry/nailing-corrosion-demonstrations/2000054.article">demostración de la Royal Society of Chemistry</a>, el clavo con magnesio es el que da el rosa más rápido, en pocos minutos. Lo que falta es el azul: el hierro no se oxida.</p></div>
   <div class="parte"><span class="num">Parte 1</span>Condiciones de corrosión (una semana)</div>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Preparar cuatro tubos con un clavo cada uno: (1) con cloruro de calcio anhidro y tapado (aire seco); (2) con agua recién hervida cubierta con una capa de aceite (sin oxígeno); (3) con agua de canilla; (4) con agua con NaCl al 3 %.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Preparar cinco tubos con un clavo cada uno: (1) con cloruro de calcio anhidro, un trozo de algodón que lo separe del clavo, y tapado (aire seco); (2) con agua recién hervida casi hasta arriba, cubierta con 1 a 2 cm de aceite y tapado (sin oxígeno); (3) con agua de canilla; (4) con agua destilada con NaCl al 3 %; (5) con agua destilada.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Observar y registrar el aspecto de los clavos durante una semana.<br><a class="ir no-print" href="#sim-tubos">Ensayarlo en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Tubo 1: que el clavo no toque el desecante.</b> En la figura, el clavo está apoyado sobre el cloruro de calcio. Esta sal absorbe agua del aire hasta disolverse; si el tapón no cierra bien, el clavo queda parado en una salmuera y se oxida justo ahí. Conviene poner un trozo de algodón entre el desecante y el clavo. El cartel de la figura dice además «poca corrosión»; sin agua no debería haber ninguna.</p>
-    <p><b>Tubo 2: el aceite demora el oxígeno, no lo bloquea.</b> El oxígeno también se disuelve en el aceite y lo atraviesa de a poco, así que tras varios días puede aparecer algo de óxido. Ayuda llenar el tubo casi hasta arriba, poner una capa de aceite de 1 a 2 cm y taparlo. El agua recién hervida quema: usar pinza, volcarla de a poco y agregar el aceite enseguida, sin agitar.</p>
-    <p><b>Tubos 3 y 4: cambian dos cosas.</b> El agua de canilla ya tiene sales. Para ver el efecto de la sal conviene sumar un quinto tubo con agua destilada, y preparar la solución al 3 % también con destilada.</p>
-  </div>
+  <div class="nota extra"><p><b>Tubo 2.</b> El agua recién hervida quema: usar pinza, volcarla de a poco y agregar el aceite enseguida, sin agitar.</p></div>
   <div class="parte"><span class="num">Parte 2</span>Ferroxilo</div>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Preparar 200 mL de agar al 1 % con 3 g de NaCl. Dejar entibiar hasta unos 50 °C y agregar 5 mL de ferricianuro al 1 % y 1 mL de fenolftaleína.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Preparar 200 mL de agar al 1 % con 3 g de NaCl. Dejar entibiar hasta unos 50 °C (nunca agregar el ferricianuro con el agar hirviendo) y agregar 5 mL de ferricianuro al 1 % y 2 mL de fenolftaleína al 0,5 %.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Colocar en cajas de Petri: un clavo recto, un clavo doblado, un clavo con alambre de cobre enrollado y un clavo con una tira de cinc (o magnesio) enrollada.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Cubrir los clavos con el agar tibio y dejar gelificar. Observar a la hora, a las 24 horas y a las 48 horas, y registrar dónde aparece el color azul y dónde el rosa.<br><a class="ir no-print" href="#sim-ferro">Ensayarlo en el laboratorio virtual →</a></div></li>
   </ol>
@@ -677,14 +671,12 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
 <!-- ============ 6 · SEGURIDAD ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="38.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El ferricianuro no debe calentarse con ácidos. El agar caliente produce quemaduras. Usar guantes y anteojos de seguridad. Residuos: los geles se desechan como residuo sólido; los clavos y metales se lavan; las soluciones salinas se descartan con abundante agua.</p>
+  <p>El ferricianuro no debe ponerse en contacto con ácidos, tampoco fríos ni diluidos. El agua recién hervida del tubo 2 y el agar caliente producen quemaduras. Usar guantes y anteojos de seguridad. Residuos: los geles se desechan como residuo sólido; los clavos y metales se lavan; las soluciones salinas se descartan con abundante agua. El sobrante de ferricianuro se guarda rotulado o se entrega al docente, sin verterlo por la pileta ni mezclarlo con ácidos. El aceite va al recipiente de aceite usado.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que falta decir.</b> (1) Qué hacer con el sobrante de ferricianuro al 1 %: guardarlo rotulado para otra vez o entregarlo al docente, sin tirarlo por la pileta (la ficha de Fisher Scientific pide no verterlo al desagüe) ni mezclarlo con restos ácidos. (2) No agregarlo al agar hirviendo: la <a href="https://edu.rsc.org/experiments/preventing-rust/1763.article" target="_blank" rel="noopener">Royal Society of Chemistry</a> pide mantener el indicador tibio y no caliente, porque puede desprender gases tóxicos. (3) El agua recién hervida del tubo 2 también quema. (4) El aceite va al recipiente de aceite usado (anexo A.3.2), no a la pileta.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
@@ -702,13 +694,11 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 38.1: Resultados del ensayo de ferroxilo" data-orden="2">
     <div class="tabla-wrap"><table class="reg" id="cuadro-38-1">
-      <thead><tr><th>Muestra</th><th>Zonas azules (anódicas)</th><th>Zonas rosas (catódicas)</th><th class="cx">Otros cambios</th></tr></thead>
+      <thead><tr><th>Muestra</th><th>Zonas azules (anódicas)</th><th>Zonas rosas (catódicas)</th><th>Otros cambios</th></tr></thead>
       <tbody id="c381"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 38.1:</b> Resultados del ensayo de ferroxilo. Registrar aparte el aspecto de los clavos de la parte 1. <span class="tag">Complementario</span> La columna violeta es agregada.</p>
+    <p class="cuadro-cap"><b>Cuadro 38.1:</b> Resultados del ensayo de ferroxilo. Registrar aparte el aspecto de los clavos de la parte 1. Se agregó la columna «Otros cambios».</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>«Azul» no es lo mismo que «ánodo».</b> El azul señala Fe<sup>2+</sup>. En la caja con cinc hay un ánodo, que es el cinc, pero no da azul: a lo sumo se ve un depósito blanquecino a su alrededor. Con los encabezados del cuadro, esa caja parece no tener zona anódica. Por eso se agregó la columna «Otros cambios».</p>
-  </div>
+  <div class="nota extra"><p><b>«Azul» no es lo mismo que «ánodo».</b> El azul señala Fe<sup>2+</sup>. En la caja con cinc hay un ánodo, que es el cinc, pero no da azul.</p></div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Parte 1: aspecto de los clavos durante la semana</h3>
@@ -730,20 +720,18 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
 <!-- ============ 9 · CÁLCULOS ============ -->
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="38.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>La práctica es cualitativa. Para cada par de metales, calcular la f.e.m. de la pila que se forma con los potenciales estándar (anexo A.7) e indicar qué metal actúa como ánodo: por ejemplo, para cinc y hierro, Δ<i>E</i>° = −0,44 − (−0,76) = 0,32 V, y el cinc es el ánodo.</p>
+  <p>La práctica es cualitativa. Para cada par de metales, calcular la diferencia entre los potenciales estándar (anexo A.7) e indicar qué metal actúa como ánodo: por ejemplo, para cinc y hierro, Δ<i>E</i>° = −0,44 − (−0,76) = 0,32 V, y el cinc es el ánodo.</p>
   <p><b>Fuentes de resultados ambiguos:</b> clavos galvanizados o con restos de grasa, mal contacto entre los metales, agar demasiado caliente (que inactiva el indicador) y difusión del color con el tiempo.</p>
   <div class="bloque-extra" id="mis-calculos">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus pares de metales</h3>
     <p class="note">Potenciales estándar de reducción del anexo A.7, en V: Mg<sup>2+</sup>/Mg −2,37 · Zn<sup>2+</sup>/Zn −0,76 · Fe<sup>2+</sup>/Fe −0,44 · Cu<sup>2+</sup>/Cu +0,34.</p>
-    <div data-informe="F.e.m. de cada par (38.7)" data-orden="5"><div class="tabla-wrap"><table class="reg" id="tabla-pares">
+    <div data-informe="Diferencia de potencial estándar de cada par (38.7)" data-orden="5"><div class="tabla-wrap"><table class="reg" id="tabla-pares">
       <thead><tr><th>Par</th><th>Δ<i>E</i>° (V)</th><th>Ánodo</th><th>¿Qué le pasa al clavo?</th></tr></thead><tbody id="pares-cuerpo"></tbody></table></div></div>
     <div class="botones no-print"><button class="btn sm" type="button" id="k-revisar">Revisar mis cálculos</button></div>
     <div id="k-dev" class="dev" aria-live="polite"></div>
   </div>
-  <div class="nota extra obs">
-    <p><b>Qué significa ese Δ<i>E</i>° en la caja de Petri.</b> Sirve para saber cuál de los dos metales es el ánodo, pero no es la f.e.m. de la pila que funciona en el gel. En la caja con cobre no hay Cu<sup>2+</sup> que se pueda reducir: el cobre solo presta su superficie para que se reduzca el oxígeno. La pila real es hierro | oxígeno. Con el potencial del O<sub>2</sub> del anexo A.7 llevado a pH 7, 1,23 − 0,0592 × 7 = 0,82 V, da 0,82 − (−0,44) = 1,26 V con todo lo demás en condiciones estándar. Por eso el clavo solo, sin cobre, también se corroe.</p>
-  </div>
+  <div class="nota extra"><p><b>Cuál es la pila real.</b> En la caja con cobre, el cobre solo presta su superficie para que se reduzca el oxígeno. La pila es hierro | oxígeno: con el potencial del O<sub>2</sub> llevado a pH 7, 1,23 − 0,0592 × 7 = 0,82 V, da 0,82 − (−0,44) = 1,26 V con todo lo demás en condiciones estándar. Por eso el clavo solo, sin cobre, también se corroe.</p></div>
   <div class="pregunta" data-informe="Análisis de los resultados ambiguos (38.7)" data-orden="6">
     <label for="disc-errores">¿Cuál de esas fuentes te daría una caja sin azul aunque el clavo no esté protegido? ¿Cómo la distinguirías de una protección verdadera?</label>
     <textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea>
@@ -807,7 +795,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, Prácticas de Laboratorio para Fisicoquímica, capítulo 38, pp. 151–154; anexos A.3, A.4 y A.7. Gerardo Adrián Pozzi. Primera edición, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -815,7 +803,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -905,7 +893,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1478,7 +1466,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
    FQ-038 · Corrosión del hierro y protección catódica
    (Tomo II, capítulo 38).
    Recursos propios. Todo lo que se arma aquí es material
-   complementario; el texto del manual está en index.html.
+   complementario; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1513,14 +1501,15 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
   };
   PROPIOS.ferri = PROPIOS.ferri.replace('class="et">K₃', 'class="et" textLength="33" lengthAdjust="spacingAndGlyphs">K₃');
   const pieza = (k, t) => PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${esc(t)}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t });
-  $('#galeria-materiales').innerHTML = [['clavos', 'Clavos de hierro sin galvanizar'], ['tubotapon', 'Tubos de ensayo con tapón'], ['petri', 'Cajas de Petri'], ['cobre', 'Alambre de cobre'], ['tiras', 'Tiras de cinc o de magnesio'], ['pinza', 'Pinza'], ['placaCalefactora', 'Placa calefactora'], ['vaso', 'Vaso de precipitados'], ['cacl', 'Cloruro de calcio anhidro'], ['aceite', 'Aceite'], ['nacl', 'Cloruro de sodio'], ['agar', 'Agar'], ['ferri', 'Ferricianuro de potasio al 1 %'], ['feno', 'Fenolftaleína'], ['piseta', 'Agua destilada']]
+  $('#galeria-materiales').innerHTML = [['clavos', 'Nueve clavos de hierro sin galvanizar'], ['tubotapon', 'Tubos de ensayo con tapón'], ['petri', 'Cajas de Petri'], ['cobre', 'Alambre de cobre'], ['tiras', 'Tiras de cinc o de magnesio'], ['pinza', 'Pinza'], ['placaCalefactora', 'Placa calefactora'], ['vaso', 'Vaso de precipitados'], ['cacl', 'Cloruro de calcio anhidro'], ['aceite', 'Aceite'], ['nacl', 'Cloruro de sodio'], ['agar', 'Agar'], ['ferri', 'Ferricianuro de potasio al 1 %'], ['feno', 'Fenolftaleína al 0,5 %'], ['piseta', 'Agua destilada']]
     .map(([k, t]) => `<div>${pieza(k, t)}${esc(t)}</div>`).join('');
+  $('#galeria-materiales').insertAdjacentHTML('beforeend', `<div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><rect x="45" y="6" width="10" height="112" rx="5" fill="#F4F9FB" stroke="#5F7F93" stroke-width="1.6"/><circle cx="50" cy="122" r="9" fill="#C2452D" stroke="#5F7F93" stroke-width="1.6"/><rect x="48.5" y="54" width="3" height="66" fill="#C2452D"/><path d="M55 16 h6 M55 28 h6 M55 40 h6 M55 52 h6 M55 64 h6 M55 76 h6 M55 88 h6" stroke="#4A5A63"/></svg>Termómetro</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M14 44 L78 26 L90 96 L26 116 Z" fill="#B9793F" stroke="#6E4420" stroke-width="2"/><path d="M78 26 Q92 30 88 46 L82 48 Z" fill="#F1E3C8" stroke="#6E4420" stroke-width="2"/><g fill="#6E4420"><circle cx="32" cy="56" r="1.6"/><circle cx="46" cy="66" r="1.6"/><circle cx="60" cy="52" r="1.6"/><circle cx="38" cy="84" r="1.6"/><circle cx="56" cy="88" r="1.6"/><circle cx="72" cy="74" r="1.6"/><circle cx="48" cy="102" r="1.6"/><circle cx="74" cy="92" r="1.6"/></g></svg>Lija</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M30 48 Q30 40 40 38 V24 H60 V38 Q70 40 70 48 V126 Q70 132 64 132 H36 Q30 132 30 126 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.2"/><rect x="37" y="12" width="26" height="14" rx="2" fill="#8A4A1C"/><rect x="31.5" y="74" width="37" height="34" fill="#fff" stroke="#5F7F93"/><text x="50" y="89" text-anchor="middle" style="font:600 8.5px IBM Plex Sans,sans-serif">Alcohol</text><text x="50" y="102" text-anchor="middle" style="font:600 7.6px IBM Plex Sans,sans-serif"></text></svg>Alcohol</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><g fill="#fff" stroke="#9AA8AF" stroke-width="2"><circle cx="32" cy="84" r="17"/><circle cx="68" cy="84" r="17"/><circle cx="50" cy="98" r="19"/><circle cx="50" cy="72" r="20"/></g></svg>Algodón</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><g fill="#8DB6EA" stroke="#2F64A3" stroke-width="2.4" stroke-linejoin="round"><path d="M30 128 V84 L20 62 Q18 55 24 54 Q29 54 32 61 L36 70 V30 Q36 24 41 24 Q46 24 46 30 V22 Q46 16 51 16 Q56 16 56 22 V28 Q57 23 62 24 Q66 25 66 31 V40 Q67 36 71 37 Q75 38 75 44 V88 Q75 96 70 102 V128 Z"/><path d="M46 30 V60 M56 28 V60 M66 40 V64" fill="none"/><path d="M28 116 H72 V130 H28 Z" fill="#6F9BD6"/></g></svg>Guantes</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M10 58 H90 V68 Q88 92 70 92 Q55 92 53 75 H47 Q45 92 30 92 Q12 92 10 68 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/></svg>Anteojos de seguridad</div><div>${LD.svg.pieza('balanzaDigital')}Balanza</div><div>${LD.svg.pieza('probeta')}Probeta</div><div>${LD.svg.pieza('pipetaGraduada')}Pipetas</div>`);
 
   /* ---------- Pictogramas (38.10) ---------- */
   (function pictos() {
     const rombo = (c, t) => `<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="${t}"><title>${t}</title><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/>${c}</svg>`;
     const G = {
-      GHS02: ['Llama', '<path d="M20 30 C13 30 12 23 16 19 C16 22 18 23 19 22 C17 17 20 12 23 10 C22 15 27 17 27 23 C27 27 24 30 20 30 Z" fill="#16222A"/><rect x="12" y="30" width="16" height="2" fill="#16222A"/>'],
+      GHS09: ['Peligro para el medio ambiente acuático', '<path d="M14 29 V16 M14 20 L10 16 M14 22 L18 18 M14 25 L10 22" stroke="#16222A" stroke-width="1.6" fill="none"/><path d="M19 27 Q24 22.5 29 27 Q24 31.5 19 27 Z M29 27 L32.5 24.5 V29.5 Z" fill="#16222A"/><rect x="9" y="30" width="24" height="1.6" fill="#16222A"/>'], GHS02: ['Llama', '<path d="M20 30 C13 30 12 23 16 19 C16 22 18 23 19 22 C17 17 20 12 23 10 C22 15 27 17 27 23 C27 27 24 30 20 30 Z" fill="#16222A"/><rect x="12" y="30" width="16" height="2" fill="#16222A"/>'],
       GHS07: ['Exclamación', '<rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/>'],
       GHS08: ['Peligro para la salud', '<circle cx="20" cy="11.5" r="3.2" fill="#16222A"/><path d="M12.5 31 V21 Q12.5 16 17 15.5 H23 Q27.5 16 27.5 21 V31 Z" fill="#16222A"/><path d="M20 17 l1.5 4 l4 -1 l-3 3 l3 3.4 l-4 -.8 l-1.5 4 l-1.5 -4 l-4 .8 l3 -3.4 l-3 -3 l4 1 Z" fill="#fff"/>']
     };
@@ -1531,14 +1520,14 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
   const guante = (x, m) => `<path transform="translate(${x} 0)${m ? ' scale(-1 1)' : ''}" d="M10 76 V56 Q2 46 1 38 Q3 33 8 38 L12 44 V16 Q15 10 18 16 V36 V10 Q21 4 24 10 V36 V14 Q27 8 30 14 V38 V22 Q33 17 36 22 V54 Q34 62 32 64 V76 Z" fill="#8FCBEA" stroke="#2F64A3" stroke-width="2" stroke-linejoin="round"/>`;
   const ANTEOJOS = '<path d="M16 30 H94 V38 Q92 56 74 56 Q60 56 58 42 H52 Q50 56 36 56 Q18 56 16 38 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/>';
   $('#seg-cards').innerHTML = [
-    ['Ferricianuro lejos de los ácidos', 'No calentarlos juntos.', '<path d="M22 22 V68 Q22 74 28 74 H42 Q48 74 48 68 V22 M66 22 V68 Q66 74 72 74 H86 Q92 74 92 68 V22" fill="none" stroke="#5F7F93" stroke-width="2.4"/><path d="M23 44 H47 V68 Q47 73 42 73 H28 Q23 73 23 68 Z" fill="#F2DC6B"/><path d="M67 44 H91 V68 Q91 73 86 73 H72 Q67 73 67 68 Z" class="liq"/><path d="M48 14 L66 32 M66 14 L48 32" stroke="#D0021B" stroke-width="5" stroke-linecap="round"/>'],
+    ['Ferricianuro lejos de los ácidos', 'Ni calientes ni fríos.', '<path d="M22 22 V68 Q22 74 28 74 H42 Q48 74 48 68 V22 M66 22 V68 Q66 74 72 74 H86 Q92 74 92 68 V22" fill="none" stroke="#5F7F93" stroke-width="2.4"/><path d="M23 44 H47 V68 Q47 73 42 73 H28 Q23 73 23 68 Z" fill="#F2DC6B"/><path d="M67 44 H91 V68 Q91 73 86 73 H72 Q67 73 67 68 Z" class="liq"/><path d="M48 14 L66 32 M66 14 L48 32" stroke="#D0021B" stroke-width="5" stroke-linecap="round"/>'],
     ['El agar caliente quema', 'Dejarlo entibiar antes de volcar.', '<path d="M30 28 L35 70 Q36 75 41 75 H67 Q72 75 73 70 L78 28" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M33 46 H75 L72 69 Q71 74 67 74 H41 Q37 74 36 69 Z" fill="#EFE6CB"/><path d="M42 22 q-5 -6 0 -11 q5 -5 0 -10 M55 22 q-5 -6 0 -11 q5 -5 0 -10 M68 22 q-5 -6 0 -11 q5 -5 0 -10" fill="none" stroke="#C2452D" stroke-width="2.6" stroke-linecap="round"/>'],
     ['Guantes', 'En toda la parte 2.', guante(14) + guante(98, 1)],
     ['Anteojos de seguridad', 'Durante toda la práctica.', ANTEOJOS],
-    ['Residuos separados', 'Geles: residuo sólido. Metales: lavar. Soluciones salinas: con abundante agua.', '<path d="M32 26 H78 L73 76 H37 Z" class="pla"/><path d="M28 18 H82 V26 H28 Z" class="pla"/><ellipse cx="55" cy="52" rx="13" ry="6" fill="#EFE6CB" stroke="#8A8577"/><circle cx="50" cy="51" r="3.4" fill="#1C3F9A"/><circle cx="60" cy="53" r="3.4" fill="#D94A8C"/>']
+    ['Residuos separados', 'Geles: residuo sólido. Metales: lavar. Soluciones salinas: con abundante agua. Ferricianuro y aceite: aparte.', '<path d="M32 26 H78 L73 76 H37 Z" class="pla"/><path d="M28 18 H82 V26 H28 Z" class="pla"/><ellipse cx="55" cy="52" rx="13" ry="6" fill="#EFE6CB" stroke="#8A8577"/><circle cx="50" cy="51" r="3.4" fill="#1C3F9A"/><circle cx="60" cy="53" r="3.4" fill="#D94A8C"/>']
   ].map(([t, d, g]) => `<div class="seg-card"><svg viewBox="0 0 110 80" aria-hidden="true">${g}</svg><b>${t}</b>${d}</div>`).join('');
 
-  /* ---------- Figura 38.1: conserva los rótulos y colores de la del manual ---------- */
+  /* ---------- Figura 38.1: conserva los rótulos y colores de la de la práctica ---------- */
   (function figura() {
     const AZ = '#2F8BE6', RS = '#E86BB8', OX = '#A85A2A', GR = '#AEB9BF';
     const DEF = '<defs><filter id="f38b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>';
@@ -1548,14 +1537,14 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
     const caja = (m, n, t) => `<svg viewBox="0 0 160 118" role="img" aria-label="${t}"><path d="M6 60 V74 A74 40 0 0 0 154 74 V60" fill="#DDF0F8" stroke="#5F9DB8" stroke-width="2"/><ellipse cx="80" cy="60" rx="74" ry="44" fill="#F1E8D0" stroke="#5F9DB8" stroke-width="2.4"/>${m}${n}</svg>`;
     const C = [
       ['<b>Clavo de hierro</b>(sin protección)', caja(mancha(112, 46, 24, 13, AZ) + mancha(76, 76, 28, 14, RS), clavo(OX), 'Clavo de hierro con manchas azules junto a la cabeza y rosadas debajo'), '<span class="f-rot az">Manchas azules (presencia de Fe<sup>2+</sup>)</span><span class="f-rot ro">Manchas rosadas (zona básica, reducción de O<sub>2</sub>)</span><span class="f-rot">Gel de agar (con indicadores)</span>'],
-      ['<b>Clavo de hierro enrollado con cinc o magnesio</b>(protección catódica)', caja('', clavo(GR, vueltas('#E3E9EC', '#6E7B82')), 'Clavo con una tira de cinc o magnesio, dibujado sin manchas'), '<span class="f-rot ve"><b>Protegido</b>(sin manchas)</span>'],
+      ['<b>Clavo de hierro enrollado con cinc o magnesio</b>(protección catódica)', caja(mancha(80, 56, 50, 24, RS), clavo(GR, vueltas('#E3E9EC', '#6E7B82')), 'Clavo con una tira de cinc o magnesio: gel rosado a lo largo del clavo y nada de azul'), '<span class="f-rot ve"><b>Protegido</b>(sin azul; rosa sobre el clavo)</span>'],
       ['<b>Clavo de hierro enrollado con cobre</b>(corrosión acelerada)', caja(mancha(48, 66, 24, 20, AZ) + mancha(116, 46, 24, 16, AZ) + mancha(84, 80, 32, 13, RS) + mancha(78, 32, 22, 9, RS), clavo(OX, vueltas('#E08A3C', '#8A4A1C')), 'Clavo con alambre de cobre, con manchas azules a los lados y rosadas alrededor'), '<span class="f-rot az">Manchas azules (mayor corrosión)</span><span class="f-rot ro">Manchas rosadas (zona de reducción)</span>'],
       ['<b>Clavo de hierro doblado</b>', caja(mancha(92, 44, 30, 15, AZ) + mancha(74, 72, 26, 13, RS), `<path d="M34 78 L82 48 Q100 38 110 54 L118 76" fill="none" stroke="#3A4A53" stroke-width="11" stroke-linejoin="round"/><path d="M36 77 L82 48 Q100 38 110 54 L118 76" fill="none" stroke="${OX}" stroke-width="7.6"/><ellipse cx="119" cy="80" rx="9" ry="4.6" fill="${GR}" stroke="#3A4A53" stroke-width="1.8" transform="rotate(-18 119 80)"/>`, 'Clavo doblado con manchas azules en la curva y rosadas al costado'), '']
     ];
-    const tubo = (o) => `<svg viewBox="0 0 90 170" role="img" aria-label="${o.t}"><path d="M28 ${o.y} H62 V136 A17 17 0 0 1 28 136 Z" fill="${o.y > 150 ? 'none' : '#A9DBEE'}" opacity=".8"/>${o.ac ? '<path d="M28 42 H62 V56 H28 Z" fill="#F6C63C"/>' : ''}<path d="M26 14 V136 A19 19 0 0 0 64 136 V14" fill="none" stroke="#5F7F93" stroke-width="2.6"/>${o.tap ? '<rect x="22" y="4" width="46" height="18" rx="4" fill="#5B6A72" stroke="#3A4A53" stroke-width="1.6"/>' : '<ellipse cx="45" cy="14" rx="19" ry="4" fill="none" stroke="#5F7F93" stroke-width="2"/>'}${o.ca ? [[34, 146], [42, 150], [50, 149], [57, 144], [37, 137], [45, 141], [53, 137]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#8A9AA3"/>`).join('') : ''}<g transform="translate(${o.ca ? 46 : 45} ${o.ca ? 74 : 78}) rotate(8)">${clavoV(0, 0, 58, o.c)}</g></svg>`;
+    const tubo = (o) => `<svg viewBox="0 0 90 170" role="img" aria-label="${o.t}"><path d="M28 ${o.y} H62 V136 A17 17 0 0 1 28 136 Z" fill="${o.y > 150 ? 'none' : '#A9DBEE'}" opacity=".8"/>${o.ac ? '<path d="M28 28 H62 V51 H28 Z" fill="#F6C63C"/>' : ''}<path d="M26 14 V136 A19 19 0 0 0 64 136 V14" fill="none" stroke="#5F7F93" stroke-width="2.6"/>${o.tap ? '<rect x="22" y="4" width="46" height="18" rx="4" fill="#5B6A72" stroke="#3A4A53" stroke-width="1.6"/>' : '<ellipse cx="45" cy="14" rx="19" ry="4" fill="none" stroke="#5F7F93" stroke-width="2"/>'}${o.ca ? [[34, 146], [42, 150], [50, 149], [57, 144], [37, 137], [45, 141], [53, 137]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#8A9AA3"/>`).join('') + '<path d="M29 130 q-2 -9 6 -9 q3 -6 9 -3 q8 -4 11 3 q8 1 6 9 q-4 5 -9 2 q-7 4 -12 0 q-7 3 -11 -2 Z" fill="#fff" stroke="#9AA8AF" stroke-width="1.4"/>' : ''}<g transform="translate(${o.ca ? 50 : 45} ${o.ca ? 60 : 78}) rotate(${o.ca ? 6 : 8})">${clavoV(0, 0, 58, o.c)}</g></svg>`;
     const T = [
-      ['<b>Aire seco</b>(poca corrosión)', tubo({ y: 200, tap: 1, ca: 1, c: GR, t: 'Tubo tapado con cloruro de calcio anhidro y un clavo' }), 'Cloruro de calcio anhidro'],
-      ['<b>Agua hervida con aceite</b>(sin O<sub>2</sub>, sin corrosión)', tubo({ y: 55, ac: 1, c: GR, t: 'Tubo con agua hervida, una capa de aceite y un clavo' }), 'Aceite (barrera de O<sub>2</sub>) sobre el agua (hervida)'],
+      ['<b>Aire seco</b>(sin corrosión)', tubo({ y: 200, tap: 1, ca: 1, c: GR, t: 'Tubo tapado con cloruro de calcio anhidro, algodón y un clavo que no toca el desecante' }), 'Algodón sobre cloruro de calcio anhidro'],
+      ['<b>Agua hervida con aceite</b>(sin O<sub>2</sub>, sin corrosión)', tubo({ y: 50, ac: 1, tap: 1, c: GR, t: 'Tubo tapado, con agua hervida casi hasta arriba, una capa de aceite y un clavo' }), 'Aceite (barrera de O<sub>2</sub>) sobre el agua (hervida)'],
       ['<b>Agua de canilla</b>(corrosión moderada)', tubo({ y: 50, c: OX, t: 'Tubo con agua de canilla y un clavo oxidado' }), ''],
       ['<b>Agua salada</b>(corrosión rápida)', tubo({ y: 50, c: OX, t: 'Tubo con agua salada y un clavo oxidado' }), '']
     ];
@@ -1628,7 +1617,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
      Simulador 1: los tubos durante una semana (parte 1)
      Balance de oxígeno disuelto: dC/dt = ks (Csat − C) − kc C.
      Las constantes son supuestos elegidos para dar el orden de
-     magnitud y el máximo cerca del 3 % de NaCl; no son del manual.
+     magnitud y el máximo cerca del 3 % de NaCl.
      ======================================================= */
   const VOL = 15, C25 = .26;                                   // mL de agua; µmol de O2 por mL (aire, 25 °C)
   const csat = s => Math.pow(10, -.0253 * s);                  // el O2 se disuelve menos en agua salada
@@ -1676,7 +1665,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
   (function simTubos() {
     const cont = $('#sim-tubos');
     const T = [
-      { n: '1 · Aire seco', medio: 'aire', cacl: true, tapon: true, clavo: 'ok' }, { n: '2 · Agua hervida con aceite', medio: 'hervida', aceite: true, clavo: 'ok' },
+      { n: '1 · Aire seco', medio: 'aire', cacl: true, tapon: true, clavo: 'ok' }, { n: '2 · Agua hervida con aceite', medio: 'hervida', aceite: true, tapon: true, clavo: 'ok' },
       { n: '3 · Agua de canilla', medio: 'canilla', clavo: 'ok' }, { n: '4 · Agua con NaCl al 3 %', medio: 'sal', s: 3, clavo: 'ok' },
       Object.assign({ n: '5 · Tu tubo', medio: 'dest', s: 3, aceite: false, tapon: false, cacl: false, clavo: 'ok' }, LD.obtener('tubo5', {}))
     ];
@@ -1693,7 +1682,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
       </div>
       <figure class="grafico" id="t-graf" style="margin:16px 0 12px"></figure>
       <div class="explain" id="t-msg" aria-live="polite"></div>
-      <p class="modelo"><b>Modelo.</b> El hierro se corroe al ritmo al que llega el oxígeno: entra desde la superficie y se consume en el clavo. Son 15 mL de agua a 25 °C con 0,26 µmol de O<sub>2</sub> por mL (valor habitual para agua en contacto con aire, sin cotejar), y 4 átomos de hierro cada 3 O<sub>2</sub>. Las velocidades son <b>supuestos, no datos del manual</b>: sirven para comparar tubos, no para predecir los miligramos de un clavo real. Se eligieron para que el máximo caiga cerca del 3 % de NaCl, donde lo ubican <a href="https://strathprints.strath.ac.uk/79701/1/Brownlie_etal_CMD_2022_Electrochemical_evaluation_of_the_effect_of_different_NaCl_concentrations.pdf" target="_blank" rel="noopener">trabajos anteriores citados por Brownlie y col. (2022)</a>; en los ensayos de esos autores la velocidad no baja después, se estabiliza.</p>`;
+      <p class="modelo"><b>Modelo.</b> El hierro se corroe al ritmo al que llega el oxígeno: entra desde la superficie y se consume en el clavo. Son 15 mL de agua a 25 °C con 0,26 µmol de O<sub>2</sub> por mL (valor habitual para agua en contacto con aire, sin cotejar), y 4 átomos de hierro cada 3 O<sub>2</sub>. Las velocidades son <b>supuestos</b>: sirven para comparar tubos, no para predecir los miligramos de un clavo real. Se eligieron para que el máximo caiga cerca del 3 % de NaCl, donde lo ubican <a href="https://strathprints.strath.ac.uk/79701/1/Brownlie_etal_CMD_2022_Electrochemical_evaluation_of_the_effect_of_different_NaCl_concentrations.pdf" target="_blank" rel="noopener">trabajos anteriores citados por Brownlie y col. (2022)</a>; en los ensayos de esos autores la velocidad no baja después, se estabiliza.</p>`;
     let S = T.map(semana), i = 0, tm = null;
     const mio = T[4];
     function ops() {
@@ -1723,7 +1712,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
       else if (i < DIAS * PD) t = `Día ${num(i / PD, 1)}. Seguí hasta el día 7.`;
       else {
         t = `El orden queda 1 &lt; 2 &lt; 3 &lt; 4. En el tubo 4 el hierro se corroyó unas ${num(f[3] / f[2], 0)} veces más rápido que en el 3, pero son unos ${num(f[3], 0)} mg: una balanza de 0,01 g no lo notaría, y por eso la parte 1 se registra por el aspecto.`;
-        t += '<br><b>Tu tubo:</b> ' + (mio.clavo === 'galv' ? 'el clavo galvanizado no muestra óxido, y te haría pensar que el medio no corroe. Por eso el manual pide clavos sin galvanizar.'
+        t += '<br><b>Tu tubo:</b> ' + (mio.clavo === 'galv' ? 'el clavo galvanizado no muestra óxido, y te haría pensar que el medio no corroe. Por eso la práctica pide clavos sin galvanizar.'
           : mio.clavo === 'grasa' ? 'la grasa aísla parte del metal y el óxido aparece solo donde falta: el resultado no se puede comparar con los otros.'
             : mio.medio === 'aire' ? (mio.cacl ? (mio.tapon ? 'es igual al tubo 1.' : 'con el tapón flojo, el cloruro de calcio tomó humedad del aire y el clavo se oxidó donde lo toca.') : 'sin desecante, la humedad del aire alcanza para empezar, aunque muy despacio.')
               : mio.medio === 'hervida' && !mio.aceite ? 'hervir el agua no alcanza. Sin aceite, el oxígeno vuelve a entrar y termina casi como el agua de canilla.'
@@ -1850,7 +1839,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
       <div class="f-ops"><label class="campo">Metal activo de la cuarta caja<select id="f-metal"><option value="Zn">Cinc</option><option value="Mg">Magnesio</option></select></label><label class="campo"><span id="f-cl"></span><select id="f-cond"></select></label></div>
       <div class="explain" id="f-msg" aria-live="polite" style="margin-top:12px"></div>
       <div class="readouts" id="f-ro" style="margin-top:12px"></div>
-      <p class="modelo"><b>Modelo.</b> El Fe<sup>2+</sup> y el OH<sup>−</sup> salen del clavo y se difunden por el gel (3,6 mm² por hora, igual para los dos: una simplificación). El azul queda fijo donde el Fe<sup>2+</sup> encuentra ferricianuro, que está a 0,74 mmol/L según las cantidades del manual. La corriente total, el reparto entre cabeza, punta y curva, y la rapidez con que el dióxido de carbono del aire borra el rosa son <b>supuestos, no datos del manual</b>. Que el magnesio dé rosa sin azul y el cobre más azul que el clavo solo coincide con la <a href="https://edu.rsc.org/exhibition-chemistry/nailing-corrosion-demonstrations/2000054.article" target="_blank" rel="noopener">demostración de la RSC</a>. En una caja real las zonas son menos simétricas y pueden cambiar de lugar.</p>`;
+      <p class="modelo"><b>Modelo.</b> El Fe<sup>2+</sup> y el OH<sup>−</sup> salen del clavo y se difunden por el gel (3,6 mm² por hora, igual para los dos: una simplificación). El azul queda fijo donde el Fe<sup>2+</sup> encuentra ferricianuro, que está a 0,74 mmol/L según las cantidades de la práctica. La corriente total, el reparto entre cabeza, punta y curva, y la rapidez con que el dióxido de carbono del aire borra el rosa son <b>supuestos</b>. Que el magnesio dé rosa sin azul y el cobre más azul que el clavo solo coincide con la <a href="https://edu.rsc.org/exhibition-chemistry/nailing-corrosion-demonstrations/2000054.article" target="_blank" rel="noopener">demostración de la RSC</a>. En una caja real las zonas son menos simétricas y pueden cambiar de lugar.</p>`;
     const st = CAJAS.map(c => Object.assign({ cond: 'ok' }, c)), cache = {}, clave = o => [o.forma, o.metal, o.cond].join('|'), cuadros = o => cache[clave(o)] || (cache[clave(o)] = simular(o));
     let h = 0, sel = 3, tm = null, listo = false;
     const nombre = o => o.metal === 'Mg' ? 'Clavo con magnesio' : o.n;
@@ -1930,7 +1919,7 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
       <div class="linea"><div class="seg" id="r-metal" role="group" aria-label="Metal unido al hierro">${Object.keys(EST).map(k => `<button type="button" data-m="${k}">${EST[k][1]}</button>`).join('')}</div><label class="check"><input type="checkbox" id="r-con" checked>Cable conectado</label></div>
       <div class="par-grid"><figure class="grafico" id="r-esc" style="margin:0"></figure><figure class="grafico" id="r-eje" style="margin:0"></figure></div>
       <div class="readouts" id="r-ro" style="margin:12px 0"></div><div class="explain" id="r-msg" aria-live="polite"></div>
-      <p class="modelo"><b>Modelo.</b> El sentido de los electrones sale de comparar los potenciales estándar del anexo A.7 del manual. Δ<i>E</i>° no dice a qué velocidad se corroe cada metal: eso depende del oxígeno que llega, de las superficies, de la conductividad del medio y de las capas de óxido.</p>`;
+      <p class="modelo"><b>Modelo.</b> El sentido de los electrones sale de comparar los potenciales estándar del anexo A.7. Δ<i>E</i>° no dice a qué velocidad se corroe cada metal: eso depende del oxígeno que llega, de las superficies, de la conductividad del medio y de las capas de óxido.</p>`;
     const TX = {
       Mg: 'Es lo que se hace con cañerías y tanques enterrados: bloques de magnesio unidos por un cable, que se reponen cuando se gastan.',
       Zn: 'Es el caso de los bloques de cinc en el casco de un barco, y también el del galvanizado: aunque se raye, el cinc sigue protegiendo al hierro que quedó a la vista.',
@@ -1975,10 +1964,10 @@ table.reg td textarea:focus{border-color:var(--focus);background:var(--sheet);ou
      Datos (38.6) y pares (38.7)
      ======================================================= */
   const ta = (id, et) => `<textarea id="${id}" data-guardar aria-label="${et}"></textarea>`;
-  $('#c381').innerHTML = ['Clavo recto', 'Clavo doblado', 'Clavo con cobre', 'Clavo con cinc o magnesio'].map((t, i) => `<tr><th scope="row">${t}</th><td>${ta(`c${i}a`, t + ': zonas azules')}</td><td>${ta(`c${i}r`, t + ': zonas rosas')}</td><td class="cx">${ta(`c${i}o`, t + ': otros cambios')}</td></tr>`).join('');
-  $('#p1-cuerpo').innerHTML = ['1 · Aire seco', '2 · Agua hervida con aceite', '3 · Agua de canilla', '4 · Agua con NaCl al 3 %'].map((t, i) => `<tr><th scope="row">${t}</th>${[1, 3, 7].map(d => `<td>${ta(`t${i}d${d}`, t + ', día ' + d)}</td>`).join('')}<td><select id="t${i}c" data-guardar aria-label="${t}: ¿hubo corrosión?"><option value=""></option><option>No</option><option>Poca</option><option>Moderada</option><option>Mucha</option></select></td></tr>`).join('');
+  $('#c381').innerHTML = ['Clavo recto', 'Clavo doblado', 'Clavo con cobre', 'Clavo con cinc o magnesio'].map((t, i) => `<tr><th scope="row">${t}</th><td>${ta(`c${i}a`, t + ': zonas azules')}</td><td>${ta(`c${i}r`, t + ': zonas rosas')}</td><td>${ta(`c${i}o`, t + ': otros cambios')}</td></tr>`).join('');
+  $('#p1-cuerpo').innerHTML = ['1 · Aire seco', '2 · Agua hervida con aceite', '3 · Agua de canilla', '4 · Agua con NaCl al 3 %', '5 · Agua destilada'].map((t, i) => `<tr><th scope="row">${t}</th>${[1, 3, 7].map(d => `<td>${ta(`t${i}d${d}`, t + ', día ' + d)}</td>`).join('')}<td><select id="t${i}c" data-guardar aria-label="${t}: ¿hubo corrosión?"><option value=""></option><option>No</option><option>Poca</option><option>Moderada</option><option>Mucha</option></select></td></tr>`).join('');
   const PAR = [{ m: 'Mg', a: 'Mg', ok: 'p', dE: 1.93 }, { m: 'Cu', a: 'Fe', ok: 'c', dE: .78 }];
-  $('#pares-cuerpo').innerHTML = '<tr><th scope="row">Cinc y hierro (ejemplo del manual)</th><td>0,32</td><td>Cinc</td><td>Queda protegido</td></tr>' + PAR.map((p, i) => `<tr><th scope="row">${EST[p.m][1]} y hierro</th><td class="num"><input id="e${i}" inputmode="decimal" data-guardar aria-label="Fuerza electromotriz estándar del par ${EST[p.m][1]} y hierro, en volt"></td><td><select id="a${i}" data-guardar aria-label="Ánodo"><option value=""></option><option value="${p.m}">${EST[p.m][1]}</option><option value="Fe">Hierro</option></select></td><td><select id="ef${i}" data-guardar aria-label="Efecto sobre el clavo"><option value=""></option><option value="p">Queda protegido</option><option value="c">Se corroe más rápido</option></select></td></tr>`).join('');
+  $('#pares-cuerpo').innerHTML = '<tr><th scope="row">Cinc y hierro (ejemplo de la práctica)</th><td>0,32</td><td>Cinc</td><td>Queda protegido</td></tr>' + PAR.map((p, i) => `<tr><th scope="row">${EST[p.m][1]} y hierro</th><td class="num"><input id="e${i}" inputmode="decimal" data-guardar aria-label="Fuerza electromotriz estándar del par ${EST[p.m][1]} y hierro, en volt"></td><td><select id="a${i}" data-guardar aria-label="Ánodo"><option value=""></option><option value="${p.m}">${EST[p.m][1]}</option><option value="Fe">Hierro</option></select></td><td><select id="ef${i}" data-guardar aria-label="Efecto sobre el clavo"><option value=""></option><option value="p">Queda protegido</option><option value="c">Se corroe más rápido</option></select></td></tr>`).join('');
   LD.vincular(document);
   /** El CSV común no lee textarea: se arma con una copia donde ya son texto */
   const csv = (tabla, nombre) => { const c = tabla.cloneNode(true), a = $$('textarea, select', tabla); $$('textarea, select', c).forEach((e, i) => { const s = document.createElement('span'); s.textContent = a[i].value; e.replaceWith(s); }); $$('.tag', c).forEach(e => e.remove()); LD.descargar(nombre, LD.informe.csv(c), 'text/csv;charset=utf-8'); };

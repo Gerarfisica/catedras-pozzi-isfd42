@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -489,7 +497,7 @@ table.reg .lw{width:150px;display:block}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -513,7 +521,7 @@ table.reg .lw{width:150px;display:block}
   </div>
   <div class="pie">
     <a class="btn" href="#fundamento">Comenzar</a>
-    <span>Tus respuestas y datos se guardan en este navegador. En el manual: FQ-CUA-005.</span>
+    <span>Tus respuestas y datos se guardan en este navegador. En la práctica: FQ-CUA-005.</span>
   </div>
 </section>
 
@@ -527,7 +535,7 @@ table.reg .lw{width:150px;display:block}
   <p>La <b>geometría molecular</b> describe solo la posición de los átomos. Si hay pares libres, la geometría es distinta de la distribución de los pares: el amoníaco (4 pares, 1 libre) es una pirámide trigonal y el agua (4 pares, 2 libres) es angular. Como los pares libres ocupan más espacio que los de enlace, cierran los ángulos: 107° en el NH<sub>3</sub> y 104,5° en el H<sub>2</sub>O.</p>
   <p>La geometría determina la <b>polaridad</b>: una molécula con enlaces polares es apolar si los dipolos se anulan por simetría (CO<sub>2</sub>, CCl<sub>4</sub>) y polar si no se anulan (H<sub>2</sub>O, NH<sub>3</sub>).</p>
   <div class="nota extra"><p><b>Distribución y geometría no son lo mismo.</b> En la <a href="#sim-mol">mesada de modelos</a> podés ocultar los pares libres de una molécula ya armada: lo que queda a la vista es la geometría molecular.</p></div>
-  <div class="nota extra obs"><p><b>No solo los pares libres cambian los ángulos.</b> Un enlace doble también ocupa más lugar que uno simple: en el CH<sub>2</sub>O, sin pares libres en el carbono, el ángulo H–C–H es de 116°, no de 120°. Y hay moléculas con pares libres que conservan el ángulo ideal: en el XeF<sub>4</sub> los dos pares están en lados opuestos y sus efectos se compensan, así que los ángulos siguen siendo de 90°.</p></div>
+  <div class="nota extra"><p><b>No solo los pares libres cambian los ángulos.</b> Un enlace doble también ocupa más lugar que uno simple: en el CH<sub>2</sub>O, sin pares libres en el carbono, el ángulo H–C–H es de 116°, no de 120°. Y hay moléculas con pares libres que conservan el ángulo ideal: en el XeF<sub>4</sub> los dos pares están en lados opuestos y sus efectos se compensan, así que los ángulos siguen siendo de 90°.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="44.2">
@@ -535,30 +543,30 @@ table.reg .lw{width:150px;display:block}
   <ul class="orig objetivos">
     <li>Predecir la geometría de moléculas con la TRePEV.</li>
     <li>Construir modelos tridimensionales y medir o estimar sus ángulos.</li>
-    <li>Relacionar la geometría con la polaridad de las moléculas y comprobarla experimentalmente.</li>
+    <li>Relacionar la geometría con la polaridad de las moléculas y comprobarla con los momentos dipolares medidos. Observar que un chorro de agua se carga por inducción y es atraído por una varilla cargada.</li>
   </ul>
-  <div class="nota extra obs"><p><b>Observación principal: el desvío del chorro no comprueba la polaridad de las moléculas.</b> Es una demostración muy difundida, pero un estudio publicado en el <i>Journal of Chemical Education</i> (Ziaei-Moayyed, Goodman y Williams, 2000) mostró que el chorro se desvía porque queda <b>cargado</b>: la varilla empuja las cargas del mismo signo hacia la bureta y las gotas se separan con carga opuesta. Si se protege la salida con un metal conectado a tierra, el agua ya no se desvía, aunque sus moléculas sigan siendo polares. Los autores recomiendan dejar de usar la experiencia para mostrar dipolos moleculares.</p><p>La parte 3 sigue siendo útil: distingue líquidos que conducen algo de carga (agua, etanol) de los que casi no conducen (aceite, ciclohexano). Se la puede presentar así, y buscar la polaridad en otros datos, como el momento dipolar medido, que figura en la <a href="#sim-mol">mesada de modelos</a>. Ver el <a href="#sim-chorro">simulador 3</a>.</p></div>
+  <div class="nota extra"><p><b>Qué muestra la parte 3.</b> Distingue líquidos que conducen algo de carga (agua, etanol) de los que casi no conducen (aceite, ciclohexano). La explicación habitual, con moléculas polares que giran, no alcanza: ver el <a href="#sim-chorro">simulador 3</a>.</p></div>
 </section>
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="44.3, 44.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 44</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Globos alargados del mismo tamaño, kits de modelos moleculares (o bolitas de plastilina de colores y escarbadientes), transportador, buretas, vasos de precipitados y una varilla de plástico (o una regla o un globo) que se carga frotándola con lana o con el pelo.</p>
-  <p><b>Reactivos.</b> Agua, etanol, aceite vegetal y, para la demostración del docente, ciclohexano (o, en su lugar, aceite de vaselina).</p>
+  <p><b>Materiales.</b> Globos alargados del mismo tamaño, kits de modelos moleculares (o bolitas de plastilina de colores y escarbadientes), transportador, buretas, vasos de precipitados y una varilla de plástico (o una regla o un globo) que se carga frotándola con lana o con el pelo, soporte con pinza, inflador, hilo o banditas, y tubo metálico con cable a tierra.</p>
+  <p><b>Reactivos.</b> Agua y aceite de vaselina (o, en su lugar, aceite vegetal). El etanol y el ciclohexano se ensayan solo en el simulador.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Faltan tres cosas en la lista.</b> El soporte con pinza para la bureta y el inflador están en la figura 44.1, pero no en 44.3. También hace falta hilo o banditas para unir los grupos de globos.</p><p><b>Alergia al látex.</b> Conviene preguntar antes si alguien es alérgico: los globos comunes son de látex. Las bolitas de plastilina con escarbadientes muestran las mismas formas.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 44.10</span></h3>
+  <div class="nota extra"><p><b>Alergia al látex.</b> Conviene preguntar antes si alguien es alérgico: los globos comunes son de látex. Las bolitas de plastilina con escarbadientes muestran las mismas formas.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 44.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
     <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Ciclohexano (C<sub>6</sub>H<sub>12</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07 GHS08 GHS09"></span>GHS02, GHS07, GHS08, GHS09</dd><dt>Indicaciones de peligro</dt><dd>H225, H304, H315, H336, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Faltan dos fichas.</b> 44.10 no incluye el aceite vegetal ni el aceite de vaselina, que están en la lista de reactivos. Conviene agregarlos con la FDS o la etiqueta del envase.</p><p><b>Ciclohexano.</b> Una FDS de proveedor consultada (Chevron Phillips) suma H400, muy tóxico para los organismos acuáticos, a las indicaciones del manual. Las del etanol coinciden con la FDS consultada (Panreac).</p></div>
+  <div class="nota extra"><p><b>Los aceites.</b> 44.10 no incluye el aceite vegetal ni el de vaselina: consultar la FDS o la etiqueta del envase.</p><p><b>Etanol y ciclohexano.</b> Sus fichas quedan como referencia: se ensayan solo en el simulador.</p><p><b>Ciclohexano.</b> Una FDS de proveedor consultada (Chevron Phillips) suma H400, muy tóxico para los organismos acuáticos, a las indicaciones de la hoja. Las del etanol coinciden con la FDS consultada (Panreac).</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="44.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 44</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-44-1"><div class="fig441" id="fig441"></div><figcaption><b>Figura 44.1:</b> Geometrías moleculares con globos y desvío de un chorro de agua.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Los nombres cambian entre el texto y la figura.</b> “Triangular plana” y “pirámide trigonal” (44.1) son lo mismo que “trigonal plana” y “trigonal piramidal” (figura).</p><p><b>El signo de la varilla.</b> La figura la muestra con carga positiva. Un plástico común frotado con lana o con el pelo suele quedar con carga <b>negativa</b>. El resultado no cambia, porque el chorro es atraído por los dos signos, pero conviene no copiar el “+” como dato.</p><p><b>Falta el vaso.</b> El paso 5 deja caer el chorro sobre un vaso, que en la figura no está dibujado.</p></div>
+  <div class="nota extra"><p><b>El signo de la varilla.</b> La figura la muestra con carga positiva. Un plástico común frotado con lana o con el pelo suele quedar con carga <b>negativa</b>. El resultado no cambia, porque el chorro es atraído por los dos signos, pero conviene no copiar el “+” como dato.</p></div>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <div class="parte"><span class="num">Parte 1</span>Modelo de globos</div>
   <ol class="pasos">
@@ -566,25 +574,24 @@ table.reg .lw{width:150px;display:block}
   </ol>
   <div class="parte"><span class="num">Parte 2</span>Modelos moleculares</div>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Para cada molécula de la tabla 44.1, escribir la estructura de Lewis, contar los pares alrededor del átomo central y predecir la geometría.<br><a class="ir no-print" href="#sim-mol">Armar las moléculas en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Construir el modelo con el kit o con plastilina y escarbadientes. Estimar los ángulos de enlace con el transportador.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Indicar si la molécula es polar o apolar.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Para cada molécula del cuadro 44.1, escribir la estructura de Lewis, contar los pares alrededor del átomo central y predecir la geometría. En BF<sub>3</sub>, PCl<sub>5</sub>, SF<sub>6</sub> y XeF<sub>4</sub> el átomo central no cumple el octeto: queda con 6, 10, 12 y 12 electrones.<br><a class="ir no-print" href="#sim-mol">Armar las moléculas en la mesada virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Construir el modelo con el kit o con plastilina y escarbadientes. Estimar los ángulos de enlace con el transportador. El kit da el ángulo ideal (109,5° en el agua y en el amoníaco): compararlo con el real de 44.1.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Indicar si la molécula es polar o apolar. Comparar con el momento dipolar medido, que figura en la <a href="#sim-mol">mesada de modelos</a>.</div></li>
   </ol>
-  <div class="parte"><span class="num">Parte 3</span>Comprobación de la polaridad</div>
+  <div class="parte"><span class="num">Parte 3</span>Un chorro atraído por una varilla cargada</div>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Dejar caer desde una bureta un chorro fino de agua sobre un vaso. Acercar la varilla cargada sin tocar el chorro y observar si se desvía.<br><a class="ir no-print" href="#sim-chorro">Ensayarlo en el simulador del chorro →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Repetir con etanol y con aceite. El docente puede repetirlo con ciclohexano, bajo campana.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Dejar caer desde una bureta un chorro fino de agua sobre un vaso. Acercar la varilla cargada sin tocar el chorro y observar si se desvía. Repetir con el pico de la bureta dentro de un tubo metálico conectado a tierra.<br><a class="ir no-print" href="#sim-chorro">Ensayarlo en el simulador del chorro →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Repetir con aceite de vaselina o vegetal. No acercar una varilla cargada al etanol ni al ciclohexano: ensayarlos en el <a href="#sim-chorro">simulador</a>.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El modelo muestra el ángulo ideal, no el real (paso 3).</b> Las bolitas de un kit traen los agujeros a 109,5°. En el modelo del agua o del amoníaco el transportador va a dar cerca de 109,5°, no 104,5° ni 107°. No es un error de medición: el kit no “sabe” que hay pares libres. Con plastilina, el ángulo es el que uno le dé.</p><p><b>Cuatro moléculas no cumplen el octeto (paso 2).</b> En BF<sub>3</sub>, PCl<sub>5</sub>, SF<sub>6</sub> y XeF<sub>4</sub> el átomo central queda rodeado de 6, 10, 12 y 12 electrones. El capítulo no lo aclara. El SO<sub>2</sub> se puede escribir de las dos maneras: con octeto o con 10 electrones en el azufre.</p><p><b>El aceite no sale en un chorro fino (paso 6).</b> Es mucho más viscoso que el agua y por la bureta puede bajar gota a gota. Además, los aceites vegetales tienen grupos éster y no son del todo apolares: el aceite de vaselina es un mejor ejemplo.</p></div>
+  <div class="nota extra"><p><b>El SO<sub>2</sub></b> se puede escribir de dos maneras: con octeto o con 10 electrones en el azufre.</p><p><b>El aceite no sale en un chorro fino (paso 6).</b> Es mucho más viscoso que el agua y por la bureta puede bajar gota a gota. Los aceites vegetales tienen grupos éster y no son del todo apolares: el de vaselina es mejor ejemplo.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="44.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 44</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El etanol y el ciclohexano son inflamables: no puede haber llamas encendidas en el laboratorio durante la parte 3. El ciclohexano solo lo manipula el docente, bajo campana. Residuos: el agua se descarta; el etanol, el aceite y el ciclohexano se recuperan o van al frasco de solventes orgánicos (anexo A.3).</p>
-  <div class="nota extra obs"><p><b>Seguridad: la varilla cargada también puede encender los vapores.</b> El manual prohíbe las llamas, pero no menciona las chispas. El etanol tiene su punto de inflamación en unos 13 °C y el ciclohexano en unos −18 °C, así que los dos dan vapores inflamables a temperatura ambiente. Las guías de electrostática consideran que la descarga de un plástico cargado puede encender mezclas de vapor de solvente y aire, y las fichas de los dos líquidos piden evitar las cargas estáticas.</p>
-    <p>Para estos dos líquidos conviene no acercar una varilla cargada. Se puede hacer la parte 3 con agua y aceite, y ver el etanol y el ciclohexano en el <a href="#sim-chorro">simulador</a> o en un video. Si el docente decide hacerla, que evalúe antes el riesgo con las FDS a la vista.</p></div>
-  <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones. “Sin chispas” no está en el manual; “Inflador” sale de la figura 44.1.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El aceite tiene su propio recipiente.</b> El texto lo manda al frasco de solventes orgánicos, pero el cuadro A.4 del anexo A.3 tiene una categoría “Aceites”, con recipiente de aceite usado. Conviene seguir el anexo.</p></div>
+  <p class="lead">El etanol y el ciclohexano son inflamables: la chispa de una varilla cargada puede encender sus vapores, igual que una llama. Por eso no se usan en la parte 3. Residuos: el agua se descarta; el aceite se recupera o va al recipiente de aceite usado (anexo A.3).</p>
+  
+  <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones. “Inflador” sale de la figura 44.1.</figcaption></figure>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -605,8 +612,8 @@ table.reg .lw{width:150px;display:block}
 
   <h3>Parte 2. Predicción de geometrías</h3>
   <div data-informe="Cuadro 44.1: Predicción de geometrías con la TRePEV" data-orden="3">
-    <div class="tabla-wrap"><table class="reg" id="cuadro-44-1"><thead><tr><th>Molécula</th><th>Pares de enlace</th><th>Pares libres</th><th>Geometría</th><th>¿Polar?</th></tr></thead><tbody id="c441"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 44.1:</b> Predicción de geometrías con la TRePEV.</p>
+    <div class="tabla-wrap"><table class="reg" id="cuadro-44-1"><thead><tr><th>Molécula</th><th>Átomos unidos al central</th><th>Pares libres</th><th>Geometría</th><th>¿Polar?</th></tr></thead><tbody id="c441"></tbody></table></div>
+    <p class="cuadro-cap"><b>Cuadro 44.1:</b> Predicción de geometrías con la TRePEV. Encabezado «Átomos unidos al central»: un enlace doble cuenta como uno solo.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c-ver">Comprobar el cuadro</button>
@@ -615,7 +622,7 @@ table.reg .lw{width:150px;display:block}
     <button class="btn ghost sm" type="button" id="c-vaciar">Vaciar el cuadro</button>
   </div>
   <div class="note no-print" id="c441-msg" aria-live="polite"><p>“Traer” completa solo las celdas vacías, con las moléculas que ya terminaste.</p></div>
-  <div class="nota extra obs"><p><b>¿Qué se anota en “Pares de enlace”?</b> En CO<sub>2</sub>, SO<sub>2</sub> y CH<sub>2</sub>O hay enlaces dobles. Para la TRePEV cada uno cuenta como uno solo (44.1), así que al CO<sub>2</sub> le corresponde <b>2</b>, aunque tenga 4 pares de electrones enlazantes. Un encabezado más claro sería “Átomos unidos al central”. Acá se usa ese criterio.</p><p><b>El cuadro no tiene lugar para todo lo que se pide.</b> Faltan la estructura de Lewis (paso 2), el ángulo medido (paso 3) y los resultados de las partes 1 y 3. Se agregaron cuadros complementarios.</p><p><b>“Tabla 44.1”</b> en el paso 2 es este cuadro 44.1.</p></div>
+  
   <h3>Lewis, número estérico y ángulos <span class="tag">Complementario</span></h3>
   <div data-informe="Estructuras de Lewis, número estérico y ángulos (pasos 2 y 3)" data-orden="4"><div class="tabla-wrap"><table class="reg" id="cuadro-ang"><thead><tr><th>Molécula</th><th>Estructura de Lewis</th><th>Número estérico</th><th>Ángulo ideal</th><th>Ángulo medido en tu modelo</th></tr></thead><tbody id="cang"></tbody></table></div></div>
   <p class="note no-print">La estructura de Lewis aparece cuando la completás en la <a href="#sim-mol">mesada de modelos</a>.</p>
@@ -654,7 +661,7 @@ table.reg .lw{width:150px;display:block}
     <div data-informe="Relación entre número estérico, pares libres y geometría (44.8)" data-orden="8"><div class="tabla-wrap"><table class="reg" id="cuadro-rel"><thead><tr><th>Número estérico</th><th>Pares libres</th><th>Geometría molecular</th><th>Ejemplo</th></tr></thead><tbody id="crel"></tbody></table></div><p class="note">* No hay ejemplos de estas combinaciones en el cuadro 44.1.</p></div>
     <div class="botones no-print"><button class="btn ghost sm" type="button" id="rel-ver">Comprobar</button></div><div class="note" id="rel-msg" aria-live="polite"></div>
   </div>
-  <div class="nota extra obs"><p><b>El cuadro de 44.8 queda incompleto con las once moléculas.</b> Ninguna tiene número estérico 5 con pares libres, ni 6 con uno solo. La mesada agrega cuatro casos: SF<sub>4</sub>, ClF<sub>3</sub>, XeF<sub>2</sub> y BrF<sub>5</sub>. También suma el CHCl<sub>3</sub>, tetraédrico como el CCl<sub>4</sub> pero polar.</p></div>
+  <div class="nota extra"><p><b>El cuadro de 44.8 queda incompleto con las once moléculas.</b> Ninguna tiene número estérico 5 con pares libres, ni 6 con uno solo. La mesada agrega cuatro casos: SF<sub>4</sub>, ClF<sub>3</sub>, XeF<sub>2</sub> y BrF<sub>5</sub>. También suma el CHCl<sub>3</sub>, tetraédrico como el CCl<sub>4</sub> pero polar.</p></div>
   <div class="pregunta" data-informe="Resultados de la parte 3 (44.8)" data-orden="9"><label for="res3" style="font-weight:600">Resultados de la parte 3: ¿qué líquidos se desviaron y cuáles no?</label><textarea id="res3" data-guardar></textarea></div>
 </section>
 
@@ -697,7 +704,7 @@ table.reg .lw{width:150px;display:block}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 44, pp. 175–178, y anexo A.3. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -705,7 +712,7 @@ table.reg .lw{width:150px;display:block}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -795,7 +802,7 @@ table.reg .lw{width:150px;display:block}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1367,8 +1374,8 @@ table.reg .lw{width:150px;display:block}
 /* =========================================================
    FQ-044 · Geometría molecular con modelos y TRePEV
    (Tomo II, capítulo 44) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1568,14 +1575,14 @@ table.reg .lw{width:150px;display:block}
       if (n === 4) { const d = [1, 2, 3].sort((a, b) => q(b)[0] - q(a)[0])[0]; x = arco(q(0), q(d), '109,5°', 170, 44); }
       if (n === 5) { const d = [2, 3, 4].sort((a, b) => q(b)[0] - q(a)[0]); x = arco(q(0), q(d[0]), '90°', 166, 40) + `<text class="f-t" x="172" y="146" text-anchor="middle">120°</text><path d="M170 132 L${f1(100 + (q(d[0])[0] + q(d[1])[0]) * 34)} ${f1(92 - (q(d[0])[1] + q(d[1])[1]) * 34)}" stroke="#16222A" stroke-width="1.300"/>`; }
       if (n === 6) x = arco(q(0), q(2), '90°', 170, 44);
-      const N = { 2: 'Lineal', 3: 'Trigonal plana', 4: 'Tetraédrica', 5: 'Bipirámide trigonal', 6: 'Octaédrica' }[n], A = { 2: '180°', 3: '120°', 4: '109,5°', 5: '90° y 120°', 6: '90°' }[n];
+      const N = { 2: 'Lineal', 3: 'Triangular plana', 4: 'Tetraédrica', 5: 'Bipirámide trigonal', 6: 'Octaédrica' }[n], A = { 2: '180°', 3: '120°', 4: '109,5°', 5: '90° y 120°', 6: '90°' }[n];
       return `<div class="f-celda"><div class="f-et">${N}<br>(${n} globos)</div><svg viewBox="0 0 200 184" role="img" aria-label="${n} globos: ${N}, ${A}">${globos3d(S[n].map(v => ({ v, r: n > 4 ? .82 : 1, c: CG[n] })), M, 100, 92, 74)}${x}</svg><div class="f-et az">${N}<br>(${A})</div></div>`;
     };
     const item = k => { const m = MOL[k]; return m.lugar.map((l, i) => ({ v: m.reales[i], t: l === 'lp' ? 'lp' : m.lig[l] })); };
     const mol = (k, M, t) => `<div class="f-celda"><div class="f-et" style="min-height:30px"><span>${fh(k)}</span></div><svg viewBox="0 0 160 160" role="img" aria-label="${k}: ${t}">${mol3d(MOL[k].c, item(k), M, 80, 82, 56, { esc: .95 })}</svg><div class="f-et">${t}</div></div>`;
-    const chorro = `<svg viewBox="0 0 330 250" role="img" aria-label="Chorro de agua que sale de una bureta y se curva hacia una varilla con carga positiva"><rect x="34" y="8" width="8" height="222" rx="3" class="met"/><rect x="8" y="228" width="90" height="12" rx="3" class="met oscuro"/><rect x="28" y="62" width="70" height="8" rx="3" class="met oscuro"/><path class="vid" d="M92 4 V96 L99 104 V122 L101 138 h4 L107 122 V104 L114 96 V4"/><rect x="93.500" y="24" width="19" height="72" fill="#8CCBEA" fill-opacity=".8"/>${[14, 24, 34, 44, 54, 64, 74, 84].map(y => `<path class="marca" d="M94 ${y} h7"/>`).join('')}<rect x="94" y="106" width="18" height="10" rx="3" fill="#EDEFF0" stroke="#4A5A63"/><rect x="112" y="106" width="14" height="10" rx="3" fill="#2F64A3"/><path d="M103 140 C104 176 116 196 160 208" fill="none" stroke="#4FA8E8" stroke-width="3" stroke-dasharray="9 5"/><g transform="rotate(5 160 180)">${varilla(160, 180, 150, '+')}</g><rect x="284" y="182" width="8" height="48" class="met"/><rect x="250" y="228" width="74" height="12" rx="3" class="met oscuro"/><rect x="140" y="16" width="96" height="38" rx="7" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-t" x="188" y="32" text-anchor="middle">Bureta</text><text class="f-t" x="188" y="47" text-anchor="middle">(con agua)</text><path d="M140 40 L116 50" stroke="#16222A"/><rect x="196" y="92" width="124" height="38" rx="7" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-t" x="258" y="108" text-anchor="middle">Varilla cargada</text><text class="f-t" x="258" y="123" text-anchor="middle">(atracción)</text><path d="M252 130 L244 174" stroke="#16222A"/><rect x="104" y="212" width="140" height="36" rx="7" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-t" x="174" y="227" text-anchor="middle">Chorro de agua</text><text class="f-t" x="174" y="242" text-anchor="middle">(molécula polar)</text></svg>`;
+    const chorro = `<svg viewBox="0 0 330 296" role="img" aria-label="Chorro de agua que sale de una bureta, se curva hacia una varilla cargada y cae en un vaso"><rect x="34" y="8" width="8" height="222" rx="3" class="met"/><rect x="8" y="228" width="90" height="12" rx="3" class="met oscuro"/><rect x="28" y="62" width="70" height="8" rx="3" class="met oscuro"/><path class="vid" d="M92 4 V96 L99 104 V122 L101 138 h4 L107 122 V104 L114 96 V4"/><rect x="93.500" y="24" width="19" height="72" fill="#8CCBEA" fill-opacity=".8"/>${[14, 24, 34, 44, 54, 64, 74, 84].map(y => `<path class="marca" d="M94 ${y} h7"/>`).join('')}<rect x="94" y="106" width="18" height="10" rx="3" fill="#EDEFF0" stroke="#4A5A63"/><rect x="112" y="106" width="14" height="10" rx="3" fill="#2F64A3"/><path d="M103 140 C104 180 118 210 150 268" fill="none" stroke="#4FA8E8" stroke-width="3" stroke-dasharray="9 5"/><g transform="rotate(5 160 180)">${varilla(160, 180, 150, '+')}</g><rect x="284" y="182" width="8" height="48" class="met"/><rect x="250" y="228" width="74" height="12" rx="3" class="met oscuro"/><rect x="140" y="16" width="96" height="38" rx="7" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-t" x="188" y="32" text-anchor="middle">Bureta</text><text class="f-t" x="188" y="47" text-anchor="middle">(con agua)</text><path d="M140 40 L116 50" stroke="#16222A"/><rect x="196" y="92" width="124" height="38" rx="7" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-t" x="258" y="108" text-anchor="middle">Varilla cargada</text><text class="f-t" x="258" y="123" text-anchor="middle">(atracción)</text><path d="M252 130 L244 174" stroke="#16222A"/><rect x="122" y="272" width="56" height="15" fill="#8CCBEA" fill-opacity=".8"/><path class="vid" d="M118 236 L121 240 V288 H179 V240 L182 236"/><rect x="198" y="252" width="122" height="24" rx="7" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-t" x="259" y="265" text-anchor="middle">Chorro de agua</text><path d="M198 262 L146 254" stroke="#16222A"/></svg>`;
     const vN = mm(giroX(.3), giroY(.28)), vH = mm(giroX(-.1), giroY(.6));
-    $('#fig441').innerHTML = `<div class="f-glob">${[2, 3, 4, 5, 6].map(cel).join('')}</div><div class="f-mol">${mol('CH4', vN, 'Tetraédrica<br>(109,5°)')}${mol('NH3', vN, 'Trigonal piramidal<br>(107°)')}${mol('H2O', aguaDeFrente(vH), 'Angular<br>(104,5°)')}</div><div>${chorro}</div>
+    $('#fig441').innerHTML = `<div class="f-glob">${[2, 3, 4, 5, 6].map(cel).join('')}</div><div class="f-mol">${mol('CH4', vN, 'Tetraédrica<br>(109,5°)')}${mol('NH3', vN, 'Pirámide trigonal<br>(107°)')}${mol('H2O', aguaDeFrente(vH), 'Angular<br>(104,5°)')}</div><div>${chorro}</div>
       <div class="f-aviso"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.400" fill="#E3261B"/></svg><span>Inflar los globos con inflador, no con la boca si se comparten.</span>${INFLA}</div>`;
   })();
 
@@ -1596,12 +1603,12 @@ table.reg .lw{width:150px;display:block}
     ['Transportador', mini(`<path d="M6 74 A44 44 0 0 1 94 74 Z" fill="#DCEFF7" stroke="#5F7F93" stroke-width="2"/>${Array.from({ length: 19 }, (_, i) => { const a = i * 10 * G; return `<path class="marca" d="M${f1(50 - 44 * Math.cos(a))} ${f1(74 - 44 * Math.sin(a))} L${f1(50 - (i % 3 ? 38 : 32) * Math.cos(a))} ${f1(74 - (i % 3 ? 38 : 32) * Math.sin(a))}"/>`; }).join('')}<circle cx="50" cy="74" r="2.500" fill="#C2452D"/>`)],
     ['Bureta', LD.svg.pieza('bureta')], ['Vaso de precipitados', LD.svg.pieza('vaso')],
     ['Varilla de plástico y lana', mini('<rect x="6" y="40" width="88" height="10" rx="5" fill="#F7B5A8" stroke="#A5432F" stroke-width="1.6" transform="rotate(-18 50 45)"/><path d="M34 62 Q28 44 44 46 Q50 34 60 44 Q74 42 70 58 Q76 72 58 72 Q44 80 34 62 Z" fill="#8FA9C9" stroke="#3F5C80" stroke-width="1.6"/><path d="M42 54 q6 6 12 0 M48 64 q6 5 12 -1" fill="none" stroke="#3F5C80"/>')],
-    ['Agua', frasco(['Agua'], '#CFE9F5')], ['Etanol', frasco(['Etanol'], '#EAF3F8')], ['Aceite vegetal', frasco(['Aceite'], '#EBCB55')], ['Ciclohexano (docente)', frasco(['Ciclo-', 'hexano'], '#EAF3F8')]
+    ['Agua', frasco(['Agua'], '#CFE9F5')], ['Aceite de vaselina o vegetal', frasco(['Aceite'], '#EBCB55')], ['Soporte con pinza', LD.svg.pieza('soporte')], ['Inflador', mini('<rect x="36" y="34" width="26" height="58" rx="4" fill="#4FA8E8" stroke="#1F4A73" stroke-width="2"/><path d="M49 34 V10 M28 10 H70" stroke="#4A5A63" stroke-width="6"/><path d="M62 84 Q88 84 90 54" fill="none" stroke="#16222A" stroke-width="4"/>')]
   ].map(([n, s]) => `<div>${s}${n}</div>`).join('');
   $('#seg-cards').innerHTML = [
     ['Sin chispas', 'no acercar la varilla cargada al etanol ni al ciclohexano', '<path d="M10 58 H66" stroke="#F0A898" stroke-width="12" stroke-linecap="round"/><path d="M76 40 L88 52 L80 54 L94 70 L74 58 L82 55 Z" fill="#F2C230" stroke="#8A5A00" stroke-width="1.6"/>'],
-    ['Sin llamas', 'durante toda la parte 3', '<path d="M60 70 C42 70 40 52 50 42 C50 50 55 52 57 49 C52 36 60 24 68 18 C66 32 78 38 78 52 C78 62 71 70 60 70 Z" fill="#E8875A"/><circle cx="60" cy="42" r="34" fill="none" stroke="#D0021B" stroke-width="6"/><path d="M36 18 L84 66" stroke="#D0021B" stroke-width="6"/>'],
-    ['Campana', 'el ciclohexano lo maneja solo el docente', '<path d="M18 8 H102 V74 H18 Z" fill="#E6EEF8" stroke="#4A5A63" stroke-width="3"/><path d="M18 34 H102" stroke="#4A5A63" stroke-width="3"/><path d="M50 72 V52 h20 V72 Z" class="vid"/><path d="M52 60 h16 V71 h-16 Z" fill="#9CD3CE"/><path d="M60 28 V14 M54 19 L60 13 L66 19" stroke="#1E6B57" stroke-width="3" fill="none"/>'],
+    ['Sin llamas', 'donde haya etanol o ciclohexano', '<path d="M60 70 C42 70 40 52 50 42 C50 50 55 52 57 49 C52 36 60 24 68 18 C66 32 78 38 78 52 C78 62 71 70 60 70 Z" fill="#E8875A"/><circle cx="60" cy="42" r="34" fill="none" stroke="#D0021B" stroke-width="6"/><path d="M36 18 L84 66" stroke="#D0021B" stroke-width="6"/>'],
+    ['Etanol y ciclohexano', 'solo en el simulador; si hiciera falta abrirlos, el docente, bajo campana', '<path d="M18 8 H102 V74 H18 Z" fill="#E6EEF8" stroke="#4A5A63" stroke-width="3"/><path d="M18 34 H102" stroke="#4A5A63" stroke-width="3"/><path d="M50 72 V52 h20 V72 Z" class="vid"/><path d="M52 60 h16 V71 h-16 Z" fill="#9CD3CE"/><path d="M60 28 V14 M54 19 L60 13 L66 19" stroke="#1E6B57" stroke-width="3" fill="none"/>'],
     ['Inflador', 'no inflar con la boca si se comparten', globito(74, 40, CG[4]) + '<rect x="18" y="26" width="14" height="42" rx="3" fill="#4FA8E8" stroke="#1F4A73" stroke-width="2"/><path d="M25 26 V12 M14 12 H36" stroke="#4A5A63" stroke-width="4"/><path d="M32 62 Q46 62 48 44" fill="none" stroke="#16222A" stroke-width="3"/>']
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 80" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
 
@@ -1634,7 +1641,7 @@ table.reg .lw{width:150px;display:block}
      ======================================================= */
   (function globos() {
     const raiz = $('#sim-glob');
-    raiz.innerHTML = `<h3>1 · Globos que se acomodan solos <span class="ref manual">Paso 1</span></h3>
+    raiz.innerHTML = `<h3>1 · Globos que se acomodan solos <span class="ref sec">Paso 1</span></h3>
       <p class="note">Elegí cuántos globos atar y soltalos desde una posición cualquiera. Cuando se queden quietos, tocá dos para medir el ángulo entre ellos.</p>
       <div class="sim-grid"><div class="escena"><svg class="v3d" id="gl-svg" viewBox="0 0 440 380" role="img" aria-label="Globos atados por los nudos"></svg><div class="giro" id="gl-giro"></div></div>
       <div class="pila">
@@ -1645,7 +1652,7 @@ table.reg .lw{width:150px;display:block}
         <div class="explain" id="gl-msg" aria-live="polite"></div>
         <button class="btn ghost sm" type="button" id="gl-anota">Anotar en el cuadro de la parte 1</button>
       </div></div>
-      <p class="modelo"><b>Modelo.</b> Cada globo empuja a los demás con una fuerza que crece al acercarse; los nudos quedan fijos en el centro y el conjunto se frena hasta encontrar el equilibrio. <b>No son datos del manual</b> la fuerza ni la velocidad. Los globos reales se empujan solo cuando se tocan y no son idénticos: los ángulos salen aproximados. El globo más inflado imita a un par libre, pero el valor del ángulo que da no es el de ninguna molécula.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada globo empuja a los demás con una fuerza que crece al acercarse; los nudos quedan fijos en el centro y el conjunto se frena hasta encontrar el equilibrio. <b>Son valores del modelo</b> la fuerza ni la velocidad. Los globos reales se empujan solo cuando se tocan y no son idénticos: los ángulos salen aproximados. El globo más inflado imita a un par libre, pero el valor del ángulo que da no es el de ninguna molécula.</p>`;
     let n = 4, g = [], M = VISTA, sel = [], quieto = false, corr = false;
     const svg = $('#gl-svg');
     const peso = i => i === 0 && $('#gl-gordo').checked ? 2.1 : 1;
@@ -1697,12 +1704,12 @@ table.reg .lw{width:150px;display:block}
     const raiz = $('#sim-mol');
     let k = LD.obtener('mol-act', 'CH4'), et = 1, M = VISTA, her = '', real = 0, dip = false, verLp = true, par = 0, anim = 0;
     if (!MOL[k]) k = 'CH4';
-    raiz.innerHTML = `<h3>2 · Mesada de modelos moleculares <span class="ref manual">Pasos 2 a 4</span></h3>
+    raiz.innerHTML = `<h3>2 · Mesada de modelos moleculares <span class="ref sec">Pasos 2 a 4</span></h3>
       <p class="note">Cada molécula tiene cuatro etapas: estructura de Lewis, armado, medición de los ángulos y polaridad. Las del borde punteado no están en el cuadro 44.1.</p>
       <div class="mols" id="mo-lista" role="group" aria-label="Moléculas"></div>
       <div class="sim-grid"><div class="escena"><div id="mo-vista"></div><div class="giro" id="mo-giro"></div><div class="transp" id="mo-transp"></div></div>
       <div class="pila"><div class="etapas" id="mo-et" role="group" aria-label="Etapas"></div><div id="mo-panel" class="pila"></div><div class="explain" id="mo-msg" aria-live="polite"></div></div></div>
-      <p class="modelo"><b>Modelo.</b> Las varillas tienen todas el mismo largo y las bolitas no están a escala. El “kit” usa los ángulos ideales de 44.1. Los ángulos reales y los momentos dipolares son valores experimentales de la base CCCBDB del NIST, salvo 104,5° (H<sub>2</sub>O), que es el del manual: <b>los demás no son datos del manual</b>. Las flechas de los enlaces indican el sentido del dipolo, no su magnitud; el enlace C–H se toma como apolar.</p>`;
+      <p class="modelo"><b>Modelo.</b> Las varillas tienen todas el mismo largo y las bolitas no están a escala. El “kit” usa los ángulos ideales de 44.1. Los ángulos reales y los momentos dipolares son valores experimentales de la base CCCBDB del NIST, salvo 104,5° (H<sub>2</sub>O), que es el de la práctica. Las flechas de los enlaces indican el sentido del dipolo, no su magnitud; el enlace C–H se toma como apolar.</p>`;
     const vista = $('#mo-vista'), panel = $('#mo-panel');
     vista.innerHTML = '<svg class="v3d" id="mo-svg" viewBox="0 0 440 360" role="img"></svg><div id="mo-lew" style="max-width:400px;margin:0 auto;padding:12px"></div>';
     const svg = $('#mo-svg'), msg = (t, mal) => { const e = $('#mo-msg'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
@@ -1852,11 +1859,11 @@ table.reg .lw{width:150px;display:block}
   };
   (function chorro() {
     const raiz = $('#sim-chorro');
-    raiz.innerHTML = `<h3>3 · El chorro y la varilla cargada <span class="ref manual">Pasos 5 y 6</span></h3>
+    raiz.innerHTML = `<h3>3 · El chorro y la varilla cargada <span class="ref sec">Pasos 5 y 6</span></h3>
       <p class="note">Frotá la varilla, acercala sin tocar el chorro y mirá qué pasa. Después protegé el pico de la bureta con el tubo metálico y repetí.</p>
       <div class="sim-grid"><div class="escena"><svg id="ch-svg" viewBox="0 0 440 420" role="img" aria-label="Bureta con chorro y varilla"></svg></div>
       <div class="pila">
-        <div class="cond"><label class="campo">Líquido<select id="ch-l">${Object.entries(LIQ).map(([k, l]) => `<option value="${k}">${l.n}${k === 'ciclo' ? ' (docente)' : ''}</option>`).join('')}</select></label>
+        <div class="cond"><label class="campo">Líquido<select id="ch-l">${Object.entries(LIQ).map(([k, l]) => `<option value="${k}">${l.n}</option>`).join('')}</select></label>
         <label class="campo">Varilla<select id="ch-v"><option value="-">Plástico y lana (−)</option><option value="+">Vidrio y seda (+)</option></select></label></div>
         <div class="grupo"><label class="campo"><span>Distancia al chorro: <b id="ch-dv"></b></span><input type="range" id="ch-d" min="1" max="10" step="0.5" value="8"></label>
         <label class="campo"><span>Grosor del chorro: <b id="ch-gv"></b></span><input type="range" id="ch-g" min="1" max="3" step="1" value="1"></label>
@@ -1869,7 +1876,7 @@ table.reg .lw{width:150px;display:block}
       <div class="bitacora" style="margin-top:14px"><table><thead><tr><th>Líquido</th><th>Varilla</th><th>Distancia</th><th>Tubo</th><th>Desvío</th></tr></thead><tbody id="ch-bit"></tbody></table></div>
       <div class="meca"><div><svg viewBox="0 0 240 130" aria-hidden="true"><path d="M70 0 V130" stroke="#5FB4DC" stroke-width="30" opacity=".35"/>${[20, 48, 76, 104].map(y => `<ellipse cx="70" cy="${y + 6}" rx="13" ry="8" fill="#DE4B3C" fill-opacity=".25" stroke="#7E2415"/><text class="at" x="76" y="${y + 7}" font-size="12">+</text><text class="at" x="63" y="${y + 6}" font-size="13">−</text>`).join('')}${varilla(130, 66, 104, '-')}</svg><b>La explicación habitual</b>Las moléculas polares giran y presentan a la varilla su lado de carga opuesta, que resulta atraído. El giro ocurre, pero la fuerza que da sobre el chorro es demasiado chica para explicar lo que se ve.</div>
       <div><svg viewBox="0 0 240 130" aria-hidden="true"><path class="vid" d="M54 0 V34 L66 46 H74 L86 34 V0"/><rect x="56" y="0" width="28" height="34" fill="#5FB4DC" fill-opacity=".45"/>${[[62, 10], [76, 20], [64, 28]].map(p => `<text class="at" x="${p[0]}" y="${p[1]}" font-size="14" fill="#2F64A3">−</text>`).join('')}${[[72, 60], [80, 82], [94, 106]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#5FB4DC" fill-opacity=".55" stroke="#2F7FB0"/><text class="at" x="${p[0]}" y="${p[1] + 1}" font-size="14" fill="#C2452D">+</text>`).join('')}${varilla(130, 86, 104, '-')}</svg><b>Lo que apoyan los experimentos</b>La varilla empuja hacia arriba las cargas de su mismo signo mientras se forma la gota. La gota se separa con una carga neta opuesta y es atraída. Hace falta que el líquido conduzca un poco.</div></div>
-      <p class="modelo"><b>Modelo.</b> El desvío crece con el cuadrado de la carga de la varilla y disminuye con la distancia, el grosor y la velocidad del chorro. Los valores en milímetros, la descarga según la humedad y el factor de cada líquido son <b>ilustrativos: no son datos del manual ni mediciones</b>. El efecto del tubo a tierra y la atracción por varillas de los dos signos sí están descriptos en Ziaei-Moayyed, Goodman y Williams, <i>J. Chem. Educ.</i>, 2000.</p>`;
+      <p class="modelo"><b>Modelo.</b> El desvío crece con el cuadrado de la carga de la varilla y disminuye con la distancia, el grosor y la velocidad del chorro. Los valores en milímetros, la descarga según la humedad y el factor de cada líquido son <b>ilustrativos: no son datos de la práctica ni mediciones</b>. El efecto del tubo a tierra y la atracción por varillas de los dos signos sí están descriptos en Ziaei-Moayyed, Goodman y Williams, <i>J. Chem. Educ.</i>, 2000.</p>`;
     const svg = $('#ch-svg'), msg = (t, mal) => { const e = $('#ch-msg'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
     let q = 0, fase = 0, vis = false, bit = LD.obtener('ch-bit', []), mojada = false, dmax = 0, ult = Date.now();
     const X0 = 170, Y0 = 134, YV = 236, YF = 366, PX = 13;
@@ -1933,9 +1940,9 @@ table.reg .lw{width:150px;display:block}
      ======================================================= */
   const opG = '<option value="">—</option>' + GEOS.map(g => `<option>${g}</option>`).join('');
   $('#cg').innerHTML = [2, 3, 4, 5, 6].map(n => `<tr><th scope="row">${n}</th><td><select id="g-d${n}" data-guardar aria-label="Distribución de ${n} globos"><option value="">—</option>${Object.values(DIST).map(d => `<option>${d}</option>`).join('')}</select></td><td><input id="g-a${n}" data-guardar aria-label="Ángulos con ${n} globos"></td></tr>`).join('');
-  $('#c441').innerHTML = KM.map(k => `<tr><th scope="row">${fh(k)}</th><td class="num"><input id="c-e-${k}" data-guardar inputmode="numeric" aria-label="Pares de enlace, ${k}"></td><td class="num"><input id="c-l-${k}" data-guardar inputmode="numeric" aria-label="Pares libres, ${k}"></td><td><select id="c-g-${k}" data-guardar aria-label="Geometría, ${k}">${opG}</select></td><td><select id="c-p-${k}" data-guardar aria-label="Polaridad, ${k}"><option value="">—</option><option value="1">Polar</option><option value="0">Apolar</option></select></td></tr>`).join('');
+  $('#c441').innerHTML = KM.map(k => `<tr><th scope="row">${fh(k)}</th><td class="num"><input id="c-e-${k}" data-guardar inputmode="numeric" aria-label="Átomos unidos al central, ${k}"></td><td class="num"><input id="c-l-${k}" data-guardar inputmode="numeric" aria-label="Pares libres, ${k}"></td><td><select id="c-g-${k}" data-guardar aria-label="Geometría, ${k}">${opG}</select></td><td><select id="c-p-${k}" data-guardar aria-label="Polaridad, ${k}"><option value="">—</option><option value="1">Polar</option><option value="0">Apolar</option></select></td></tr>`).join('');
   $('#cang').innerHTML = KM.map(k => `<tr><th scope="row">${fh(k)}</th><td><div class="lw" id="w-${k}"></div></td><td class="num"><input id="a-n-${k}" data-guardar inputmode="numeric" aria-label="Número estérico, ${k}"></td><td><input id="a-i-${k}" data-guardar aria-label="Ángulo ideal, ${k}"></td><td><input id="a-m-${k}" data-guardar aria-label="Ángulo medido, ${k}"></td></tr>`).join('');
-  $('#cch').innerHTML = Object.entries(LIQ).map(([k, l]) => `<tr><th scope="row">${l.n}${k === 'ciclo' ? ' (docente)' : k === 'vaselina' ? ' (reemplaza al ciclohexano)' : ''}</th><td><select id="h-d-${k}" data-guardar aria-label="Desvío, ${l.n}"><option value="">—</option><option value="si">Sí</option><option value="poco">Apenas</option><option value="no">No</option></select></td><td><input id="h-o-${k}" data-guardar aria-label="Observaciones, ${l.n}"></td></tr>`).join('');
+  $('#cch').innerHTML = Object.entries(LIQ).map(([k, l]) => `<tr><th scope="row">${l.n}${k === 'ciclo' || k === 'etanol' ? ' (solo en el simulador)' : ''}</th><td><select id="h-d-${k}" data-guardar aria-label="Desvío, ${l.n}"><option value="">—</option><option value="si">Sí</option><option value="poco">Apenas</option><option value="no">No</option></select></td><td><input id="h-o-${k}" data-guardar aria-label="Observaciones, ${l.n}"></td></tr>`).join('');
   const REL = [[2, 0], [3, 0], [3, 1], [4, 0], [4, 1], [4, 2], [5, 0], [5, 1], [5, 2], [5, 3], [6, 0], [6, 1], [6, 2]];
   const ejs = (n, l) => KS.filter(k => MOL[k].sn === n && MOL[k].lp === l);
   $('#crel').innerHTML = REL.map(([n, l]) => `<tr class="${ejs(n, l).some(k => !MOL[k].x) ? '' : 'x'}"><th scope="row">${n}</th><td>${l}</td><td><select id="r-g-${n}${l}" data-guardar aria-label="Geometría con número estérico ${n} y ${l} pares libres">${opG}</select></td><td><select id="r-e-${n}${l}" data-guardar aria-label="Ejemplo con número estérico ${n} y ${l} pares libres"><option value="">—</option>${KS.map(k => `<option value="${k}">${fs(k)}</option>`).join('')}</select></td></tr>`).join('');
@@ -1956,7 +1963,7 @@ table.reg .lw{width:150px;display:block}
     KM.forEach(k => {
       const m = MOL[k], c = [['e', m.n], ['l', m.lp], ['g', m.geo], ['p', String(m.pol)]].map(([q, r]) => { const el = $(`#c-${q}-${k}`), v = el.value.trim(), td = el.closest('td'), b = v !== '' && (typeof r === 'number' ? leer(v) === r : v === r); td.classList.toggle('mal', v !== '' && !b); td.classList.toggle('si', b); if (v === '') faltan++; else if (b) ok++; return [q, v, b]; });
       const sum = m.ord[m.ord.length - 1];
-      if (c[0][1] && !c[0][2]) av.push(`${fh(k)}: ${sum > m.n && leer(c[0][1]) > m.n ? 'contaste por separado los pares del enlace doble. Para la TRePEV cuenta como uno solo.' : 'los pares de enlace son tantos como átomos unidos al central.'}`);
+      if (c[0][1] && !c[0][2]) av.push(`${fh(k)}: ${sum > m.n && leer(c[0][1]) > m.n ? 'contaste por separado los pares del enlace doble. Para la TRePEV cuenta como uno solo.' : 'se cuentan los átomos unidos al central.'}`);
       if (c[1][1] && !c[1][2]) av.push(`${fh(k)}: revisá los pares libres del átomo central (no los de los átomos de afuera).`);
       if (c[2][1] && !c[2][2]) av.push(`${fh(k)}: ${m.lp && c[2][1] === DIST[m.sn] ? 'esa es la distribución de los pares, no la geometría de los átomos.' : 'revisá la geometría.'}`);
       if (c[3][1] && !c[3][2]) av.push(`${fh(k)}: revisá si los dipolos se compensan.`);

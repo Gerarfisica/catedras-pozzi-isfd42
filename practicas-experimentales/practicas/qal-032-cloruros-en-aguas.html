@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -491,7 +499,7 @@ table.reg.c611{min-width:600px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -525,7 +533,7 @@ table.reg.c611{min-width:600px}
   <p>Proviene de la disolución de rocas y suelos salinos, del agua de mar (en zonas costeras o por intrusión salina en acuíferos) y de la contaminación con efluentes domésticos e industriales. En concentraciones altas da sabor salado y aumenta la corrosión de las cañerías, por lo que el Código Alimentario Argentino fija un máximo para el agua potable.</p>
   <p>Se determina por argentometría, valorando con nitrato de plata:</p>
   <div class="formula ec"><span class="up">Ag<sup>+</sup> + Cl<sup>−</sup> ⟶ AgCl(s)</span><span class="up eq-n">(61.1)</span></div>
-  <p>El método clásico para aguas es el de Mohr, con cromato de potasio como indicador; este manual lo reemplaza por el método de Fajans (QA-PRE-001), con un indicador de adsorción: la diclorofluoresceína. Antes del punto de equivalencia, las partículas de AgCl adsorben iones cloruro y quedan con carga negativa; pasado el punto de equivalencia, adsorben el exceso de Ag<sup>+</sup> y se cargan positivamente, y entonces atraen al anión del indicador, que al adsorberse cambia de color, de verde amarillento a rosado. La dextrina mantiene el precipitado disperso, con gran superficie, y hace el viraje más nítido.</p>
+  <p>El método clásico para aguas es el de Mohr, con cromato de potasio como indicador; acá se reemplaza por el método de Fajans (QA-PRE-001), con un indicador de adsorción: la diclorofluoresceína. Antes del punto de equivalencia, las partículas de AgCl adsorben iones cloruro y quedan con carga negativa; pasado el punto de equivalencia, adsorben el exceso de Ag<sup>+</sup> y se cargan positivamente, y entonces atraen al anión del indicador, que al adsorberse cambia de color, de verde amarillento a rosado. La dextrina mantiene el precipitado disperso, con gran superficie, y hace el viraje más nítido.</p>
   <p>Se usa una solución de nitrato de plata 0,0141 M, de modo que cada mililitro equivale a 0,500 mg de cloruro.</p>
   <div class="nota extra"><p><b>De dónde sale el 0,500.</b> Un mililitro lleva 0,0141 mmol de Ag<sup>+</sup>, que precipitan 0,0141 mmol de Cl<sup>−</sup>: 0,0141 × 35,45 = 0,500 mg. El cambio de carga de las partículas se ve en <a href="#sim-indicador">¿Por qué cambia de color?</a></p></div>
 </section>
@@ -542,35 +550,29 @@ table.reg.c611{min-width:600px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="61.3, 61.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 61</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Bureta de 25 mL, pipeta aforada o probeta de 100 mL, erlenmeyers de 250 mL, matraces aforados, agitador magnético.</p>
-  <p><b>Reactivos.</b> Nitrato de plata 0,0141 M valorado con NaCl patrón, diclorofluoresceína al 0,1 %, dextrina al 2 %; muestras: agua de red, de pozo, mineral y agua salobre o de mar (diluida 1:50).</p>
+  <p><b>Materiales.</b> Bureta de 25 mL, pipeta aforada de 100 mL, erlenmeyers de 250 mL, matraces aforados, agitador magnético, conductímetro, papel indicador o pH-metro.</p>
+  <p><b>Reactivos.</b> Nitrato de plata 0,0141 M valorado con NaCl patrón, diclorofluoresceína al 0,1 %, dextrina al 2 %, NaCl patrón 0,0141 M, ácido nítrico y NaOH 0,1 M, agua destilada; muestras: agua de red, de pozo, mineral y agua de mar (diluida 1:200) o salobre (1:50, hasta unos 6000 mg/L).</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs">
-    <p><b>Faltan en la lista:</b> el conductímetro, que pide la última columna del cuadro 61.1; papel indicador o pH-metro, para el paso 1; el agua destilada del blanco, que sí tiene su ficha en 61.10, y el ácido y la base diluidos.</p>
-    <p><b>Pipeta o probeta no da lo mismo.</b> Una probeta clase B de 100 mL tiene ± 1 mL (cuadro A.8), un 1 % del resultado. Para escribir “100,0 mL”, como en 61.4, hace falta material aforado.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 61.10</span></h3>
-  <div class="fds-grid"><article class="fds"><h4>Nitrato de plata (sólido y solución 0,1 N) (AgNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314, H410 para el sólido (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Diclorofluoresceína (solución indicadora al 0,1 %) (C<sub>20</sub>H<sub>10</sub>Cl<sub>2</sub>O<sub>5</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>Según el solvente (GHS02 si es etanólica)</dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones para el sólido en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Dextrina ((C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article><article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article><article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article></div>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 61.10</span></h3>
+  <div class="fds-grid"><article class="fds"><h4>Nitrato de plata (sólido y solución 0,1 N) (AgNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS08 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>Sólido: H272, H290, H314, H360D, H410. Solución 0,1 N: H290, H315, H319, H360D, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Diclorofluoresceína (solución indicadora al 0,1 %) (C<sub>20</sub>H<sub>10</sub>Cl<sub>2</sub>O<sub>5</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>Según el solvente (GHS02 si es etanólica)</dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones para el sólido en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Dextrina ((C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article><article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article><article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
+<article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article></div>
   <div class="nota extra"><p>El anexo de soluciones prepara la diclorofluoresceína al 0,1 % en etanol al 70 %: en ese caso corresponde GHS02, el pictograma que se muestra.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="61.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 61</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure><div class="fig611" id="fig611"></div><figcaption><b>Figura 61.1:</b> Determinación de cloruros en agua por el método de Fajans.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El blanco de la figura no coincide con el del texto.</b> Ahí “permanece blanco”, sin punto final. En 61.7, en cambio, el blanco gasta 0,20 mL, así que tiene que virar. Además, con el indicador adentro no se ve blanco sino verde amarillento.</p></div>
+  <figure><div class="fig611" id="fig611"></div><figcaption><b>Figura 61.1:</b> Determinación de cloruros en agua por el método de Fajans. El blanco lleva 1,00 mL de NaCl patrón y también vira a rosado.</figcaption></figure>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 100,0 mL de muestra (o una alícuota diluida a 100 mL) en un erlenmeyer. Verificar que el pH esté entre 6 y 9 (ajustar con unas gotas de ácido o de base diluidos si es necesario).<br><a class="ir no-print" href="#sim-cuanta">Ver cuánta muestra conviene →</a></div></li>
+<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 100,0 mL de muestra (o una alícuota diluida a 100 mL; si se esperan más de 120 mg/L, 25,00 mL llevados a 100) en un erlenmeyer. Verificar que el pH esté entre 6 y 9 (ajustar con unas gotas de ácido nítrico o de NaOH 0,1 M, nunca clorhídrico, si es necesario).<br><a class="ir no-print" href="#sim-cuanta">Ver cuánta muestra conviene →</a></div></li>
 <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar 5 mL de dextrina y 10 gotas de diclorofluoresceína.<br><a class="ir no-print" href="#sim-indicador">Ver qué hace cada uno →</a></div></li>
 <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Valorar con nitrato de plata, agitando constantemente y evitando la luz directa, hasta el viraje a rosado persistente.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
-<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Hacer un blanco con 100 mL de agua destilada. Por duplicado.<br><a class="ir no-print" href="#cuadro-61-1">Ir al cuadro 61.1 →</a></div></li>
+<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Hacer un blanco con 100 mL de agua destilada y 1,00 mL de NaCl patrón 0,0141 M: valorar hasta el viraje y restar 1,00 mL al volumen gastado. Por duplicado.<br><a class="ir no-print" href="#cuadro-61-1">Ir al cuadro 61.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>El agua de mar diluida 1:50 no entra en la bureta.</b> Con los 19 000 mg/L de 61.7 quedan 380 mg/L, y 100 mL piden 76 mL de AgNO<sub>3</sub>: tres buretas y un poco más. Con 1:200 son 19 mL. La dilución 1:50 sirve para un agua salobre de hasta unos 6000 mg/L.</p>
-    <p><b>Con 100 mL sin diluir, el método llega a unos 120 mg/L.</b> Un agua en el límite del Código, 350 mg/L, gastaría 70 mL. Para esas aguas conviene tomar 25 mL y llevarlos a 100.</p>
-    <p><b>El ácido para ajustar el pH no puede ser clorhídrico.</b> Cinco gotas de HCl 0,1 M (0,25 mL) agregan 0,89 mg de cloruro: 8,9 mg/L de más en 100 mL, más que todo el cloruro de algunas aguas minerales. Va ácido nítrico.</p>
-    <p><b>El blanco con agua destilada casi no tiene precipitado.</b> El indicador vira sobre la superficie del AgCl, y sin cloruro casi no hay AgCl. Una salida es agregar a los 100 mL de agua destilada 1,00 mL de NaCl patrón 0,0141 M, valorar y restar 1,00 mL al volumen gastado.</p>
-  </div>
+  <div class="nota extra"><p><b>Por qué el blanco lleva un poco de cloruro.</b> El indicador cambia de color sobre la superficie del AgCl. Con 1,00 mL de NaCl patrón hay precipitado suficiente para ver el viraje; ese cloruro gasta 1,00 mL de AgNO<sub>3</sub> 0,0141 M, que se resta. Lo que sobra es el exceso de plata, el <i>V</i><sub class="up">blanco</sub> de la fórmula.</p></div>
+
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="61.5">
@@ -606,7 +608,7 @@ table.reg.c611{min-width:600px}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> Cada mililitro precipita 0,500 mg de cloruro. El rosado aparece con 0,20 mL de exceso, el blanco del ejemplo de 61.7, y se supone el mismo en todas las aguas, incluso en el blanco. Una gota son 0,05 mL. El pH sale del bicarbonato del agua y del ácido agregado; el indicador se ioniza con un p<i>K</i><sub>a</sub> cercano a 4, estimado.</p>
-      <p><b>No son del manual:</b> la composición de las aguas, que es la misma de QAl-029, salvo la salobre (nueve partes del pozo y una de mar) y los problemas. Los cloruros de la red y del agua de mar sí son los de 61.7. La conductividad se calcula con la composición; la del agua de mar, 53 000 µS/cm, y la del problema D son valores supuestos. <b>Son ilustrativos:</b> cuánto se atrasa y se desdibuja el viraje al sol, sin dextrina o con mucha sal.</p>
+      <p><b>Valores del modelo:</b> la composición de las aguas, que es la misma de QAl-029, salvo la salobre (nueve partes del pozo y una de mar) y los problemas. Los cloruros de la red y del agua de mar sí son los de 61.7. La conductividad se calcula con la composición; la del agua de mar, 53 000 µS/cm, y la del problema D son valores supuestos. <b>Son ilustrativos:</b> cuánto se atrasa y se desdibuja el viraje al sol, sin dextrina o con mucha sal.</p>
     </div>
   </div>
 
@@ -651,12 +653,12 @@ table.reg.c611{min-width:600px}
 <section class="hoja" id="datos" data-titulo="Datos y observaciones" data-ref="61.6">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 61</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 61.1: Cloruros en aguas" data-orden="1">
-    <div class="tabla-wrap"><table class="reg c611" id="cuadro-61-1"><thead><tr><th>Muestra</th><th>Volumen o dilución</th><th>AgNO<sub>3</sub> (mL)</th><th class="cc">AgNO<sub>3</sub>, duplicado (mL)</th><th>Cloruros (mg L<sup>−1</sup>)</th><th>κ (µS cm<sup>−1</sup>)</th></tr></thead><tbody id="c1"></tbody></table></div>
+    <div class="tabla-wrap"><table class="reg c611" id="cuadro-61-1"><thead><tr><th>Muestra</th><th>Volumen o dilución</th><th>AgNO<sub>3</sub> (mL)</th><th class="cc">AgNO<sub>3</sub>, duplicado (mL)</th><th>Cloruros (mg L<sup>−1</sup>)</th><th>κ a 25 °C, sin diluir (µS cm<sup>−1</sup>)</th></tr></thead><tbody id="c1"></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 61.1:</b> Cloruros en aguas.</p>
     <p class="note"><span class="tag">Complementario</span> Concentración real del AgNO<sub>3</sub>: <input id="c-ag" class="t-in" data-guardar inputmode="decimal" value="0,0141" aria-label="Concentración de AgNO3 en mol por litro"> M.</p>
   </div>
-  <p class="note">La columna y la fila en violeta no están en el cuadro del manual: son para el duplicado del paso 4 y para otra agua. En “volumen o dilución” podés escribir los mL de muestra que llevaste a 100, o una dilución como 1:200.</p>
-  <div class="nota extra obs"><p><b>La conductividad se mide en el agua sin diluir</b> y a 25 °C, o con el equipo compensado. El cuadro no lo aclara, y en la fila de la muestra 1:50 es fácil medir la dilución.</p></div>
+  <p class="note">La columna y la fila en violeta no están en el cuadro de la práctica: son para el duplicado del paso 4 y para otra agua. En “volumen o dilución” podés escribir los mL de muestra que llevaste a 100, o una dilución como 1:200.</p>
+  
   <div class="botones no-print" style="margin-top:14px"><button class="btn sm" type="button" id="c-ver">Comprobar mis cálculos</button><button class="btn ghost sm" type="button" id="c-traer">Traer los datos del laboratorio virtual</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <p class="explain no-print" id="c-msg2" aria-live="polite" style="margin-top:12px">Completá los volúmenes y calculá los cloruros como en 61.7.</p>
   <div class="pregunta" style="margin-top:16px" data-informe="Observaciones durante la práctica" data-orden="3"><label for="obs-prac">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-prac" data-guardar placeholder="Origen de cada agua, pH, aspecto del precipitado, nitidez del viraje…"></textarea></div>
@@ -665,7 +667,7 @@ table.reg.c611{min-width:600px}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="61.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 61</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula ec"><span><span class="up">Cl<sup>−</sup> (mg L<sup>−1</sup>) =</span> (<i>V</i> − <i>V</i><sub class="up">blanco</sub>) <span class="up">× 0,500 × 1000/</span><i>V</i><sub class="up">muestra</sub></span></div>
-  <p>multiplicado por la dilución.</p>
+  <p>multiplicado por la dilución. Si el AgNO<sub>3</sub> valorado no da justo 0,0141 M, en lugar de 0,500 va <i>c</i> × 35,45.</p>
   <p><b>Ejemplo.</b> 100,0 mL de agua de red gastan 4,30 mL, con un blanco de 0,20 mL: (4,30 − 0,20) × 0,500 = 2,05 mg en 100 mL, es decir, 20,5 mg L<sup>−1</sup>. Comparar con el máximo del CAA (verificar el valor vigente). El agua de mar tiene unos 19 000 mg L<sup>−1</sup>.</p>
   <p><b>Fuentes de error:</b> pH fuera del intervalo (a pH bajo el indicador no se ioniza; a pH alto precipita óxido de plata), luz intensa (el AgCl se descompone y se oscurece), coagulación del precipitado por exceso de sales (diluir las aguas salinas), y bromuros o yoduros, que también precipitan.</p>
   <div class="nota extra">
@@ -673,7 +675,7 @@ table.reg.c611{min-width:600px}
     <p><b>El máximo vigente.</b> En el texto del Código actualizado a abril de 2024, el cloruro llega a 350 mg/L en agua potable (art. 982) y a 900 mg/L en agua mineral natural (art. 985).</p>
     <p><b>Los bromuros pesan poco.</b> El agua de mar tiene unos 67 mg de bromuro por kilogramo: un ion cada 650 de cloruro, un 0,15 %.</p>
   </div>
-  <div class="nota extra obs"><p><b>Si la plata no es 0,0141 M, el 0,500 cambia.</b> Los reactivos piden AgNO<sub>3</sub> valorado, pero la fórmula no usa la concentración que se obtiene. El factor es <i>c</i> × 35,45.</p></div>
+  
   <div class="bloque-extra" id="incertidumbre"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus resultados con su incertidumbre</h3>
     <label class="campo no-print" style="max-width:360px">Los 100 mL de muestra los medí con<select id="r-med" data-guardar><option value="pip">pipeta o matraz aforado</option><option value="pro">probeta de 100 mL</option></select></label>
     <div data-informe="Resultados con su incertidumbre" data-orden="4"><div id="u-tab"></div></div>
@@ -701,7 +703,7 @@ table.reg.c611{min-width:600px}
   <ol class="preguntas" data-informe="Preguntas de discusión (61.9)" data-orden="10">
 <li class="pregunta"><label for="q1">¿Cómo funciona un indicador de adsorción?</label><textarea id="q1" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>En <a href="#sim-indicador">¿Por qué cambia de color?</a> pasá de 99 a 101 % y mirá el signo de la carga de las partículas.</p></details></li>
 <li class="pregunta"><label for="q2">¿Por qué se agrega dextrina?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Compará la superficie disponible con el precipitado disperso y en grumos.</p></details></li>
-<li class="pregunta"><label for="q3">¿Por qué este manual no usa el método de Mohr?</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Pensá en el indicador: a quién daña y a qué frasco de residuos va.</p></details></li>
+<li class="pregunta"><label for="q3">¿Por qué en esta práctica no se usa el método de Mohr?</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Pensá en el indicador: a quién daña y a qué frasco de residuos va.</p></details></li>
 <li class="pregunta"><label for="q4">¿Qué indicaría un aumento de cloruros en un pozo cercano a la costa?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Mirá <a href="#sim-costa">Un pozo cercano a la costa</a>. ¿Qué otra causa habría que descartar, según 61.1?</p></details></li>
 <li class="pregunta"><label for="q5">¿Por qué hay que diluir el agua de mar antes de valorarla?</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Hay dos razones: una está en <a href="#sim-cuanta">¿Cuánta muestra conviene tomar?</a> y la otra, en las fuentes de error de 61.7.</p></details></li>
   </ol>
@@ -730,7 +732,7 @@ table.reg.c611{min-width:600px}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 61, pp. 257–260, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -738,7 +740,7 @@ table.reg.c611{min-width:600px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -828,7 +830,7 @@ table.reg.c611{min-width:600px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1271,8 +1273,8 @@ table.reg.c611{min-width:600px}
 /* =========================================================
    QAl-032 · Cloruros en aguas
    (Tomo IV, capítulo 61) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1289,7 +1291,7 @@ table.reg.c611{min-width:600px}
   /* =======================================================
      Datos y cuentas
      ======================================================= */
-  const EQ = 0.5;                                     // mg de Cl⁻ por mL de AgNO₃ 0,0141 M (manual, 61.1)
+  const EQ = 0.5;                                     // mg de Cl⁻ por mL de AgNO₃ 0,0141 M (61.1)
   const C_AG = 0.0141, M_CL = 35.45;
   const GOTA = 0.05, U_BUR = 0.03, U_V = Math.hypot(U_BUR, GOTA); // cuadro A.8 y una gota
   const U_MED = { pip: 0.001, pro: 0.01 };            // material aforado; probeta clase B, ± 1 mL en 100 (cuadro A.8)
@@ -1380,11 +1382,11 @@ table.reg.c611{min-width:600px}
     const eq = soporte(24, 372, 350, 190) + '<path d="M28 164 H92" stroke="#4A5A63" stroke-width="7"/>' + bureta(100, 36, 156, 7, false) + erlen(100, 332, 112, 116, { id: 'g1', nivel: .5 }) + imanBarra(100, 330) + agitador(100, 332, 130) + rotulo(128, 44, 94, ['Bureta con', 'nitrato de plata', '(AgNO₃)', '≈ 0,01 M'], 103, 92) + rotulo(136, 188, 86, ['Erlenmeyer', 'con la muestra', 'de agua'], 118, 296) + rotulo(152, 262, 72, ['Agitador', 'magnético'], 140, 350);
     const re = cart(92, 6, 130, 'Reactivos') + frascoT(56, 164, 86, 118, { rot: ['Nitrato de', 'plata', '(AgNO₃)'], tapa: '#2F64A3', nivel: .8, fs: 12 }) + frascoT(157, 164, 86, 118, { rot: ['Dextrina', '(solución)'], nivel: .8, fs: 12 }) + frascoT(260, 164, 96, 118, { rot: ['Diclorofluo-', 'resceína', '(indicador)'], color: '#F5C93A', nivel: .8, fs: 12 });
     const mu = cart(110, 6, 170, 'Muestra (agua)') + [[62, PAL, 0, ['Inicio', '(con dextrina y', 'diclorofluoresceína)'], 122], [195, '#E9F1F4', 1, ['Formación de', 'precipitado', '(AgCl, blanco)'], 102], [328, '#F8B9CB', 1, ['Punto final', '(rosado)'], 92]].map(([x, c, s, l, w], i) => erlen(x, 160, 88, 104, { id: 'gm' + i, nivel: .55, color: c, solido: s }) + imanBarra(x, 158) + agitador(x, 160, 96) + rotulo(x - w / 2, 206, w, l)).join('') + fl(114, 112) + fl(247, 112);
-    const bl = cart(14, 6, 132, 'Blanco') + '<text class="f-n" x="80" y="53" text-anchor="middle">(agua destilada)</text>' + erlen(80, 164, 88, 100, { id: 'gb', nivel: .55 }) + imanBarra(80, 162) + agitador(80, 164, 96) + rotulo(12, 210, 136, ['Control sin Cl⁻', '(permanece blanco)']);
+    const bl = cart(14, 6, 132, 'Blanco') + '<text class="f-n" x="80" y="53" text-anchor="middle">(agua destilada)</text>' + erlen(80, 164, 88, 100, { id: 'gb', nivel: .55, color: '#FBDDE5', solido: .3 }) + imanBarra(80, 162) + agitador(80, 164, 96) + rotulo(12, 210, 136, ['Con 1,00 mL de NaCl', 'patrón: vira a rosado']);
     const S = (c, t, w, h, g) => `<svg class="${c}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${t}">${g}</svg>`;
     $('#fig611').innerHTML = S('f-eq', 'Bureta con nitrato de plata aproximadamente 0,01 M sobre un erlenmeyer con la muestra de agua, en un agitador magnético', 236, 384, eq) + S('f-re', 'Reactivos: nitrato de plata, dextrina en solución y diclorofluoresceína', 316, 174, re) +
       `<div class="f-me"><h5>Método de Fajans</h5><p>Valoración de Cl⁻ con AgNO₃. El precipitado blanco de AgCl adsorbe el indicador y, en el punto final, toma color rosado.</p></div>` +
-      S('f-mu', 'Muestra: inicio con dextrina y diclorofluoresceína; formación de precipitado blanco de AgCl; punto final rosado', 390, 264, mu) + S('f-bl', 'Blanco con agua destilada: control sin cloruro, permanece blanco', 160, 264, bl) +
+      S('f-mu', 'Muestra: inicio con dextrina y diclorofluoresceína; formación de precipitado blanco de AgCl; punto final rosado', 390, 264, mu) + S('f-bl', 'Blanco con agua destilada y 1,00 mL de NaCl patrón: también vira a rosado', 160, 264, bl) +
       `<div class="av">${av}<span>Nitrato de plata: guantes.</span><svg viewBox="0 0 76 60" class="gr" aria-hidden="true">${GUANTE}</svg></div><div class="av">${av}<span>Residuos de plata aparte para recuperar.</span><svg viewBox="0 0 76 84" class="gr" aria-hidden="true">${frascoT(38, 82, 66, 78, { rot: ['Residuos', 'de plata', '(Ag)'], color: '#8A5524', tapa: '#2F64A3', nivel: 1, fs: 10 })}</svg></div><div class="av">${av}<span>Sin cromato.</span><svg viewBox="0 0 76 60" class="gr" aria-hidden="true"><path d="M12 44 Q26 18 38 18 Q52 20 64 44 Z" fill="#F5C93A" stroke="#B08A17" stroke-width="2"/><circle cx="38" cy="30" r="26" fill="none" stroke="#E3261B" stroke-width="5"/><path d="M20 12 L56 48" stroke="#E3261B" stroke-width="5"/></svg></div>`;
   })();
 
@@ -1473,7 +1475,7 @@ table.reg.c611{min-width:600px}
     $('#b-tomar').addEventListener('click', () => {
       const k = $('#b-mue').value; e.et = 1; e.mue = k; e.F = k === 'bla' ? 1 : +$('#b-ali').value; e.k = AG[k][2] * (1 + azar(.004));
       e.hco = HCO[k] / e.F; e.ph = k === 'D' ? 2.5 + Math.log10(e.F) : k === 'bla' ? 5.8 : 7.4; dibujar();
-      msg(`${k === 'bla' ? 'El blanco lleva todo menos la muestra.' : `Conductividad del agua sin diluir, a 25 °C: <b>${num(+e.k.toPrecision(3), 0)} µS/cm</b>.`} El pH en el erlenmeyer es ${num(e.ph, 1)}. ${e.ph < 6 && k !== 'bla' ? 'Está fuera del intervalo de 61.4: decidí con qué ajustarlo.' : k === 'bla' ? 'Es lo habitual en agua destilada en contacto con el aire.' : 'Está entre 6 y 9.'}`, e.ph < 6 && k !== 'bla');
+      msg(`${k === 'bla' ? 'El blanco lleva todo menos la muestra. Acá la bureta muestra el volumen con el 1,00 mL del NaCl patrón ya restado.' : `Conductividad del agua sin diluir, a 25 °C: <b>${num(+e.k.toPrecision(3), 0)} µS/cm</b>.`} El pH en el erlenmeyer es ${num(e.ph, 1)}. ${e.ph < 6 && k !== 'bla' ? 'Está fuera del intervalo de 61.4: decidí con qué ajustarlo.' : k === 'bla' ? 'Es lo habitual en agua destilada en contacto con el aire.' : 'Está entre 6 y 9.'}`, e.ph < 6 && k !== 'bla');
     });
     $('#b-prep').addEventListener('click', () => {
       const a = $('#b-ph').value, extra = a === 'hcl' ? .025 * M_CL : 0; e.dex = $('#b-dex').value === '1'; e.sol = $('#b-luz').value === '1';
@@ -1593,7 +1595,7 @@ table.reg.c611{min-width:600px}
   /* =======================================================
      Cuadro 61.1 y resultados
      ======================================================= */
-  const FILAS = [['bla', 'Blanco', '100 mL'], ['red', 'Red', '100 mL'], ['poz', 'Pozo', '100 mL'], ['min', 'Mineral', '100 mL'], ['sal', 'Salobre o de mar', '1:50'], ['otr', '', '100 mL', 1]];
+  const FILAS = [['bla', 'Blanco', '100 mL'], ['red', 'Red', '100 mL'], ['poz', 'Pozo', '100 mL'], ['min', 'Mineral', '100 mL'], ['sal', 'Salobre o de mar', '1:200'], ['otr', '', '100 mL', 1]];
   const COLOR = { red: '#1E6B57', poz: '#8A5A3A', min: '#2F7FB0', sal: '#6A4C9C', otr: '#C27A12' };
   const inp = (id, t, v, m) => `<input id="${id}" data-guardar autocomplete="off"${m ? ' inputmode="decimal"' : ''}${v ? ` value="${v}"` : ''} aria-label="${t}">`;
   $('#c1').innerHTML = FILAS.map(([k, n, d, x]) => { const N = n || 'Otra muestra'; return `<tr${x ? ' class="comp"' : ''}><th scope="row">${n || '<input id="t-otrn" class="t-in ancho" data-guardar placeholder="otra muestra" aria-label="Nombre de otra muestra">'}</th><td>${k === 'bla' ? '100 mL' : inp(`t-${k}d`, N + ', volumen o dilución', d)}</td><td>${inp(`t-${k}v`, N + ', AgNO3 en mL', '', 1)}</td><td class="cc">${inp(`t-${k}w`, N + ', AgNO3 en mL, duplicado', '', 1)}</td><td>${k === 'bla' ? '–' : inp(`t-${k}c`, N + ', cloruros en mg por litro', '', 1)}</td><td>${k === 'bla' ? '–' : inp(`t-${k}k`, N + ', conductividad en microsiemens por centímetro', '', 1)}</td></tr>`; }).join('');

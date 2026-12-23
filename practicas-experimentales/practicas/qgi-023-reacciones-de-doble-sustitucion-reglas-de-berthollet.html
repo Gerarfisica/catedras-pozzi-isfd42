@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -508,7 +518,7 @@ table.doble .ens{display:none}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -547,27 +557,25 @@ table.doble .ens{display:none}
     <div class="def solid"><span class="lbl">2</span><p>un precipitado, poco soluble;</p></div>
     <div class="def liquid"><span class="lbl">3</span><p>un electrolito débil, como el agua, que queda sin disociar.</p></div>
   </div>
-  <p>Escala de volatilidad de los ácidos (de más a menos volátil, aproximadamente): H<sub>2</sub>S, H<sub>2</sub>CO<sub>3</sub> (CO<sub>2</sub>), H<sub>2</sub>SO<sub>3</sub> (SO<sub>2</sub>), HCl, HNO<sub>3</sub>, CH<sub>3</sub>COOH, H<sub>2</sub>SO<sub>4</sub>, H<sub>3</sub>PO<sub>4</sub>. Un ácido poco volátil desplaza de sus sales a uno más volátil, por ejemplo:</p>
-  <p class="ec">2 NaCl(s) + H<sub>2</sub>SO<sub>4</sub>(conc) <span class="fl"><i>Δ</i>→</span> Na<sub>2</sub>SO<sub>4</sub> + 2 HCl(g)</p>
+  <p>Escala de volatilidad de los ácidos (de más a menos volátil, aproximadamente): H<sub>2</sub>S, H<sub>2</sub>CO<sub>3</sub> (CO<sub>2</sub>), H<sub>2</sub>SO<sub>3</sub> (SO<sub>2</sub>), HCl, HNO<sub>3</sub>, CH<sub>3</sub>COOH, H<sub>2</sub>SO<sub>4</sub>, H<sub>3</sub>PO<sub>4</sub>. Un ácido poco volátil desplaza de sus sales a uno más volátil. Además tiene que ser bastante fuerte: el acético, menos volátil que el HCl, no lo desplaza porque es un ácido débil; el HCl, en cambio, libera ácido acético del acetato (regla 3). Por ejemplo:</p>
+  <p class="ec">NaCl(s) + H<sub>2</sub>SO<sub>4</sub>(conc) <span class="fl"><i>Δ</i>→</span> NaHSO<sub>4</sub> + HCl(g)</p>
   <p>Del mismo modo, una base fija (NaOH) desplaza a una base volátil (NH<sub>3</sub>) de sus sales:</p>
   <p class="ec">NH<sub>4</sub>Cl + NaOH <span class="fl"><i>Δ</i>→</span> NaCl + NH<sub>3</sub>(g) + H<sub>2</sub>O</p>
-  <p>Para predecir precipitados se usa una tabla de solubilidades. Por ejemplo, los cloruros de plata y de plomo, los sulfatos de bario y de plomo, y la mayoría de los hidróxidos de metales de transición son poco solubles.</p>
+  <p>Para predecir precipitados se usa la tabla de solubilidades del anexo (cuadro A.23). Por ejemplo, los cloruros de plata y de plomo, los sulfatos de bario y de plomo, y la mayoría de los hidróxidos de metales de transición son poco solubles.</p>
 
-  <div class="nota extra obs">
-    <p><b>En el tubo se forma el sulfato ácido.</b> Con calentamiento suave la reacción del ejemplo se detiene en NaCl + H<sub>2</sub>SO<sub>4</sub> → NaHSO<sub>4</sub> + HCl(g). La segunda mitad, que da Na<sub>2</sub>SO<sub>4</sub>, necesita unos 600 °C (es la etapa caliente del proceso Mannheim). El gas que se reconoce es el mismo; cambia la sal que queda y la cantidad de HCl.</p>
-  </div>
+  
 
   <div class="bloque-extra" id="escala">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Alcanza con la escala de volatilidad?</h3>
-    <p class="note">Elegí un ácido y una sal. Se compara lo que predice la escala del manual con lo que pasa en el tubo.</p>
+    <p class="note">Elegí un ácido y una sal. Se compara lo que predice la escala de la práctica con lo que pasa en el tubo.</p>
     <div class="esc-barra" id="esc-barra"></div>
     <div class="campos2" style="margin-top:12px">
       <label class="campo">Ácido que se agrega (concentrado)<select id="esc-x"></select></label>
       <label class="campo">Sal<select id="esc-y"></select></label>
     </div>
     <div class="esc-res" id="esc-res" aria-live="polite"></div>
-    <p class="note" style="margin-top:10px">El orden refleja con qué facilidad el ácido se escapa de la mezcla, no el punto de ebullición: puro, el HCl hierve a −85 °C, antes que el H<sub>2</sub>S (−60 °C) y el SO<sub>2</sub> (−10 °C), pero es mucho más soluble en agua. Los resultados “en el tubo” son conocimiento general de química, no datos del manual.</p>
+    <p class="note" style="margin-top:10px">El orden refleja con qué facilidad el ácido se escapa de la mezcla, no el punto de ebullición: puro, el HCl hierve a −85 °C, antes que el H<sub>2</sub>S (−60 °C) y el SO<sub>2</sub> (−10 °C), pero es mucho más soluble en agua. Los resultados “en el tubo” son conocimiento general de química, no datos de la práctica.</p>
   </div>
 </section>
 
@@ -588,19 +596,15 @@ table.doble .ens{display:none}
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="34.3, 34.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 34</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
   <p><b>Materiales.</b> Tubos de ensayo, gradillas, pipetas y goteros, pinza de madera, papel indicador universal humedecido, varilla de vidrio y mechero o placa calefactora.</p>
-  <p><b>Reactivos.</b> Ácidos sulfúrico, clorhídrico, nítrico y fosfórico concentrados; hidróxido de sodio 1 M; soluciones de sulfato de aluminio 0,38 M, cloruro de hierro(III) 0,31 M, sulfato de hierro(II) 0,33 M, cloruro de amonio 1,87 M, nitrato de plata 0,12 M, nitrato de plomo(II) 0,24 M, sulfato de magnesio 0,25 M, cloruro de bario 0,24 M, yoduro de potasio 0,6 M, cloruro de sodio 1 M y dicromato de potasio 0,1 M; sales sólidas (cloruro de sodio, acetato de sodio, carbonato de sodio).</p>
+  <p><b>Reactivos.</b> Ácidos sulfúrico, clorhídrico y fosfórico concentrados; ácidos sulfúrico y clorhídrico diluidos, 1 M, ya preparados; hidróxido de sodio 1 M; soluciones de sulfato de aluminio 0,38 M, cloruro de hierro(III) 0,31 M, sulfato de hierro(II) 0,33 M, cloruro de amonio 1,87 M, nitrato de plata 0,12 M, nitrato de plomo(II) 0,24 M, sulfato de magnesio 0,25 M, cloruro de bario 0,24 M, yoduro de potasio 0,6 M, cloruro de sodio 1 M y dicromato de potasio 0,1 M; sales sólidas (cloruro de sodio, acetato de sodio, carbonato de sodio).</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y de las soluciones, con el color aproximado de cada una.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Los ácidos diluidos no están en la lista.</b> La parte B usa H<sub>2</sub>SO<sub>4</sub> y HCl diluidos, pero 34.3 solo nombra los concentrados y no dice a qué concentración llevarlos. Conviene agregarlos a la lista, ya preparados (por ejemplo, 1 M), para que nadie tenga que diluir un ácido concentrado durante la clase.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Faltan la tabla de solubilidades y dos fichas.</b> 34.1, 34.4 y 34.8 remiten a “la tabla de solubilidades”, que el Tomo I no trae: el cuadro A.17 da los Kps de doce compuestos. En esta versión hay una <a href="#tabla-sol">tabla complementaria</a>. Tampoco figuran en 34.10 las fichas del acetato y del carbonato de sodio, que sí están en otros capítulos: el acetato trihidratado, sin pictograma (17.10); el carbonato anhidro, GHS07 y H319.</p>
-  </div>
+  
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 34.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 34.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>)</h4>
@@ -615,14 +619,6 @@ table.doble .ens{display:none}
       <dl>
         <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd>
         <dt>Indicaciones de peligro</dt><dd>H290, H314, H335 (preliminar)</dd>
-        <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
-      </dl>
-    </article>
-    <article class="fds">
-      <h4>Ácido nítrico concentrado (65 % a 70 %) (HNO<sub>3</sub>)</h4>
-      <dl>
-        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico) a partir del 70 %</dd>
-        <dt>Indicaciones de peligro</dt><dd>H272, H290, H314; H331 a partir del 70 % (preliminar)</dd>
         <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
       </dl>
     </article>
@@ -677,8 +673,8 @@ table.doble .ens{display:none}
     <article class="fds">
       <h4>Nitrato de plata (sólido y solución 0,1 N) (AgNO<sub>3</sub>)</h4>
       <dl>
-        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS09 (ambiente)</dd>
-        <dt>Indicaciones de peligro</dt><dd>H272, H290, H314, H410 para el sólido (preliminar)</dd>
+        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS08 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS08 (salud), GHS09 (ambiente)</dd>
+        <dt>Indicaciones de peligro</dt><dd>Sólido: H272, H290, H314, H360D, H410. Solución 0,1 N: H290, H315, H319, H360D, H410 (preliminar)</dd>
         <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
       </dl>
     </article>
@@ -725,15 +721,29 @@ table.doble .ens{display:none}
     <article class="fds">
       <h4>Dicromato de potasio (K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>)</h4>
       <dl>
-        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS03 GHS06 GHS08 GHS09"></span>GHS02 (llama), GHS03 (comburente), GHS06 (tóxico), GHS08 (salud), GHS09 (ambiente)</dd>
-        <dt>Indicaciones de peligro</dt><dd>H272, H301, H311, H330, H317, H334, H340, H350, H360FD, H372, H410 (preliminar)</dd>
+        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06 GHS08 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico), GHS08 (salud), GHS09 (ambiente)</dd>
+        <dt>Indicaciones de peligro</dt><dd>H272, H301, H312, H314, H317, H330, H334, H335, H340, H350, H360FD, H372, H410 (preliminar)</dd>
+        <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
+      </dl>
+    </article>
+    <article class="fds">
+      <h4>Acetato de sodio trihidratado (CH<sub>3</sub>COONa · 3 H<sub>2</sub>O)</h4>
+      <dl>
+        <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd>
+        <dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd>
+        <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
+      </dl>
+    </article>
+    <article class="fds">
+      <h4>Carbonato de sodio anhidro (Na<sub>2</sub>CO<sub>3</sub>)</h4>
+      <dl>
+        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd>
+        <dt>Indicaciones de peligro</dt><dd>H319 (preliminar)</dd>
         <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
       </dl>
     </article>
   </div>
-  <div class="nota extra obs">
-    <p><b>Ficha del dicromato.</b> Lleva GHS02 (llama), pero ninguna de sus indicaciones es de inflamable: H272 corresponde a GHS03, que ya figura.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -745,34 +755,27 @@ table.doble .ens{display:none}
     <figcaption><b>Figura 34.1:</b> Reacciones de doble sustitución: precipitado, gas y electrolito débil.</figcaption>
   </figure>
 
-  <p>En cada parte, elegir las reacciones a partir de la escala de volatilidad y de la tabla de solubilidades, escribir la ecuación <i>antes</i> de realizarlas y usar volúmenes de 1 o 2 mL (o unas gotas, para los ácidos concentrados).</p>
+  <p>En cada parte (salvo la A, que trae la lista cerrada), elegir las reacciones a partir de la escala de volatilidad y de la tabla de solubilidades (cuadro A.23), escribir la ecuación <i>antes</i> de realizarlas y usar volúmenes de 1 o 2 mL (o unas gotas, para los ácidos concentrados).</p>
   <p class="note no-print">Marcá cada parte a medida que la realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Parte A realizada"><span class="n">A)</span><div><b>Ácido más volátil</b> (bajo campana, gotas de ácido concentrado). Realizar cinco reacciones. Ejemplos: NaCl(s) + H<sub>2</sub>SO<sub>4</sub>; acetato de sodio(s) + H<sub>2</sub>SO<sub>4</sub> (olor a vinagre); Na<sub>2</sub>CO<sub>3</sub>(s) + HCl (efervescencia). Reconocer los gases acercando un papel indicador húmedo a la boca del tubo, sin olerlos directamente.<br><a class="ir no-print" href="#sim-tubos" data-parte="A">Practicar la parte A →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Parte A realizada"><span class="n">A)</span><div><b>Ácido más volátil</b> (bajo campana, gotas de ácido concentrado). Realizar estas cinco reacciones, sin reemplazarlas por otras: NaCl(s) + H<sub>2</sub>SO<sub>4</sub>; NaCl(s) + H<sub>3</sub>PO<sub>4</sub> (calentando); acetato de sodio(s) + H<sub>2</sub>SO<sub>4</sub> (olor a vinagre); Na<sub>2</sub>CO<sub>3</sub>(s) + HCl (efervescencia); Na<sub>2</sub>CO<sub>3</sub>(s) + H<sub>3</sub>PO<sub>4</sub> (efervescencia). No usar HNO<sub>3</sub> concentrado. Reconocer los gases acercando un papel indicador húmedo a la boca del tubo, sin olerlos.<br><a class="ir no-print" href="#sim-tubos" data-parte="A">Practicar la parte A →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Parte B realizada"><span class="n">B)</span><div><b>Precipitado a partir de un ácido y una sal.</b> Realizar tres reacciones. Ejemplos: BaCl<sub>2</sub> + H<sub>2</sub>SO<sub>4</sub> diluido; AgNO<sub>3</sub> + HCl diluido; Pb(NO<sub>3</sub>)<sub>2</sub> + HCl diluido (docente).<br><a class="ir no-print" href="#sim-tubos" data-parte="B">Practicar la parte B →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Parte C realizada"><span class="n">C)</span><div><b>Base volátil o precipitado a partir de una base y una sal.</b> Realizar cinco reacciones con NaOH 1 M. Ejemplos: NH<sub>4</sub>Cl (calentar suavemente y reconocer el NH<sub>3</sub> con papel indicador húmedo); FeCl<sub>3</sub>; FeSO<sub>4</sub>; MgSO<sub>4</sub>; Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (agregar luego NaOH en exceso y observar).<br><a class="ir no-print" href="#sim-tubos" data-parte="C">Practicar la parte C →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Parte C realizada"><span class="n">C)</span><div><b>Base volátil o precipitado a partir de una base y una sal.</b> Realizar cinco reacciones con NaOH 1 M. Ejemplos: NH<sub>4</sub>Cl (calentar suavemente y reconocer el NH<sub>3</sub> con papel indicador húmedo); FeCl<sub>3</sub>; FeSO<sub>4</sub>; MgSO<sub>4</sub>; Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (partir de 5 gotas de la sal, agregar NaOH gota a gota hasta que precipite y seguir hasta 1 mL o algo más, para ver el efecto del exceso).<br><a class="ir no-print" href="#sim-tubos" data-parte="C">Practicar la parte C →</a></div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Parte D realizada"><span class="n">D)</span><div><b>Precipitado a partir de dos sales.</b> Realizar cinco reacciones. Ejemplos: AgNO<sub>3</sub> + NaCl; AgNO<sub>3</sub> + KI; BaCl<sub>2</sub> + MgSO<sub>4</sub>; Pb(NO<sub>3</sub>)<sub>2</sub> + KI (docente); AgNO<sub>3</sub> + K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (docente).<br><a class="ir no-print" href="#sim-tubos" data-parte="D">Practicar la parte D →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Parte E realizada"><span class="n">E)</span><div><b>Electrolito débil.</b> Mezclar 1 mL de HCl 1 M con 1 mL de NaOH 1 M y comparar con papel indicador una gota de cada solución y una de la mezcla (tubo 3 de la figura 34.1).<br><a class="ir no-print" href="#sim-tubos" data-parte="N">Practicar la parte E →</a></div></li>
   </ol>
-  <div class="nota extra obs" id="obs-regia">
-    <p><b>Observación principal: la elección libre de la parte A permite una mezcla peligrosa.</b> El texto da tres ejemplos y deja elegir otras dos reacciones con la escala de volatilidad. Como el HNO<sub>3</sub> figura después del HCl, la escala sugiere NaCl(s) + HNO<sub>3</sub>(conc). Esa mezcla no libera solo HCl: es, en la práctica, agua regia, y puede desprender cloro y cloruro de nitrosilo, muy tóxicos (HCl y HNO<sub>3</sub> concentrados: 3 HCl + HNO<sub>3</sub> → Cl<sub>2</sub> + NOCl + 2 H<sub>2</sub>O). El acetato con HNO<sub>3</sub> concentrado también conviene evitarlo: junta un oxidante fuerte con materia orgánica. Se sugiere dar la lista cerrada de cinco: NaCl con H<sub>2</sub>SO<sub>4</sub> y con H<sub>3</sub>PO<sub>4</sub> (calentando), acetato con H<sub>2</sub>SO<sub>4</sub> o H<sub>3</sub>PO<sub>4</sub>, y carbonato con HCl y con H<sub>3</sub>PO<sub>4</sub>.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>1 o 2 mL no alcanzan para el exceso de NaOH con el aluminio.</b> Un mililitro de Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> 0,38 M tiene 0,76 mmol de Al<sup>3+</sup>: hacen falta 2,3 mL de NaOH 1 M para precipitarlo todo y entre 3,0 y 3,5 mL, según la constante que se use, para volver a disolverlo. Con 1 o 2 mL de cada solución solo se ve el precipitado. Conviene partir de unas 5 gotas (0,25 mL) de la sal: con 1 mL de NaOH se ven las dos etapas. La cuenta está en <a href="#calc-al">Cálculos</a>.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>La regla 3 no tiene una parte propia.</b> La figura muestra HCl + NaOH, pero ninguna de las partes A a D pide una neutralización, y la pregunta 1 pide un ejemplo de cada regla “a partir de la práctica”. Se puede responder con el agua que se forma en NH<sub>4</sub>Cl + NaOH o con el ácido acético de la parte A, o agregar el tubo de la figura. En la mesada virtual está como opción aparte.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>La figura y el texto no dicen lo mismo.</b> (a) Según la figura, los ácidos concentrados los maneja el docente; 34.5 reserva al docente solo el plomo y el dicromato. (b) La figura indica oler los gases abanicando con la mano; el paso A pide reconocerlos con papel, sin olerlos directamente. Para HCl y NH<sub>3</sub>, que son irritantes, conviene usar solo el papel. (c) El papel aparece rosado sobre el tubo de CO<sub>2</sub>: ese gas apenas lo cambia; un rojo franco indica que también llegan vapores de HCl.</p>
-  </div>
+  <div class="nota extra"><p><b>Por qué no va el HNO<sub>3</sub>.</b> Como figura después del HCl en la escala, NaCl(s) + HNO<sub>3</sub>(conc) parece un buen ejemplo. En la práctica es agua regia: 3 HCl + HNO<sub>3</sub> → Cl<sub>2</sub> + NOCl + 2 H<sub>2</sub>O. En la mesada virtual se puede elegir, para ver el aviso.</p></div>
+  <div class="nota extra"><p><b>Cuánto NaOH necesita el aluminio.</b> Con 5 gotas de la sal se ven las dos etapas en menos de 1 mL de NaOH. La cuenta, para cualquier volumen, está en <a href="#calc-al">Cálculos</a>.</p></div>
+  
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="34.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 34</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">Los ácidos concentrados son muy corrosivos; las reacciones de la parte A desprenden HCl, HNO<sub>3</sub>, CO<sub>2</sub> y otros gases irritantes. Toda la parte A se hace <b>bajo campana</b>, con gotas de ácido, guantes resistentes y protección ocular. <b>Nunca agregar agua sobre un ácido concentrado.</b> Los gases no se huelen directamente.</p>
+  <p class="lead">Los ácidos concentrados son muy corrosivos; las reacciones de la parte A desprenden HCl y vapores de ácido acético, que son irritantes, y CO<sub>2</sub>. Toda la parte A se hace <b>bajo campana</b>, con gotas de ácido, guantes resistentes y protección ocular. Los ácidos concentrados los dosifica el docente. <b>Nunca agregar agua sobre un ácido concentrado.</b> Los gases no se huelen.</p>
   <p>Las sales de plomo (tóxicas para la reproducción) y el dicromato de potasio (cancerígeno) los manipula solo el docente, en gotas. El cloruro de bario es tóxico por ingestión.</p>
-  <p><b>Residuos:</b> separar los de plata (recuperación de plata), los de plomo y los de cromo(VI) en frascos rotulados distintos; el resto de las sales de metales va al frasco de metales pesados; las soluciones ácidas se neutralizan (anexo A.3).</p>
+  <p><b>Residuos:</b> separar los de plata (recuperación de plata), los de plomo y los de cromo(VI) en frascos rotulados distintos; el tubo de AgNO<sub>3</sub> + K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> va al de cromo(VI), con la plata anotada en el rótulo; el resto de las sales de metales va al frasco de metales pesados; las soluciones ácidas se neutralizan (anexo A.3). El tubo de NH<sub>4</sub>Cl + NaOH no va al frasco de plata ni se usa para lavar los tubos con plata: en medio alcalino pueden formarse compuestos explosivos.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones anteriores.</figcaption>
@@ -784,18 +787,14 @@ table.doble .ens{display:none}
     <div class="botones no-print" style="margin-top:10px"><button class="btn sm" type="button" id="res-ver">Comprobar</button></div>
     <p class="explain" id="res-msg" aria-live="polite" style="margin-top:10px">Elegí un destino para cada tubo.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>El tubo de AgNO<sub>3</sub> + K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> tiene los dos residuos.</b> El texto manda la plata a un frasco y el cromo(VI) a otro, y no aclara este caso. Por el riesgo, conviene tratarlo como cromo(VI) y anotar en el rótulo que contiene plata.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>No juntar la plata con el tubo de amoníaco.</b> En medio alcalino, la plata y el amoníaco forman compuestos que explotan al secarse o con el tiempo (“plata fulminante”). El tubo de NH<sub>4</sub>Cl + NaOH no debe ir al frasco de plata ni usarse para lavar los tubos con AgCl o Ag<sub>2</sub>O. El anexo A.3 lo tiene en cuenta para el reactivo de Tollens, que se acidifica antes de guardarlo.</p>
-  </div>
+  
+  
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
-  <p>En la mesada podés combinar los reactivos de 34.3 como piden las partes A a D: primero predecís, después mezclás y observás. Con el segundo recurso escribís las ecuaciones iónicas de lo que viste.</p>
+  <p>En la mesada podés combinar los reactivos de 34.3 como piden las partes A a E: primero predecís, después mezclás y observás. Con el segundo recurso escribís las ecuaciones iónicas de lo que viste.</p>
   <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Los colores y la textura de cada precipitado se aprenden mirando el tubo. Usá la mesada para elegir las reacciones, preparar las ecuaciones y ver sin riesgo las que hace el docente.</p></div>
   <div class="sim" id="sim-tubos"></div>
   <div class="sim" id="sim-ec"></div>
@@ -823,7 +822,7 @@ table.doble .ens{display:none}
     <p class="cuadro-cap"><b>Cuadro 34.2:</b> Colores de los precipitados (completar con lo observado o con bibliografía).</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c342-ver">Comprobar los colores</button><span class="note" id="c342-msg" aria-live="polite"></span></div>
-  <div class="nota extra obs">
+  <div class="nota extra">
     <p><b>Hay iones del cuadro que no están entre los reactivos.</b> No hay sales de Zn<sup>2+</sup>, Ni<sup>2+</sup>, Cu<sup>2+</sup> ni Co<sup>2+</sup> en 34.3, y el CrO<sub>4</sub><sup>2−</sup> solo aparece en pequeña cantidad en la solución de dicromato: esas filas se completan con bibliografía. Además, con Ag<sup>+</sup> y dicromato puede precipitar algo de Ag<sub>2</sub>CrO<sub>4</sub> junto con el Ag<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, porque el cromato de plata es mucho menos soluble; por eso el color puede variar entre rojo y pardo rojizo.</p>
   </div>
 </section>
@@ -856,7 +855,7 @@ table.doble .ens{display:none}
     </div>
     <figure class="grafico" id="al-graf" style="margin:12px 0"></figure>
     <p class="explain" id="al-msg" aria-live="polite"></p>
-    <p class="note">Primera etapa: Al<sup>3+</sup> + 3 OH<sup>−</sup> → Al(OH)<sub>3</sub>(s). Segunda: Al(OH)<sub>3</sub>(s) + OH<sup>−</sup> ⇌ Al(OH)<sub>4</sub><sup>−</sup>, con K ≈ 3,9, obtenida del K<sub>ps</sub> que usa 37.7 (1,3 × 10<sup>−33</sup>) y de la constante de formación del Al(OH)<sub>4</sub><sup>−</sup> (3 × 10<sup>33</sup>, la misma que en la práctica QGI-026; no es del manual). Las tablas difieren: con 1,2 × 10<sup>33</sup>, 1 mL de sal pide 3,5 mL de NaOH en lugar de 3,2. Con un precipitado envejecido hace falta más.</p>
+    <p class="note">Primera etapa: Al<sup>3+</sup> + 3 OH<sup>−</sup> → Al(OH)<sub>3</sub>(s). Segunda: Al(OH)<sub>3</sub>(s) + OH<sup>−</sup> ⇌ Al(OH)<sub>4</sub><sup>−</sup>, con K ≈ 3,9, obtenida del K<sub>ps</sub> que usa 37.7 (1,3 × 10<sup>−33</sup>) y de la constante de formación del Al(OH)<sub>4</sub><sup>−</sup> (3 × 10<sup>33</sup>, la misma que en la práctica QGI-026). Las tablas difieren: con 1,2 × 10<sup>33</sup>, 1 mL de sal pide 3,5 mL de NaOH en lugar de 3,2. Con un precipitado envejecido hace falta más.</p>
   </div>
 
   <div class="pregunta" data-informe="Ecuaciones de las reacciones realizadas (34.7)" data-orden="4">
@@ -869,7 +868,7 @@ table.doble .ens{display:none}
 <!-- ============ 10 · GRÁFICOS Y RESULTADOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="34.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 34</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Construir un cuadro de doble entrada con los cationes y los aniones disponibles, e indicar en cada celda si se forma precipitado y de qué color, según la tabla de solubilidades. Marcar las combinaciones ensayadas.</p>
+  <p>Construir un cuadro de doble entrada con los cationes y los aniones disponibles, e indicar en cada celda si se forma precipitado y de qué color, según la tabla de solubilidades (cuadro A.23). Marcar las combinaciones ensayadas.</p>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tu cuadro de doble entrada</h3>
@@ -896,7 +895,7 @@ table.doble .ens{display:none}
       <tr><th scope="row">Carbonatos (CO<sub>3</sub><sup>2−</sup>)</th><td>poco solubles</td><td>los de Na<sup>+</sup>, K<sup>+</sup> y NH<sub>4</sub><sup>+</sup>. Con Al<sup>3+</sup> y Fe<sup>3+</sup> precipita el hidróxido y se desprende CO<sub>2</sub></td></tr>
       <tr><th scope="row">Cromatos (CrO<sub>4</sub><sup>2−</sup>)</th><td>poco solubles</td><td>los de Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup> y Mg<sup>2+</sup></td></tr>
     </tbody></table></div>
-    <p class="note">Reglas generales de uso habitual; no figuran en el Tomo I. “Poco soluble” depende de la concentración: para decidir un caso dudoso se compara Q con K<sub>ps</sub>.</p>
+    <p class="note">Amplía las reglas del cuadro A.23 para los iones de esta práctica. “Poco soluble” depende de la concentración: para decidir un caso dudoso se compara Q con K<sub>ps</sub>.</p>
   </div>
 </section>
 
@@ -939,8 +938,8 @@ table.doble .ens{display:none}
 
 </div>
 <footer class="pie-practica">
-  Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 34, pp. 145–149, y anexos A.3 y A.7. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 34, pp. 145–149, y anexos A.3, A.7 y A.8. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -948,7 +947,7 @@ table.doble .ens{display:none}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -1038,7 +1037,7 @@ table.doble .ens{display:none}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1432,8 +1431,8 @@ table.doble .ens{display:none}
 /* =========================================================
    QGI-023 · Reacciones de doble sustitución: reglas de Berthollet
    (Tomo I, capítulo 34) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1482,7 +1481,7 @@ table.doble .ens{display:none}
     hcl: { c: 'H', a: 'Cl', M: 1, n: 'ácido clorhídrico diluido', dil: 1 }, h2so4: { c: 'H', a: 'SO4', M: 1, n: 'ácido sulfúrico diluido', dil: 1 }
   };
   Object.values(R).forEach(r => { r.f = form(r.c, r.a); const L = mcm(Z[r.c], Z[r.a]); r.nc = L / Z[r.c]; r.na = L / Z[r.a]; r.e = L; });
-  // Kps: man = cuadro A.17 (o 37.7) del manual; los demás, de tabla (OpenStax, Chemistry, apéndice J)
+  // Kps: man = cuadro A.17 (o 37.7) de la práctica; los demás, de tabla (OpenStax, Chemistry, apéndice J)
   const PPT = {
     'Ag|Cl': { k: 1.8e-10, man: 1, col: '#FBFBFA', nom: 'blanco', ex: 'grumoso, que se oscurece con la luz' },
     'Ag|I': { k: 8.3e-17, man: 1, col: '#F1EBA2', nom: 'amarillo claro' },
@@ -1641,12 +1640,12 @@ table.doble .ens{display:none}
     };
     const p = [
       ['1. Formación de un precipitado', '(sólido insoluble)', esc1('Nitrato de plata más cloruro de sodio dan un precipitado blanco de cloruro de plata', 'AgNO₃', 'NaCl', rot(252, 34, 112, ['AgCl(s)', '(precipitado)']) + fl(256, 72, 240, 234), '', { ph: 26, pcol: '#FFFFFF' }), 'Ag^+(ac) + Cl^-(ac) -> AgCl(s)', 'Se forma un sólido insoluble (precipitado).'],
-      ['2. Desprendimiento de un gas', '', esc1('Carbonato de sodio más ácido clorhídrico desprenden dióxido de carbono; un papel indicador humedecido está sobre la boca del tubo', 'Na₂CO₃', 'HCl', rot(246, 2, 140, ['Papel indicador', 'humedecido', '(cambia de color)']) + fl(240, 55, 238, 82) + rot(287, 108, 62, ['CO₂(g)', '(burbujas)']) + fl(270, 146, 240, 190), '<path d="M212 82 l50 -8 l6 10 l-50 9 z" fill="#E98AB8" stroke="#A8447A" stroke-width="1.4"/>', { gas: .7 }), 'CO3^2-(ac) + 2 H^+(ac) -> CO2(g) + H2O(l)', 'Se forma un gas (desprendimiento).'],
+      ['2. Desprendimiento de un gas', '', esc1('Carbonato de sodio más ácido clorhídrico desprenden dióxido de carbono; un papel indicador humedecido está sobre la boca del tubo', 'Na₂CO₃', 'HCl', rot(246, 2, 140, ['Papel indicador', 'humedecido', '(cambia apenas)']) + fl(240, 55, 238, 82) + rot(287, 108, 62, ['CO₂(g)', '(burbujas)']) + fl(270, 146, 240, 190), '<path d="M212 82 l50 -8 l6 10 l-50 9 z" fill="#EBC04A" stroke="#8C6A10" stroke-width="1.4"/>', { gas: .7 }), 'CO3^2-(ac) + 2 H^+(ac) -> CO2(g) + H2O(l)', 'Se forma un gas (desprendimiento).'],
       ['3. Formación de un electrolito débil o agua', '(neutralización)', esc1('Ácido clorhídrico más hidróxido de sodio dan agua', 'HCl', 'NaOH', rot(262, 40, 74, ['H₂O(l)', '(agua)']) + fl(258, 78, 238, 190), '', {}), 'H^+(ac) + OH^-(ac) -> H2O(l)', 'Se forma un electrolito débil (agua).']
     ].map(([t, s, d, e, c]) => `<div class="f-p"><h4>${t}<small>${s || '&nbsp;'}</small></h4>${d}<div class="f-ec">${q(e)}</div><div class="f-c">${c}</div></div>`).join('');
-    const mano = '<path d="M8 74 q-4 -22 8 -32 l22 -24 q5 -2 4 4 l-10 16 l16 -18 q5 -1 4 4 l-14 19 l14 -13 q5 0 3 5 l-14 17 l9 -7 q4 1 2 5 l-14 18 l-8 8 z" fill="#F3C9A5" stroke="#7A5222" stroke-width="1.8"/><path d="M58 46 q-6 -8 0 -14 t0 -14 M66 50 q-6 -8 0 -14 t0 -14" fill="none" stroke="#8FB4CC" stroke-width="2"/><path d="M84 8 q-4 18 -10 26 q-1 5 6 5 q-3 5 0 8 q-2 8 8 9 v14" fill="#F3C9A5" stroke="#7A5222" stroke-width="1.8"/>';
+    const papel = '<path d="M30 22 V60 q0 14 14 14 t14 -14 V22" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M31.500 46 H56.500 V60 q0 12.500 -12.500 12.500 T31.500 60 Z" fill="#C9E6F3"/><rect x="22" y="8" width="46" height="9" rx="1" fill="#FBF6DA" stroke="#8C8460" stroke-width="1.4"/><rect x="22" y="8" width="26" height="9" rx="1" fill="#EBC04A"/><path d="M68 11 L88 4 M68 15 L88 12" stroke="#8E999F" stroke-width="3" stroke-linecap="round"/><path d="M40 40 q-4 -6 0 -10 M48 40 q-4 -6 0 -10" fill="none" stroke="#8FB4CC" stroke-width="2"/>';
     $('#fig341').innerHTML = p + `<div class="f-av">${alerta}<span>Los ácidos concentrados los maneja el docente.</span><svg class="d" viewBox="18 22 64 114" aria-hidden="true">${frasco('Ácido', '#D7ECF6', '#C2452D')}</svg></div>
-      <div class="f-av">${alerta}<span>Los gases se huelen con la mano abanicando, nunca directamente.</span><svg class="d" viewBox="0 0 92 80" aria-hidden="true">${mano}</svg></div>
+      <div class="f-av">${alerta}<span>Los gases no se huelen: se reconocen con papel indicador húmedo.</span><svg class="d" viewBox="0 0 92 80" aria-hidden="true">${papel}</svg></div>
       <div class="f-av">${alerta}<span>Trabajar bajo campana en los ensayos con gases.</span><svg class="d" viewBox="8 2 104 80" aria-hidden="true">${campana}</svg></div>`;
   })();
 
@@ -1710,7 +1709,7 @@ table.doble .ens{display:none}
       3: ['si|Se libera {H2S}, muy tóxico. No se hace en esta práctica.', 'si|Efervescencia de {CO2}.', 'si|Se libera {SO2}, tóxico e irritante.', 'no|Es el mismo ácido.', 'pel|No se desplaza {HNO3}; se forma una mezcla oxidante de cloruro y nitrato en medio ácido, que puede dar {Cl2} y NOCl.', 'si|Se forma ácido acético, aunque el HCl sea más volátil: el acético es un electrolito débil (regla 3).', 'no|El HCl no desplaza al {H2SO4}: si se calienta, el que se va es el HCl.', 'no|No se desprende nada: el {PO4^3-} toma {H^+} y queda en solución.'],
       4: ['pel|El {HNO3} concentrado oxida al sulfuro: además de {H2S} aparecen azufre y óxidos de nitrógeno.', 'si|Efervescencia de {CO2}.', 'pel|Oxida al sulfito a sulfato y desprende óxidos de nitrógeno.', 'pel|La escala lo sugiere, pero la mezcla equivale a agua regia: puede dar {Cl2} y NOCl, muy tóxicos. No se hace.', 'no|Es el mismo ácido.', 'pel|Se forma ácido acético (regla 3), pero un oxidante fuerte concentrado con materia orgánica conviene evitarlo.', 'no|No se desplaza al {H2SO4}, que es menos volátil.', 'no|No se desprende nada: el fosfato toma {H^+} y queda en solución.'],
       5: ['si|Se libera {H2S}, muy tóxico: el acético es más fuerte que el {H2S}.', 'si|Efervescencia de {CO2}: es la reacción del vinagre con el bicarbonato.', 'no|Casi no se desprende {SO2}: el acético es más débil que el {H2SO3} y la reacción llega solo a {HSO3^-}.', 'no|No pasa nada, aunque el acético sea menos volátil: es un ácido débil y casi no aporta {H^+} para formar HCl.', 'no|No pasa nada: el acético es demasiado débil para formar {HNO3}.', 'no|Es el mismo ácido.', 'no|No pasa nada.', 'no|No se desprende nada.'],
-      6: ['pel|Libera {H2S}, muy tóxico, y el ácido concentrado oxida una parte a azufre y {SO2}.', 'si|Efervescencia de {CO2}, con mucho calor.', 'si|Se libera {SO2}, tóxico e irritante.', 'si|Se desprende HCl: es el ejemplo del manual.', 'si|Calentando, se desprende {HNO3}. En la lista de 34.3 no hay ningún nitrato sólido para probarlo.', 'si|Se desprende ácido acético, con olor a vinagre.', 'no|Es el mismo ácido.', 'no|El {H3PO4} se forma, pero no se desprende: es el menos volátil.'],
+      6: ['pel|Libera {H2S}, muy tóxico, y el ácido concentrado oxida una parte a azufre y {SO2}.', 'si|Efervescencia de {CO2}, con mucho calor.', 'si|Se libera {SO2}, tóxico e irritante.', 'si|Se desprende HCl: es el ejemplo de la práctica.', 'si|Calentando, se desprende {HNO3}. En la lista de 34.3 no hay ningún nitrato sólido para probarlo.', 'si|Se desprende ácido acético, con olor a vinagre.', 'no|Es el mismo ácido.', 'no|El {H3PO4} se forma, pero no se desprende: es el menos volátil.'],
       7: ['si|Se libera {H2S}, muy tóxico. No se hace en esta práctica.', 'si|Efervescencia de {CO2}.', 'si|Se libera {SO2}, tóxico e irritante.', 'si|Se desprende HCl, pero hay que calentar.', 'si|Calentando, se desprende {HNO3}.', 'si|Se desprende ácido acético.', 'no|No se desprende {H2SO4}: a la temperatura de un tubo de ensayo no es volátil, y el {H3PO4} es más débil.', 'no|Es el mismo ácido.']
     };
     const x = $('#esc-x'), y = $('#esc-y');
@@ -1727,7 +1726,7 @@ table.doble .ens{display:none}
   /* =======================================================
      Simulador 1 · Mesada de tubos
      ======================================================= */
-  const PARTES = { A: ['A · Ácido más volátil', 5], B: ['B · Ácido y sal', 3], C: ['C · Base y sal', 5], D: ['D · Dos sales', 5], N: ['Neutralización', 1] };
+  const PARTES = { A: ['A · Ácido más volátil', 5], B: ['B · Ácido y sal', 3], C: ['C · Base y sal', 5], D: ['D · Dos sales', 5], N: ['E · Electrolito débil', 1] };
   const REG = { gas: '1 · se forma un gas o una sustancia volátil', ppt: '2 · se forma un precipitado', deb: '3 · se forma un electrolito débil', no: 'No ocurre en forma apreciable' };
   const MES = (function () {
     const c = $('#sim-tubos');
@@ -1748,7 +1747,7 @@ table.doble .ens{display:none}
         <div class="botones"><button class="btn ghost sm" type="button" id="mt-veq">Ver las ecuaciones</button><button class="btn sm" type="button" id="mt-anotar">Anotar en el cuadro 34.1</button></div>
       </div></div>
       <div data-informe="Registro de la mesada virtual (simulación)" data-orden="7" style="margin-top:14px"><div class="bitacora" tabindex="0" aria-label="Registro de tubos"><table><thead><tr><th>Parte</th><th>Mezcla</th><th>Observación</th><th>Predicción</th></tr></thead><tbody id="mt-log"></tbody></table></div></div>
-      <p class="modelo"><b>Modelo y límites.</b> Las concentraciones son las de 34.3; los ácidos diluidos se suponen 1 M, porque el manual no da el valor. La cantidad de precipitado sale de igualar el producto iónico al K<sub>ps</sub> a 25 °C (cuadro A.17 y sección 37.7; los de ${q('Ag2SO4')}, ${q('PbSO4')}, ${q('Fe(OH)2')}, ${q('Pb(OH)2')} y ${q('Ag2O')}, de la tabla de OpenStax Chemistry), con concentraciones en lugar de actividades. La altura del sólido, los colores, la velocidad de los gases y los tonos del papel son ilustrativos. La redisolución del ${q('Pb(OH)2')} es solo un orden de magnitud. La parte A y las mezclas redox se describen a partir de su química conocida, sin calcular cantidades. “Neutralización” no es una parte del procedimiento: reproduce el tubo 3 de la figura 34.1.</p>`;
+      <p class="modelo"><b>Modelo y límites.</b> Las concentraciones son las de 34.3; los ácidos diluidos son 1 M. La cantidad de precipitado sale de igualar el producto iónico al K<sub>ps</sub> a 25 °C (cuadro A.17 y sección 37.7; los de ${q('Ag2SO4')}, ${q('PbSO4')}, ${q('Fe(OH)2')}, ${q('Pb(OH)2')} y ${q('Ag2O')}, de la tabla de OpenStax Chemistry), con concentraciones en lugar de actividades. La altura del sólido, los colores, la velocidad de los gases y los tonos del papel son ilustrativos. La redisolución del ${q('Pb(OH)2')} es solo un orden de magnitud. La parte A y las mezclas redox se describen a partir de su química conocida, sin calcular cantidades. La parte E reproduce el tubo 3 de la figura 34.1.</p>`;
     const sales = ['al', 'fe3', 'fe2', 'nh4', 'ag', 'pb', 'mg', 'ba', 'ki', 'na', 'cr'];
     const op = l => l.map(k => `<option value="${k}">${u(R[k].f)}${R[k].dil ? ' diluido' : ''} ${R[k].dil ? '' : num(R[k].M, 2).replace(/,?0+$/, '') + ' M'}</option>`).join('');
     const CFG = {
@@ -1833,7 +1832,7 @@ table.doble .ens{display:none}
 
     function pinta() {
       const g = gradilla(40, 372, 280, 88), A0 = parte === 'A'; let s = '';
-      const docs = A0 ? 'Bajo campana. Según la figura 34.1, el ácido concentrado lo maneja el docente.' : [A(), B()].some(k => R[k].doc) ? 'Solo el docente, en gotas (34.5)' : ''; $('#mt-doc').textContent = docs;
+      const docs = A0 ? 'Bajo campana. El ácido concentrado lo dosifica el docente (34.5).' : [A(), B()].some(k => R[k].doc) ? 'Solo el docente, en gotas (34.5)' : ''; $('#mt-doc').textContent = docs;
       $('#mt-v1').textContent = `${num(+$('#mt-va').value, 1)} mL`; $('#mt-v2').textContent = A0 ? `${$('#mt-vb').value} ${$('#mt-vb').value === '1' ? 'gota' : 'gotas'}` : `${num(+$('#mt-vb').value + E.extra, 1)} mL`;
       if (A0) s += '<path d="M10 396 V40 L40 10 H320 L350 40 V396" fill="#EEF6FA" stroke="#8E999F" stroke-width="5"/><text x="180" y="30" text-anchor="middle" class="svg-t">campana</text>';
       const rot = (x, t, y) => `<rect x="${x - 52}" y="${y}" width="104" height="26" rx="7" fill="#FFF1C9" stroke="#4A3B10" stroke-width="1.2"/><text x="${x}" y="${y + 18}" text-anchor="middle" class="svg-tb">${t}</text>`;
@@ -1868,14 +1867,14 @@ table.doble .ens{display:none}
     }
     function animar() { cancelAnimationFrame(raf); if (REDUCIR) { E.t = 1; pinta(); return; } const t0 = performance.now(), e = E; e.t = 0; let ult = -1; (function f(n) { e.t = lim((n - t0) / 3200, 0, 1); if (e !== E) return; if (e.t - ult > .03 || e.t === 1) { ult = e.t; pinta(); } if (e.t < 1) raf = requestAnimationFrame(f); })(t0); }
     const textoObs = st => st.ob + (E.papel ? '; el papel ' + PAPEL[E.papel === 'moj' ? st.pmoj : st.papel][1] : '');
-    function pintaLog() { $('#mt-log').innerHTML = log.length ? log.slice().reverse().map(l => `<tr><td>${l.p === 'N' ? '—' : l.p}</td><td>${q(l.m)}</td><td>${esc(l.o)}</td><td class="${l.ok ? '' : 'err'}">${l.ok === null ? 'no realizada' : l.ok ? 'acertada' : 'no se cumplió'}</td></tr>`).join('') : '<tr><td colspan="4">Todavía no hay tubos registrados.</td></tr>'; }
+    function pintaLog() { $('#mt-log').innerHTML = log.length ? log.slice().reverse().map(l => `<tr><td>${l.p === 'N' ? 'E' : l.p}</td><td>${q(l.m)}</td><td>${esc(l.o)}</td><td class="${l.ok ? '' : 'err'}">${l.ok === null ? 'no realizada' : l.ok ? 'acertada' : 'no se cumplió'}</td></tr>`).join('') : '<tr><td colspan="4">Todavía no hay tubos registrados.</td></tr>'; }
     const guardaLog = () => { log = log.slice(-60); LD.poner('mesada', log); pintaLog(); };
     const cierre = st => { const r = st.reglas.filter(k => k !== 'no'); return st.redox ? '' : r.length ? ` <b>Regla${r.length > 1 ? 's' : ''} ` + r.map(k => ({ gas: 1, ppt: 2, deb: 3 }[k])).sort().join(' y ') + '.</b>' : ''; };
     $('#mt-parte').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setParte(b.dataset.p); });
     [$('#mt-a'), $('#mt-b')].forEach(s => s.addEventListener('change', nuevo)); [$('#mt-va'), $('#mt-vb')].forEach(s => s.addEventListener('input', pinta));
     $('#mt-otro').addEventListener('click', nuevo);
     $('#mt-mez').addEventListener('click', () => {
-      const p = $('#mt-pred').value; if (!p) { msg('Primero elegí tu predicción: el manual pide escribir la ecuación <i>antes</i> de realizar la reacción.', true); return; }
+      const p = $('#mt-pred').value; if (!p) { msg('Primero elegí tu predicción: la práctica pide escribir la ecuación <i>antes</i> de realizar la reacción.', true); return; }
       const st = estado();
       if (st.peligro) { msg('<b>Esta mezcla no se hace.</b> ' + Qt(st.peligro), true); log.push({ p: parte, m: nombre(x => x), o: 'mezcla peligrosa: no se realiza', ok: null }); guardaLog(); return; }
       E.mez = true; const ok = st.reglas.includes(p); E.log = { p: parte, a: A(), b: B(), m: nombre(x => x), o: st.ob, ok }; log.push(E.log); guardaLog();
@@ -1891,7 +1890,7 @@ table.doble .ens{display:none}
     }
     $('#mt-acc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; accion(k); const n = $(`#mt-acc [data-k="${k}"]`); if (n) n.focus(); });
     $('#mt-veq').addEventListener('click', () => { const st = estado(), d = $('#mt-eq'); d.hidden = !d.hidden; d.innerHTML = st.ecs ? st.ecs.map(([t, x]) => `<div><b>${t}</b>${x}</div>`).join('') : `<div>${st.nota || 'No hay reacción que escribir: todos los iones quedan en solución.'}</div>`; });
-    $('#mt-anotar').addEventListener('click', e => { const st = estado(); const n = st.reglas.filter(k => k !== 'no').map(k => ({ gas: '1 (gas)', ppt: '2 (precipitado)', deb: '3 (electr. débil)' }[k])).sort().join(' y '); C341.anotar(parte === 'N' ? 'Fig. 34.1' : parte, nombre(u), textoObs(st), n || (st.redox ? 'ninguna: es redox' : 'no ocurre')); avisar(e.target, 'Anotado en el cuadro 34.1'); });
+    $('#mt-anotar').addEventListener('click', e => { const st = estado(); const n = st.reglas.filter(k => k !== 'no').map(k => ({ gas: '1 (gas)', ppt: '2 (precipitado)', deb: '3 (electr. débil)' }[k])).sort().join(' y '); C341.anotar(parte === 'N' ? 'E' : parte, nombre(u), textoObs(st), n || (st.redox ? 'ninguna: es redox' : 'no ocurre')); avisar(e.target, 'Anotado en el cuadro 34.1'); });
     pintaLog(); setParte('A');
     $$('[data-parte]').forEach(a => a.addEventListener('click', () => setParte(a.dataset.parte)));
     return { get log() { return log; } };
@@ -1937,9 +1936,9 @@ table.doble .ens{display:none}
      Cuadro 34.1
      ======================================================= */
   const C341 = (function () {
-    const cu = $('#c341'); let F = LD.obtener('c341', ['A', 'B', 'C', 'D'].map(p => ({ p, r: '', o: '', g: '' })));
-    const OP = ['A', 'B', 'C', 'D', 'Fig. 34.1'];
-    function cta() { const n = p => F.filter(f => f.p === p && (f.r || f.o)).length; $('#c341-cta').textContent = 'Tubos registrados y pedidos por el manual: ' + [['A', 5], ['B', 3], ['C', 5], ['D', 5]].map(([p, m]) => `parte ${p}, ${n(p)} de ${m}`).join('; ') + '.'; }
+    const cu = $('#c341'); let F = LD.obtener('c341', ['A', 'B', 'C', 'D', 'E'].map(p => ({ p, r: '', o: '', g: '' }))); F.forEach(f => { if (f.p === 'Fig. 34.1') f.p = 'E'; });
+    const OP = ['A', 'B', 'C', 'D', 'E'];
+    function cta() { const n = p => F.filter(f => f.p === p && (f.r || f.o)).length; $('#c341-cta').textContent = 'Tubos registrados y pedidos en 34.4: ' + [['A', 5], ['B', 3], ['C', 5], ['D', 5], ['E', 1]].map(([p, m]) => `parte ${p}, ${n(p)} de ${m}`).join('; ') + '.'; }
     const guarda = () => { LD.poner('c341', F); cta(); };
     function pinta() {
       F.sort((a, b) => OP.indexOf(a.p) - OP.indexOf(b.p));
@@ -1985,7 +1984,7 @@ table.doble .ens{display:none}
       $('#q-cuenta').innerHTML = `<p>${q(X.f)} (${num(va, 1)} mL) + ${q(Y.f)} (${num(vb, 1)} mL)${dx ? `, ambas diluidas 1 en ${num(1 / dil, 0)}` : ''}: después de mezclar, [${q(ion(X.c))}] = ${cs(c0)} M y [${q(ion(Y.a))}] = ${cs(a0)} M.</p>
         <p>Q = [${q(ion(X.c))}]${e(p)} [${q(ion(Y.a))}]${e(s)} = (${cs(c0)})${e(p)} × (${cs(a0)})${e(s)} = <b>${sci(Q)}</b> ${Q > k ? (Q > 100 * k ? '≫' : '>') : '<'} K<sub>ps</sub>(${q(r.f)}) = <b>${sci(k)}</b></p>
         <p>${Q > k ? `Precipita. En el equilibrio queda como sólido el ${fr > .9995 ? 'más del 99,9' : num(100 * fr, 1)} % del ${q(ion(X.c))}${a0 / s < c0 / p * .999 ? `; lo limita el ${q(ion(Y.a))}` : ''}.`.replace('el más', 'más') : 'No precipita: los iones quedan en solución.'}</p>`;
-      $('#q-fuente').innerHTML = (r.d.man ? 'K<sub>ps</sub> del cuadro A.17 del manual.' : `K<sub>ps</sub> de la tabla de OpenStax Chemistry (apéndice J): el manual no trae el del ${q(r.f)}.`) + ' La cuenta usa concentraciones, no actividades, y no considera la formación de complejos.';
+      $('#q-fuente').innerHTML = (r.d.man ? 'K<sub>ps</sub> del cuadro A.17.' : `K<sub>ps</sub> de la tabla de OpenStax Chemistry (apéndice J).`) + ' La cuenta usa concentraciones, no actividades, y no considera la formación de complejos.';
     }
     ['q-par', 'q-va', 'q-vb', 'q-dil'].forEach(i => $('#' + i).addEventListener('input', pinta)); pinta();
   })();

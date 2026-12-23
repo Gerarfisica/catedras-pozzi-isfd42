@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -485,7 +495,7 @@ td.falta{color:var(--heat);font-weight:600}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -522,7 +532,7 @@ td.falta{color:var(--heat);font-weight:600}
     <li>Al agregar ácido sulfúrico, primero precipita hidróxido de aluminio, que luego se redisuelve en el exceso de ácido:<span class="ec">K[Al(OH)<sub>4</sub>](aq) + 2 H<sub>2</sub>SO<sub>4</sub>(aq) → KAl(SO<sub>4</sub>)<sub>2</sub>(aq) + 4 H<sub>2</sub>O(l)</span></li>
     <li>Al enfriar, el alumbre, mucho menos soluble en frío que en caliente (QGI-008), cristaliza con 12 moléculas de agua de hidratación (QGI-017).</li>
   </ol>
-  <p>La estequiometría permite calcular la masa teórica y el rendimiento, y la identificación de los iones del producto permite verificar su composición.</p>
+  <p>La estequiometría permite calcular la masa teórica y el rendimiento, y la identificación de los iones del producto permite comprobar qué iones contiene.</p>
   <div class="nota extra"><p><b>El paso 2, en dos ecuaciones.</b> El precipitado que aparece y desaparece se entiende si se separa la reacción:</p>
     <p class="ec2">[Al(OH)<sub>4</sub>]<sup>−</sup> + H<sup>+</sup> → Al(OH)<sub>3</sub>(s) + H<sub>2</sub>O &nbsp; (precipita)<br>Al(OH)<sub>3</sub>(s) + 3 H<sup>+</sup> → Al<sup>3+</sup> + 3 H<sub>2</sub>O &nbsp; (se redisuelve)</p>
     <p>Se puede recorrer mililitro a mililitro en el <a href="#sim-acido">segundo simulador</a>.</p></div>
@@ -540,13 +550,12 @@ td.falta{color:var(--heat);font-weight:600}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="33.3, 33.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 33</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Vaso de precipitados de 250 mL, placa calefactora, varilla, embudo y papel de filtro (o embudo Büchner con vacío), baño de hielo, probetas, balanza, tijera, lija, vidrio de reloj, alambre de nicromo y vidrio de cobalto (opcional).</p>
-  <p><b>Reactivos.</b> Aluminio de una lata (lijado para quitar la pintura y el barniz) o papel de aluminio; hidróxido de potasio 1,5 M; ácido sulfúrico 9 M (lo prepara el docente); mezcla de etanol y agua 1:1 helada; para la identificación: NaOH 1 M, cloruro de bario 0,1 M.</p>
+  <p><b>Materiales.</b> Vaso de precipitados de 250 mL, placa calefactora, varilla, embudo y papel de filtro (o embudo Büchner con vacío), baño de hielo, probetas, balanza, tijera, lija, vidrio de reloj, alambre de nicromo, vidrio de cobalto (opcional), mechero, papel indicador, guantes y anteojos.</p>
+  <p><b>Reactivos.</b> Aluminio de una lata (lijado de los dos lados para quitar la pintura y el barniz) o papel de aluminio; hidróxido de potasio 1,5 M; ácido sulfúrico 9 M (lo prepara el docente); mezcla de etanol y agua 1:1 helada; para la identificación: NaOH 1 M, cloruro de bario 0,1 M, HCl 2 M para limpiar el alambre; bicarbonato de sodio para neutralizar.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>La lata se lija de los dos lados y corta.</b> La pintura está afuera y el barniz, adentro: si se lija solo el exterior, el interior reacciona mal. Además, los bordes de la lata recién cortada son filosos, y la sección de seguridad no lo menciona. Sugerencia: “lijar ambas caras” y “usar guantes resistentes al cortar”.</p></div>
-  <div class="nota extra obs"><p><b>Falta con qué limpiar el alambre.</b> Para el ensayo a la llama, QGI-016 (27.4) limpia el asa con HCl 2 M hasta que no dé color. Acá no figura ese ácido ni la fuente de llama. Sin esa limpieza, el amarillo del sodio tapa el violeta del potasio.</p></div>
+  <div class="nota extra"><p>El alambre se moja en HCl 2 M y se lleva a la llama hasta que no dé color. El HCl diluido irrita la piel y los ojos: su hoja de seguridad está en QGI-016.</p></div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 33.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 33.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Metales en limaduras, cinta, granallas o láminas (Zn, Cu, Fe, Mg) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 para el magnesio y el cinc en polvo fino</dd><dt>Indicaciones de peligro</dt><dd>H228 (Mg); el resto no suele clasificarse en estas presentaciones (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Hidróxido de potasio (KOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H302, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
@@ -556,7 +565,7 @@ td.falta{color:var(--heat);font-weight:600}
     <article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Cloruro de bario dihidratado (BaCl<sub>2</sub> · 2 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS06"></span>GHS06 (tóxico)</dd><dt>Indicaciones de peligro</dt><dd>H301, H332 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra"><p>La ficha de los metales es genérica y no nombra al aluminio. En láminas o recortes no suele clasificarse; el peligro de esta práctica está en el hidrógeno que desprende con el KOH.</p></div>
+  <div class="nota extra"><p>El aluminio en láminas o recortes no suele clasificarse como peligroso; el peligro de esta práctica está en el hidrógeno que desprende con el KOH.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="33.4">
@@ -566,24 +575,21 @@ td.falta{color:var(--heat);font-weight:600}
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Cortar el aluminio en trozos pequeños y pesar exactamente unos 0,50 g.<br><a class="ir no-print" href="#sim-sintesis">Ensayar la síntesis en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Bajo campana y sin llamas en el laboratorio, colocar el aluminio en el vaso y agregar 25 mL de KOH 1,5 M, de a poco. Calentar suavemente hasta que deje de desprenderse gas (unos 20 minutos).</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Filtrar en caliente para eliminar los restos sólidos (pintura, impurezas). La solución debe quedar transparente.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Bajo campana y sin llamas en el laboratorio, colocar el aluminio en el vaso y agregar 25 mL de KOH 1,5 M, de a poco. Esperar a que baje la efervescencia y recién entonces calentar suavemente hasta que deje de desprenderse gas (unos 20 minutos).</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Filtrar en caliente para eliminar los restos sólidos (pintura, impurezas). La solución debe quedar transparente. Enjuagar el filtro con 2 o 3 mL de agua caliente.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Agregar lentamente, agitando, 10 mL de H<sub>2</sub>SO<sub>4</sub> 9 M. Primero aparece un precipitado blanco que luego se disuelve; si queda turbio, calentar suavemente.<br><a class="ir no-print" href="#sim-acido">Ver qué pasa con cada mililitro de ácido →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Enfriar en baño de hielo durante 20 minutos, raspando las paredes con la varilla para iniciar la cristalización.</div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Filtrar los cristales, lavarlos con 10 mL de etanol-agua helado, secarlos al aire sobre papel y pesarlos.</div></li>
-    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div><b>Identificación.</b> Disolver unos cristales en agua y ensayar: con NaOH gota a gota (precipitado blanco que se disuelve en exceso: Al<sup>3+</sup>); con BaCl<sub>2</sub> (precipitado blanco: SO<sub>4</sub><sup>2−</sup>); a la llama, a través de un vidrio de cobalto (color violeta: K<sup>+</sup>).<br><a class="ir no-print" href="#sim-iones">Practicar la identificación →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Enfriar en baño de hielo (0 a 5 °C) durante 20 minutos, raspando las paredes con la varilla para iniciar la cristalización.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Filtrar los cristales, lavarlos con 10 mL de etanol-agua helado, secarlos al aire sobre papel, sin estufa, y pesarlos hasta masa constante (diferencia de hasta 0,02 g).</div></li>
+    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div><b>Identificación.</b> Disolver unos cristales en agua y ensayar: con NaOH gota a gota (precipitado blanco que se disuelve en exceso: Al<sup>3+</sup>); con BaCl<sub>2</sub> (precipitado blanco: SO<sub>4</sub><sup>2−</sup>); a la llama, a través de un vidrio de cobalto (color violeta: K<sup>+</sup>). Encender el mechero solo cuando todos los grupos hayan terminado el paso 2 y el etanol esté guardado, o hacer este ensayo la clase siguiente.<br><a class="ir no-print" href="#sim-iones">Practicar la identificación →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>La llama del paso 7 choca con la regla del paso 2.</b> El paso 2 y 33.5 exigen que no haya llamas en todo el laboratorio, pero el paso 7 pide un ensayo a la llama. Si un grupo se adelanta mientras otro todavía disuelve aluminio, hay una llama cerca de hidrógeno (y del etanol del lavado, H225). Sugerencia: “encender el mechero solo cuando todos los grupos hayan terminado el paso 2 y se haya guardado el etanol”, o hacer la identificación en la clase siguiente, con los cristales secos.</p></div>
-  <div class="nota extra obs"><p><b>El paso 2 se calienta solo.</b> La disolución del aluminio libera unos 415 kJ por mol (calculado con entalpías de formación de tablas). Con 0,50 g son cerca de 7,7 kJ, que si no se disiparan calentarían los 25 mL unos 70 °C. Por eso la base va de a poco, y conviene esperar a que baje la efervescencia <i>antes</i> de encender la placa. El texto solo advierte del calor en la neutralización.</p></div>
-  <div class="nota extra obs"><p><b>En el papel de filtro del paso 3 queda aluminio disuelto.</b> El papel y los sólidos retienen 1 o 2 mL de los 25 mL, o sea entre 4 % y 8 % del producto. Se recupera con un enjuague de 2 o 3 mL de agua caliente. No conviene usar más: el agua agregada disuelve alumbre en el paso 5.</p></div>
-  <div class="nota extra obs"><p><b>¿Hasta cuándo secar?</b> El paso 6 no da un criterio. Conviene pesar, esperar y volver a pesar hasta que dos pesadas seguidas coincidan (masa constante; QGI-017 acepta una diferencia de 0,02 g). Tampoco avisa que no se use estufa: el alumbre funde cerca de los 92 °C en su propia agua de cristalización.</p></div>
-  <div class="nota extra obs"><p><b>Sobre la figura 33.1.</b> Se ven los pasos 1 a 6; faltan la pesada del aluminio y la identificación. Indica el baño “0–5 °C”, un dato útil que el paso 5 no trae. Los octaedros grandes del panel 5 no son lo habitual en 20 minutos en hielo y raspando: así se obtienen muchos cristales chicos.</p></div>
+  <div class="nota extra"><p><b>El paso 2 se calienta solo.</b> La disolución del aluminio libera unos 415 kJ por mol (calculado con entalpías de formación de tablas). Con 0,50 g son cerca de 7,7 kJ, que si no se disiparan calentarían los 25 mL unos 70 °C. Por eso la base va de a poco.</p></div>
+  <div class="nota extra"><p><b>Sobre la figura 33.1.</b> Muestra los pasos 1 a 6; la pesada del aluminio y la identificación no están dibujadas. Los octaedros grandes del panel 5 son un esquema: en 20 minutos, con hielo y raspando, se obtienen muchos cristales chicos.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="33.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 33</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>La reacción del aluminio con KOH desprende hidrógeno, inflamable: trabajar bajo campana, sin llamas en todo el laboratorio, y agregar la base de a poco. El KOH y el H<sub>2</sub>SO<sub>4</sub> 9 M son corrosivos: usar guantes, anteojos y delantal; el ácido lo prepara el docente (siempre el ácido sobre el agua) y la neutralización libera calor. El cloruro de bario es tóxico. Residuos: las aguas madres se neutralizan y se descartan con abundante agua; los restos con bario se tratan con sulfato (anexo A.3).</p>
-  <div class="nota extra obs"><p><b>Las aguas madres son muy ácidas.</b> Se agregan 90 mmol de H<sub>2</sub>SO<sub>4</sub> y se consumen 46,5 (ver 33.7): sobran unos 43 mmol. Neutralizarlos lleva cerca de 7,3 g de bicarbonato de sodio y desprende unos 2 L de CO<sub>2</sub>. Hay que diluir primero, agregarlo de a poco en un recipiente grande y controlar con papel indicador hasta pH 6 a 9 (A.3.3). Va a reaparecer el precipitado blanco de Al(OH)<sub>3</sub>.</p></div>
+  <p>La reacción del aluminio con KOH desprende hidrógeno, inflamable: trabajar bajo campana, sin llamas en todo el laboratorio (el mechero del paso 7 se enciende recién cuando nadie desprende hidrógeno), y agregar la base de a poco. El KOH y el H<sub>2</sub>SO<sub>4</sub> 9 M son corrosivos: usar guantes, anteojos y delantal; el ácido lo prepara el docente (siempre el ácido sobre el agua) y la neutralización libera calor. Los bordes de la lata cortada son filosos: usar guantes resistentes al cortar. El cloruro de bario es tóxico. Residuos: las aguas madres se diluyen, se neutralizan en un recipiente grande con bicarbonato de sodio de a poco (unos 7,5 g), hasta pH 6 a 9, y se descartan con abundante agua; los restos con bario se tratan con sulfato (anexo A.3).</p>
+  <div class="nota extra"><p><b>De dónde sale.</b> Se agregan 90 mmol de H<sub>2</sub>SO<sub>4</sub> y se consumen 46,5 (ver 33.7). Al neutralizar va a reaparecer el precipitado blanco de Al(OH)<sub>3</sub>.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Adónde va cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada uno.</p></div>
@@ -624,11 +630,11 @@ td.falta{color:var(--heat);font-weight:600}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="33.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 33</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p><b>Ejemplo.</b> 0,50 g de aluminio son 0,50/26,98 = 18,5 mmol. Como cada mol de aluminio da un mol de alumbre (<i>M</i> = 474,4 g mol<sup>−1</sup>), la masa teórica es 18,5 × 0,4744 = 8,79 g. Si se obtienen 6,60 g, el rendimiento es 75 %.</p>
+  <p><b>Ejemplo.</b> 0,50 g de aluminio son 0,50/26,98 = 18,5 mmol. Como cada mol de aluminio da un mol de alumbre (<i>M</i> = 474,4 g mol<sup>−1</sup>), la masa teórica es 18,5 × 0,4744 = 8,79 g. Si se obtienen 6,60 g, el rendimiento es 75 %. El máximo posible está cerca del 80 %: el resto queda disuelto en las aguas madres. Más de 85 % indica cristales húmedos.</p>
   <p><b>Reactivo limitante.</b> El KOH aporta 25 × 1,5 = 37,5 mmol, el doble de lo necesario; el ácido, 10 × 9 = 90 mmol, suficiente para neutralizar el exceso de base (9,5 mmol de H<sub>2</sub>SO<sub>4</sub>) y formar el alumbre (37 mmol). El aluminio es el reactivo limitante. El hidrógeno desprendido es 1,5 × 18,5 = 27,8 mmol, unos 0,68 L a 25 °C.</p>
   <p><b>Fuentes de error:</b> aluminio con pintura o con aleantes (la masa de aluminio puro es menor), reacción incompleta, pérdidas en la filtración, alumbre que queda disuelto en las aguas madres, y cristales húmedos (rendimiento aparente mayor).</p>
-  <div class="nota extra obs"><p><b>El 100 % no es alcanzable: el techo está cerca del 80 %.</b> A 0 °C se disuelven unos 5,7 g de alumbre cada 100 g de agua. En los casi 28 g de agua libre que quedan en el paso 5 permanecen disueltos alrededor de 1,6 g, el 18 % de la masa teórica; a 5 °C, más del 20 %. El 75 % del ejemplo es entonces un muy buen resultado, y un rendimiento mayor que 85 % hace sospechar cristales húmedos. Convendría decirlo para que el estudiante no lo tome como un error propio. Es una estimación con la solubilidad en agua pura: se explora en el <a href="#sim-madres">tercer simulador</a>.</p></div>
-  <div class="nota extra obs"><p><b>El ácido alcanza con la mitad.</b> Hacen falta 9,5 + 37 = 46,5 mmol, es decir 5,2 mL de los 10 mL. El exceso ayuda a redisolver el hidróxido más rápido, pero moja los cristales y obliga a neutralizar más residuo. Con 6 o 7 mL y un calentamiento suave debería bastar; conviene probarlo antes de cambiar el texto.</p></div>
+  <div class="nota extra"><p><b>De dónde sale el 80 %.</b> A 0 °C se disuelven unos 5,7 g de alumbre cada 100 g de agua. En los casi 28 g de agua libre que quedan en el paso 5 permanecen disueltos alrededor de 1,6 g, el 18 % de la masa teórica; a 5 °C, más del 20 %. Es una estimación con la solubilidad en agua pura: se explora en el <a href="#sim-madres">tercer simulador</a>.</p></div>
+  <div class="nota extra"><p><b>El ácido está en exceso.</b> Hacen falta 9,5 + 37 = 46,5 mmol, es decir 5,2 mL de los 10 mL. El exceso redisuelve el hidróxido más rápido, pero moja los cristales y obliga a neutralizar más residuo: por eso conviene escurrir y enjuagar bien.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Rendimiento con su incertidumbre</h3>
     <div class="calc-z">
@@ -654,9 +660,9 @@ td.falta{color:var(--heat);font-weight:600}
       <div><h3 style="margin-top:4px">La forma esperada</h3><div class="escena" id="octaedro"></div><p class="note" style="margin-top:8px">El alumbre forma octaedros (39.1): ocho caras triangulares. Arrastrá el dibujo o usá las flechas del teclado para girarlo.</p></div>
     </div>
   </div>
-  <div class="nota extra obs"><p><b>Para fotografiar octaedros hacen falta cristales más grandes.</b> Con hielo y raspado salen muchos y chicos: a simple vista parecen un polvo brillante. Conviene mirarlos con lupa o separar 2 o 3 mL de la solución del paso 4 y dejarlos enfriar despacio, sin mover, hasta el día siguiente (QGI-028).</p></div>
+  <div class="nota extra"><p><b>Para fotografiar octaedros hacen falta cristales más grandes.</b> Con hielo y raspado salen muchos y chicos: a simple vista parecen un polvo brillante. Conviene mirarlos con lupa, o redisolver unos pocos ya pesados y dejarlos cristalizar despacio, sin mover, hasta el día siguiente (QGI-028).</p></div>
   <div class="pregunta" data-informe="Resultados y forma de los cristales (33.8)" data-orden="4"><label for="disc-forma" style="font-weight:600">Informá el rendimiento, el resultado de cada ensayo y la forma de los cristales.</label><textarea id="disc-forma" data-guardar></textarea></div>
-  <div class="nota extra obs"><p><b>Los tres ensayos no “verifican la composición”.</b> Muestran que K<sup>+</sup>, Al<sup>3+</sup> y SO<sub>4</sub><sup>2−</sup> están presentes, no en qué proporción ni con cuánta agua. Unos cristales mal lavados darían positivo en sulfato solo por el ácido que los moja. Para confirmar que es KAl(SO<sub>4</sub>)<sub>2</sub> · 12 H<sub>2</sub>O se puede medir el punto de fusión (unos 92 °C, con la técnica de QGI-004) o el agua de cristalización (45,6 % en masa, con la técnica de QGI-017).</p></div>
+  <div class="nota extra"><p><b>Para confirmar la fórmula.</b> Unos cristales mal lavados darían positivo en sulfato solo por el ácido que los moja. Que es KAl(SO<sub>4</sub>)<sub>2</sub> · 12 H<sub>2</sub>O se puede comprobar con el punto de fusión (unos 92 °C, con la técnica de QGI-004) o con el agua de cristalización (45,6 % en masa, con la técnica de QGI-017).</p></div>
 </section>
 
 <section class="hoja" id="preguntas" data-titulo="Preguntas de discusión" data-ref="33.9">
@@ -693,7 +699,7 @@ td.falta{color:var(--heat);font-weight:600}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 33, pp. 141–144, y anexos A.3, A.5 y A.7. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -701,7 +707,7 @@ td.falta{color:var(--heat);font-weight:600}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -791,7 +797,7 @@ td.falta{color:var(--heat);font-weight:600}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1363,8 +1369,8 @@ td.falta{color:var(--heat);font-weight:600}
 /* =========================================================
    QGI-022 · Síntesis de alumbre a partir de aluminio reciclado
    (Tomo I, capítulo 33) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1382,10 +1388,10 @@ td.falta{color:var(--heat);font-weight:600}
   /* =======================================================
      Datos
      ======================================================= */
-  // Del manual (33.4, 33.7 y 39.7)
+  // De la práctica (33.4, 33.7 y 39.7)
   const M_AL = 26.98, M_ALUMBRE = 474.4, V_KOH = 25, C_KOH = 1.5, C_AC = 9, R_GAS = 0.082057;
   const masaTeorica = mAl => mAl / M_AL * M_ALUMBRE;
-  // Solubilidad del alumbre hidratado, g por 100 g de agua. 20 y 50 °C: manual (39.7).
+  // Solubilidad del alumbre hidratado, g por 100 g de agua. 20 y 50 °C: sección 39.7.
   // El resto, de tablas (sal anhidra) convertido a dodecahidrato.
   const SOLUB = [[0, 5.65], [20, 14], [50, 37], [60, 57.5], [70, 110], [80, 321]];
   function S(T) {
@@ -1399,7 +1405,7 @@ td.falta{color:var(--heat);font-weight:600}
   const F_AGUA = 12 * 18.015 / M_ALUMBRE;                       // fracción de agua en el alumbre
   /** Alumbre que queda disuelto (g) si hay m gramos en total y W gramos de agua (toda). */
   const disueltoEq = (m, W, T) => Math.min(m, S(T) / 100 * Math.max(0, W - F_AGUA * m));
-  // Supuestos del modelo (no son del manual)
+  // Supuestos del modelo
   const PUREZA = { lata: 0.97, sucia: 0.89, papel: 0.99 };
   const Q_AL = 415, Q_OH = 55.8, Q_ALOH = 172, Q_DIL = 20;      // J por mmol
   const RETIENE = 1.5;                                          // mL retenidos en el papel del paso 3
@@ -1556,7 +1562,7 @@ td.falta{color:var(--heat);font-weight:600}
     <h4>Registro de síntesis</h4>
     <div class="bitacora" id="si-bit" data-informe="Registro de la mesada virtual" data-orden="6"></div>
     <div class="botones" style="margin-top:8px"><button class="btn warn sm" type="button" id="si-borrar">Vaciar el registro</button></div>
-    <p class="modelo"><b>Modelo.</b> Balance de materia paso a paso, con el reloj acelerado (1 s = 20 s). <b>Del manual:</b> cantidades de 33.4, estequiometría y masas molares de 33.7, solubilidad del alumbre a 20 °C y 50 °C (39.7). <b>No son del manual:</b> las demás solubilidades (tablas, pasadas a dodecahidrato: 5,7 g cada 100 g de agua a 0 °C), que se toman como si fuera agua pura, sin el efecto del ácido ni del potasio en exceso; 97 % de aluminio en la lata lijada (aleación de tipo 3004), 89 % sin lijar y 99 % en el papel; calores de reacción de tablas; 1,5 mL retenidos en el filtro. <b>Son ilustrativas</b>, ajustadas para que el paso 2 dure unos 20 minutos, las velocidades de disolución, enfriamiento, cristalización y secado, y el umbral de espuma.</p>`;
+    <p class="modelo"><b>Modelo.</b> Balance de materia paso a paso, con el reloj acelerado (1 s = 20 s). <b>Datos de la práctica:</b> cantidades de 33.4, estequiometría y masas molares de 33.7, solubilidad del alumbre a 20 °C y 50 °C (39.7). <b>Valores del modelo:</b> las demás solubilidades (tablas, pasadas a dodecahidrato: 5,7 g cada 100 g de agua a 0 °C), que se toman como si fuera agua pura, sin el efecto del ácido ni del potasio en exceso; 97 % de aluminio en la lata lijada (aleación de tipo 3004), 89 % sin lijar y 99 % en el papel; calores de reacción de tablas; 1,5 mL retenidos en el filtro. <b>Son ilustrativas</b>, ajustadas para que el paso 2 dure unos 20 minutos, las velocidades de disolución, enfriamiento, cristalización y secado, y el umbral de espuma.</p>`;
 
   let E, B;
   const visible1 = { v: false };
@@ -1687,7 +1693,7 @@ td.falta{color:var(--heat);font-weight:600}
     },
     lavE() { lavar('e'); }, lavA() { lavar('a'); },
     s30() { secar(30); }, s24() { secar(1440); },
-    estufa() { if (E.fundido) return; E.fundido = true; E.masa *= 0.72; E.hum = 0; error('Se secó en estufa a 105 °C: el alumbre se fundió en su agua de cristalización y perdió parte de ella.'); decir('Los cristales se fundieron en su propia agua y quedó una masa blanca. Lo que pese ya no es KAl(SO₄)₂ · 12 H₂O. El manual pide secarlos al aire.', true); },
+    estufa() { if (E.fundido) return; E.fundido = true; E.masa *= 0.72; E.hum = 0; error('Se secó en estufa a 105 °C: el alumbre se fundió en su agua de cristalización y perdió parte de ella.'); decir('Los cristales se fundieron en su propia agua y quedó una masa blanca. Lo que pese ya no es KAl(SO₄)₂ · 12 H₂O. La práctica pide secarlos al aire.', true); },
     pesar() {
       const v = LD.inc.redondearA(E.masa + E.solidoMalo + E.resid + E.hum + U(-.004, .004), 0.01), a = E.pes[E.pes.length - 1]; E.pes.push(v);
       const d = a === undefined ? null : v - a;
@@ -1704,7 +1710,7 @@ td.falta{color:var(--heat);font-weight:600}
     decir(v > 10 ? 'Todo el KOH junto: la reacción se acelera a medida que se calienta sola. Mirá el termómetro.' : `Van ${E.kohT} mL. Las burbujas son de hidrógeno.${E.kohT >= V_KOH ? ' Cuando afloje la efervescencia, calentá suave.' : ''}`, v > 10);
   }
   function acido(v) {
-    if (E.ac + v > 15) return decir('Ya agregaste mucho más ácido del que pide el manual.', true);
+    if (E.ac + v > 15) return decir('Ya agregaste mucho más ácido del que pide el procedimiento.', true);
     epp(true); const x0 = E.H - E.oh0, nH = v * C_AC * 2; E.ac += v; E.H += nH; const x1 = E.H - E.oh0, a = E.nAlO;
     const q = Q_OH * (Math.min(0, x1) - Math.min(0, x0)) + Q_ALOH / 4 * (lim(x1, 0, 4 * a) - lim(x0, 0, 4 * a)) + Q_DIL * v * C_AC;
     E.W += v * 0.606 + (lim(E.H, 0, E.oh0) - lim(E.H - nH, 0, E.oh0) + lim(x1, 0, 4 * a) - lim(x0, 0, 4 * a)) * 0.018; E.T += q / (E.W * 4.1 + 25);
@@ -1712,7 +1718,7 @@ td.falta{color:var(--heat);font-weight:600}
     if (v >= 5) { incidente('Echaste el ácido de golpe: la neutralización libera calor de pronto y puede salpicar.'); }
     avanzar(v * 0.4);
     const eq = solidoEq(x1, a);
-    decir(x1 <= 0 ? `${num(E.ac, 0)} mL: el ácido solo neutralizó KOH libre. Sigue transparente.` : x1 <= a ? `${num(E.ac, 0)} mL: aparece el precipitado blanco de Al(OH)₃.` : eq > 0 ? `${num(E.ac, 0)} mL: pasó el máximo de precipitado y empieza a disolverse. Seguí.` : E.sol > 0.02 ? `${num(E.ac, 0)} mL: ya hay ácido suficiente para disolver todo, pero tarda. Agitá, esperá o calentá suave.` : `${num(E.ac, 0)} mL: transparente. ${E.ac < 10 ? 'El manual pide 10 mL; ya alcanzó con menos.' : 'Listo para enfriar.'}`);
+    decir(x1 <= 0 ? `${num(E.ac, 0)} mL: el ácido solo neutralizó KOH libre. Sigue transparente.` : x1 <= a ? `${num(E.ac, 0)} mL: aparece el precipitado blanco de Al(OH)₃.` : eq > 0 ? `${num(E.ac, 0)} mL: pasó el máximo de precipitado y empieza a disolverse. Seguí.` : E.sol > 0.02 ? `${num(E.ac, 0)} mL: ya hay ácido suficiente para disolver todo, pero tarda. Agitá, esperá o calentá suave.` : `${num(E.ac, 0)} mL: transparente. ${E.ac < 10 ? 'La práctica pide 10 mL; ya alcanzó con menos.' : 'Listo para enfriar.'}`);
   }
   function lavar(q) {
     if (E.lavado) return decir('Ya los lavaste. Cada lavado extra se lleva más producto.');
@@ -1819,7 +1825,7 @@ td.falta{color:var(--heat);font-weight:600}
   }
   $('#sim-sintesis').addEventListener('click', ev => {
     const b = ev.target.closest('[data-a]'); if (b && !E.fin) { ACC[b.dataset.a](); pintar(); }
-    const p = ev.target.closest('[data-p]'); if (p) { E.placa = +p.dataset.p; if (E.placa === 2) decir('Fuerte: se evapora agua y la reacción se puede descontrolar. El manual pide calentar suavemente.', true); pintar(); }
+    const p = ev.target.closest('[data-p]'); if (p) { E.placa = +p.dataset.p; if (E.placa === 2) decir('Fuerte: se evapora agua y la reacción se puede descontrolar. La práctica pide calentar suavemente.', true); pintar(); }
     const c = ev.target.closest('[data-b]'); if (c) { E.bano = c.dataset.b; decir(E.bano === 'hielo' ? 'En el baño de hielo la solución se acerca a 0 °C.' : 'Sobre la mesada no va a bajar de 20 °C.'); pintar(); }
   });
   let pausa = false;
@@ -1860,7 +1866,7 @@ td.falta{color:var(--heat);font-weight:600}
       <label class="campo"><span id="ac-lk"></span><input type="range" id="ac-k" min="5" max="40" step="1" value="25"></label>
       <div class="tabla-wrap" style="margin:0"><table class="reg" style="min-width:0"><thead><tr><th>Reactivo</th><th>Hay (mmol)</th><th>Hacen falta (mmol)</th></tr></thead><tbody id="ac-tab"></tbody></table></div>
     </div></div>
-    <p class="modelo"><b>Modelo.</b> Equilibrio alcanzado en cada punto: primero se neutraliza el KOH libre, después cada aluminio toma 1 H<sup>+</sup> para precipitar y 3 más para redisolverse. <b>Del manual:</b> KOH 1,5 M, H<sub>2</sub>SO<sub>4</sub> 9 M y las relaciones de 33.1 y 33.7. <b>Simplificaciones:</b> cada H<sub>2</sub>SO<sub>4</sub> cede sus dos H<sup>+</sup> y los tramos son rectos. En la realidad el segundo H<sup>+</sup> se cede en parte y el precipitado tarda en disolverse, sobre todo en frío.</p>`;
+    <p class="modelo"><b>Modelo.</b> Equilibrio alcanzado en cada punto: primero se neutraliza el KOH libre, después cada aluminio toma 1 H<sup>+</sup> para precipitar y 3 más para redisolverse. <b>Datos de la práctica:</b> KOH 1,5 M, H<sub>2</sub>SO<sub>4</sub> 9 M y las relaciones de 33.1 y 33.7. <b>Simplificaciones:</b> cada H<sub>2</sub>SO<sub>4</sub> cede sus dos H<sup>+</sup> y los tramos son rectos. En la realidad el segundo H<sup>+</sup> se cede en parte y el precipitado tarda en disolverse, sobre todo en frío.</p>`;
   function simAcido() {
     const v = +$('#ac-v').value, m = +$('#ac-m').value, k = +$('#ac-k').value;
     $('#ac-lv').textContent = `Ácido agregado: ${num(v, 1)} mL`; $('#ac-lm').textContent = `Masa de aluminio (puro): ${num(m, 2)} g`; $('#ac-lk').textContent = `KOH 1,5 M: ${k} mL`;
@@ -1872,7 +1878,7 @@ td.falta{color:var(--heat);font-weight:600}
     const C = ['#2F64A3', '#C9801B', '#1E6B57'], NM = ['[Al(OH)₄]⁻', 'Al(OH)₃ (sólido)', 'Al³⁺'], e = est(v); let s = g.s;
     s += `<g>${NM.map((t, i) => `<path d="M${70 + i * 150} 18 h20" stroke="${C[i]}" stroke-width="3"/><text class="gr-val" x="${96 + i * 150}" y="22">${t}</text>`).join('')}</g>`;
     s += [0, 1, 2].map(i => `<path d="${linea(i)}" fill="none" stroke="${C[i]}" stroke-width="2.4" stroke-linejoin="round"/>`).join('');
-    s += `<path d="M${g.X(10)} 40 V268" stroke="#6B7B83" stroke-dasharray="4 4"/><text class="gr-eje" x="${g.X(10) + 5}" y="${g.Y(ym * .5)}">manual: 10 mL</text>`;
+    s += `<path d="M${g.X(10)} 40 V268" stroke="#6B7B83" stroke-dasharray="4 4"/><text class="gr-eje" x="${g.X(10) + 5}" y="${g.Y(ym * .5)}">paso: 10 mL</text>`;
     s += `<path d="M${g.X(v)} 34 V268" stroke="${N}" stroke-width="1.6"/>${[0, 1, 2].map(i => `<circle cx="${g.X(v)}" cy="${g.Y(e[i])}" r="5" fill="${C[i]}" stroke="#fff" stroke-width="1.5"><title>${NM[i]}: ${num(e[i], 1)} mmol</title></circle>`).join('')}`;
     $('#ac-fig').innerHTML = `<svg viewBox="0 0 560 320" role="img" aria-label="Con ${num(v, 1)} mL de ácido: ${NM.map((t, i) => t + ' ' + num(e[i], 1) + ' mmol').join(', ')}">${s}</svg>`;
     const nec = libre / 2 + 2 * a;
@@ -1893,13 +1899,13 @@ td.falta{color:var(--heat);font-weight:600}
       <label class="campo"><span id="ma-lm"></span><input type="range" id="ma-m" min="0.2" max="1" step="0.05" value="0.5"></label>
       <div class="readouts" id="ma-ro"></div><div class="explain" id="ma-fb" aria-live="polite"></div>
     </div></div>
-    <p class="modelo"><b>Modelo.</b> Se supone que todo el aluminio llegó a la solución y que cristaliza hasta el equilibrio; el agua que se llevan los cristales se descuenta. Con las cantidades del manual quedan unos 32 g de agua si no se evapora nada (25 mL de KOH, el agua del ácido 9 M y la de la neutralización). <b>Del manual:</b> solubilidad a 20 °C y 50 °C (39.7: 14 g y 37 g cada 100 mL). <b>No es del manual:</b> el valor a 0 °C (5,7 g cada 100 g de agua, de tablas) y la interpolación. Es solubilidad en agua pura: el potasio y el sulfato en exceso la bajan y la acidez la modifica, así que el techo real puede diferir en algunos puntos.</p>`;
+    <p class="modelo"><b>Modelo.</b> Se supone que todo el aluminio llegó a la solución y que cristaliza hasta el equilibrio; el agua que se llevan los cristales se descuenta. Con las cantidades de la práctica quedan unos 32 g de agua si no se evapora nada (25 mL de KOH, el agua del ácido 9 M y la de la neutralización). <b>Datos de la práctica:</b> solubilidad a 20 °C y 50 °C (39.7: 14 g y 37 g cada 100 mL). <b>Valor del modelo:</b> el valor a 0 °C (5,7 g cada 100 g de agua, de tablas) y la interpolación. Es solubilidad en agua pura: el potasio y el sulfato en exceso la bajan y la acidez la modifica, así que el techo real puede diferir en algunos puntos.</p>`;
   function simMadres() {
     const T = +$('#ma-t').value, W = +$('#ma-w').value, m = +$('#ma-m').value, M = masaTeorica(m), R = t => 100 * (1 - disueltoEq(M, W, t) / M);
     $('#ma-lt').textContent = `Temperatura final: ${T} °C`; $('#ma-lw').textContent = `Agua en la solución: ${W} g`; $('#ma-lm').textContent = `Aluminio: ${num(m, 2)} g`;
     const g = ejes({ W: 560, H: 320, x0: 56, x1: 540, y0: 268, y1: 24, xm: 40, ym: 100, px: 10, py: 20, tx: 'Temperatura final (°C)', ty: 'Rendimiento máximo (%)' });
     let d = ''; for (let t = 0; t <= 40; t += .5) d += (t ? 'L' : 'M') + g.X(t).toFixed(1) + ' ' + g.Y(R(t)).toFixed(1);
-    const s = g.s + `<path d="M56 ${g.Y(75)} H540" stroke="#6A4C9C" stroke-width="1.6" stroke-dasharray="5 4"/><text class="gr-eje" x="536" y="${g.Y(75) - 6}" text-anchor="end">ejemplo del manual: 75 %</text><path d="${d}" fill="none" stroke="#1E6B57" stroke-width="2.6"/><circle cx="${g.X(T)}" cy="${g.Y(R(T))}" r="6.5" fill="#1E6B57" stroke="#fff" stroke-width="2"/><text class="gr-val" x="${g.X(T) + (T > 30 ? -10 : 10)}" y="${g.Y(R(T)) + (R(T) > 90 ? 18 : -10)}" text-anchor="${T > 30 ? 'end' : 'start'}" font-weight="600">${num(R(T), 0)} %</text>`;
+    const s = g.s + `<path d="M56 ${g.Y(75)} H540" stroke="#6A4C9C" stroke-width="1.6" stroke-dasharray="5 4"/><text class="gr-eje" x="536" y="${g.Y(75) - 6}" text-anchor="end">ejemplo de la práctica: 75 %</text><path d="${d}" fill="none" stroke="#1E6B57" stroke-width="2.6"/><circle cx="${g.X(T)}" cy="${g.Y(R(T))}" r="6.5" fill="#1E6B57" stroke="#fff" stroke-width="2"/><text class="gr-val" x="${g.X(T) + (T > 30 ? -10 : 10)}" y="${g.Y(R(T)) + (R(T) > 90 ? 18 : -10)}" text-anchor="${T > 30 ? 'end' : 'start'}" font-weight="600">${num(R(T), 0)} %</text>`;
     $('#ma-fig').innerHTML = `<svg viewBox="0 0 560 320" role="img" aria-label="Rendimiento máximo a ${T} °C: ${num(R(T), 0)} %">${s}</svg>`;
     const q = disueltoEq(M, W, T);
     $('#ma-ro').innerHTML = `<div class="readout"><b>${num(M, 2)} g</b><span>masa teórica</span></div><div class="readout"><b>${num(q, 1)} g</b><span>quedan disueltos</span></div><div class="readout"><b>${num(M - q, 1)} g</b><span>pueden cristalizar</span></div>`;
@@ -1974,7 +1980,7 @@ td.falta{color:var(--heat);font-weight:600}
     if (cerca(t, q, .01)) return [true, 'correcta para tu masa de aluminio.'];
     if (cerca(t, q * 258.2 / 474.4, .02)) return [false, 'usaste la masa molar de la sal anhidra: falta el agua de cristalización.'];
     if (cerca(t, q / 2, .02) || cerca(t, q * 2, .02)) return [false, 'hay un factor 2: cada mol de aluminio da un mol de alumbre.'];
-    if (cerca(t, 8.79, .003)) return [false, 'esa es la del ejemplo del manual, para 0,50 g. Recalculá con tu masa.'];
+    if (cerca(t, 8.79, .003)) return [false, 'esa es la del ejemplo de la práctica, para 0,50 g. Recalculá con tu masa.'];
     return [false, 'no coincide. Pasá la masa de aluminio a moles y multiplicá por 474,4 g/mol.'];
   }
   $('#d-ver').addEventListener('click', () => {

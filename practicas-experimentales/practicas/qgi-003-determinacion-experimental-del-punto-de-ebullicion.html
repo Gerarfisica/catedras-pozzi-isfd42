@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -467,7 +477,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -513,13 +523,11 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
         <div class="readouts" id="ex-ro"></div>
       </div>
     </div>
-    <p class="note">Cada curva es la presión de vapor de una sustancia; la línea horizontal, la presión externa. El líquido hierve donde se cruzan. Curvas de la ecuación de Antoine (no son del manual): agua y etanol con las constantes usadas en TGL-005; terbutanol, Biddiscombe y otros (1963), según el NIST Chemistry WebBook. La presión de cada lugar sale de la atmósfera estándar según su altura aproximada.</p>
+    <p class="note">Cada curva es la presión de vapor de una sustancia; la línea horizontal, la presión externa. El líquido hierve donde se cruzan. Curvas de la ecuación de Antoine: agua y etanol con las constantes usadas en TGL-005; terbutanol, Biddiscombe y otros (1963), según el NIST Chemistry WebBook. La presión de cada lugar sale de la atmósfera estándar según su altura aproximada.</p>
   </div>
 
-  <p>La presencia de impurezas no volátiles eleva el punto de ebullición, y en ese caso la temperatura deja de ser constante durante la ebullición. Por eso el punto de ebullición es, a presión conocida, una propiedad característica y un criterio de pureza.</p>
-  <div class="nota extra obs">
-    <p><b>Un criterio de pureza con excepciones.</b> La regla vale para impurezas <i>no volátiles</i> (sal, azúcar). Si la impureza es volátil, el punto de ebullición puede subir, bajar o casi no moverse. El caso más cercano está en esta práctica: el alcohol de 96° contiene agua y hierve a unos 78,2 °C, a una décima del etanol puro, y además a temperatura constante, porque es casi el azeótropo (TGL-005). Con este método no se distinguen. Conviene que el texto lo aclare y que 14.3 indique qué etanol se usa (absoluto o de 96°).</p>
-  </div>
+  <p>La presencia de impurezas no volátiles eleva el punto de ebullición, y en ese caso la temperatura deja de ser constante durante la ebullición. Por eso el punto de ebullición es, a presión conocida, una propiedad característica y un criterio de pureza. Las impurezas volátiles pueden subirlo, bajarlo o casi no moverlo: el alcohol de 96° hierve a 78,2 °C, a temperatura constante, y con este método no se distingue del absoluto.</p>
+  
 
   <p>Para cantidades pequeñas se usa el <b class="term">método del capilar</b>. Un capilar cerrado por arriba se coloca invertido dentro del líquido. Al calentar, el aire del capilar se expande y sale; al llegar a la ebullición, sale un rosario continuo de burbujas de vapor. Si luego se deja enfriar, en el instante en que la presión de vapor se iguala a la externa el burbujeo se detiene y el líquido sube por el capilar. Esa temperatura es el punto de ebullición.</p>
   <figure>
@@ -544,14 +552,14 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="14.3, 14.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 14</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Placa calefactora (o mechero con trípode y tela metálica con centro cerámico, solo para la Parte 1), vaso de precipitados de 250 mL, tubo de ensayo grueso, capilares de vidrio cerrados por un extremo, termómetro de −10 °C a 110 °C, soporte universal con aro o pinza y nuez, pinza para termómetro, banda elástica o alambre fino, cuentas de vidrio o trocitos de piedra pómez.</p>
-  <p><b>Reactivos.</b> Agua destilada, etanol y 2-metil-2-propanol (terbutanol).</p>
+  <p><b>Materiales.</b> Placa calefactora (o mechero con trípode y tela metálica con centro cerámico, solo para la Parte 1), vaso de precipitados de 250 mL, tubo de ensayo grueso, capilares de vidrio cerrados por un extremo, termómetro de −10 °C a 110 °C, dividido en 0,5 °C o menos si se dispone, soporte universal con aro o pinza y nuez, pinza para termómetro, banda elástica o alambre fino, cuentas de vidrio o trocitos de piedra pómez.</p>
+  <p><b>Reactivos.</b> Agua destilada, etanol absoluto o de 96° (anotar cuál) y 2-metil-2-propanol (terbutanol).</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 14.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 14.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Agua destilada (H<sub>2</sub>O)</h4>
@@ -593,16 +601,12 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Llenar el vaso con agua hasta un poco menos de la mitad y agregar unas cuentas de vidrio o piedra pómez para regular la ebullición.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Suspender el termómetro del soporte de modo que el bulbo quede sumergido en el agua sin tocar el fondo ni las paredes.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Calentar y registrar la temperatura cada minuto (tabla 14.1).<br><a class="ir no-print" href="#sim-agua">Practicar en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Observar la aparición de pequeñas gotas de vapor condensado alrededor del bulbo y luego la ebullición en todo el líquido.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Observar la aparición de pequeñas burbujas alrededor del bulbo (primero de aire disuelto, después de vapor) y luego la ebullición en todo el líquido.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Cuando la temperatura se mantenga constante durante al menos tres lecturas, registrarla como temperatura de ebullición.</div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Registrar la presión atmosférica del día (barómetro del laboratorio o servicio meteorológico).</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Registrar la presión atmosférica del día (barómetro del laboratorio o servicio meteorológico; en este caso, la presión de la estación, no la reducida al nivel del mar).</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Paso 4: ¿gotas o burbujas?</b> Con el bulbo sumergido (paso 2) no puede haber gotas de vapor condensado a su alrededor. Lo que se ve son <i>burbujas</i>: primero pequeñas y quietas, de aire que estaba disuelto (desde unos 50 °C), y después burbujas de vapor que nacen en el fondo y desaparecen al subir. Gotas condensadas sí se ven más arriba, en el vástago del termómetro y en las paredes del vaso. Sugerencia: “pequeñas burbujas alrededor del bulbo”.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 6: ojo con la presión del servicio meteorológico.</b> Los partes del tiempo suelen dar la presión <i>reducida al nivel del mar</i>, no la que hay en el lugar. Cerca de la costa es casi lo mismo, pero a 750 m de altura la presión real es de unos 926 hPa aunque el parte diga 1013 hPa: usar el parte da un error de más de 2 °C en la corrección. Hay que pedir la presión “de estación” o usar el barómetro del laboratorio.</p>
-  </div>
+  
+  
 
   <h3 class="parte"><span class="num">Parte 2</span>Punto de ebullición por el método del capilar</h3>
   <ol class="pasos" start="7">
@@ -617,10 +621,10 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
 
   <figure id="figura-14-1">
     <div class="fig141" id="fig141"></div>
-    <figcaption><b>Figura 14.1:</b> Montaje para la determinación del punto de ebullición por el método del capilar.</figcaption>
+    <figcaption><b>Figura 14.1:</b> Montaje para la determinación del punto de ebullición por el método del capilar (termómetro por fuera del tubo, como en el paso 9).</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>El paso 9 y la figura 14.1 muestran montajes distintos.</b> (1) El texto pide sujetar el tubo <i>al</i> termómetro, es decir, con el termómetro por fuera, en el baño. La figura lo dibuja <i>dentro</i> del tubo, con el bulbo en el líquido, y la banda no sujeta nada. Los dos sirven, pero no miden lo mismo: por fuera se lee el baño, que al calentar va por delante del líquido, y por eso importa calentar despacio y leer al enfriar. (2) El paso 7 pide unos 2 mL y la figura dice ≈ 1 mL. (3) En “Al calentar”, la figura dibuja las burbujas dentro del capilar; lo que se observa es que salen por el extremo abierto, abajo, y suben por el líquido. En el redibujo se conservan el montaje y los rótulos originales, y solo se corrigió el lugar de las burbujas. En el <a href="#sim-capilar">simulador</a> podés probar los dos montajes.</p>
+  <div class="nota extra">
+    <p><b>Termómetro por fuera o por dentro.</b> También se puede colocar dentro del tubo, con el bulbo en el líquido. Por fuera se lee el baño, que al calentar va por delante del líquido. En el <a href="#sim-capilar">simulador</a> podés probar los dos montajes.</p>
   </div>
 </section>
 
@@ -650,26 +654,24 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
   <div data-informe="Cuadro 14.1: Calentamiento del agua" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-14-1"><tbody id="c141-a"></tbody></table></div>
     <div class="tabla-wrap" id="c141-mas"><table class="reg" id="cuadro-14-1b"><tbody id="c141-b"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 14.1:</b> Calentamiento del agua. Presión atmosférica: <input id="c141-p" class="en-linea" data-guardar inputmode="decimal" aria-label="Presión atmosférica (hPa)"> hPa. <span class="tag">Complementario</span> Los minutos 10 a 19 (celdas violetas) son agregados.</p>
+    <p class="cuadro-cap"><b>Cuadro 14.1:</b> Calentamiento del agua. Presión atmosférica: <input id="c141-p" class="en-linea" data-guardar inputmode="decimal" aria-label="Presión atmosférica (hPa)"> hPa. Seguir hasta tener tres lecturas iguales (minutos 0 a 19). Para la ecuación 14.1, dividir por 10: 995 hPa = 99,5 kPa.</p>
     <p class="note" id="c141-aviso"></p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c141-traer">Traer lo medido en el laboratorio virtual</button>
     <button class="btn ghost sm" type="button" id="c141-csv">Descargar CSV</button>
   </div>
-  <div class="nota extra obs">
-    <p><b>¿Alcanzan diez columnas?</b> El cuadro llega a 9 min y el paso 5 pide al menos tres lecturas constantes, así que el agua tendría que hervir antes de los 7 min. Para llevar unos 120 mL de 20 °C a 100 °C en ese tiempo hacen falta más de 100 W netos en el agua; con una placa que tarda en calentarse, muchas veces lleva 10 a 15 min. Conviene más columnas, o aclarar que se siga hasta tener tres lecturas iguales.</p>
-  </div>
+  
 
   <div data-informe="Cuadro 14.2: Puntos de ebullición a 1 atm" data-orden="2" style="margin-top:28px">
     <div class="tabla-wrap"><table class="reg" id="cuadro-14-2" style="min-width:620px">
-      <thead><tr><th>Sustancia</th><th><i>T</i><sub>cal</sub> (°C)</th><th><i>T</i><sub>eb</sub> (°C)</th><th>Valor de tabla (°C)</th><th>Error relativo (%)</th></tr></thead>
+      <thead><tr><th>Sustancia</th><th><i>T</i><sub>cal</sub> (°C)</th><th><i>T</i><sub>eb</sub> (°C)</th><th>Valor de tabla, 1 atm (°C)</th><th>Valor corregido a <i>P</i> (°C)</th><th>Error relativo (%)</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Agua</th><td class="num">—</td><td class="num"><input id="c142-agua" data-guardar inputmode="decimal" aria-label="Temperatura de ebullición del agua"></td><td class="num">100,0</td><td class="num calc" id="e-agua">—</td></tr>
-        <tr><th scope="row">Etanol</th><td class="num"><input id="c142-etanol-c" data-guardar inputmode="decimal" aria-label="T cal del etanol"></td><td class="num"><input id="c142-etanol" data-guardar inputmode="decimal" aria-label="T eb del etanol"></td><td class="num">78,4</td><td class="num calc" id="e-etanol">—</td></tr>
-        <tr><th scope="row">Terbutanol</th><td class="num"><input id="c142-terb-c" data-guardar inputmode="decimal" aria-label="T cal del terbutanol"></td><td class="num"><input id="c142-terb" data-guardar inputmode="decimal" aria-label="T eb del terbutanol"></td><td class="num">82,4</td><td class="num calc" id="e-terb">—</td></tr>
+        <tr><th scope="row">Agua</th><td class="num">—</td><td class="num"><input id="c142-agua" data-guardar inputmode="decimal" aria-label="Temperatura de ebullición del agua"></td><td class="num">100,0</td><td class="num calc" id="v-agua">—</td><td class="num calc" id="e-agua">—</td></tr>
+        <tr><th scope="row">Etanol</th><td class="num"><input id="c142-etanol-c" data-guardar inputmode="decimal" aria-label="T cal del etanol"></td><td class="num"><input id="c142-etanol" data-guardar inputmode="decimal" aria-label="T eb del etanol"></td><td class="num">78,4</td><td class="num calc" id="v-etanol">—</td><td class="num calc" id="e-etanol">—</td></tr>
+        <tr><th scope="row">Terbutanol</th><td class="num"><input id="c142-terb-c" data-guardar inputmode="decimal" aria-label="T cal del terbutanol"></td><td class="num"><input id="c142-terb" data-guardar inputmode="decimal" aria-label="T eb del terbutanol"></td><td class="num">82,4</td><td class="num calc" id="v-terb">—</td><td class="num calc" id="e-terb">—</td></tr>
       </tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 14.2:</b> Puntos de ebullición a 1 atm. Indicar la fuente de los valores de tabla. <span class="tag">Complementario</span> La última columna se calcula sola, con la fórmula del anexo A.5.4.</p>
+    <p class="cuadro-cap"><b>Cuadro 14.2:</b> Puntos de ebullición. Indicar la fuente de los valores de tabla. <span class="tag">Complementario</span> Las dos últimas columnas se calculan solas, con la presión del cuadro 14.1 y la fórmula del anexo A.5.4.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c142-traer">Traer lo medido en el laboratorio virtual</button>
@@ -690,20 +692,13 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
     <span><i>T</i><sub>eb</sub><span class="up">(</span><i>P</i><span class="up">)</span></span><span class="up">≈</span><span class="up">100,0 °C −</span><span class="frac"><span class="up">101,3 − <i>P</i>/kPa</span><span class="up">3,6</span></span><span class="up">°C</span><span class="up eq-n">(14.1)</span>
   </div>
   <div class="ejemplo"><p><b>Ejemplo.</b> Con <i>P</i> = 99,5 kPa, el agua debería hervir a 100,0 − 1,8/3,6 ≈ 99,5 °C.</p></div>
+  <p>Para el etanol y el terbutanol se usa la misma ecuación, con su valor de tabla en lugar de 100,0 y con 4,0 en lugar de 3,6. La ecuación vale cerca de 1 atm, entre unos 90 y 105 kPa; en lugares más altos hay que usar una tabla de presión de vapor.</p>
   <p><b>Fuentes de error:</b> termómetro sin calibrar (ver QGI-004), bulbo fuera del líquido o tocando el fondo, calentamiento demasiado rápido en el método del capilar, impurezas en las muestras y lectura con paralaje.</p>
 
-  <div class="nota extra obs">
-    <p><b>Observación principal: el cuadro 14.2 compara con el valor sin corregir, y falta la corrección de los alcoholes.</b> El tercer objetivo pide corregir los valores según la presión del día, pero la ecuación 14.1 es solo para el agua y el cuadro 14.2 calcula el error contra el valor a 1 atm. Así, en un lugar de altura una medición impecable aparece con error: a 926 hPa (unos 750 m) el etanol hierve cerca de 76,1 °C y el cuadro daría −3 %. Para los alcoholes sirve la misma cuenta con otra constante, 4,0 kPa por °C en lugar de 3,6 (sale de la pendiente de sus curvas de presión de vapor en el punto de ebullición). Sugerencia: agregar al cuadro una columna “Valor corregido a la presión del día” y calcular el error contra ella. Abajo está hecho.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Hectopascales y kilopascales.</b> El cuadro 14.1 pide la presión en hPa y la ecuación 14.1 la usa en kPa. Antes de reemplazar hay que dividir por 10: 995 hPa = 99,5 kPa.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>¿Se nota la corrección en el termómetro?</b> Con un termómetro dividido en 1 °C la incertidumbre es ±0,5 °C (cuadro A.8), justo lo que vale la corrección del ejemplo. Cerca del nivel del mar, entonces, la medición no alcanza para comprobar la ecuación 14.1; en altura sí. Conviene decir en 14.3 qué división tiene el termómetro.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Hasta dónde vale la ecuación 14.1.</b> Es una recta tangente a una curva. A 90 kPa (unos 1000 m) se aparta 0,1 °C del valor de Antoine, pero a 66 kPa (unos 3400 m, La Quiaca) da 90,2 °C y el agua hierve a unos 88,4 °C.</p>
-  </div>
+  
+  
+  
+  
 
   <div class="bloque-extra" id="correccion">
     <span class="tag">Complementario</span>
@@ -716,7 +711,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
         <tbody id="cor-cuerpo"></tbody></table></div>
       <p class="note" id="cor-nota"></p>
     </div>
-    <p class="note">Agua: ecuación 14.1. Etanol y terbutanol: la misma forma con 4,0 kPa por °C (no es del manual). “Coinciden” significa que la diferencia no supera la incertidumbre del termómetro. Mirá sobre todo la diferencia en °C: el error porcentual de una temperatura Celsius depende de dónde está el cero de la escala, no solo de lo bien que mediste.</p>
+    <p class="note">Agua: ecuación 14.1. Etanol y terbutanol: la misma forma con 4,0 kPa por °C. “Coinciden” significa que la diferencia no supera la incertidumbre del termómetro. Mirá sobre todo la diferencia en °C: el error porcentual de una temperatura Celsius depende de dónde está el cero de la escala, no solo de lo bien que mediste.</p>
   </div>
 
   <div class="pregunta" data-informe="Análisis de las fuentes de error (14.7)" data-orden="5">
@@ -785,7 +780,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 14, pp. 57–60, y anexos A.3, A.5 y A.7. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -793,7 +788,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -883,7 +878,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1326,8 +1321,8 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
 /* =========================================================
    QGI-003 · Determinación experimental del punto de ebullición
    (Tomo I, capítulo 14) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1353,7 +1348,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
   const pv = (k, T) => Math.pow(10, ANT[k][0] - ANT[k][1] / (T + ANT[k][2]));
   const tebP = (k, P) => ANT[k][1] / (ANT[k][0] - Math.log10(P)) - ANT[k][2];
   const TABLA = { agua: 100.0, etanol: 78.4, terb: 82.4 };
-  const PEND = { agua: 3.6, etanol: 4.0, terb: 4.0 };     // kPa por °C; solo la del agua es del manual
+  const PEND = { agua: 3.6, etanol: 4.0, terb: 4.0 };     // kPa por °C; solo la del agua es de la práctica
   const NOM = { agua: 'Agua', etanol: 'Etanol', terb: 'Terbutanol' };
   const COL = { agua: '#2F64A3', etanol: '#C9801B', terb: '#6A4C9C' };
   const corregido = (k, P) => TABLA[k] - (101.3 - P) / PEND[k];
@@ -1469,23 +1464,23 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
   /* ---------- Figura 14.1 ---------- */
   (function () {
     const rot = (x, y, lineas, x2, y2, anc) => `<g><text x="${x}" y="${y}" text-anchor="${anc || 'start'}" class="f-t">${lineas.map((l, i) => `<tspan x="${x}" dy="${i ? 14 : 0}">${l}</tspan>`).join('')}</text><line x1="${x2[0]}" y1="${x2[1]}" x2="${y2[0]}" y2="${y2[1]}" stroke="#16222A" stroke-width="1.3"/><circle cx="${y2[0]}" cy="${y2[1]}" r="2.4" fill="#16222A"/></g>`;
-    const main = `<svg viewBox="0 0 500 530" role="img" aria-label="Montaje: soporte universal con pinza que sostiene el termómetro dentro de un tubo de ensayo, sumergido en un vaso con agua sobre una placa calefactora">
-      ${montaje({ tubo: true, xt: 244, bulbo: 404, nivel: 326, T: 60, banda: 262, on: true, giro: 40, pre: 'fg' })}
+    const main = `<svg viewBox="0 0 500 530" role="img" aria-label="Montaje: soporte universal con pinza que sostiene el termómetro, con un tubo de ensayo sujeto a su lado por una banda elástica, sumergidos en un vaso con agua sobre una placa calefactora">
+      ${montaje({ tubo: true, xt: 218, bulbo: 404, nivel: 326, T: 60, banda: 262, on: true, giro: 40, pre: 'fg' })}
       ${rot(82, 40, ['Soporte', 'universal'], [80, 44], [60, 60])}
       ${rot(130, 134, ['Pinza'], [146, 138], [150, 160])}
-      ${rot(290, 100, ['Termómetro'], [286, 96], [252, 110])}
-      ${rot(92, 236, ['Tubo de', 'ensayo'], [142, 240], [230, 246])}
+      ${rot(290, 100, ['Termómetro'], [286, 96], [226, 110])}
+      ${rot(320, 196, ['Tubo de', 'ensayo'], [316, 200], [268, 236])}
       ${rot(350, 250, ['Banda', 'elástica'], [346, 254], [276, 266])}
       ${rot(350, 300, ['Capilar', '(cerrado en', 'un extremo)'], [346, 304], [262, 356])}
-      ${rot(350, 364, ['Líquido', '(≈ 1 mL)'], [346, 366], [264, 396])}
-      ${rot(350, 412, ['Bulbo del', 'termómetro'], [346, 414], [250, 410])}
+      ${rot(350, 364, ['Líquido', '(≈ 2 mL)'], [346, 366], [264, 396])}
+      ${rot(350, 412, ['Bulbo del', 'termómetro'], [346, 418], [222, 410])}
       ${rot(76, 330, ['Vaso de', 'precipitados', '(baño María)'], [150, 340], [172, 350])}
       ${rot(66, 462, ['Placa', 'calefactora'], [137, 470], [150, 474])}</svg>`;
     const chico = (t, o) => `<div class="f-chico"><b>${t}</b><svg viewBox="0 0 240 330" role="img" aria-label="${t}">${detalle(o)}</svg></div>`;
     const av = t => `<div class="f-aviso"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 3 L38 33 H2 Z" fill="#fff" stroke="#D0021B" stroke-width="3" stroke-linejoin="round"/><rect x="18.3" y="13" width="3.4" height="10" fill="#D0021B"/><circle cx="20" cy="27.5" r="2" fill="#D0021B"/></svg>${t}</div>`;
     $('#fig141').innerHTML = `<div class="f-main">${main}</div><div class="f-lado"><div class="f-par">
-      ${chico('Al calentar', { gas: 1, burb: ROSARIO })}<div class="f-fl" aria-hidden="true">➜</div>${chico('Al enfriar', { gas: .12, extra: '<path d="M122 230 V150 M115 162 L122 148 L129 162" stroke="#D0021B" stroke-width="5" fill="none"/>' })}</div>
-      <div class="f-pies"><span>Rosario de burbujas en el capilar</span><span>El líquido entra y asciende por el capilar (punto de ebullición)</span></div>
+      ${chico('Al calentar', { dentro: false, gas: 1, burb: ROSARIO })}<div class="f-fl" aria-hidden="true">➜</div>${chico('Al enfriar', { dentro: false, gas: .12, extra: '<path d="M122 230 V150 M115 162 L122 148 L129 162" stroke="#D0021B" stroke-width="5" fill="none"/>' })}</div>
+      <div class="f-pies"><span>Rosario de burbujas que salen del capilar</span><span>El líquido entra y asciende por el capilar (punto de ebullición)</span></div>
       ${av('La banda elástica queda por encima del nivel del baño.')}${av('Leer la temperatura cuando el líquido empieza a entrar en el capilar al enfriar.')}</div>`;
   })();
 
@@ -1654,7 +1649,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
         </div>
       </div>
       <h4>Ensayos</h4><div class="bitacora"><table><thead><tr><th>N.º</th><th>Condiciones</th><th>P (hPa)</th><th>Lecturas</th><th>Meseta (°C)</th></tr></thead><tbody id="ag-tab"></tbody></table></div>
-      <div class="modelo"><b>Modelo.</b> Balance de energía del agua y del vaso (110 g de vidrio) con los calores específicos del cuadro A.21: la potencia neta (110, 170 o 260 W, con el retraso propio de la placa) calienta el conjunto, menos una pérdida al ambiente de 0,4 W por °C. Al llegar a la temperatura de ebullición, todo el excedente evapora agua (2257 J g<sup>−1</sup>). La temperatura de ebullición sale de Antoine a la presión del día; la sal la eleva según <i>K</i><sub>e</sub> = 0,512 K kg mol<sup>−1</sup> (cuadro A.20), con dos iones por NaCl. <b>No son del manual:</b> las potencias, la pérdida, el tiempo de respuesta del termómetro (8 s), el sobrecalentamiento sin cuentas (2 a 5 °C) y los errores del bulbo mal puesto, elegidos para que se vea el efecto. No se considera la presión de la columna de agua (menos de 0,1 °C).</div>`;
+      <div class="modelo"><b>Modelo.</b> Balance de energía del agua y del vaso (110 g de vidrio) con los calores específicos del cuadro A.21: la potencia neta (110, 170 o 260 W, con el retraso propio de la placa) calienta el conjunto, menos una pérdida al ambiente de 0,4 W por °C. Al llegar a la temperatura de ebullición, todo el excedente evapora agua (2257 J g<sup>−1</sup>). La temperatura de ebullición sale de Antoine a la presión del día; la sal la eleva según <i>K</i><sub>e</sub> = 0,512 K kg mol<sup>−1</sup> (cuadro A.20), con dos iones por NaCl. <b>Valores del modelo:</b> las potencias, la pérdida, el tiempo de respuesta del termómetro (8 s), el sobrecalentamiento sin cuentas (2 a 5 °C) y los errores del bulbo mal puesto, elegidos para que se vea el efecto. No se considera la presión de la columna de agua (menos de 0,1 °C).</div>`;
     const cfg = { f: 'placa', w: 170, v: 120, b: 'bien', pe: 1, s: 0 }; let q = 'yo', x = 30, S;
     const msg = (t, mal) => { const m = $('#ag-msg'); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
     const pt = particulas(() => $('#ag-burb'));
@@ -1691,7 +1686,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
       if (m && !S.dijo) {
         S.dijo = true;
         msg(`Tres lecturas iguales: la temperatura de ebullición es <b>${num(m.T, 1)} °C</b> (paso 5). ${+cfg.s ? 'Con sal, seguí un rato más: a medida que se evapora agua, la temperatura sube.' : 'Ya podés traer las lecturas al cuadro 14.1.'}${aviso}`);
-      } else msg(`${n} min: ${num(T, 1)} °C.${aviso}${n >= 9 && !m ? ' Se acabaron las columnas del manual: seguí hasta tener tres lecturas iguales.' : ''}`, !!aviso);
+      } else msg(`${n} min: ${num(T, 1)} °C.${aviso}${n >= 9 && !m ? ' Se acabaron las columnas del cuadro: seguí hasta tener tres lecturas iguales.' : ''}`, !!aviso);
       S.esp = -1; $('#ag-form').hidden = true;
     }
     function minuto() {
@@ -1756,7 +1751,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
     raiz.innerHTML = `<h3>2 · Punto de ebullición por el método del capilar <span class="note">pasos 7 a 13</span></h3>
       <div class="ctl-g">
         <label class="campo">Líquido problema (2 mL)<select id="cp-m">${Object.keys(MUE).map(k => `<option value="${k}">${MUE[k].n}</option>`).join('')}</select></label>
-        ${segm('cp-t', [['fuera', 'Por fuera (paso 9)'], ['dentro', 'Dentro (figura 14.1)']], 'Termómetro')}
+        ${segm('cp-t', [['fuera', 'Por fuera (paso 9)'], ['dentro', 'Dentro']], 'Termómetro')}
         ${segm('cp-b', [['arriba', 'Sobre el nivel del baño'], ['abajo', 'Debajo']], 'Banda elástica')}
         ${segm('cp-f', [['placa', 'Placa'], ['mechero', 'Mechero']], 'Fuente de calor')}
         ${segm('cp-w', [[55, 'Lento'], [110, 'Medio'], [200, 'Rápido']], 'Calentamiento')}
@@ -1777,7 +1772,7 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
       </div>
       <h4>Ensayos</h4><div class="bitacora"><table><thead><tr><th>Líquido</th><th>Condiciones</th><th>P (hPa)</th><th>Tcal (°C)</th><th>Teb (°C)</th><th class="modelo-col">Teb del modelo</th></tr></thead><tbody id="cp-tab"></tbody></table></div>
       <div class="botones" style="margin-top:8px"><button class="btn ghost sm" type="button" id="cp-ver">Mostrar el valor del modelo</button></div>
-      <div class="modelo"><b>Modelo.</b> El baño (180 mL de agua) se calienta con 55, 110 o 200 W y pierde 0,4 W por °C; el líquido del tubo lo sigue con un retraso de unos 15 s. El gas del capilar es aire más vapor saturado: ocupa <i>V</i> = <i>nRT</i>/(<i>P</i> − <i>P</i><sub>v</sub>), y lo que no entra en el capilar sale en burbujas. Por encima de la temperatura de ebullición el vapor barre el aire que queda; al enfriar, el volumen de gas se achica y el líquido sube. Las curvas <i>P</i><sub>v</sub> son las del <a href="#explorador">fundamento</a>; en las mezclas, con el modelo etanol–agua de TGL-005, y la composición cambia al evaporarse. <b>No son del manual:</b> las potencias, los retrasos (termómetro, 5 s), la velocidad del burbujeo y la parte del vapor que condensa arriba y vuelve al tubo (65 %). No se consideran la capilaridad ni la presión de la columna de líquido (menos de 0,1 °C).</div>`;
+      <div class="modelo"><b>Modelo.</b> El baño (180 mL de agua) se calienta con 55, 110 o 200 W y pierde 0,4 W por °C; el líquido del tubo lo sigue con un retraso de unos 15 s. El gas del capilar es aire más vapor saturado: ocupa <i>V</i> = <i>nRT</i>/(<i>P</i> − <i>P</i><sub>v</sub>), y lo que no entra en el capilar sale en burbujas. Por encima de la temperatura de ebullición el vapor barre el aire que queda; al enfriar, el volumen de gas se achica y el líquido sube. Las curvas <i>P</i><sub>v</sub> son las del <a href="#explorador">fundamento</a>; en las mezclas, con el modelo etanol–agua de TGL-005, y la composición cambia al evaporarse. <b>Valores del modelo:</b> las potencias, los retrasos (termómetro, 5 s), la velocidad del burbujeo y la parte del vapor que condensa arriba y vuelve al tubo (65 %). No se consideran la capilaridad ni la presión de la columna de líquido (menos de 0,1 °C).</div>`;
     const cfg = { m: 'etanol', t: 'fuera', b: 'arriba', f: 'placa', w: 55 }; let x = 5, S, pausa = null;
     const Vc = 40;                                         // µL de gas que entran en el capilar
     const msg = (t, mal) => { const m = $('#cp-msg'); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
@@ -1918,9 +1913,9 @@ table.reg td.calc,table.reg .cx{background:var(--extra-soft)}
   const conSigno = (x, d) => { const r = +x.toFixed(d); return (r > 0 ? '+' : r < 0 ? '−' : '') + num(Math.abs(r), d); };
   function recalcular() {
     const med = { agua: leer($('#c142-agua').value), etanol: leer($('#c142-etanol').value), terb: leer($('#c142-terb').value) };
-    Object.keys(med).forEach(k => { $('#e-' + k).textContent = isFinite(med[k]) ? conSigno(100 * (med[k] - TABLA[k]) / TABLA[k], 1) : '—'; });
-    const Ph = leer($('#c141-p').value), okP = Ph >= 500 && Ph <= 1100, P = Ph / 10, u = +$('#cor-div').value, du = u === .25 ? 2 : 1;
+        const Ph = leer($('#c141-p').value), okP = Ph >= 500 && Ph <= 1100, P = Ph / 10, u = +$('#cor-div').value, du = u === .25 ? 2 : 1;
     $('#c141-aviso').textContent = $('#c141-p').value && !okP ? (Ph >= 50 && Ph <= 110 ? 'Ese valor parece estar en kPa: multiplicalo por 10 para pasarlo a hPa.' : Ph > 380 && Ph < 500 ? 'Revisá la unidad: el cuadro pide hPa, no mmHg.' : 'Revisá la presión: se espera un valor en hPa, entre 500 y 1100.') : okP && Ph < 800 ? '¿Está en hPa? Si lo leíste en mmHg, multiplicalo por 1,333.' : '';
+    Object.keys(med).forEach(k => { const c = okP ? corregido(k, P) : NaN; $('#v-' + k).textContent = okP ? num(c, 1) : '—'; $('#e-' + k).textContent = okP && isFinite(med[k]) ? conSigno(100 * (med[k] - c) / c, 1) : '—'; });
     let hay = 0;
     $('#cor-cuerpo').innerHTML = Object.keys(med).map(k => {
       const c = okP ? corregido(k, P) : NaN, m = med[k], d = m - c, ok = isFinite(d); if (ok) hay++;

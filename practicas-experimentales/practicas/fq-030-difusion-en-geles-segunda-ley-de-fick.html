@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -479,7 +487,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -497,7 +505,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   <div class="in">
     <p class="serie"><b>FQ-030</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 30 · <span style="white-space:nowrap">Código en el manual: FQ-TRA-003</span></p>
+    <p class="cat">Tomo II · Capítulo 30 · <span style="white-space:nowrap">Código del capítulo: FQ-TRA-003</span></p>
     <h1>Difusión en geles: segunda ley de Fick</h1>
   </div>
   <div class="pie">
@@ -514,7 +522,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   <div class="formula" aria-label="x al cuadrado aproximadamente igual a 2 D t. Ecuación 30.1"><span>x<sup class="up">2</sup></span><span class="up">≈</span><span><span class="up">2</span> D t</span><span class="up eq-n">(30.1)</span></div>
   <p>Por eso la difusión es eficaz a distancias cortas (dentro de una célula) y muy lenta a distancias macroscópicas: si un soluto tarda una hora en recorrer 1 mm, tarda unas cien horas en recorrer 1 cm.</p>
   <p>Un gel de agar es una red de polisacárido que contiene más de un 98 % de agua. Las partículas difunden en él casi como en agua, pero el gel impide las corrientes de convección, de modo que el avance del color mide solo la difusión. Las moléculas pequeñas difunden más rápido que las grandes.</p>
-  <div class="nota extra obs"><p><b>La <i>x</i> de la ecuación 30.1 no es el borde del color.</b> La igualdad ⟨<i>x</i><sup>2</sup>⟩ = 2<i>Dt</i> vale para el promedio de los cuadrados de las distancias que recorren todas las partículas. El borde visible lo marcan las pocas que llegaron más lejos, y por eso está más adelante. El borde también avanza con la raíz del tiempo, pero con otro factor. Las consecuencias para el cálculo están en <a href="#calculos">30.7</a>.</p></div>
+  <div class="nota extra"><p><b>La <i>x</i> de la ecuación 30.1 no es el borde del color.</b> Es la raíz del promedio de los cuadrados de las distancias que recorren todas las partículas. El borde visible también avanza con la raíz del tiempo, pero con otro factor. Las consecuencias para el cálculo están en <a href="#calculos">30.7</a>.</p></div>
 
 </section>
 
@@ -529,45 +537,45 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="30.3, 30.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 30</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos de ensayo de igual diámetro y gradilla, vaso de precipitados, placa calefactora, regla milimetrada (o papel milimetrado pegado al tubo), cuentagotas y film plástico.</p>
+  <p><b>Materiales.</b> Tubos de ensayo de igual diámetro y gradilla, vaso de precipitados, placa calefactora, regla milimetrada (o papel milimetrado pegado al tubo), cuentagotas o pipeta de 1 mL, film plástico, balanza, probeta, varilla, reloj, termómetro, guantes y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Agar-agar, permanganato de potasio 0,02 M, sulfato de cobre(II) 0,5 M, azul de metileno al 0,1 % y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Faltan materiales que el procedimiento usa.</b> Balanza y probeta para preparar el agar, varilla para agitarlo, reloj, termómetro (el cuadro 30.1 pide la temperatura) y guantes (los pide 30.5). El cuentagotas no mide 1 mL: hay que contar unas 20 gotas, calibrarlo antes o usar una pipeta de 1 mL.</p></div>
-  <div class="nota extra obs"><p><b>Con 100 mL de agar quizá no alcance.</b> Son seis tubos. Uno de 16 × 150 mm (unos 14 mm de diámetro interno), lleno hasta 2 cm del borde, lleva cerca de 20 mL: harían falta 120 mL. Con tubos de 16 × 125 mm son unos 16 mL cada uno y 100 mL alcanzan justo. Conviene medir los tubos propios y preparar de más.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 30.10</span></h3>
+  <div class="nota extra"><p><b>Si se usa el cuentagotas,</b> 1 mL son unas 20 gotas: conviene calibrarlo antes.</p></div>
+  <div class="nota extra"><p><b>Si los tubos son otros.</b> Con tubos de 16 × 125 mm alcanzan 100 mL justos. Conviene medir los propios y mantener la proporción: 1,5 g de agar cada 100 mL.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 30.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Agar-agar (polisacárido)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
     <article class="fds"><h4>Permanganato de potasio (KMnO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS07 GHS08 GHS09"></span>GHS03 (comburente), GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H272, H302, H361d, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Azul de metileno (solución para reductasa) (C<sub>16</sub>H<sub>18</sub>ClN<sub>3</sub>S)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302 para el sólido (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Conviene usar también anteojos.</b> El sulfato de cobre figura con H319, pero el comité de evaluación de riesgos de la ECHA lo clasifica H318 (lesiones oculares graves), con GHS05. Para el permanganato, algunos proveedores agregan H314 y H373. Confirmar contra la FDS de cada frasco.</p></div>
+  <div class="nota extra"><p><b>Permanganato.</b> Algunos proveedores agregan H314 y H373 a las indicaciones del sólido. Confirmar contra la FDS del frasco.</p></div>
 
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="30.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 30</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-30-1"><div class="fig301" id="fig301"></div>
-    <figcaption><b>Figura 30.1:</b> Difusión en gel de agar. <span class="tag">Complementario</span> Redibujada. Los puntos del gráfico se leyeron de la figura original.</figcaption></figure>
+    <figcaption><b>Figura 30.1:</b> Difusión en gel de agar.</figcaption></figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Disolver 1,5 g de agar en 100 mL de agua caliente, agitando hasta que quede transparente.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Disolver 2,25 g de agar en 150 mL de agua caliente, agitando hasta que quede transparente.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Llenar los tubos con el agar caliente hasta unos 2 cm del borde y dejarlos gelificar, en posición vertical, durante al menos una hora.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar sobre la superficie del gel 1 mL de cada solución coloreada (dos tubos por solución). Tapar con film para que no se evapore. Registrar la hora: <i>t</i> = 0.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Medir la distancia que avanzó el frente coloreado desde la superficie del gel a las 1, 2, 4, 24, 48 y 72 horas, aproximadamente, registrando el tiempo exacto. Mantener los tubos a temperatura constante, sin moverlos.<br><a class="ir no-print" href="#sim-tubos">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Medir la distancia que avanzó el frente coloreado desde la superficie del gel, hasta donde se ve color contra un fondo blanco y siempre con el mismo criterio, a las 1, 2, 4, 24, 48 y 72 horas, aproximadamente, registrando el tiempo exacto. Mantener los tubos a temperatura constante, sin moverlos.<br><a class="ir no-print" href="#sim-tubos">Ensayarlo en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Paso 3: 1 mL es poca solución para 72 horas.</b> En un tubo de 14 mm de diámetro interno forma una capa de unos 6,5 mm, que se va gastando. Según el modelo de esta práctica, a las 24 h la solución de permanganato conserva menos de un 30 % de su concentración, y a las 72 h menos de un quinto. Un criterio como “hasta donde el color es un tercio del inicial” deja entonces de servir. Conviene elegir de entrada “hasta donde se ve color”, contra un fondo blanco.</p></div>
-  <div class="nota extra obs"><p><b>Sobre la figura 30.1.</b> Muestra solo dos de las tres sustancias: falta el azul de metileno. Llama <i>d</i> a la distancia que el texto llama <i>x</i>. Además, los tubos no coinciden con el gráfico: según el gráfico, a las 72 h el permanganato avanzó unos 27 mm, y contra la regla dibujada el color llega a unos 20 mm.</p></div>
+  
+  <div class="nota extra"><p><b>La tercera sustancia.</b> El azul de metileno no está dibujado: avanza menos que las otras dos.</p></div>
   <div class="nota extra"><p><b>La segunda ley está en la figura.</b> El texto de 30.1 la nombra y la figura la escribe: ∂<i>C</i>/∂<i>t</i> = <i>D</i> ∂<sup>2</sup><i>C</i>/∂<i>x</i><sup>2</sup>. Dice que la concentración cambia más rápido donde su perfil es más curvo.</p></div>
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="30.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 30</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El agar caliente produce quemaduras. El permanganato y el sulfato de cobre son nocivos y manchan: usar guantes. Residuos: los geles con cobre o con permanganato se retiran de los tubos y se desechan como residuo sólido con metales (anexo A.3); los de azul de metileno, como residuo sólido común.</p>
+  <p class="lead">El agar caliente produce quemaduras. El permanganato y el sulfato de cobre son nocivos y manchan: usar guantes y anteojos. Residuos: retirar antes la solución que queda sobre el gel (la de cobre va a metales pesados; la de permanganato se reduce con bisulfito o tiosulfato hasta decoloración y después va a metales pesados); los geles con cobre o con permanganato se retiran de los tubos y se desechan como residuo sólido con metales (anexo A.3); los de azul de metileno, como residuo sólido común.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Falta decir qué se hace con el líquido que queda arriba.</b> A las 72 h todavía hay solución sobre el gel. El anexo A.3 indica reducir el permanganato con bisulfito o tiosulfato hasta decoloración antes de llevarlo a metales pesados, y mantener los oxidantes lejos de lo orgánico (el agar lo es). El sulfato de cobre sobrante va al recipiente de metales pesados.</p></div>
+  
 
 </section>
 
@@ -584,24 +592,24 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 30</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 30.1: Avance del frente coloreado" data-orden="1">
     <div class="datos-cab"><label class="campo">Temperatura (°C)<input id="d-T" inputmode="decimal" data-guardar></label>
-      <label class="campo cx">Criterio de color usado<input id="d-cri" data-guardar placeholder="Por ejemplo: hasta donde se ve color"></label></div>
+      <label class="campo"><span>Criterio de color usado</span><input id="d-cri" data-guardar placeholder="Por ejemplo: hasta donde se ve color"></label></div>
     <div class="tabla-wrap"><table class="reg" id="cuadro-30-1"><thead><tr><th>Tiempo (h)</th><th></th><th>1</th><th>2</th><th>4</th><th>24</th><th>48</th><th>72</th></tr></thead><tbody id="c301"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 30.1:</b> Avance del frente coloreado.<br><span class="tag">Complementario</span> Cada fila se dividió en dos tubos y su promedio, y se agregaron el tiempo exacto y el criterio de color.</p>
+    <p class="cuadro-cap"><b>Cuadro 30.1:</b> Avance del frente coloreado.<br>Cada fila tiene lugar para los dos tubos, y se agregó el tiempo exacto. <span class="tag">Complementario</span> El promedio se calcula solo.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-traer">Traer lo medido en el laboratorio virtual</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <p class="note no-print">“Traer” completa solo las celdas vacías. Si no anotás el tiempo exacto, se usa el del encabezado.</p>
-  <div class="nota extra obs"><p><b>Al cuadro le faltan lugares.</b> El paso 3 pide dos tubos por solución y el paso 4, el tiempo exacto, pero el cuadro tiene una sola celda por tiempo. Tampoco hay dónde anotar el criterio de color, que 30.7 pide definir.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="3" style="margin-top:24px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Grietas o burbujas en el gel, color marrón, cambios de temperatura, film despegado…"></textarea></div>
 </section>
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="30.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 30</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Para cada especie, graficar <i>x</i><sup>2</sup> en función de <i>t</i> y ajustar una recta. Según <i>x</i><sup>2</sup> = 2<i>Dt</i>, la pendiente es 2<i>D</i>.</p>
+  <p>Para cada especie, graficar <i>x</i><sup>2</sup> en función de <i>t</i> y ajustar una recta. Según <i>x</i><sup>2</sup> = 2<i>Dt</i>, la pendiente es 2<i>D</i>. Como el borde visible está más adelante que la distancia <i>x</i> de la ecuación 30.1, el resultado es un coeficiente aparente, mayor que el real. Informarlo junto con el criterio de color.</p>
   <div class="ejemplo"><p><b>Ejemplo.</b> Si el permanganato avanza 13 mm en 24 h: <i>D</i> ≈ <i>x</i><sup>2</sup>/(2<i>t</i>) = (0,013)<sup>2</sup>/(2 × 86 400) = 9,8 × 10<sup>−10</sup> m<sup>2</sup> s<sup>−1</sup>, del orden de los coeficientes de difusión de iones pequeños en agua (alrededor de 1 × 10<sup>−9</sup> m<sup>2</sup> s<sup>−1</sup>).</p></div>
   <p><b>Fuentes de error:</b> el frente no es nítido (la concentración disminuye gradualmente; conviene definir un criterio de color y aplicarlo siempre igual), temperatura variable, evaporación, gel con grietas y reacción del permanganato con el agar (que lo reduce lentamente y lo vuelve marrón).</p>
-  <div class="nota extra obs"><p><b>El criterio de color cambia el valor de <i>D</i>, no solo su precisión (observación principal).</b> Con una solución que no se agotara, <i>x</i> = √(2<i>Dt</i>) sería el lugar donde la concentración cae al 32 % de la inicial. El ojo ve mucho menos que eso. Si el borde se toma en el 1 %, <i>x</i><sup>2</sup> es 13 veces <i>Dt</i>, no 2, y el <i>D</i> calculado con la ecuación 30.1 sale 6,6 veces mayor que el real. En el 0,05 %, 12 veces mayor.</p><p>Aplicar siempre el mismo criterio asegura que <i>x</i><sup>2</sup> sea proporcional a <i>t</i>, pero no corrige ese factor. Por eso, un valor de 1 × 10<sup>−8</sup> m<sup>2</sup> s<sup>−1</sup> para el permanganato no indica por sí solo un error de medición. Se ve en el <a href="#sim-perfil">segundo simulador</a>.</p></div>
-  <div class="nota extra obs"><p><b>Los 13 mm del ejemplo pueden desorientar.</b> Corresponden a la distancia √(2<i>Dt</i>). Con <i>D</i> cercano a 1,6 × 10<sup>−9</sup> m<sup>2</sup> s<sup>−1</sup>, el modelo pone el borde visible del permanganato a unos 5 cm a las 24 h si el agar lo consume despacio. Si lo consume rápido, el avance se detiene antes. No encontramos medidas publicadas en tubos para comprobarlo: conviene hacerlo con un ensayo propio.</p></div>
+  <div class="nota extra"><p><b>Cuánto cambia <i>D</i> con el criterio.</b> Con una solución que no se agotara, √(2<i>Dt</i>) sería el lugar donde la concentración cae al 32 % de la inicial. Si el borde se toma en el 1 %, <i>x</i><sup>2</sup> es 13 veces <i>Dt</i>, no 2, y <i>D</i> sale 6,6 veces mayor. En el 0,05 %, 12 veces.</p><p>Usar siempre el mismo criterio asegura que <i>x</i><sup>2</sup> sea proporcional a <i>t</i>, pero no corrige ese factor. Por eso, un valor de 1 × 10<sup>−8</sup> m<sup>2</sup> s<sup>−1</sup> para el permanganato no indica por sí solo un error de medición. Se ve en el <a href="#sim-perfil">segundo simulador</a>.</p></div>
+  <div class="nota extra"><p><b>El borde visible llega más lejos que los 13 mm del ejemplo.</b> Los 13 mm son la distancia √(2<i>Dt</i>). Con <i>D</i> cercano a 1,6 × 10<sup>−9</sup> m<sup>2</sup> s<sup>−1</sup>, el modelo pone el borde visible del permanganato a unos 5 cm a las 24 h si el agar lo consume despacio. Si lo consume rápido, el avance se detiene antes. Un ensayo propio muestra cuál de los dos casos es el tuyo.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Calculadora: de la distancia a <i>D</i>, y de <i>D</i> al tiempo</h3>
     <p class="note">Usa la ecuación 30.1. Empieza con los datos del ejemplo.</p>
     <div class="calc-z"><label class="campo">Distancia medida (mm)<input id="k-x" inputmode="decimal" data-guardar value="13"></label><label class="campo">Tiempo (h)<input id="k-t" inputmode="decimal" data-guardar value="24"></label><label class="campo">Otra distancia (mm)<input id="k-y" inputmode="decimal" data-guardar value="1"></label></div>
@@ -614,13 +622,13 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="30.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 30</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar <i>x</i> en función de <i>t</i> (curva) y <i>x</i><sup>2</sup> en función de <i>t</i> (recta) para las tres especies. Ordenarlas según su coeficiente de difusión y relacionar el orden con el tamaño de las partículas.</p>
+  <p>Graficar <i>x</i> en función de <i>t</i> (curva) y <i>x</i><sup>2</sup> en función de <i>t</i> (recta) para las tres especies. Ordenarlas según su coeficiente de difusión y relacionar el orden con el tamaño de las partículas y con lo que influye además del tamaño: el agua que arrastran los iones, la adsorción sobre el agar y la intensidad del color.</p>
   <div class="bloque-extra" id="mis-graficos"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus gráficos y tus coeficientes</h3>
     <div data-informe="Gráficos y coeficientes de difusión (30.8)" data-orden="4"><div class="dos-g"><figure class="grafico" id="graf-x"></figure><figure class="grafico" id="graf-x2"></figure></div>
       <div class="tabla-wrap"><table class="reg" id="tabla-D"><thead><tr><th>Especie</th><th>Pendiente (mm²/h)</th><th><i>D</i> = pendiente/2 (10<sup>−10</sup> m²/s)</th><th>R²</th><th>Exponente de <i>t</i></th></tr></thead><tbody id="t-D"></tbody></table></div>
       <p class="explain" id="res-lect"></p></div>
     <p class="note" style="margin-top:12px">Rectas por cuadrados mínimos (anexo A.5.7) con los promedios de los dos tubos. El intervalo de <i>D</i> es del 95 % (<i>t</i> de Student, cuadro A.9) y mide solo la dispersión, no el efecto del criterio de color. El exponente sale de la recta de log <i>x</i> en función de log <i>t</i>: si <i>x</i> es proporcional a √<i>t</i>, vale 0,5.</p></div>
-  <div class="nota extra obs"><p><b>El orden puede no reflejar el tamaño.</b> Hay tres motivos. (1) El borde visible depende de cuánto color da cada sustancia y de su concentración inicial, no solo de <i>D</i>. (2) Los iones se mueven con el agua que los rodea: a dilución infinita, el Cu<sup>2+</sup> tiene un <i>D</i> de 0,73 × 10<sup>−9</sup> m²/s y el MnO<sub>4</sub><sup>−</sup>, más pesado, de 1,63 × 10<sup>−9</sup>. (3) El azul de metileno se adsorbe sobre el agar, y eso lo frena más que su tamaño.</p></div>
+  <div class="nota extra"><p><b>Un ejemplo.</b> A dilución infinita, el Cu<sup>2+</sup> tiene un <i>D</i> de 0,73 × 10<sup>−9</sup> m²/s y el MnO<sub>4</sub><sup>−</sup>, más pesado, de 1,63 × 10<sup>−9</sup>: el cobre arrastra más moléculas de agua. El borde visible, además, depende de cuánto color da cada sustancia y de su concentración inicial.</p></div>
 
 </section>
 
@@ -662,7 +670,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 30, pp. 119–122, y anexos A.3, A.5 y A.10. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -670,7 +678,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -760,7 +768,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1332,8 +1340,8 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 /* =========================================================
    FQ-030 · Difusión en geles: segunda ley de Fick
    (Tomo II, capítulo 30) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1360,7 +1368,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   /* =======================================================
      Modelo de difusión (unidades SI)
      ======================================================= */
-  const HS = [1, 2, 4, 24, 48, 72];                        // tiempos del manual, h
+  const HS = [1, 2, 4, 24, 48, 72];                        // tiempos de la práctica, h
   const CAPA = 6.5e-3, PASO_OPT = 1.4;                     // 1 mL en un tubo de 14 mm: altura (m) y camino óptico (cm)
   /* c0 en mol/L; D a 25 °C en el gel; e: absortividades medias en rojo, verde y azul (L mol-1 cm-1), estimadas */
   const ESP = {
@@ -1462,11 +1470,12 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
     ['Sulfato de cobre(II) 0,5 M', frasco('CuSO₄', '0,5 M', '#4FA3EA')], ['Azul de metileno al 0,1 %', frasco('azul met.', '0,1 %', '#0B2E83')],
     ['Agua destilada', `<g transform="translate(32 0) scale(.56)">${LD.svg.g('piseta')}</g>`]
   ].map(([t, g]) => `<div><svg viewBox="0 0 120 80" aria-hidden="true">${g}</svg>${t}</div>`).join('');
+  $('#galeria-materiales').insertAdjacentHTML('beforeend', `<div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><rect x="45" y="6" width="10" height="112" rx="5" fill="#F4F9FB" stroke="#5F7F93" stroke-width="1.6"/><circle cx="50" cy="122" r="9" fill="#C2452D" stroke="#5F7F93" stroke-width="1.6"/><rect x="48.5" y="54" width="3" height="66" fill="#C2452D"/><path d="M55 16 h6 M55 28 h6 M55 40 h6 M55 52 h6 M55 64 h6 M55 76 h6 M55 88 h6" stroke="#4A5A63"/></svg>Termómetro</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><rect x="44" y="22" width="12" height="14" rx="2" fill="#AEB8BD" stroke="#4A5A63" stroke-width="2"/><circle cx="50" cy="78" r="40" fill="#fff" stroke="#4A5A63" stroke-width="5"/><path d="M50 78 V50 M50 78 L68 88" stroke="#16222A" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="78" r="3" fill="#16222A"/></svg>Reloj</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><g fill="#8DB6EA" stroke="#2F64A3" stroke-width="2.4" stroke-linejoin="round"><path d="M30 128 V84 L20 62 Q18 55 24 54 Q29 54 32 61 L36 70 V30 Q36 24 41 24 Q46 24 46 30 V22 Q46 16 51 16 Q56 16 56 22 V28 Q57 23 62 24 Q66 25 66 31 V40 Q67 36 71 37 Q75 38 75 44 V88 Q75 96 70 102 V128 Z"/><path d="M46 30 V60 M56 28 V60 M66 40 V64" fill="none"/><path d="M28 116 H72 V130 H28 Z" fill="#6F9BD6"/></g></svg>Guantes</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M10 58 H90 V68 Q88 92 70 92 Q55 92 53 75 H47 Q45 92 30 92 Q12 92 10 68 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/></svg>Anteojos de seguridad</div><div>${LD.svg.pieza('balanzaDigital')}Balanza</div><div>${LD.svg.pieza('probeta')}Probeta</div><div>${LD.svg.pieza('varilla')}Varilla</div><div>${LD.svg.pieza('pipetaGraduada')}Pipeta de 1 mL</div>`);
 
   $('#seg-cards').innerHTML = [
     ['Agar caliente', 'Produce quemaduras.', '<path d="M30 30 V68 Q30 74 36 74 H70 Q76 74 76 68 V30" fill="#F4EFD9" stroke="#5F7F93" stroke-width="2.4"/><path d="M42 22 q-6 -7 0 -13 M54 22 q-6 -7 0 -13 M66 22 q-6 -7 0 -13" fill="none" stroke="#C2452D" stroke-width="3" stroke-linecap="round"/>'],
-    ['Usar guantes', 'El permanganato y el sulfato de cobre son nocivos y manchan.', '<path d="M40 74 V46 L30 34 Q28 28 34 29 L43 37 V14 Q43 9 47 9 Q51 9 51 14 V9 Q51 4 55 4 Q59 4 59 9 V12 Q59 8 63 8 Q67 8 67 13 V19 Q67 15 71 15 Q74 15 74 20 V50 L70 74 Z" fill="#7FB2EE" stroke="#2F64A3" stroke-width="2.2" stroke-linejoin="round"/>'],
-    ['Geles con cobre o permanganato', 'Residuo sólido con metales (anexo A.3).', '<path d="M32 22 H78 L74 74 H36 Z" fill="#E3E9EC" stroke="#4A5A63" stroke-width="2.4"/><rect x="28" y="14" width="54" height="9" rx="3" fill="#C2452D"/><text x="55" y="52" text-anchor="middle" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">metales</text>'],
+    ['Usar guantes y anteojos', 'El permanganato y el sulfato de cobre son nocivos y manchan.', '<path d="M40 74 V46 L30 34 Q28 28 34 29 L43 37 V14 Q43 9 47 9 Q51 9 51 14 V9 Q51 4 55 4 Q59 4 59 9 V12 Q59 8 63 8 Q67 8 67 13 V19 Q67 15 71 15 Q74 15 74 20 V50 L70 74 Z" fill="#7FB2EE" stroke="#2F64A3" stroke-width="2.2" stroke-linejoin="round"/>'],
+    ['Geles con cobre o permanganato', 'Retirar antes el líquido. El gel es residuo sólido con metales (anexo A.3).', '<path d="M32 22 H78 L74 74 H36 Z" fill="#E3E9EC" stroke="#4A5A63" stroke-width="2.4"/><rect x="28" y="14" width="54" height="9" rx="3" fill="#C2452D"/><text x="55" y="52" text-anchor="middle" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">metales</text>'],
     ['Geles con azul de metileno', 'Residuo sólido común.', '<path d="M32 22 H78 L74 74 H36 Z" fill="#E3E9EC" stroke="#4A5A63" stroke-width="2.4"/><rect x="28" y="14" width="54" height="9" rx="3" fill="#4A5A63"/><text x="55" y="52" text-anchor="middle" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">común</text>']
   ].map(([t, d, g]) => `<div class="seg-card"><svg viewBox="0 0 110 80" aria-hidden="true">${g}</svg><b>${t}</b>${d}</div>`).join('');
 
@@ -1477,13 +1486,13 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
       ${CAJA(68, 6, 116, ['Permanganato', 'de potasio', '(KMnO₄)'])}${CAJA(196, 6, 92, ['Sulfato', 'de cobre', '(CuSO₄)'])}${gotero(76, 104, V)}${gotero(192, 104, Z)}<circle cx="66" cy="138" r="4" fill="${V}"/><circle cx="182" cy="138" r="4" fill="${Z}"/>
       ${mini(66, 150, 44, 140, 26, V, 5)}${mini(182, 150, 44, 140, 26, Z, 5)}${CAJA(124, 218, 58, ['Gel de', 'agar'])}<path d="M153 236 H172 M95 236 H78" stroke="#16222A" stroke-width="1.5"/></svg>`;
     const fila = (y, c, L) => L.map((l, i) => mini(150 + i * 92, y, 42, 112, 20, c, l, i ? 1 : .8)).join('');
-    let reg = ''; for (let m = 0; m <= 50; m++) reg += `<path d="M484 ${66 + m * 4} h${m % 10 ? m % 5 ? 6 : 10 : 15}" stroke="#16222A" stroke-width="1"/>` + (m % 10 ? '' : `<text class="f-lab" x="504" y="${70 + m * 4}">${m}</text>`);
+    let reg = ''; for (let m = 0; m <= 50; m++) reg += `<path d="M484 ${66 + m * 3} h${m % 10 ? m % 5 ? 6 : 10 : 15}" stroke="#16222A" stroke-width="1"/>` + (m % 10 ? '' : `<text class="f-lab" x="504" y="${70 + m * 3}">${m}</text>`);
     const B = `<svg viewBox="0 0 536 300" role="img" aria-label="Tubos con permanganato y con sulfato de cobre a las 0, 24, 48 y 72 horas: el color baja cada vez más, y más el permanganato">${DEFS}
       ${['0 h', '24 h', '48 h', '72 h'].map((t, i) => CAJA(150 + i * 92, 6, 56, [t])).join('')}${CAJA(56, 84, 88, ['KMnO₄', '(en gel)'])}${CAJA(56, 212, 88, ['CuSO₄', '(en gel)'])}
-      ${fila(46, V, [5, 30, 46, 62])}${fila(178, Z, [5, 24, 38, 52])}<rect x="480" y="38" width="50" height="240" rx="4" fill="#D3E9F8" stroke="#4F86C6"/><text class="f-lab" x="492" y="56">mm</text>${reg}</svg>`;
+      ${fila(46, V, [3, 42, 62, 81])}${fila(178, Z, [3, 31, 46, 61])}<rect x="480" y="38" width="50" height="190" rx="4" fill="#D3E9F8" stroke="#4F86C6"/><text class="f-lab" x="492" y="56">mm</text>${reg}</svg>`;
     const C = `<h4>Segunda ley de Fick <span style="font-weight:500">(1D)</span></h4><div class="formula" aria-label="Derivada de C respecto de t igual a D por la derivada segunda de C respecto de x"><span class="frac"><span>∂C</span><span>∂t</span></span><span class="up">=</span><span>D</span><span class="frac"><span>∂<sup class="up">2</sup>C</span><span>∂x<sup class="up">2</sup></span></span></div><p><i>C</i>: concentración<br><i>D</i>: coeficiente de difusión<br><i>t</i>: tiempo<br><i>x</i>: distancia</p>`;
     const PK = [[0, 0], [24, 200], [48, 430], [72, 730]], PC = [[0, 0], [24, 110], [48, 240], [72, 410]];
-    const G = graf({ W: 520, x: [0, 78], y: [0, 800], ny: 8, xl: 't (h)', yl: 'd² (mm²)', ley: [[V, 'KMnO₄', 'hueco'], [Z, 'CuSO₄', 'hueco']], aria: 'Distancia al cuadrado en función del tiempo: el permanganato llega a unos 730 mm² a las 72 h y el sulfato de cobre a unos 410', draw: (X, Y) => [[PK, V], [PC, Z]].map(([P, c]) => `<path d="M${P.map(p => X(p[0]) + ' ' + Y(p[1])).join(' L')}" fill="none" stroke="${c}" stroke-width="2"/>` + P.map(p => pto(X(p[0]), Y(p[1]), c, 1)).join('')).join('') + CAJA(X(22), Y(770), 104, ['d² = 2 D t']) });
+    const G = graf({ W: 520, x: [0, 78], y: [0, 800], ny: 8, xl: 't (h)', yl: 'x² (mm²)', ley: [[V, 'KMnO₄', 'hueco'], [Z, 'CuSO₄', 'hueco']], aria: 'Distancia al cuadrado en función del tiempo: el permanganato llega a unos 730 mm² a las 72 h y el sulfato de cobre a unos 410', draw: (X, Y) => [[PK, V], [PC, Z]].map(([P, c]) => `<path d="M${P.map(p => X(p[0]) + ' ' + Y(p[1])).join(' L')}" fill="none" stroke="${c}" stroke-width="2"/>` + P.map(p => pto(X(p[0]), Y(p[1]), c, 1)).join('')).join('') + CAJA(X(22), Y(770), 104, ['x² = 2 D t']) });
     const d1 = `<svg class="d" viewBox="0 0 88 70" aria-hidden="true"><path d="M24 24 V70 M64 24 V70" stroke="#5F7F93" stroke-width="2.4"/><rect x="25" y="38" width="38" height="12" fill="${V}"/><rect x="25" y="50" width="38" height="20" fill="${GEL}"/><path d="M20 20 Q44 2 68 20 L72 34 L64 30 L56 35 L44 30 L32 35 L24 30 L16 34 Z" fill="#D9ECF5" stroke="#5F7F93" stroke-width="1.8"/><path d="M20 21 H68" stroke="#C9801B" stroke-width="3"/></svg>`;
     const d2 = '<svg class="d" viewBox="0 0 88 70" aria-hidden="true"><path d="M12 8 V48" stroke="#5F7F93" stroke-width="9" stroke-linecap="round"/><path d="M12 24 V50" stroke="#C2452D" stroke-width="4"/><circle cx="12" cy="56" r="9" fill="#C2452D"/><rect x="28" y="22" width="58" height="28" rx="5" fill="#0F1A22"/><text x="57" y="41" text-anchor="middle" class="svg-visor" style="font-size:14px">25,0 °C</text></svg>';
     $('#fig301').innerHTML = `<div class="fa">${A}</div><div class="fb">${B}</div><div class="fc">${C}</div><div class="fd">${G}</div><div class="fe">${ALERTA}<span>Tapar los tubos con film para que el gel no se seque.</span>${d1}</div><div class="fe">${ALERTA}<span>Dejarlos quietos y a temperatura constante.</span>${d2}</div>`;
@@ -1512,9 +1521,9 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   if (!S1.v) S1.v = KS.map(() => [U(.97, 1.03), U(.97, 1.03)]);
   (function tubos() {
     const raiz = $('#sim-tubos'), s = { t: 0, e: 'K', tubo: 1, y: 20 }; let R = {}, msg = null;
-    raiz.innerHTML = `<h3>1 · Los tubos durante 72 horas <span class="tag">Simulador</span> <span class="ref manual">30.4, pasos 3 y 4</span></h3>
+    raiz.innerHTML = `<h3>1 · Los tubos durante 72 horas <span class="tag">Simulador</span> <span class="ref sec">30.4, pasos 3 y 4</span></h3>
       <div class="sim-grid"><div class="fija"><div class="escena" id="s1-esc"></div></div><div class="pila">
-        <div class="grupo"><p>Tiempo</p><div class="chips" id="s1-h" role="group" aria-label="Horas del manual">${[0, ...HS].map(h => `<button type="button" data-v="${h}">${h} h</button>`).join('')}</div>
+        <div class="grupo"><p>Tiempo</p><div class="chips" id="s1-h" role="group" aria-label="Horas de observación">${[0, ...HS].map(h => `<button type="button" data-v="${h}">${h} h</button>`).join('')}</div>
           <label class="campo" style="margin-top:8px"><span>Hora: <b id="s1-tv"></b></span><input type="range" id="s1-t" min="0" max="1000" value="0"></label></div>
         <div class="grupo"><p>Tu lectura</p><div class="chips" id="s1-e" role="group" aria-label="Especie">${KS.map(k => `<button type="button" data-v="${k}">${ESP[k].h}</button>`).join('')}</div>
           <div class="chips" id="s1-n" role="group" aria-label="Tubo" style="margin-top:8px"><button type="button" data-v="1">Tubo 1</button><button type="button" data-v="2">Tubo 2</button></div>
@@ -1529,7 +1538,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
           <div class="botones" style="margin-top:8px"><button class="btn warn sm" type="button" id="s1-nuevo">Descartar lecturas y preparar tubos nuevos</button></div><div class="note" id="s1-fijo" style="margin-top:8px"></div></div>
       </div></div>
       <div class="bitacora pie-tabla" data-informe="Registro del laboratorio virtual: avance del frente" data-orden="7" id="s1-log"></div>
-      <p class="modelo"><b>Modelo.</b> Segunda ley de Fick en una dimensión, resuelta paso a paso, con 1 mL de solución que se mantiene pareja y se va agotando (6,5 mm de altura en un tubo de 14 mm de diámetro interno). El color sigue la ley de Lambert-Beer. <b>No son del manual:</b> los coeficientes en el gel a 25 °C, en 10<sup>−10</sup> m²/s (permanganato 16, sulfato de cobre 6, azul de metileno 1, que ya incluye su adsorción), las medidas del tubo, las absortividades y la velocidad con que el agar consume el permanganato, que son supuestos. <i>D</i> cambia con la temperatura según la viscosidad del agua. El ayudante redondea a 0,5 mm y se equivoca en alrededor de medio milímetro. No se simulan la evaporación ni el calor del día.</p>`;
+      <p class="modelo"><b>Modelo.</b> Segunda ley de Fick en una dimensión, resuelta paso a paso, con 1 mL de solución que se mantiene pareja y se va agotando (6,5 mm de altura en un tubo de 14 mm de diámetro interno). El color sigue la ley de Lambert-Beer. <b>Valores del modelo:</b> los coeficientes en el gel a 25 °C, en 10<sup>−10</sup> m²/s (permanganato 16, sulfato de cobre 6, azul de metileno 1, que ya incluye su adsorción), las medidas del tubo, las absortividades y la velocidad con que el agar consume el permanganato, que son supuestos. <i>D</i> cambia con la temperatura según la viscosidad del agua. El ayudante redondea a 0,5 mm y se equivoca en alrededor de medio milímetro. No se simulan la evaporación ni el calor del día.</p>`;
     function calcular() { R = {}; KS.forEach((k, j) => { [1, 2].forEach(n => { R[k + n] = resolver(ESP[k].D * fT(S1.T) * S1.v[j][n - 1], k === 'K' && +S1.reac ? Math.LN2 / (S1.reac * 3600) : 0, 72 * 3600); }); }); }
     /** Estado interpolado en el tiempo t (h). */
     function estado(k, n, h) {
@@ -1601,7 +1610,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
      ======================================================= */
   (function criterio() {
     const raiz = $('#sim-perfil'), s = { t: 24, u: -2, D: 'K', f: 'inf' };
-    raiz.innerHTML = `<h3>2 · Dónde termina el color <span class="tag">Simulador</span> <span class="ref manual">30.1 y 30.7</span></h3>
+    raiz.innerHTML = `<h3>2 · Dónde termina el color <span class="tag">Simulador</span> <span class="ref sec">30.1 y 30.7</span></h3>
       <div class="grupo"><div class="opc" style="margin-top:0"><label class="campo"><span>Criterio: el borde está donde queda el <b id="s2-uv"></b></span><input type="range" id="s2-u" min="-4" max="-0.3" step="0.01"></label>
         <label class="campo"><span>Tiempo: <b id="s2-tv"></b></span><input type="range" id="s2-t" min="1" max="72" step="1"></label>
         <label class="campo">Especie<select id="s2-D">${KS.map(k => `<option value="${k}">${ESP[k].n}</option>`).join('')}</select></label>
@@ -1609,7 +1618,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
         <div class="chips" id="s2-c" role="group" aria-label="Criterios de ejemplo" style="margin-top:10px"><button type="button" data-v="-0.4985">32 %</button><button type="button" data-v="-1">10 %</button><button type="button" data-v="-2">1 %</button><button type="button" data-v="-3.3">0,05 %</button></div></div>
       <div class="dos-g"><div class="grafico" id="s2-g1"></div><div class="grafico" id="s2-g2"></div></div>
       <div class="readouts" id="s2-ro"></div><p class="explain" id="s2-msg" style="margin-top:12px" aria-live="polite"></p>
-      <p class="modelo"><b>Modelo.</b> Solución exacta de la segunda ley de Fick en un gel muy largo. Si la solución no se agota, <i>C</i>/<i>C</i><sub>0</sub> = erfc[<i>x</i>/(2√(<i>Dt</i>))]. Con 1 mL se supone una capa de 6,5 mm siempre pareja. No incluye la reacción con el agar. <b>Los coeficientes <i>D</i> no son del manual</b>: son los del primer simulador, a 25 °C.</p>`;
+      <p class="modelo"><b>Modelo.</b> Solución exacta de la segunda ley de Fick en un gel muy largo. Si la solución no se agota, <i>C</i>/<i>C</i><sub>0</sub> = erfc[<i>x</i>/(2√(<i>Dt</i>))]. Con 1 mL se supone una capa de 6,5 mm siempre pareja. No incluye la reacción con el agar. Los coeficientes <i>D</i> son los del primer simulador, a 25 °C.</p>`;
     function pintar() {
       const D = ESP[s.D].D, h = s.f === 'inf' ? Infinity : CAPA, u = Math.pow(10, s.u), t = s.t * 3600, x = frente(u, t, D, h) * 1000, q = Math.sqrt(2 * D * t) * 1000, col = ESP[s.D].col, W = anchoG($('#s2-g1'));
       const F = Array.from({ length: 73 }, (_, i) => [i, (frente(u, i * 3600, D, h) * 1000) ** 2]), ap = x * x * 1e-6 / 2 / t;
@@ -1633,7 +1642,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
      ======================================================= */
   (function azar() {
     const raiz = $('#sim-azar'), N = 600, MAX = 400; let X, Y, n, H, sigue = false;
-    raiz.innerHTML = `<h3>3 · El azar que hace avanzar <span class="tag">Simulador</span> <span class="ref manual">30.1</span></h3>
+    raiz.innerHTML = `<h3>3 · El azar que hace avanzar <span class="tag">Simulador</span> <span class="ref sec">30.1</span></h3>
       <div class="escena"><canvas id="s3-cv" role="img" aria-label="Partículas que parten de una línea central y se separan al azar"></canvas></div>
       <div class="botones" style="margin:12px 0"><button class="btn sm" type="button" id="s3-play">Empezar</button><button class="btn ghost sm" type="button" id="s3-uno">Dar un paso</button><button class="btn ghost sm" type="button" id="s3-cero">Volver al inicio</button></div>
       <div class="readouts" id="s3-ro"></div><div class="grafico" id="s3-g"></div><p class="explain" id="s3-msg"></p>

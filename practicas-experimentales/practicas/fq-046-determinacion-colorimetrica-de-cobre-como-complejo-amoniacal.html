@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -467,7 +475,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -486,7 +494,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <div class="in">
     <p class="serie"><b>FQ-046</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 46 · En el manual: FQ-ESP-002</p>
+    <p class="cat">Tomo II · Capítulo 46 · Código del capítulo: FQ-ESP-002</p>
     <h1>Determinación colorimétrica de cobre como complejo amoniacal</h1>
   </div>
   <div class="pie">
@@ -503,7 +511,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <p>La base cuantitativa es la ley de Lambert-Beer: la absorbancia es proporcional a la concentración del absorbente y al espesor de la cubeta,</p>
   <div class="formula ec" aria-label="A igual a épsilon por b por c. Ecuación 46.2"><span><i>A</i> = <i>ε b c</i></span><span class="up eq-n">(46.2)</span></div>
   <p>donde <i>ε</i> es la absortividad molar (en M<sup>−1</sup> cm<sup>−1</sup>), característica de la sustancia y de la longitud de onda. En la práctica no se usa un valor de tabla de <i>ε</i>, sino una curva de calibración: se miden patrones de concentración conocida, tratados igual que la muestra, y la concentración de la muestra se interpola en la recta. La ley se cumple en soluciones diluidas; a absorbancias altas suelen aparecer desviaciones.</p>
-  <div class="nota extra obs"><p><b>En los matraces hay dos complejos, no uno.</b> El amoníaco al 25 % es 13,4 M (cuadro A.15); diluido 1:1 y llevado de 5 a 25 mL queda cerca de 1,3 M. Con tanto amoníaco, parte del cobre toma una quinta molécula: [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> + NH<sub>3</sub> ⇌ [Cu(NH<sub>3</sub>)<sub>5</sub>]<sup>2+</sup>. Con la constante de Bjerrum (0,26 M<sup>−1</sup> a 25 °C), cerca de una cuarta parte está como pentaamín, que absorbe más y con un máximo más hacia el rojo. La recta sigue siendo recta, porque la proporción es casi la misma en todos los patrones; pero depende de cuánto amoníaco se puso. Es la mejor razón para tratar igual a patrones y muestra. Se ve en <a href="#sim-lambda">¿Dónde conviene medir?</a></p></div>
+  <div class="nota extra"><p><b>En los matraces hay dos complejos, no uno.</b> El amoníaco al 25 % es 13,4 M (cuadro A.15); diluido 1:1 y llevado de 5 a 25 mL queda cerca de 1,3 M. Con tanto amoníaco, parte del cobre toma una quinta molécula: [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> + NH<sub>3</sub> ⇌ [Cu(NH<sub>3</sub>)<sub>5</sub>]<sup>2+</sup>. Con la constante de Bjerrum (0,26 M<sup>−1</sup> a 25 °C), cerca de una cuarta parte está como pentaamín, que absorbe más y con un máximo más hacia el rojo. La recta sigue siendo recta, porque la proporción es casi la misma en todos los patrones; pero depende de cuánto amoníaco se puso. Es la mejor razón para tratar igual a patrones y muestra. Se ve en <a href="#sim-lambda">¿Dónde conviene medir?</a></p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="46.2">
@@ -518,43 +526,43 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="46.3, 46.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Espectrofotómetro o colorímetro, cubetas de 1 cm, matraces aforados de 25 mL, buretas o pipetas graduadas de 5 mL, pipeta aforada de 5 mL y propipeta.</p>
+  <p><b>Materiales.</b> Espectrofotómetro o colorímetro, cubetas de 1 cm, siete matraces aforados de 25 mL, buretas o pipetas graduadas de 5 mL, pipeta aforada de 5 mL, propipeta, campana, guantes, anteojos, papel tisú, embudo y papel de filtro.</p>
   <p><b>Reactivos.</b> Solución patrón de sulfato de cobre(II) 0,100 M, amoníaco al 25 % diluido 1:1 con agua, muestra problema y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Para el patrón de cobre, mejor la bureta.</b> El manual deja elegir, pero el primer patrón lleva 1,0 mL: con la bureta de 25 mL (± 0,03 mL, cuadro A.8) la incertidumbre es del 3 %; con una pipeta graduada de ± 0,05 mL, del 5 %. El cuadro da ese valor para la de 10 mL y no incluye la de 5 mL: hay que mirar la que está grabada en la pipeta.</p></div>
-  <div class="nota extra obs"><p><b>Faltan en la lista:</b> campana, guantes y anteojos (46.5), papel tisú para las cubetas y material para filtrar una muestra turbia (46.7). Y conviene contar los matraces de 25 mL: hacen falta siete (cinco patrones, blanco y muestra).</p></div>
+  <div class="nota extra"><p><b>Para el patrón de cobre, mejor la bureta.</b> Se puede elegir, pero el primer patrón lleva 1,0 mL: con la bureta de 25 mL (± 0,03 mL, cuadro A.8) la incertidumbre es del 3 %; con una pipeta graduada de ± 0,05 mL, del 5 %. La tolerancia está grabada en la pipeta.</p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 46.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 46.10</span></h3>
   <div class="fds-grid">
-    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Amoníaco (hidróxido de amonio, 25 % a 28 %) (NH<sub>3</sub>(aq))</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314, H335, H400 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Sulfato de cobre: lesiones oculares graves.</b> La ficha de Labkem del pentahidrato indica H302, H318 y H410, con GHS05 además de GHS07 y GHS09. H318 (lesiones oculares graves) es más severo que el H319 (irritación) del manual: los anteojos hacen falta también al preparar el patrón. Para el amoníaco al 25 %, la ficha de Labbox coincide con el manual; la de Sigma-Aldrich (producto 30501) agrega H410. Vale la del frasco que se use.</p></div>
+  <div class="nota extra"><p><b>Las fichas cambian con el proveedor.</b> Para el amoníaco al 25 %, la ficha de Labbox trae esas mismas indicaciones; la de Sigma-Aldrich (producto 30501) agrega H410. Vale la del frasco que se use.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="46.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-46-1"><div class="escena" id="fig461"></div>
     <figcaption><b>Figura 46.1:</b> Curva de calibración para la determinación colorimétrica de cobre.</figcaption></figure>
-  <div class="nota extra obs"><p><b>La figura y el ejemplo no usan la misma recta.</b> Se redibujó con los datos del original. En el gráfico, el patrón de 0,020 M da <i>A</i> = 1,2: la pendiente es 60 M<sup>−1</sup> y la muestra, con <i>A</i> = 0,642, tiene 0,011 M. En el ejemplo de 46.7 la pendiente es 51 M<sup>−1</sup> y la muestra da 0,62. Los dos son coherentes por separado, pero no se pueden mezclar: 0,642 con la pendiente 51 daría 0,0126 M. Con los datos de Bjerrum y el amoníaco de esta práctica se espera una pendiente cercana a 56 M<sup>−1</sup> a 600 nm; 51 es la del tetraamín solo.</p></div>
+  <div class="nota extra"><p><b>Qué pendiente esperar.</b> 51 M<sup>−1</sup> es la del tetraamín solo. Con los datos de Bjerrum y el amoníaco de esta práctica se espera una pendiente cercana a 56 M<sup>−1</sup> a 600 nm.</p></div>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>En cinco matraces de 25 mL colocar 1,0; 2,0; 3,0; 4,0 y 5,0 mL de patrón de cobre. Agregar a cada uno 5 mL de amoníaco diluido (bajo campana) y completar a volumen con agua. Las concentraciones son 0,004 a 0,020 M.<br><a class="ir no-print" href="#sim-mesa">Prepararlos en la mesada virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Preparar el blanco: 5 mL de amoníaco diluido en 25 mL.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Tratar la muestra igual: 5,00 mL de muestra con 5 mL de amoníaco, en un matraz de 25 mL.<br><a class="ir no-print" href="#sim-nh3">¿Alcanza el amoníaco? →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Tratar la muestra igual: 5,00 mL de muestra con 5 mL de amoníaco, en un matraz de 25 mL. Si la lectura supera la del patrón de 0,020 M, repetir con menos muestra y los mismos 5 mL de amoníaco. Si la muestra está en ácido, agregar además el amoníaco que gasta ese ácido.<br><a class="ir no-print" href="#sim-nh3">¿Alcanza el amoníaco? →</a></div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Fijar el espectrofotómetro en la <i>λ</i><sub>máx</sub> hallada en FQ-ESP-001 (unos 600 nm), ajustar el cero con el blanco y medir patrones y muestra, del más diluido al más concentrado.<br><a class="ir no-print" href="#sim-lambda">¿Dónde conviene medir? →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>¿Qué muestras entran en la curva?</b> Con 5,00 mL en 25 mL, el matraz queda entre 0,004 y 0,020 M solo si la muestra original tiene entre 0,020 y 0,100 M de cobre (1,3 a 6,4 g L<sup>−1</sup>). Si está más concentrada, se toma menos muestra (y el factor deja de ser 5), sin cambiar los 5 mL de amoníaco. El procedimiento no lo dice.</p></div>
-  <div class="nota extra obs"><p><b>Si la muestra viene en ácido, 5 mL de amoníaco pueden no alcanzar.</b> Para llevar a solución un metal o un fungicida se suele usar ácido, que gasta amoníaco: cada mol de H<sup>+</sup> se lleva un mol de NH<sub>3</sub>. Los 5 mL aportan unos 33 mmol; 5 mL de una muestra en ácido nítrico 6 M consumen 30. Lo que tiene que ser igual en patrones y muestra es el amoníaco que <i>sobra</i>, no los mililitros agregados.</p></div>
+  <div class="nota extra"><p><b>¿Qué muestras entran en la curva?</b> Con 5,00 mL en 25 mL, el matraz queda entre 0,004 y 0,020 M solo si la muestra original tiene entre 0,020 y 0,100 M de cobre (1,3 a 6,4 g L<sup>−1</sup>). Si está más concentrada, se toma menos muestra (y el factor deja de ser 5), sin cambiar los 5 mL de amoníaco.</p></div>
+  <div class="nota extra"><p><b>Si la muestra viene en ácido, 5 mL de amoníaco pueden no alcanzar.</b> Para llevar a solución un metal o un fungicida se suele usar ácido, que gasta amoníaco: cada mol de H<sup>+</sup> se lleva un mol de NH<sub>3</sub>. Los 5 mL aportan unos 33 mmol; 5 mL de una muestra en ácido nítrico 6 M consumen 30. Lo que tiene que ser igual en patrones y muestra es el amoníaco que <i>sobra</i>, no los mililitros agregados.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="46.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p>El amoníaco concentrado es corrosivo y sus vapores irritan los ojos y las vías respiratorias: manipularlo bajo campana, con guantes y anteojos. El sulfato de cobre es nocivo y muy tóxico para la vida acuática.</p>
-  <p><b>Residuos:</b> todas las soluciones de cobre van al frasco de metales pesados (anexo A.3).</p>
-  <div class="nota extra obs"><p><b>El tratamiento del anexo no alcanza para este residuo.</b> A.3.3 propone llevar los metales pesados a pH 9 a 10 para precipitar los hidróxidos. Según el cálculo de equilibrio, con este exceso de amoníaco el cobre sigue disuelto como complejo a ese pH: el líquido queda azul y no hay hidróxido que decantar. Además, puede redisolver el cobre, el cinc o el níquel de otros residuos ya precipitados. Conviene un frasco aparte, bien tapado, rotulado “cobre con amoníaco”, para el gestor. No se vuelca el líquido mientras se vea azul.</p></div>
-  <div class="nota extra obs"><p><b>Nunca con lavandina, ni con residuos de plata.</b> Con hipoclorito, el amoníaco forma cloraminas tóxicas (cuadro A.3). Con sales de plata puede dar, al guardarse, sólidos que explotan. Con residuos ácidos concentrados la neutralización calienta y salpica.</p></div>
+  <p><b>Residuos:</b> todas las soluciones de cobre con amoníaco van a un frasco aparte, bien tapado, rotulado “cobre con amoníaco”, para el gestor. No se mezclan con los demás metales pesados ni se tratan como indica A.3.3.</p>
+  <div class="nota extra"><p><b>Por qué va aparte.</b> A.3.3 propone llevar los metales pesados a pH 9 a 10 para precipitar los hidróxidos. Según el cálculo de equilibrio, con este exceso de amoníaco el cobre sigue disuelto como complejo a ese pH: el líquido queda azul y no hay hidróxido que decantar. Además, puede redisolver el cobre, el cinc o el níquel de otros residuos ya precipitados. No se vuelca el líquido mientras se vea azul.</p></div>
+  <div class="nota extra"><p><b>Nunca con lavandina, ni con residuos de plata.</b> Con hipoclorito, el amoníaco forma cloraminas tóxicas (cuadro A.3). Con sales de plata puede dar, al guardarse, sólidos que explotan. Con residuos ácidos concentrados la neutralización calienta y salpica.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Qué se hace con cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada uno.</p></div>
@@ -594,10 +602,10 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="46.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Ajustar la recta <i>A</i> = <i>m c</i> + <i>b</i> por cuadrados mínimos (anexo A.5) y calcular <i>c</i><sub>muestra</sub> = (<i>A</i> − <i>b</i>)/<i>m</i>. Como la muestra se diluyó de 5 a 25 mL, la concentración original es cinco veces mayor. Con <i>b</i> = 1 cm, la pendiente es <i>ε</i>.</p>
+  <p>Ajustar la recta <i>A</i> = <i>m c</i> + <i>b</i> por cuadrados mínimos (anexo A.5) y calcular <i>c</i><sub>muestra</sub> = (<i>A</i> − <i>b</i>)/<i>m</i>. Como la muestra se diluyó de 5 a 25 mL, la concentración original es cinco veces mayor. Con un espesor de cubeta de 1 cm (la <i>b</i> de la ecuación 46.2, no la ordenada al origen), la pendiente es <i>ε</i>.</p>
   <p><b>Ejemplo.</b> Si la pendiente es 51 M<sup>−1</sup> (<i>ε</i> ≈ 51 M<sup>−1</sup> cm<sup>−1</sup>), la ordenada es casi nula y la muestra da <i>A</i> = 0,62: <i>c</i> = 0,62/51 = 0,0122 M en el matraz, 5 × 0,0122 = 0,061 M en la muestra original, es decir, 0,061 × 63,55 = 3,9 g L<sup>−1</sup> de cobre.</p>
   <p><b>Fuentes de error:</b> errores de volumen en los patrones, cantidad insuficiente de amoníaco (queda cobre sin complejar), cubetas sucias, muestras turbias (filtrar) y lecturas fuera del intervalo de los patrones (no extrapolar).</p>
-  <div class="nota extra obs"><p><b>Hay dos <i>b</i> distintas.</b> En la ecuación 46.2, <i>b</i> es el espesor de la cubeta; en la recta <i>A</i> = <i>m c</i> + <i>b</i>, es la ordenada al origen. “Con <i>b</i> = 1 cm” se refiere a la primera. En el anexo A.5.7, además, la pendiente se llama <i>a</i>.</p></div>
+  <div class="nota extra"><p><b>Otra letra que cambia.</b> En el anexo A.5.7 la pendiente se llama <i>a</i>; acá, <i>m</i>.</p></div>
   <div data-informe="Cálculos (complementario)" data-orden="4">
     <h3 class="no-print">Tus resultados <span class="tag">Complementario</span></h3>
     <div class="dl">
@@ -616,7 +624,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="46.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar la absorbancia en función de la concentración, con la recta de ajuste y su coeficiente de determinación. Ubicar la muestra en la recta e informar la concentración con su incertidumbre.</p>
+  <p>Graficar la absorbancia en función de la concentración, con la recta de ajuste y su coeficiente de determinación. Ubicar la muestra en la recta e informar la concentración con su incertidumbre, calculada con la fórmula que sigue a los gráficos.</p>
   <div data-informe="Curva de calibración (46.8)" data-orden="5">
     <figure class="grafico ancho" id="graf-cal" style="margin:0"></figure>
     <p class="note" id="cal-txt" style="margin-top:10px"></p>
@@ -626,7 +634,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <figure class="grafico ancho" id="graf-res" style="margin:0"></figure>
     <p class="note" id="res-txt" style="margin-top:10px"></p>
   </div>
-  <div class="nota extra obs"><p><b>Se pide la incertidumbre, pero no se dice cómo calcularla.</b> Tampoco está en el anexo A.5. La fórmula habitual para una muestra interpolada en una recta de <i>n</i> patrones y leída <i>k</i> veces es</p>
+  <div class="nota extra"><p><b>Incertidumbre de la concentración.</b> La fórmula habitual para una muestra interpolada en una recta de <i>n</i> patrones y leída <i>k</i> veces es</p>
     <p style="text-align:center"><i>s<sub>c</sub></i> = (<i>s<sub>y</sub></i>/<i>m</i>) · √[ 1/<i>k</i> + 1/<i>n</i> + (<i>A</i> − <i>Ā</i>)<sup>2</sup>/(<i>m</i><sup>2</sup> Σ(<i>c<sub>i</sub></i> − <i>c̄</i>)<sup>2</sup>) ],</p>
     <p>con <i>s<sub>y</sub></i> = √[Σ(<i>A<sub>i</sub></i> − <i>m c<sub>i</sub></i> − <i>b</i>)<sup>2</sup>/(<i>n</i> − 2)]. El intervalo del 95 % es ± <i>t s<sub>c</sub></i>; con cinco patrones hay 3 grados de libertad y <i>t</i> = 3,18 (cuadro A.9). Después se multiplica por el factor de dilución. Esta cuenta no incluye los errores que afectan a todos los patrones por igual, como un patrón de cobre mal preparado.</p></div>
   <div class="pregunta" data-informe="Resultado y linealidad" data-orden="8" style="margin-top:18px"><label for="disc-lin" style="font-weight:600">Informá la concentración con su incertidumbre y comentá si se cumple la ley de Lambert-Beer en este intervalo.</label><textarea id="disc-lin" data-guardar></textarea></div>
@@ -667,7 +675,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 46, pp. 183–186, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -675,7 +683,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -765,7 +773,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1336,9 +1344,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* practicas/FQ-046-determinacion-colorimetrica-de-cobre-como-complejo-amoniacal/practica.js */
 /* =========================================================
    FQ-046 · Determinación colorimétrica de cobre como complejo amoniacal
-   (Tomo II, capítulo 46; en el manual, FQ-ESP-002) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   (Tomo II, capítulo 46; en la práctica, FQ-ESP-002) — recursos propios.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1359,10 +1367,10 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Modelo químico
      ======================================================= */
-  // Del manual: patrón 0,100 M, matraces de 25 mL, amoníaco 13,4 M (cuadro A.15) diluido 1:1
+  // Datos de la práctica: patrón 0,100 M, matraces de 25 mL, amoníaco 13,4 M (cuadro A.15) diluido 1:1
   const C_CU = 0.1, V_M = 25, C_N = 6.7, M_CU = 63.55, NOM = [.004, .008, .012, .016, .02];
   const KW = 1e-14, KA = 5.6e-10;                              // Ka del NH4+: cuadro del anexo A
-  // No son del manual: constantes sucesivas (Martell y Smith) y K5 (Bjerrum, 1932), a 25 °C
+  // Valores del modelo: constantes sucesivas (Martell y Smith) y K5 (Bjerrum, 1932), a 25 °C
   const BETA = [1, 10 ** 4.04, 10 ** 7.47, 10 ** 10.27, 10 ** 11.75, 10 ** 11.75 * .26];
   // Supuesto: hidróxido recién precipitado, mucho más soluble que el del cuadro A.17 (2,2e-20)
   const KPS = 5e-19;
@@ -1445,7 +1453,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const f = `M${L} ${y} L${L} ${bot - r} A${r} ${r} 0 0 0 ${R} ${bot - r} L${R} ${y}`;
     return `<path d="${f} Z" fill="#fff" fill-opacity=".6"/>${hl > 0 ? `<clipPath id="${id}"><path d="${f} Z"/></clipPath><rect x="${L}" y="${bot - hl}" width="${w}" height="${hl}" fill="${col}" clip-path="url(#${id})"/><path d="M${L} ${bot - hl} H${R}" stroke="#8A6A5E" stroke-width="1"/>` : ''}<path d="M${L - 3} ${y - 3} L${L} ${y + 1} L${L} ${bot - r} A${r} ${r} 0 0 0 ${R} ${bot - r} L${R} ${y + 1} L${R + 3} ${y - 3} Z" fill="none" stroke="#5F7F93" stroke-width="1.8" stroke-linejoin="round"/>`;
   }
-  /** Matraz aforado; nivel: 'aforo' o 'medio' (como en la figura del manual). */
+  /** Matraz aforado; nivel: 'aforo' o 'medio' (como en la figura de la práctica). */
   function matraz(x, y, col, nivel, txt) {
     const b = `M${x - 6} ${y + 14} V${y + 58} C${x - 14} ${y + 66} ${x - 34} ${y + 78} ${x - 34} ${y + 104} Q${x - 34} ${y + 126} ${x - 20} ${y + 126} H${x + 20} Q${x + 34} ${y + 126} ${x + 34} ${y + 104} C${x + 34} ${y + 78} ${x + 14} ${y + 66} ${x + 6} ${y + 58} V${y + 14}`, id = 'mz' + (++nClip), yy = nivel === 'medio' ? y + 78 : y + 36;
     return `<path d="${b} Z" fill="#EAF3F8" fill-opacity=".7"/>${col ? `<clipPath id="${id}"><path d="${b} Z"/></clipPath><rect x="${x - 36}" y="${yy}" width="72" height="${y + 128 - yy}" fill="${col}" clip-path="url(#${id})"/>` : ''}<path d="${b}" fill="none" stroke="#16222A" stroke-width="1.7"/><path d="M${x - 8} ${y + 36} H${x + 8}" stroke="#C2452D" stroke-width="1.8"/><path d="M${x - 9} ${y} H${x + 9} L${x + 6} ${y + 15} H${x - 6} Z" fill="#fff" stroke="#16222A" stroke-width="1.5"/>${txt ? `<text class="f-t" x="${x}" y="${y + 108}" text-anchor="middle">${txt}</text>` : ''}`;
@@ -1459,7 +1467,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     esp: `<g transform="translate(2 60) scale(.35)">${aparato(0, 0, 'A = 0,000', 'λ = 600 nm', '#3E6FD0')}</g>`, cub: `<g transform="translate(26 14)">${cubeta(0, 10, '#4F7FE0', 70)}</g>`,
     pro: '<ellipse cx="50" cy="46" rx="24" ry="26" fill="#C2452D" stroke="#8F2F1E" stroke-width="1.5"/><rect x="45" y="70" width="10" height="50" rx="3" fill="#C2452D" stroke="#8F2F1E" stroke-width="1.3"/><circle cx="50" cy="34" r="4" fill="#8F2F1E"/><circle cx="38" cy="54" r="4" fill="#8F2F1E"/><circle cx="50" cy="92" r="4" fill="#8F2F1E"/>'
   };
-  $('#galeria-materiales').innerHTML = [[null, 'Espectrofotómetro o colorímetro', PIEZA.esp], [null, 'Cubetas de 1 cm', PIEZA.cub], ['matrazAforado', 'Matraces aforados de 25 mL'], ['bureta', 'Buretas'], ['pipetaGraduada', 'Pipetas graduadas de 5 mL'], ['pipetaAforada', 'Pipeta aforada de 5 mL'], [null, 'Propipeta', PIEZA.pro]]
+  $('#galeria-materiales').innerHTML = [[null, 'Espectrofotómetro o colorímetro', PIEZA.esp], [null, 'Cubetas de 1 cm', PIEZA.cub], ['matrazAforado', 'Matraces aforados de 25 mL'], ['bureta', 'Buretas'], ['pipetaGraduada', 'Pipetas graduadas de 5 mL'], ['pipetaAforada', 'Pipeta aforada de 5 mL'], [null, 'Propipeta', PIEZA.pro], ['embudo', 'Embudo y papel de filtro'], [null, 'Guantes', '<path d="M30 122 V78 L20 58 q-3 -8 4 -9 q5 0 8 7 l4 9 V34 q0 -6 5 -6 t5 6 V26 q0 -6 5 -6 t5 6 V32 q0 -5 5 -5 t5 6 V42 q0 -5 4 -5 t5 6 V84 L68 122 Z" fill="#8FC7E8" stroke="#2F64A3" stroke-width="2"/><path d="M30 110 H69" stroke="#2F64A3" stroke-width="2"/>'], [null, 'Anteojos', '<path d="M8 58 H92 V78 Q90 92 74 92 Q58 92 54 78 H46 Q42 92 26 92 Q10 92 8 78 Z" fill="#DCEFF7" stroke="#33424A" stroke-width="3"/><path d="M8 62 L2 52 M92 62 L98 52" stroke="#33424A" stroke-width="3"/>'], [null, 'Papel tisú', '<path d="M14 66 L30 52 H86 L72 66 Z" fill="#DCE8F0" stroke="#5F7F93" stroke-width="2"/><path d="M14 66 H72 V110 H14 Z M72 66 L86 52 V96 L72 110 Z" fill="#B9D3E3" stroke="#5F7F93" stroke-width="2"/><path d="M34 60 Q38 30 52 34 Q64 26 66 58 Z" fill="#fff" stroke="#8A9BA5" stroke-width="1.6"/>']]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t}</div>`).join('');
 
   const GHS = {
@@ -1479,24 +1487,24 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     [['#DDF1FA', 'Patrón', '0,004 mol/L'], ['#BFE6F7', 'Patrón', '0,008 mol/L'], ['#8AD0F5', 'Patrón', '0,012 mol/L'], ['#4DB1F0', 'Patrón', '0,016 mol/L'], ['#1377DE', 'Patrón', '0,020 mol/L'], ['#EAF6FB', 'Blanco', '(amoníaco)'], ['#8AD0F5', 'Muestra', '']].forEach((q, i) => { const x = 50 + i * 88 + (i > 4 ? 10 : 0); s += matraz(x, 14, q[0], 'aforo', '25 mL') + caja(x - 42, 152, 84, 50) + (q[2] ? T(x, 172, q[1], 13.5) + T(x, 191, q[2], 12.5) : T(x, 182, q[1], 13.5)); });
     s += '<path d="M451 16 V206" stroke="#4A5A63"/>' + caja(658, 14, 228, 192, '#EDF7FC') + T(772, 42, 'Cu²⁺ + 4 NH₃ ⇌ [Cu(NH₃)₄]²⁺', 14.5);
     s += '<path d="M694 66 h-10 v122 h10 M850 66 h10 v122 h-10" fill="none" stroke="#16222A" stroke-width="2"/><path d="M772 127 L722 92 M772 127 L822 92 M772 127 L722 164 M772 127 L822 164" stroke="#16222A" stroke-width="1.8"/><circle cx="772" cy="127" r="24" fill="#8AD0F5" stroke="#16222A" stroke-width="1.8"/>' + T(772, 132, 'Cu²⁺', 15) + T(712, 90, 'NH₃', 15) + T(832, 90, 'NH₃', 15) + T(712, 177, 'NH₃', 15) + T(832, 177, 'NH₃', 15) + T(874, 74, '2+', 14);
-    s += marco(4, 226, 380, 268, AZ) + aparato(22, 332, '<tspan font-style="italic">A</tspan> = 0,642', '<tspan font-style="italic">λ</tspan> ≈ 600 nm', '#6FC4F2') + caja(20, 240, 146, 30) + T(93, 260, 'Espectrofotómetro') + '<path d="M96 270 L116 354" stroke="#16222A" stroke-width="1.8" marker-end="url(#f8)"/>' + caja(268, 288, 110, 62) + T(323, 307, 'Cubeta') + T(323, 325, '(con el complejo', 12.5) + T(323, 341, 'de cobre)', 12.5) + '<path d="M296 350 L240 392" stroke="#fff" stroke-width="4"/><path d="M296 350 L240 392" stroke="#16222A" stroke-width="1.8" marker-end="url(#f8)"/>';
+    s += marco(4, 226, 380, 268, AZ) + aparato(22, 332, '<tspan font-style="italic">A</tspan> = 0,620', '<tspan font-style="italic">λ</tspan> ≈ 600 nm', '#6FC4F2') + caja(20, 240, 146, 30) + T(93, 260, 'Espectrofotómetro') + '<path d="M96 270 L116 354" stroke="#16222A" stroke-width="1.8" marker-end="url(#f8)"/>' + caja(268, 288, 110, 62) + T(323, 307, 'Cubeta') + T(323, 325, '(con el complejo', 12.5) + T(323, 341, 'de cobre)', 12.5) + '<path d="M296 350 L240 392" stroke="#fff" stroke-width="4"/><path d="M296 350 L240 392" stroke="#16222A" stroke-width="1.8" marker-end="url(#f8)"/>';
     const X = c => 460 + c * 20500, Y = a => 432 - a * 155;
     s += marco(392, 226, 504, 268, AZ);
     for (let a = 0; a <= 12; a += 2) s += `<path d="M460 ${Y(a / 10)} H870" stroke="#D5DEE2"/>` + T(452, Y(a / 10) + 5, num(a / 10, 1), 12.5, 'end');
     [0, .004, .008, .012, .016, .02].forEach(c => { s += `<path d="M${X(c)} 432 V246" stroke="#D5DEE2"/>` + T(X(c), 450, c ? num(c, 3) : '0', 12.5); });
     s += `<path d="M460 240 V432 H880" fill="none" stroke="#16222A" stroke-width="2"/><text class="f-t" transform="translate(414 338) rotate(-90)" text-anchor="middle">Absorbancia (<tspan font-style="italic">A</tspan>)</text>` + T(758, 474, 'Concentración de Cu²⁺ (mol/L)', 13.5);
-    s += `<path d="M${X(0)} ${Y(0)} L${X(.02)} ${Y(1.2)}" stroke="${AZ}" stroke-width="2.2"/>${[0, 4, 8, 12, 16, 20].map(i => `<circle cx="${X(i / 1000)}" cy="${Y(i * .06)}" r="5.5" fill="#fff" stroke="${AZ}" stroke-width="2.2"/>`).join('')}<path d="M460 ${Y(.642)} H${X(.0107)} V432" fill="none" stroke="${RJ}" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${X(.0107)}" cy="${Y(.642)}" r="6" fill="#fff" stroke="${RJ}" stroke-width="2.4"/>`;
-    s += caja(500, 252, 144, 28, '#F9D3D0') + `<text class="f-t" x="572" y="271" text-anchor="middle"><tspan font-style="italic">A</tspan><tspan dy="4" font-size="10">muestra</tspan><tspan dy="-4"> = 0,642</tspan></text><path d="M644 280 L${X(.0107) - 5} ${Y(.642) - 8}" stroke="#16222A" stroke-width="1.6" marker-end="url(#f8)"/>` + caja(404, 458, 190, 28, '#F9D3D0') + `<text class="f-t" x="499" y="477" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="4" font-size="10">muestra</tspan><tspan dy="-4"> ≈ 0,011 mol/L</tspan></text><path d="M594 464 L${X(.0107) - 3} 436" stroke="#16222A" stroke-width="1.6"/>`;
+    s += `<path d="M${X(0)} ${Y(0)} L${X(.02)} ${Y(1.02)}" stroke="${AZ}" stroke-width="2.2"/>${[0, 4, 8, 12, 16, 20].map(i => `<circle cx="${X(i / 1000)}" cy="${Y(i * .051)}" r="5.5" fill="#fff" stroke="${AZ}" stroke-width="2.2"/>`).join('')}<path d="M460 ${Y(.62)} H${X(.01216)} V432" fill="none" stroke="${RJ}" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${X(.01216)}" cy="${Y(.62)}" r="6" fill="#fff" stroke="${RJ}" stroke-width="2.4"/>`;
+    s += caja(500, 252, 144, 28, '#F9D3D0') + `<text class="f-t" x="572" y="271" text-anchor="middle"><tspan font-style="italic">A</tspan><tspan dy="4" font-size="10">muestra</tspan><tspan dy="-4"> = 0,62</tspan></text><path d="M644 280 L${X(.01216) - 5} ${Y(.62) - 8}" stroke="#16222A" stroke-width="1.6" marker-end="url(#f8)"/>` + caja(404, 458, 190, 28, '#F9D3D0') + `<text class="f-t" x="499" y="477" text-anchor="middle"><tspan font-style="italic">C</tspan><tspan dy="4" font-size="10">muestra</tspan><tspan dy="-4"> ≈ 0,0122 mol/L</tspan></text><path d="M594 464 L${X(.01216) - 3} 436" stroke="#16222A" stroke-width="1.6"/>`;
     const av = (x, y) => `<path d="M${x} ${y} L${x + 38} ${y + 66} H${x - 38} Z" fill="#fff" stroke="${RJ}" stroke-width="7" stroke-linejoin="round"/><text x="${x}" y="${y + 58}" text-anchor="middle" style="font:700 44px var(--sans)" fill="${RJ}">!</text>`;
     s += marco(4, 502, 392, 142, RJ) + av(56, 536) + ['El amoníaco', 'se maneja', 'bajo campana.'].map((t, i) => T(106, 556 + i * 25, t, 18, 'start')).join('');
     s += `<rect x="300" y="506" width="18" height="24" fill="#A9B4BA" stroke="#16222A" stroke-width="1.5"/><path d="M252 530 H366 L374 550 H244 Z" fill="#C9D1D6" stroke="#16222A" stroke-width="1.8"/><rect x="244" y="550" width="130" height="80" fill="#DDE2E5" stroke="#16222A" stroke-width="1.8"/><rect x="254" y="556" width="96" height="58" fill="#F4FAFD" stroke="#16222A" stroke-width="1.5"/><path d="M254 580 H350" stroke="#16222A" stroke-width="2.4"/><rect x="356" y="566" width="11" height="24" rx="2" fill="#A9B4BA" stroke="#16222A"/><path d="M298 586 h10 v8 l9 18 h-28 l9 -18 Z" fill="#fff" stroke="#16222A" stroke-width="1.4"/><path d="M294 602 h18 l5 10 h-28 Z" fill="#4DB1F0"/>`;
     s += marco(404, 502, 492, 142, RJ) + av(454, 536) + ['Preparar los patrones', 'y la muestra con', 'el mismo exceso', 'de amoníaco.'].map((t, i) => T(502, 545 + i * 24, t, 17, 'start')).join('') + rotuloCub(700, 522, 78, 100, '#8AD0F5', 'Cu²⁺', '(muestra', 'o patrón)') + T(794, 582, '+', 26) + rotuloCub(810, 522, 78, 100, '#EAF6FB', 'NH₃(aq)', '(exceso)');
-    $('#fig461').innerHTML = `<svg viewBox="0 0 900 648" role="img" aria-label="Cinco patrones de 0,004 a 0,020 mol/L, blanco con amoníaco y muestra, en matraces de 25 mL. Reacción del cobre con cuatro amoníacos. Espectrofotómetro con A = 0,642 a unos 600 nm. Recta de calibración desde 0 hasta A = 1,2 en 0,020 mol/L, con la muestra en A = 0,642 y 0,011 mol/L. Avisos: el amoníaco se maneja bajo campana; preparar los patrones y la muestra con el mismo exceso de amoníaco.">${s}</svg>`;
+    $('#fig461').innerHTML = `<svg viewBox="0 0 900 648" role="img" aria-label="Cinco patrones de 0,004 a 0,020 mol/L, blanco con amoníaco y muestra, en matraces de 25 mL. Reacción del cobre con cuatro amoníacos. Espectrofotómetro con A = 0,620 a unos 600 nm. Recta de calibración desde 0 hasta A = 1,02 en 0,020 mol/L, con la muestra en A = 0,62 y 0,0122 mol/L. Avisos: el amoníaco se maneja bajo campana; preparar los patrones y la muestra con el mismo exceso de amoníaco.">${s}</svg>`;
   })();
 
   (function residuos() {
     const DS = { cu: 'Frasco aparte “cobre con amoníaco”, para el gestor', guardar: 'Frasco rotulado, para otra clase', neu: 'Neutralizar (pH 6 a 9) y a la pileta con agua', ac: 'Frasco de residuos ácidos', lav: 'Tratar con lavandina' };
-    const R = [['Patrones y muestra ya medidos', 'cu', 'Es un residuo de metales pesados (46.5), pero con tanto amoníaco conviene que no se mezcle con los demás: disolvería otros hidróxidos.'],
+    const R = [['Patrones y muestra ya medidos', 'cu', 'Con tanto amoníaco no se mezcla con los demás metales pesados: disolvería otros hidróxidos.'],
       ['Primer enjuague de las cubetas y los matraces', 'cu', 'Lleva las mismas sustancias, más diluidas: se junta con el resto.'],
       ['Blanco (amoníaco sin cobre)', 'neu', 'No tiene metales: se neutraliza con ácido cítrico o acético diluido, como indica A.3.3, y se descarta con abundante agua.'],
       ['Patrón de cobre 0,100 M que no se usó', 'guardar', 'No se mezcló con nada: rotulado y tapado, sirve para otra práctica.']];
@@ -1545,20 +1553,20 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <div class="grupo"><p class="g-t">1 · Patrones y blanco</p>
         <label class="chk"><input type="checkbox" id="me-camp">Campana encendida</label>
         <label class="campo">Medir el patrón de cobre con<select id="me-ins"><option value="bur">bureta (± 0,03 mL)</option><option value="pip">pipeta graduada (± 0,05 mL)</option></select></label>
-        <label class="campo">Amoníaco diluido en cada matraz<select id="me-nP"><option value="1">1 mL</option><option value="5">5 mL (manual)</option><option value="10">10 mL</option></select></label>
+        <label class="campo">Amoníaco diluido en cada matraz<select id="me-nP"><option value="1">1 mL</option><option value="5">5 mL (procedimiento)</option><option value="10">10 mL</option></select></label>
         <div class="botones"><button class="btn sm" type="button" data-a="pat">Preparar los cinco patrones y el blanco</button></div></div>
       <div class="grupo"><p class="g-t">2 · Muestra</p>
         <label class="campo">Muestra problema<select id="me-mu">${Object.entries(MU).map(([k, m]) => `<option value="${k}">${m.n}</option>`).join('')}</select></label>
         <p class="note" id="me-md" style="margin:4px 0 0"></p>
-        <label class="campo">Volumen de muestra<select id="me-vm"><option value="5">5,00 mL (manual)</option><option value="2">2,00 mL</option><option value="1">1,00 mL</option></select></label>
-        <label class="campo">Amoníaco diluido<select id="me-nM"><option value="0">0 mL</option><option value="1">1 mL</option><option value="5">5 mL (manual)</option><option value="10">10 mL</option></select></label>
+        <label class="campo">Volumen de muestra<select id="me-vm"><option value="5">5,00 mL (procedimiento)</option><option value="2">2,00 mL</option><option value="1">1,00 mL</option></select></label>
+        <label class="campo">Amoníaco diluido<select id="me-nM"><option value="0">0 mL</option><option value="1">1 mL</option><option value="5">5 mL (procedimiento)</option><option value="10">10 mL</option></select></label>
         <label class="chk" style="margin-top:4px"><input type="checkbox" id="me-filt">Filtrarla antes de medir</label>
         <div class="botones"><button class="btn sm" type="button" data-a="mue">Preparar la muestra</button></div></div>
       <div class="grupo"><p class="g-t">3 · Espectrofotómetro</p>
         <label class="campo"><span>Longitud de onda: <b id="me-ll"></b></span><input type="range" id="me-l" min="450" max="690" step="1"></label>
         <div class="botones"><button class="btn ghost sm" type="button" data-a="lm">− 1 nm</button><button class="btn ghost sm" type="button" data-a="lM">+ 1 nm</button></div>
         <label class="campo">Aparato<select id="me-aps"><option value="lab">de laboratorio (luz parásita 0,1 %)</option><option value="edu">educativo (luz parásita 0,6 %)</option></select></label>
-        <label class="campo">Blanco<select id="me-bl"><option value="nh3">amoníaco y agua (manual)</option><option value="agua">agua destilada</option></select></label>
+        <label class="campo">Blanco<select id="me-bl"><option value="nh3">amoníaco y agua (procedimiento)</option><option value="agua">agua destilada</option></select></label>
         <div class="botones"><button class="btn sm" type="button" data-a="cero">Poner el blanco y ajustar el cero</button></div>
         <label class="campo">Solución en la cubeta<select id="me-sel"></select></label>
         <label class="chk" style="margin-top:4px"><input type="checkbox" id="me-enj">Enjuagar la cubeta con la solución</label>
@@ -1566,7 +1574,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <h4>Lecturas</h4>
     <div class="bitacora" id="me-bit" data-informe="Registro del laboratorio virtual" data-orden="10"></div>
     <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" data-a="pasar">Pasar las lecturas al cuadro 46.1</button><button class="btn warn sm" type="button" id="me-nuevo">Empezar de nuevo</button></div>
-    <p class="modelo"><b>Modelo.</b> En cada matraz se resuelven a la vez los equilibrios del cobre con 0 a 5 amoníacos, el del amoníaco con el agua y la precipitación de Cu(OH)<sub>2</sub>; la absorbancia suma lo que absorbe cada complejo. <b>Del manual:</b> concentraciones, volúmenes, cubeta de 1 cm y 13,4 M para el amoníaco al 25 % (cuadro A.15). <b>No son del manual:</b> las constantes de formación (log <i>K</i><sub>1</sub> a <i>K</i><sub>4</sub> = 4,04; 3,43; 2,80; 1,48, de Martell y Smith; <i>K</i><sub>5</sub> = 0,26 M<sup>−1</sup>, de Bjerrum) y los espectros de cada complejo (Bjerrum, 1932). <b>Son supuestos:</b> la solubilidad del hidróxido recién formado (<i>K</i><sub>ps</sub> 5 × 10<sup>−19</sup>), la turbidez de la muestra B, el ácido de la D, la luz parásita, la leve coloración del amoníaco, el 4 % de resto en la cubeta sin enjuagar y el sesgo del material. No se simulan la fuerza iónica, el calor de neutralización ni la evaporación del amoníaco. El dibujo no está a escala.</p>`;
+    <p class="modelo"><b>Modelo.</b> En cada matraz se resuelven a la vez los equilibrios del cobre con 0 a 5 amoníacos, el del amoníaco con el agua y la precipitación de Cu(OH)<sub>2</sub>; la absorbancia suma lo que absorbe cada complejo. <b>Datos de la práctica:</b> concentraciones, volúmenes, cubeta de 1 cm y 13,4 M para el amoníaco al 25 % (cuadro A.15). <b>Valores del modelo:</b> las constantes de formación (log <i>K</i><sub>1</sub> a <i>K</i><sub>4</sub> = 4,04; 3,43; 2,80; 1,48, de Martell y Smith; <i>K</i><sub>5</sub> = 0,26 M<sup>−1</sup>, de Bjerrum) y los espectros de cada complejo (Bjerrum, 1932). <b>Son supuestos:</b> la solubilidad del hidróxido recién formado (<i>K</i><sub>ps</sub> 5 × 10<sup>−19</sup>), la turbidez de la muestra B, el ácido de la D, la luz parásita, la leve coloración del amoníaco, el 4 % de resto en la cubeta sin enjuagar y el sesgo del material. No se simulan la fuerza iónica, el calor de neutralización ni la evaporación del amoníaco. El dibujo no está a escala.</p>`;
   const nomS = k => (k === 'M' ? MU[(sol('M') || { mu: D.mu }).mu].n : k);
   const sol = k => D.S.find(q => q.k === k);
   const fbM = (t, mal) => { const e = $('#me-fb'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
@@ -1580,7 +1588,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const n = +D.nP; D.S = D.S.filter(q => q.k === 'M'); D.lect = D.lect.filter(r => r.k === 'M'); D.cero = null; D.ult = null;
     [5, 4, 3, 2, 1].forEach(v => D.S.unshift(armar('P' + v, C_CU * (v + errI()) / V_M, n + .02 * gauss(), 0)));
     D.sel = 'P1'; const pr = D.S.some(q => q.k !== 'M' && q.pr > .02);
-    fbM(pr ? 'Con tan poco amoníaco aparece un precipitado celeste de hidróxido de cobre que no se redisuelve. Esos patrones no sirven: queda cobre sin complejar.' : `Primero se formó un precipitado celeste y, con el exceso, se redisolvió en un azul intenso. ${n === 5 ? 'Los cinco patrones y el blanco están enrasados y mezclados.' : 'Usaste más amoníaco que el del manual: la muestra tiene que llevar lo mismo.'} Ahora ajustá el cero con el blanco.`, pr);
+    fbM(pr ? 'Con tan poco amoníaco aparece un precipitado celeste de hidróxido de cobre que no se redisuelve. Esos patrones no sirven: queda cobre sin complejar.' : `Primero se formó un precipitado celeste y, con el exceso, se redisolvió en un azul intenso. ${n === 5 ? 'Los cinco patrones y el blanco están enrasados y mezclados.' : 'Usaste más amoníaco que el del procedimiento: la muestra tiene que llevar lo mismo.'} Ahora ajustá el cero con el blanco.`, pr);
   }
   function prepM() {
     if (!D.camp && D.nM !== '0') return fbM(NOC, true);
@@ -1675,10 +1683,10 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="sim-grid"><figure class="grafico ancho" id="la-g" style="margin:0"></figure><div class="pila">
       <label class="campo"><span>Longitud de onda: <b id="la-l"></b></span><input type="range" id="la-x" min="450" max="690" step="1" value="600"></label>
       <label class="campo"><span>Amoníaco libre: <b id="la-nl"></b></span><input type="range" id="la-n" min="0" max="20" step="1" value="8"></label>
-      <div class="botones"><button class="btn ghost sm" type="button" data-l="600">600 nm</button><button class="btn ghost sm" type="button" data-l="max">El máximo</button><button class="btn ghost sm" type="button" data-n="8">Amoníaco del manual</button></div>
+      <div class="botones"><button class="btn ghost sm" type="button" data-l="600">600 nm</button><button class="btn ghost sm" type="button" data-l="max">El máximo</button><button class="btn ghost sm" type="button" data-n="8">Amoníaco del procedimiento</button></div>
       <div class="readouts" id="la-ro"></div></div></div>
     <div class="explain" id="la-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Patrón P3 (0,012 M) en cubeta de 1 cm; <i>ε</i> media = (1 − <i>f</i>) <i>ε</i><sub>4</sub> + <i>f</i> <i>ε</i><sub>5</sub>, con <i>f</i> = <i>K</i><sub>5</sub>[NH<sub>3</sub>]/(1 + <i>K</i><sub>5</sub>[NH<sub>3</sub>]). <b>No son del manual:</b> los espectros en agua del tetraamín y del pentaamín y <i>K</i><sub>5</sub> = 0,26 M<sup>−1</sup> a 25 °C (Bjerrum, 1932); entre los valores medidos se traza una curva suave. Por debajo de 0,5 M queda además algo de triamín, que acá no se cuenta.</p>`;
+    <p class="modelo"><b>Modelo.</b> Patrón P3 (0,012 M) en cubeta de 1 cm; <i>ε</i> media = (1 − <i>f</i>) <i>ε</i><sub>4</sub> + <i>f</i> <i>ε</i><sub>5</sub>, con <i>f</i> = <i>K</i><sub>5</sub>[NH<sub>3</sub>]/(1 + <i>K</i><sub>5</sub>[NH<sub>3</sub>]). <b>Valores del modelo:</b> los espectros en agua del tetraamín y del pentaamín y <i>K</i><sub>5</sub> = 0,26 M<sup>−1</sup> a 25 °C (Bjerrum, 1932); entre los valores medidos se traza una curva suave. Por debajo de 0,5 M queda además algo de triamín, que acá no se cuenta.</p>`;
   const nLa = i => (i === 8 ? 1.3 : Number((1.3 * 10 ** ((i - 8) / 14)).toPrecision(2)));
   const eLa = (l, L) => { const f = f5(L); return (1 - f) * EPS[4](l) + f * EPS[5](l); };
   const lMax = L => { let b = 560; for (let l = 560; l <= 680; l++) if (eLa(l, L) > eLa(b, L)) b = l; return b; };
@@ -1694,7 +1702,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     s += `<text class="gr-tit" x="${(x0 + x1) / 2}" y="${H - 8}" text-anchor="middle">Longitud de onda (nm)</text><text class="gr-tit" transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">Absorbancia (A)</text>`;
     $('#la-g').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Espectros del tetraamín, del pentaamín y de la mezcla; a ${l} nm la absorbancia es ${num(A, 3)}">${s}</svg>`;
     const d2 = 100 * (eLa(l, 2 * L) / eLa(l, L) - 1), m = lMax(L);
-    $('#la-l').textContent = l + ' nm'; $('#la-nl').textContent = num(L, L < 1 ? 2 : 1) + ' M' + (L === 1.3 ? ' (manual)' : '');
+    $('#la-l').textContent = l + ' nm'; $('#la-nl').textContent = num(L, L < 1 ? 2 : 1) + ' M' + (L === 1.3 ? ' (procedimiento)' : '');
     $('#la-ro').innerHTML = ro([[num(eLa(l, L), 1), 'ε media (M⁻¹ cm⁻¹)'], [num(100 * f5(L), 0) + ' %', 'del cobre como pentaamín'], [m + ' nm', 'máximo de tu solución'], [`${d2 > .05 ? '+' : ''}${num(d2, 1)} %`, 'cambio de A si el amoníaco se duplica']]);
     $('#la-fb').innerHTML = Math.abs(l - 574) <= 3 ? '<b>Acá la absorbancia casi no depende del amoníaco:</b> los dos complejos absorben lo mismo (punto isosbéstico, cerca de 574 nm). Se pierde algo de señal, pero un descuido con el amoníaco no se nota.' : Math.abs(l - m) <= 8 ? 'Estás en el máximo: la mayor señal posible, y una curva casi plana, donde un pequeño error en la longitud de onda no cambia la lectura. El precio es que la absorbancia depende del amoníaco: por eso patrones y muestra van tratados igual.' : l < 540 ? 'Acá el complejo absorbe poco y la curva es muy empinada: señal chica y sensible a cualquier error en la longitud de onda.' : l > 640 ? 'A esta longitud de onda la absorbancia cambia mucho con el amoníaco: el pentaamín absorbe bastante más que el tetraamín.' : 'Buena señal. Mirá cuánto cambiaría la lectura si una de las soluciones tuviera el doble de amoníaco.';
   }
@@ -1716,12 +1724,12 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <div class="readouts" id="en-ro"></div></div></div>
     <figure class="grafico ancho" id="en-g" style="margin:12px 0 0"></figure>
     <div class="explain" id="en-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> El mismo equilibrio de la mesada, a 600 nm. <b>No son del manual:</b> las constantes ni la acidez de la muestra. El punto en que se redisuelve el precipitado depende mucho del <i>K</i><sub>ps</sub> supuesto (5 × 10<sup>−19</sup>, para un hidróxido recién formado): tomalo como una indicación, no como un dato. No se cuenta la luz que dispersa el precipitado, ni el sulfato básico que puede formarse con poco amoníaco.</p>`;
+    <p class="modelo"><b>Modelo.</b> El mismo equilibrio de la mesada, a 600 nm. <b>Valores del modelo:</b> las constantes ni la acidez de la muestra. El punto en que se redisuelve el precipitado depende mucho del <i>K</i><sub>ps</sub> supuesto (5 × 10<sup>−19</sup>, para un hidróxido recién formado): tomalo como una indicación, no como un dato. No se cuenta la luz que dispersa el precipitado, ni el sulfato básico que puede formarse con poco amoníaco.</p>`;
   let CURV = { k: '', P: [] };
   function pintarN() {
     const n = +$('#en-n').value, c0 = +$('#en-c').value, hh = MED[$('#en-h').value][1], C = c0 / 5, HH = hh / 5, e = equilibrio(C_N * n / V_M, C, HH), A = C * epsM(e.fr, 600), Aj = C * eLa(600, 1.3);
     const cl = c0 + '|' + hh; if (CURV.k !== cl) CURV = { k: cl, P: Array.from({ length: 49 }, (_, i) => { const q = equilibrio(C_N * i / 4 / V_M, C, HH); return [i / 4, C * epsM(q.fr, 600), q.pr]; }) };
-    $('#en-nl').textContent = num(n, 2) + ' mL' + (n === 5 ? ' (manual)' : ''); $('#en-cl').textContent = num(c0, 2) + ' M';
+    $('#en-nl').textContent = num(n, 2) + ' mL' + (n === 5 ? ' (procedimiento)' : ''); $('#en-cl').textContent = num(c0, 2) + ' M';
     const fr = e.fr.map((f, i) => [f, COLE[i], NOMC[i]]).concat([[e.pr, '#9CCBE8', 'Cu(OH)₂ sólido']]); let y = 26, b = '';
     fr.forEach(([f, k, t], i) => { const h = f * 176; if (h > .4) b += `<rect x="196" y="${y}" width="54" height="${h}" fill="${k}" stroke="#16222A" stroke-width=".8"/>${i === 6 ? `<path d="M196 ${y} l54 ${Math.min(h, 54)}" stroke="#6FA6C8"/>` : ''}`; if (h > 13) b += `<text class="svg-t" x="258" y="${y + h / 2 + 4}">${t} ${num(100 * f, 0)} %</text>`; y += h; });
     $('#en-f').innerHTML = `<svg viewBox="0 0 400 230" role="img" aria-label="Matraz y reparto del cobre entre sus formas"><g transform="translate(18 14) scale(1.42)">${matraz(46, 0, COLOR.css(e.fr, C * (1 - e.pr), 2), 'aforo')}${e.pr > .02 ? `<path d="M15 118 Q46 ${117 - 26 * e.pr} 77 118 Q74 125 66 125 H26 Q18 125 15 118 Z" fill="#9CCBE8" stroke="#6FA6C8"/>` : ''}</g><text class="svg-tb" x="223" y="17" text-anchor="middle">¿Dónde está el cobre?</text>${b}</svg>`;
@@ -1730,10 +1738,10 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     for (let a = 0; a <= mx + 1e-9; a += .2) s += `<path class="gr-grid" d="M${x0} ${Y(a)} H${x1}"/><text class="gr-eje" x="${x0 - 8}" y="${Y(a) + 4}" text-anchor="end">${num(a, 1)}</text>`;
     for (let v = 0; v <= 12; v += 2) s += `<text class="gr-eje" x="${X(v)}" y="${y0 + 18}" text-anchor="middle">${v}</text>`;
     const pp = CURV.P.filter(p => p[2] > .02); if (pp.length) s += `<rect x="${X(pp[0][0])}" y="${y1}" width="${Math.max(2, X(pp[pp.length - 1][0]) - X(pp[0][0]))}" height="${y0 - y1}" fill="#9CCBE8" opacity=".3"/><text class="gr-val" x="${X(pp[0][0]) + 5}" y="${y1 + 14}">con precipitado</text>`;
-    s += `<path d="M${X(5)} ${y0} V${y1}" stroke="#1E6B57" stroke-dasharray="6 4" stroke-width="1.5"/><text class="gr-val" x="${X(5) + 6}" y="${y0 - 8}">5 mL, manual</text><path d="${CURV.P.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${MIO}" stroke-width="2.4"/><circle cx="${X(n)}" cy="${Y(A)}" r="6" fill="${MIO}" stroke="#fff" stroke-width="1.5"/><text class="gr-tit" x="${(x0 + x1) / 2}" y="${H - 10}" text-anchor="middle">Amoníaco diluido (mL)</text><text class="gr-tit" transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">A a 600 nm</text>`;
+    s += `<path d="M${X(5)} ${y0} V${y1}" stroke="#1E6B57" stroke-dasharray="6 4" stroke-width="1.5"/><text class="gr-val" x="${X(5) + 6}" y="${y0 - 8}">5 mL, procedimiento</text><path d="${CURV.P.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${MIO}" stroke-width="2.4"/><circle cx="${X(n)}" cy="${Y(A)}" r="6" fill="${MIO}" stroke="#fff" stroke-width="1.5"/><text class="gr-tit" x="${(x0 + x1) / 2}" y="${H - 10}" text-anchor="middle">Amoníaco diluido (mL)</text><text class="gr-tit" transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">A a 600 nm</text>`;
     $('#en-g').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Absorbancia a 600 nm en función del amoníaco agregado">${s}</svg>`;
     const d = 100 * (A / Aj - 1), fb = $('#en-fb'), ok = e.pr <= .02 && e.L > .3; fb.classList.toggle('mal', !ok && n > 0);
-    fb.innerHTML = !n ? `Sin amoníaco, el cobre da ${num(A, 3)}: unas ${num(Aj / A, 0)} veces menos que con el amoníaco del manual. Por eso no se mide directamente el sulfato.` : e.pr > .02 ? 'El amoníaco vuelve básica la solución y precipita hidróxido de cobre, celeste. Hay que seguir agregando: con exceso se redisuelve y aparece el azul intenso.' : e.L < .3 ? `${hh ? 'El ácido de la muestra se llevó casi todo el amoníaco. ' : ''}Queda poco amoníaco libre y parte del cobre no llegó al tetraamín. La concentración saldría ${num(Math.abs(d), 0)} % ${d < 0 ? 'baja' : 'alta'}.` : `Todo el cobre está disuelto y complejado. Contra patrones hechos según el manual, el resultado se apartaría un ${num(Math.abs(d), 1)} %${Math.abs(d) < 1.5 ? ': no se nota.' : d > 0 ? ' hacia arriba, porque hay más pentaamín.' : ' hacia abajo, porque hay menos pentaamín.'}`;
+    fb.innerHTML = !n ? `Sin amoníaco, el cobre da ${num(A, 3)}: unas ${num(Aj / A, 0)} veces menos que con el amoníaco del procedimiento. Por eso no se mide directamente el sulfato.` : e.pr > .02 ? 'El amoníaco vuelve básica la solución y precipita hidróxido de cobre, celeste. Hay que seguir agregando: con exceso se redisuelve y aparece el azul intenso.' : e.L < .3 ? `${hh ? 'El ácido de la muestra se llevó casi todo el amoníaco. ' : ''}Queda poco amoníaco libre y parte del cobre no llegó al tetraamín. La concentración saldría ${num(Math.abs(d), 0)} % ${d < 0 ? 'baja' : 'alta'}.` : `Todo el cobre está disuelto y complejado. Contra patrones hechos según el procedimiento, el resultado se apartaría un ${num(Math.abs(d), 1)} %${Math.abs(d) < 1.5 ? ': no se nota.' : d > 0 ? ' hacia arriba, porque hay más pentaamín.' : ' hacia abajo, porque hay menos pentaamín.'}`;
   }
   ['#en-n', '#en-c', '#en-h'].forEach(s => $(s).addEventListener('input', pintarN)); pintarN();
 
@@ -1750,7 +1758,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <div class="botones"><button class="btn ghost sm" type="button" id="ex-dil">Diluir la muestra a la mitad</button></div>
       <div class="readouts" id="ex-ro"></div></div></div>
     <div class="explain" id="ex-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> <i>ε</i> media de la solución del manual a 600 nm. La luz parásita (la que llega al detector sin haber pasado por la solución) aplana la curva: <i>A</i> leída = −log[(10<sup>−<i>A</i></sup> + <i>p</i>)/(1 + <i>p</i>)]. La banda es ± <i>t s<sub>c</sub></i>, con <i>t</i> = 3,18, según la fórmula de <a href="#resultados">Gráficos y resultados</a>. <b>No son del manual</b> los valores de luz parásita ni la dispersión: son supuestos ilustrativos. El ancho de la banda de luz también curva la recta y acá no se cuenta.</p>`;
+    <p class="modelo"><b>Modelo.</b> <i>ε</i> media de la solución de la práctica a 600 nm. La luz parásita (la que llega al detector sin haber pasado por la solución) aplana la curva: <i>A</i> leída = −log[(10<sup>−<i>A</i></sup> + <i>p</i>)/(1 + <i>p</i>)]. La banda es ± <i>t s<sub>c</sub></i>, con <i>t</i> = 3,18, según la fórmula de <a href="#resultados">Gráficos y resultados</a>. <b>Valores del modelo:</b> los valores de luz parásita ni la dispersión: son supuestos ilustrativos. El ancho de la banda de luz también curva la recta y acá no se cuenta.</p>`;
   function pintarE() {
     const c = +$('#ex-c').value, p = APA[$('#ex-a').value][1], sy = +$('#ex-s').value / 1000, ep = eLa(600, 1.3), f = v => crudo(ep * v, p), r = recta(NOM.map(v => [v, f(v)])), A = f(c), cc = (A - r.b) / r.m, s0 = STU[3] * sInt(r, A, sy), er = 100 * (cc / c - 1);
     $('#ex-cl').textContent = num(c, 3) + ' M'; $('#ex-sl').textContent = num(sy, 3);

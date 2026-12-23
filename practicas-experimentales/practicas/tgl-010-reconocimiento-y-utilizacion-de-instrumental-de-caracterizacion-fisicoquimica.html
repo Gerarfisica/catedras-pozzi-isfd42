@@ -52,7 +52,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 
 /* ---------- Barra superior ---------- */
 .topbar{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:40;background:var(--night);color:#DDE7E3;display:flex;align-items:center;gap:12px;padding:0 16px;font-family:var(--sans);font-size:15px}
-.topbar .menu{display:none}
+.topbar .ctl.menu{display:none}
 .topbar .code{font-weight:600;color:#5CC9A9;white-space:nowrap}
 .topbar .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#BFD3CB}
 .topbar .ctl{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer;font-family:var(--sans);font-size:14px}
@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -112,7 +113,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
   .hoja{padding:32px 30px 36px}
 }
 @media (max-width:960px){
-  .topbar .menu{display:inline-flex}
+  .topbar .ctl.menu{display:inline-flex}
   .indice{transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   body.indice-abierto .indice{transform:none}
   body.indice-abierto .velo{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(15,26,34,.45);z-index:25}
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -286,6 +288,11 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora th{position:sticky;top:0;background:var(--frasco-soft);font-size:13px}
 .bitacora td.num{text-align:right;font-variant-numeric:tabular-nums}
 .bitacora .err{color:var(--heat)}
+/* En el informe el registro se muestra completo, sin recorte */
+.inf-doc .bitacora{max-height:none}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -301,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -481,7 +494,7 @@ table.reg.espectro-t td input{min-width:52px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -525,7 +538,7 @@ table.reg.espectro-t td input{min-width:52px}
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Qué pasa adentro de cada instrumento</h3>
     <div class="como" id="como"></div>
-    <p class="note">Los tres esquemas resumen el principio físico de cada medición; no forman parte del manual. El índice de refracción del agua a 20 °C (1,3330) es el que da el paso 1; la solución de KCl 0,01 M y su conductividad (1413 µS cm<sup>−1</sup> a 25 °C) son el patrón habitual de los conductímetros, y coinciden con la pantalla de la figura 10.1.</p>
+    <p class="note">Los tres esquemas resumen el principio físico de cada medición. El índice de refracción del agua a 20 °C (1,3330) es el que da el paso 1; la solución de KCl 0,01 M y su conductividad (1413 µS cm<sup>−1</sup> a 25 °C) son el patrón habitual de los conductímetros, y coinciden con la pantalla de la figura 10.1.</p>
   </div>
 
   <div class="bloque-extra">
@@ -547,28 +560,23 @@ table.reg.espectro-t td input{min-width:52px}
   <div class="nota extra">
     <p>Cada estación tiene su simulador en el laboratorio virtual: el <a href="#sim-refr">refractómetro</a>, el <a href="#sim-cond">conductímetro</a> y el <a href="#sim-espec">espectrofotómetro</a>. Las lecturas pasan al cuadro 10.1, a los ajustes por cuadrados mínimos de la sección 10.7 y a los gráficos de la 10.8.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>El tercer objetivo y los patrones.</b> Los patrones del procedimiento quedan todos dentro del intervalo lineal: sacarosa hasta 20 %, NaCl hasta 0,010 M y permanganato hasta 5 × 10<sup>−4</sup> M (absorbancia cercana a 1,2). Con esos datos la curva sale recta en las tres estaciones, y no hay ninguna medición que muestre dónde deja de serlo. Para “identificar el intervalo lineal” habría que agregar patrones más concentrados (por ejemplo, 40 y 60 % de sacarosa, NaCl 0,05 y 0,1 M, permanganato 1 y 2 × 10<sup>−3</sup> M). En los tres simuladores se pueden medir esos patrones extra.</p>
-  </div>
+  <div class="nota extra"><p><b>El intervalo lineal.</b> En los tres simuladores se pueden medir los patrones más concentrados y ver dónde la curva deja de ser recta.</p></div>
 </section>
 
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="10.3, 10.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 10</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Refractómetro (de Abbe o de mano, en °Brix), conductímetro con celda, espectrofotómetro o colorímetro con cubetas de 1 cm, matraces aforados de 50 mL, pipetas graduadas con propipeta, vasos pequeños, termómetro, piseta y papel tissue.</p>
-  <p><b>Reactivos.</b> Sacarosa, cloruro de sodio, solución madre de permanganato de potasio 1 × 10<sup>−3</sup> M, agua destilada y muestras desconocidas de cada tipo (jugo o gaseosa, agua de canilla o mineral, permanganato de concentración desconocida).</p>
+  <p><b>Materiales.</b> Refractómetro (de Abbe o de mano, en °Brix), conductímetro con celda, espectrofotómetro o colorímetro con cubetas de 1 cm, matraces aforados de 50 mL, pipetas graduadas con propipeta, vasos pequeños, termómetro, piseta, papel tissue, balanza de 0,001 g o mejor y guantes.</p>
+  <p><b>Reactivos.</b> Sacarosa, cloruro de sodio, solución madre de permanganato de potasio 1 × 10<sup>−3</sup> M, solución patrón de KCl 0,01 M, bisulfito de sodio, agua destilada y muestras desconocidas de cada tipo (jugo o gaseosa, agua de canilla o mineral, permanganato de concentración desconocida).</p>
 
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
   </figure>
 
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no incluye.</b> El paso 2 pide preparar las soluciones de sacarosa “por pesada”, pero la lista no tiene <i>balanza</i>. El paso 4 usa “la solución patrón del equipo” (habitualmente KCl 0,01 M) y la sección 10.5 reduce el permanganato con <i>bisulfito</i>, y ninguno de los dos figura entre los reactivos. La solución de permanganato 4 × 10<sup>−4</sup> M del paso 7 no está en la lista, aunque se puede tomar el patrón de 4 × 10<sup>−4</sup> M del paso 8.</p>
-    <p><b>El NaCl, ¿desde qué solución?</b> El paso 5 prepara las soluciones de NaCl “por diluciones sucesivas”, pero no dice de qué solución se parte; los reactivos nombran solo el sólido. Preparar directamente 50 mL de NaCl 0,010 M exige pesar 29,2 mg, lo que necesita una balanza analítica. Lo práctico es partir de una solución 0,100 M (0,2922 g en 50 mL) y diluirla diez veces.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 10.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 10.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Sacarosa (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>)</h4>
@@ -595,11 +603,27 @@ table.reg.espectro-t td input{min-width:52px}
       </dl>
     </article>
     <article class="fds">
-      <h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4>
+      <h4>Muestras de alimentos (jugo o gaseosa)</h4>
       <dl>
         <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
-        <dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd>
+        <dt>Indicaciones de peligro</dt><dd>Ninguna</dd>
         <dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd>
+      </dl>
+    </article>
+    <article class="fds">
+      <h4>Cloruro de potasio (KCl)</h4>
+      <dl>
+        <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
+        <dt>Indicaciones de peligro</dt><dd>Ninguna</dd>
+        <dt>Estado de verificación</dt><dd>no peligroso según SGA</dd>
+      </dl>
+    </article>
+    <article class="fds">
+      <h4>Bisulfito de sodio (NaHSO<sub>3</sub>)</h4>
+      <dl>
+        <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd>
+        <dt>Indicaciones de peligro</dt><dd>H302; EUH031: libera gas tóxico en contacto con ácidos (preliminar)</dd>
+        <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
       </dl>
     </article>
     <article class="fds">
@@ -611,9 +635,7 @@ table.reg.espectro-t td input{min-width:52px}
       </dl>
     </article>
   </div>
-  <div class="nota extra obs">
-    <p><b>Entradas que sobran y entradas que faltan.</b> La entrada de alimentos enumera leche, queso, aceites, carnes, embutidos, miel y huevo, que no se usan en esta práctica (es la misma entrada del capítulo 9); las muestras de esta práctica son jugo o gaseosa, y les corresponde lo mismo: sin pictograma y prohibido consumirlas. Faltan el <i>bisulfito de sodio</i> de la sección 10.5 y la solución patrón de KCl del conductímetro. Las indicaciones del permanganato corresponden al sólido, que es lo que se manipula al preparar la solución madre; la solución 1 × 10<sup>−3</sup> M (0,16 g por litro) es mucho más diluida, pero sigue siendo oxidante y mancha la piel y la ropa.</p>
-  </div>
+  <div class="nota extra"><p><b>El permanganato.</b> Las indicaciones de peligro son las del sólido, que se manipula al preparar la solución madre. La solución 1 × 10<sup>−3</sup> M (0,16 g por litro) es mucho más diluida, pero sigue siendo oxidante y mancha la piel y la ropa.</p></div>
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -624,16 +646,14 @@ table.reg.espectro-t td input{min-width:52px}
     <div class="fig101" id="fig101"></div>
     <figcaption><b>Figura 10.1:</b> Refractómetro, conductímetro y espectrofotómetro. Abajo, el camino de la luz en el espectrofotómetro.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>La escala del refractómetro en la figura.</b> El dibujo de la escala vista por el ocular va de 1,380 a 1,420, con el límite claro-oscuro cerca de 1,400. Esos índices corresponden a soluciones de sacarosa de alrededor de 30 a 45 %: el agua (1,3330) y los patrones de la práctica (hasta 1,3638 para el 20 %) quedan fuera de esa escala. Además, el material pide un refractómetro de mano “en °Brix”, y la escala dibujada está en índice de refracción. La pantalla del conductímetro (1,413 mS/cm, es decir, 1413 µS/cm) coincide con el patrón de KCl 0,01 M a 25 °C, y la del espectrofotómetro (540 nm; <i>A</i> = 0,287) es compatible con un permanganato de algo más de 1 × 10<sup>−4</sup> M.</p>
-  </div>
+  <div class="nota extra"><p><b>Las pantallas de la figura.</b> La del conductímetro (1,413 mS/cm) coincide con el patrón de KCl 0,01 M a 25 °C, y la del espectrofotómetro (540 nm; <i>A</i> = 0,287), con un permanganato de algo más de 1 × 10<sup>−4</sup> M.</p></div>
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
 
   <h3 class="parte"><span class="num">Estación 1</span>Refractometría</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Calibrar el refractómetro con agua destilada (0 °Brix o <i>n</i> = 1,3330).<br><a class="ir no-print" href="#sim-refr">Calibrar en el simulador →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Preparar soluciones de sacarosa al 5, 10, 15 y 20 % m/m, por pesada. Medir cada una, limpiando y secando el prisma entre lecturas.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Preparar soluciones de sacarosa al 5, 10, 15 y 20 % m/m, por pesada. Medir cada una, limpiando y secando el prisma entre lecturas. Medir también una al 30 %, para ver si la curva sigue recta.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir la muestra (jugo o gaseosa desgasificada).</div></li>
   </ol>
   <div class="nota extra">
@@ -657,11 +677,11 @@ table.reg.espectro-t td input{min-width:52px}
   <h3 class="parte"><span class="num">Estación 2</span>Conductimetría</h3>
   <ol class="pasos" start="4">
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Calibrar el conductímetro con la solución patrón del equipo. Medir la conductividad del agua destilada.<br><a class="ir no-print" href="#sim-cond">Calibrar en el simulador →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Preparar soluciones de NaCl de 0,001; 0,002; 0,005 y 0,010 M por diluciones sucesivas. Medir de la más diluida a la más concentrada, enjuagando la celda con la solución siguiente.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Preparar soluciones de NaCl de 0,001; 0,002; 0,005 y 0,010 M por diluciones sucesivas, a partir de una solución madre 0,100 M (0,292 g de NaCl en 50 mL). Medir de la más diluida a la más concentrada, enjuagando la celda con la solución siguiente. Al final, medir también 0,050 M (25,0 mL de la madre en 50 mL) y 0,100 M, para ver si la curva sigue recta.</div></li>
     <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Medir el agua de canilla y el agua mineral.</div></li>
   </ol>
   <div class="nota extra">
-    <p><b>Las diluciones sucesivas</b>, con matraces de 50 mL y pipetas graduadas, partiendo de la solución 0,010 M:</p>
+    <p><b>Las diluciones sucesivas</b>, con matraces de 50 mL y pipetas graduadas, partiendo de la solución madre 0,100 M:</p>
     <div class="dil" id="dil-nacl"></div>
     <p><b>Por qué de la más diluida a la más concentrada.</b> La celda siempre arrastra unas gotas de la solución anterior. Si la anterior es más diluida, esas gotas casi no cambian la siguiente; si es más concentrada, la contaminan. Enjuagar con la solución siguiente (y no con agua) evita además diluirla con el agua que queda en la celda.</p>
     <p><b>Al medir.</b> La celda se sumerge hasta cubrir los electrodos, sin tocar el fondo ni las paredes, y se golpea suavemente para que salgan las burbujas. Se espera a que la lectura se estabilice y se anota también la temperatura.</p>
@@ -669,8 +689,8 @@ table.reg.espectro-t td input{min-width:52px}
 
   <h3 class="parte"><span class="num">Estación 3</span>Espectrofotometría</h3>
   <ol class="pasos" start="7">
-    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Con la solución de permanganato 4 × 10<sup>−4</sup> M, medir la absorbancia entre 450 nm y 600 nm, cada 10 nm, ajustando el cero con agua en cada longitud de onda. Elegir la longitud de onda de máxima absorción.<br><a class="ir no-print" href="#sim-espec">Hacer el espectro en el simulador →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>A esa longitud de onda, medir patrones de 1, 2, 3, 4 y 5 × 10<sup>−4</sup> M y la muestra desconocida.</div></li>
+    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Con el patrón de permanganato 4 × 10<sup>−4</sup> M del paso 8, preparado antes, medir la absorbancia entre 450 nm y 600 nm, cada 10 nm, ajustando el cero con agua en cada longitud de onda. Elegir la longitud de onda de máxima absorción.<br><a class="ir no-print" href="#sim-espec">Hacer el espectro en el simulador →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>A esa longitud de onda, medir patrones de 1, 2, 3, 4 y 5 × 10<sup>−4</sup> M y la muestra desconocida. Medir también la solución madre (10 × 10<sup>−4</sup> M), para ver si la curva sigue recta.</div></li>
   </ol>
   <div class="nota extra">
     <p><b>Los patrones</b> se preparan desde la solución madre 1 × 10<sup>−3</sup> M, cada uno en un matraz de 50 mL:</p>
@@ -683,14 +703,12 @@ table.reg.espectro-t td input{min-width:52px}
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="10.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 10</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El permanganato es oxidante y mancha: usar guantes. Manipular las cubetas por las caras esmeriladas y no rayar el prisma del refractómetro (limpiarlo solo con papel suave). Desenchufar los equipos al terminar. Residuos: las soluciones de sacarosa y de NaCl se descartan con agua; las de permanganato se reducen con bisulfito antes de descartarlas (anexo A.3).</p>
+  <p class="lead">El permanganato es oxidante y mancha: usar guantes. Manipular las cubetas por las caras esmeriladas y no rayar el prisma del refractómetro (limpiarlo solo con papel suave). Desenchufar los equipos al terminar. Residuos: las soluciones de sacarosa y de NaCl se descartan con agua; las de permanganato se reducen con bisulfito hasta que se decoloran y se juntan en el frasco de metales pesados (anexo A.3).</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>“Descartarlas” después del bisulfito.</b> La sección 10.5 dice que las soluciones de permanganato se reducen con bisulfito “antes de descartarlas”, como si después fueran a la pileta. El anexo A.3.3, al que remite, indica reducir “hasta decoloración” y agrega: “El residuo de Mn<sup>2+</sup> va a metales pesados”, y el cuadro de categorías del anexo A.3.2 trata al permanganato como oxidante inorgánico que se reduce <i>o se recoge</i>. Siguiendo el anexo, la solución decolorada se junta en el frasco de metales pesados, no en la pileta.</p>
-  </div>
+  
   <div class="nota extra">
     <p><b>Cómo se reduce.</b> El docente agrega solución de bisulfito de sodio, de a poco y agitando, hasta que desaparece el color violeta. Las manchas de permanganato en la piel se quitan con una solución diluida de bisulfito (anexo A.3).</p>
   </div>
@@ -699,8 +717,8 @@ table.reg.espectro-t td input{min-width:52px}
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
-  <p>Un simulador por estación. En cada uno se calibra el instrumento, se miden los patrones y las muestras, y las lecturas quedan en una tabla que pasa al cuadro 10.1. Cada uno responde a un modelo explícito, descripto al pie, y deja equivocarse: no calibrar, no limpiar el prisma, medir a otra temperatura, enjuagar la celda con agua, medir de la más concentrada a la más diluida, tocar las caras transparentes de la cubeta, no ajustar el cero al cambiar de longitud de onda o medir una muestra fuera del intervalo lineal. También se pueden medir patrones más concentrados que los del manual, para ver dónde deja de ser recta cada curva.</p>
-  <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Ubicar el límite claro-oscuro en el ocular, sumergir bien la celda o manejar una cubeta sin dejar huellas se aprende en el laboratorio, bajo la supervisión del docente. Las propiedades de las soluciones del simulador salen de datos de bibliografía; las de las muestras desconocidas son inventadas. Ninguno de esos valores es del manual.</p></div>
+  <p>Un simulador por estación. En cada uno se calibra el instrumento, se miden los patrones y las muestras, y las lecturas quedan en una tabla que pasa al cuadro 10.1. Cada uno responde a un modelo explícito, descripto al pie, y deja equivocarse: no calibrar, no limpiar el prisma, medir a otra temperatura, enjuagar la celda con agua, medir de la más concentrada a la más diluida, tocar las caras transparentes de la cubeta, no ajustar el cero al cambiar de longitud de onda o medir una muestra fuera del intervalo lineal. También se pueden medir patrones más concentrados que los de la práctica, para ver dónde deja de ser recta cada curva.</p>
+  <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Ubicar el límite claro-oscuro en el ocular, sumergir bien la celda o manejar una cubeta sin dejar huellas se aprende en el laboratorio, bajo la supervisión del docente. Las propiedades de las soluciones del simulador salen de datos de bibliografía; las de las muestras desconocidas son inventadas. </p></div>
 
   <div class="sim" id="sim-refr"></div>
   <div class="sim" id="sim-cond"></div>
@@ -751,8 +769,8 @@ table.reg.espectro-t td input{min-width:52px}
 
   <div class="bloque-extra" id="datos-extra">
     <span class="tag">Complementario</span>
-    <h3 style="margin-top:4px">Lo que el cuadro 10.1 no registra</h3>
-    <p class="note">El cuadro tiene una sola columna de muestra por estación, aunque el paso 6 mide dos aguas; no anota la temperatura, que la sección 10.7 cuenta entre las fuentes de error, ni la dilución de una muestra fuera del intervalo, que pide la pregunta 5. Estos campos completan el registro y entran en los cálculos.</p>
+    <h3 style="margin-top:4px">Datos que completan el cuadro 10.1</h3>
+    <p class="note">Completan el registro la segunda agua del paso 6, la temperatura (una fuente de error, 10.7) y la dilución de una muestra fuera del intervalo (pregunta 5). Entran en los cálculos.</p>
     <div data-informe="Registro complementario de las estaciones" data-orden="2">
       <div class="calc-grid">
         <label class="campo"><span>Muestra de la estación 1 (cuál)</span><input id="x-r-nom" data-guardar placeholder="Jugo de naranja"></label>
@@ -773,7 +791,7 @@ table.reg.espectro-t td input{min-width:52px}
   <div class="bloque-extra" id="espectro-datos">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Espectro del permanganato 4 × 10<sup>−4</sup> M (paso 7)</h3>
-    <p class="note">La sección 10.6 no tiene lugar para las 16 lecturas del paso 7, aunque la 10.8 pide graficar el espectro. Este cuadro lo completa.</p>
+    <p class="note">Las 16 lecturas del paso 7, para graficar el espectro que pide la sección 10.8.</p>
     <div data-informe="Espectro de absorción del permanganato (paso 7)" data-orden="3">
       <div class="tabla-wrap">
         <table class="reg espectro-t" id="cuadro-espectro" style="min-width:680px"><tbody id="esp-cuerpo"></tbody></table>
@@ -791,19 +809,17 @@ table.reg.espectro-t td input{min-width:52px}
 <!-- ============ 9 · CÁLCULOS ============ -->
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="10.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 10</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Para cada estación, ajustar la recta de calibración por cuadrados mínimos (anexo A.5) y obtener la concentración de la muestra por interpolación: <i>c</i> = (<i>y</i> − <i>b</i>)/<i>a</i>. Con la pendiente de la curva de Lambert-Beer, calcular la absortividad molar del permanganato (<i>ε</i> = <i>a</i>/<i>b</i>). <b>Ejemplo.</b> Si la pendiente es 2350 M<sup>−1</sup> con <i>b</i> = 1 cm, entonces <i>ε</i> ≈ 2,4 × 10<sup>3</sup> L mol<sup>−1</sup> cm<sup>−1</sup>.</p>
+  <p>Para cada estación, ajustar la recta de calibración por cuadrados mínimos (anexo A.5) y obtener la concentración de la muestra por interpolación: <i>c</i> = (<i>y</i> − <i>b</i>)/<i>a</i>. La de las aguas se informa «expresada como NaCl», porque sus iones son otros. Con la pendiente de la curva de Lambert-Beer, calcular la absortividad molar del permanganato (<i>ε</i> = <i>a</i>/ℓ, con ℓ el camino óptico, que en 10.1 se llama <i>b</i>). <b>Ejemplo.</b> Si la pendiente es 2350 M<sup>−1</sup> con ℓ = 1 cm, entonces <i>ε</i> ≈ 2,4 × 10<sup>3</sup> L mol<sup>−1</sup> cm<sup>−1</sup>.</p>
   <p><b>Fuentes de error:</b> temperatura distinta de la de calibración (refractómetro y conductímetro), burbujas en la celda o en la cubeta, cubetas sucias o con huellas, patrones mal preparados y muestras fuera del intervalo lineal (diluirlas).</p>
 
-  <div class="nota extra obs">
-    <p><b>Dos <i>b</i> distintas en el mismo párrafo.</b> En <i>c</i> = (<i>y</i> − <i>b</i>)/<i>a</i>, la <i>b</i> es la ordenada al origen de la recta <i>y</i> = <i>a x</i> + <i>b</i> (ecuación A.2). En <i>ε</i> = <i>a</i>/<i>b</i>, la <i>b</i> es el camino óptico de la ley de Lambert-Beer (1 cm). Un estudiante que siga el texto al pie de la letra puede dividir la pendiente por la ordenada (un número cercano a cero) y obtener una absortividad absurda. Convendría escribir, por ejemplo, <i>ε</i> = <i>a</i>/ℓ o “<i>ε</i> = pendiente / camino óptico”. En la versión digital se usa <i>b</i> para la ordenada y se aclara “camino óptico” en el cálculo de <i>ε</i>.</p>
-    <p><b>La incertidumbre de la concentración interpolada.</b> La sección 10.8 pide informar cada concentración “con la incertidumbre estimada”, pero ni esta sección ni el anexo A.5 dicen cómo estimarla a partir de una curva de calibración: el A.5.7 da la pendiente, la ordenada y el <i>R</i><sup>2</sup>, sin sus incertidumbres. Abajo se agrega, como complemento, la fórmula usual del desvío de un valor interpolado.</p>
-    <p><b>La muestra de agua y la curva de NaCl.</b> Al interpolar el agua de canilla en la curva de NaCl se obtiene una concentración “expresada como NaCl”: los iones del agua son otros (calcio, magnesio, bicarbonato, sulfato…), con otras conductividades molares, así que el número no es la concentración de cloruro de sodio del agua sino una medida de su salinidad total.</p>
+  <div class="nota extra">
+    <p><b>La incertidumbre de la concentración interpolada.</b> La sección 10.8 pide informar cada concentración “con la incertidumbre estimada”, pero ni esta sección ni el anexo A.5 dicen cómo estimarla a partir de una curva de calibración. Abajo se agrega, como complemento, la fórmula usual del desvío de un valor interpolado.</p>
   </div>
 
   <div class="bloque-extra" id="calc-ajustes">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Ajuste por cuadrados mínimos e interpolación</h3>
-    <p class="note">Toma los datos del cuadro 10.1. La pendiente <i>a</i> y la ordenada <i>b</i> salen de la ecuación A.2; <i>R</i><sup>2</sup>, de su definición (A.5.7). La incertidumbre de la concentración interpolada es el desvío estándar <i>s<sub>c</sub></i> = (<i>s<sub>y</sub></i>/|<i>a</i>|) √(1 + 1/<i>n</i> + (<i>y</i> − <i>ȳ</i>)<sup>2</sup>/(<i>a</i><sup>2</sup> Σ(<i>x<sub>i</sub></i> − <i>x̄</i>)<sup>2</sup>)), con <i>s<sub>y</sub></i> = √(Σ(<i>y<sub>i</sub></i> − <i>a x<sub>i</sub></i> − <i>b</i>)<sup>2</sup>/(<i>n</i> − 2)), para una sola lectura de la muestra; esta fórmula no está en el manual. Si la lectura de la muestra cae fuera del intervalo de los patrones, el cálculo lo avisa.</p>
+    <p class="note">Toma los datos del cuadro 10.1. La pendiente <i>a</i> y la ordenada <i>b</i> salen de la ecuación A.2; <i>R</i><sup>2</sup>, de su definición (A.5.7). La incertidumbre de la concentración interpolada es el desvío estándar <i>s<sub>c</sub></i> = (<i>s<sub>y</sub></i>/|<i>a</i>|) √(1 + 1/<i>n</i> + (<i>y</i> − <i>ȳ</i>)<sup>2</sup>/(<i>a</i><sup>2</sup> Σ(<i>x<sub>i</sub></i> − <i>x̄</i>)<sup>2</sup>)), con <i>s<sub>y</sub></i> = √(Σ(<i>y<sub>i</sub></i> − <i>a x<sub>i</sub></i> − <i>b</i>)<sup>2</sup>/(<i>n</i> − 2)), para una sola lectura de la muestra. Si la lectura de la muestra cae fuera del intervalo de los patrones, el cálculo lo avisa.</p>
     <div data-informe="Ajustes por cuadrados mínimos e interpolación (10.7)" data-orden="5">
       <div class="aj-todas">
         <div class="calculo aj" id="aj-r" data-e="r"></div>
@@ -893,7 +909,7 @@ table.reg.espectro-t td input{min-width:52px}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 10, pp. 39–42, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -901,7 +917,7 @@ table.reg.espectro-t td input{min-width:52px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -991,7 +1007,7 @@ table.reg.espectro-t td input{min-width:52px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1456,7 +1472,7 @@ table.reg.espectro-t td input{min-width:52px}
   LD.iniciar({ codigo: 'TGL-010', titulo: 'Reconocimiento y utilización de instrumental de caracterización fisicoquímica' });
 
   /* =======================================================
-     Modelos físicos (bibliografía; no son datos del manual)
+     Modelos físicos (bibliografía; son valores del modelo)
      ======================================================= */
   /* ---- Índice de refracción de soluciones de sacarosa a 20 °C (tabla ICUMSA) ---- */
   const WS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70];
@@ -1550,7 +1566,7 @@ table.reg.espectro-t td input{min-width:52px}
   (function galeria() {
     const P = {
       refr: DIB.refrMano(), cond: DIB.conductimetro(), esp: DIB.espectro(), cub: DIB.cubeta(), term: DIB.termometro(), prop: DIB.propipeta(), tis: DIB.tissue(),
-      sac: DIB.frasco('#FFFFFF', 'Sacarosa', true), nacl: DIB.frasco('#F7F9FA', 'NaCl', true), kmno4: DIB.frasco(colorMnO4(1e-3, 1, .9), 'KMnO₄', false),
+      sac: DIB.frasco('#FFFFFF', 'Sacarosa', true), nacl: DIB.frasco('#F7F9FA', 'NaCl', true), kcl: DIB.frasco('#DCEEF7', 'KCl', false), bis: DIB.frasco('#FFFFFF', 'NaHSO₃', true), kmno4: DIB.frasco(colorMnO4(1e-3, 1, .9), 'KMnO₄', false),
       jugo: `<g transform="translate(-22 0)">${DIB.botella('#F2A33A', '#2F64A3')}</g><g transform="translate(22 0)">${DIB.botella('#5A2E1C', '#C2452D')}</g>`,
       aguas: `<g transform="translate(-22 0)">${DIB.vaso ? '' : ''}${DIB.botella('rgba(191,224,242,.6)', '#9AA5AB')}</g><g transform="translate(22 0)">${DIB.botella('rgba(191,224,242,.6)', '#1F6FD6')}</g>`
     };
@@ -1558,7 +1574,7 @@ table.reg.espectro-t td input{min-width:52px}
       ['refr', 'Refractómetro de mano (°Brix)'], ['cond', 'Conductímetro con celda'], ['esp', 'Espectrofotómetro o colorímetro'], ['cub', 'Cubetas de 1 cm'],
       ['matrazAforado', 'Matraces aforados de 50 mL'], ['pipetaGraduada', 'Pipetas graduadas'], ['prop', 'Propipeta'], ['vaso', 'Vasos pequeños'], ['term', 'Termómetro'],
       ['piseta', 'Piseta con agua destilada'], ['tis', 'Papel tissue'], ['sac', 'Sacarosa'], ['nacl', 'Cloruro de sodio'], ['kmno4', 'Permanganato de potasio 1 × 10⁻³ M'],
-      ['jugo', 'Jugo o gaseosa'], ['aguas', 'Agua de canilla o mineral']
+      ['jugo', 'Jugo o gaseosa'], ['aguas', 'Agua de canilla o mineral'], ['balanzaDigital', 'Balanza'], ['kcl', 'KCl 0,01 M (patrón)'], ['bis', 'Bisulfito de sodio']
     ];
     $('#galeria-materiales').innerHTML = lista.map(([k, t]) => `<div>${P[k] ? svgPieza(P[k], t) : LD.svg.pieza(k, { titulo: t })}${esc(t)}</div>`).join('');
   })();
@@ -1584,8 +1600,8 @@ table.reg.espectro-t td input{min-width:52px}
     const escala = (() => {
       const cx = 64, cy = 196, r = 44;
       let s = `<clipPath id="f101-c"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#f101-c)"><rect x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}" fill="#fff"/><rect x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${r}" fill="#7FB6E6"/>`;
-      [1.420, 1.410, 1.400, 1.390, 1.380].forEach((v, i) => { const y = cy - 28 + i * 14; s += `<path d="M${cx - 6} ${y} h12" stroke="#16222A" stroke-width="1.2"/><text x="${cx + 8}" y="${y + 3.5}" class="f101-n">${num(v, 3)}</text>`; if (i < 4) s += `<path d="M${cx - 6} ${y + 7} h7" stroke="#16222A" stroke-width="1"/>`; });
-      return s + `<path d="M${cx - 6} ${cy - 34} V${cy + 28}" stroke="#16222A" stroke-width="1.2"/></g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2A3238" stroke-width="7"/>`;
+      [20, 15, 10, 5, 0].forEach((v, i) => { const y = cy - 28 + i * 14; s += `<path d="M${cx - 6} ${y} h12" stroke="#16222A" stroke-width="1.2"/><text x="${cx + 8}" y="${y + 3.5}" class="f101-n">${v}</text>`; if (i < 4) s += `<path d="M${cx - 6} ${y + 7} h7" stroke="#16222A" stroke-width="1"/>`; });
+      return s + `<text x="${cx - 36}" y="${cy - 10}" class="f101-n">°Brix</text><path d="M${cx - 6} ${cy - 34} V${cy + 28}" stroke="#16222A" stroke-width="1.2"/></g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2A3238" stroke-width="7"/>`;
     })();
     const p1 = `<svg viewBox="0 0 300 250" role="img" aria-label="Refractómetro de mano con su escala">${defs}
       <g transform="translate(92 -40) scale(1.9)">${DIB.refrMano()}</g>
@@ -1688,7 +1704,7 @@ table.reg.espectro-t td input{min-width:52px}
           <label class="campo"><span>Concentración: <b id="lb-cv"></b></span><input type="range" id="lb-c" min="0" max="12" step="0.25"></label>
           <div class="campo"><span>Camino óptico <i>b</i></span><div class="seg" id="lb-b" role="group" aria-label="Camino óptico">${[0.5, 1, 2, 5].map(v => `<button type="button" data-b="${v}">${num(v, v < 1 ? 1 : 0)} cm</button>`).join('')}</div></div>
           <div class="grafico" id="lb-graf"></div>
-          <p class="note">Permanganato a 526 nm, <i>ε</i> = ${num(EPS, 0)} L mol<sup>−1</sup> cm<sup>−1</sup> (valor de bibliografía, no del manual). Las curvas son las de <i>b</i> elegido.</p>
+          <p class="note">Permanganato a 526 nm, <i>ε</i> = ${num(EPS, 0)} L mol<sup>−1</sup> cm<sup>−1</sup> (valor de bibliografía). Las curvas son las de <i>b</i> elegido.</p>
         </div></div>`;
     function pintar() {
       const c = D.c * 1e-4, A = EPS * D.b * c, T = Math.pow(10, -A);
@@ -1742,15 +1758,15 @@ table.reg.espectro-t td input{min-width:52px}
     $('#seg-cards').innerHTML = [
       ['Guantes con el permanganato', 'es oxidante y mancha', I.guantes], ['Cubetas por las caras esmeriladas', 'las transparentes, sin huellas', I.cubeta],
       ['Prisma, solo con papel suave', 'para no rayarlo', I.prisma], ['Desenchufar los equipos', 'al terminar', I.enchufe],
-      ['Sacarosa y NaCl', 'se descartan con agua', I.pileta], ['Permanganato', 'se reduce con bisulfito (anexo A.3)', I.mn]
+      ['Sacarosa y NaCl', 'se descartan con agua', I.pileta], ['Permanganato', 'se reduce con bisulfito y va a metales pesados', I.mn]
     ].map(([t, d, s]) => `<div class="seg-card">${s}<b>${t}</b>${d}</div>`).join('');
   })();
 
   /* ---------- Esquemas de dilución (procedimiento) ---------- */
   (function diluciones() {
     const fila = (pasos) => pasos.map(([de, v, a]) => `<div class="dil-p"><b>${a}</b><span>${v} de ${de}<br>→ 50 mL</span></div>`).join('<span class="dil-fl" aria-hidden="true">→</span>');
-    $('#dil-nacl').innerHTML = `<div class="dil-fila"><div class="dil-p madre"><b>0,010 M</b><span>(10 mM)</span></div><span class="dil-fl" aria-hidden="true">→</span>${fila([['0,010 M', '25,0 mL', '0,005 M'], ['0,005 M', '20,0 mL', '0,002 M'], ['0,002 M', '25,0 mL', '0,001 M']])}</div>
-      <p class="note">Cada solución sale de la anterior (25,0 mL → 50 mL divide por 2; 20,0 mL → 50 mL, por 2,5). Un error en una dilución pasa a todas las que siguen.</p>`;
+    $('#dil-nacl').innerHTML = `<div class="dil-fila"><div class="dil-p madre"><b>0,100 M</b><span>madre</span></div><span class="dil-fl" aria-hidden="true">→</span>${fila([['0,100 M', '5,0 mL', '0,010 M'], ['0,010 M', '25,0 mL', '0,005 M'], ['0,005 M', '20,0 mL', '0,002 M'], ['0,002 M', '25,0 mL', '0,001 M']])}</div>
+      <p class="note">Cada solución sale de la anterior (5,0 mL → 50 mL divide por 10; 25,0 mL → 50 mL, por 2; 20,0 mL → 50 mL, por 2,5). Un error en una dilución pasa a todas las que siguen.</p>`;
     $('#dil-kmno4').innerHTML = `<div class="tabla-wrap"><table class="reg" style="min-width:420px"><thead><tr><th>Patrón (10<sup>−4</sup> M)</th>${[1, 2, 3, 4, 5].map(v => `<th>${v}</th>`).join('')}</tr></thead>
       <tbody><tr><th scope="row">Madre 1 × 10<sup>−3</sup> M (mL)</th>${[5, 10, 15, 20, 25].map(v => `<td class="num">${num(v, 2)}</td>`).join('')}</tr>
       <tr><th scope="row">Color</th>${[1, 2, 3, 4, 5].map(v => `<td><span class="gota" style="background:${colorMnO4(v * 1e-4, 1.6)}"></span></td>`).join('')}</tr></tbody></table></div>
@@ -1822,7 +1838,7 @@ table.reg.espectro-t td input{min-width:52px}
     const guardar = () => LD.poner('refr', D);
     ['s5', 's10', 's15', 's20', 's30', 's40', 's60'].forEach(k => { if (D.perr[k] == null) D.perr[k] = 0.002 * gauss(); });
     raiz.innerHTML = `
-      <h3>1 · Refractómetro <span class="ref manual">Estación 1 · pasos 1 a 3</span></h3>
+      <h3>1 · Refractómetro <span class="ref sec">Estación 1 · pasos 1 a 3</span></h3>
       <p class="note">Calibrá con agua destilada, medí los patrones de sacarosa limpiando el prisma entre lecturas y después la muestra. Las lecturas pasan al cuadro 10.1.</p>
       <div class="sim-grid">
         <div class="pila">
@@ -1859,7 +1875,7 @@ table.reg.espectro-t td input{min-width:52px}
       <div class="botones no-print"><button class="btn ghost sm" type="button" id="rf-borrar">Borrar las lecturas</button></div>
       <h4>Registro</h4>
       <div class="bitacora"><table><thead><tr><th>N.º</th><th>Evento</th></tr></thead><tbody id="rf-bit"></tbody></table></div>
-      <p class="modelo"><b>Modelo.</b> Índice de refracción de las soluciones de sacarosa a 20 °C interpolado en la tabla ICUMSA (bibliografía; <i>n</i> = 1,33299 para el agua y 1,36384 para el 20 %), con un coeficiente de temperatura d<i>n</i>/d<i>T</i> = −(0,92 + 0,017 <i>w</i>) × 10<sup>−4</sup> por °C (<i>w</i> en % m/m), que equivale a unos 0,07 °Brix por grado. La gota toma enseguida la temperatura del prisma. El refractómetro sin calibrar tiene un corrimiento de cero de entre 0,3 y 0,8 °Brix; la calibración lo anula a la temperatura en que se hace. El ATC corrige como si la muestra tuviera 10 % de sacarosa. Una gota puesta sobre el prisma sin limpiar arrastra un 25 % de la anterior; si el prisma quedó mojado, un 15 % de agua. Con pulpa o burbujas el límite se ve difuso y la lectura se dispersa (±0,25 °Brix). Lectura de mano: se estima media división (0,1 °Brix); Abbe: 0,0001. Composición de las muestras (inventada, típica): jugo de naranja con 11,4 °Brix (sacarosa 4,6 %, fructosa 2,6 %, glucosa 2,4 %, ácido cítrico 0,9 % y otros 0,9 %), gaseosa con 10,8 °Brix (azúcares 10,6 %, ácidos y otros 0,2 %); se tratan como sacarosa equivalente. Errores de pesada de los patrones: 0,2 %. <b>No son datos del manual</b>, salvo los porcentajes de los patrones, <i>n</i> = 1,3330 del agua y los 20 °C de referencia.</p>`;
+      <p class="modelo"><b>Modelo.</b> Índice de refracción de las soluciones de sacarosa a 20 °C interpolado en la tabla ICUMSA (bibliografía; <i>n</i> = 1,33299 para el agua y 1,36384 para el 20 %), con un coeficiente de temperatura d<i>n</i>/d<i>T</i> = −(0,92 + 0,017 <i>w</i>) × 10<sup>−4</sup> por °C (<i>w</i> en % m/m), que equivale a unos 0,07 °Brix por grado. La gota toma enseguida la temperatura del prisma. El refractómetro sin calibrar tiene un corrimiento de cero de entre 0,3 y 0,8 °Brix; la calibración lo anula a la temperatura en que se hace. El ATC corrige como si la muestra tuviera 10 % de sacarosa. Una gota puesta sobre el prisma sin limpiar arrastra un 25 % de la anterior; si el prisma quedó mojado, un 15 % de agua. Con pulpa o burbujas el límite se ve difuso y la lectura se dispersa (±0,25 °Brix). Lectura de mano: se estima media división (0,1 °Brix); Abbe: 0,0001. Composición de las muestras (inventada, típica): jugo de naranja con 11,4 °Brix (sacarosa 4,6 %, fructosa 2,6 %, glucosa 2,4 %, ácido cítrico 0,9 % y otros 0,9 %), gaseosa con 10,8 °Brix (azúcares 10,6 %, ácidos y otros 0,2 %); se tratan como sacarosa equivalente. Errores de pesada de los patrones: 0,2 %. <b>Son valores del modelo</b>, salvo los porcentajes de los patrones, <i>n</i> = 1,3330 del agua y los 20 °C de referencia.</p>`;
     const C = caja(raiz, D, guardar);
     const Tprisma = () => (D.inst === 'abbe' && D.termo ? 20 : D.Tamb);
     const atcN = T => (D.inst === 'mano' && D.atc ? -dndT(10) * (T - 20) : 0);
@@ -2017,7 +2033,7 @@ table.reg.espectro-t td input{min-width:52px}
     const guardar = () => LD.poner('cond', D);
     if (!D.perr) { const e = [0, 1, 2, 3].map(() => 0.004 * gauss()); D.perr = { n10: e[0], n5: e[0] + e[1], n2: e[0] + e[1] + e[2], n1: e[0] + e[1] + e[2] + e[3], n20: 0.003 * gauss(), n50: 0.003 * gauss(), n100: 0.003 * gauss() }; }
     raiz.innerHTML = `
-      <h3>2 · Conductímetro <span class="ref manual">Estación 2 · pasos 4 a 6</span></h3>
+      <h3>2 · Conductímetro <span class="ref sec">Estación 2 · pasos 4 a 6</span></h3>
       <p class="note">Calibrá con el patrón, medí el agua destilada y las soluciones de NaCl de la más diluida a la más concentrada, enjuagando la celda con la solución siguiente, y después las aguas. Las lecturas pasan al cuadro 10.1.</p>
       <div class="sim-grid">
         <div class="pila">
@@ -2054,7 +2070,7 @@ table.reg.espectro-t td input{min-width:52px}
       <div class="botones no-print"><button class="btn ghost sm" type="button" id="kd-borrar">Borrar las lecturas</button></div>
       <h4>Registro</h4>
       <div class="bitacora"><table><thead><tr><th>N.º</th><th>Evento</th></tr></thead><tbody id="kd-bit"></tbody></table></div>
-      <p class="modelo"><b>Modelo.</b> Conductividad del NaCl a 25 °C: <i>κ</i> = <i>c</i> Λ, con Λ = 126,45 − 88,5 √<i>c</i>/(1 + 1,3 √<i>c</i>) S cm<sup>2</sup> mol<sup>−1</sup> (ajuste a datos de bibliografía entre 0,0005 y 0,1 M), más 1,8 µS/cm del agua destilada (CO<sub>2</sub> disuelto). Variación con la temperatura: 2,15 % por °C para el NaCl, 1,93 % para el KCl y 2,0 % para las aguas; el ATC del aparato corrige con 2,0 % por °C. Constante de celda real entre 4 y 7 % distinta de la nominal hasta que se calibra; la calibración fija el factor con el patrón de KCl (1413 µS/cm a 25 °C) a la temperatura en que se hace. Cada dilución sucesiva agrega un error aleatorio de 0,4 %. La celda arrastra un 3 % de lo que tenía (otra solución o agua de enjuague). Sin golpear la celda, hay 40 % de probabilidad de una burbuja entre los electrodos, que baja la lectura entre 5 y 22 %; con la celda poco sumergida la lectura cae a la mitad, aproximadamente. Resolución: 0,1 µS/cm por debajo de 200, 1 µS/cm hasta 2000 y 10 µS/cm más arriba. Conductividades de las aguas (inventadas, típicas): canilla 520 µS/cm; mineral de baja mineralización 230 µS/cm; de alta mineralización 1650 µS/cm, todas a 25 °C. <b>No son datos del manual</b>, salvo las concentraciones de los patrones y el orden de medición.</p>`;
+      <p class="modelo"><b>Modelo.</b> Conductividad del NaCl a 25 °C: <i>κ</i> = <i>c</i> Λ, con Λ = 126,45 − 88,5 √<i>c</i>/(1 + 1,3 √<i>c</i>) S cm<sup>2</sup> mol<sup>−1</sup> (ajuste a datos de bibliografía entre 0,0005 y 0,1 M), más 1,8 µS/cm del agua destilada (CO<sub>2</sub> disuelto). Variación con la temperatura: 2,15 % por °C para el NaCl, 1,93 % para el KCl y 2,0 % para las aguas; el ATC del aparato corrige con 2,0 % por °C. Constante de celda real entre 4 y 7 % distinta de la nominal hasta que se calibra; la calibración fija el factor con el patrón de KCl (1413 µS/cm a 25 °C) a la temperatura en que se hace. Cada dilución sucesiva agrega un error aleatorio de 0,4 %. La celda arrastra un 3 % de lo que tenía (otra solución o agua de enjuague). Sin golpear la celda, hay 40 % de probabilidad de una burbuja entre los electrodos, que baja la lectura entre 5 y 22 %; con la celda poco sumergida la lectura cae a la mitad, aproximadamente. Resolución: 0,1 µS/cm por debajo de 200, 1 µS/cm hasta 2000 y 10 µS/cm más arriba. Conductividades de las aguas (inventadas, típicas): canilla 520 µS/cm; mineral de baja mineralización 230 µS/cm; de alta mineralización 1650 µS/cm, todas a 25 °C. <b>Son valores del modelo</b>, salvo las concentraciones de los patrones y el orden de medición.</p>`;
     const C = caja(raiz, D, guardar);
     const kappa25 = k => { const m = MUESTRAS_K[k]; if (m.muestra) return m.k25; return kNaCl(m.c * (1 + (D.perr[k] || 0))) + KAPPA_AGUA; };
     const alfa = k => (MUESTRAS_K[k].muestra || k === 'agua' ? 0.020 : 0.0215);
@@ -2115,7 +2131,7 @@ table.reg.espectro-t td input{min-width:52px}
       if (burb) s += 'Quedó una burbuja entre los electrodos: la lectura sale baja y oscila. ';
       if (D.prof === 'baja') s += 'Los electrodos no están cubiertos: la lectura es mucho menor y no tiene sentido. ';
       if (k === 'minA' && D.dil === 1) s += 'Esta agua conduce más que el patrón más concentrado (NaCl 0,010 M): queda fuera de la curva. Hay que diluirla y multiplicar el resultado por el factor. ';
-      if (m.extra) s += 'Patrón extra: compará su lectura con la recta de los patrones del manual. ';
+      if (m.extra) s += 'Patrón extra: compará su lectura con la recta de los patrones de la práctica. ';
       if (!graves.length && !m.extra && k !== 'minA') s += 'Lectura estable.';
       C.decir(s, graves.length > 0 || (k === 'minA' && D.dil === 1));
       guardar(); pintar();
@@ -2175,7 +2191,7 @@ table.reg.espectro-t td input{min-width:52px}
     const guardar = () => LD.poner('espec', D);
     if (!D.perr) { D.perr = {}; ['p1', 'p2', 'p3', 'p4', 'p5', 'e75', 'madre'].forEach(k => { D.perr[k] = 0.003 * gauss(); }); }
     raiz.innerHTML = `
-      <h3>3 · Espectrofotómetro <span class="ref manual">Estación 3 · pasos 7 y 8</span></h3>
+      <h3>3 · Espectrofotómetro <span class="ref sec">Estación 3 · pasos 7 y 8</span></h3>
       <p class="note">Hacé el espectro del permanganato 4 × 10<sup>−4</sup> M ajustando el cero con agua en cada longitud de onda, elegí la de máxima absorción y medí ahí los patrones y la muestra. Las lecturas pasan al cuadro 10.1 y al cuadro del espectro.</p>
       <div class="sim-grid">
         <div class="pila">
@@ -2222,7 +2238,7 @@ table.reg.espectro-t td input{min-width:52px}
       <div class="botones no-print"><button class="btn ghost sm" type="button" id="es-borrar">Borrar las lecturas y el espectro</button></div>
       <h4>Registro</h4>
       <div class="bitacora"><table><thead><tr><th>N.º</th><th>Evento</th></tr></thead><tbody id="es-bit"></tbody></table></div>
-      <p class="modelo"><b>Modelo.</b> Absortividad molar del permanganato como suma de seis bandas gaussianas (488, 507, 526, 546, 566 y 587 nm) sobre una envolvente centrada en 534 nm, ajustada a espectros de bibliografía: <i>ε</i> ≈ 2420 L mol<sup>−1</sup> cm<sup>−1</sup> a 526 nm y 2320 a 546 nm. La rendija del aparato promedia <i>ε</i> con un perfil triangular del ancho de banda elegido. Luz parásita: 0,1 % (laboratorio) o 0,6 % (educativo) de la luz que llega al detector, que hace que la absorbancia medida se curve hacia abajo a absorbancias altas. La intensidad de la lámpara y la respuesta del detector crecen con la longitud de onda como λ<sup>4</sup>: si no se vuelve a ajustar el cero, la lectura arrastra 4 log(λ<sub>cero</sub>/λ). Ruido: 0,04 % de transmitancia. Una huella en las caras transparentes agrega entre 0,01 y 0,03 de absorbancia cada vez que se toma la cubeta por ahí; las caras esmeriladas en el camino de la luz, alrededor de 1,0; una burbuja, entre 0,01 y 0,06 (40 % de probabilidad sin golpecitos). Sin enjuagar, la cubeta conserva un 4 % de la solución anterior. Error de preparación de cada patrón: 0,3 %. Muestras: concentraciones al azar entre 2,3 y 4,4 × 10<sup>−4</sup> M y entre 1,3 y 1,8 × 10<sup>−3</sup> M. <b>No son datos del manual</b>, salvo las concentraciones de los patrones, el intervalo de 450 a 600 nm cada 10 nm y el camino óptico de 1 cm.</p>`;
+      <p class="modelo"><b>Modelo.</b> Absortividad molar del permanganato como suma de seis bandas gaussianas (488, 507, 526, 546, 566 y 587 nm) sobre una envolvente centrada en 534 nm, ajustada a espectros de bibliografía: <i>ε</i> ≈ 2420 L mol<sup>−1</sup> cm<sup>−1</sup> a 526 nm y 2320 a 546 nm. La rendija del aparato promedia <i>ε</i> con un perfil triangular del ancho de banda elegido. Luz parásita: 0,1 % (laboratorio) o 0,6 % (educativo) de la luz que llega al detector, que hace que la absorbancia medida se curve hacia abajo a absorbancias altas. La intensidad de la lámpara y la respuesta del detector crecen con la longitud de onda como λ<sup>4</sup>: si no se vuelve a ajustar el cero, la lectura arrastra 4 log(λ<sub>cero</sub>/λ). Ruido: 0,04 % de transmitancia. Una huella en las caras transparentes agrega entre 0,01 y 0,03 de absorbancia cada vez que se toma la cubeta por ahí; las caras esmeriladas en el camino de la luz, alrededor de 1,0; una burbuja, entre 0,01 y 0,06 (40 % de probabilidad sin golpecitos). Sin enjuagar, la cubeta conserva un 4 % de la solución anterior. Error de preparación de cada patrón: 0,3 %. Muestras: concentraciones al azar entre 2,3 y 4,4 × 10<sup>−4</sup> M y entre 1,3 y 1,8 × 10<sup>−3</sup> M. <b>Son valores del modelo</b>, salvo las concentraciones de los patrones, el intervalo de 450 a 600 nm cada 10 nm y el camino óptico de 1 cm.</p>`;
     const C = caja(raiz, D, guardar);
     const cDe = k => { const m = MUESTRAS_A[k]; if (k === 'uA') return D.uA; if (k === 'uB') return D.uB; return m.c * (1 + (D.perr[k] || 0)); };
     const lampara = l => Math.pow(l / 550, 4);

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -486,7 +494,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -540,19 +548,15 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="29.3, 29.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 29</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Probeta de 500 mL (o tubo alto), esferas de acero de 2, 3 y 4 mm de diámetro, calibre (Vernier), balanza analítica, cronómetro, cinta adhesiva para marcar, regla, imán (para recuperar las esferas), pinza y termómetro.</p>
+  <p><b>Materiales.</b> Probeta de 500 mL (o tubo alto), esferas de acero al cromo (de rodamiento) de 2, 3 y 4 mm de diámetro, calibre (Vernier), balanza analítica, cronómetro, cinta adhesiva para marcar, regla, imán (para recuperar las esferas), pinza y termómetro.</p>
   <p><b>Reactivos.</b> Glicerina (o detergente concentrado, o aceite de silicona).</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>El imán no levanta cualquier acero.</b> Las esferas de rodamiento (acero al cromo, 7,8 g/cm³) son magnéticas. Las de acero inoxidable 304 casi no lo son. Conviene probarlas con el imán antes de soltarlas en la glicerina.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>El detergente puede no servir para el objetivo 3.</b> La ecuación 29.2 supone que la viscosidad no depende de la velocidad. Muchos detergentes concentrados llevan espesantes y se vuelven más fluidos cuanto más rápido se los deforma: cada tamaño de esfera daría otra viscosidad. La glicerina y el aceite de silicona no tienen ese problema.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 29.10</span></h3>
+  <div class="nota extra"><p><b>Si no se sabe qué acero es,</b> conviene probar las esferas con el imán antes de soltarlas en la glicerina.</p></div>
+  <div class="nota extra"><p><b>El detergente se comporta distinto.</b> La ecuación 29.2 supone que la viscosidad no depende de la velocidad. Muchos detergentes concentrados llevan espesantes y se vuelven más fluidos cuanto más rápido se los deforma: cada tamaño de esfera da otra viscosidad. Para comparar tamaños (objetivo 3) sirven mejor la glicerina y el aceite de silicona.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 29.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Glicerina (glicerol) (C<sub>3</sub>H<sub>8</sub>O<sub>3</sub>)</h4>
@@ -569,25 +573,18 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 29</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-29-1">
     <div class="fig291" id="fig291"></div>
-    <figcaption><b>Figura 29.1:</b> Viscosidad por caída de esferas y diagrama de fuerzas. <span class="tag">Complementario</span> Redibujada. Las flechas de las fuerzas están a escala para acero en glicerina: el empuje es el 16 % del peso y la fuerza viscosa, el 84 %.</figcaption>
+    <figcaption><b>Figura 29.1:</b> Viscosidad por caída de esferas y diagrama de fuerzas. Posición de las marcas y símbolos. <span class="tag">Complementario</span> Redibujada. Las flechas de las fuerzas están a escala para acero en glicerina: el empuje es el 16 % del peso y la fuerza viscosa, el 84 %.</figcaption>
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Llenar la probeta con glicerina y dejar que salgan las burbujas. Marcar dos líneas separadas unos 20 cm; la superior, al menos 5 cm por debajo de la superficie, para que la esfera ya haya alcanzado la velocidad límite. Registrar la temperatura.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Medir el diámetro de diez esferas de cada tamaño con el calibre y pesarlas juntas para obtener su densidad.<br><a class="ir no-print" href="#sim-esferas">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Llenar la probeta con glicerina y dejar que salgan las burbujas. Marcar dos líneas separadas unos 15 cm; la superior, al menos 5 cm por debajo de la superficie, para que la esfera ya haya alcanzado la velocidad límite, y la inferior, al menos 5 cm por encima del fondo. Registrar la temperatura dentro de la glicerina.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Medir el diámetro de diez esferas de cada tamaño con el calibre y pesarlas juntas para obtener su densidad. Medir también el diámetro interno de la probeta.<br><a class="ir no-print" href="#sim-esferas">Ensayarlo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Mojar una esfera con glicerina (para que no arrastre burbujas) y soltarla en el centro de la superficie con la pinza. Medir el tiempo que tarda en pasar entre las dos marcas, mirando a la altura de cada una.<br><a class="ir no-print" href="#sim-caida">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir con cinco esferas de cada tamaño. Recuperarlas al final con el imán.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir con cinco esferas de cada tamaño. Recuperarlas al final con el imán y volver a medir la temperatura de la glicerina.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Paso 1: en una probeta de 500 mL, 5 cm + 20 cm llegan casi al fondo.</b> Con 50 mm de diámetro interno, 500 mL ocupan unos 25,5 cm de alto. La marca inferior queda a medio centímetro de la base, donde el fondo también frena a la esfera. Se resuelve llenando por encima de la marca de 500 mL, hasta unos 30 cm si la probeta lo permite, acercando las marcas a 15 cm o usando el tubo alto. Conviene medir la probeta propia: el diámetro cambia con la marca.</p>
-    <p>En la figura 29.1, además, las marcas están cerca de los 325 y los 170 mL. En esa probeta serían unos 8 cm, no 20.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 1: la esfera alcanza la velocidad límite mucho antes de los 5 cm.</b> En glicerina a 20 °C, una esfera de 3 mm lo hace en centésimas de segundo y en alrededor de un milímetro. Los 5 cm sirven igual: alejan la medición de la superficie y dan tiempo para preparar el cronómetro.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 2: el calibre limita la densidad.</b> Con un calibre de 0,05 mm, el diámetro de una esfera de 2 mm tiene un 2,5 % de incertidumbre y su volumen, un 7,5 %. Repetir la medición no la mejora si el error es del instrumento. La masa, en cambio, se conoce con cuatro cifras. Si el proveedor informa la densidad del acero, conviene hacer el camino inverso y calcular el diámetro a partir de la masa.</p>
-  </div>
+  <div class="nota extra"><p><b>Si la probeta es más angosta o más ancha.</b> El diámetro cambia con la marca. Lo que importa es dejar 5 cm libres arriba y abajo. En un tubo alto se pueden separar más las marcas, y el tiempo se mide mejor.</p></div>
+  <div class="nota extra"><p><b>Los 5 cm de arriba sobran para la velocidad límite.</b> En glicerina a 20 °C, una esfera de 3 mm la alcanza en centésimas de segundo y en alrededor de un milímetro. Los 5 cm alejan la medición de la superficie y dan tiempo para preparar el cronómetro.</p></div>
+  <div class="nota extra"><p><b>El calibre limita la densidad.</b> Con un calibre de 0,05 mm, el diámetro de una esfera de 2 mm tiene un 2,5 % de incertidumbre y su volumen, un 7,5 %. La masa, en cambio, se conoce con cuatro cifras. Si el proveedor informa la densidad del acero, da mejor resultado el camino inverso: calcular el diámetro a partir de la masa.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="29.5">
@@ -617,7 +614,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
       <label class="campo"><span><i>ρ</i><sub>glicerina</sub> (kg/m³)</span><input id="d-rg" inputmode="decimal" data-guardar></label>
       <label class="campo"><span><i>ρ</i><sub>esfera</sub> (kg/m³)</span><input id="d-rs" inputmode="decimal" data-guardar></label>
       <label class="campo">Temperatura (°C)<input id="d-T" inputmode="decimal" data-guardar></label>
-      <label class="campo cx"><span>Radio interno de la probeta, <i>R</i> (mm)</span><input id="d-R" inputmode="decimal" data-guardar></label>
+      <label class="campo"><span>Radio interno de la probeta, <i>R</i> (mm)</span><input id="d-R" inputmode="decimal" data-guardar></label>
     </div>
     <div class="tabla-wrap">
       <table class="reg" id="cuadro-29-1">
@@ -625,17 +622,15 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
         <tbody id="c291"></tbody>
       </table>
     </div>
-    <p class="cuadro-cap"><b>Cuadro 29.1:</b> Datos de caída.<br><span class="tag">Complementario</span> “Tiempos” se dividió en cinco, uno por esfera, y se agregó <i>R</i>. Las cuatro últimas columnas se calculan con tus datos.</p>
+    <p class="cuadro-cap"><b>Cuadro 29.1:</b> Datos de caída.<br><span class="tag">Complementario</span> “Tiempos” se dividió en cinco, uno por esfera. Las cuatro últimas columnas se calculan con tus datos.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c-traer">Traer lo medido en el laboratorio virtual</button>
     <button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button>
   </div>
   <p class="note no-print">“Traer” completa solo las celdas vacías y toma las caídas bien hechas de la última condición que usaste.</p>
-  <div class="nota extra obs">
-    <p><b>Al cuadro le faltan tres datos que el capítulo pide.</b> Sin el radio interno <i>R</i> no se puede calcular la columna <i>v</i><sub>∞</sub>. Tampoco hay dónde anotar los diámetros y las masas del paso 2. El radio <i>R</i> se agregó arriba y las esferas tienen su propio cuadro, abajo.</p>
-  </div>
-  <h3>Diámetro y densidad de las esferas <span class="tag">Complementario</span></h3>
+  
+  <h3>Diámetro y densidad de las esferas</h3>
   <div data-informe="Diámetro y densidad de las esferas (paso 2)" data-orden="2">
     <div class="tabla-wrap">
       <table class="reg" id="tabla-esf">
@@ -654,23 +649,20 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="29.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 29</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="ejemplo">
-    <p><b>Ejemplo.</b> Una esfera de acero de 3,00 mm de diámetro (<i>r</i> = 1,50 × 10<sup>−3</sup> m, <i>ρ</i> = 7800 kg m<sup>−3</sup>) recorre 20,0 cm en glicerina (<i>ρ</i> = 1260 kg m<sup>−3</sup>) en 8,8 s: <i>v</i> = 0,0227 m s<sup>−1</sup> y</p>
+    <p><b>Ejemplo.</b> Una esfera de acero de 3,00 mm de diámetro (<i>r</i> = 1,50 × 10<sup>−3</sup> m, <i>ρ</i> = 7800 kg m<sup>−3</sup>) recorre 15,0 cm en glicerina (<i>ρ</i> = 1260 kg m<sup>−3</sup>) en 7,55 s, en una probeta de radio interno <i>R</i> = 25 mm: <i>v</i> = 0,0199 m s<sup>−1</sup>, <i>v</i><sub>∞</sub> = 0,0199 × (1 + 2,4 × 1,50/25) = 0,0227 m s<sup>−1</sup> y</p>
     <div class="formula chica" aria-label="eta igual a 2 por 1,50 por 10 a la menos 3 al cuadrado por 6540 por 9,8 sobre 9 por 0,0227 igual a 1,41 pascal segundo"><span>η</span><span class="up">=</span><span class="frac"><span><span class="up">2 × (1,50 × 10<sup>−3</sup>)<sup>2</sup> × 6540 × 9,8</span></span><span><span class="up">9 × 0,0227</span></span></span><span class="up">= 1,41 Pa s</span></div>
   </div>
-  <p>La viscosidad de la glicerina a 20 °C es de unos 1,4 Pa s, pero varía mucho con la temperatura y con el agua que absorbe del aire.</p>
+  <p>La viscosidad de la glicerina a 20 °C es de unos 1,4 Pa s, pero varía mucho con la temperatura (cerca de 20 °C baja alrededor de un 9 % por cada grado) y con el agua que absorbe del aire.</p>
   <p><b>Fuentes de error:</b> medición del radio (aparece al cuadrado), reacción al cronometrar, esfera que no cae por el centro, burbujas adheridas, efecto de las paredes y temperatura.</p>
-  <div class="nota extra obs">
-    <p><b>El ejemplo no aplica la corrección de las paredes (observación principal).</b> Usa la velocidad medida <i>v</i>, no <i>v</i><sub>∞</sub>. En una probeta de 50 mm de diámetro interno, la corrección de 29.1 vale 1 + 2,4 × 1,5/25 = 1,144. Con ella, los mismos 8,8 s dan 1,23 Pa s, un 13 % menos.</p>
-    <p>Que el ejemplo dé justo 1,41 Pa s indica que los 8,8 s corresponden a una caída sin paredes. En esa probeta, con glicerina de 1,41 Pa s, el tiempo sería de unos 10,1 s.</p>
-  </div>
+  
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Calculadora: con y sin paredes</h3>
-    <p class="note">Aplica la ecuación 29.2 y la corrección de Ladenburg. Empieza con los datos del ejemplo; <i>R</i> = 25 mm es un valor habitual, no del manual.</p>
+    <p class="note">Aplica la ecuación 29.2 y la corrección de Ladenburg. Empieza con los datos del ejemplo; <i>R</i> = 25 mm es un valor habitual: medí el de tu probeta.</p>
     <div class="calc-z">
       <label class="campo">Diámetro de la esfera (mm)<input id="k-d" inputmode="decimal" data-guardar value="3,00"></label>
-      <label class="campo">Distancia (cm)<input id="k-L" inputmode="decimal" data-guardar value="20,0"></label>
-      <label class="campo">Tiempo (s)<input id="k-t" inputmode="decimal" data-guardar value="8,8"></label>
+      <label class="campo">Distancia (cm)<input id="k-L" inputmode="decimal" data-guardar value="15,0"></label>
+      <label class="campo">Tiempo (s)<input id="k-t" inputmode="decimal" data-guardar value="7,55"></label>
       <label class="campo"><span>Radio interno, <i>R</i> (mm)</span><input id="k-R" inputmode="decimal" data-guardar value="25"></label>
       <label class="campo"><span><i>ρ</i><sub>esfera</sub> (kg/m³)</span><input id="k-rs" inputmode="decimal" data-guardar value="7800"></label>
       <label class="campo"><span><i>ρ</i><sub>fluido</sub> (kg/m³)</span><input id="k-rg" inputmode="decimal" data-guardar value="1260"></label>
@@ -679,11 +671,9 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   </div>
   <figure>
     <div class="grafico" id="graf-T"></div>
-    <figcaption><span class="tag">Complementario</span> Viscosidad de la glicerina según la temperatura y el agua que contiene (en masa), con la fórmula de Cheng (2008). Cerca de 20 °C baja alrededor de un 9 % por cada grado. <b>No son datos del manual.</b></figcaption>
+    <figcaption><span class="tag">Complementario</span> Viscosidad de la glicerina según la temperatura y el agua que contiene (en masa), con la fórmula de Cheng (2008). Cerca de 20 °C baja alrededor de un 9 % por cada grado.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>La temperatura pesa más de lo que parece.</b> El capítulo 28 da un cambio de 2 o 3 % por grado, que vale para líquidos como el agua. En la glicerina es de alrededor del 9 %. Hay que medir la temperatura dentro de la glicerina, al comienzo y al final, y no sostener la probeta con la mano.</p>
-  </div>
+  <div class="nota extra"><p><b>No sostener la probeta con la mano:</b> la calienta, y en la glicerina medio grado ya cambia la viscosidad cerca de un 5 %.</p></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (29.7)" data-orden="5">
     <label for="disc-errores" style="font-weight:600">¿Qué fuente de error pudo afectar más tus resultados?</label>
     <textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea>
@@ -693,10 +683,8 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="29.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 29</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar la velocidad límite en función de <i>r</i><sup>2</sup>: según la ley de Stokes, es una recta que pasa por el origen. Obtener la viscosidad de su pendiente, 2 (<i>ρ</i><sub>e</sub> − <i>ρ</i><sub>f</sub>) <i>g</i>/(9 <i>η</i>), y compararla con los valores individuales.</p>
-  <div class="nota extra obs">
-    <p><b>Hay que graficar <i>v</i><sub>∞</sub>, no la velocidad medida.</b> Las paredes frenan más a las esferas grandes: en una probeta de 50 mm, la corrección de Ladenburg suma un 10 % a la velocidad de la de 2 mm y un 19 % a la de 4 mm. Con <i>v</i> sin corregir, los puntos se apartan de la recta y la viscosidad da cerca de un 18 % más alta.</p>
-  </div>
+  <p>Graficar la velocidad límite corregida, <i>v</i><sub>∞</sub>, en función de <i>r</i><sup>2</sup>: según la ley de Stokes, es una recta que pasa por el origen. Obtener la viscosidad de su pendiente, 2 (<i>ρ</i><sub>e</sub> − <i>ρ</i><sub>f</sub>) <i>g</i>/(9 <i>η</i>), y compararla con los valores individuales.</p>
+  
   <div class="bloque-extra" id="mi-recta">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tu recta y tu viscosidad</h3>
@@ -747,7 +735,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 29, pp. 115–117, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -755,7 +743,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -845,7 +833,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1417,8 +1405,8 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 /* =========================================================
    FQ-029 · Viscosidad por caída de esferas: ley de Stokes
    (Tomo II, capítulo 29) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1450,15 +1438,15 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   /* =======================================================
      Modelo físico (unidades SI)
      ======================================================= */
-  const G = 9.8, RHO_E = 7800;                             // manual, 29.7
-  const DS = [2, 3, 4];                                    // diámetros del manual, mm
+  const G = 9.8, RHO_E = 7800;                             // 29.7
+  const DS = [2, 3, 4];                                    // diámetros de la práctica, mm
   /** Viscosidad de glicerina con agua (Pa s): Cheng (2008). T en °C, C = fracción de masa de glicerina. */
   function etaGli(T, C) {
     const g = 12.1 * Math.exp((T - 1233) * T / (9900 + 70 * T)), w = 1.79e-3 * Math.exp((-1230 - T) * T / (36100 + 360 * T));
     const a = .705 - .0017 * T, b = (4.9 + .036 * T) * Math.pow(a, 2.5), al = 1 - C + a * b * C * (1 - C) / (a * C + b * (1 - C));
     return Math.pow(w, al) * Math.pow(g, 1 - al);
   }
-  /** Densidad (kg/m³): 1260 a 20 °C para la pura (manual), −0,65 por °C; mezcla lineal con el agua. */
+  /** Densidad (kg/m³): 1260 a 20 °C para la pura (procedimiento), −0,65 por °C; mezcla lineal con el agua. */
   const rhoGli = (T, C) => 1 / (C / (1260 - .65 * (T - 20)) + (1 - C) / 998);
   const stokes = (r, eta, rf, re) => 2 * r * r * ((re || RHO_E) - rf) * G / (9 * eta);
   /** Fracción de la velocidad que dejan las paredes. l = r/R; off = distancia al eje / R. */
@@ -1486,7 +1474,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
 
   $('#galeria-materiales').innerHTML = [
     ['Probeta de 500 mL', `<g transform="translate(32 0) scale(.56)">${LD.svg.g('probeta')}</g>`],
-    ['Esferas de acero de 2, 3 y 4 mm', bolaS(28, 46, 8) + bolaS(56, 42, 12) + bolaS(92, 38, 16)],
+    ['Esferas de acero al cromo de 2, 3 y 4 mm', bolaS(28, 46, 8) + bolaS(56, 42, 12) + bolaS(92, 38, 16)],
     ['Calibre (Vernier)', '<path d="M8 24 H112 V36 H20 V66 L12 58 V36 H8 Z" fill="#D6DCDF" stroke="#4A5A63" stroke-width="2"/><path d="M42 20 H78 V46 H52 V58 L42 66 Z" fill="#B9C5CB" stroke="#4A5A63" stroke-width="2"/>'],
     ['Balanza analítica', '<rect x="24" y="6" width="72" height="52" rx="4" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/><path d="M44 50 H76" stroke="#4A5A63" stroke-width="5"/><rect x="18" y="58" width="84" height="18" rx="4" fill="#E1E6E8" stroke="#4A5A63" stroke-width="2"/><rect x="42" y="62" width="36" height="10" rx="2" fill="#0F1A22"/>'],
     ['Cronómetro', CRONO],
@@ -1510,22 +1498,22 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
     const fl = (a, b, c, d) => `<path d="M${a} ${b} L${c} ${d}" stroke="#16222A" stroke-width="1.6" marker-end="url(#fl)"/>`;
     const y = v => 398 - v * .64; let m = '';
     for (let v = 10; v <= 500; v += 10) m += `<path d="M158 ${y(v)} h${v % 50 ? 8 : 16}" stroke="#16222A" stroke-width="1.2"/>` + (v % 50 || v === 250 ? '' : `<text x="178" y="${y(v) + 4.5}" class="f-t">${v}</text>`);
-    const a = `<svg viewBox="0 0 400 450" role="img" aria-label="Probeta de 500 mL con glicerina, dos marcas de cinta separadas unos 20 cm y una esfera de acero que cae entre ellas">${DEFS}
-      <path d="M152 ${y(465)} H232 V404 H152 Z" fill="${GLI}"/><ellipse cx="192" cy="${y(465)}" rx="40" ry="6" fill="#FBEFB4" stroke="#C9A93A"/>
+    const a = `<svg viewBox="0 0 400 450" role="img" aria-label="Probeta de 500 mL con glicerina, dos marcas de cinta separadas unos 15 cm, a 5 cm de la superficie y del fondo, y una esfera de acero que cae entre ellas">${DEFS}
+      <path d="M152 ${y(500)} H232 V404 H152 Z" fill="${GLI}"/><ellipse cx="192" cy="${y(500)}" rx="40" ry="6" fill="#FBEFB4" stroke="#C9A93A"/>
       <path class="vid" d="M144 40 L152 52 V404 H232 V52 L240 40" fill-opacity=".15"/><ellipse class="vid" cx="192" cy="40" rx="48" ry="8"/><path class="vid" d="M122 418 L146 404 H238 L262 418 L246 434 H138 Z"/>
-      ${m}<path d="M210 ${y(325)} H240 M210 ${y(170)} H240" stroke="#E01B24" stroke-width="5"/>${bola(192, y(248), 10)}
-      <path d="M256 ${y(325) + 2} V${y(170) - 2}" stroke="#16222A" stroke-width="1.6" marker-start="url(#fl)" marker-end="url(#fl)"/>
-      ${rot(70, 76, ['Probeta', 'de 500 mL'], 92)}${fl(116, 78, 148, 68)}${rot(326, 96, ['Glicerina'], 88)}${fl(282, 96, 226, 118)}${rot(326, 162, ['Marca 1', '(cinta adhesiva)'], 114)}${fl(269, 172, 243, y(325) - 2)}
-      ${rot(326, 246, ['d ≈ 20 cm'], 92)}${rot(326, 316, ['Marca 2', '(cinta adhesiva)'], 114)}${fl(269, 310, 243, y(170) + 2)}${rot(70, 234, ['Esfera', 'de acero'], 84)}${fl(112, 238, 179, 239)}</svg>`;
+      ${m}<path d="M210 ${y(402)} H240 M210 ${y(107)} H240" stroke="#E01B24" stroke-width="5"/>${bola(192, y(248), 10)}
+      <path d="M256 ${y(402) + 2} V${y(107) - 2}" stroke="#16222A" stroke-width="1.6" marker-start="url(#fl)" marker-end="url(#fl)"/>
+      ${rot(70, 76, ['Probeta', 'de 500 mL'], 92)}${fl(116, 78, 148, 68)}${rot(326, 96, ['Glicerina'], 88)}${fl(282, 96, 226, 118)}${rot(326, 162, ['Marca 1', '(cinta adhesiva)'], 114)}${fl(269, 172, 243, y(402) - 2)}
+      ${rot(326, 246, ['d ≈ 15 cm'], 92)}${rot(326, 316, ['Marca 2', '(cinta adhesiva)'], 114)}${fl(269, 310, 243, y(107) + 2)}${rot(70, 234, ['Esfera', 'de acero'], 84)}${fl(112, 238, 179, 239)}</svg>`;
     const E = 1260 / 7800 * 130, Fv = 130 - E, c = 220;
     const fz = (y1, y2, col) => { const s = Math.sign(y2 - y1); return `<path d="M120 ${y1} V${y2 - s * 9}" stroke="${col}" stroke-width="7"/><path d="M109 ${y2 - s * 11} h22 L120 ${y2} Z" fill="${col}"/>`; };
     const b = `<svg viewBox="0 0 240 450" role="img" aria-label="Fuerzas sobre la esfera a velocidad límite: el empuje y la fuerza viscosa hacia arriba equilibran al peso hacia abajo">${DEFS}
       <rect x="10" y="12" width="220" height="48" rx="8" fill="#D3E9F8" stroke="#4F86C6"/><text x="120" y="33" text-anchor="middle" class="f-t">Fuerzas sobre la esfera</text><text x="120" y="50" text-anchor="middle" class="f-s">(velocidad límite)</text>
       ${fz(c, c - Fv, '#1F6FEB')}${fz(c - Fv - 1, c - 130 - 3, '#1E9E3A')}${fz(c, c + 130, '#E01B24')}${bola(120, c, 24)}
-      ${rot(196, 92, ['Empuje', '(E)'], 74)}${fl(160, 100, 134, 102)}${rot(46, 150, ['Fuerza', 'viscosa', '(Fᵥ)'], 74)}${fl(83, 160, 112, 164)}${rot(190, 298, ['Peso', '(P)'], 64)}${fl(158, 302, 130, 306)}
-      <rect x="24" y="384" width="192" height="42" rx="8" fill="#FBF0CF" stroke="#8A6D1E"/><text x="120" y="412" text-anchor="middle" font-family="Literata, serif" font-style="italic" font-size="21">F<tspan dy="5" font-size="13">v</tspan><tspan dy="-5" font-style="normal"> = 6 π </tspan>η r v</text></svg>`;
-    const cc = `<h4>Ley de Stokes <span>(velocidad límite)</span></h4><div class="formula" aria-label="v igual a 2 r al cuadrado por rho menos rho L por g sobre 9 eta"><span>v</span><span class="up">=</span><span class="frac"><span><span class="up">2</span> r<sup class="up">2</sup> (ρ − ρ<sub>L</sub>) g</span><span><span class="up">9</span> η</span></span></div>
-      <dl><dt>v :</dt><dd>velocidad límite</dd><dt>r :</dt><dd>radio de la esfera</dd><dt>ρ :</dt><dd>densidad de la esfera</dd><dt>ρ<sub>L</sub> :</dt><dd>densidad del líquido (glicerina)</dd><dt>η :</dt><dd>viscosidad del líquido</dd><dt>g :</dt><dd>aceleración de la gravedad</dd></dl>`;
+      ${rot(196, 92, ['Empuje', '(E)'], 74)}${fl(160, 100, 134, 102)}${rot(46, 150, ['Fuerza', 'viscosa', '(F<tspan dy="3" font-size="10">η</tspan><tspan dy="-3">)</tspan>'], 74)}${fl(83, 160, 112, 164)}${rot(190, 298, ['Peso', '(P)'], 64)}${fl(158, 302, 130, 306)}
+      <rect x="24" y="384" width="192" height="42" rx="8" fill="#FBF0CF" stroke="#8A6D1E"/><text x="120" y="412" text-anchor="middle" font-family="Literata, serif" font-style="italic" font-size="21">F<tspan dy="5" font-size="13">η</tspan><tspan dy="-5" font-style="normal"> = 6 π </tspan>η r v</text></svg>`;
+    const cc = `<h4>Ley de Stokes <span>(velocidad límite)</span></h4><div class="formula" aria-label="v igual a 2 r al cuadrado por rho esfera menos rho fluido por g sobre 9 eta"><span>v</span><span class="up">=</span><span class="frac"><span><span class="up">2</span> r<sup class="up">2</sup> (ρ<sub>esfera</sub> − ρ<sub>fluido</sub>) g</span><span><span class="up">9</span> η</span></span></div>
+      <dl><dt>v :</dt><dd>velocidad límite</dd><dt>r :</dt><dd>radio de la esfera</dd><dt>ρ<sub>esfera</sub> :</dt><dd>densidad de la esfera</dd><dt>ρ<sub>fluido</sub> :</dt><dd>densidad del líquido (glicerina)</dd><dt>η :</dt><dd>viscosidad del líquido</dd><dt>g :</dt><dd>aceleración de la gravedad</dd></dl>`;
     const d1 = `<svg class="d" viewBox="0 0 62 84" aria-hidden="true"><path d="M10 22 H50 V82 H10 Z" fill="${GLI}"/><path d="M6 4 L10 10 V82 M54 4 L50 10 V82" fill="none" stroke="#5F7F93" stroke-width="2"/><path d="M30 26 V50" stroke="#16222A" stroke-width="1.8" marker-start="url(#fl)" marker-end="url(#fl)"/><path d="M18 56 H42" stroke="#E01B24" stroke-width="4"/></svg>`;
     const d2 = `<svg class="d" viewBox="0 0 62 84" aria-hidden="true"><path d="M10 4 H52 V82 H10 Z" fill="${GLI}"/><path d="M10 2 V82 M52 2 V82" stroke="#5F7F93" stroke-width="2"/><path d="M31 4 V82" stroke="#16222A" stroke-width="1.4" stroke-dasharray="4 3"/>${bolaS(31, 42, 8)}<path d="M2 42 H20 M60 42 H42" stroke="#1F6FEB" stroke-width="2.4"/><path d="M16 38 l5 4 l-5 4 M46 38 l-5 4 l5 4" fill="none" stroke="#1F6FEB" stroke-width="2"/></svg>`;
     const d3 = `<svg class="d" viewBox="0 0 62 84" aria-hidden="true">${iman(36, 26, .9, 24)}${bolaS(18, 68, 9)}<path d="M10 52 l-3 -6 M22 52 l1 -6 M32 60 l5 -4" stroke="#E0A81B" stroke-width="2.4" stroke-linecap="round"/></svg>`;
@@ -1566,9 +1554,9 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   const LIQ = { 1: 'Glicerina pura', .99: 'Glicerina con 1 % de agua', .95: 'Glicerina con 5 % de agua' };
   (function caida() {
     const raiz = $('#sim-caida');
-    const s = { d: 3, rec: 'prob', niv: 25.5, a: 5, sep: 20, T: 20, C: 1, off: 0, moj: true, ojo: 'marca', modo: 'yo' };
+    const s = { d: 3, rec: 'prob', niv: 25.5, a: 5, sep: 15, T: 20, C: 1, off: 0, moj: true, ojo: 'marca', modo: 'yo' };
     let caidaA = null, fondo = [], msg = null, crono = { on: false, t: 0 }, ant = 0;
-    raiz.innerHTML = `<h3>1 · Caída en la probeta <span class="tag">Simulador</span> <span class="ref manual">29.4, pasos 1, 3 y 4</span></h3>
+    raiz.innerHTML = `<h3>1 · Caída en la probeta <span class="tag">Simulador</span> <span class="ref sec">29.4, pasos 1, 3 y 4</span></h3>
       <div class="sim-grid"><div class="fija"><div class="escena" id="s1-esc"></div></div>
       <div class="pila">
         <div class="grupo"><p>Esfera de acero</p><div class="chips" id="s1-d" role="group" aria-label="Diámetro">${DS.map(d => `<button type="button" data-v="${d}">${d} mm</button>`).join('')}</div>
@@ -1589,7 +1577,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
       </div></div>
       <div class="bitacora pie-tabla" data-informe="Registro del laboratorio virtual: caídas" data-orden="7" id="s1-log"></div>
       <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="s1-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Velocidad de Stokes con <i>g</i> = 9,8 m/s² y las densidades de 29.7 (7800 y 1260 kg/m³ a 20 °C). Las paredes se calculan con la fórmula de Faxén, más completa que la de Ladenburg: con la probeta dan casi lo mismo; en el tubo de 20 mm, no. Se agregan la corrección de Oseen por inercia y un frenado aproximado cerca del fondo. <b>No son del manual:</b> la viscosidad según temperatura y agua (Cheng, 2008), las medidas de los recipientes, el efecto de una esfera descentrada (aproximado) y el de la burbuja (supuesto: entre 4 y 12 % más de tiempo). El ayudante se equivoca unos 0,15 s en cada medición. Las esferas se dibujan al doble de su tamaño respecto de la probeta.</p>`;
+      <p class="modelo"><b>Modelo.</b> Velocidad de Stokes con <i>g</i> = 9,8 m/s² y las densidades de 29.7 (7800 y 1260 kg/m³ a 20 °C). Las paredes se calculan con la fórmula de Faxén, más completa que la de Ladenburg: con la probeta dan casi lo mismo; en el tubo de 20 mm, no. Se agregan la corrección de Oseen por inercia y un frenado aproximado cerca del fondo. <b>Valores del modelo:</b> la viscosidad según temperatura y agua (Cheng, 2008), las medidas de los recipientes, el efecto de una esfera descentrada (aproximado) y el de la burbuja (supuesto: entre 4 y 12 % más de tiempo). El ayudante se equivoca unos 0,15 s en cada medición. Las esferas se dibujan al doble de su tamaño respecto de la probeta.</p>`;
     const R = () => RECIP[s.rec][1], offMax = () => 1 - 1.15 * (s.d / 2) / R();
     const lim = () => { const c = RECIP[s.rec]; s.niv = clamp(s.niv, c[3], c[4]); s.sep = Math.min(s.sep, Math.floor(s.niv - s.a - .3)); };
     /** Corrimiento aparente de una marca si el ojo queda a media altura (cm): refracción incluida. */
@@ -1676,7 +1664,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
   (function esferas() {
     const raiz = $('#sim-esferas'), AP = .05, s = { d: 3, lupa: 0, act: null }; let msg = null;
     if (!S2.real) { S2.real = {}; DS.forEach(d => { S2.real[d] = d + U(-.008, .008); }); }
-    raiz.innerHTML = `<h3>2 · Medir y pesar las esferas <span class="tag">Simulador</span> <span class="ref manual">29.4, paso 2</span></h3>
+    raiz.innerHTML = `<h3>2 · Medir y pesar las esferas <span class="tag">Simulador</span> <span class="ref sec">29.4, paso 2</span></h3>
       <div class="sim-grid"><div class="pila"><div class="escena" id="s2-cal"></div>
         <label class="campo">Mover la lupa sobre el vernier<input type="range" id="s2-lupa" min="0" max="20" step="1" value="0"></label>
         <div class="escena" id="s2-bal"></div></div>
@@ -1730,7 +1718,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
     const raiz = $('#sim-fuerzas');
     const F = { gli: ['Glicerina a 20 °C', etaGli(20, 1), 1260], g30: ['Glicerina a 30 °C', etaGli(30, 1), rhoGli(30, 1)], sil: ['Aceite de silicona (0,97 Pa s)', .97, 970], g50: ['Glicerina al 50 % (6,0 mPa s)', .006, 1126], agua: ['Agua', .001, 998] };
     const s = { d: 3, f: 'gli', t: 0 }; let sol = null, play = 0, W = 0;
-    raiz.innerHTML = `<h3>3 · Cámara lenta: hacia la velocidad límite <span class="tag">Simulador</span> <span class="ref manual">29.1</span></h3>
+    raiz.innerHTML = `<h3>3 · Cámara lenta: hacia la velocidad límite <span class="tag">Simulador</span> <span class="ref sec">29.1</span></h3>
       <div class="sim-grid"><div class="escena" id="s3-esc"></div><div class="pila">
         <div class="grupo"><p>Condiciones</p><div class="chips" id="s3-d" role="group" aria-label="Diámetro">${DS.map(d => `<button type="button" data-v="${d}">${d} mm</button>`).join('')}</div>
           <div class="opc"><label class="campo">Líquido<select id="s3-f">${Object.keys(F).map(k => `<option value="${k}">${F[k][0]}</option>`).join('')}</select></label></div>
@@ -1738,7 +1726,7 @@ table.reg td.calc,table.reg th.cx{background:var(--extra-soft);font-variant-nume
           <div class="botones" style="margin-top:8px"><button class="btn sm" type="button" id="s3-play">Soltar en cámara lenta</button></div></div>
         <div class="readouts" id="s3-ro"></div><p class="explain" id="s3-msg" aria-live="polite"></p></div></div>
       <div class="grafico" id="s3-gr"></div>
-      <p class="modelo"><b>Modelo.</b> Se resuelve paso a paso: masa × aceleración = peso − empuje − fuerza viscosa, sin paredes. Se suma la masa de líquido que la esfera arrastra al acelerar (la mitad de la que desaloja). Se omite la llamada fuerza de historia, que demora algo la llegada a la velocidad límite. La fuerza de Stokes se corrige con la fórmula de Schiller y Naumann, que cambia muy poco si <i>Re</i> es menor que 0,1. <b>Las viscosidades y densidades, salvo la densidad de la glicerina, no son del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> Se resuelve paso a paso: masa × aceleración = peso − empuje − fuerza viscosa, sin paredes. Se suma la masa de líquido que la esfera arrastra al acelerar (la mitad de la que desaloja). Se omite la llamada fuerza de historia, que demora algo la llegada a la velocidad límite. La fuerza de Stokes se corrige con la fórmula de Schiller y Naumann, que cambia muy poco si <i>Re</i> es menor que 0,1. <b>Las viscosidades y densidades, salvo la densidad de la glicerina.</b></p>`;
     function resolver() {
       const r = s.d / 2000, [, eta, rf] = F[s.f], V = 4 / 3 * Math.PI * r ** 3, P = RHO_E * V * G, E = rf * V * G, m = (RHO_E + rf / 2) * V;
       const fv = v => { const Re = rf * v * 2 * r / eta; return 6 * Math.PI * eta * r * v * (1 + .15 * Math.pow(Re, .687)); };

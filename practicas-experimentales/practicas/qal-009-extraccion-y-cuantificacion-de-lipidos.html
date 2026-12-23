@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -492,7 +500,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -526,7 +534,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
   <ul class="orig">
     <li><b>Soxhlet (QOB-023):</b> extracción continua en caliente con hexano o éter, para alimentos secos. Extrae bien los triglicéridos libres, pero no los lípidos unidos a proteínas o retenidos en estructuras.</li>
     <li><b>Métodos volumétricos (Gerber, QAl-021):</b> para leche y productos lácteos, previa digestión con ácido sulfúrico.</li>
-    <li><b>Extracción en frío con mezclas de solventes:</b> una mezcla de un solvente apolar con uno polar extrae también los lípidos polares (fosfolípidos) y no calienta la muestra. Los métodos clásicos (Folch, Bligh-Dyer) usan cloroformo y metanol, tóxicos. Este manual usa la mezcla de <span class="term">hexano e isopropanol (3:2)</span> propuesta por Hara y Radin: el isopropanol penetra en la matriz húmeda y libera los lípidos, y el hexano los disuelve. Al agregar una solución salina, el isopropanol pasa a la fase acuosa y los lípidos quedan en la fase de hexano, que se evapora para pesarlos.</li>
+    <li><b>Extracción en frío con mezclas de solventes:</b> una mezcla de un solvente apolar con uno polar extrae también los lípidos polares (fosfolípidos) y no calienta la muestra. Los métodos clásicos (Folch, Bligh-Dyer) usan cloroformo y metanol, tóxicos. Esta práctica usa la mezcla de <span class="term">hexano e isopropanol (3:2)</span> propuesta por Hara y Radin: el isopropanol penetra en la matriz húmeda y libera los lípidos, y el hexano los disuelve. Al agregar una solución salina, el isopropanol pasa a la fase acuosa y los lípidos quedan en la fase de hexano, que se evapora para pesarlos.</li>
   </ul>
   <div class="formula ec" aria-label="Ecuación 38.1: porcentaje de grasa igual a masa de residuo sobre masa de muestra por cien"><span class="up">% grasa =</span><span class="frac"><span><i>m</i><sub>residuo</sub></span><span><i>m</i><sub>muestra</sub></span></span><span class="up">× 100</span><span class="up eq-n">(38.1)</span></div>
 
@@ -552,7 +560,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
         <label class="campo"><span>Solución de NaCl al 1 % agregada: <b id="fa-v"></b></span><input type="range" id="fa-s" min="0" max="40" step="2" value="0"></label>
         <div class="readouts" id="fa-ro"></div>
         <div class="explain" id="fa-txt" aria-live="polite"></div>
-        <p class="note">Parte de 50 mL de mezcla 3:2 (30 mL de hexano y 20 mL de isopropanol). El reparto del isopropanol es ilustrativo, no es dato del manual ni de tablas; se supone que los volúmenes se suman.</p>
+        <p class="note">Parte de 50 mL de mezcla 3:2 (30 mL de hexano y 20 mL de isopropanol). El reparto del isopropanol es ilustrativo, no es dato de la práctica ni de tablas; se supone que los volúmenes se suman.</p>
       </div>
     </div>
   </div>
@@ -561,25 +569,25 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="38.2">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Objetivos</h2></div><div class="meta"></div></header>
   <ul class="orig objetivos">
-    <li>Extraer y cuantificar la materia grasa de alimentos por un método en frío con solventes de baja toxicidad.</li>
+    <li>Extraer y cuantificar la materia grasa de alimentos por un método en frío con solventes menos tóxicos que el cloroformo y el metanol.</li>
     <li>Comparar los resultados con el rótulo nutricional.</li>
     <li>Discutir las diferencias entre métodos de extracción.</li>
   </ul>
-  <div class="nota extra obs"><p><b>“Baja toxicidad” es en comparación con el cloroformo y el metanol.</b> El hexano no es inocuo: su propia ficha, en 38.10, trae H361f (posible efecto sobre la fertilidad) y H373 (daño por exposición repetida). La campana no es opcional.</p></div>
+  
   <div class="nota extra"><p>En la <a href="#sim-mesa">mesada virtual</a> podés hacer la determinación completa; en <a href="#sim-ret">la grasa que queda en el residuo</a>, ver cuánto se pierde al filtrar, y en <a href="#sim-err">qué le hace cada error al resultado</a>, comparar las fuentes de error.</p></div>
 </section>
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="38.3, 38.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Mortero o procesadora, erlenmeyers de 125 mL con tapón, probetas, embudo y papel de filtro, ampolla de decantación de 125 mL, vasos o balones tarados, baño María, campana, estufa a 105 °C, desecador, balanza analítica.</p>
+  <p><b>Materiales.</b> Mortero o procesadora, erlenmeyers de 125 mL con tapón, probetas, embudo y papel de filtro, ampolla de decantación de 125 mL, vasos o balones tarados, baño María, campana, estufa a 105 °C, desecador, balanza analítica, soporte con aro, espátula, cronómetro, pinza para el vaso caliente, un segundo embudo, guantes y anteojos.</p>
   <p><b>Reactivos.</b> Hexano, isopropanol (2-propanol), solución de cloruro de sodio al 1 %, sulfato de magnesio anhidro; muestras: galletitas, papas fritas de paquete, queso rallado.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Lo que la lista no nombra.</b> Soporte con aro para la ampolla, espátula, cronómetro, pinza para llevar el vaso caliente, un segundo embudo para el sulfato de magnesio, guantes y anteojos.</p></div>
-  <div class="nota extra"><p><b>Cuánto preparar.</b> Cada muestra lleva 50 mL de mezcla (30 mL de hexano y 20 mL de isopropanol), otros 10 mL de hexano para el paso 4 y 30 mL de NaCl al 1 % (0,30 g de sal). Las tres muestras, sin duplicados: 120 mL de hexano, 60 mL de isopropanol y 90 mL de solución salina. El volumen más grande que entra en la ampolla es de unos 80 mL, menos que sus 125 mL.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 38.10</span></h3>
+  
+  <div class="nota extra"><p><b>Cuánto preparar.</b> Cada muestra lleva 60 mL de mezcla (36 mL de hexano y 24 mL de isopropanol), otros 10 mL de hexano para el paso 4 y 30 mL de NaCl al 1 % (0,30 g de sal). Las tres muestras, sin duplicados: 138 mL de hexano, 72 mL de isopropanol y 90 mL de solución salina. El volumen más grande que entra en la ampolla es de unos 85 mL, menos que sus 125 mL.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 38.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4><i>n</i>-Hexano (C<sub>6</sub>H<sub>14</sub>)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07 GHS08 GHS09"></span>GHS02 (llama), GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd>
@@ -593,7 +601,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
-    <article class="fds"><h4>Sulfato de magnesio heptahidratado (MgSO<sub>4</sub> · 7 H<sub>2</sub>O)</h4><dl>
+    <article class="fds"><h4>Sulfato de magnesio anhidro (MgSO<sub>4</sub>)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
@@ -602,8 +610,8 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       <dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd>
       <dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>El sulfato de magnesio tiene que ser el anhidro.</b> La lista pide el anhidro, que es el que retiene agua, pero la ficha es la del heptahidratado (la sal de Epsom de farmacia), que ya está hidratado y no seca el extracto. Si solo hay heptahidratado, hay que deshidratarlo antes en estufa o mufla y guardarlo cerrado.</p></div>
-  <div class="nota extra obs"><p><b>Hexano: el peligro por exposición repetida se está revisando.</b> El comité de evaluación de riesgos de la agencia química europea (ECHA) concluyó que corresponde H372, provoca daños en el sistema nervioso tras exposiciones repetidas, en lugar de H373. Conviene mirar cuál de las dos trae la FDS del proveedor.</p></div>
+  <div class="nota extra"><p><b>El sulfato de magnesio tiene que ser el anhidro.</b> El heptahidratado (la sal de Epsom de farmacia) ya está hidratado y no seca el extracto. Si solo hay heptahidratado, hay que deshidratarlo antes en estufa o mufla y guardarlo cerrado.</p></div>
+  <div class="nota extra"><p><b>Hexano: el peligro por exposición repetida se está revisando.</b> El comité de evaluación de riesgos de la agencia química europea (ECHA) concluyó que corresponde H372, provoca daños en el sistema nervioso tras exposiciones repetidas, en lugar de H373. Conviene mirar cuál de las dos trae la FDS del proveedor.</p></div>
   <div class="nota extra"><p><b>Qué dicen los códigos.</b> H225: líquido y vapores muy inflamables. H304: puede ser mortal en caso de ingestión y penetración en las vías respiratorias. H315: provoca irritación cutánea. H319: provoca irritación ocular grave. H336: puede provocar somnolencia o vértigo. H361f: se sospecha que perjudica a la fertilidad. H373: puede provocar daños en los órganos tras exposiciones prolongadas o repetidas. H411: tóxico para los organismos acuáticos, con efectos nocivos duraderos.</p></div>
 </section>
 
@@ -611,39 +619,39 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-38-1">
     <div class="fig381" id="fig381"></div>
-    <figcaption><b>Figura 38.1:</b> Extracción y cuantificación de lípidos.</figcaption>
+    <figcaption><b>Figura 38.1:</b> Extracción y cuantificación de lípidos. Se filtra a la ampolla. La balanza marca el recipiente con la grasa; vacío pesaba 48,2310 g, para 5,000 g de papas fritas. No se dibujan la segunda extracción, los enjuagues, el sulfato de magnesio ni el lavado con hexano.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Diferencias entre la figura y los pasos.</b> La figura filtra a un erlenmeyer y el paso 2, directamente a la ampolla. La figura no muestra la segunda extracción, el sulfato de magnesio ni el lavado con 10 mL de hexano, que hay que hacer. En cambio agrega dos datos que el texto no da: el baño María a 40–60 °C y ventilar la ampolla al agitar.</p></div>
-  <div class="nota extra obs"><p><b>El valor de la balanza de la figura.</b> El visor marca 2,346 g con el recipiente apoyado. Un vaso o una cápsula pesa decenas de gramos, así que no puede ser la pesada del recipiente con la grasa; y si fuera solo la grasa de 5 g de muestra, daría 47 %, lejos del 31,5 % que muestra la tabla de al lado (unos 1,58 g). Además, una balanza analítica muestra cuatro decimales. El redibujo conserva el valor del manual.</p></div>
+  
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Moler la muestra y pesar exactamente unos 5 g en el erlenmeyer.<br><a class="ir no-print" href="#sim-mesa">Hacerlo en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Bajo campana, agregar 30 mL de hexano e isopropanol (3:2), tapar y agitar 5 minutos. Filtrar a la ampolla. Repetir la extracción del residuo con 20 mL más de mezcla y reunir los filtrados.<br><a class="ir no-print" href="#sim-ret">Ver cuánta grasa queda en el residuo →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar 30 mL de NaCl al 1 %, invertir suavemente y dejar separar. Pasar la fase superior (hexano) a un vaso tarado a través de un poco de sulfato de magnesio.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Bajo campana, agregar 30 mL de hexano e isopropanol (3:2), tapar y agitar 5 minutos. Filtrar a la ampolla. Repetir la extracción del residuo con 20 mL más de mezcla. Enjuagar el papel y el residuo con dos porciones de 5 mL de mezcla y reunir los filtrados.<br><a class="ir no-print" href="#sim-ret">Ver cuánta grasa queda en el residuo →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar 30 mL de NaCl al 1 %, invertir suavemente, abriendo la llave cada tanto para liberar la presión, y dejar separar. Pasar la fase superior (hexano) a un vaso tarado (secado antes a 105 °C, enfriado en el desecador y pesado) a través de un poco de sulfato de magnesio.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Lavar la fase inferior con 10 mL de hexano y agregar este extracto al vaso.</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Evaporar el hexano en baño María bajo campana, secar el vaso 30 minutos a 105 °C, enfriar en el desecador y pesar.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Evaporar el hexano en baño María a 40–60 °C bajo campana, hasta que no se vea líquido móvil ni se perciba olor. Recién entonces secar el vaso 30 minutos a 105 °C, enfriar en el desecador y pesar. Repetir el secado hasta peso constante.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Observación principal: falta enjuagar el residuo, y ahí queda grasa.</b> El sólido húmedo que queda en el papel retiene extracto. Si retiene 7 mL (estimado para 5 g de galletita molida), después de las dos extracciones del paso 2 todavía tiene cerca del 6 % de la grasa: 18 % se convierte en 16,9 %, un error casi tres veces mayor que el 2 % del ejemplo de 38.7. El procedimiento de Hara y Radin usa 18 mL de mezcla por gramo y después enjuaga el filtro con tres porciones de 2 mL por gramo; acá se usan 10 mL por gramo y ningún enjuague. Sugerencia: enjuagar el papel y el residuo con dos porciones de 5 mL de mezcla, que entran en la ampolla sin problema. Se puede comprobar en el laboratorio midiendo el volumen filtrado: lo que falta para 50 mL quedó en el sólido.</p></div>
-  <div class="nota extra obs"><p><b>El vaso no puede entrar a la estufa con hexano.</b> El paso 5 pasa del baño María a una estufa a 105 °C sin decir cómo se sabe que ya no queda solvente. Los vapores de hexano en una estufa eléctrica común pueden inflamarse. Antes de llevarlo, dejarlo en la campana hasta que no se vea líquido móvil ni se perciba olor al acercar el aire con la mano. El propio manual advierte en otra práctica que la estufa no debe contener solventes inflamables.</p></div>
-  <div class="nota extra obs"><p><b>Tara y masa constante.</b> El texto habla de un “vaso tarado” sin indicar cómo. Conviene secarlo a 105 °C, enfriarlo en el desecador y recién entonces pesarlo, igual que el balón de la práctica del Soxhlet (QOB-023), que además pide pesar “hasta peso constante”. Una sola pesada a los 30 minutos no permite saber si quedó solvente.</p></div>
-  <div class="nota extra"><p><b>Detalles de taller.</b> La fase inferior se descarga por la llave a un erlenmeyer, sin tapón, y la superior se vuelca por la boca, para que no arrastre la acuosa que quedó en el vástago. No tirar la fase inferior: vuelve a la ampolla en el paso 4. Conviene pasar esos 10 mL de hexano por el mismo sulfato de magnesio, para recuperar lo que quedó en él.</p></div>
+  <div class="nota extra"><p><b>Por qué se enjuaga.</b> El sólido húmedo que queda en el papel retiene extracto. Si retiene 7 mL, después de las dos extracciones todavía tiene cerca del 6 % de la grasa, y después de los dos enjuagues, un 2 %. Se puede comprobar midiendo el volumen filtrado: lo que falta para 60 mL quedó en el sólido.</p></div>
+  
+  
+  <div class="nota extra"><p><b>Detalles de taller.</b> Hacer cada muestra por triplicado (por ejemplo, tres grupos) e informar el promedio con su intervalo de confianza (A.5.4). La fase inferior se descarga por la llave a un erlenmeyer, sin tapón, y la superior se vuelca por la boca, para que no arrastre la acuosa que quedó en el vástago. No tirar la fase inferior: vuelve a la ampolla en el paso 4. Conviene pasar esos 10 mL de hexano por el mismo sulfato de magnesio, para recuperar lo que quedó en él.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="38.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El hexano y el isopropanol son muy inflamables, y el hexano es tóxico por inhalación prolongada: toda la extracción y la evaporación se hacen bajo campana, sin llamas en el laboratorio. Residuos: las fases acuosas con isopropanol van al frasco de residuos orgánicos acuosos; el hexano que no se evapora, al de solventes no halogenados; los sólidos, como residuo común (anexo A.3).</p>
+  <p>El hexano y el isopropanol son muy inflamables, y el hexano es tóxico por inhalación prolongada: toda la extracción y la evaporación se hacen bajo campana, sin llamas en el laboratorio. Residuos: las fases acuosas con isopropanol van a solventes no halogenados, en un frasco aparte rotulado “acuoso”; el hexano que no se evapora, al de solventes no halogenados; los sólidos se dejan secar en la campana y después van como residuo común (anexo A.3). Con varias muestras, conviene recuperar el hexano por destilación, con un balón tarado, y evaporar solo el resto.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Los sólidos salen mojados con hexano.</b> El residuo, el papel de filtro y el sulfato de magnesio se dejan secar en la campana antes de ir a la basura común. La práctica del Soxhlet (QOB-023) sí lo aclara. También conviene revisar el nombre “residuos orgánicos acuosos”: esa categoría no figura en el cuadro A.4 del anexo A.3.</p></div>
-  <div class="nota extra obs"><p><b>Se evaporan unos 40 mL de hexano por muestra.</b> Con tres muestras son 120 mL que salen por la campana. El cuadro A.4 pide recuperar los solventes por destilación si es posible, como hace QOB-023: en ese caso se usa un balón tarado, se destila la mayor parte y se evapora solo el resto.</p></div>
+  
+  
   <div class="nota extra"><p><b>El baño María se calienta con equipo eléctrico</b>, lejos de cualquier llama, o se prepara con agua caliente traída de otro lugar.</p></div>
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
-  <p>En la mesada hacés la determinación completa, de la muestra sin moler a la última pesada. Podés seguir el manual o equivocarte a propósito: al final, un balance muestra en qué etapa se perdió cada parte de la grasa. El segundo recurso estudia solo la filtración.</p>
+  <p>En la mesada hacés la determinación completa, de la muestra sin moler a la última pesada. Podés seguir el procedimiento o equivocarte a propósito: al final, un balance muestra en qué etapa se perdió cada parte de la grasa. El segundo recurso estudia solo la filtración.</p>
   <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Usar la ampolla y evaporar un solvente inflamable se aprende en el laboratorio, con campana y supervisión del docente.</p></div>
   <div class="sim" id="sim-mesa"></div>
   <div class="sim" id="sim-ret"></div>
@@ -655,7 +663,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     <div class="tabla-wrap"><table class="reg" id="cuadro-38-1">
       <thead><tr><th>Muestra</th><th><i>m</i> muestra (g)</th><th><i>m</i> grasa (g)</th><th>Grasa (%)</th><th>Rótulo (g/100 g)</th></tr></thead>
       <tbody id="c381"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 38.1:</b> Materia grasa de alimentos.</p>
+    <p class="cuadro-cap"><b>Cuadro 38.1:</b> Materia grasa de alimentos. Las pesadas del vaso van en la tabla auxiliar.</p>
   </div>
   <p class="note no-print">La columna Grasa (%) se calcula sola con la ecuación 38.1: hacé la cuenta a mano para verificarla.</p>
   <div class="bloque-extra">
@@ -679,7 +687,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     </div>
     <div class="readouts" id="po-ro" style="margin-top:12px"></div>
   </div>
-  <div class="nota extra obs"><p><b>Al cuadro le faltan las pesadas originales.</b> La masa de grasa sale de restar dos pesadas del vaso, y el cuadro solo tiene lugar para la diferencia. Si no se anotan las dos, un error no se puede rastrear. Por eso se agregó la tabla auxiliar.</p></div>
+  
   <div class="nota extra"><p><b>El rótulo argentino informa por porción.</b> El Código Alimentario Argentino (Resolución GMC 46/03) hace obligatoria la información por porción; la columna por 100 g es opcional. Si el envase no la trae, hay que convertir. Las porciones de referencia son 30 g para galletitas y 10 g para queso rallado.</p></div>
   <div class="pregunta" data-informe="Observaciones (38.6)" data-orden="3" style="margin-top:16px">
     <label for="d-obs" style="font-weight:600">Observaciones: color de los extractos, tiempo de separación, aspecto y olor del residuo</label>
@@ -689,11 +697,11 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="38.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 38</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p><b>Ejemplo.</b> De 5,000 g de galletitas se obtienen 0,920 g de residuo: 18,4 %. Si el rótulo declara 18 g por 100 g, la diferencia es del 2 %, dentro de la tolerancia habitual del rotulado nutricional (verificar el valor vigente).</p>
+  <p><b>Ejemplo.</b> De 5,000 g de galletitas se obtienen 0,920 g de residuo: 18,4 %. Si el rótulo declara 18 g por 100 g, la diferencia es de 0,4 g por 100 g (2 % relativo), dentro de la tolerancia habitual del rotulado nutricional (verificar el valor vigente).</p>
   <p><b>Fuentes de error:</b> molienda insuficiente; extracción incompleta; arrastre de sustancias no lipídicas (azúcares, sales) si la fase de hexano contiene agua (resultado alto); pérdida de extracto al trasvasar; secado insuficiente (queda solvente) o excesivo (oxidación de la grasa).</p>
   <div class="nota extra"><p><b>El valor de la tolerancia.</b> La Resolución GMC 46/03, incorporada al Código Alimentario Argentino, acepta ± 20 % respecto de los valores de nutrientes declarados en el rótulo. Para 18 g por 100 g el intervalo va de 14,4 a 21,6. Se consultó una copia del capítulo V publicada por la provincia de Córdoba: confirmar la redacción vigente antes de usarla en un informe oficial.</p></div>
-  <div class="nota extra obs"><p><b>El 2 % es una diferencia relativa.</b> 18,4 − 18 = 0,4 g por 100 g, que es el 2,2 % de 18. Conviene decirlo, porque el resultado también se expresa en porcentaje y se puede leer como “2 puntos”.</p></div>
-  <div class="nota extra obs"><p><b>Estar dentro de la tolerancia no prueba que el método funcione.</b> Con ± 20 % de margen, un resultado que perdió el 6 % de la grasa en el papel de filtro igual “coincide” con el rótulo. Para evaluar el método hace falta otra cosa: repetir la extracción sobre el residuo y pesar lo que sale, o agregar a una muestra una masa conocida de aceite y ver cuánta se recupera.</p></div>
+  
+  <div class="nota extra"><p><b>Estar dentro de la tolerancia no prueba que el método funcione.</b> Con ± 20 % de margen, un resultado que perdió el 6 % de la grasa en el papel de filtro igual “coincide” con el rótulo. Para evaluar el método hace falta otra cosa: repetir la extracción sobre el residuo y pesar lo que sale, o agregar a una muestra una masa conocida de aceite y ver cuánta se recupera.</p></div>
   <div class="sim" id="sim-err"></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (38.7)" data-orden="6">
     <label for="disc-errores" style="font-weight:600">¿Cuál de las fuentes de error enumeradas pudo afectar más a tu resultado? ¿Coincide el sentido con lo que obtuviste?</label>
@@ -716,7 +724,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     <div class="botones no-print" style="margin-bottom:12px"><label class="campo">Balanza (g)<select id="r-ap" data-guardar><option value="0.0001">± 0,0001 g (analítica)</option><option value="0.001">± 0,001 g</option><option value="0.01">± 0,01 g</option></select></label></div>
     <div data-informe="Resultado con su incertidumbre y comparación (38.8)" data-orden="5"><div id="r-tab"></div><figure class="grafico" id="graf-r" style="margin:10px 0 0"></figure><p class="note" id="r-nota" style="margin-top:8px"></p></div>
   </div>
-  <div class="nota extra obs"><p><b>Con una sola determinación no hay incertidumbre que informar.</b> La balanza analítica aporta apenas unas milésimas a un resultado de 18 %; lo que hace variar el resultado son la extracción, la filtración y el trasvase, y eso solo se ve repitiendo. El procedimiento no pide duplicados. Sugerencia: que tres grupos trabajen la misma muestra e informar el promedio con su intervalo de confianza (anexo A.5.4).</p></div>
+  
   <div class="pregunta" data-informe="Comparación con el rótulo y con Soxhlet (38.8)" data-orden="7">
     <label for="disc-res" style="font-weight:600">Comparación con el rótulo y, si hay datos, con Soxhlet</label>
     <textarea id="disc-res" data-guardar></textarea>
@@ -730,7 +738,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       <details><summary>Pista (complementaria)</summary><p>Probá los tres casos de <a href="#x-solv">¿Por qué dos solventes?</a> y anotá qué hace cada uno con el agua y con los lípidos.</p></details></li>
     <li class="pregunta"><label for="q2">¿Para qué se agrega la solución de cloruro de sodio?</label><textarea id="q2" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Son dos preguntas: qué hace el agua con el isopropanol y qué cambia si en lugar de solución salina se usa agua sola. En la <a href="#sim-mesa">mesada virtual</a> podés comparar los tiempos de separación.</p></details></li>
-    <li class="pregunta"><label for="q3">¿Por qué este manual no usa los métodos con cloroformo?</label><textarea id="q3" data-guardar></textarea>
+    <li class="pregunta"><label for="q3">¿Por qué en esta práctica no se usan los métodos con cloroformo?</label><textarea id="q3" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Pensá en quien trabaja y en el residuo: ¿a qué recipiente iría, según el anexo A.3?</p></details></li>
     <li class="pregunta"><label for="q4">¿Por qué el resultado puede ser distinto del obtenido por Soxhlet?</label><textarea id="q4" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Compará en el <a href="#fundamento">fundamento</a> qué lípidos saca cada método, y sumá otra diferencia: cuántas veces recibe solvente limpio la muestra en cada caso.</p></details></li>
@@ -761,14 +769,14 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 38, pp. 161–164, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 <script>
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -858,7 +866,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1301,8 +1309,8 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
 /* =========================================================
    QAl-009 · Extracción y cuantificación de lípidos
    (Tomo IV, capítulo 38) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1339,7 +1347,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
   const MOL = { fina: ['Fina', 0.99, 1], media: ['Media', 0.93, 2], gruesa: ['Gruesa', 0.80, 4] }; // [nombre, fracción accesible, τ en min]
   const TAUSEP = { 'suave-nacl': 1.5, 'suave-agua': 5, 'fuerte-nacl': 8, 'fuerte-agua': 25 };       // min
   const RES0 = 0.25, TAUEST = 7;   // g de solvente que quedan en la película de grasa y min para eliminarlos a 105 °C
-  const NOMINAL = { m: 5, V1: 30, V2: 20, t1: 5, t2: 5, mol: 'fina', enj: 0, vent: true, sep: 0.98, seca: true, lav: true, te: 30, enf: 'des' };
+  const NOMINAL = { m: 5, V1: 30, V2: 20, t1: 5, t2: 5, mol: 'fina', enj: 2, vent: true, sep: 0.98, seca: true, lav: true, te: 30, enf: 'des' };
 
   /** Balance de masa de la grasa (g). o: ver NOMINAL, más k (muestra) y f (fracción de grasa). */
   function modelo(o) {
@@ -1419,17 +1427,17 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     e.innerHTML = e.dataset.picto.split(' ').map(k => `<svg viewBox="0 0 40 40" role="img" aria-label="${k}: ${PICT[k][0]}"><rect x="7.5" y="7.5" width="25" height="25" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="2.4"/><g transform="translate(20 20) scale(.78) translate(-20 -21)">${PICT[k][1]}</g></svg>`).join('');
   });
 
-  /* ---------- Figura 38.1 (redibujada con los datos del manual) ---------- */
+  /* ---------- Figura 38.1 (redibujada con los datos de la práctica) ---------- */
   (function figura() {
     const pan = (n, t, d, al) => `<div class="f-p"><h4><i>${n}</i>${t}</h4><svg viewBox="0 0 200 330" role="img" aria-label="${al}">${d}</svg></div>`;
     const caps = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="30" ry="6" fill="#F2CF5B" stroke="#8A8577"/><path d="M-30 0 Q-26 22 0 22 Q26 22 30 0 Q0 11 -30 0 Z" fill="#FBFAF6" stroke="#8A8577" stroke-width="1.6"/></g>`;
     const p1b = `<g transform="translate(20 62) scale(1.6)">${erlen(.62, AMAR(.5), '#D9A860', true)}</g>` + T(100, 22, 'Hexano-isopropanol|3:2 (v/v)', 'middle') + T(100, 294, 'Muestra molida (p. ej.,|galletitas, papas|fritas o queso)', 'middle') + lin('M150 42 Q168 110 122 210') + lin('M60 282 L70 264');
-    const p2 = embudo('', '', 40, 26, 1.2) + `<g transform="translate(32 146) scale(1.3)">${erlen(.5, AMAR(.75), '')}</g><circle cx="100" cy="206" r="4" fill="#E2A92B"/><circle cx="100" cy="226" r="3.4" fill="#E2A92B"/>` + T(100, 24, 'Papel de filtro', 'middle') + lin('M100 30 V62') + T(4, 178, 'Extracto|(lípidos|en el|solvente)') + lin('M40 226 L74 282');
+    const p2 = embudo('', '', 40, 26, 1.2) + `<g transform="translate(38 150) scale(1.1)">${ampolla({ sup: 40, inf: 0, a: .85 })}</g><circle cx="100" cy="146" r="4" fill="#E2A92B"/>` + T(100, 24, 'Papel de filtro', 'middle') + lin('M100 30 V62') + T(4, 150, 'Extracto|(lípidos|en el|solvente)') + lin('M36 198 L80 226');
     const p3 = `<g transform="translate(-14 60) scale(1.7)">${ampolla({ sup: 34, inf: 42, a: .85 })}</g>` + T(196, 24, 'Solución salina|(NaCl)', 'end') + lin('M150 44 Q120 60 76 84') + T(196, 72, 'Fase|orgánica|(lípidos +|solvente)', 'end') + lin('M134 124 L104 140') + T(196, 232, 'Fase|acuosa|(salina)', 'end') + lin('M146 236 L84 210');
     const p4 = campana(14, 14, 172, 250) + `<rect x="34" y="168" width="132" height="60" rx="4" fill="#8CC8EC" fill-opacity=".7" stroke="#4A5A63" stroke-width="2"/>` + caps(100, 160, 1.4) + vapor(86, 146) + `<circle cx="32" cy="247" r="6" fill="#36A853"/><circle cx="168" cy="247" r="6" fill="#fff" stroke="#4A5A63" stroke-width="2"/>` + T(100, 66, 'Recipiente|tarado', 'middle') + lin('M128 84 L132 152') + T(100, 288, 'Baño María|(≈ 40–60 °C)', 'middle') + lin('M100 274 V212');
-    const p5 = P('estufa', 4, -14, .86) + caps(40, 58, .55) + T(94, 50, 'Estufa|(105 °C)') + P('desecador', 10, 88, .8) + caps(50, 164, .6) + T(96, 158, 'Desecador') + '<path d="M44 100 v10 h-6 l10 9 l10 -9 h-6 v-10 Z M44 200 v8 h-6 l10 9 l10 -9 h-6 v-8 Z" fill="#2F7FD8"/>' + balanza(20, 226, .92, '<tspan font-size="15">m = 2,346 g</tspan>', caps(90, 16, .8));
+    const p5 = P('estufa', 4, -14, .86) + caps(40, 58, .55) + T(94, 50, 'Estufa|(105 °C)') + P('desecador', 10, 88, .8) + caps(50, 164, .6) + T(96, 158, 'Desecador') + '<path d="M44 100 v10 h-6 l10 9 l10 -9 h-6 v-10 Z M44 200 v8 h-6 l10 9 l10 -9 h-6 v-8 Z" fill="#2F7FD8"/>' + balanza(20, 226, .92, '<tspan font-size="15">49,8060 g</tspan>', caps(90, 16, .8));
     const tri = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L38 36 H2 Z" fill="none" stroke="#D0021B" stroke-width="4" stroke-linejoin="round"/><path d="M20 15 V26" stroke="#D0021B" stroke-width="4"/><circle cx="20" cy="31" r="2.2" fill="#D0021B"/></svg>';
-    $('#fig381').innerHTML = pan(1, 'Extracción en frío', p1b, 'Erlenmeyer con la muestra molida y la mezcla de hexano e isopropanol') + pan(2, 'Filtración', p2, 'Embudo con papel de filtro que gotea el extracto en un erlenmeyer') + pan(3, 'Separación de fases', p3, 'Ampolla con la fase orgánica arriba y la acuosa salina abajo') + pan(4, 'Evaporación del solvente', p4, 'Recipiente tarado en baño María dentro de la campana') + pan(5, 'Secado y pesada', p5, 'Estufa a 105 grados, desecador y balanza que marca 2,346 g') +
+    $('#fig381').innerHTML = pan(1, 'Extracción en frío', p1b, 'Erlenmeyer con la muestra molida y la mezcla de hexano e isopropanol') + pan(2, 'Filtración', p2, 'Embudo con papel de filtro que gotea el extracto en la ampolla de decantación') + pan(3, 'Separación de fases', p3, 'Ampolla con la fase orgánica arriba y la acuosa salina abajo') + pan(4, 'Evaporación del solvente', p4, 'Recipiente tarado en baño María dentro de la campana') + pan(5, 'Secado y pesada', p5, 'Estufa a 105 grados, desecador y balanza que marca 49,8060 g') +
       `<div class="f-p m"><h4>Cálculo del contenido de lípidos</h4><div class="formula"><span class="up">% de lípidos =</span><span class="frac"><span>m<sub>aceite</sub></span><span>m<sub>muestra</sub></span></span><span class="up">× 100</span></div><p>m<sub>aceite</sub> = masa del recipiente + lípidos − masa del recipiente</p><p>m<sub>muestra</sub> = masa de la muestra (g)</p></div>
       <div class="f-p m"><h4>Comparación con el rótulo</h4><div class="f-rot"><svg viewBox="0 0 110 120" role="img" aria-label="Paquete de papas fritas con la información nutricional: lípidos 32 g por 100 g"><path d="M8 8 Q55 14 102 8 L98 60 L104 112 Q55 106 6 112 L12 60 Z" fill="#F0921E" stroke="#9A5200" stroke-width="2"/><g fill="#FBE08A" stroke="#C99A2E"><ellipse cx="42" cy="42" rx="20" ry="12" transform="rotate(-18 42 42)"/><ellipse cx="70" cy="40" rx="20" ry="12" transform="rotate(22 70 40)"/></g><rect x="13" y="64" width="84" height="34" rx="3" fill="#fff"/><text x="55" y="78" text-anchor="middle" font-size="7" font-weight="600" font-family="IBM Plex Sans">Información nutricional</text><text x="55" y="91" text-anchor="middle" font-size="8.4" font-weight="600" font-family="IBM Plex Sans">Lípidos: 32 g / 100 g</text></svg>
         <table><thead><tr><th>Muestra</th><th>% de lípidos (experimental)</th><th>% de lípidos (rótulo)</th></tr></thead><tbody><tr><td>Papas fritas</td><td>31,5</td><td>32,0</td></tr></tbody></table></div></div>
@@ -1442,8 +1450,8 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
   $('#seg-cards').innerHTML = [
     ['Bajo campana', 'toda la extracción y la evaporación', campana(18, 6, 84, 88) + `<g transform="translate(38 30) scale(.45)">${erlen(.5, AMAR(.7), '')}</g>`],
     ['Sin llamas en el laboratorio', 'hexano e isopropanol son muy inflamables', `<g transform="translate(16 6) scale(2.2)">${PICT.GHS02[1].replace(/<rect.*/, '')}<circle cx="20" cy="20" r="17" fill="none" stroke="#D0021B" stroke-width="3.5"/><path d="M8 8 L32 32" stroke="#D0021B" stroke-width="3.5"/></g>`],
-    ['Fases acuosas', 'al frasco de residuos orgánicos acuosos', frasco('ORGÁNICOS', 'ACUOSOS', '#BFE0F0')],
-    ['Hexano que no se evapora', 'al frasco de solventes no halogenados; los sólidos, residuo común', frasco('NO HALO-', 'GENADOS', '#F2DC95')]
+    ['Fases acuosas', 'a no halogenados, en frasco aparte', frasco('NO HALOG.', 'ACUOSO', '#BFE0F0')],
+    ['Hexano que no se evapora', 'al frasco de solventes no halogenados; los sólidos, secos, residuo común', frasco('NO HALO-', 'GENADOS', '#F2DC95')]
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 100" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
 
   /* ---------- Portada ---------- */
@@ -1517,18 +1525,18 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     const raiz = $('#sim-mesa'), ET = ['Moler y pesar', 'Extraer y filtrar', 'Separar las fases', 'Evaporar', 'Secar y pesar'];
     const D = Object.assign({ S: null, bit: [], f: {} }, LD.obtener('mesada', {}));
     Object.keys(MUESTRAS).forEach(k => { if (!(D.f[k] > 0)) D.f[k] = MUESTRAS[k].rot / 100 * U(.95, 1.06); });
-    const nuevo = k => ({ e: 0, ok: 0, k: k || 'gal', mol: 'fina', t1: 5, t2: 5, enj: 0, sal: 'nacl', agi: 'suave', vent: true, ts: 0, seca: true, lav: true, tb: 0, te: 0, enf: '', pes: [], tv: Math.round(U(47, 56) * 1e4) / 1e4, m: 0, vr: U(.85, 1.15), vf: U(.985, 1.015), msg: '', mal: false, fin: false });
+    const nuevo = k => ({ e: 0, ok: 0, k: k || 'gal', mol: 'fina', t1: 5, t2: 5, enj: 1, sal: 'nacl', agi: 'suave', vent: true, ts: 0, seca: true, lav: true, tb: 0, te: 0, enf: '', pes: [], tv: Math.round(U(47, 56) * 1e4) / 1e4, m: 0, vr: U(.85, 1.15), vf: U(.985, 1.015), msg: '', mal: false, fin: false });
     let S = D.S || nuevo(), anima = false;
     const guardar = () => { D.S = S; LD.poner('mesada', D); };
-    raiz.innerHTML = `<h3>1 · Mesada: la determinación completa <span class="ref manual">Pasos 1 a 5</span></h3>
+    raiz.innerHTML = `<h3>1 · Mesada: la determinación completa <span class="ref sec">Pasos 1 a 5</span></h3>
       <ol class="ms-est" id="ms-est"></ol>
       <div class="sim-grid ms-grid"><div class="pila"><div class="escena" id="ms-esc"></div><div class="readouts" id="ms-ro"></div></div>
         <div class="pila ms-ctl"><div class="pila" id="ms-ctl"></div><div class="explain" id="ms-msg" aria-live="polite"></div></div></div>
       <div id="ms-bal"></div>
       <h4>Determinaciones registradas</h4>
-      <div data-informe="Registro de la mesada virtual (simulación)" data-orden="9"><div class="bitacora"><table><thead><tr><th>N.º</th><th>Muestra</th><th>m muestra (g)</th><th>m grasa (g)</th><th>Grasa (%)</th><th>Condiciones distintas del manual</th></tr></thead><tbody id="ms-bit"></tbody></table></div></div>
+      <div data-informe="Registro de la mesada virtual (simulación)" data-orden="9"><div class="bitacora"><table><thead><tr><th>N.º</th><th>Muestra</th><th>m muestra (g)</th><th>m grasa (g)</th><th>Grasa (%)</th><th>Condiciones distintas del procedimiento</th></tr></thead><tbody id="ms-bit"></tbody></table></div></div>
       <div class="botones" style="margin-top:10px"><button class="btn ghost sm" type="button" data-a="nueva">Empezar otra determinación</button><button class="btn warn sm" type="button" id="ms-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Balance de masa de la grasa etapa por etapa. El solvente alcanza una parte de la grasa según la molienda (99, 93 u 80 %) y la disuelve con una constante de tiempo de 1, 2 o 4 min. El sólido filtrado retiene extracto: 1,4 mL por gramo en las galletitas, 1,2 en el queso y 1,0 en las papas. Al separar queda en la ampolla un 4 % del extracto, y más si hay emulsión; el lavado recupera nueve décimos. Sin sulfato de magnesio se arrastran entre 15 y 30 mg de sustancias no lipídicas, y hasta el triple si hubo emulsión. El solvente que queda en la grasa se va en la estufa con una constante de 7 min. <b>Ninguno de estos valores es del manual:</b> son estimaciones para mostrar el sentido y el orden de cada efecto. Los rótulos son 18 g/100 g para galletitas (ejemplo de 38.7), 32 para papas (figura 38.1) y 30 para el queso (supuesto). El contenido real de cada muestra se sortea cerca del rótulo, y en cada determinación varían un poco la porción tomada (± 1,5 %) y el líquido retenido (± 15 %), para que las repeticiones no den idénticas.</p>`;
+      <p class="modelo"><b>Modelo.</b> Balance de masa de la grasa etapa por etapa. El solvente alcanza una parte de la grasa según la molienda (99, 93 u 80 %) y la disuelve con una constante de tiempo de 1, 2 o 4 min. El sólido filtrado retiene extracto: 1,4 mL por gramo en las galletitas, 1,2 en el queso y 1,0 en las papas. Al separar queda en la ampolla un 4 % del extracto, y más si hay emulsión; el lavado recupera nueve décimos. Sin sulfato de magnesio se arrastran entre 15 y 30 mg de sustancias no lipídicas, y hasta el triple si hubo emulsión. El solvente que queda en la grasa se va en la estufa con una constante de 7 min. Estos valores son estimaciones para mostrar el sentido y el orden de cada efecto. Los rótulos son 18 g/100 g para galletitas (ejemplo de 38.7), 32 para papas (figura 38.1) y 30 para el queso (supuesto). El contenido real de cada muestra se sortea cerca del rótulo, y en cada determinación varían un poco la porción tomada (± 1,5 %) y el líquido retenido (± 15 %), para que las repeticiones no den idénticas.</p>`;
 
     const seg = (k, ops) => `<div class="seg" role="group">${ops.map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k]) === String(v)}">${t}</button>`).join('')}</div>`;
     const chk = (k, t) => `<label class="ms-chk"><input type="checkbox" data-c="${k}"${S[k] ? ' checked' : ''}>${t}</label>`;
@@ -1551,7 +1559,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
     function controles() {
       const f = S.fin;
       if (S.e === 0) return `<p><b>Paso 1.</b> Elegí la muestra y la molienda, y pesá unos 5 g.</p>` + (S.ok ? '' : `<label class="campo">Muestra<select data-s="k">${Object.entries(MUESTRAS).map(([k, m]) => `<option value="${k}"${k === S.k ? ' selected' : ''}>${m.n} (rótulo: ${m.rot} g/100 g)</option>`).join('')}</select></label>${seg('mol', Object.entries(MOL).map(([k, v]) => [k, v[0]]))}`) + `<div class="botones">${S.ok ? btn('sig', 'Llevar a la campana') : btn('pesar', 'Moler y pesar')}</div>`;
-      if (S.e === 1) return `<p><b>Paso 2.</b> 30 mL de mezcla, agitar, filtrar; después 20 mL más.</p>` + (S.ok ? '' : `<label class="campo">Agitación con los 30 mL${seg('t1', [[1, '1 min'], [5, '5 min'], [10, '10 min']])}</label><label class="campo">Segunda extracción con 20 mL${seg('t2', [[0, 'No hacerla'], [1, '1 min'], [5, '5 min']])}</label>${chk('enj', 'Enjuagar el residuo con 2 × 5 mL de mezcla (no está en el manual)')}`) + `<div class="botones">${S.ok ? btn('sig', 'Pasar a la ampolla') : btn('extraer', 'Extraer y filtrar')}</div>`;
+      if (S.e === 1) return `<p><b>Paso 2.</b> 30 mL de mezcla, agitar, filtrar; después 20 mL más y dos enjuagues de 5 mL.</p>` + (S.ok ? '' : `<label class="campo">Agitación con los 30 mL${seg('t1', [[1, '1 min'], [5, '5 min'], [10, '10 min']])}</label><label class="campo">Segunda extracción con 20 mL${seg('t2', [[0, 'No hacerla'], [1, '1 min'], [5, '5 min']])}</label>${chk('enj', 'Enjuagar el residuo con 2 × 5 mL de mezcla')}`) + `<div class="botones">${S.ok ? btn('sig', 'Pasar a la ampolla') : btn('extraer', 'Extraer y filtrar')}</div>`;
       if (S.e === 2) {
         if (!S.agregada) return `<p><b>Paso 3.</b> ¿Qué agregás a la ampolla?</p>${seg('sal', [['nacl', '30 mL de NaCl al 1 %'], ['agua', '30 mL de agua'], ['nada', 'Nada']])}<div class="botones">${btn('agregar', 'Agregar')}</div>`;
         if (!S.agitada) return `<p><b>Paso 3.</b> Mezclar las fases.</p>${seg('agi', [['suave', 'Invertir suavemente'], ['fuerte', 'Agitar con fuerza']])}${chk('vent', 'Ventilar la ampolla entre inversiones')}<div class="botones">${btn('agitar', 'Mezclar')}</div>`;
@@ -1659,13 +1667,13 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
      Simulador 2 · La grasa que queda en el residuo
      ======================================================= */
   (function retencion() {
-    const raiz = $('#sim-ret'), st = Object.assign({ v1: 30, v2: 20, r: 7, n: 0, g: 18 }, LD.obtener('ret', {}));
+    const raiz = $('#sim-ret'), st = Object.assign({ v1: 30, v2: 20, r: 7, n: 2, g: 18 }, LD.obtener('ret', {}));
     const C = [['v1', 'Primera extracción', 15, 50, 5, v => `${v} mL`], ['v2', 'Segunda extracción', 0, 40, 5, v => (v ? `${v} mL` : 'no se hace')], ['r', 'Líquido que retiene el residuo', 1, 12, .5, v => `${num(v, 1)} mL`], ['n', 'Enjuagues de 5 mL', 0, 4, 1, v => (v ? `${v} × 5 mL` : 'ninguno')], ['g', 'Grasa real de la muestra', 5, 40, 1, v => `${v} g/100 g`]];
-    raiz.innerHTML = `<h3>2 · La grasa que queda en el residuo <span class="ref manual">Paso 2</span></h3>
-      <p class="note">El sólido húmedo del filtro retiene extracto. Arranca con los volúmenes del manual. En el laboratorio, el líquido retenido se estima restando: volumen agregado menos volumen filtrado.</p>
+    raiz.innerHTML = `<h3>2 · La grasa que queda en el residuo <span class="ref sec">Paso 2</span></h3>
+      <p class="note">El sólido húmedo del filtro retiene extracto. Arranca con los volúmenes del paso 2. Con cero enjuagues se ve lo que se pierde al saltearlos. En el laboratorio, el líquido retenido se estima restando: volumen agregado menos volumen filtrado.</p>
       <div class="ret-ctl">${C.map(c => `<label class="campo"><span>${c[1]}: <b id="rt-${c[0]}-v"></b></span><input type="range" id="rt-${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}"></label>`).join('')}</div>
       <figure class="grafico" id="rt-graf" style="margin:0"></figure><div class="readouts" id="rt-ro" style="margin-top:12px"></div><div class="explain" id="rt-t" aria-live="polite" style="margin-top:12px"></div>
-      <p class="modelo"><b>Modelo.</b> Toda la grasa se disuelve en la primera extracción y se reparte por igual en el líquido: al filtrar queda en el sólido la fracción <i>R</i>/<i>V</i>, y cada agregado de <i>V</i> mL la multiplica por <i>R</i>/(<i>R</i> + <i>V</i>). Con molienda gruesa o poco tiempo queda más. Los 7 mL iniciales son una estimación para 5 g de galletita molida, <b>no son dato del manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> Toda la grasa se disuelve en la primera extracción y se reparte por igual en el líquido: al filtrar queda en el sólido la fracción <i>R</i>/<i>V</i>, y cada agregado de <i>V</i> mL la multiplica por <i>R</i>/(<i>R</i> + <i>V</i>). Con molienda gruesa o poco tiempo queda más. Los 7 mL iniciales son una estimación para 5 g de galletita molida, <b>no son dato de la práctica</b>.</p>`;
     function pintar() {
       C.forEach(c => { $('#rt-' + c[0]).value = st[c[0]]; $(`#rt-${c[0]}-v`).textContent = c[5](st[c[0]]); });
       const q = [['1.ª extracción', st.r / st.v1]]; if (st.v2) q.push(['2.ª extracción', q[0][1] * st.r / (st.r + st.v2)]);
@@ -1688,22 +1696,22 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
      ======================================================= */
   (function errores() {
     const raiz = $('#sim-err');
-    const E = [['Molienda gruesa', { mol: 'gruesa' }], ['Agitar 1 min en vez de 5', { t1: 1, t2: 1 }], ['Una sola extracción', { V2: 0 }], ['Separar con emulsión', { sep: .5 }], ['No lavar la fase inferior', { lav: false }], ['Sin sulfato de magnesio', { seca: false }], ['Estufa solo 10 min', { te: 10 }], ['Pesar en caliente', { enf: 'cal' }], ['Enjuagar el residuo (2 × 5 mL)', { enj: 2 }]];
+    const E = [['Molienda gruesa', { mol: 'gruesa' }], ['Agitar 1 min en vez de 5', { t1: 1, t2: 1 }], ['Una sola extracción', { V2: 0 }], ['Separar con emulsión', { sep: .5 }], ['No lavar la fase inferior', { lav: false }], ['Sin sulfato de magnesio', { seca: false }], ['Estufa solo 10 min', { te: 10 }], ['Pesar en caliente', { enf: 'cal' }], ['No enjuagar el residuo', { enj: 0 }]];
     let k = 'gal';
-    raiz.innerHTML = `<h3>3 · Qué le hace cada error al resultado <span class="ref manual">38.7</span></h3>
-      <p class="note">Cada barra cambia una sola cosa respecto del procedimiento del manual bien hecho. La última no es un error, sino una mejora.</p>
+    raiz.innerHTML = `<h3>3 · Qué le hace cada error al resultado <span class="ref sec">38.7</span></h3>
+      <p class="note">Cada barra cambia una sola cosa respecto del procedimiento bien hecho. La última es no enjuagar el residuo.</p>
       <div class="seg" id="er-seg" role="group" aria-label="Muestra">${Object.entries(MUESTRAS).map(([q, m]) => `<button type="button" data-m="${q}">${m.n}</button>`).join('')}</div>
       <figure class="grafico" id="er-g" style="margin:12px 0 0"></figure><div class="readouts" id="er-ro" style="margin-top:12px"></div><div class="explain" id="er-t" style="margin-top:12px"></div>
-      <p class="modelo"><b>Modelo.</b> El mismo balance de masa de la mesada, con 5 g de muestra y un contenido real de grasa igual al rótulo. Los tamaños son estimaciones y <b>no son datos del manual</b>; lo que importa es el sentido y el orden de cada efecto. La oxidación por secado excesivo no se grafica: con el modelo no llega a 0,05 puntos en 90 min.</p>`;
+      <p class="modelo"><b>Modelo.</b> El mismo balance de masa de la mesada, con 5 g de muestra y un contenido real de grasa igual al rótulo. Los tamaños son estimaciones y <b>son valores del modelo</b>; lo que importa es el sentido y el orden de cada efecto. La oxidación por secado excesivo no se grafica: con el modelo no llega a 0,05 puntos en 90 min.</p>`;
     function pintar() {
       $$('#er-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === k));
       const base = Object.assign({}, NOMINAL, { k, f: MUESTRAS[k].rot / 100 }), pc = o => 100 * modelo(Object.assign({}, base, o)).res / 5, b0 = pc({});
-      const v = E.map(e => pc(e[1]) - b0), mx = Math.ceil(Math.max(...v.map(Math.abs)) + .3), W = 640, x0 = 210, X = d => x0 + (d + mx) / (2 * mx) * (W - x0 - 44); let s = '';
+      const v = E.map(e => pc(e[1]) - b0), mx = Math.ceil(Math.max(...v.map(Math.abs)) + .9), W = 640, x0 = 210, X = d => x0 + (d + mx) / (2 * mx) * (W - x0 - 44); let s = '';
       const pasoE = mx > 6 ? 2 : 1;
       for (let d = -Math.floor(mx / pasoE) * pasoE; d <= mx; d += pasoE) s += `<line x1="${X(d)}" x2="${X(d)}" y1="10" y2="${16 + 30 * E.length}" stroke="${d ? '#E3E8E6' : '#4A5A63'}" stroke-width="${d ? 1 : 1.6}"/><text class="gr-eje" x="${X(d)}" y="${34 + 30 * E.length}" text-anchor="middle">${signo(d, 0) || '0'}</text>`;
-      E.forEach((e, i) => { const y = 16 + 30 * i, a = X(Math.min(0, v[i])), w = Math.abs(X(v[i]) - X(0)); s += `<text class="gr-val" x="${x0 - 10}" y="${y + 15}" text-anchor="end">${e[0]}</text><rect x="${a}" y="${y}" width="${Math.max(1, w)}" height="20" rx="3" fill="${i === E.length - 1 ? '#1E6B57' : v[i] < 0 ? '#2F64A3' : '#C9801B'}"/><text class="gr-val" x="${v[i] < 0 ? a - 5 : a + w + 5}" y="${y + 15}" text-anchor="${v[i] < 0 ? 'end' : 'start'}">${signo(v[i], 1) || '0,0'}</text>`; });
-      $('#er-g').innerHTML = `<svg viewBox="0 0 ${W} ${62 + 30 * E.length}" role="img" aria-label="Cambio del resultado por cada error, en gramos de grasa por 100 g">${s}<text class="gr-tit" x="${X(0)}" y="${54 + 30 * E.length}" text-anchor="middle">Cambio en el resultado (g de grasa por 100 g)</text></svg><div class="ley"><span><i style="background:#2F64A3"></i>resultado más bajo</span><span><i style="background:#C9801B"></i>resultado más alto</span><span><i style="background:#1E6B57"></i>mejora</span></div>`;
-      $('#er-ro').innerHTML = ro([[num(MUESTRAS[k].rot, 1) + ' %', 'grasa real supuesta'], [num(b0, 1) + ' %', 'siguiendo el manual paso a paso'], [num(pc({ enj: 2 }), 1) + ' %', 'con el residuo enjuagado']]);
+      E.forEach((e, i) => { const y = 16 + 30 * i, a = X(Math.min(0, v[i])), w = Math.abs(X(v[i]) - X(0)); s += `<text class="gr-val" x="${x0 - 10}" y="${y + 15}" text-anchor="end">${e[0]}</text><rect x="${a}" y="${y}" width="${Math.max(1, w)}" height="20" rx="3" fill="${v[i] < 0 ? '#2F64A3' : '#C9801B'}"/><text class="gr-val" x="${v[i] < 0 ? a - 5 : a + w + 5}" y="${y + 15}" text-anchor="${v[i] < 0 ? 'end' : 'start'}">${signo(v[i], 1) || '0,0'}</text>`; });
+      $('#er-g').innerHTML = `<svg viewBox="0 0 ${W} ${62 + 30 * E.length}" role="img" aria-label="Cambio del resultado por cada error, en gramos de grasa por 100 g">${s}<text class="gr-tit" x="${X(0)}" y="${54 + 30 * E.length}" text-anchor="middle">Cambio en el resultado (g de grasa por 100 g)</text></svg><div class="ley"><span><i style="background:#2F64A3"></i>resultado más bajo</span><span><i style="background:#C9801B"></i>resultado más alto</span></div>`;
+      $('#er-ro').innerHTML = ro([[num(MUESTRAS[k].rot, 1) + ' %', 'grasa real supuesta'], [num(b0, 1) + ' %', 'siguiendo los pasos'], [num(pc({ enj: 0 }), 1) + ' %', 'sin enjuagar el residuo']]);
       $('#er-t').innerHTML = 'Casi todos los errores de extracción dan un resultado bajo; los de secado y arrastre, alto. Como pueden compensarse, un valor parecido al del rótulo no alcanza para decir que la técnica estuvo bien.';
     }
     $('#er-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { k = b.dataset.m; pintar(); } });
@@ -1745,7 +1753,7 @@ table.reg td.calc{white-space:nowrap;background:var(--extra-soft)}
       const m = val(`c-${k}-m`), gr = val(`c-${k}-g`), p = m > 0 && gr >= 0 ? 100 * gr / m : NaN;
       $(`#c-${k}-p`).textContent = isFinite(p) ? num(p, 1) : '—'; $(`#r-${k}-1`).textContent = isFinite(p) ? num(p, 2) : '—';
       const v = [p, val(`r-${k}-2`), val(`r-${k}-3`)].filter(isFinite), sx = val(`r-${k}-s`), rot = val(`c-${k}-r`); if (!v.length) return;
-      const e = LD.inc.estadistica(v), bal = isFinite(p) ? p * (2 * ap / gr + ap / m) : 0;
+      const e = LD.inc.estadistica(v), bal = isFinite(p) ? 200 * ap / m + p * ap / m : 0;
       R.push({ k, n: v.length, x: e.promedio, d: v.length > 1 ? Math.max(TS[v.length] * e.desvioPromedio, bal) : bal, rot, sx });
     });
     const el = $('#graf-r'), nota = $('#r-nota');

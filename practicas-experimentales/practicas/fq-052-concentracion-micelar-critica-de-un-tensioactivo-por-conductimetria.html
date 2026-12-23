@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -483,7 +491,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -502,7 +510,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <div class="in">
     <p class="serie"><b>FQ-052</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 52 · <span class="nw">En el manual: FQ-SUP-002</span></p>
+    <p class="cat">Tomo II · Capítulo 52 · <span class="nw">Código del capítulo: FQ-SUP-002</span></p>
     <h1>Concentración micelar crítica de un tensioactivo por conductimetría</h1>
   </div>
   <div class="pie">
@@ -518,7 +526,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <p>En soluciones diluidas, el tensioactivo está disuelto como iones sueltos y se acumula en la superficie (FQ-SUP-001). Por encima de cierta concentración, la <span class="term">concentración micelar crítica</span> (CMC), las moléculas se agrupan en <span class="term">micelas</span>: esferas de unas 60 moléculas con las colas hacia adentro y las cabezas hacia el agua. Las micelas son las que atrapan la grasa en el lavado.</p>
   <p>Muchas propiedades de la solución cambian bruscamente en la CMC. La conductividad aumenta con la concentración en ambos tramos, pero más lentamente por encima de la CMC: una micela es un ion grande y lento que, además, retiene parte de sus contraiones Na<sup>+</sup>. El gráfico de la conductividad en función de la concentración muestra dos rectas de distinta pendiente, que se cortan en la CMC. El cociente entre las pendientes (después y antes de la CMC) es una estimación del grado de ionización de la micela.</p>
   <div class="nota extra"><p>En el catálogo digital, FQ-SUP-001 es la práctica FQ-051, «Tensión superficial por estalagmometría». Para ver los iones sueltos, la superficie y las micelas a medida que sube la concentración, está el simulador <a href="#sim-mol">Dentro de la solución</a>.</p></div>
-  <div class="nota extra obs"><p><b>El cociente de pendientes es una estimación, y otros métodos dan otros valores.</b> Supone que la parte ionizada de la micela conduce igual que los iones sueltos. Con esa cuenta, un trabajo publicado obtiene 0,35 para el SDS a 25 °C, muy cerca del 0,37 del ejemplo de 52.7. Otro, con un modelo de equilibrio entre iones sueltos y micelas, da entre 0,46 y 0,56 en soluciones de 30 a 100 mM. Conviene informar el resultado junto con el método.</p></div>
+  <div class="nota extra"><p><b>El cociente de pendientes es una estimación, y otros métodos dan otros valores.</b> Supone que la parte ionizada de la micela conduce igual que los iones sueltos. Con esa cuenta, un trabajo publicado obtiene 0,35 para el SDS a 25 °C, muy cerca del 0,37 del ejemplo de 52.7. Otro, con un modelo de equilibrio entre iones sueltos y micelas, da entre 0,46 y 0,56 en soluciones de 30 a 100 mM. Conviene informar el resultado junto con el método.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="52.2">
@@ -533,22 +541,18 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="52.3, 52.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 52</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Conductímetro con celda, bureta de 25 mL, vaso de precipitados de 150 mL, pipeta aforada de 50 mL, agitador magnético con buzo y termómetro.</p>
+  <p><b>Materiales.</b> Conductímetro con celda, bureta de 25 mL, vaso de precipitados de 100 mL, pipeta aforada de 50 mL, agitador magnético con buzo, termómetro, balanza, matraz aforado de 100 mL, propipeta, soporte con pinza para la bureta, solución patrón de conductividad y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Dodecilsulfato de sodio 0,050 M (1,442 g en 100 mL) y agua destilada de baja conductividad.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> Balanza y matraz aforado de 100 mL (para preparar la solución), propipeta, soporte con pinza para la bureta, solución patrón para calibrar el conductímetro y los anteojos de 52.5.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>En un vaso de 150 mL, 50 mL de agua tienen apenas 2 cm de altura.</b> Es una estimación para un vaso de forma baja, de unos 57 mm de diámetro interior. Con el buzo girando en el fondo, muchas celdas no llegan a quedar cubiertas. Antes de empezar, comprobar que los electrodos y los orificios de la celda queden bajo el líquido. Si no, un vaso de 100 mL da unos 3 cm y también alcanza para los 70 mL finales.</p>
-  </div>
-  <div class="nota extra obs">
+  
+  
+  <div class="nota extra">
     <p><b>En un laboratorio frío, la solución de la bureta puede enturbiarse.</b> El SDS cristaliza por debajo de unos 15 °C (temperatura de Krafft informada en la bibliografía). Si aparecen cristales, entibiar y agitar hasta que la solución quede límpida antes de cargar la bureta.</p>
   </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 52.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 52.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Dodecilsulfato de sodio (laurilsulfato, SDS) (C<sub>12</sub>H<sub>25</sub>OSO<sub>3</sub>Na)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS05 GHS07"></span>GHS02, GHS05, GHS07</dd>
@@ -569,14 +573,10 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 50,0 mL de agua destilada en el vaso, sumergir la celda y agitar suavemente (sin formar espuma). Registrar la conductividad y la temperatura.<br><a class="ir no-print" href="#sim-cond">Practicarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 50,0 mL de agua destilada en el vaso, sumergir la celda (los electrodos y los orificios, bajo el líquido y sin tocar el buzo) y agitar suavemente (sin formar espuma). Registrar la conductividad y la temperatura.<br><a class="ir no-print" href="#sim-cond">Practicarlo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar desde la bureta la solución de SDS de a 0,50 mL hasta 5 mL y luego de a 1,0 mL hasta 20 mL. Después de cada agregado, esperar a que la lectura se estabilice y registrarla.<br><a class="ir no-print" href="#cuadro">Ir al cuadro 52.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>La lectura del aparato en la figura no aparece en este experimento.</b> Con las rectas del ejemplo de 52.7, 0,865 mS/cm corresponde a unos 19 mM. El procedimiento termina en 14,3 mM, donde se esperan unos 0,74 mS/cm. Al empezar, con agua sola, la lectura es de pocos µS/cm.</p>
-    <p><b>La figura y el cuadro usan unidades distintas.</b> La figura está en mS/cm y mol/L; el cuadro 52.1, en µS cm<sup>−1</sup> y mM. 1 mS/cm = 1000 µS/cm y 0,008 mol/L = 8 mM.</p>
-    <p><b>El centro de la micela no es agua.</b> En la figura quedó celeste y vacío, como el agua del vaso. En la micela ese espacio lo ocupan las colas, y por eso puede atrapar grasa.</p>
-  </div>
+  
   <div class="nota extra">
     <p><b>Se puede seguir un poco más.</b> La recta de arriba de la CMC es la que tiene menos puntos y el tramo más corto. La bureta de 25 mL permite llegar a 25 mL, que son 16,7 mM: cinco lecturas más para esa recta.</p>
   </div>
@@ -584,12 +584,12 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="52.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 52</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El SDS en polvo es irritante para los ojos y las vías respiratorias e inflamable: pesarlo sin generar polvo, con anteojos de seguridad. Las soluciones diluidas se descartan con abundante agua.</p>
+  <p class="lead">El SDS en polvo puede provocar lesiones oculares graves (H318), es irritante para las vías respiratorias e inflamable: pesarlo sin generar polvo, con anteojos de seguridad, que se usan también al cargar la bureta. Las soluciones diluidas se descartan con abundante agua.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Para los ojos es más que irritante.</b> La hoja de 52.10 incluye H318, que significa «provoca lesiones oculares graves». Los anteojos hacen falta también al cargar la bureta, y no solo al pesar el polvo.</p></div>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -636,7 +636,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="s-borrar">Borrar las series</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> A 25 °C, <i>κ</i> sigue las dos rectas del ejemplo de 52.7 (pendientes 70,0 y 26,0 µS cm<sup>−1</sup> mM<sup>−1</sup>, CMC de 8,2 mM), unidas por una transición gradual de 0,5 mM de ancho, con la ecuación de Carpena. Pendientes publicadas a 25 °C: 73,5 y 25,7. La CMC cambia con la temperatura según 8,2 + 0,00122 (<i>T</i> − 25)<sup>2</sup> mM, un ajuste publicado. La conductividad sube 2 % por grado y el conductímetro compensa con ese mismo 2 %.</p>
-      <p><b>No son del manual y son ilustrativos:</b> la dispersión de las lecturas (0,2 %), el tiempo de estabilización, y la magnitud de cada error: agua con 40 µS/cm, celda que lee 10 % de más, solución enrasada a 110 mL, burbuja que quita 8 % hasta soltarse, celda descubierta que pierde hasta 25 %, espuma con 2 % de dispersión, vaso que se calienta 5 °C y SDS impuro con una CMC de 7,6 mM. Los agregados se toman como exactos.</p>
+      <p><b>Son ilustrativos:</b> la dispersión de las lecturas (0,2 %), el tiempo de estabilización, y la magnitud de cada error: agua con 40 µS/cm, celda que lee 10 % de más, solución enrasada a 110 mL, burbuja que quita 8 % hasta soltarse, celda descubierta que pierde hasta 25 %, espuma con 2 % de dispersión, vaso que se calienta 5 °C y SDS impuro con una CMC de 7,6 mM. Los agregados se toman como exactos.</p>
     </div>
   </div>
 
@@ -665,7 +665,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <p class="cuadro-cap"><b>Cuadro 52.1:</b> Conductividad en función de la concentración de SDS. <i>c</i> = 50 × <i>V</i><sub>SDS</sub>/<i>V</i><sub>total</sub> (en mM).</p>
     <p class="note"><span class="tag">Complementario</span> Temperatura al empezar: <input id="d-t1" class="t-in" data-guardar inputmode="decimal" aria-label="Temperatura inicial en grados Celsius"> °C. Al terminar: <input id="d-t2" class="t-in" data-guardar inputmode="decimal" aria-label="Temperatura final en grados Celsius"> °C.</p>
   </div>
-  <p class="note">Las filas de 0,0; 0,5; 1,0 y 20,0 mL traen el volumen total y la concentración que da el manual. Las demás, que el manual resume con puntos suspensivos, siguen los agregados del paso 2.</p>
+  <p class="note">Las filas de 0,0; 0,5; 1,0 y 20,0 mL traen el volumen total y la concentración de referencia. Las demás, que se resumen con puntos suspensivos, siguen los agregados del paso 2.</p>
   <div class="botones no-print" style="margin-top:14px">
     <button class="btn sm" type="button" id="d-ver">Comprobar mis cálculos</button>
     <button class="btn ghost sm" type="button" id="d-comp">Completar las cuentas que faltan</button>
@@ -683,10 +683,10 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 52</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Calcular la concentración después de cada agregado. Ajustar una recta a los puntos claramente por debajo del cambio de pendiente y otra a los puntos claramente por encima, e igualarlas para hallar la CMC.</p>
   <p><b>Ejemplo.</b> Si las rectas son <i>κ</i> = 70,0 <i>c</i> + 5 y <i>κ</i> = 26,0 <i>c</i> + 365 (con <i>c</i> en mM): CMC = (365 − 5)/(70,0 − 26,0) = 8,2 mM, y el grado de ionización de la micela es 26,0/70,0 = 0,37.</p>
-  <p><b>Fuentes de error:</b> elección de los puntos de cada recta (los cercanos a la CMC tienen curvatura), temperatura variable, espuma o burbujas en la celda, SDS impuro (contiene dodecanol, que modifica la CMC) y CO<sub>2</sub> disuelto en el agua.</p>
-  <div class="nota extra obs">
-    <p><b>Falta una fuente de error que pasa entera al resultado: la concentración de la solución de la bureta.</b> Si el SDS no es exactamente 0,050 M, la CMC se corre en la misma proporción: 5 % de error en la solución son 5 % en la CMC. El SDS comercial, además, puede traer algo de humedad.</p>
-    <p><b>En cambio, dos errores casi no la cambian.</b> Una celda mal calibrada multiplica las dos rectas por el mismo número: el cruce y el cociente quedan iguales. El CO<sub>2</sub> o las sales del agua suben las dos rectas casi por igual, y el cruce apenas se mueve. Se puede comprobar en el <a href="#sim-cond">laboratorio virtual</a>.</p>
+  <p><b>Fuentes de error:</b> concentración de la solución de SDS (un 5 % de error en ella es un 5 % en la CMC), elección de los puntos de cada recta (los cercanos a la CMC tienen curvatura), temperatura variable, espuma o burbujas en la celda, SDS impuro (contiene dodecanol, que modifica la CMC) y CO<sub>2</sub> disuelto en el agua.</p>
+  <div class="nota extra">
+    
+    <p><b>Dos errores casi no cambian la CMC.</b> Una celda mal calibrada multiplica las dos rectas por el mismo número: el cruce y el cociente quedan iguales. El CO<sub>2</sub> o las sales del agua suben las dos rectas casi por igual, y el cruce apenas se mueve. Se puede comprobar en el <a href="#sim-cond">laboratorio virtual</a>.</p>
   </div>
   <div class="bloque-extra" id="ajuste">
     <span class="tag">Complementario</span>
@@ -743,7 +743,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       <label class="campo" style="margin-top:12px"><span>Carbonos de la cola: <b id="n-v"></b></span><input type="range" id="n-n" min="8" max="16" step="2" value="12"></label>
       <div class="readouts" id="n-ro" style="margin-top:12px"></div>
       <figure class="grafico" id="n-graf"></figure>
-      <p class="note">Alquilsulfatos de sodio puros, a 25 °C. Valores de una tabla publicada, que no figuran en el manual; para el SDS se usa el 8,2 mM de 52.8 (esa tabla da 8). La escala vertical es logarítmica.</p>
+      <p class="note">Alquilsulfatos de sodio puros, a 25 °C. Valores de una tabla publicada; para el SDS se usa el 8,2 mM de 52.8 (esa tabla da 8). La escala vertical es logarítmica.</p>
     </details>
   </div>
 </section>
@@ -787,7 +787,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, capítulo 52, pp. 207–209. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -795,7 +795,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -885,7 +885,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1328,8 +1328,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* =========================================================
    FQ-052 · Concentración micelar crítica de un tensioactivo por
    conductimetría (Tomo II, capítulo 52) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1426,24 +1426,24 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   const soporte = (x, y, h, bx, bw) => `<rect x="${x}" y="${y - h}" width="7" height="${h}" rx="3" class="met"/><rect x="${bx}" y="${y - 2}" width="${bw}" height="11" rx="3" class="met oscuro"/>`;
 
   /** Micela en corte: n cabezas; r = radio exterior. */
-  const micela = (x, y, r, n, cab, centro) => `${centro ? `<circle cx="${x}" cy="${y}" r="${r * .42}" fill="#CFEBF8"/>` : ''}${Array.from({ length: n }, (_, i) => { const a = 2 * Math.PI * i / n - .2, c = Math.cos(a), s = Math.sin(a); let d = ''; for (let k = 0; k <= 12; k++) { const q = r - cab * .6 - (r * .56) * k / 12, w = Math.sin(k * 1.35) * r * .03; d += (k ? 'L' : 'M') + (x + q * c - w * s).toFixed(1) + ' ' + (y + q * s + w * c).toFixed(1); } return `<path d="${d}" fill="none" stroke="#16222A" stroke-width="1.8"/><circle cx="${(x + r * c).toFixed(1)}" cy="${(y + r * s).toFixed(1)}" r="${cab}" fill="#5AB0EA" stroke="#16222A" stroke-width="1.2"/>`; }).join('')}`;
+  const micela = (x, y, r, n, cab, centro) => `${centro ? `<circle cx="${x}" cy="${y}" r="${r * .8}" fill="#FBF0D0"/>` : ''}${Array.from({ length: n }, (_, i) => { const a = 2 * Math.PI * i / n - .2, c = Math.cos(a), s = Math.sin(a); let d = ''; for (let k = 0; k <= 12; k++) { const q = r - cab * .6 - (r * (centro ? .8 : .56)) * k / 12, w = Math.sin(k * 1.35) * r * .03; d += (k ? 'L' : 'M') + (x + q * c - w * s).toFixed(1) + ' ' + (y + q * s + w * c).toFixed(1); } return `<path d="${d}" fill="none" stroke="#16222A" stroke-width="1.8"/><circle cx="${(x + r * c).toFixed(1)}" cy="${(y + r * s).toFixed(1)}" r="${cab}" fill="#5AB0EA" stroke="#16222A" stroke-width="1.2"/>`; }).join('')}`;
 
   /* ---------- Figura 52.1 ---------- */
   (function figura() {
-    const equipo = `<svg viewBox="0 0 400 420" role="img" aria-label="Montaje: conductímetro con lectura de 0,865 mS/cm, celda de conductividad dentro de un vaso con agua y buzo, sobre un agitador magnético, y bureta con solución de dodecilsulfato de sodio">
+    const equipo = `<svg viewBox="0 0 400 420" role="img" aria-label="Montaje: conductímetro con lectura de 740 µS/cm, celda de conductividad dentro de un vaso con agua y buzo, sobre un agitador magnético, y bureta con solución de dodecilsulfato de sodio">
       ${soporte(338, 372, 340, 296, 98)}<path d="M302 122 H342" stroke="#4A5A63" stroke-width="7"/><rect x="331" y="112" width="20" height="18" rx="3" class="met oscuro"/>
       ${bureta(300, 34, 136, 9)}<path d="M300 198 q-5 8 0 11 q5 -3 0 -11" fill="#5AA9D6"/>
       <path d="M150 294 C176 290 160 214 210 212 H256 Q266 212 266 236 M150 306 C190 302 172 224 214 222 H246 Q254 222 254 240" fill="none" stroke="#2A3238" stroke-width="4"/>
       ${vaso(272, 356, 104, 128, 92)}${celda(260, 312, 76)}${buzo(272, 350, 34)}${agitador(272, 362, 148, true)}
-      ${aparato(8, 262, 144, 84, 'κ = 0,865 mS/cm')}
+      ${aparato(8, 262, 144, 84, 'κ = 740 µS/cm')}
       ${rotulo(166, 44, 104, ['Bureta', '(solución de', 'dodecilsulfato', 'de sodio)'], 293, 92)}${rotulo(24, 212, 104, ['Conductímetro'], 82, 262)}${rotulo(132, 150, 104, ['Celda de', 'conductividad'], 254, 290)}${rotulo(166, 318, 48, ['Agua'], 236, 324)}${rotulo(166, 344, 44, ['Buzo'], 256, 346)}${rotulo(100, 376, 84, ['Agitador', 'magnético'], 204, 390)}</svg>`;
     const pts = [[0, 0], [1.5, .11], [2.8, .21], [4.1, .3], [5.4, .4], [6.7, .5], [8.1, .59], [9.6, .63], [11.2, .665], [12.8, .705], [14.4, .745], [16, .78]];
     const X = v => 62 + v * 18.4, Y = v => 190 - v * 168; let g = '';
-    for (let i = 0; i <= 10; i++) g += `<path class="gr-grid" d="M62 ${Y(i / 10)} H356" style="stroke:#B8C6D6"/><text class="f-n" x="56" y="${Y(i / 10) + 4}" text-anchor="end" style="font-size:11px">${num(i / 10, 1)}</text>`;
-    for (let i = 0; i <= 16; i += 2) g += `<path d="M${X(i)} 22 V190" stroke="#B8C6D6"/><text class="f-n" x="${X(i)}" y="205" text-anchor="middle" style="font-size:10px">${num(i / 1000, 3)}</text>`;
+    for (let i = 0; i <= 10; i++) g += `<path class="gr-grid" d="M62 ${Y(i / 10)} H356" style="stroke:#B8C6D6"/><text class="f-n" x="56" y="${Y(i / 10) + 4}" text-anchor="end" style="font-size:11px">${i * 100}</text>`;
+    for (let i = 0; i <= 16; i += 2) g += `<path d="M${X(i)} 22 V190" stroke="#B8C6D6"/><text class="f-n" x="${X(i)}" y="205" text-anchor="middle" style="font-size:11px">${i}</text>`;
     const ln = (a, c) => `<path d="${a.map((q, i) => (i ? 'L' : 'M') + X(q[0]) + ' ' + Y(q[1])).join('')}" stroke="${c}" stroke-width="2.4" fill="none"/>`;
-    const grafico = `<svg viewBox="0 0 372 244" role="img" aria-label="Gráfico de conductividad, de 0 a 1,0 mS/cm, según la concentración de dodecilsulfato de sodio, de 0 a 0,016 mol/L: dos rectas que se cortan en 0,008 mol/L, la CMC">${g}<path d="M62 12 V190 H366" fill="none" stroke="#16222A" stroke-width="2"/><path d="M58 14 L62 5 L66 14 Z M364 186 L372 190 L364 194 Z" fill="#16222A"/><path d="M${X(8.1)} ${Y(.59)} V190" stroke="#16222A" stroke-dasharray="5 4"/>${ln(pts.slice(0, 7), '#1F5FD0')}${ln(pts.slice(6), '#E3261B')}${pts.slice(1).map((q, i) => `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="4" fill="#fff" stroke="${i < 6 ? '#1F5FD0' : '#E3261B'}" stroke-width="1.8"/>`).join('')}${rotulo(236, 150, 46, ['CMC'], X(8.1) + 2, 186)}<text class="f-n" x="209" y="222" text-anchor="middle">Concentración de dodecilsulfato</text><text class="f-n" x="209" y="237" text-anchor="middle">de sodio (mol/L)</text><text class="f-n" transform="translate(18 108) rotate(-90)" text-anchor="middle">Conductividad κ (mS/cm)</text></svg>`;
-    const mic = `<svg viewBox="0 0 388 168" role="img" aria-label="Micela de dodecilsulfato de sodio: cabezas hidrofílicas hacia afuera y colas hidrofóbicas hacia adentro">${micela(198, 84, 66, 17, 9, true)}${rotulo(5, 58, 110, ['Micela', '(de dodecilsulfato', 'de sodio)'], 132, 104)}<circle cx="293" cy="26" r="9" fill="#5AB0EA" stroke="#16222A" stroke-width="1.2"/><text class="f-n" x="312" y="24">Cabeza</text><text class="f-n" x="312" y="39">hidrofílica</text><text class="f-n" x="312" y="54">(−OSO₃⁻)</text><path d="M284 104 q4 -5 8 0 t8 0 t8 0" fill="none" stroke="#16222A" stroke-width="2"/><text class="f-n" x="312" y="96">Cola</text><text class="f-n" x="312" y="111">hidrofóbica</text><text class="f-n" x="312" y="126">(cadena C₁₂)</text></svg>`;
+    const grafico = `<svg viewBox="0 0 372 244" role="img" aria-label="Gráfico de conductividad, de 0 a 1000 µS/cm, según la concentración de dodecilsulfato de sodio, de 0 a 16 mM: dos rectas que se cortan cerca de 8 mM, la CMC">${g}<path d="M62 12 V190 H366" fill="none" stroke="#16222A" stroke-width="2"/><path d="M58 14 L62 5 L66 14 Z M364 186 L372 190 L364 194 Z" fill="#16222A"/><path d="M${X(8.1)} ${Y(.59)} V190" stroke="#16222A" stroke-dasharray="5 4"/>${ln(pts.slice(0, 7), '#1F5FD0')}${ln(pts.slice(6), '#E3261B')}${pts.slice(1).map((q, i) => `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="4" fill="#fff" stroke="${i < 6 ? '#1F5FD0' : '#E3261B'}" stroke-width="1.8"/>`).join('')}${rotulo(236, 150, 46, ['CMC'], X(8.1) + 2, 186)}<text class="f-n" x="209" y="222" text-anchor="middle">Concentración de dodecilsulfato</text><text class="f-n" x="209" y="237" text-anchor="middle">de sodio (mM)</text><text class="f-n" transform="translate(18 108) rotate(-90)" text-anchor="middle">Conductividad κ (µS/cm)</text></svg>`;
+    const mic = `<svg viewBox="0 0 388 168" role="img" aria-label="Micela de dodecilsulfato de sodio: cabezas hidrófilas hacia afuera y colas hidrófobas que llenan el interior">${micela(198, 84, 66, 17, 9, true)}${rotulo(5, 58, 110, ['Micela', '(de dodecilsulfato', 'de sodio)'], 132, 104)}<circle cx="293" cy="26" r="9" fill="#5AB0EA" stroke="#16222A" stroke-width="1.2"/><text class="f-n" x="312" y="24">Cabeza</text><text class="f-n" x="312" y="39">hidrófila</text><text class="f-n" x="312" y="54">(−OSO₃⁻)</text><path d="M284 104 q4 -5 8 0 t8 0 t8 0" fill="none" stroke="#16222A" stroke-width="2"/><text class="f-n" x="312" y="96">Cola</text><text class="f-n" x="312" y="111">hidrófoba</text><text class="f-n" x="312" y="126">(cadena C₁₂)</text></svg>`;
     const av = '<svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.4" fill="#E3261B"/></svg>';
     const mini = (x, mal) => `${vaso(x, 92, 62, 58, 46)}<path d="M${x - 8} 8 V44 M${x + 8} 8 V44" stroke="#2A3238" stroke-width="3.4"/><rect x="${x - 13}" y="44" width="10" height="34" class="met"/><rect x="${x + 3}" y="44" width="10" height="34" class="met"/>${mal ? [[-22, 58], [-20, 74], [0, 48], [0, 60], [0, 72], [22, 56], [21, 72], [-8, 85], [9, 85]].map(q => `<circle cx="${x + q[0]}" cy="${q[1]}" r="2.8" fill="#fff" stroke="#2F64A3"/>`).join('') : ''}${mal ? `<path d="M${x + 20} 8 l16 16 m0 -16 l-16 16" stroke="#E3261B" stroke-width="5"/>` : `<path d="M${x + 18} 17 l7 8 l13 -17" stroke="#27A538" stroke-width="5" fill="none"/>`}`;
     $('#fig52').innerHTML = `<div>${equipo}</div><div class="der"><div>${grafico}</div><div>${mic}</div></div>
@@ -1456,9 +1456,10 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   const frasco = (t, c) => mini(`<path class="vid" d="M26 58 Q26 46 38 44 L62 44 Q74 46 74 58 L74 126 Q74 132 68 132 L32 132 Q26 132 26 126 Z"/><path d="M28 72 H72 L72 126 Q72 130 68 130 L32 130 Q28 130 28 126 Z" fill="${c}"/><rect x="36" y="28" width="28" height="16" rx="3" class="pla"/><rect x="24" y="86" width="52" height="${t.length * 12 + 6}" rx="2" fill="#fff" stroke="#4A5A63"/>${t.map((l, i) => `<text x="50" y="${98 + i * 12}" text-anchor="middle" class="svg-n" style="font-weight:600">${l}</text>`).join('')}`);
   $('#galeria-materiales').innerHTML = [
     ['Conductímetro con celda', mini(`<g transform="translate(2 62) scale(.62)">${aparato(0, 0, 112, 84, '2,0 µS/cm')}</g><path d="M70 84 C84 60 70 24 84 24 V60" fill="none" stroke="#2A3238" stroke-width="3"/><g transform="translate(32 34) scale(.62)">${celda(84, 100, 56)}</g>`)],
-    ['Bureta de 25 mL', LD.svg.pieza('bureta')], ['Vaso de precipitados de 150 mL', LD.svg.pieza('vaso')], ['Pipeta aforada de 50 mL', LD.svg.pieza('pipetaAforada')],
+    ['Bureta de 25 mL', LD.svg.pieza('bureta')], ['Vaso de precipitados de 100 mL', LD.svg.pieza('vaso')], ['Pipeta aforada de 50 mL', LD.svg.pieza('pipetaAforada')],
     ['Agitador magnético con buzo', mini(`${buzo(50, 74, 34)}<g transform="translate(-8 0)">${agitador(58, 86, 90, true)}</g>`)],
     ['Termómetro', mini('<rect x="45" y="8" width="10" height="112" rx="5" fill="#F4F8FA" stroke="#5F7F93" stroke-width="1.4"/><circle cx="50" cy="124" r="9" fill="#C2452D" stroke="#5F7F93" stroke-width="1.4"/><rect x="48.4" y="60" width="3.2" height="60" fill="#C2452D"/>')],
+    ['Balanza', mini('<rect x="10" y="88" width="80" height="30" rx="5" fill="#DCE4E8" stroke="#5F7F93" stroke-width="2"/><rect x="20" y="78" width="60" height="7" rx="3" fill="#A7B0B5" stroke="#5F7F93"/><rect x="28" y="96" width="44" height="14" rx="2" fill="#CFE9C6" stroke="#33424A"/>')], ['Matraz aforado de 100 mL', LD.svg.pieza('matrazAforado')], ['Propipeta', mini('<ellipse cx="50" cy="46" rx="24" ry="28" fill="#C2452D" stroke="#7E2415" stroke-width="2"/><path d="M50 74 V120" stroke="#7E2415" stroke-width="8"/><path d="M50 90 H70" stroke="#7E2415" stroke-width="6"/>')], ['Soporte con pinza', mini('<rect x="14" y="122" width="60" height="8" fill="#5F7F93"/><path d="M26 122 V12 M26 44 H78" stroke="#5F7F93" stroke-width="6"/><path d="M70 34 h16 v20 h-16" fill="none" stroke="#33424A" stroke-width="4"/>')], ['Anteojos de seguridad', mini('<path d="M8 58 H92 V78 Q90 92 74 92 Q58 92 54 78 H46 Q42 92 26 92 Q10 92 8 78 Z" fill="#DCEFF7" stroke="#33424A" stroke-width="3"/><path d="M8 62 L2 52 M92 62 L98 52" stroke="#33424A" stroke-width="3"/>')],
     ['Dodecilsulfato de sodio 0,050 M', frasco(['SDS', '0,050 M'], '#CFE9F5')], ['Agua destilada de baja conductividad', frasco(['Agua', 'destilada'], '#BFE4F5')]
   ].map(([n, s]) => `<div>${s}${n}</div>`).join('');
   $('#seg-cards').innerHTML = [
@@ -1664,7 +1665,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     const mx = hay ? Math.max(...p.map(q => q[1])) : 750, pas = [50, 100, 200, 500, 1000, 5000].find(s => mx / s <= 6) || 20000, top = Math.ceil(mx * 1.05 / pas) * pas;
     const cur = []; if (A) cur.push({ p: seg2(A, 0, en ? Math.min(15, x + 1.2) : h1), c: '#1F5FD0', g: 2.2 }); if (B) cur.push({ p: seg2(B, en ? Math.max(0, x - 1.2) : h2, 15), c: '#C2452D', g: 2.2 });
     const c1 = p.filter(q => q[0] <= h1 + 1e-9), c2 = p.filter(q => q[0] >= h2 - 1e-9 && q[0] > h1 + 1e-9), no = p.filter(q => q[0] > h1 + 1e-9 && q[0] < h2 - 1e-9);
-    $('#a-graf').innerHTML = graf({ H: 400, x: [0, 15, 1, 0], y: [0, top, pas, 0], xt: XT, yt: YT, aria: hay ? `Conductividad según la concentración, con ${p.length} puntos${ok ? ` y dos rectas que se cortan en ${num(x, 2)} milimolar` : ''}` : 'Rectas del ejemplo del manual, que se cortan en 8,2 milimolar', curvas: cur, puntos: [{ p: c1, c: '#1F5FD0' }, { p: c2, c: '#C2452D' }, { p: no, c: '#6B7B83', hueco: 1 }], extra: (X, Y) => `${en && A ? `<path d="M${X(x)} ${Y(A.m * x + A.b)} V${Y(0)}" stroke="#16222A" stroke-width="1.6" stroke-dasharray="6 4"/><text class="gr-tit" x="${X(x) + 8}" y="${Y(0) - 12}" style="fill:#16222A">CMC = ${num(x, hay ? 2 : 1)} mM</text>` : ''}${hay ? '' : `<text class="gr-tit" x="${X(.4)}" y="${Y(top) + 16}">Rectas del ejemplo de 52.7</text>`}` });
+    $('#a-graf').innerHTML = graf({ H: 400, x: [0, 15, 1, 0], y: [0, top, pas, 0], xt: XT, yt: YT, aria: hay ? `Conductividad según la concentración, con ${p.length} puntos${ok ? ` y dos rectas que se cortan en ${num(x, 2)} milimolar` : ''}` : 'Rectas del ejemplo de la práctica, que se cortan en 8,2 milimolar', curvas: cur, puntos: [{ p: c1, c: '#1F5FD0' }, { p: c2, c: '#C2452D' }, { p: no, c: '#6B7B83', hueco: 1 }], extra: (X, Y) => `${en && A ? `<path d="M${X(x)} ${Y(A.m * x + A.b)} V${Y(0)}" stroke="#16222A" stroke-width="1.6" stroke-dasharray="6 4"/><text class="gr-tit" x="${X(x) + 8}" y="${Y(0) - 12}" style="fill:#16222A">CMC = ${num(x, hay ? 2 : 1)} mM</text>` : ''}${hay ? '' : `<text class="gr-tit" x="${X(.4)}" y="${Y(top) + 16}">Rectas del ejemplo de 52.7</text>`}` });
     $('#a-tab').innerHTML = !hay ? '<p class="vacia">Completá las conductividades del cuadro 52.1 y acá aparecen tus rectas.</p>' : tab(['', 'Puntos', 'Pendiente', 'Ordenada'], [['Hasta ' + num(h1, 1) + ' mM', r.a], ['Desde ' + num(h2, 1) + ' mM', r.b]].map(([n, q]) => `<tr><th scope="row">${n}</th><td>${q ? q.n : '—'}</td><td class="nw">${q ? num(q.m, 1) + ' ± ' + num(Math.max(.1, Math.sqrt(q.vm)), 1) : '—'}</td><td>${q ? ent(q.b) : '—'}</td></tr>`).join('')) + (ok ? `<p class="note"><b>CMC = ${num(r.cmc, 2)} ± ${num(Math.max(.01, r.uc), 2)} mM. Cociente de pendientes = ${num(r.al, 3)} ± ${num(Math.max(.001, r.ua), 3)}.</b> Pendientes en µS cm<sup>−1</sup> mM<sup>−1</sup> y ordenadas en ${US}. Las incertidumbres son desvíos estándar del ajuste: no incluyen el error de la solución de SDS ni la elección de los puntos.</p>` : '');
     let t = '', mal = false;
     if (!hay) t = 'Mientras el cuadro está vacío se muestran las rectas del ejemplo.';
@@ -1682,7 +1683,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     const mia = leer($('#r-cmc').value), T1 = leer($('#d-t1').value), T2 = leer($('#d-t2').value), f = [];
     if (r) f.push(['Con las dos rectas', r.cmc, r.uc]); if (mia > 0) f.push(['Tu cuenta', mia]);
     $('#c-tab').innerHTML = !f.length ? '<p class="vacia">Completá el cuadro 52.1 o escribí tu CMC en «Tu cuenta».</p>' : tab(['', 'CMC (mM)', 'Diferencia con 8,2 mM'], f.map(([n, v, u]) => `<tr><th scope="row">${n}</th><td class="nw">${num(v, 2)}${u ? ' ± ' + num(Math.max(.01, u), 2) : ''}</td><td>${Math.abs(v / CMC - 1) < 5e-4 ? '' : v > CMC ? '+' : '−'}${num(Math.abs(100 * (v / CMC - 1)), 1)} %</td></tr>`).join('')) +
-      `<p class="note">${isFinite(T1) ? `Mediste a ${num(T1, Number.isInteger(T1) ? 0 : 1)} °C. ` + (T1 >= 10 && T1 <= 40 ? (Math.abs(cmcT(T1) - CMC) < .05 ? 'A esa temperatura la CMC es prácticamente la de 25 °C.' : `A esa temperatura se espera una CMC de ${num(cmcT(T1), 1)} mM, según un ajuste publicado que no es del manual.`) : '') : 'Anotá la temperatura debajo del cuadro 52.1 para tenerla en cuenta.'}${isFinite(T1) && isFinite(T2) && Math.abs(T2 - T1) >= 1 ? ` La solución cambió ${num(Math.abs(T2 - T1), 1)} °C durante la serie: sin compensación, eso cambia las pendientes alrededor de 2 % por grado.` : ''}</p>`;
+      `<p class="note">${isFinite(T1) ? `Mediste a ${num(T1, Number.isInteger(T1) ? 0 : 1)} °C. ` + (T1 >= 10 && T1 <= 40 ? (Math.abs(cmcT(T1) - CMC) < .05 ? 'A esa temperatura la CMC es prácticamente la de 25 °C.' : `A esa temperatura se espera una CMC de ${num(cmcT(T1), 1)} mM, según un ajuste publicado.`) : '') : 'Anotá la temperatura debajo del cuadro 52.1 para tenerla en cuenta.'}${isFinite(T1) && isFinite(T2) && Math.abs(T2 - T1) >= 1 ? ` La solución cambió ${num(Math.abs(T2 - T1), 1)} °C durante la serie: sin compensación, eso cambia las pendientes alrededor de 2 % por grado.` : ''}</p>`;
   }
   const RI = ['r-m1', 'r-b1', 'r-m2', 'r-b2', 'r-cmc', 'r-a'];
   RI.forEach(i => $('#' + i).addEventListener('input', () => { $('#' + i).classList.remove('bien', 'mal'); if (i === 'r-cmc') ajuste(); }));

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -511,7 +519,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -543,7 +551,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <p>Los gránulos de almidón tienen forma y tamaño característicos de cada especie vegetal, que se reconocen al microscopio: los de papa son grandes y ovalados, con estrías; los de trigo, lenticulares, de dos tamaños; los de maíz, poliédricos; los de arroz, muy pequeños y angulosos.</p>
   <p>Para cuantificarlo, el almidón se hidroliza completamente a glucosa con ácido en caliente y la glucosa se valora (QAl-004). Como cada unidad de glucosa del almidón incorporó una molécula de agua al hidrolizarse, se multiplica por 162/180 = 0,90:</p>
   <div class="formula ec"><span class="up">(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + n H<sub>2</sub>O <span class="sobre"><small>H<sup>+</sup></small>→</span> n C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span><span><i>m</i><sub>almidón</sub> = 0,90 × <i>m</i><sub>glucosa</sub></span><span class="eq-n">(35.1)</span></div>
-  <div class="nota extra obs"><p><b>Un resultado positivo no siempre es una infracción.</b> El Código admite hasta 1 % de almidones en el yogur y demás leches fermentadas (art. 576) y sustancias amiláceas en los chacinados: 10 % en los cocidos, 5 % en los frescos y 3 % en los secos (art. 323). El reglamento MERCOSUR del dulce de leche admite hasta 0,5 g por cada 100 mL de leche. En el jamón cocido, en cambio, la reacción de almidón tiene que ser negativa (art. 294). El lugol dice si hay almidón, no cuánto ni si está declarado. Conviene revisar la versión vigente antes de dictaminar.</p></div>
+  <div class="nota extra"><p><b>Un resultado positivo no siempre es una infracción.</b> El Código admite hasta 1 % de almidones en el yogur y demás leches fermentadas (art. 576) y sustancias amiláceas en los chacinados: 10 % en los cocidos, 5 % en los frescos y 3 % en los secos (art. 323). El reglamento MERCOSUR del dulce de leche admite hasta 0,5 g por cada 100 mL de leche. En el jamón cocido, en cambio, la reacción de almidón tiene que ser negativa (art. 294). El lugol dice si hay almidón, no cuánto ni si está declarado. Revisá la versión vigente del Código antes de dictaminar.</p></div>
 
 </section>
 
@@ -559,23 +567,25 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="35.3, 35.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos de ensayo, placa de toque, microscopio, portaobjetos y cubreobjetos, erlenmeyer de 250 mL con refrigerante a reflujo (o tapón con tubo largo), placa calefactora, matraz aforado de 250 mL, y los materiales de QAl-004.</p>
+  <p><b>Materiales.</b> Tubos de ensayo, placa de toque, microscopio, portaobjetos y cubreobjetos, erlenmeyer de 250 mL con refrigerante a reflujo (o tapón con tubo largo), placa calefactora, matraz aforado de 250 mL, balanza de 0,001 g, probetas de 100 mL y de 25 mL, frascos gotero, soporte con pinzas, mangueras para el refrigerante, guantes y anteojos, y los materiales de QAl-004.</p>
   <p><b>Reactivos.</b> Lugol; almidones de papa, trigo, maíz y arroz; muestras (dulce de leche, yogur, crema, fiambre y harina de trigo); HCl concentrado; NaOH al 20 %; fenolftaleína; los reactivos de QAl-004.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Lo que la lista no nombra.</b> Balanza de 0,001 g (el paso 3 pide 2,000 g), probetas de 250 mL y de 25 mL, frascos gotero, soporte con pinzas, mangueras para el refrigerante y anteojos y guantes.</p></div>
-  <div class="nota extra obs"><p><b>¿Lugol concentrado o diluido?</b> El paso 2 pide lugol diluido y el paso 1 no aclara. El cuadro del anexo A.4.4 da la receta (5 g de yodo y 10 g de KI en 100 mL) e indica diluir 1:10 para los ensayos. En un fiambre con ascorbato, 3 gotas del diluido pueden no alcanzar: el ascorbato consume el yodo y el ensayo da negativo aunque haya almidón. Se puede probar en <a href="#sim-lugol">el simulador</a>.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 35.10</span></h3>
+  
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 35.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Yodo (I<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS08 GHS09"></span>GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H312, H332, H315, H319, H335, H372, H400 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Yoduro de potasio (KI)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma o GHS08 según proveedor</dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones o H372 (tiroides) según proveedor (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Lugol (solución de yodo y yoduro de potasio)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS08"></span>GHS08 (salud)</dd><dt>Indicaciones de peligro</dt><dd>H372 con 5 % de yodo; H373 con 1 a 5 % (tiroides, exposición repetida)</dd><dt>Estado de verificación</dt><dd>fichas de dos proveedores; confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Fenolftaleína (solución indicadora en etanol)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS08"></span>GHS02 (llama), GHS08 (salud)</dd><dt>Indicaciones de peligro</dt><dd>H225, H341, H350, H361f (preliminar; depende de la concentración)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS de la solución usada</dd></dl></article>
 <article class="fds"><h4>Glucosa, sacarosa y almidón (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
 <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
 <article class="fds"><h4>Ácido clorhídrico concentrado (36 % a 37 %) (HCl)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314, H335 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Hidróxido de sodio (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Reactivos de Fehling A (CuSO<sub>4</sub>) y B (tartrato de sodio y potasio en NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (B, corrosivo), GHS07, GHS09 (A)</dd><dt>Indicaciones de peligro</dt><dd>A: H302, H315, H319, H410; B: H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Azul de metileno (solución para reductasa) (C<sub>16</sub>H<sub>18</sub>ClN<sub>3</sub>S)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302 para el sólido (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Reactivos de Fehling A (CuSO<sub>4</sub>) y B (tartrato de sodio y potasio en NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (A y B), GHS07, GHS09 (A)</dd><dt>Indicaciones de peligro</dt><dd>A: H302, H318, H410; B: H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Azul de metileno (solución al 1 %) (C<sub>16</sub>H<sub>18</sub>ClN<sub>3</sub>S)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302 para el sólido (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>El lugol tiene su propia clasificación.</b> Las fichas consultadas indican GHS08: H372 (daños en la tiroides por exposición repetida) para el lugol con 5 % de yodo, y H373 para uno más diluido (1 a 5 %). Acá figuran el yodo y el yoduro por separado, y falta la fenolftaleína.</p></div>
+  
 
 </section>
 
@@ -585,27 +595,27 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span> Identificación</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Dispersar unos 2 g de cada muestra en 10 mL de agua caliente, enfriar y agregar 3 gotas de lugol. Un color azul indica almidón. Preparar un testigo de cada alimento elaborado en casa sin almidón, si es posible.<br><a class="ir no-print" href="#sim-lugol">Practicar el ensayo →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar una pizca de cada almidón en un portaobjetos con una gota de agua y otra de lugol diluido, cubrir y observar con 400 aumentos. Dibujar los gránulos. Observar del mismo modo las muestras positivas.<br><a class="ir no-print" href="#sim-micro">Ir al microscopio →</a> &nbsp; <a class="ir no-print" href="#mis-dibujos">Dibujar →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Dispersar unos 2 g de cada muestra en 10 mL de agua caliente, enfriar, pasar una parte a un tubo o a una placa de toque y agregar 3 gotas de lugol diluido 1:10. Si no aparece color, agregar otras 5 gotas antes de darlo por negativo. Un color azul indica almidón. Preparar un testigo de cada alimento elaborado en casa sin almidón, si es posible.<br><a class="ir no-print" href="#sim-lugol">Practicar el ensayo →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar una pizca de cada almidón en un portaobjetos con una gota de agua y otra de lugol diluido, cubrir y observar con 400 aumentos. Dibujar los gránulos. Observar del mismo modo las muestras positivas, tomadas del alimento original y no de la dispersión del paso 1. Si el alimento se cocinó, los gránulos pueden no reconocerse.<br><a class="ir no-print" href="#sim-micro">Ir al microscopio →</a> &nbsp; <a class="ir no-print" href="#mis-dibujos">Dibujar →</a></div></li>
   </ol>
   <h3 class="parte"><span class="num">Parte 2</span> Determinación en harina</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Pesar 2,000 g de harina en el erlenmeyer, agregar 200 mL de agua y 20 mL de HCl concentrado (bajo campana) y calentar a reflujo durante 2,5 horas.<br><a class="ir no-print" href="#sim-hid">Hacer la hidrólisis virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Pesar 1,000 g de harina en el erlenmeyer, agregar 100 mL de agua y 10 mL de HCl concentrado (bajo campana) y calentar a reflujo durante 2,5 horas.<br><a class="ir no-print" href="#sim-hid">Hacer la hidrólisis virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Enfriar, neutralizar con NaOH al 20 % (fenolftaleína), llevar a 250 mL y filtrar.</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Valorar el filtrado por Lane-Eynon (QAl-004).<br><a class="ir no-print" href="#sim-le">Valorar el filtrado →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Valorar el filtrado por Lane-Eynon (QAl-004). El control con Fehling de la figura 35.1 se hace con el hidrolizado ya neutralizado.<br><a class="ir no-print" href="#sim-le">Valorar el filtrado →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El hidrolizado neutralizado no entra en el matraz de 250 mL (principal).</b> 20 mL de HCl concentrado tienen unos 0,24 mol, y neutralizarlos lleva entre 40 y 48 mL de NaOH al 20 % (según sea masa en masa o masa en volumen). Con los 220 mL iniciales ya son 260 a 268 mL, sin contar los enjuagues. Además, 220 mL llenan casi todo el erlenmeyer de 250 mL y al hervir pueden rebalsar.</p><p><b>Una salida con el mismo material:</b> usar la mitad de todo, 1,000 g de harina, 100 mL de agua y 10 mL de HCl, y llevar a 250 mL. Neutralizado ocupa unos 134 mL y el gasto pasa de 8,2 a unos 16,5 mL, dentro del intervalo de 15 a 50 mL que pide QAl-004. Otra opción es el doble de matraz: 500 mL, con un erlenmeyer de 500 mL.</p></div>
-  <div class="nota extra obs"><p><b>En muchos alimentos ya no quedan gránulos para reconocer.</b> Al calentarse con agua, el almidón se hincha y pierde su forma (QOB-022). Le pasa al del dulce de leche y al de un fiambre cocido, y también al de la dispersión del paso 1, que se hace en agua caliente. Para el paso 2 hay que usar muestra original, sin calentar, y aun así el origen puede no reconocerse.</p></div>
-  <div class="nota extra obs"><p><b>La figura y el texto no muestran lo mismo.</b> La figura hace el ensayo en placa de toque, sobre papa, arroz, pan y azúcar; el paso 1, en tubo y con una dispersión. El arroz falta entre los gránulos dibujados. El trigo aparece como «pequeños», cuando el fundamento dice que son de dos tamaños. El control con Fehling no figura en los pasos: si se hace, hay que neutralizar antes el hidrolizado, porque el ácido consume la base del reactivo.</p></div>
+  
+  
+  
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="35.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El HCl concentrado y el NaOH al 20 % son corrosivos: usarlos bajo campana, con guantes y anteojos. El reflujo prolongado se hace con el refrigerante funcionando y sin dejar el equipo solo.</p>
-  <p><b>Residuos:</b> los de QAl-004; las muestras con lugol, como residuo orgánico.</p>
+  <p><b>Residuos:</b> los de QAl-004; las muestras con lugol se decoloran con unas gotas de tiosulfato de sodio y se juntan como residuo orgánico.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El lugol tiene dos destinos en el libro.</b> Acá, las muestras con lugol van como residuo orgánico; en QOB-022, el engrudo con lugol se descarta con abundante agua. El yodo es muy tóxico para los organismos acuáticos (H400), así que es preferible juntarlo.</p></div>
+  
   <div class="nota extra"><p>El ácido va sobre el agua, nunca al revés. La neutralización libera bastante calor: agregar el NaOH de a poco, con el erlenmeyer en un baño de agua fría.</p></div>
 </section>
 
@@ -627,7 +637,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     </div>
     <div data-informe="Ensayos virtuales con lugol" data-orden="7" style="margin-top:14px"><div class="bitacora" id="l-bit"></div></div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="l-borrar">Borrar el registro</button></div>
-    <div class="modelo"><p><b>Modelo.</b> El color depende de la amilosa disponible, del yodo que queda libre y de la temperatura: el complejo se deshace en caliente y vuelve al enfriar (QOB-022). Una gota son 0,05 mL. La vitamina C del fiambre consume yodo mol a mol.</p><p><b>No son del manual y son ilustrativos:</b> el contenido de almidón y de ascorbato de cada muestra, los colores, y la intensidad según la cantidad. Las muestras no representan marcas.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> El color depende de la amilosa disponible, del yodo que queda libre y de la temperatura: el complejo se deshace en caliente y vuelve al enfriar (QOB-022). Una gota son 0,05 mL. La vitamina C del fiambre consume yodo mol a mol.</p><p><b>Son ilustrativos:</b> el contenido de almidón y de ascorbato de cada muestra, los colores, y la intensidad según la cantidad. Las muestras no representan marcas.</p></div>
   </div>
   <div class="sim" id="sim-micro">
     <h3>2 · Gránulos al microscopio</h3>
@@ -644,7 +654,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       </div>
     </div>
     <details class="abre" style="margin-top:12px"><summary>Tamaños de referencia (conviene medir antes)</summary><div class="tabla-wrap"><table class="reg fina"><thead><tr><th>Almidón</th><th>Tamaño (µm)</th><th>Distribución</th></tr></thead><tbody><tr><td>Papa</td><td>5 a 100</td><td>una sola</td></tr><tr><td>Trigo, tipo A</td><td>15 a 35</td><td rowspan="2">dos tamaños</td></tr><tr><td>Trigo, tipo B</td><td>2 a 10</td></tr><tr><td>Maíz</td><td>2 a 30</td><td>una sola</td></tr><tr><td>Arroz</td><td>3 a 8</td><td>una sola</td></tr></tbody></table></div></details>
-    <div class="modelo"><p><b>Modelo.</b> Los gránulos se dibujan a escala, con los tamaños de la tabla de referencia, que no es del manual. El campo mide 0,45 mm con 400 aumentos y 1,8 mm con 100. Con luz polarizada, los gránulos enteros muestran una cruz oscura (cruz de Malta) y los gelatinizados, no.</p><p><b>Ilustrativo:</b> la cantidad de gránulos, su reparto dentro del intervalo y el aspecto del almidón gelatinizado.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Los gránulos se dibujan a escala, con los tamaños de la tabla de referencia. El campo mide 0,45 mm con 400 aumentos y 1,8 mm con 100. Con luz polarizada, los gránulos enteros muestran una cruz oscura (cruz de Malta) y los gelatinizados, no.</p><p><b>Ilustrativo:</b> la cantidad de gránulos, su reparto dentro del intervalo y el aspecto del almidón gelatinizado.</p></div>
   </div>
   <div class="sim" id="sim-hid">
     <h3>3 · Hidrólisis ácida de la harina</h3>
@@ -653,7 +663,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       <div class="pila">
         <div class="grupo" id="h-g1"><p>1 · Cargar el erlenmeyer</p>
           <label class="campo"><span>Muestra</span><select id="h-mue"></select></label>
-          <div class="lecturas"><label class="campo">Masa (g)<input id="h-m" inputmode="decimal" autocomplete="off" value="2,000"></label><label class="campo">Agua (mL)<input id="h-a" inputmode="decimal" autocomplete="off" value="200"></label><label class="campo">HCl conc. (mL)<input id="h-h" inputmode="decimal" autocomplete="off" value="20"></label><label class="campo">Erlenmeyer<select id="h-e"><option value="250">250 mL</option><option value="500">500 mL</option></select></label></div>
+          <div class="lecturas"><label class="campo">Masa (g)<input id="h-m" inputmode="decimal" autocomplete="off" value="1,000"></label><label class="campo">Agua (mL)<input id="h-a" inputmode="decimal" autocomplete="off" value="100"></label><label class="campo">HCl conc. (mL)<input id="h-h" inputmode="decimal" autocomplete="off" value="10"></label><label class="campo">Erlenmeyer<select id="h-e"><option value="250">250 mL</option><option value="500">500 mL</option></select></label></div>
           <div class="botones" style="margin-top:8px"><button class="btn sm" type="button" id="h-cargar">Cargar</button></div></div>
         <div class="grupo" id="h-g2"><p>2 · Reflujo</p><label class="chk"><input type="checkbox" id="h-agua"> Agua del refrigerante abierta</label>
           <div class="botones"><button class="btn sm" type="button" id="h-15">Calentar 15 min</button><button class="btn ghost sm" type="button" id="h-60">Calentar 1 h</button><button class="btn ghost sm" type="button" id="h-lugol">Probar una gota con lugol</button><button class="btn ghost sm" type="button" id="h-frio">Apagar y enfriar</button></div></div>
@@ -661,7 +671,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
         <div class="grupo" id="h-g4"><p>4 · Llevar a volumen y filtrar</p><div class="una"><label class="campo">Matraz aforado<select id="h-w"><option value="250">250 mL</option><option value="500">500 mL</option></select></label><button class="btn sm" type="button" id="h-aforar">Aforar y filtrar</button></div></div>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> El almidón pasa a glucosa y la glucosa se degrada, las dos con velocidad de primer orden proporcional a la concentración de ácido. HCl concentrado: 12,1 mol/L. NaOH al 20 %: 5,0 mol/L (20 g en 100 mL). Se supone que los volúmenes se suman.</p><p><b>No son del manual y son ilustrativos:</b> las constantes de velocidad y la composición de las harinas. La primera se eligió para reproducir el ejemplo de 35.7 (70,0 % a las 2,5 horas). Las pentosas de las hemicelulosas se cuentan como glucosa.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> El almidón pasa a glucosa y la glucosa se degrada, las dos con velocidad de primer orden proporcional a la concentración de ácido. HCl concentrado: 12,1 mol/L. NaOH al 20 %: 5,0 mol/L (20 g en 100 mL). Se supone que los volúmenes se suman.</p><p><b>Son ilustrativos:</b> las constantes de velocidad y la composición de las harinas. La primera se eligió para reproducir el ejemplo de 35.7 (70,0 % a las 2,5 horas). Las pentosas de las hemicelulosas se cuentan como glucosa.</p></div>
   </div>
   <div class="sim" id="sim-le">
     <h3>4 · Valoración del filtrado (Lane-Eynon)</h3>
@@ -669,13 +679,13 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       <div class="pila fija"><div class="escena" id="k-esc"></div><div class="escena lupa" id="k-lupa" hidden></div><p class="explain" id="k-msg" aria-live="polite"></p></div>
       <div class="pila">
         <div class="grupo"><p>1 · Qué va en la bureta</p>
-          <div class="seg" id="k-liq" role="group" aria-label="Líquido de la bureta"><button type="button" data-v="patron" aria-pressed="true">Glucosa patrón 5,00 g/L</button><button type="button" data-v="muestra" aria-pressed="false">Filtrado del hidrolizado</button></div>
+          <div class="seg" id="k-liq" role="group" aria-label="Líquido de la bureta"><button type="button" data-v="patron" aria-pressed="true">Glucosa patrón 2,50 g/L</button><button type="button" data-v="muestra" aria-pressed="false">Filtrado del hidrolizado</button></div>
           <p class="note" id="k-prep" style="margin-top:8px"></p>
           <div class="chks"><label class="chk"><input type="checkbox" id="k-per" checked> Perlas de vidrio en el erlenmeyer</label></div>
           <div class="botones"><button class="btn sm" type="button" id="k-cargar">Cargar bureta y erlenmeyer</button></div>
         </div>
         <div class="grupo"><p>2 · Agregar de una vez y hervir</p>
-          <div class="una"><label class="campo">Volumen (mL)<input id="k-una" inputmode="decimal" autocomplete="off" value="9"></label><button class="btn ghost sm" type="button" id="k-agregar">Agregar</button></div>
+          <div class="una"><label class="campo">Volumen (mL)<input id="k-una" inputmode="decimal" autocomplete="off" value="18"></label><button class="btn ghost sm" type="button" id="k-agregar">Agregar</button></div>
           <div class="botones" style="margin-top:8px"><button class="btn sm" type="button" id="k-hervir">Llevar a ebullición</button><button class="btn ghost sm" type="button" id="k-dos">Hervir hasta los 2 min</button></div>
         </div>
         <div class="grupo"><p>3 · Terminar de a gotas</p>
@@ -687,7 +697,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     </div>
     <div data-informe="Valoraciones virtuales de Lane-Eynon" data-orden="8" style="margin-top:14px"><div class="bitacora" id="k-bit"></div></div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="k-borrar">Borrar el registro</button></div>
-    <div class="modelo"><p><b>Modelo.</b> Es la misma valoración de QAl-004, con las mismas constantes: tabla de Lane y Eynon para la glucosa, ajustada con una recta y multiplicada por 1,042 para que 10,2 mL de patrón den los 51,0 mg del ejemplo. Una gota son 0,05 mL y lleva 2 segundos.</p><p><b>Ilustrativos:</b> el efecto del tiempo de ebullición (1,6 % entre 3 y 4 minutos), la demora de la reacción, la reoxidación al retirar del calor y la dispersión de ± 0,3 % entre erlenmeyers.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Es la misma valoración de QAl-004, con las mismas constantes: tabla de Lane y Eynon para la glucosa, ajustada con una recta y multiplicada por 1,030 para que 20,4 mL de patrón den los 51,0 mg del ejemplo. Una gota son 0,05 mL y lleva 2 segundos.</p><p><b>Ilustrativos:</b> el efecto del tiempo de ebullición (1,6 % entre 3 y 4 minutos), la demora de la reacción, la reoxidación al retirar del calor y la dispersión de ± 0,3 % entre erlenmeyers.</p></div>
   </div>
 </section>
 
@@ -695,13 +705,13 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 35.1: Identificación de almidón" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-35-1"><thead><tr><th>Muestra</th><th>Lugol</th><th>Forma de los gránulos</th></tr></thead><tbody id="c351"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 35.1:</b> Identificación de almidón. Registrar aparte los volúmenes de la valoración de la parte 2.</p>
+    <p class="cuadro-cap"><b>Cuadro 35.1:</b> Identificación de almidón. Una fila por almidón y filas para los testigos. Registrar aparte los volúmenes de la valoración de la parte 2.</p>
   </div>
-  <div class="nota extra obs"><p><b>Una fila por almidón, y una para los testigos.</b> El manual pone los cuatro almidones en una sola fila («Almidón de papa / trigo / maíz / arroz»); acá se separaron para poder anotar cada forma. Las filas de testigos, que pide el paso 1 y no están en el cuadro, son agregadas.</p></div>
+  
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Volúmenes y cálculos de la parte 2</h3>
-    <p class="note">Si la concentración del patrón queda vacía se usa 5,00. La humedad sale de QAl-002 y hace falta para la base seca.</p>
+    <p class="note">Si la concentración del patrón queda vacía se usa 2,50. La humedad sale de QAl-002 y hace falta para la base seca.</p>
     <div data-informe="Valoración y cálculos de la parte 2" data-orden="2">
       <div class="tabla-wrap"><table class="reg" id="t-vol"><thead><tr><th></th><th>Réplica 1</th><th>Réplica 2</th><th>Promedio</th></tr></thead><tbody id="vol"></tbody></table></div>
       <div class="tabla-wrap"><table class="reg calc"><tbody id="calc"></tbody></table></div>
@@ -713,9 +723,9 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="35.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p><b>Ejemplo.</b> Con un factor de Fehling de 51,0 mg, el filtrado del hidrolizado gasta 8,2 mL: <i>c</i> = 51,0/8,2 = 6,22 mg mL<sup>−1</sup>; en 250 mL hay 1555 mg de glucosa, que corresponden a 0,90 × 1555 = 1399 mg de almidón. En 2,000 g de harina: 70,0 %.</p>
+  <p><b>Ejemplo.</b> Con un factor de Fehling de 51,0 mg, el filtrado del hidrolizado gasta 16,4 mL: <i>c</i> = 51,0/16,4 = 3,11 mg mL<sup>−1</sup>; en 250 mL hay 777 mg de glucosa, que corresponden a 0,90 × 777 = 700 mg de almidón. En 1,000 g de harina: 70,0 %.</p>
   <p><b>Fuentes de error:</b> hidrólisis incompleta (resultado bajo) o degradación de la glucosa por calentamiento excesivo; otros carbohidratos de la harina (azúcares libres, hemicelulosas) que también dan azúcares reductores (resultado alto); en la identificación, falsos negativos si el alimento está muy coloreado.</p>
-  <div class="nota extra obs"><p><b>El gasto del ejemplo queda fuera del intervalo de QAl-004.</b> 8,2 mL es menos que los 15 mL recomendados: una gota ya es el 0,6 %. Las cuentas del ejemplo están bien. Con 1,000 g de harina en 250 mL, o 2,000 g en 500 mL, el gasto pasa a unos 16,5 mL.</p></div>
+  
   <div class="bloque-extra" id="errores">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Cuánto pesa cada error?</h3>
@@ -740,7 +750,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="35.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Presentar los dibujos de los gránulos, los resultados de la identificación y el porcentaje de almidón de la harina, en base húmeda y seca (con la humedad de QAl-002).</p>
+  <p>Presentar los dibujos de los gránulos, los resultados de la identificación y el porcentaje de almidón de la harina, en base húmeda y seca (con la humedad de QAl-002). Base seca = 100 × base húmeda/(100 − humedad).</p>
   <div class="bloque-extra" id="mis-dibujos">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus dibujos de los gránulos</h3>
@@ -752,7 +762,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Base húmeda y base seca</h3>
     <figure class="grafico" id="b-graf" data-informe="Almidón en base húmeda y seca (35.8)" data-orden="5"></figure>
-    <p class="note">Base seca = 100 × base húmeda/(100 − humedad). El texto pide los dos valores pero no da la cuenta.</p>
+    
   </div>
   <div class="pregunta" data-informe="Resultados de la identificación (35.8)" data-orden="6"><label for="disc-res">Resumí la identificación: qué muestras dieron positivo, si coincide con el rótulo y qué origen tiene el almidón.</label><textarea id="disc-res" data-guardar></textarea></div>
 </section>
@@ -791,7 +801,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 35, pp. 147–150, y anexos A.3, A.4, A.5 y A.8. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -799,7 +809,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -889,7 +899,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1332,8 +1342,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* =========================================================
    QAl-006 · Identificación y determinación de almidón
    (Tomo IV, capítulo 35) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1353,9 +1363,9 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
      Modelo de Lane-Eynon (el de QAl-004, con las mismas constantes)
      ======================================================= */
   const F_EJ = 51.0;       // mg de glucosa por 10 mL de Fehling, ejemplo de 35.7
-  const C_PATRON = 5.00;   // mg/mL
+  const C_PATRON = 2.50;   // mg/mL
   const TABLA = { g: V => 48.35 + 0.0563 * V };   // mg de glucosa por 10 mL según el volumen gastado
-  const AJUSTE = F_EJ / TABLA.g(10.2);
+  const AJUSTE = F_EJ / TABLA.g(20.4);
   const fi = t => 1 + 0.05 * (1 - Math.exp(-(Math.max(t, .3) - 3) / 2.5));
   const reduce = (V, c, t) => V * Object.keys(c).reduce((s, k) => s + c[k] / TABLA[k](Math.max(V, 5)), 0) / AJUSTE * fi(t);
 
@@ -1450,7 +1460,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     const campo = (x, t) => `<circle cx="${x}" cy="150" r="52" fill="#F3F0E4" stroke="#16222A" stroke-width="2.4"/><g>${t}</g>`;
     const ov = (x, y, a, b, g) => `<g transform="rotate(${g} ${x} ${y})">${[1, .74, .48, .24].map(k => `<ellipse cx="${x - a * (1 - k) * .45}" cy="${y}" rx="${a * k}" ry="${b * k}" fill="#CFC8EE" stroke="#6E63B5" stroke-width="1.1"/>`).join('')}</g>`;
     const P = 'fill="#CFC8EE" stroke="#6E63B5" stroke-width="1.3"';
-    const p2 = `${tit(170, 210, ['Gránulos de almidón', '(al microscopio)'])}${campo(58, ov(44, 130, 21, 13, -30) + ov(76, 160, 25, 16, 60) + ov(38, 172, 16, 11, 20) + ov(80, 119, 14, 9, 10))}${campo(170, [[150, 126, 11, 11], [180, 122, 10, 8], [196, 146, 12, 10], [160, 152, 12, 8], [184, 172, 11, 11], [146, 174, 9, 9], [170, 136, 3.5, 3.5], [140, 148, 4, 4], [204, 166, 3.5, 3.5], [166, 184, 4, 4], [174, 160, 3.5, 3.5], [166, 110, 4, 4]].map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" ${P}/>`).join(''))}${campo(282, [[262, 126, 13], [294, 120, 12], [310, 146, 13], [280, 152, 14], [256, 164, 12], [296, 178, 13]].map(([x, y, r], i) => `<path d="${poli(x, y, r, 5 + i % 2, i * 13)}" ${P}/>`).join(''))}${rotulo(4, 222, 108, ['Papa', '(ovalados y', 'grandes, con', 'anillos)'])}${rotulo(116, 222, 108, ['Trigo', '(redondos o', 'lenticulares,', 'pequeños)'])}${rotulo(228, 222, 108, ['Maíz', '(poliédricos,', 'angulosos)'])}`;
+    const p2 = `${tit(170, 210, ['Gránulos de almidón', '(al microscopio)'])}${campo(58, ov(44, 130, 21, 13, -30) + ov(76, 160, 25, 16, 60) + ov(38, 172, 16, 11, 20) + ov(80, 119, 14, 9, 10))}${campo(170, [[150, 126, 11, 11], [180, 122, 10, 8], [196, 146, 12, 10], [160, 152, 12, 8], [184, 172, 11, 11], [146, 174, 9, 9], [170, 136, 3.5, 3.5], [140, 148, 4, 4], [204, 166, 3.5, 3.5], [166, 184, 4, 4], [174, 160, 3.5, 3.5], [166, 110, 4, 4]].map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" ${P}/>`).join(''))}${campo(282, [[262, 126, 13], [294, 120, 12], [310, 146, 13], [280, 152, 14], [256, 164, 12], [296, 178, 13]].map(([x, y, r], i) => `<path d="${poli(x, y, r, 5 + i % 2, i * 13)}" ${P}/>`).join(''))}${rotulo(4, 222, 108, ['Papa', '(ovalados y', 'grandes, con', 'anillos)'])}${rotulo(116, 222, 108, ['Trigo', '(lenticulares,', 'de dos', 'tamaños)'])}${rotulo(228, 222, 108, ['Maíz', '(poliédricos,', 'angulosos)'])}<circle cx="112" cy="346" r="40" fill="#F3F0E4" stroke="#16222A" stroke-width="2.4"/>${Array.from({ length: 26 }, (_, i) => `<path d="${poli(112 + ((i * 11) % 60 - 30) * (i % 2 ? 1 : .8), 346 + (Math.floor(i / 5) * 11 - 27), 4.2, 5 + i % 2, i * 13)}" ${P}/>`).join('')}${rotulo(166, 322, 112, ['Arroz', '(muy pequeños,', 'angulosos)'])}`;
     const p3 = `${tit(170, 240, ['Hidrólisis ácida del almidón'])}${soporte(52, 372, 300, 180)}<path d="M56 146 H140" stroke="#4A5A63" stroke-width="6"/>${refrigerante(150, 46, 222, true)}<rect x="126" y="138" width="48" height="14" rx="4" fill="#2F64A3"/>${erlen(150, 334, 116, 128, { id: 'f3', nivel: .5, color: '#F0E2B4' })}${burbujas(150, 326, 110, 34, 9)}${placa(150, 335, 180, true)}${rotulo(226, 56, 112, ['Salida de agua', '(por arriba)'])}${rotulo(226, 180, 112, ['Entrada de', 'agua fría', '(por abajo)'])}${rotulo(236, 106, 102, ['Refrigerante', 'a reflujo'], 167, 124)}${rotulo(232, 244, 106, ['Almidón', '+ HCl (dil.)'], 182, 304)}${rotulo(244, 334, 96, ['Calentamiento', '(hidrólisis', 'ácida)'])}`;
     const mas = (x, t) => `<text x="${x}" y="70" text-anchor="middle" style="font-family:var(--sans);font-size:30px;font-weight:600">${t}</text>`, fl = x => `<path d="M${x - 14} 56 h14 v-7 l14 12 l-14 12 v-7 h-14 z" fill="#1F5FD0"/>`;
     const T = (x, c, ls) => tubo(x, 14, 34, 86, c, .55) + rotulo(x - 54, 110, 108, ls);
@@ -1460,7 +1470,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     const gr = c => `<svg class="gr" viewBox="0 0 110 96" aria-hidden="true">${c}</svg>`;
     const guard = '<path d="M38 8 L22 16 L10 52 L22 56 L28 40 V92 H82 V40 L88 56 L100 52 L88 16 L72 8 L55 26 Z" fill="#fff" stroke="#16222A" stroke-width="2.4" stroke-linejoin="round"/><path d="M55 26 V92" stroke="#16222A" stroke-width="1.6"/>' + Array.from({ length: 8 }, (_, i) => `<circle cx="${64 + rnd(i) * 12}" cy="${46 + rnd(i + 9) * 14}" r="4" fill="#4A3FA8"/>`).join('');
     const ant = '<path d="M8 40 Q10 26 28 26 H82 Q100 26 102 40 Q102 64 80 64 Q63 64 55 46 Q47 64 30 64 Q8 64 8 40 Z" fill="#CFE6F5" stroke="#1F4A73" stroke-width="5"/>';
-    $('#fig351').innerHTML = `<svg viewBox="0 0 340 396" role="img" aria-label="Prueba de toque con lugol: papa, arroz y pan dan positivo, con manchas azules; el azúcar da negativo">${p1}</svg><svg viewBox="0 0 340 396" role="img" aria-label="Gránulos al microscopio: papa, ovalados y grandes con anillos; trigo, redondos o lenticulares, pequeños; maíz, poliédricos y angulosos">${p2}</svg><svg viewBox="0 0 340 396" role="img" aria-label="Hidrólisis ácida: erlenmeyer con almidón y HCl diluido sobre placa calefactora, con refrigerante a reflujo; el agua entra por abajo y sale por arriba">${p3}</svg><div class="tira"><svg viewBox="0 0 538 170" role="img" aria-label="Control con Fehling: con almidón no hidrolizado no hay cambio">${p4}</svg><svg viewBox="538 0 462 170" role="img" aria-label="Control con Fehling: con el hidrolizado aparece un precipitado rojo ladrillo">${p4}</svg></div>` +
+    $('#fig351').innerHTML = `<svg viewBox="0 0 340 396" role="img" aria-label="Prueba de toque con lugol: papa, arroz y pan dan positivo, con manchas azules; el azúcar da negativo">${p1}</svg><svg viewBox="0 0 340 396" role="img" aria-label="Gránulos al microscopio: papa, ovalados y grandes con anillos; trigo, lenticulares, de dos tamaños; maíz, poliédricos y angulosos; arroz, muy pequeños y angulosos">${p2}</svg><svg viewBox="0 0 340 396" role="img" aria-label="Hidrólisis ácida: erlenmeyer con almidón y HCl diluido sobre placa calefactora, con refrigerante a reflujo; el agua entra por abajo y sale por arriba">${p3}</svg><div class="tira"><svg viewBox="0 0 538 170" role="img" aria-label="Control con Fehling: con almidón no hidrolizado no hay cambio">${p4}</svg><svg viewBox="538 0 462 170" role="img" aria-label="Control con Fehling: con el hidrolizado aparece un precipitado rojo ladrillo">${p4}</svg></div>` +
       `<div class="av">${av}<span>El lugol mancha.</span>${gr(guard)}</div><div class="av">${av}<span>Hidrólisis ácida: refrigerante a reflujo y anteojos.</span><svg class="gr fino" viewBox="0 0 110 130" aria-hidden="true">${refrigerante(28, 0, 128, true)}</svg>${gr(ant)}</div>`;
   })();
 
@@ -1481,7 +1491,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     ['Corrosivos', 'HCl y NaOH: campana, guantes y anteojos.', '<path d="M10 40 Q12 26 30 26 H90 Q108 26 110 40 Q110 62 88 62 Q70 62 60 46 Q50 62 32 62 Q10 62 10 40 Z" fill="#DCEFF7" stroke="#16222A" stroke-width="4"/>'],
     ['Reflujo', 'Agua circulando y nunca el equipo solo.', `<g transform="translate(28 -4) scale(.6)">${refrigerante(40, 8, 150, true)}</g>`],
     ['Neutralizar en frío', 'NaOH de a poco: libera calor.', `${erlen(60, 84, 62, 72, { id: 's1', nivel: .5, color: '#F6D3E2' })}<path d="M60 -2 q-5 8 0 12 q5 -4 0 -12" fill="#5AA9D6"/>`],
-    ['Residuos', 'Cobre: metales pesados. Lugol: orgánico.', '<path d="M18 30 H54 V80 H18 Z" fill="#E7B7A6" stroke="#5F7F93" stroke-width="3"/><path d="M14 22 H58 V30 H14 Z" fill="#7B878D"/><text x="36" y="60" text-anchor="middle" class="f-n">Cu</text><path d="M68 34 H104 V80 H68 Z" fill="#C9C4EA" stroke="#5F7F93" stroke-width="3"/><path d="M64 26 H108 V34 H64 Z" fill="#7B878D"/><text x="86" y="62" text-anchor="middle" class="f-n">Lugol</text>']
+    ['Residuos', 'Cobre: metales pesados. Lugol: decolorar y juntar.', '<path d="M18 30 H54 V80 H18 Z" fill="#E7B7A6" stroke="#5F7F93" stroke-width="3"/><path d="M14 22 H58 V30 H14 Z" fill="#7B878D"/><text x="36" y="60" text-anchor="middle" class="f-n">Cu</text><path d="M68 34 H104 V80 H68 Z" fill="#C9C4EA" stroke="#5F7F93" stroke-width="3"/><path d="M64 26 H108 V34 H64 Z" fill="#7B878D"/><text x="86" y="62" text-anchor="middle" class="f-n">Lugol</text>']
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 88" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
 
   /* =======================================================
@@ -1719,7 +1729,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       const f = hid(), o = ultima[clave()]; $('#k-prep').textContent = liq === 'patron' ? '' : f ? `${f.nom}: ${num(f.m, 3)} g llevados a ${f.W} mL.` : '';
       if (!e) msg(liq === 'patron' ? 'Cargá la bureta con glucosa patrón. En el erlenmeyer van 5,00 mL de Fehling A, 5,00 mL de Fehling B y 20 mL de agua.' : f ? 'Cargá la bureta con el filtrado.' + (o ? ` Tu última valoración gastó ${num(o, 2)} mL.` : ' Todavía no sabés cuánto gasta: hacé primero una orientativa, con 5 mL de una vez.') : 'Todavía no hay filtrado. Hacé primero la <a href="#sim-hid">hidrólisis</a>.');
     }
-    $('#k-liq').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || e) return; liq = b.dataset.v; $$('#k-liq button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#k-una').value = liq === 'patron' ? '9' : '5'; pintaPrep(); });
+    $('#k-liq').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || e) return; liq = b.dataset.v; $$('#k-liq button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#k-una').value = liq === 'patron' ? '18' : '5'; pintaPrep(); });
     LD.on('cambio', k => { if (k === 'hid') { if (!e) $$('#k-liq button')[1].click(); } });
 
     $('#k-cargar').addEventListener('click', () => {
@@ -1804,7 +1814,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   const celda = (id, n) => `<td><input id="${id}" data-guardar inputmode="decimal" autocomplete="off" aria-label="${n}"></td>`;
   $('#vol').innerHTML = [['p', 'Volumen de glucosa patrón (mL)'], ['m', 'Volumen de filtrado (mL)']].map(([k, n]) => `<tr><th scope="row">${n}</th>${[['1', 'réplica 1'], ['2', 'réplica 2'], ['m', 'promedio']].map(([j, r]) => celda('t-' + k + j, n + ', ' + r)).join('')}</tr>`).join('');
   $('#calc').innerHTML = [['c-pat', 'Concentración del patrón (mg/mL)'], ['c-q', 'Masa de harina (g)'], ['c-w', 'Matraz (mL)', 1], ['c-hum', 'Humedad de la harina (%)'], ['c-F', 'Factor <i>F</i> (mg)'], ['c-c', '<i>c</i> en el filtrado (mg/mL)'], ['c-g', 'Glucosa en el matraz (mg)'], ['c-a', 'Almidón (mg)'], ['c-r', 'Almidón, base húmeda (%)'], ['c-s', 'Almidón, base seca (%)']].map(([id, n, w]) => `<tr><th scope="row">${n}</th>${w ? `<td><select id="${id}" data-guardar aria-label="Matraz"><option value="250">250</option><option value="500">500</option></select></td>` : celda(id, n.replace(/<[^>]+>/g, ''))}</tr>`).join('');
-  $('#c-pat').placeholder = '5,00';
+  $('#c-pat').placeholder = '2,50';
   LD.vincular($('#datos'));
   const val = id => leer($('#' + id).value), pon = (id, v) => { $('#' + id).value = v; LD.poner('campo:' + id, v); };
   function datos() {

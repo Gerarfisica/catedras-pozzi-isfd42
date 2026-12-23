@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -490,7 +498,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -524,12 +532,12 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   <div class="formula" aria-label="C cal igual a m c por c por T c menos T cero, menos m f por c por T cero menos T f, todo sobre T cero menos T f. Ecuación 5.2"><span>C<sub>cal</sub></span><span class="up">=</span><span class="frac"><span>m<sub>c</sub> c (T<sub>c</sub> − T<sub>0</sub>) − m<sub>f</sub> c (T<sub>0</sub> − T<sub>f</sub>)</span><span>T<sub>0</sub> − T<sub>f</sub></span></span><span class="up eq-n">(5.2)</span></div>
   <p>Como el calorímetro no es perfecto, la temperatura de la mezcla (<i>T</i><sub>0</sub>) se obtiene extrapolando a tiempo cero la recta de las lecturas posteriores.</p>
   <div class="nota extra"><p><b>Los subíndices.</b> En la ecuación 5.2, <i>f</i> es agua <b>fría</b> y <i>c</i> es agua <b>caliente</b>; la <i>c</i> sin subíndice es el calor específico. En el capítulo 6 (FQ-006), <i>T</i><sub>f</sub> pasa a ser la temperatura <b>final</b>.</p></div>
-  <p>La entalpía de neutralización de un ácido fuerte con una base fuerte es prácticamente constante (≈ −57 kJ mol<sup>−1</sup>), porque en todos los casos la reacción neta es H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O. Si el ácido o la base son débiles, parte del calor se usa en completar su ionización y el valor es algo menor en módulo.</p>
-  <div class="nota extra obs"><p><b>Observación principal: con el ácido acético casi no hay diferencia.</b> La explicación del texto se cumple con el amoníaco, pero no con el ácido acético. A 25 °C y en solución diluida, ionizar un mol de ácido acético no consume calor: libera unos 0,4 kJ. Por eso su neutralización con NaOH vale alrededor de −56,3 kJ mol<sup>−1</sup>, contra −55,8 del HCl. Con el equipo de esta práctica esa diferencia no se puede medir. Si el resultado con ácido acético da claramente menor que con HCl, conviene buscar un error experimental antes que atribuirlo a la ionización. La pregunta 2 de 5.9 supone la misma diferencia para los dos.</p></div>
+  <p>La entalpía de neutralización de un ácido fuerte con una base fuerte es prácticamente constante (≈ −57 kJ mol<sup>−1</sup>), porque en todos los casos la reacción neta es H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O. Si la base es débil, como el amoníaco, parte del calor se usa en completar su ionización y el valor es algo menor en módulo (≈ −52 kJ mol<sup>−1</sup>). Con el ácido acético la ionización casi no cuesta energía y el valor es prácticamente el mismo que con HCl.</p>
+  <div class="nota extra"><p><b>Si el ácido acético da claramente menos que el HCl,</b> conviene buscar un error experimental antes que atribuirlo a la ionización: la diferencia real es de menos de 1 kJ mol<sup>−1</sup>.</p></div>
   <div class="bloque-extra" id="ionizacion"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Cuánto aporta la ionización</h3>
     <figure class="grafico" id="graf-ion" style="margin:0"></figure>
-    <p class="note">Valores a 25 °C y dilución infinita. Neutralización fuerte: −55,84 kJ mol<sup>−1</sup> (Parker, NSRDS-NBS 2, 1965). Ionización del ácido acético, −0,41, y del ion amonio, +51,95 (Goldberg y otros, <i>J. Phys. Chem. Ref. Data</i>, 2002). El valor de −57 del manual es del mismo orden: el dato cambia con la temperatura y la concentración.</p></div>
+    <p class="note">Valores a 25 °C y dilución infinita. Neutralización fuerte: −55,84 kJ mol<sup>−1</sup> (Parker, NSRDS-NBS 2, 1965). Ionización del ácido acético, −0,41, y del ion amonio, +51,95 (Goldberg y otros, <i>J. Phys. Chem. Ref. Data</i>, 2002). El valor de −57 que se usa acá es del mismo orden: el dato cambia con la temperatura y la concentración.</p></div>
   <p>La <b>ley de Hess</b> establece que la variación de entalpía de una reacción es la misma tanto si ocurre en una etapa como en varias. Así se puede calcular la entalpía de una reacción difícil de medir, como la descomposición del cloruro de amonio, combinando entalpías medidas y tabuladas.</p>
 </section>
 
@@ -541,37 +549,34 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="5.3, 5.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 5</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Calorímetro (vaso Dewar o dos vasos de poliestireno expandido encastrados, con tapa perforada), termómetro de 0,1 °C o sensor digital, probetas de 50 mL y 100 mL, vasos de precipitados, placa calefactora, balanza, varilla agitadora y cronómetro.</p>
+  <p><b>Materiales.</b> Calorímetro (vaso Dewar o dos vasos de poliestireno expandido encastrados, con tapa perforada), termómetro de 0,1 °C o sensor digital, probetas de 50 mL y 100 mL, vasos de precipitados, placa calefactora, balanza, varilla agitadora, papel indicador, guantes, anteojos de seguridad y cronómetro.</p>
   <p><b>Reactivos.</b> NaOH 3 M, HCl 3 M, ácido acético 3 M, amoníaco 3 M, cloruro de amonio sólido y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption></figure>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 5.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 5.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Ácido clorhídrico, hidróxido de sodio, ácido acético y amoníaco 3 M</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (HCl, NaOH); H314 (ácido acético); H314, H335 (amoníaco) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Cloruro de amonio (NH<sub>4</sub>Cl)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article></div>
-  <div class="nota extra obs"><p><b>Clasificación a 3 M.</b> La ficha es más severa que la clasificación europea para dos de las soluciones. HCl 3 M (cerca de 10 % en masa) y ácido acético 3 M (cerca de 18 %) quedan en el intervalo de 10 % a 25 %, que corresponde a irritante (H315, H319, con GHS07), y no a corrosivo (H314). El NaOH 3 M sí es corrosivo (H314 desde 2 %). Al amoníaco 3 M (cerca de 5 %) le corresponde H314 y está justo en el límite de H335 (desde 5 %). Tratarlas a todas como corrosivas es una precaución razonable; falta confirmarlo contra la FDS del producto que se use.</p></div>
+  <div class="nota extra"><p><b>Cómo tratar las soluciones 3 M.</b> El NaOH 3 M es corrosivo (H314 desde 2 %). El HCl 3 M (cerca de 10 % en masa) y el ácido acético 3 M (cerca de 18 %) irritan la piel y los ojos, y el amoníaco 3 M (cerca de 5 %) está en el límite de lo corrosivo. En la clase conviene tratarlas a todas como corrosivas, y leer la ficha del producto que se use.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="5.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 5</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure id="figura-5-1"><div class="fig51" id="fig51"></div><figcaption><b>Figura 5.1:</b> Calorímetro de vasos de poliestireno y ciclo de la ley de Hess.</figcaption></figure>
-  <div class="nota extra obs">
-    <p><b>Las flechas del ciclo y los signos.</b> La flecha marcada ∆<i>H</i><sub>1</sub> va de NH<sub>4</sub>Cl (ac) a NH<sub>3</sub> (ac) + HCl (ac): es la <b>inversa</b> de la neutralización que se mide. Lo mismo pasa con ∆<i>H</i><sub>3</sub> y ∆<i>H</i><sub>4</sub>: las flechas salen de la solución hacia los gases, y las disoluciones tabuladas van al revés. A esas tres flechas les corresponde −∆<i>H</i><sub>1</sub>, −∆<i>H</i><sub>3</sub> y −∆<i>H</i><sub>4</sub>. La fórmula del recuadro ya tiene los signos correctos.</p>
-    <p><b>El gráfico.</b> En el eje de temperatura el 24 aparece dos veces: el de abajo debería ser 22. Con esa corrección, la línea inferior está en 22,4 °C y la extrapolación corta el tiempo de mezcla en 42,8 °C, o sea ∆<i>T</i> ≈ 20 °C y no 19 °C. La flecha de ∆<i>T</i>, además, termina cerca de 36 °C: tendría que llegar hasta la recta extrapolada. El redibujo conserva los números y las posiciones del original.</p>
-  </div>
+  <figure id="figura-5-1"><div class="fig51" id="fig51"></div><figcaption><b>Figura 5.1:</b> Calorímetro de vasos de poliestireno y ciclo de la ley de Hess. Las flechas que van al revés del proceso medido o tabulado llevan signo menos. En el gráfico, ∆<i>T</i> ≈ 20 °C, medida hasta la recta extrapolada.</figcaption></figure>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span>Capacidad calorífica del calorímetro</h3>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 100 mL de agua a temperatura ambiente en el calorímetro y registrar su temperatura (<i>T</i><sub>f</sub>).</div></li><li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Calentar otros 100 mL de agua hasta unos 30 °C por encima de <i>T</i><sub>f</sub>, registrar la temperatura (<i>T</i><sub>c</sub>) y volcarlos en el calorímetro.</div></li><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Tapar, agitar suavemente y registrar la temperatura cada minuto durante cinco minutos.<br><a class="ir no-print" href="#sim-cal">Hacerlo en el laboratorio virtual →</a></div></li></ol>
-  <div class="nota extra obs"><p><b>La parte más delicada es volcar el agua caliente.</b> Con 100 mL de cada una y 30 °C de diferencia, cada grado que el agua caliente pierde entre la lectura de <i>T</i><sub>c</sub> y la mezcla suma unos 29 J K<sup>−1</sup> a <i>C</i><sub>cal</sub>: más que el valor del ejemplo (25 J K<sup>−1</sup>). Conviene leer <i>T</i><sub>c</sub> justo antes de volcar y pesar el agua en lugar de medirla con probeta. Se puede probar en <a href="#sens">cuánto cambia C<sub>cal</sub></a>.</p></div>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 100 mL de agua (100 g, pesados) a temperatura ambiente en el calorímetro y registrar su temperatura (<i>T</i><sub>f</sub>).</div></li><li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Calentar otros 100 mL de agua (también pesados) hasta unos 30 °C por encima de <i>T</i><sub>f</sub>, registrar la temperatura (<i>T</i><sub>c</sub>) justo antes de volcarlos en el calorímetro.</div></li><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Tapar, agitar suavemente y registrar la temperatura cada minuto durante cinco minutos. En todos los ensayos, <i>t</i> = 0 es el instante de la mezcla.<br><a class="ir no-print" href="#sim-cal">Hacerlo en el laboratorio virtual →</a></div></li></ol>
+  <div class="nota extra"><p><b>La parte más delicada es volcar el agua caliente.</b> Se puede probar en <a href="#sens">cuánto cambia C<sub>cal</sub></a> cuando el agua se enfría un grado antes de la mezcla.</p></div>
   <h3 class="parte"><span class="num">Parte 2</span>Entalpías de neutralización</h3>
   <ol class="pasos" start="4"><li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Medir 50 mL de NaOH 3 M y 50 mL de HCl 3 M, y registrar la temperatura de cada uno. Volcarlos al mismo tiempo en el calorímetro limpio y seco, tapar, agitar y registrar la temperatura cada minuto durante cinco minutos.</div></li><li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir con NaOH y ácido acético, y luego con HCl y amoníaco (bajo campana).</div></li></ol>
   <h3 class="parte"><span class="num">Parte 3</span>Entalpía de disolución del cloruro de amonio</h3>
   <ol class="pasos" start="6"><li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Pesar entre 10 g y 11 g de cloruro de amonio. Colocar 50 mL de agua en el calorímetro y registrar su temperatura.</div></li><li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Agregar la sal, agitar vigorosamente hasta disolución total y registrar la temperatura cada minuto durante cinco minutos.<br><a class="ir no-print" href="#leer">Extrapolar <i>T</i><sub>0</sub> →</a></div></li></ol>
-  <div class="nota extra obs"><p><b>Cuándo empieza el cronómetro.</b> La figura registra la temperatura durante unos 3 minutos antes de mezclar y extrapola hasta el momento de la mezcla. Los pasos piden solo las lecturas posteriores. Las dos formas sirven, siempre que <i>t</i> = 0 sea el instante en que se vuelcan los líquidos o se agrega la sal. En esta versión se siguió el texto.</p></div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="5.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 5</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">Las soluciones 3 M de HCl, NaOH, ácido acético y amoníaco son corrosivas: usar guantes, anteojos de seguridad y medir el amoníaco bajo campana. La neutralización eleva la temperatura casi 20 °C: no tapar herméticamente. El agua caliente produce quemaduras.</p>
-  <p><b>Residuos:</b> las soluciones neutralizadas se controlan con papel indicador y se descartan con abundante agua; el resto de los ácidos y las bases se neutraliza antes de descartarlo.</p>
+  <p><b>Residuos:</b> las soluciones neutralizadas se controlan con papel indicador (pH entre 6 y 9) y se descartan con abundante agua; el resto de los ácidos y las bases se neutraliza antes de descartarlo.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones anteriores.</figcaption></figure>
 </section>
 
@@ -587,11 +592,11 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 5</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 5.1: Registro de temperaturas" data-orden="1"><div class="tabla-wrap"><table class="reg" id="cuadro-5-1"><thead><tr><th>Ensayo</th><th><i>T</i><sub>i</sub> (°C)</th><th>1 min</th><th>2 min</th><th>3 min</th><th>4 min</th><th>5 min</th><th><i>T</i><sub>0</sub></th></tr></thead><tbody id="c51"></tbody></table></div>
   <p class="cuadro-cap"><b>Cuadro 5.1:</b> Registro de temperaturas. En las neutralizaciones, <i>T</i><sub>inicial</sub> es el promedio de las temperaturas del ácido y de la base.</p></div>
-  <div data-informe="Otros datos necesarios (complementario)" data-orden="2"><div class="tabla-wrap"><table class="reg" id="cuadro-x"><tbody id="cx"></tbody></table></div>
-  <p class="cuadro-cap"><span class="tag">Complementario</span> Datos que piden los pasos 2, 4 y 6 y que no tienen lugar en el cuadro 5.1.</p></div>
+  <div data-informe="Otros datos necesarios" data-orden="2"><div class="tabla-wrap"><table class="reg" id="cuadro-x"><tbody id="cx"></tbody></table></div>
+  <p class="cuadro-cap">Datos que piden los pasos 2, 4 y 6. En la calibración, la <i>T</i><sub>i</sub> del cuadro 5.1 es <i>T</i><sub>f</sub>.</p></div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-traer">Traer lo medido en el laboratorio virtual</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button><button class="btn ghost sm" type="button" id="c-vaciar">Vaciar los cuadros</button></div>
   <p class="note no-print" id="c-msg" aria-live="polite">“Traer” completa solo las celdas vacías. <i>T</i><sub>0</sub> se obtiene en el <a href="#leer">gráfico de 5.8</a>.</p>
-  <div class="nota extra obs"><p><b>Faltan lugares en el cuadro 5.1.</b> La calibración necesita dos temperaturas iniciales, <i>T</i><sub>f</sub> y <i>T</i><sub>c</sub>, y hay una sola celda: acá <i>T</i><sub>i</sub> es <i>T</i><sub>f</sub>. Tampoco hay lugar para las temperaturas del ácido y de la base por separado, que pide el paso 4, ni para la masa de cloruro de amonio, que pide el paso 6. Se agregaron en un segundo cuadro.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones" data-orden="3" style="margin-top:16px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Tiempo que tardó en disolverse la sal, si se empañó el vaso, demoras al volcar…"></textarea></div>
 </section>
 
@@ -600,17 +605,18 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   <p><b>Neutralización.</b> En cada caso reaccionan 3 × 0,050 = 0,150 mol. Suponiendo una densidad de 1 g mL<sup>−1</sup> (100 g de solución):</p>
   <div class="formula" aria-label="Delta H igual a menos, m c más C cal, por T cero menos T i, sobre n. Ecuación 5.3"><span>∆H</span><span class="up">=</span><span class="up">−</span><span class="frac"><span>(m c + C<sub>cal</sub>)(T<sub>0</sub> − T<sub>i</sub>)</span><span>n</span></span><span class="up eq-n">(5.3)</span></div>
   <div class="ejemplo"><p><b>Ejemplo.</b> Con <i>C</i><sub>cal</sub> = 25 J K<sup>−1</sup> y ∆<i>T</i> = 19,3 °C: ∆<i>H</i> = −(100 × 4,18 + 25) × 19,3/0,150 = −57,0 kJ mol<sup>−1</sup>.</p></div>
+<p>Para el cloruro de amonio se usa la misma ecuación, con <i>m</i> igual a la masa de la <b>solución</b> (50 g de agua más la sal, unos 60,5 g) y <i>n</i> = <i>m</i><sub>sal</sub>/53,49 g mol<sup>−1</sup>.</p>
   <p><b>Ley de Hess.</b> Con las ecuaciones</p>
   <div class="tabla-wrap"><table class="reg ecs"><tbody>
     <tr><td>A<sub>1</sub>:</td><td>NH<sub>3</sub>(aq) + HCl(aq) → NH<sub>4</sub><sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</td><td>∆<i>H</i><sub>1</sub> (medido)</td></tr>
-    <tr><td>A<sub>2</sub>:</td><td>NH<sub>4</sub>Cl(s) + H<sub>2</sub>O(l) → NH<sub>4</sub><sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</td><td>∆<i>H</i><sub>2</sub> (medido)</td></tr>
-    <tr><td>A<sub>3</sub>:</td><td>NH<sub>3</sub>(g) + H<sub>2</sub>O(l) → NH<sub>3</sub>(aq)</td><td>∆<i>H</i><sub>3</sub> = −34,64 kJ mol<sup>−1</sup></td></tr>
-    <tr><td>A<sub>4</sub>:</td><td>HCl(g) + H<sub>2</sub>O(l) → HCl(aq)</td><td>∆<i>H</i><sub>4</sub> = −75,14 kJ mol<sup>−1</sup></td></tr></tbody></table></div>
-  <p>se obtiene, para NH<sub>4</sub>Cl(s) → NH<sub>3</sub>(g) + HCl(g): ∆<i>H</i> = ∆<i>H</i><sub>2</sub> − ∆<i>H</i><sub>1</sub> − ∆<i>H</i><sub>3</sub> − ∆<i>H</i><sub>4</sub>. Con valores típicos (∆<i>H</i><sub>1</sub> ≈ −52 kJ mol<sup>−1</sup> y ∆<i>H</i><sub>2</sub> ≈ 15 kJ mol<sup>−1</sup>) resulta ∆<i>H</i> ≈ 177 kJ mol<sup>−1</sup>. Comparar con el valor de tabla y calcular el error relativo.</p>
+    <tr><td>A<sub>2</sub>:</td><td>NH<sub>4</sub>Cl(s) ⟶<sup>H₂O</sup> NH<sub>4</sub><sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</td><td>∆<i>H</i><sub>2</sub> (medido)</td></tr>
+    <tr><td>A<sub>3</sub>:</td><td>NH<sub>3</sub>(g) ⟶<sup>H₂O</sup> NH<sub>3</sub>(aq)</td><td>∆<i>H</i><sub>3</sub> = −34,64 kJ mol<sup>−1</sup></td></tr>
+    <tr><td>A<sub>4</sub>:</td><td>HCl(g) ⟶<sup>H₂O</sup> HCl(aq)</td><td>∆<i>H</i><sub>4</sub> = −75,14 kJ mol<sup>−1</sup></td></tr></tbody></table></div>
+  <p>se obtiene, para NH<sub>4</sub>Cl(s) → NH<sub>3</sub>(g) + HCl(g): ∆<i>H</i> = ∆<i>H</i><sub>2</sub> − ∆<i>H</i><sub>1</sub> − ∆<i>H</i><sub>3</sub> − ∆<i>H</i><sub>4</sub>. Con valores típicos (∆<i>H</i><sub>1</sub> ≈ −52 kJ mol<sup>−1</sup> y ∆<i>H</i><sub>2</sub> ≈ 15 kJ mol<sup>−1</sup>) resulta ∆<i>H</i> ≈ 177 kJ mol<sup>−1</sup>. Comparar con el valor de tabla (+176,3 kJ mol<sup>−1</sup>) y calcular el error relativo.</p>
   <p>Fuentes de error: pérdidas de calor al ambiente, temperaturas iniciales distintas del ácido y de la base, volatilización de amoníaco, cloruro de amonio no disuelto por completo en la primera lectura, densidad y calor específico de las soluciones distintos de los del agua y extrapolación de <i>T</i><sub>0</sub>.</p>
-  <div class="nota extra obs"><p><b>El agua de las ecuaciones A<sub>2</sub>, A<sub>3</sub> y A<sub>4</sub>.</b> El H<sub>2</sub>O(l) figura como reactivo y no aparece entre los productos. Si se suman las ecuaciones tal como están escritas, sobra un H<sub>2</sub>O(l) del lado de los productos. El agua es el solvente y no se consume: conviene escribirla sobre la flecha. Las entalpías no cambian.</p></div>
-  <div class="nota extra obs"><p><b>Qué masa usar en la disolución.</b> La ecuación 5.3 está resuelta solo para la neutralización. Para el cloruro de amonio, <i>m</i> es la masa de la <b>solución</b>: 50 g de agua más la sal, unos 60,5 g, como hace el capítulo 9 (55 g para 50 mL y 5 g de sal). Con 50 g, el resultado da un 16 % más bajo. También hace falta la masa molar, que el capítulo no indica: 53,49 g mol<sup>−1</sup> con las masas atómicas del cuadro A.13. Una solución tan concentrada tiene, además, un calor específico menor que el del agua, y por eso el valor obtenido con 4,18 tiende a ser alto; no se encontró un dato de tabla cotejado para dar la corrección.</p></div>
-  <div class="nota extra obs"><p><b>Falta el valor de tabla.</b> El texto pide comparar con un valor de tabla, pero ni el capítulo ni el anexo A.7 lo dan. Con las entalpías de formación de las tablas NIST-JANAF a 25 °C (NH<sub>4</sub>Cl, −314,55; NH<sub>3</sub>, −45,90; HCl, −92,31 kJ mol<sup>−1</sup>) resulta <b>+176,3 kJ mol<sup>−1</sup></b>. Es el valor que se usa acá como referencia.</p></div>
+  
+  <div class="nota extra"><p><b>Un sesgo conocido.</b> Una solución tan concentrada de cloruro de amonio tiene un calor específico menor que el del agua, y por eso el valor obtenido con 4,18 tiende a ser alto.</p></div>
+  
   <div class="bloque-extra" id="calc"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus entalpías, paso a paso</h3>
     <div class="cond no-print"><label class="campo">Termómetro<select id="k-div" data-guardar><option value="0.1" selected>0,1 °C</option><option value="0.02">Sensor digital de 0,01 °C</option><option value="1">1 °C</option></select></label><label class="campo">Propagación (A.5.6)<select id="k-prop" data-guardar><option value="c">En cuadratura</option><option value="s">Suma simple (nivel secundario)</option></select></label></div>
     <div data-informe="Capacidad calorífica y entalpías (5.7)" data-orden="5"><div class="readouts" id="calc-ro"></div><div class="note" id="calc-pasos" aria-live="polite"></div></div></div>
@@ -646,7 +652,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 <section class="hoja" id="preguntas" data-titulo="Preguntas de discusión" data-ref="5.9">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 5</p><h2>Preguntas de discusión</h2></div><div class="meta"></div></header>
   <ol class="preguntas" data-informe="Preguntas de discusión (5.9)" data-orden="9"><li class="pregunta"><label for="q1">¿Por qué la entalpía de neutralización de cualquier ácido fuerte con cualquier base fuerte es casi la misma?</label><textarea id="q1" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Escribí la ecuación iónica completa de HCl + NaOH y la de HNO<sub>3</sub> + KOH, y tachá los iones que no cambian.</p></details></li>
-<li class="pregunta"><label for="q2">¿Por qué las neutralizaciones con un ácido o una base débiles liberan menos calor?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Usá el <a href="#ionizacion">gráfico de la ionización</a>. ¿La diferencia es igual de clara con el amoníaco y con el ácido acético? ¿Qué muestran tus datos?</p></details></li>
+<li class="pregunta"><label for="q2">¿Por qué la neutralización del amoníaco libera menos calor? ¿Pasa lo mismo con el ácido acético?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Usá el <a href="#ionizacion">gráfico de la ionización</a>. ¿La diferencia es igual de clara con el amoníaco y con el ácido acético? ¿Qué muestran tus datos?</p></details></li>
 <li class="pregunta"><label for="q3">La disolución del cloruro de amonio, ¿es exotérmica o endotérmica? ¿Por qué ocurre espontáneamente?</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Mirá para qué lado se movió la temperatura. La espontaneidad no depende solo del calor: ¿qué pasa con el desorden cuando el cristal se separa en iones?</p></details></li>
 <li class="pregunta"><label for="q4">¿Para qué se determina la capacidad calorífica del calorímetro?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Calculá el ejemplo de 5.7 con <i>C</i><sub>cal</sub> = 0. ¿Cuánto cambia el resultado?</p></details></li>
 <li class="pregunta"><label for="q5">Detallar qué entalpías se usaron y qué operaciones se realizaron para aplicar la ley de Hess.</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Armá el <a href="#sim-hess">ciclo</a> y anotá cuáles ecuaciones quedaron invertidas y por qué.</p></details></li>
@@ -665,7 +671,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, capítulo 5, pp. 19–22, y anexos A.5 y A.7. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -673,7 +679,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -763,7 +769,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1335,8 +1341,8 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 /* =========================================================
    FQ-005 · Calorimetría de neutralización y disolución. Ley de Hess
    (Tomo II, capítulo 5) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1354,7 +1360,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
 
   LD.iniciar({ codigo: 'FQ-005', titulo: 'Calorimetría de neutralización y disolución. Ley de Hess' });
 
-  /* Datos del manual */
+  /* Datos de la práctica */
   const C = 4.18, N0 = 0.150, DH3 = -34.64, DH4 = -75.14;
   const MM = 14.007 + 4 * 1.008 + 35.45;             // NH4Cl, cuadro A.13
   /* Referencias complementarias (25 °C, dilución infinita) */
@@ -1412,28 +1418,28 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   (function figura() {
     const et = (x, y, w, t, x2, y2) => { const f = t.split('|'), h = 10 + 15 * f.length; return `<path class="f-lin" d="M${x} ${y} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="2.400" fill="#16222A"/><rect class="f-av" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="6"/>${f.map((q, i) => `<text class="f-lab" x="${x}" y="${y - h / 2 + 18 + i * 15}" text-anchor="middle">${q}</text>`).join('')}`; };
     const a = `<svg viewBox="0 0 420 400" role="img" aria-label="Calorímetro de dos vasos de poliestireno encastrados, con tapa perforada, termómetro de 0,1 °C y varilla agitadora">${calor(232, 372, { mL: 130, T: 42, tapa: true, id: 'fig' })}${`<path d="M234 322 a24 8 0 0 0 42 4" fill="none" stroke="#2A3FB0" stroke-width="2.4"/><path d="M232 317 l-1 11 l9 -4 Z M279 320 l1 11 l-9 -4 Z" fill="#2A3FB0"/>`}${et(98, 70, 104, 'Termómetro|(0,1 °C)', 205, 110)}${et(348, 112, 92, 'Varilla|agitadora', 259, 150)}${et(72, 160, 94, 'Tapa|(perforada)', 136, 188)}${et(68, 280, 122, 'Calorímetro|(dos vasos de|poliestireno|encastrados)', 153, 270)}</svg>`;
-    // Lecturas tomadas del dibujo original. El eje repite "24" donde va 22: se conserva.
+    // Lecturas tomadas del dibujo original.
     const P0 = [[.77, 22.4], [1.55, 22.4], [2.4, 22.4], [3.22, 22.4]], P1 = [[3.5, 36.7], [4.05, 40.8], [4.55, 42.2], [5.35, 41.8], [6.2, 41.1], [7, 40.6], [7.9, 40.3], [8.8, 40.05], [9.65, 39.85]];
     const X = v => 50 + v * 42, Y = v => 350 - (v - 20) * 10.4;
     let g = `<path d="M50 356 V24 M50 356 H498" stroke="#16222A" stroke-width="2"/><path d="M50 18 l-5 10 h10 Z M504 356 l-10 -5 v10 Z" fill="#16222A"/>`;
-    for (let v = 20; v <= 50; v += 2) g += `<path d="M42 ${Y(v)} H50" stroke="#16222A" stroke-width="1.5"/><text class="gr-eje" x="38" y="${Y(v) + 4}" text-anchor="end">${v === 22 ? 24 : v}</text>`;
+    for (let v = 20; v <= 50; v += 2) g += `<path d="M42 ${Y(v)} H50" stroke="#16222A" stroke-width="1.5"/><text class="gr-eje" x="38" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
     for (let v = 0; v <= 10; v++) g += `<path d="M${X(v)} 356 V362" stroke="#16222A" stroke-width="1.5"/><text class="gr-eje" x="${X(v)}" y="376" text-anchor="middle">${v}</text>`;
     const flecha = (x, y1, y2) => `<path d="M${x} ${y1 + 7} V${y2 - 7}" stroke="#16222A" stroke-width="2"/><path d="M${x} ${y1} l-4 8 h8 Z M${x} ${y2} l-4 -8 h8 Z" fill="#16222A"/>`;
     g += `<text class="gr-tit" x="62" y="20">Temperatura (°C)</text><text class="gr-tit" x="498" y="394" text-anchor="end">Tiempo (min)</text>
       <path d="M${X(3.22)} 356 V${Y(42.8)}" stroke="#16222A" stroke-dasharray="6 4"/><path d="M${X(3.22)} ${Y(42.8)} L${X(10.4)} ${Y(40.75)} M${X(3.22)} ${Y(22.4)} H${X(10.3)}" stroke="#2A3FB0" stroke-width="1.8" stroke-dasharray="8 5"/>
       <path d="M50 ${Y(22.4)} H${X(3.22)} C${X(3.3)} ${Y(30)} ${X(3.38)} ${Y(35)} ${X(3.5)} ${Y(36.7)} Q${X(3.7)} ${Y(39.4)} ${X(4.05)} ${Y(40.8)} T${X(4.55)} ${Y(42.2)} ${linea(P1.slice(3), X, Y).replace('M', 'L')}" fill="none" stroke="#D0021B" stroke-width="2.6"/>${P0.concat(P1).map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.500" fill="#fff" stroke="#D0021B" stroke-width="2"/>`).join('')}
-      ${flecha(X(3.85), Y(36), Y(22.4))}<rect class="f-av" x="222" y="236" width="86" height="25" rx="6"/><text class="f-lab" x="265" y="253" text-anchor="middle">∆T ≈ 19 °C</text>
+      ${flecha(X(3.85), Y(42.6), Y(22.4))}<rect class="f-av" x="222" y="236" width="86" height="25" rx="6"/><text class="f-lab" x="265" y="253" text-anchor="middle">∆T ≈ 20 °C</text>
       ${et(114, 180, 118, 'Tiempo de|mezcla|(50 mL NaOH 3 M|+ 50 mL HCl 3 M)', X(3.2), Y(23))}${et(392, 60, 142, 'Extrapolación|después de mezclar', X(6.7), Y(41.8))}${et(412, 280, 138, 'Extrapolación|antes de mezclar', X(6), Y(22.6))}`;
-    const b = `<svg viewBox="0 0 510 400" role="img" aria-label="Temperatura en función del tiempo: 22,4 °C hasta mezclar a los 3,2 minutos; máximo de 42 °C y descenso lento. La extrapolación al tiempo de mezcla da 42,8 °C. El original rotula delta T aproximadamente 19 °C">${g}</svg>`;
+    const b = `<svg viewBox="0 0 510 400" role="img" aria-label="Temperatura en función del tiempo: 22,4 °C hasta mezclar a los 3,2 minutos; máximo de 42 °C y descenso lento. La extrapolación al tiempo de mezcla da 42,8 °C. Delta T es aproximadamente 20 °C">${g}</svg>`;
     const caja = (x, y, w, t) => `<rect x="${x}" y="${y}" width="${w}" height="36" rx="7" fill="#CFE6F7" stroke="#16222A" stroke-width="1.8"/><text class="svg-tb" style="font-size:15px" x="${x + w / 2}" y="${y + 24}" text-anchor="middle">${t}</text>`;
     const fl = (d, a, x, y) => `<path d="${d}" fill="none" stroke="#D0021B" stroke-width="2.6"/><path d="M0 0 l-11 -5 v10 Z" transform="translate(${x} ${y}) rotate(${a})" fill="#D0021B"/>`;
     const c = `<svg viewBox="0 0 900 236" role="img" aria-label="Ciclo de Hess: NH4Cl sólido pasa directamente a NH3 gas más HCl gas, o por el camino NH4Cl acuoso, NH3 y HCl acuosos, y gases">
       ${fl('M300 40 H578', 0, 588, 40)}${fl('M205 58 L240 172', 73, 243, 181)}${fl('M300 200 H398', 0, 408, 200)}${fl('M560 182 L616 68', -64, 620, 60)}${fl('M612 200 H720 L758 68', -74, 760, 59)}
       ${caja(130, 22, 170, 'NH₄Cl (s)')}${caja(588, 22, 200, 'NH₃ (g) + HCl (g)')}${caja(170, 182, 130, 'NH₄Cl (ac)')}${caja(408, 182, 204, 'NH₃ (ac) + HCl (ac)')}
       <rect class="f-av" x="320" y="6" width="236" height="26" rx="6"/><text class="f-lab" x="438" y="24" text-anchor="middle">∆H = ∆H₂ − ∆H₁ − ∆H₃ − ∆H₄</text>
-      ${et(92, 118, 130, '∆H₂|Disolución del|NH₄Cl (s) (medida)', 223, 118)}${et(384, 112, 160, '∆H₁ Neutralización|NH₃ (ac) + HCl (ac)|(medida)', 352, 199)}
-      <path class="f-lin" d="M530 118 L592 118"/><rect class="f-av" x="480" y="78" width="98" height="72" rx="6"/>${['∆H₃', 'Disolución', 'del NH₃ (g)', '(tabulada)'].map((t, i) => `<text class="f-lab" x="529" y="${95 + i * 15}" text-anchor="middle">${t}</text>`).join('')}
-      <path class="f-lin" d="M790 118 L744 118"/><rect class="f-av" x="782" y="82" width="104" height="72" rx="6"/>${['∆H₄', 'Disolución', 'del HCl (g)', '(tabulada)'].map((t, i) => `<text class="f-lab" x="834" y="${99 + i * 15}" text-anchor="middle">${t}</text>`).join('')}</svg>`;
+      ${et(92, 118, 130, '∆H₂|Disolución del|NH₄Cl (s) (medida)', 223, 118)}${et(384, 112, 160, '−∆H₁ Inversa de la|neutralización|(medida)', 352, 199)}
+      <path class="f-lin" d="M530 118 L592 118"/><rect class="f-av" x="480" y="78" width="98" height="72" rx="6"/>${['−∆H₃', 'Inversa de la', 'disol. del NH₃', '(tabulada)'].map((t, i) => `<text class="f-lab" x="529" y="${95 + i * 15}" text-anchor="middle">${t}</text>`).join('')}
+      <path class="f-lin" d="M790 118 L744 118"/><rect class="f-av" x="782" y="82" width="104" height="72" rx="6"/>${['−∆H₄', 'Inversa de la', 'disol. del HCl', '(tabulada)'].map((t, i) => `<text class="f-lab" x="834" y="${99 + i * 15}" text-anchor="middle">${t}</text>`).join('')}</svg>`;
     $('#fig51').innerHTML = `<div class="f-p">${a}</div><div class="f-p">${b}</div><div class="f-p f-hess">${c}</div><div class="f-avisos"><div>${ALERTA}<span>Ácidos y bases 3 M: guantes y anteojos; el amoníaco, bajo campana.</span><svg viewBox="8 14 96 78" style="width:52px;height:44px" aria-hidden="true">${ANTEOJOS}</svg><svg viewBox="18 8 84 86" style="width:44px;height:44px" aria-hidden="true">${CAMPANA}</svg></div><div>${ALERTA}<span>No tapar herméticamente: la mezcla se calienta casi 20 °C.</span></div></div>`;
   })();
 
@@ -1524,7 +1530,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
   const guardar = () => LD.poner('sim', SIM);
   (function ensayos() {
     const raiz = $('#sim-cal');
-    raiz.innerHTML = `<h3>1 · Los cinco ensayos <span class="ref manual">Pasos 1 a 7</span></h3>
+    raiz.innerHTML = `<h3>1 · Los cinco ensayos <span class="ref sec">Pasos 1 a 7</span></h3>
       <p class="note">Elegí un ensayo, prepará lo que se va a mezclar y volcalo. El programa anota la temperatura cada minuto durante cinco minutos. El calorímetro es siempre el mismo.</p>
       <div class="seg ens" id="sc-ens" role="group" aria-label="Ensayo">${KE.map(k => `<button type="button" data-e="${k}">${ENS[k].n}</button>`).join('')}</div>
       <div class="cond"><label class="campo">Termómetro<select id="sc-div"><option value="0.1">Divisiones de 0,1 °C</option><option value="0.02">Sensor digital de 0,01 °C</option><option value="1">Divisiones de 1 °C (común)</option></select></label>
@@ -1544,7 +1550,7 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
       </div></div>
       <figure class="grafico" id="sc-graf" style="margin:14px 0 0"></figure>
       <div class="botones" style="margin-top:12px"><a class="btn ghost sm" href="#datos">Ir a los cuadros</a><button class="btn ghost sm" type="button" id="b-ej">Completar con cinco ensayos bien hechos</button><button class="btn warn sm" type="button" id="b-cero">Empezar de nuevo</button></div>
-      <p class="modelo"><b>Modelo.</b> El proceso libera o absorbe calor, que se reparte entre la solución y el vaso, con pérdidas al ambiente proporcionales a la diferencia de temperatura (cuatro veces mayores sin tapa). Como en 5.7, la solución tiene densidad 1 g mL<sup>−1</sup> y <i>c</i> = 4,18 J g<sup>−1</sup> K<sup>−1</sup>; para el cloruro de amonio, la masa incluye la sal. Una solución real tiene un <i>c</i> menor. Entalpías usadas: −57,0 para HCl + NaOH y −52,0 para HCl + NH<sub>3</sub> (valores del manual); para el ácido acético, que el manual no da, el mismo −57,0, porque la diferencia tabulada (0,4 ${KJ}) queda por debajo de lo que se puede medir; +14,8 para la disolución (NSRDS-NBS 2). <b>No son datos del manual</b>, y son ilustrativos: la capacidad del calorímetro (al azar entre 22 y 29 ${JK}, fija para todos tus ensayos), la temperatura ambiente, las velocidades de pérdida, de disolución y de respuesta del termómetro (8 s; sensor, 2 s), el enfriamiento del agua caliente (cerca de 1,5 °C por minuto en el vaso, a 50 °C), el error de las probetas (hasta 0,5 mL) y los 4 g de agua que quedan si no se seca. No se simulan la evaporación de amoníaco ni el error de concentración de las soluciones.</p>`;
+      <p class="modelo"><b>Modelo.</b> El proceso libera o absorbe calor, que se reparte entre la solución y el vaso, con pérdidas al ambiente proporcionales a la diferencia de temperatura (cuatro veces mayores sin tapa). Como en 5.7, la solución tiene densidad 1 g mL<sup>−1</sup> y <i>c</i> = 4,18 J g<sup>−1</sup> K<sup>−1</sup>; para el cloruro de amonio, la masa incluye la sal. Una solución real tiene un <i>c</i> menor. Entalpías usadas: −57,0 para HCl + NaOH y −52,0 para HCl + NH<sub>3</sub> (valores de la práctica); para el ácido acético, el mismo −57,0, porque la diferencia tabulada (0,4 ${KJ}) queda por debajo de lo que se puede medir; +14,8 para la disolución (NSRDS-NBS 2). <b>Son ilustrativos</b>: la capacidad del calorímetro (al azar entre 22 y 29 ${JK}, fija para todos tus ensayos), la temperatura ambiente, las velocidades de pérdida, de disolución y de respuesta del termómetro (8 s; sensor, 2 s), el enfriamiento del agua caliente (cerca de 1,5 °C por minuto en el vaso, a 50 °C), el error de las probetas (hasta 0,5 mL) y los 4 g de agua que quedan si no se seca. No se simulan la evaporación de amoníaco ni el error de concentración de las soluciones.</p>`;
 
     let e = 'cal', prep = null, M = null, act = false, vel = 30, ult = 0, dib = 0, prox = 60, corr = null;
     const div = () => +$('#sc-div').value, tau = () => div() === .02 ? 2 : 8, tapa = () => $('#c-ta').checked, agi = () => $('#c-ag').checked;
@@ -1825,11 +1831,11 @@ table.reg th.sep,table.reg td.sep{border-left:3px solid var(--rule)}
     };
     const NOM = { sal: 'NH<sub>4</sub>Cl(s)', nh4: 'NH<sub>4</sub><sup>+</sup>(aq)', cl: 'Cl<sup>−</sup>(aq)', nh3aq: 'NH<sub>3</sub>(aq)', hclaq: 'HCl(aq)', nh3g: 'NH<sub>3</sub>(g)', hclg: 'HCl(g)' };
     const S = Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, v: 'tip' }, LD.obtener('hess', {}));
-    raiz.innerHTML = `<h3>2 · Armar el ciclo de Hess <span class="ref manual">Manual · 5.7</span></h3>
+    raiz.innerHTML = `<h3>2 · Armar el ciclo de Hess <span class="ref sec">Sección 5.7</span></h3>
       <p class="note">Buscá la combinación que sume <b>NH<sub>4</sub>Cl(s) → NH<sub>3</sub>(g) + HCl(g)</b>. Cada ecuación se puede usar como está o invertida; al invertirla, su ${DH} cambia de signo. El agua es el solvente y no se cuenta.</p>
-      <div class="pila"><div class="botones"><div class="seg" id="hs-v" role="group" aria-label="Valores"><button type="button" data-v="tip">Valores típicos del manual</button><button type="button" data-v="mio">Mis resultados</button></div></div>
+      <div class="pila"><div class="botones"><div class="seg" id="hs-v" role="group" aria-label="Valores"><button type="button" data-v="tip">Valores típicos</button><button type="button" data-v="mio">Mis resultados</button></div></div>
       <div class="pila" id="hs-filas"></div><div data-informe="Ciclo de la ley de Hess (5.7)" data-orden="7"><div class="hs-suma" id="hs-suma" aria-live="polite"></div><figure class="grafico" id="hs-graf" style="margin:12px 0 0"></figure></div><div class="explain" id="hs-msg" aria-live="polite"></div></div>
-      <p class="modelo"><b>Modelo.</b> Suma algebraica de ecuaciones. ∆<i>H</i><sub>3</sub> y ∆<i>H</i><sub>4</sub> son los del manual. ∆<i>H</i><sub>1</sub> y ∆<i>H</i><sub>2</sub> son los valores típicos de 5.7 (−52 y +15) o los de tu cuadro 5.1. Se supone que NH<sub>4</sub>Cl(aq) es el mismo en A<sub>1</sub> y en A<sub>2</sub>, aunque en la práctica quedan con distinta concentración.</p>`;
+      <p class="modelo"><b>Modelo.</b> Suma algebraica de ecuaciones. ∆<i>H</i><sub>3</sub> y ∆<i>H</i><sub>4</sub> son los de la sección 5.7. ∆<i>H</i><sub>1</sub> y ∆<i>H</i><sub>2</sub> son los valores típicos de 5.7 (−52 y +15) o los de tu cuadro 5.1. Se supone que NH<sub>4</sub>Cl(aq) es el mismo en A<sub>1</sub> y en A<sub>2</sub>, aunque en la práctica quedan con distinta concentración.</p>`;
     const H = i => i === 3 ? DH3 : i === 4 ? DH4 : S.v === 'mio' ? (RES[i === 1 ? 'nh3' : 'sal'] || { y: NaN }).y : i === 1 ? -52 : 15;
     function pintar() {
       marcar(raiz, '#hs-v', 'v', S.v);

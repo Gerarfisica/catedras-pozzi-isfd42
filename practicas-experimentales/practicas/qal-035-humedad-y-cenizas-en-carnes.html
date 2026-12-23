@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -553,7 +561,7 @@ table.reg.cuad{table-layout:fixed}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -586,7 +594,7 @@ table.reg.cuad{table-layout:fixed}
   <p class="lead">La carne magra contiene alrededor de un 70 % a 75 % de agua, un 19 % a 22 % de proteínas, una cantidad variable de grasa y cerca de un 1 % de minerales. En los productos cárnicos (embutidos, hamburguesas) la humedad y las cenizas dependen de la formulación, porque se les agregan agua, sal y otros ingredientes.</p>
   <figure>
     <div class="grafico" id="comp-graf"></div>
-    <figcaption><span class="tag">Complementario</span> Composición de las tres muestras conocidas del laboratorio virtual. La hamburguesa reúne los ejemplos del manual en los capítulos 64, 65 y 67. La humedad de la salchicha es la del ejemplo del capítulo 30. El resto es supuesto, con valores típicos.</figcaption>
+    <figcaption><span class="tag">Complementario</span> Composición de las tres muestras conocidas del laboratorio virtual. La hamburguesa reúne los ejemplos de la práctica en los capítulos 64, 65 y 67. La humedad de la salchicha es la del ejemplo del capítulo 30. El resto es supuesto, con valores típicos.</figcaption>
   </figure>
   <p><b>Humedad.</b> La desecación en estufa a 100 °C a 105 °C mide en realidad el <span class="term">residuo seco</span>: además de agua se pierden otros volátiles, y el agua fuertemente ligada a las proteínas cuesta eliminarla. Por eso en carnes se prefiere la destilación directa con un solvente inmiscible (método de Markusson, con trampa de Dean-Stark), cuyo fundamento se desarrolla en QAl-002. El aguado de la carne (agregado de agua o de salmuera en exceso) es un fraude frecuente que aumenta el peso del producto.</p>
   <p><b>Cenizas.</b> Son el residuo inorgánico que queda después de incinerar la muestra a 500 °C a 550 °C. Representan los minerales propios de la carne más los agregados (sobre todo el cloruro de sodio y las sales de curado). A temperaturas mayores se pierden cloruros por volatilización, por eso no se superan los 550 °C. Las cenizas se usan además para determinar los cloruros (QAl-036).</p>
@@ -604,18 +612,13 @@ table.reg.cuad{table-layout:fixed}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="64.3, 64.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 64</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Picadora o cuchillo y tabla, balanza analítica, papel impermeable (aluminio o papel manteca), equipo de Dean-Stark (balón de 250 mL, trampa graduada y refrigerante a reflujo), manta calefactora, crisol o cápsula de porcelana, baño María, mufla, desecador y pinzas largas.</p>
+  <p><b>Materiales.</b> Picadora o cuchillo y tabla, balanza analítica, papel impermeable (aluminio; si se usa papel manteca, hacer un ensayo en blanco con un trozo igual y restarlo), equipo de Dean-Stark (balón de 250 mL, trampa graduada de 10 mL, cada 0,1 mL, y refrigerante a reflujo), manta calefactora, crisol o cápsula de porcelana, baño María, mufla, desecador y pinzas largas, perlas de vidrio, alambre para desprender gotas, probeta, frasco con tapa, placa calefactora, guantes, guantes térmicos y campana.</p>
   <p><b>Reactivos.</b> Muestras de carne picada o de embutido (sin piel) y tolueno o xileno.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>La trampa tiene que ser de 10 mL.</b> La lista no dice la capacidad. Con 10 g de carne magra se juntan hasta 7,5 mL de agua. En una trampa de 5 mL el agua rebalsa por el brazo lateral y vuelve al balón.</p>
-    <p><b>También hacen falta</b> perlas de vidrio, una probeta para el solvente, un frasco con tapa, placa calefactora para carbonizar, guantes térmicos y campana. En QAl-002 figura además un alambre para desprender las gotas pegadas.</p>
-    <p><b>El papel manteca trae su propia agua.</b> Es celulosa y toma humedad del ambiente. Un trozo de 1 g con 7 % de humedad (estimación) aporta 0,07 mL, casi 0,8 puntos en una muestra de 9 g. El aluminio no tiene ese problema. Si se usa papel manteca, conviene secarlo antes o hacer un ensayo en blanco con un trozo igual.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 64.10</span></h3>
+    <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 64.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd>
@@ -642,41 +645,38 @@ table.reg.cuad{table-layout:fixed}
   </ol>
   <figure>
     <div class="fig641" id="fig641"></div>
-    <figcaption><b>Figura 64.1:</b> Humedad y cenizas en productos cárnicos.</figcaption>
+    <figcaption><b>Figura 64.1:</b> Humedad y cenizas en productos cárnicos. El panel de la estufa es una comparación: no forma parte de los pasos de esta práctica.</figcaption>
   </figure>
   <h3 class="parte"><span class="num">Parte 2</span>Humedad (Dean-Stark)</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pesar exactamente entre 8 g y 10 g de muestra sobre papel impermeable e introducirla en el balón.<br><a class="ir no-print" href="#sim-ds">Practicarlo en el equipo virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar 50 mL de tolueno o xileno y armar el equipo.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar 50 mL de tolueno o xileno y unas perlas de vidrio y armar el equipo. Llenar la trampa con solvente y abrir el agua del refrigerante.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Calentar con la manta hasta ebullición suave y luego mantener un reflujo regular.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Continuar hasta que no se vea enturbiamiento del solvente en el tubo colector ni caigan gotas de agua del refrigerante.</div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Dejar en reposo (idealmente 24 horas, o al menos hasta que las fases estén completamente separadas y a temperatura ambiente) y leer el volumen de agua.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Dejar en reposo (idealmente 24 horas, o al menos hasta que las fases estén completamente separadas y a temperatura ambiente), desprender con el alambre las gotas pegadas y leer el volumen de agua.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Tres detalles que están en QAl-002 y acá no.</b> Agregar perlas de vidrio en frío, llenar la trampa con solvente antes de calentar, y desprender con el alambre las gotas pegadas antes de leer. El refrigerante también tiene que estar con el agua circulando desde el principio (64.5).</p></div>
-  <h3 class="parte"><span class="num">Parte 3</span>Cenizas totales</h3>
+    <h3 class="parte"><span class="num">Parte 3</span>Cenizas totales</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Calcinar el crisol vacío, enfriarlo en desecador y pesarlo (<i>m</i><sub>0</sub>).<br><a class="ir no-print" href="#sim-cz">Practicarlo en la mufla virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Pesar en él entre 2 g y 5 g de muestra (<i>m</i><sub>1</sub>, crisol con muestra).</div></li>
     <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Secar a baño María y luego carbonizar con cuidado, bajo campana, hasta que no se desprendan humos.</div></li>
     <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Llevar a la mufla a 550 °C como máximo hasta obtener cenizas blancas o grisáceas (de 3 a 5 horas).</div></li>
-    <li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Enfriar en desecador y pesar (<i>m</i><sub>2</sub>). Reservar las cenizas para QAl-036.</div></li>
+    <li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Enfriar en desecador y pesar (<i>m</i><sub>2</sub>). Repetir 30 minutos de mufla, enfriar y pesar hasta que dos pesadas seguidas no difieran en más de 1 mg. Reservar las cenizas para QAl-036.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>El color no alcanza para saber si terminó.</b> El paso 10 se guía por el aspecto. Es más seguro calcinar otra media hora, enfriar y volver a pesar, hasta que la masa no cambie. La norma ISO 936 (edición de 1978) acepta una diferencia de hasta 1 mg entre pesadas.</p>
-    <p><b>La estufa con arena está solo en la figura.</b> El texto no la incluye entre los materiales ni en los pasos, y el cuadro 64.1 no tiene dónde anotarla. La arena separa los trozos y aumenta la superficie, así que el agua sale antes. Quien quiera hacer esa comparación encuentra una planilla para la estufa en QAl-002.</p>
+  <div class="nota extra">
+    <p><b>Para qué la arena.</b> Separa los trozos y aumenta la superficie, así que el agua sale antes. Quien quiera hacer la comparación con la estufa encuentra una planilla en QAl-002.</p>
   </div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="64.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 64</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p>El tolueno y el xileno son inflamables y nocivos: trabajar bajo campana, calentar solo con manta y verificar la circulación de agua del refrigerante. La carbonización produce humos irritantes: hacerla bajo campana. La mufla y los crisoles calientes producen quemaduras graves: usar pinzas largas y guantes térmicos. Manipular la carne cruda con guantes y lavarse las manos.</p>
-  <p><b>Residuos:</b> el solvente se recupera o se recoge como solvente no halogenado; los restos de carne se descartan como residuo orgánico (anexo A.3).</p>
+  <p><b>Residuos:</b> el solvente se recupera o se recoge como solvente no halogenado; los restos de carne sin usar se descartan como residuo orgánico (anexo A.3). La carne y el papel que salen del balón quedan con solvente: escurrirlos bajo campana y juntarlos en un recipiente cerrado, rotulado «sólido con solvente no halogenado», para el gestor.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>La carne que sale del balón no es un resto de comida.</b> Queda empapada en tolueno o xileno: desprende vapores inflamables y no puede ir a la basura común. Hay que escurrirla bajo campana, juntarla con su papel en un recipiente cerrado y rotulado “sólido con solvente no halogenado”, y entregarla a un gestor. El solvente, además, tiene disuelta la grasa de la muestra. La carne cruda que sobró sin usar sí es un residuo orgánico.</p></div>
-</section>
+  </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
@@ -716,13 +716,10 @@ table.reg.cuad{table-layout:fixed}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="64.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 64</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula ec"><span><span class="up">Humedad (%) =</span> <span class="frac"><span><i>V</i><sub>agua</sub></span><span><i>m</i><sub>muestra</sub></span></span> <span class="up">× 100</span></span><span><span class="up">Cenizas (%) =</span> <span class="frac"><span><i>m</i><sub>2</sub> − <i>m</i><sub>0</sub></span><span><i>m</i><sub>1</sub> − <i>m</i><sub>0</sub></span></span> <span class="up">× 100</span></span><span class="up eq-n">(64.1)</span></div>
+  <p>La primera vale con la densidad del agua igual a 1,00 g mL<sup>−1</sup>.</p>
   <p><b>Ejemplo.</b> Con 9,05 g de hamburguesa se recogen 5,85 mL de agua: humedad = 64,6 %. Con 3,120 g se obtienen 0,095 g de cenizas: cenizas = 3,0 %, en su mayor parte cloruro de sodio agregado (ver QAl-036).</p>
-  <p><b>Fuentes de error:</b> muestra no homogénea (la grasa y el magro se separan); agua retenida en el refrigerante; calcinación incompleta (cenizas negras, resultados altos); temperatura de mufla excesiva, que volatiliza cloruros (resultados bajos); y cenizas higroscópicas que ganan agua al pesarse.</p>
-  <div class="nota extra obs">
-    <p><b>Falta la densidad del agua.</b> Así escrita, la humedad queda en mL/g. Vale como porcentaje en masa porque 1 mL de agua pesa casi 1 g (<i>ρ</i> = 1,00 g mL<sup>−1</sup>, como en la ecuación 31.1).</p>
-    <p><b>El sentido de los otros errores.</b> El agua retenida en el refrigerante da humedad baja. Las cenizas que toman agua dan resultados altos. La falta de homogeneidad puede desviar para cualquier lado, y solo se nota con un duplicado.</p>
-  </div>
-  <div class="bloque-extra">
+  <p><b>Fuentes de error:</b> muestra no homogénea (la grasa y el magro se separan; el desvío puede ir en cualquier sentido); agua retenida en el refrigerante (resultados bajos); calcinación incompleta (cenizas negras, resultados altos); temperatura de mufla excesiva, que volatiliza cloruros (resultados bajos); y cenizas higroscópicas que ganan agua al pesarse (resultados altos).</p>
+    <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus resultados</h3>
     <div data-informe="Resultados (64.7)" data-orden="3">
@@ -743,10 +740,10 @@ table.reg.cuad{table-layout:fixed}
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="64.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 64</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
   <p>Comparar la humedad y las cenizas con los valores promedio de la carne fresca y con lo que establece el Código Alimentario Argentino (capítulo VI, Alimentos cárneos y afines) para el producto analizado. Indicar el artículo consultado.</p>
-  <div class="nota extra obs">
-    <p><b>Observación principal: la humedad medida no siempre se puede comparar directamente con el Código.</b> Para los chacinados frescos, el máximo de agua (75 %, art. 320) se calcula <b>sobre el producto desgrasado</b>. Hay que conocer la grasa, que recién se determina en QAl-038, y dividir: agua sobre producto desgrasado = humedad / (100 − grasa) × 100.</p>
+  <div class="nota extra">
+    <p><b>La humedad medida no siempre se puede comparar directamente con el Código.</b> Para los chacinados frescos, el máximo de agua (75 %, art. 320) se calcula <b>sobre el producto desgrasado</b>. Hay que conocer la grasa, que recién se determina en QAl-038, y dividir: agua sobre producto desgrasado = humedad / (100 − grasa) × 100.</p>
     <p>Con la hamburguesa del ejemplo, 64,6 % parece muy lejos de 75 %. Con el 12,4 % de grasa del ejemplo de 67.7, el valor que se compara es 64,6 / 87,6 × 100 = 73,7 %: cumple por poco.</p>
-    <p><b>Para las cenizas no encontramos un máximo</b> en el texto que consultamos. Lo que el Código limita es el sodio, y ahí las cenizas sirven de aviso.</p>
+    <p><b>Las cenizas no tienen un máximo.</b> Lo que el Código limita es el sodio, y ahí las cenizas sirven de aviso.</p>
   </div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
@@ -820,7 +817,7 @@ table.reg.cuad{table-layout:fixed}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 64, pp. 269–272, y anexos A.3 y A.5; ejemplos de los capítulos 30, 65 y 67. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -828,7 +825,7 @@ table.reg.cuad{table-layout:fixed}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -918,7 +915,7 @@ table.reg.cuad{table-layout:fixed}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1361,7 +1358,7 @@ table.reg.cuad{table-layout:fixed}
 /* =========================================================
    QAl-035 · Humedad y cenizas en carnes (Tomo IV, capítulo 64)
    Recursos propios. Todo lo que se arma aquí es material
-   complementario; el texto del manual está en index.html.
+   complementario; el texto de la práctica está en index.html.
    Dibujos y balances adaptados de QAl-002 (Dean-Stark) y QAl-014 (mufla).
    ========================================================= */
 (function () {
@@ -1580,7 +1577,8 @@ table.reg.cuad{table-layout:fixed}
     ['Balanza analítica', mini(`<g transform="translate(0 6)">${analitica(50, 124, 84, '0,0000')}</g>`)], ['Papel impermeable', mini(paquete(50, 96, 84, '#D3DADD'))], ['Balón de 250 mL', LD.svg.pieza('balon')],
     ['Trampa graduada', mini(`<path class="vid" d="M20 132 V34 H54 V8 H74 V116 Q64 130 54 116 V50 H36 V132"/><path d="M54 84 H74 V116 Q64 130 54 116 Z" fill="${AGUA}"/>${[60, 70, 80, 90, 100, 110].map(v => `<path class="marca" d="M74 ${v} h-8"/>`).join('')}`)], ['Refrigerante a reflujo', mini(`<g transform="translate(14 0) scale(.85)">${refrigerante(34, 6, 158, false)}</g>`)], ['Manta calefactora', LD.svg.pieza('mantaCalefactora')],
     ['Crisol o cápsula', LD.svg.pieza('crisol')], ['Baño María', mini(bano(50, 128, 88, '', 0))], ['Mufla', mini(`<g transform="translate(0 18)">${mufla(20, 10, 74, 96, 550, crisol(57, 70, 26, {}))}</g>`)], ['Desecador', LD.svg.pieza('desecador')], ['Pinzas largas', mini(pinzaLarga(50, 72, 1.15))],
-    ['Carne picada', mini(capsula(50, 90, .9, carne(0, 6, 82, 'mag', 3)))], ['Embutido (sin piel)', mini('<rect x="14" y="66" width="72" height="26" rx="13" fill="#DB8F78" stroke="#8A4A38" stroke-width="2"/><path d="M58 66 V92" stroke="#8A4A38"/><path d="M60 64 q18 -10 30 2" fill="none" stroke="#C9A58F" stroke-width="3"/>')], ['Tolueno', botella('Tolueno', '#C2452D')], ['Xileno', botella('Xileno', '#C2452D')]
+    ['Carne picada', mini(capsula(50, 90, .9, carne(0, 6, 82, 'mag', 3)))], ['Embutido (sin piel)', mini('<rect x="14" y="66" width="72" height="26" rx="13" fill="#DB8F78" stroke="#8A4A38" stroke-width="2"/><path d="M58 66 V92" stroke="#8A4A38"/><path d="M60 64 q18 -10 30 2" fill="none" stroke="#C9A58F" stroke-width="3"/>')], ['Tolueno', botella('Tolueno', '#C2452D')], ['Xileno', botella('Xileno', '#C2452D')],
+    ['Frasco con tapa', mini(`<path class="vid" d="M24 40 H76 V118 Q76 128 66 128 H34 Q24 128 24 118 Z"/><rect x="20" y="24" width="60" height="16" rx="4" fill="#1E6B57"/>`)], ['Probeta', LD.svg.pieza('probeta')], ['Placa calefactora', LD.svg.pieza('placaCalefactora')], ['Perlas de vidrio', mini([[30,110],[48,114],[66,109],[39,96],[57,97],[48,82]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#EAF4F8" stroke="#7D929C" stroke-width="2"/>`).join(''))]
   ].map(([n, s]) => `<div>${s}${n}</div>`).join('');
   const campana = c => `<path d="M14 6 H106 V84 H14 Z" fill="#E4F2F9" stroke="#4A5A63" stroke-width="3"/><path d="M14 6 H106 V18 H14 Z" class="met"/>${c}`;
   $('#seg-cards').innerHTML = [
@@ -1631,7 +1629,7 @@ table.reg.cuad{table-layout:fixed}
 
   (function equipoVirtual() {
     const raiz = $('#sim-ds'), EST = ['Pesar', 'Armar', 'Destilar', 'Reposar y leer', 'Resultado'];
-    raiz.innerHTML = `<h3>1 · Humedad por Dean-Stark <span class="ref manual">Pasos 2 a 6</span></h3>
+    raiz.innerHTML = `<h3>1 · Humedad por Dean-Stark <span class="ref sec">Pasos 2 a 6</span></h3>
       <div class="ms-est" id="ds-est" role="group" aria-label="Etapas"></div>
       <div class="sim-grid ms-grid"><div class="escena ds-esc" id="ds-esc"></div><div class="pila ms-ctl" id="ds-ctl"></div></div>
       <div class="explain" id="ds-msg" aria-live="polite" style="margin-top:14px"></div>
@@ -1675,7 +1673,7 @@ table.reg.cuad{table-layout:fixed}
         return cab + `<details class="abre"><summary>De dónde salió ese volumen</summary><table class="ms-des">${f('Agua de la muestra', s.W0m)}${f('Agua del papel', PAP[s.pap][2], '+')}${f('Agua que trajo el solvente', s.W0s, '+')}${f('Quedó en el balón', s.W, '−')}${f('Quedó pegada a las paredes', s.sw, '−')}${f('Quedó en el solvente de la trampa', s.em + s.dis - s.dis0, s.em + s.dis - s.dis0 < 0 ? '+' : '−')}${f('Se perdió como vapor', s.perd, '−')}${f('Agua en la trampa (mL)', s.V)}</table><p class="note">Lo sabe el modelo. 1 g de agua es 1 mL.</p></details>`;
       }
     ];
-    const listo = s => s.masa === null ? 'Falta pesar la muestra (etapa 1).' : !s.cargado ? 'Falta agregar el solvente (etapa 2).' : !s.perlas ? 'Faltan las perlas de vidrio. Sin ellas la ebullición es a saltos. El capítulo 64 no las nombra; QAl-002 sí.' : !s.llena ? 'Falta llenar la trampa con solvente, como en QAl-002: vacía, no devuelve solvente al balón.' : !s.agua ? '<b>El agua del refrigerante no circula.</b> El vapor de solvente saldría al ambiente: es inflamable y nocivo. Abrila antes de calentar.' : '';
+    const listo = s => s.masa === null ? 'Falta pesar la muestra (etapa 1).' : !s.cargado ? 'Falta agregar el solvente (etapa 2).' : !s.perlas ? 'Faltan las perlas de vidrio. Sin ellas la ebullición es a saltos.' : !s.llena ? 'Falta llenar la trampa con solvente, como en QAl-002: vacía, no devuelve solvente al balón.' : !s.agua ? '<b>El agua del refrigerante no circula.</b> El vapor de solvente saldría al ambiente: es inflamable y nocivo. Abrila antes de calentar.' : '';
     function pintar() {
       const s = S();
       $('#ds-est').innerHTML = EST.map((n, i) => `<button type="button" data-e="${i}"${i === s.et ? ' aria-current="step"' : ''} class="${(i === 0 && s.masa !== null) || (i === 1 && listo(s) === '') || (i === 3 && s.fin) ? 'ok' : ''}"${ocupado ? ' disabled' : ''}>${i + 1}. ${n}</button>`).join('');
@@ -1730,7 +1728,7 @@ table.reg.cuad{table-layout:fixed}
   const CZ = LD.obtener('cz', { reg: [] });
   (function cenizas() {
     const raiz = $('#sim-cz');
-    raiz.innerHTML = `<h3>2 · Cenizas totales <span class="ref manual">Pasos 7 a 11</span></h3>
+    raiz.innerHTML = `<h3>2 · Cenizas totales <span class="ref sec">Pasos 7 a 11</span></h3>
       <div class="sim-grid"><div class="pila fija"><div class="escena" id="z-esc"></div><p class="explain" id="z-msg" aria-live="polite"></p></div>
       <div class="pila">
         <div class="grupo" id="z-g1"><p>1 · Crisol y muestra</p><label class="campo">Masa de muestra<select id="z-m"><option value="3" selected>unos 3 g</option><option value="5">unos 5 g</option></select></label><div class="botones" style="margin-top:8px"><button class="btn sm" type="button" id="z-pesar">Pesar la muestra elegida arriba</button><button class="btn ghost sm" type="button" id="z-otra">Empezar otra</button></div></div>
@@ -1799,7 +1797,7 @@ table.reg.cuad{table-layout:fixed}
         <label class="campo"><span>Tejido graso agregado: <b id="g-f-v"></b></span><input type="range" id="g-f" min="0" max="40" step="1" value="0"></label>
         <div class="readouts" id="g-ro"></div></div></div>
       <div class="explain" id="g-msg" aria-live="polite" style="margin-top:12px"></div>
-      <div class="modelo"><p><b>Modelo.</b> Balance de masa, sin pérdidas. La carne es la «carne picada magra» de este laboratorio. <b>No es del manual:</b> la composición del tejido graso (12 % de agua, 2 % de proteína, 86 % de grasa), que es un valor típico supuesto. La relación agua/proteína varía de una carne a otra, así que orienta pero no prueba.</p></div>`;
+      <div class="modelo"><p><b>Modelo.</b> Balance de masa, sin pérdidas. La carne es la «carne picada magra» de este laboratorio. <b>Valor del modelo:</b> la composición del tejido graso (12 % de agua, 2 % de proteína, 86 % de grasa), que es un valor típico supuesto. La relación agua/proteína varía de una carne a otra, así que orienta pero no prueba.</p></div>`;
     function pintar() {
       const w = +$('#g-w').value, s = +$('#g-s').value, f = +$('#g-f').value, T = 100 + w + s + f, o = {}; ['W', 'P', 'F', 'A', 'H'].forEach(k => { o[k] = (B[k] + f * G[k] / 100 + (k === 'W' ? w : 0) + (k === 'A' ? s : 0)) / T * 100; });
       $('#g-w-v').textContent = w + ' g'; $('#g-s-v').textContent = num(s, 1) + ' g'; $('#g-f-v').textContent = f + ' g';

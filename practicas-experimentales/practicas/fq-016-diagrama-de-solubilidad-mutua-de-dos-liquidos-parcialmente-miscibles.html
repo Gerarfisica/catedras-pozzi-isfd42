@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -474,7 +482,7 @@ table.reg td.calc{text-align:right;font-weight:600}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -513,8 +521,8 @@ table.reg td.calc{text-align:right;font-weight:600}
     <span class="frac"><span><i>m</i><sub class="up">fase rica en agua</sub></span><span><i>m</i><sub class="up">fase rica en butanol</sub></span></span><span class="up">=</span><span class="frac"><span><i>w</i><sub class="up">B</sub> <span class="up">−</span> <i>w</i><sub class="up">global</sub></span><span><i>w</i><sub class="up">global</sub> <span class="up">−</span> <i>w</i><sub class="up">A</sub></span></span><span class="up eq-n">(16.1)</span>
   </div>
   <p>donde <i>w</i><sub>A</sub> y <i>w</i><sub>B</sub> son los porcentajes de butanol en cada fase.</p>
-  <p>Representando las composiciones límite en función de la temperatura se obtiene el <span class="term">diagrama de solubilidad mutua</span>. En muchos sistemas la zona de dos fases se estrecha al calentar y desaparece en una <span class="term">temperatura crítica de solución</span>.</p>
-  <div class="nota extra obs"><p><b>Entre 25 °C y 50 °C, el lado del agua no se estrecha (observación principal).</b> La frase final vale para el sistema completo, pero en agua–butanol la solubilidad del butanol en agua <i>baja</i> al calentar desde 0 °C, pasa por un mínimo cerca de 50 °C y recién después sube. La evaluación de la <a href="https://iupac.github.io/SolubilityDataSeries/volumes/SDS-15.pdf" target="_blank" rel="noopener">IUPAC, <i>Solubility Data Series</i>, vol. 15</a> da 10,4 % a 0 °C; 7,4 % a 25 °C; 6,4 % a 50 °C y 9,1 % a 100 °C. Del lado del butanol sí se estrecha: el límite va de 79,7 % a 77,6 % de butanol entre 25 °C y 50 °C.</p><p>Consecuencia para la parte 3: a 50 °C la mezcla de agua con butanol se enturbia <i>antes</i>, no después. Quien obtenga ese resultado no se equivocó.</p></div>
+  <p>Representando las composiciones límite en función de la temperatura se obtiene el <span class="term">diagrama de solubilidad mutua</span>. En muchos sistemas la zona de dos fases se estrecha al calentar y desaparece en una <span class="term">temperatura crítica de solución</span>. En agua–butanol esto se cumple del lado del butanol. Del lado del agua, la solubilidad del butanol primero baja (7,4 % a 25 °C y 6,4 % a 50 °C) y recién después sube.</p>
+  <div class="nota extra"><p><b>Qué esperar en la parte 3.</b> A 50 °C la mezcla de agua con butanol se enturbia <i>antes</i> que a 25 °C. Quien obtenga ese resultado no se equivocó. Del lado del butanol la zona sí se estrecha: el límite va de 79,7 % a 77,6 % de butanol entre 25 °C y 50 °C (<a target="_blank" rel="noopener" href="https://iupac.github.io/SolubilityDataSeries/volumes/SDS-15.pdf">IUPAC, <i>Solubility Data Series</i>, vol. 15</a>).</p></div>
   <div class="nota extra"><p><b>Prácticas relacionadas.</b> La curva de solubilidad de un sólido se construye en QGI-008 y la separación de dos líquidos inmiscibles con ampolla de decantación está en QGI-005.</p></div>
 </section>
 
@@ -532,50 +540,50 @@ table.reg td.calc{text-align:right;font-weight:600}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="16.3, 16.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 16</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Erlenmeyers de 50 mL con tapón, dos buretas de 25 mL (una con agua y otra con butanol), balanza, termómetro, baño de agua a unos 50 °C y probeta graduada de 25 mL con tapa.</p>
+  <p><b>Materiales.</b> Erlenmeyers de 50 mL con tapón, dos buretas de 25 mL (una con agua y otra con butanol), balanza (0,01 g), termómetro, baño de agua a unos 50 °C, probeta graduada de 25 mL con tapa, soporte con pinza, cartulina negra, papel absorbente, pipeta de 5 mL con propipeta, guantes y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> 1-Butanol y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Lo que falta precisar en la lista.</b> (1) La apreciación de la balanza: en la parte 1 se agregan unos 0,8 g de butanol, así que hace falta 0,01 g; con una de 0,1 g el resultado tiene más de un 10 % de incertidumbre. (2) Un fondo oscuro (cartulina negra), que 16.7 recomienda para ver la turbidez. (3) Soporte con pinza para las buretas y papel absorbente para secar los erlenmeyers que salen del baño.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 16.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 16.10</span></h3>
   <div class="fds-grid">
-    <article class="fds"><h4>1-Propanol y 1-butanol (C<sub>3</sub>H<sub>7</sub>OH, C<sub>4</sub>H<sub>9</sub>OH)</h4><dl>
+    <article class="fds"><h4>1-Butanol (C<sub>4</sub>H<sub>9</sub>OH)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS05 GHS07"></span>GHS02 (llama), GHS05 (corrosivo), GHS07 (exclamación)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H225 (propanol) o H226 (butanol), H318, H336; H302, H315, H335 (butanol) (preliminar)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H226, H302, H315, H318, H335, H336 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna</dd>
       <dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra"><p><b>Qué dicen esos códigos.</b> H225: líquido y vapores muy inflamables. H226: líquidos y vapores inflamables. H302: nocivo en caso de ingestión. H315: provoca irritación cutánea. H318: provoca lesiones oculares graves. H335: puede irritar las vías respiratorias. H336: puede provocar somnolencia o vértigo.</p><p>El 1-propanol no se usa en esta práctica: la ficha es compartida con otra. Los seis códigos y los tres pictogramas del butanol coinciden con los del catálogo de <a href="https://www.sigmaaldrich.com/US/en/product/sial/281549" target="_blank" rel="noopener">Sigma-Aldrich</a> (consultado en diciembre de 2026).</p></div>
+  <div class="nota extra"><p><b>Qué dicen esos códigos.</b> H226: líquidos y vapores inflamables. H302: nocivo en caso de ingestión. H315: provoca irritación cutánea. H318: provoca lesiones oculares graves. H335: puede irritar las vías respiratorias. H336: puede provocar somnolencia o vértigo.</p><p>Los seis códigos y los tres pictogramas del butanol coinciden con los del catálogo de <a href="https://www.sigmaaldrich.com/US/en/product/sial/281549" target="_blank" rel="noopener">Sigma-Aldrich</a> (consultado en diciembre de 2026).</p></div>
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="16.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 16</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure id="figura-16-1"><div class="fig161" id="fig161"></div><figcaption><b>Figura 16.1:</b> Diagrama de solubilidad mutua de agua y butanol.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El diagrama de la figura es orientativo.</b> Está redibujado con los valores del original, que no coinciden con los del texto ni con los de bibliografía:</p><p>(1) El punto “Fase acuosa” está cerca de 7 %, como dice 16.1, pero la curva pasa por unos 2,5 % a esa temperatura: el punto queda dentro de la zona de dos fases y no sobre el límite. (2) La rama izquierda llega casi a 0 % a 0 °C; el valor evaluado es 10,4 %. (3) La rama derecha pasa por unos 76,5 % a 25 °C y 71 % a 50 °C; el ejemplo de 16.7 usa 79,5 % a 25 °C y la bibliografía da 77,6 % a 50 °C. (4) En el original, el eje vertical tiene una división de más entre 0 y 10 °C; acá se dibujó uniforme.</p><p>La temperatura crítica (≈ 125 °C) sí coincide. Para comparar tus puntos usá la curva de <a href="#mi-diagrama">tu diagrama</a>, no la de esta figura.</p></div>
+  <figure id="figura-16-1"><div class="fig161" id="fig161"></div><figcaption><b>Figura 16.1:</b> Diagrama de solubilidad mutua de agua y butanol. La curva sigue los datos de la IUPAC y los valores de 16.7.</figcaption></figure>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span>Butanol en agua</h3>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar un erlenmeyer tapado, agregar unos 10 g de agua y pesar.</div></li><li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar butanol desde la bureta de a 0,1 mL, tapando y agitando después de cada agregado, hasta la primera turbidez persistente. Pesar.<br><a class="ir no-print" href="#sim-turbidez">Ensayarlo en el laboratorio virtual →</a></div></li></ol>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar un erlenmeyer tapado, agregar unos 10 g de agua y pesar.</div></li><li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar butanol desde la bureta de a 0,1 mL (por gotas cerca del final, a partir de unos 0,8 mL), tapando y agitando después de cada agregado, hasta la primera turbidez que siga después de agitar 1 minuto. Pesar.<br><a class="ir no-print" href="#sim-turbidez">Ensayarlo en el laboratorio virtual →</a></div></li></ol>
   <h3 class="parte"><span class="num">Parte 2</span>Agua en butanol</h3>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>En otro erlenmeyer tarado, colocar unos 5 g de butanol y pesar.</div></li><li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Agregar agua desde la bureta de a 0,1 mL, agitando, hasta la primera turbidez persistente. Pesar.</div></li></ol>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>En otro erlenmeyer tarado, colocar unos 5 g de butanol y pesar.</div></li><li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Agregar agua desde la bureta de a 0,1 mL (por gotas cerca del final, a partir de 1,0 mL), agitando, hasta la primera turbidez que siga después de agitar 1 minuto. Pesar.</div></li></ol>
   <h3 class="parte"><span class="num">Parte 3</span>A otra temperatura</h3>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir las partes 1 y 2 con los erlenmeyers sumergidos en el baño a unos 50 °C, tapados y agitando dentro del baño.</div></li></ol>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir las partes 1 y 2 con los erlenmeyers sumergidos en el baño a unos 50 °C, tapados y agitando dentro del baño. Juzgar la turbidez ahí mismo. Después secar bien cada erlenmeyer, dejarlo enfriar tapado y pesar. Si al enfriarse la mezcla se aclara, no agregar más.</div></li></ol>
   <h3 class="parte"><span class="num">Parte 4</span>Regla de la palanca</h3>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>En la probeta, mezclar 10 g de agua y 5 g de butanol, agitar, dejar separar las fases y medir el volumen de cada una.<br><a class="ir no-print" href="#sim-probeta">Ensayarlo en el laboratorio virtual →</a></div></li></ol>
-  <div class="nota extra obs"><p><b>Los agregados de 0,1 mL son gruesos para lo que se quiere ver.</b> Con 10 g de agua, el final llega a los 10 agregados y cada uno mueve la composición 0,7 puntos. Entre 25 °C y 50 °C el límite cambia solo 1,0 punto, así que la diferencia casi se pierde en un agregado. Conviene ir de a 0,1 mL hasta cerca del final y seguir por gotas, o partir de 20 g de agua. La <a href="#resolucion">calculadora de 16.7</a> muestra los números.</p></div>
-  <div class="nota extra obs"><p><b>Qué es “persistente”.</b> Al caer, el butanol enturbia siempre, aunque todavía falte para el límite, y cerca del final tarda más en disolverse. El texto no fija un tiempo; un criterio posible es agitar 1 minuto y aceptar el punto final si la turbidez sigue. Hay que usar el mismo criterio en los cuatro ensayos.</p></div>
-  <div class="nota extra obs"><p><b>Pesar los erlenmeyers de la parte 3.</b> El erlenmeyer sale mojado del baño y 0,3 g de agua por fuera son casi la mitad del butanol agregado: hay que secarlo bien. La lectura de turbidez se hace dentro del baño; después puede enfriarse tapado antes de pesar, porque la masa no cambia. Al enfriarse, la mezcla de la parte 1 puede volverse transparente: a 25 °C el agua disuelve más butanol que a 50 °C. No hay que agregar más.</p></div>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>En la probeta, mezclar 10 g de agua y 5 g de butanol, agitar, dejar separar las fases y medir el volumen de cada una. Para conocer su densidad, tomar 5,00 mL de cada fase con pipeta y propipeta, y pesarlos.<br><a class="ir no-print" href="#sim-probeta">Ensayarlo en el laboratorio virtual →</a></div></li></ol>
+  <div class="nota extra"><p><b>Por qué terminar por gotas.</b> Con 10 g de agua, el final llega a los 10 agregados y cada uno mueve la composición 0,7 puntos. Entre 25 °C y 50 °C el límite cambia solo 1,0 punto, así que la diferencia casi se pierde en un agregado. También ayuda partir de 20 g de agua. La <a href="#resolucion">calculadora de 16.7</a> muestra los números.</p></div>
+  
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="16.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 16</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El 1-butanol es inflamable, irritante y provoca lesiones oculares graves; su olor es intenso.</p>
-  <p>Trabajar con buena ventilación, sin llamas, con guantes y anteojos de seguridad. Calentar solo en baño de agua. Residuos: las mezclas se recogen como solvente no halogenado; la fase acuosa contiene butanol disuelto y no se descarta por la pileta.</p>
+  <p>Trabajar con buena ventilación, sin llamas, con guantes y anteojos de seguridad. Calentar solo en baño de agua. A 50 °C los vapores del butanol pueden encenderse con una chispa (punto de inflamación, 35 °C): calentar el agua aparte y retirarla de la placa antes de sumergir los erlenmeyers. Aflojar el tapón un instante al entibiarse, sin apuntar a la cara. Residuos: las mezclas se recogen como solvente no halogenado; la fase acuosa contiene butanol disuelto y no se descarta por la pileta.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de los párrafos anteriores.</figcaption></figure>
-  <div class="nota extra obs"><p><b>A 50 °C el butanol está por encima de su punto de inflamación</b> (35 °C, copa cerrada, según Sigma-Aldrich): sus vapores pueden encenderse con una chispa. Conviene calentar el agua del baño aparte y retirarla de la placa antes de sumergir los erlenmeyers. Además, un erlenmeyer tapado que se calienta junta presión: aflojar el tapón un instante al entibiarse, fuera de la dirección de la cara.</p></div>
+  
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
@@ -614,7 +622,7 @@ table.reg td.calc{text-align:right;font-weight:600}
     </div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn ghost sm" type="button" id="p4-traer">Traer lo medido en el laboratorio virtual</button></div>
   </div>
-  <div class="nota extra obs"><p><b>El cuadro 16.1 no tiene lugar para la parte 4 ni para las temperaturas.</b> Hacen falta las dos: la temperatura real del baño para ubicar los puntos, y los volúmenes para la pregunta 4. Se agregaron arriba.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="3"><label for="obs-practica">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Criterio de turbidez usado, temperatura al final de cada ensayo, qué pasó al enfriar…"></textarea></div>
 </section>
 
@@ -641,14 +649,14 @@ table.reg td.calc{text-align:right;font-weight:600}
   <div class="bloque-extra" id="palanca">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">De volúmenes a masas: la parte 4 frente a la regla de la palanca</h3>
-    <p class="note">Usa el registro de la parte 4. Los porcentajes límite salen de tu cuadro 16.1 a temperatura ambiente; si falta alguno, se usan los del ejemplo del manual.</p>
+    <p class="note">Usa el registro de la parte 4. Los porcentajes límite salen de tu cuadro 16.1 a temperatura ambiente; si falta alguno, se usan los del ejemplo de la práctica.</p>
     <div class="calc-z">
       <label class="campo">Densidad de la fase acuosa (g/mL)<input id="pl-da" inputmode="decimal" value="0,98" data-guardar></label>
       <label class="campo">Densidad de la fase rica en butanol (g/mL)<input id="pl-db" inputmode="decimal" value="0,84" data-guardar></label>
     </div>
     <div data-informe="Parte 4 comparada con la regla de la palanca" data-orden="5"><div class="tabla-wrap" style="margin-top:12px"><table class="reg" id="pl-tabla" style="min-width:520px"><thead><tr><th>Fase</th><th>Volumen (mL)</th><th>Masa medida (g)</th><th>Masa por palanca (g)</th><th>Diferencia</th></tr></thead><tbody></tbody></table></div><p class="explain" id="pl-lect"></p></div>
   </div>
-  <div class="nota extra obs"><p><b>Faltan las densidades de las fases.</b> El paso 6 mide volúmenes y la pregunta 4 compara masas, pero el capítulo no da con qué pasar de unos a otras. Los valores que aparecen arriba (0,98 y 0,84 g/mL) son una estimación con volúmenes aditivos a 25 °C. Es mejor medirlas: tomar 5,00 mL de cada capa con pipeta y pesarlos.</p></div>
+  <div class="nota extra"><p><b>Densidades de las fases.</b> Los valores que aparecen arriba (0,98 y 0,84 g/mL) son una estimación con volúmenes aditivos a 25 °C. Si las mediste en el paso 6, escribí tus valores.</p></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (16.7)" data-orden="6"><label for="disc-errores">¿Qué fuente de error pudo afectar más tus resultados? ¿Hacia dónde corre los puntos?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea>
     <details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-turbidez">simulador</a> podés cometer cada error a propósito: mirar sobre fondo claro, agitar poco, dejar destapado o pesar mojado.</p></details></div>
 </section>
@@ -667,7 +675,7 @@ table.reg td.calc{text-align:right;font-weight:600}
       <p class="explain" id="md-lect"></p>
     </div>
     <p class="note">La curva aproximada es un trazo guía: pasa por tus puntos y cierra en el punto crítico de bibliografía (125 °C; 32,5 % de butanol), que no se mide en esta práctica. Con cuatro puntos no se puede saber la forma de la parte superior.</p>
-    <details class="oculto"><summary>Ver los datos de bibliografía usados</summary><div class="tabla-wrap"><table class="reg" id="bib-tabla" style="min-width:560px"></table></div><p class="note">Fuente: <a href="https://iupac.github.io/SolubilityDataSeries/volumes/SDS-15.pdf" target="_blank" rel="noopener">IUPAC, <i>Solubility Data Series</i>, vol. 15</a> (evaluación crítica del sistema 1-butanol + agua). La lectura de la columna del butanol se cotejó a 15, 25, 40 y 93 °C con mediciones posteriores. La excepción es el 79,5 % a 25 °C, que es el del ejemplo del manual; la fuente da 79,7 %. Para que la curva no tenga un quiebre ahí, el dibujo la suaviza entre 10 °C y 40 °C.</p></details>
+    <details class="oculto"><summary>Ver los datos de bibliografía usados</summary><div class="tabla-wrap"><table class="reg" id="bib-tabla" style="min-width:560px"></table></div><p class="note">Fuente: <a href="https://iupac.github.io/SolubilityDataSeries/volumes/SDS-15.pdf" target="_blank" rel="noopener">IUPAC, <i>Solubility Data Series</i>, vol. 15</a> (evaluación crítica del sistema 1-butanol + agua). La lectura de la columna del butanol se cotejó a 15, 25, 40 y 93 °C con mediciones posteriores. La excepción es el 79,5 % a 25 °C, que es el del ejemplo de la práctica; la fuente da 79,7 %. Para que la curva no tenga un quiebre ahí, el dibujo la suaviza entre 10 °C y 40 °C.</p></details>
   </div>
 </section>
 
@@ -681,7 +689,7 @@ table.reg td.calc{text-align:right;font-weight:600}
   <li class="pregunta"><label for="q4">Comparar las masas de las fases obtenidas en la parte 4 con las calculadas con la regla de la palanca.</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>La <a href="#palanca">tabla de 16.7</a> hace la conversión de volumen a masa. ¿Cuánto cambia la masa si la interfase se lee 0,5 mL más arriba?</p></details></li>
   <li class="pregunta"><label for="q5">¿Qué es la temperatura crítica de solución? ¿Cómo se determinaría experimentalmente?</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-diagrama">explorador</a>, subí la temperatura con distintas composiciones y anotá a cuál desaparece la segunda fase. ¿Dónde está el máximo?</p></details></li>
   </ol>
-  <div class="nota extra obs"><p><b>Sobre la pregunta 5.</b> En este sistema la temperatura crítica (≈ 125 °C) está por encima del punto de ebullición de la mezcla, unos 93 °C a 1 atm. Solo se alcanza en un tubo cerrado y a presión, así que no es un ensayo para el aula: conviene responderla como diseño, o pensarla con un sistema de temperatura crítica más baja.</p></div>
+  <div class="nota extra"><p><b>Sobre la pregunta 5.</b> En este sistema la temperatura crítica (≈ 125 °C) está por encima del punto de ebullición de la mezcla, unos 93 °C a 1 atm. Solo se alcanza en un tubo cerrado y a presión, así que no es un ensayo para el aula: conviene responderla como diseño, o pensarla con un sistema de temperatura crítica más baja.</p></div>
 </section>
 
 <!-- ============ 12 · INFORME ============ -->
@@ -696,7 +704,7 @@ table.reg td.calc{text-align:right;font-weight:600}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II (Fisicoquímica), capítulo 16, pp. 63–66. Gerardo Adrián Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -704,7 +712,7 @@ table.reg td.calc{text-align:right;font-weight:600}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -794,7 +802,7 @@ table.reg td.calc{text-align:right;font-weight:600}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1366,8 +1374,8 @@ table.reg td.calc{text-align:right;font-weight:600}
 /* =========================================================
    FQ-016 · Diagrama de solubilidad mutua de dos líquidos parcialmente
    miscibles (Tomo II, capítulo 16) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1389,7 +1397,7 @@ table.reg td.calc{text-align:right;font-weight:600}
      Datos y modelo del equilibrio
      ======================================================= */
   /* Butanol (% m/m) en cada fase. IUPAC, Solubility Data Series, vol. 15.
-     A 25 °C se usan los valores del ejemplo del manual (7,4 y 79,5; IUPAC: 7,4 y 79,7). */
+     A 25 °C se usan los valores del ejemplo de la práctica (7,4 y 79,5; IUPAC: 7,4 y 79,7). */
   const FA = [[0, 10.4], [10, 8.9], [20, 7.8], [25, 7.4], [30, 7.1], [40, 6.6], [50, 6.4], [60, 6.5], [70, 6.7], [80, 7.0], [90, 7.7], [100, 9.1], [105, 10.0], [110, 11.1], [115, 13.0]];
   const FB = [[0, 80.8], [10, 80.4], [20, 80.1], [25, 79.5], [30, 79.4], [40, 78.6], [50, 77.6], [60, 76.3], [70, 74.8], [80, 72.5], [90, 69.7], [100, 66.2], [105, 63.9], [110, 61.4], [115, 57.5], [120, 52.6]];
   const TC = 125.15, WC = 32.5;                              // punto crítico (IUPAC, vol. 15)
@@ -1410,7 +1418,7 @@ table.reg td.calc{text-align:right;font-weight:600}
     const f = interp(P), [Tu, wu] = P[P.length - 1];
     return T => T >= TC ? WC : T <= Tu ? f(Math.max(0, T)) : WC + (wu - WC) * Math.cbrt((TC - T) / (TC - Tu));
   }
-  /* 20 y 30 °C no se usan al interpolar: con el 79,5 del manual a 25 °C (IUPAC: 79,7) la curva tendría un quiebre
+  /* 20 y 30 °C no se usan al interpolar: con el 79,5 de la práctica a 25 °C (IUPAC: 79,7) la curva tendría un quiebre
      que está dentro de la incertidumbre de los datos (±0,1 a ±0,3). */
   const wA = rama(FA), wB = rama(FB.filter(p => p[0] !== 20 && p[0] !== 30));
   const dosFases = (w, T) => T < TC && w > wA(T) && w < wB(T);
@@ -1504,7 +1512,7 @@ table.reg td.calc{text-align:right;font-weight:600}
     probT: `<path class="liq" d="M39 84 H61 V125 H39 Z"/><path d="M39 60 H61 V84 H39 Z" fill="${BUT}" opacity=".85"/><path class="vid" d="M34 14 L38 18 V125 H62 V18 L66 14"/><path class="vid" d="M24 125 H76 L78 132 H22 Z"/><path class="marca" d="M38 30h9M38 42h9M38 54h9M38 66h9M38 78h9M38 90h9M38 102h9M38 114h9"/><path d="M36 4 H64 L60 24 H40 Z" fill="#D4553E" stroke="#8E2F1C" stroke-width="1.6"/>`
   };
   const pieza = (k, t) => PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${esc(t)}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t });
-  $('#galeria-materiales').innerHTML = [['erlT', 'Erlenmeyer de 50 mL con tapón'], ['bureta', 'Bureta de 25 mL (dos)'], ['balanzaDigital', 'Balanza'], ['termo', 'Termómetro'], ['bano', 'Baño de agua a unos 50 °C'], ['probT', 'Probeta de 25 mL con tapa']].map(([k, t]) => `<div>${pieza(k, t)}${esc(t)}</div>`).join('');
+  $('#galeria-materiales').innerHTML = [['erlT', 'Erlenmeyer de 50 mL con tapón'], ['bureta', 'Bureta de 25 mL (dos)'], ['balanzaDigital', 'Balanza'], ['termo', 'Termómetro'], ['bano', 'Baño de agua a unos 50 °C'], ['probT', 'Probeta de 25 mL con tapa'], ['pipetaAforada', 'Pipeta de 5 mL'], ['soporte', 'Soporte']].map(([k, t]) => `<div>${pieza(k, t)}${esc(t)}</div>`).join('');
 
   /* ---------- Pictogramas ---------- */
   (function () {
@@ -1523,33 +1531,32 @@ table.reg td.calc{text-align:right;font-weight:600}
   $('#seg-cards').innerHTML = [
     ['Sin llamas', 'El butanol es inflamable.', LLAMA_NO], ['Buena ventilación', 'Su olor es intenso.', VENTANA],
     ['Guantes y anteojos', 'Provoca lesiones oculares graves.', '<path d="M16 30 H94 V38 Q92 56 74 56 Q60 56 58 42 H52 Q50 56 36 56 Q18 56 16 38 Z" fill="#DDEFF8" stroke="#4A5A63" stroke-width="2.6"/>'],
-    ['Calentar solo en baño', 'Nunca directamente.', `<g transform="translate(14 -2) scale(.55)">${bano(75, 142, 130, 92)}${termo(120, 34, 118, 50)}</g>`],
+    ['Calentar solo en baño', 'Con el agua calentada aparte, lejos de la placa.', `<g transform="translate(14 -2) scale(.55)">${bano(75, 142, 130, 92)}${termo(120, 34, 118, 50)}</g>`],
     ['Solvente no halogenado', 'También la fase acuosa: no va a la pileta.', '<rect x="32" y="20" width="46" height="54" rx="7" fill="#F3EFE6" stroke="#4A5A63" stroke-width="2.4"/><rect x="42" y="8" width="26" height="12" rx="2" fill="#4A5A63"/><rect x="35" y="34" width="40" height="28" fill="#fff" stroke="#4A5A63"/><text x="55" y="44" text-anchor="middle" class="seg-n">Solvente no</text><text x="55" y="54" text-anchor="middle" class="seg-n">halogenado</text>']
   ].map(([t, d, g]) => `<div class="seg-card"><svg viewBox="0 0 110 80" aria-hidden="true">${g}</svg><b>${t}</b>${d}</div>`).join('');
 
-  /* ---------- Figura 16.1 (valores leídos sobre el original) ---------- */
+  /* ---------- Figura 16.1 (la curva sigue los datos de la IUPAC) ---------- */
   (function fig161() {
-    const ORIG = [[0.5, 0], [2.5, 25], [5.5, 50], [8.8, 80], [14, 102], [21, 119], [28.5, 125], [38, 118], [50, 102], [59, 86], [66, 66], [71, 50], [76.5, 25], [81.8, 0]];
-    const suave = (X, Y) => { const p = ORIG.map(q => [X(q[0]), Y(q[1])]); let d = `M${p[0]}`; for (let i = 0; i < p.length - 1; i++) { const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], e = p[Math.min(p.length - 1, i + 2)]; d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`; } return d; };
+    const suave = (X, Y) => 'M' + BINODAL.map(([w, T]) => `${X(w).toFixed(1)} ${Y(T).toFixed(1)}`).join('L');
     const rot = (x, y, w, ls) => `<rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="${ls.length * 15 + 7}" rx="6" fill="#FBF0CF" stroke="#8A7A4A"/>${ls.map((l, i) => `<text x="${x}" y="${y + i * 15}" text-anchor="middle" class="f-t">${l}</text>`).join('')}`;
     const fl = (a, b, c, d) => `<path d="M${a} ${b} L${c} ${d}" stroke="#16222A" stroke-width="1.4" marker-end="url(#f161)"/>`;
     const def = '<defs><marker id="f161" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#16222A"/></marker></defs>';
     const mini = (x, n) => `<g transform="translate(${x} 104) scale(.62)">${erl(0, 0, { V: 24, nube: n, tapon: true })}</g>`;
     const mont = `<svg viewBox="0 0 440 430" role="img" aria-label="Montaje: bureta con butanol sobre un erlenmeyer con agua sumergido en un baño a 50 °C, con termómetro; al lado, erlenmeyer tapado sobre una balanza; recuadro con solución transparente y con turbidez permanente">${def}
       ${soporte(34, 60, 406, 150, 160)}${bureta(160, 222, 3, BUT, true)}${bano(170, 368, 210, 112)}${erl(160, 362, { V: 26, nube: 0 })}${termo(236, 236, 340, 50)}
-      <path d="M52 376 H288 L300 416 H40 Z" fill="#E9EEF0" stroke="#4A5A63" stroke-width="1.8"/><circle cx="82" cy="396" r="6" fill="#E5402A"/><rect x="118" y="383" width="96" height="25" rx="4" fill="#CDEBC0" stroke="#4A5A63"/><text x="166" y="401" text-anchor="middle" class="f-t">≈ 50 °C</text><circle cx="250" cy="396" r="12" fill="#2F6FC4" stroke="#4A5A63"/>
+      <path d="M52 376 H288 L300 416 H40 Z" fill="#E9EEF0" stroke="#4A5A63" stroke-width="1.8"/><circle cx="82" cy="396" r="6" fill="#9AA5AB"/><rect x="118" y="383" width="96" height="25" rx="4" fill="#CDEBC0" stroke="#4A5A63"/><text x="166" y="401" text-anchor="middle" class="f-t">≈ 50 °C</text><circle cx="250" cy="396" r="12" fill="#2F6FC4" stroke="#4A5A63"/>
       <g transform="translate(374 352) scale(.62)">${erl(0, 0, { V: 26, nube: 0, tapon: true })}</g><path d="M318 416 L328 366 H420 L430 416 Z" fill="#E9EEF0" stroke="#4A5A63" stroke-width="1.8"/><ellipse cx="374" cy="358" rx="44" ry="5" fill="#D6DCDF" stroke="#4A5A63" stroke-width="1.4"/><rect x="344" y="378" width="60" height="25" rx="4" fill="#CDEBC0" stroke="#4A5A63"/><text x="374" y="396" text-anchor="middle" class="f-t" font-style="italic">m</text>
       <rect x="212" y="6" width="222" height="158" rx="10" fill="#fff" stroke="#4F86C6" stroke-width="1.6"/><rect x="224" y="24" width="86" height="84" rx="6" fill="#3A4A54"/><rect x="336" y="24" width="86" height="84" rx="6" fill="#3A4A54"/>${mini(267, 0)}${mini(379, .85)}<path d="M313 62 H322 V56 L333 66 L322 76 V70 H313 Z" fill="#2F6FC4"/>
       ${['Solución', 'transparente', '(una fase)'].map((t, i) => `<text x="267" y="${124 + i * 15}" text-anchor="middle" class="f-t">${t}</text>`).join('')}${['Turbidez', 'permanente (inicio', 'de dos fases)'].map((t, i) => `<text x="372" y="${124 + i * 15}" text-anchor="middle" class="f-t">${t}</text>`).join('')}
       ${rot(90, 34, 104, ['Bureta', '(con butanol)'])}${fl(128, 52, 150, 72)}
       ${rot(96, 210, 92, ['Erlenmeyer', '(con agua)'])}${fl(112, 232, 140, 290)}
       ${rot(292, 192, 92, ['Termómetro', '(baño)'])}${fl(262, 214, 243, 240)}
-      ${rot(330, 246, 104, ['Baño a 50 °C', '(Parte 3)'])}${fl(296, 268, 278, 290)}</svg>`;
+      ${rot(330, 246, 104, ['Baño a 50 °C', '(placa apagada)'])}${fl(296, 268, 278, 290)}</svg>`;
     const g = grafWT({ W: 440, H: 430, fino: true, aria: 'Diagrama de la figura 16.1: curva que encierra la zona de dos fases con temperatura crítica cercana a 125 °C', extra: (X, Y) => {
       const c = suave(X, Y), p = (w, T, col) => `<circle cx="${X(w)}" cy="${Y(T)}" r="5" fill="#fff" stroke="${col}" stroke-width="2.4"/>`;
-      return def.replace(/f161/g, 'f161b') + `<path d="${c} Z" fill="#D8EEFA"/><path d="${c}" fill="none" stroke="#D0021B" stroke-width="2.4"/><path d="M${X(5.5)} ${Y(50)} H${X(71)} M${X(7.4)} ${Y(24)} H${X(76.5)}" stroke="#2F4FC4" stroke-width="1.6" stroke-dasharray="6 4"/>${p(5.5, 50, '#2F4FC4')}${p(71, 50, '#2F4FC4')}${p(7.4, 24, '#2F4FC4')}${p(76.5, 24, '#2F4FC4')}${p(28.5, 125, '#D0021B')}
-        ${rot(X(78), Y(124), 144, ['Temperatura crítica', 'de solución (≈ 125 °C)'])}${fl(X(58), Y(122), X(31), Y(125)).replace('f161', 'f161b')}${rot(X(36), Y(86), 134, ['Dos fases', '(dos líquidos en', 'equilibrio)'])}${rot(X(47), Y(17), 172, ['Línea de reparto', '(composiciones de las', 'dos fases en equilibrio)'])}
-        ${rot(X(12), Y(10), 58, ['Fase', 'acuosa'])}${fl(X(9), Y(15), X(7.8), Y(21)).replace('f161', 'f161b')}${rot(X(90), Y(38), 82, ['Fase rica', 'en butanol'])}${fl(X(87), Y(28), X(79.6), Y(12)).replace('f161', 'f161b')}`;
+      return def.replace(/f161/g, 'f161b') + `<path d="${c} Z" fill="#D8EEFA"/><path d="${c}" fill="none" stroke="#D0021B" stroke-width="2.4"/><path d="M${X(6.4)} ${Y(50)} H${X(77.6)} M${X(7.4)} ${Y(25)} H${X(79.5)}" stroke="#2F4FC4" stroke-width="1.6" stroke-dasharray="6 4"/>${p(6.4, 50, '#2F4FC4')}${p(77.6, 50, '#2F4FC4')}${p(7.4, 25, '#2F4FC4')}${p(79.5, 25, '#2F4FC4')}${p(WC, 125, '#D0021B')}
+        ${rot(X(78), Y(124), 144, ['Temperatura crítica', 'de solución (≈ 125 °C)'])}${fl(X(58), Y(122), X(35), Y(125)).replace('f161', 'f161b')}${rot(X(36), Y(86), 134, ['Dos fases', '(dos líquidos en', 'equilibrio)'])}${rot(X(47), Y(17), 172, ['Línea de reparto', '(composiciones de las', 'dos fases en equilibrio)'])}
+        ${rot(X(12), Y(10), 58, ['Fase', 'acuosa'])}${fl(X(9), Y(15), X(7.8), Y(21)).replace('f161', 'f161b')}${rot(X(90), Y(38), 82, ['Fase rica', 'en butanol'])}${fl(X(86), Y(30), X(80.8), Y(26.5)).replace('f161', 'f161b')}`;
     } });
     const avis = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L37 34 H3 Z" fill="#fff" stroke="#D0021B" stroke-width="3" stroke-linejoin="round"/><path d="M20 15 V25" stroke="#D0021B" stroke-width="3.4"/><circle cx="20" cy="30" r="2" fill="#D0021B"/></svg>';
     const ic = c => `<svg viewBox="0 0 110 80" aria-hidden="true">${c}</svg>`;
@@ -1634,7 +1641,7 @@ table.reg td.calc{text-align:right;font-weight:600}
       <div data-informe="Registro del laboratorio virtual (partes 1 a 3)" data-orden="8"><div class="tabla-wrap"><table class="reg" id="s1-tabla" style="min-width:700px"><thead><tr><th>Ensayo</th><th>Vacío y tapado (g)</th><th>Con el primer líquido (g)</th><th>Al final (g)</th><th>Agua (g)</th><th>Butanol (g)</th><th>Butanol (% m/m)</th></tr></thead><tbody></tbody></table></div></div>
       <div class="botones"><button class="btn ghost sm" type="button" id="s1-auto">Completar solo los ensayos que faltan</button><button class="btn ghost sm" type="button" id="s1-uno">Repetir este ensayo</button><button class="btn warn sm" type="button" id="s1-todo">Empezar todo de nuevo</button></div>
       <details class="oculto"><summary>Ver lo que el laboratorio no muestra</summary><div class="readouts" id="s1-oc"></div></details>
-      <p class="modelo"><b>Modelo.</b> El límite de solubilidad sigue los datos de la IUPAC (vol. 15), con los valores del manual a 25 °C. Lo que supera el límite queda como gotitas; lo que no lo supera se disuelve al agitar, más despacio cuanto más cerca está el límite. El tiempo corre diez veces más rápido. <b>No son del manual:</b> las masas de los erlenmeyers, la velocidad de disolución, la de calentamiento, la evaporación, el agua que moja el vidrio (0,32 g), el volumen de la gota (0,02 mL de butanol; 0,05 mL de agua) y cuánta turbidez se distingue sobre cada fondo; son supuestos razonables para ver el efecto de cada error.</p>`;
+      <p class="modelo"><b>Modelo.</b> El límite de solubilidad sigue los datos de la IUPAC (vol. 15), con los valores de la práctica a 25 °C. Lo que supera el límite queda como gotitas; lo que no lo supera se disuelve al agitar, más despacio cuanto más cerca está el límite. El tiempo corre diez veces más rápido. <b>Valores del modelo:</b> las masas de los erlenmeyers, la velocidad de disolución, la de calentamiento, la evaporación, el agua que moja el vidrio (0,32 g), el volumen de la gota (0,02 mL de butanol; 0,05 mL de agua) y cuánta turbidez se distingue sobre cada fondo; son supuestos razonables para ver el efecto de cada error.</p>`;
 
     let msg = 'Empezá por la balanza: el erlenmeyer vacío y tapado.', mal = false, gotaHasta = 0, agitaHasta = 0;
     const F = () => S1.f[S1.k], decir = (t, m) => { msg = t; mal = !!m; };
@@ -1774,7 +1781,7 @@ table.reg td.calc{text-align:right;font-weight:600}
         <p class="explain" id="s2-msg" aria-live="polite"></p>
         <div class="grupo"><p>Leer con la probeta quieta</p><div class="s-cond"><label class="campo">Interfase (mL)<input id="s2-i" inputmode="decimal" autocomplete="off" data-guardar></label><label class="campo">Superficie (mL)<input id="s2-s" inputmode="decimal" autocomplete="off" data-guardar></label></div><button class="btn ghost sm" type="button" id="s2-ver" style="margin-top:8px">Revisar mis lecturas</button></div>
         <div class="readouts" id="s2-ro"></div></div></div>
-      <p class="modelo"><b>Modelo.</b> Las masas de las fases salen de la regla de la palanca y los volúmenes, de densidades calculadas con volúmenes aditivos (agua 0,997 y butanol 0,806 g/mL a 25 °C). La mezcla real se contrae un poco, así que los volúmenes verdaderos pueden ser algo menores. La probeta tiene divisiones de 0,5 mL. El tiempo de separación no es del manual y está acelerado.</p>`;
+      <p class="modelo"><b>Modelo.</b> Las masas de las fases salen de la regla de la palanca y los volúmenes, de densidades calculadas con volúmenes aditivos (agua 0,997 y butanol 0,806 g/mL a 25 °C). La mezcla real se contrae un poco, así que los volúmenes verdaderos pueden ser algo menores. La probeta tiene divisiones de 0,5 mL. El tiempo de separación es ilustrativo y está acelerado.</p>`;
     let sep = P4.e === 3 ? 1 : 0, ult = 0, anim = false;
     const vols = () => { const a = P4.a || 0, b = P4.b || 0, T = P4.T; if (P4.e < 3) return { va: a / rhoAgua(T), vb: b / rhoBut(T) }; const w = 100 * b / (a + b), A = wA(T), B = wB(T), q = palanca(w, a + b, A, B); return { va: q.ac / rhoMez(A, T), vb: q.org / rhoMez(B, T), q, w }; };
     const TXT = ['Poné primero el agua.', 'Ahora el butanol: va a quedar arriba porque es menos denso.', 'El butanol quedó arriba, casi sin mezclarse. Tapá y agitá para que las fases se saturen.', ''];
@@ -1833,7 +1840,7 @@ table.reg td.calc{text-align:right;font-weight:600}
         <div class="s3-mez"><div id="s3-tubo"></div><div class="readouts" id="s3-ro" style="grid-template-columns:1fr"></div></div>
         <div class="botones"><button class="btn ghost sm" type="button" data-pr="33.3,25,15">Parte 4 (33,3 %, 25 °C)</button><button class="btn ghost sm" type="button" data-pr="6.9,25,15">6,9 %: calentá hasta 50 °C</button><button class="btn ghost sm" type="button" data-pr="32.5,124,15">Cerca del punto crítico</button></div></div></div>
       <p class="explain" id="s3-lect" aria-live="polite" style="margin-top:14px"></p>
-      <p class="modelo"><b>Modelo.</b> Curva de la IUPAC (vol. 15), con los valores del ejemplo del manual a 25 °C. Entre los últimos datos (115 °C y 120 °C) y el punto crítico se usa una ley cúbica, que es una aproximación. Por encima de unos 93 °C la mezcla hierve a 1 atm: esa parte del diagrama solo existe en recipiente cerrado, a presión.</p>`;
+      <p class="modelo"><b>Modelo.</b> Curva de la IUPAC (vol. 15), con los valores del ejemplo de la práctica a 25 °C. Entre los últimos datos (115 °C y 120 °C) y el punto crítico se usa una ley cúbica, que es una aproximación. Por encima de unos 93 °C la mezcla hierve a 1 atm: esa parte del diagrama solo existe en recipiente cerrado, a presión.</p>`;
     let g = null;
     /** Temperaturas a las que la mezcla cruza la curva. */
     function cruces(w) { const r = []; let a = dosFases(w, 0); for (let T = 0.25; T <= 126; T += .25) { const b = dosFases(w, T); if (a !== b) r.push([T, b]); a = b; } return r; }
@@ -1897,7 +1904,7 @@ table.reg td.calc{text-align:right;font-weight:600}
     const a = val('p4-a'), b = val('p4-b'), i = val('p4-i'), s = val('p4-s'), da = val('pl-da'), db = val('pl-db'), w = 100 * b / (a + b);
     $('#p4-ro').innerHTML = ro([[isFinite(w) ? num(w, 1) + ' %' : '—', 'butanol global'], [isFinite(i) ? num(i, 1) + ' mL' : '—', 'fase acuosa (abajo)'], [s > i ? num(s - i, 1) + ' mL' : '—', 'fase rica en butanol (arriba)']]);
     const e0 = ensayo(0), e1 = ensayo(1), A = isFinite(e0.w) ? e0.w : 7.4, B = isFinite(e1.w) ? e1.w : 79.5, tb = $('#pl-tabla tbody'), L = $('#pl-lect');
-    const ori = `<i>w</i><sub>A</sub> = ${num(A, 1)} % (${isFinite(e0.w) ? 'tu dato' : 'manual'}) y <i>w</i><sub>B</sub> = ${num(B, 1)} % (${isFinite(e1.w) ? 'tu dato' : 'manual'})`;
+    const ori = `<i>w</i><sub>A</sub> = ${num(A, 1)} % (${isFinite(e0.w) ? 'tu dato' : 'ejemplo'}) y <i>w</i><sub>B</sub> = ${num(B, 1)} % (${isFinite(e1.w) ? 'tu dato' : 'ejemplo'})`;
     const pal = isFinite(w) && w > A && w < B ? palanca(w, a + b, A, B) : null, ma = i * da, mb = s > i ? (s - i) * db : NaN;
     const f = (t, V, m, p) => `<tr><th scope="row">${t}</th><td class="num">${num(V, 1)}</td><td class="num">${num(m, 1)}</td><td class="num">${p === undefined ? '—' : num(p, 1)}</td><td class="num">${isFinite(m) && p !== undefined ? signo(100 * (m - p) / p, 0) + ' %' : '—'}</td></tr>`;
     tb.innerHTML = f('Acuosa', i, ma, pal && pal.ac || undefined) + f('Rica en butanol', s > i ? s - i : NaN, mb, pal && pal.org || undefined);

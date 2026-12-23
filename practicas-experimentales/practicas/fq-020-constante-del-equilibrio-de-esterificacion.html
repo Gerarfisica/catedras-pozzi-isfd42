@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -469,7 +477,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -505,9 +513,9 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <p>Como el número de moléculas es el mismo a ambos lados de la ecuación, los volúmenes se cancelan y <i>K</i> puede calcularse directamente con los moles. Si se parte de <i>a</i> moles de ácido, <i>b</i> de alcohol y <i>w</i> de agua, y en el equilibrio quedan <i>a</i> − <i>x</i> moles de ácido:</p>
   <div class="formula ec"><span><i>K</i><span class="up"> = </span></span><span class="frac"><span><i>x</i> (<i>w</i> + <i>x</i>)</span><span>(<i>a</i> − <i>x</i>) (<i>b</i> − <i>x</i>)</span></span><span class="up eq-n">(20.2)</span></div>
   <p>El ácido remanente se determina titulando con NaOH valorado; a ese volumen se le resta el que corresponde al catalizador.</p>
-  <p>Para el sistema ácido acético–etanol, <i>K</i> ≈ 4. Por eso, con cantidades equimolares, se convierten en éster unos dos tercios de los reactivos. Usando exceso de alcohol se desplaza el equilibrio y se obtiene más éster: es la base de la síntesis de ésteres (QOB-009).</p>
-  <div class="nota extra obs">
-    <p><b>Los dos tercios valen si no hay agua al comienzo.</b> En la mezcla A de esta práctica el catalizador aporta casi tantos moles de agua como hay de ácido. Con <i>K</i> = 4 se convierte cerca del 54 %, no el 67 %. El ejemplo de 20.7 da 56 %. Se puede ver en el <a href="#sim-eq">explorador del equilibrio</a>.</p>
+  <p>Para el sistema ácido acético–etanol, <i>K</i> ≈ 4. Por eso, con cantidades equimolares, se convierten en éster unos dos tercios de los reactivos, si no hay agua al comienzo. En la mezcla A, con el agua que aporta el catalizador, se convierte cerca del 54 %. Usando exceso de alcohol se desplaza el equilibrio y se obtiene más éster: es la base de la síntesis de ésteres (QOB-009).</p>
+  <div class="nota extra">
+    <p><b>De dónde sale el 54 %.</b> En la mezcla A el catalizador aporta casi tantos moles de agua como hay de ácido. Con <i>K</i> = 4 se convierte cerca del 54 %, no el 67 %. Se puede ver en el <a href="#sim-eq">explorador del equilibrio</a>.</p>
   </div>
 </section>
 
@@ -523,17 +531,14 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="20.3, 20.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 20</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos o frascos de vidrio con tapa hermética (con contratapa de teflón), pipetas graduadas con propipeta, balanza analítica, erlenmeyers, bureta de 50 mL y soporte.</p>
-  <p><b>Reactivos.</b> Ácido acético glacial, etanol absoluto, ácido sulfúrico 3 M, NaOH 0,500 M valorado, fenolftaleína y agua destilada.</p>
+  <p><b>Materiales.</b> Tubos o frascos de vidrio con tapa hermética (con contratapa de teflón), pipetas graduadas con propipeta, pipeta aforada de 1 mL para el catalizador, balanza analítica, erlenmeyers, bureta de 50 mL y soporte, probeta de 50 mL, agua fría o hielo, rotulador, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Ácido acético glacial, etanol absoluto, ácido sulfúrico 3 M, NaOH 0,500 M valorado (unos 150 mL por grupo), fenolftaleína y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>La pipeta del catalizador decide la calidad del resultado.</b> La lista pide pipetas graduadas. El cuadro A.8 les asigna ± 0,05 mL (para la de 10 mL), y en 1,00 mL de H<sub>2</sub>SO<sub>4</sub> 3 M eso equivale a ± 0,6 mL de NaOH. Conviene una pipeta aforada de 1 mL, y usar la misma en los tres frascos y en el blanco. El efecto sobre <i>K</i> está calculado en <a href="#incertidumbre">Cálculos</a>.</p>
-    <p><b>Lo que la lista no nombra.</b> Probeta de 50 mL, agua fría o hielo para la sesión 2, rotulador, campana, guantes y anteojos.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 20.10</span></h3>
+  <div class="nota extra"><p><b>La pipeta del catalizador decide la calidad del resultado.</b> En 1,00 mL de H<sub>2</sub>SO<sub>4</sub> 3 M, ± 0,05 mL equivalen a ± 0,6 mL de NaOH. Hay que usar la misma pipeta en los tres frascos y en el blanco. El efecto sobre <i>K</i> está calculado en <a href="#incertidumbre">Cálculos</a>.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 20.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Ácido acético glacial (CH<sub>3</sub>COOH)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS05"></span>GHS02 (llama), GHS05 (corrosivo)</dd>
@@ -543,6 +548,10 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd>
       <dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Acetato de etilo (CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>), el producto</h4><dl>
+      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H225, H319, H336</dd>
+      <dt>Estado de verificación</dt><dd>confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd>
       <dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd>
@@ -556,10 +565,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       <dt>Indicaciones de peligro</dt><dd>H225, H341, H350, H361f (preliminar; la clasificación depende de la concentración de la solución)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS de la solución usada</dd></dl></article>
   </div>
-  <div class="nota extra obs">
-    <p><b>Falta la ficha del producto.</b> En los frascos se forman unos 2 a 3 g de acetato de etilo. Las fichas publicadas le asignan H225 (líquido y vapores muy inflamables), H319 (irritación ocular grave) y H336 (puede provocar somnolencia o vértigo), con GHS02 y GHS07.</p>
-    <p><b>El NaOH 0,500 M está justo en el límite de su ficha.</b> Tiene cerca de 2 % en masa: conviene tratarlo como corrosivo. La ficha del ácido sulfúrico es la del concentrado; el 3 M tiene cerca de 25 % y también provoca quemaduras graves.</p>
-  </div>
+  <div class="nota extra"><p><b>El NaOH 0,500 M está justo en el límite de su ficha.</b> Tiene cerca de 2 % en masa: conviene tratarlo como corrosivo. La ficha del ácido sulfúrico es la del concentrado; el 3 M tiene cerca de 25 % y también provoca quemaduras graves.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="20.4">
@@ -572,20 +578,17 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <h3 class="parte"><span class="num">Sesión 1</span></h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Bajo campana, preparar en frascos tarados las siguientes mezclas, pesando cada componente: (A) 3,0 g de ácido + 2,3 g de etanol; (B) 3,0 g de ácido + 4,6 g de etanol; (C) 1,5 g de ácido + 4,6 g de etanol.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar a cada frasco 1,00 mL de H<sub>2</sub>SO<sub>4</sub> 3 M, tapar herméticamente, mezclar y rotular.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar a cada frasco 1,00 mL de H<sub>2</sub>SO<sub>4</sub> 3 M con la pipeta aforada (la misma para el blanco), tapar herméticamente, mezclar y rotular.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Preparar un <b>blanco</b> con 1,00 mL de H<sub>2</sub>SO<sub>4</sub> 3 M en 5 mL de agua y titularlo con NaOH 0,500 M y fenolftaleína.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Guardar los frascos a temperatura ambiente durante una semana.<br><a class="ir no-print" href="#sim-tiempo">Ver cómo se llega al equilibrio →</a></div></li>
   </ol>
   <h3 class="parte"><span class="num">Sesión 2</span> (una semana después)</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Volcar el contenido de cada frasco en un erlenmeyer con unos 50 mL de agua fría, enjuagar el frasco y titular con NaOH 0,500 M y fenolftaleína, rápidamente, hasta un rosa que persista 20 s.<br><a class="ir no-print" href="#cuadro-20-1">Ir al cuadro 20.1 →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Volcar el contenido de cada frasco en un erlenmeyer con unos 50 mL de agua fría, enjuagar el frasco y titular con NaOH 0,500 M y fenolftaleína, rápidamente, hasta un rosa que persista 20 s. Volcar y titular un frasco por vez. La mezcla A gasta unos 56 mL: leer antes de llegar a 50 mL, volver a llenar la bureta y sumar las dos lecturas.<br><a class="ir no-print" href="#cuadro-20-1">Ir al cuadro 20.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>La mezcla A no entra en una bureta de 50 mL.</b> El ejemplo de 20.7 consume 43,6 mL <i>después</i> de restar el blanco. Con los 12,0 mL del catalizador, la bureta tiene que entregar 55,6 mL. Hay que leer antes de llegar a 50 mL, recargar y sumar las dos lecturas.</p>
-    <p><b>Cuánto NaOH preparar.</b> Se calculan unos 58 mL para A, 38 para B, 21 para C y 12 para el blanco: cerca de 130 mL por grupo, sin contar enjuagues ni repeticiones.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>“Rápidamente” también vale antes de abrir la bureta.</b> Al volcar la mezcla en 50 mL de agua, el ácido sulfúrico sigue presente y empieza a hidrolizar el éster. Se estima cerca de 1 mL más de NaOH por cada hora de espera a 25 °C, y unas siete veces menos en agua a 5 °C. Conviene volcar un frasco por vez.</p>
+  <div class="nota extra"><p><b>Cuánto NaOH se gasta.</b> Se calculan unos 58 mL para A, 38 para B, 21 para C y 12 para el blanco: cerca de 130 mL por grupo, sin contar enjuagues ni repeticiones.</p></div>
+  <div class="nota extra">
+    <p><b>“Rápidamente” también vale antes de abrir la bureta.</b> Al volcar la mezcla en 50 mL de agua, el ácido sulfúrico sigue presente y empieza a hidrolizar el éster. Se estima cerca de 1 mL más de NaOH por cada hora de espera a 25 °C, y unas siete veces menos en agua a 5 °C. Por eso se vuelca un frasco por vez.</p>
   </div>
 </section>
 
@@ -661,8 +664,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     </div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borrar">Borrar el registro</button></div>
     <div class="modelo">
-      <p><b>Modelo.</b> El equilibrio se calcula con <i>K</i> = 4 en moles (20.1), igual a todas las temperaturas. Al mililitro de catalizador se le asignan 0,049 mol de agua (ver la observación de 20.7) y una dispersión de ± 0,02 mL. Una gota son 0,05 mL.</p>
-      <p><b>No son del manual:</b> la velocidad en el frasco y en el erlenmeyer, que sale de la hidrólisis ácida del acetato de etilo en agua (1,1 × 10<sup>−4</sup> L mol<sup>−1</sup> s<sup>−1</sup> a 25 °C, con 65,6 kJ/mol), y el consumo de NaOH por el éster (0,112 L mol<sup>−1</sup> s<sup>−1</sup> a 25 °C, con 48,4 kJ/mol). Usar la primera dentro de una mezcla con poca agua es una extrapolación: vale como orden de magnitud. <b>Son ilustrativos:</b> la velocidad sin H<sub>2</sub>SO<sub>4</sub> (300 veces menor), la evaporación con la tapa floja (por día, 5 % del éster y 2 % del etanol) y lo que queda en un frasco sin enjuagar (3 %).</p>
+      <p><b>Modelo.</b> El equilibrio se calcula con <i>K</i> = 4 en moles (20.1), igual a todas las temperaturas. Al mililitro de catalizador se le asignan 0,049 mol de agua (ver la nota de 20.7) y una dispersión de ± 0,02 mL. Una gota son 0,05 mL.</p>
+      <p><b>Valores del modelo:</b> la velocidad en el frasco y en el erlenmeyer, que sale de la hidrólisis ácida del acetato de etilo en agua (1,1 × 10<sup>−4</sup> L mol<sup>−1</sup> s<sup>−1</sup> a 25 °C, con 65,6 kJ/mol), y el consumo de NaOH por el éster (0,112 L mol<sup>−1</sup> s<sup>−1</sup> a 25 °C, con 48,4 kJ/mol). Usar la primera dentro de una mezcla con poca agua es una extrapolación: vale como orden de magnitud. <b>Son ilustrativos:</b> la velocidad sin H<sub>2</sub>SO<sub>4</sub> (300 veces menor), la evaporación con la tapa floja (por día, 5 % del éster y 2 % del etanol) y lo que queda en un frasco sin enjuagar (3 %).</p>
     </div>
   </div>
 
@@ -715,8 +718,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 20</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 20.1: Datos de las mezclas de esterificación" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-20-1"><thead><tr><th>Mezcla</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody id="c201"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 20.1:</b> Datos de las mezclas de esterificación. Volumen de NaOH del blanco: <input id="c-vb" class="t-in" data-guardar inputmode="decimal" aria-label="Volumen de NaOH del blanco en mililitros"> mL.</p>
-    <p class="note"><span class="tag">Complementario</span> NaOH valorado: <input id="c-m" class="t-in" data-guardar inputmode="decimal" placeholder="0,500" aria-label="Concentración del NaOH en mol por litro"> M. Agua del catalizador, <i>w</i>: <input id="c-w" class="t-in" data-guardar inputmode="decimal" placeholder="0,055" aria-label="Moles de agua aportados por el catalizador"> mol. Si quedan vacíos se usan 0,500 y 0,055.</p>
+    <p class="cuadro-cap"><b>Cuadro 20.1:</b> Datos de las mezclas de esterificación. En cada mezcla, anotar el volumen total leído en la bureta: el blanco se resta en el cálculo. Volumen de NaOH del blanco: <input id="c-vb" class="t-in" data-guardar inputmode="decimal" aria-label="Volumen de NaOH del blanco en mililitros"> mL.</p>
+    <p class="note"><span class="tag">Complementario</span> NaOH valorado: <input id="c-m" class="t-in" data-guardar inputmode="decimal" placeholder="0,500" aria-label="Concentración del NaOH en mol por litro"> M. Agua del catalizador, <i>w</i>: <input id="c-w" class="t-in" data-guardar inputmode="decimal" placeholder="0,049" aria-label="Moles de agua aportados por el catalizador"> mol. Si quedan vacíos se usan 0,500 y 0,049.</p>
   </div>
   <div class="botones no-print" style="margin-top:14px">
     <button class="btn sm" type="button" id="c-ver">Comprobar mis cálculos</button>
@@ -724,9 +727,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button>
   </div>
   <p class="explain no-print" id="c-msg" aria-live="polite" style="margin-top:12px">Completá las masas y los volúmenes, y calculá <i>K</i> como en 20.7.</p>
-  <div class="nota extra obs">
-    <p><b>Qué volumen va en el cuadro.</b> El ejemplo de 20.7 parte del volumen “después del blanco”, pero la fórmula resta el blanco aparte. Acá se anota el volumen <i>total</i> leído en la bureta, y la resta se hace en el cálculo. Así no se resta dos veces.</p>
-  </div>
+  
   <div class="pregunta" style="margin-top:16px" data-informe="Observaciones durante la práctica" data-orden="2">
     <label for="obs-prac">Observaciones de las dos sesiones <span class="tag">Complementario</span></label>
     <textarea id="obs-prac" data-guardar placeholder="Temperatura de la semana, olor al abrir los frascos, si alguna tapa cedió, persistencia del rosa…"></textarea>
@@ -735,17 +736,17 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="20.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 20</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p><i>a</i> = <i>m</i><sub>ácido</sub>/60,05; <i>b</i> = <i>m</i><sub>etanol</sub>/46,07; <i>w</i> es el agua aportada por el catalizador (aproximadamente 1,0 g, es decir, 0,055 mol). Ácido en el equilibrio: <i>a</i> − <i>x</i> = (<i>V</i> − <i>V</i><sub>blanco</sub>) <i>M</i><sub>NaOH</sub>.</p>
-  <p><b>Ejemplo (mezcla A).</b> <i>a</i> = 3,0/60,05 = 0,0500 mol; <i>b</i> = 2,3/46,07 = 0,0499 mol; <i>w</i> = 0,055 mol. Si después del blanco se consumen 43,6 mL de NaOH 0,500 M, quedan 0,0218 mol de ácido y <i>x</i> = 0,0282 mol:</p>
-  <div class="formula ec"><span><i>K</i><span class="up"> = </span></span><span class="frac up"><span>0,0282 × (0,055 + 0,0282)</span><span>0,0218 × 0,0217</span></span><span class="up"> = 5,0</span></div>
+  <p><i>a</i> = <i>m</i><sub>ácido</sub>/60,05; <i>b</i> = <i>m</i><sub>etanol</sub>/46,07; <i>w</i> es el agua aportada por el catalizador (aproximadamente 0,88 g, es decir, 0,049 mol). Ácido en el equilibrio: <i>a</i> − <i>x</i> = (<i>V</i> − <i>V</i><sub>blanco</sub>) <i>M</i><sub>NaOH</sub>.</p>
+  <p><b>Ejemplo (mezcla A).</b> <i>a</i> = 3,0/60,05 = 0,0500 mol; <i>b</i> = 2,3/46,07 = 0,0499 mol; <i>w</i> = 0,049 mol. Si después del blanco se consumen 43,6 mL de NaOH 0,500 M, quedan 0,0218 mol de ácido y <i>x</i> = 0,0282 mol:</p>
+  <div class="formula ec"><span><i>K</i><span class="up"> = </span></span><span class="frac up"><span>0,0282 × (0,049 + 0,0282)</span><span>0,0218 × 0,0217</span></span><span class="up"> = 4,6</span></div>
   <p><b>Fuentes de error:</b> equilibrio no alcanzado (<i>K</i> aparentemente bajo), hidrólisis del éster durante la titulación (titular rápido y en frío), pérdida de volátiles por frascos mal cerrados y agua no considerada en los reactivos.</p>
-  <div class="nota extra obs">
-    <p><b>El mililitro de catalizador no aporta 1,0 g de agua, sino cerca de 0,88 g.</b> 1,00 mL de H<sub>2</sub>SO<sub>4</sub> 3 M pesa alrededor de 1,18 g, y 0,29 g son de H<sub>2</sub>SO<sub>4</sub>. Quedan 0,049 mol de agua en lugar de 0,055. En el ejemplo, <i>K</i> pasa de 5,0 a 4,6: es decir, más de un tercio de la diferencia con el valor de bibliografía sale de esta aproximación.</p>
+  <div class="nota extra">
+    <p><b>De dónde salen los 0,88 g de agua.</b> 1,00 mL de H<sub>2</sub>SO<sub>4</sub> 3 M pesa alrededor de 1,18 g, y 0,29 g son de H<sub>2</sub>SO<sub>4</sub>. Quedan 0,88 g, o 0,049 mol. Si se tomara 1,0 g, en el ejemplo <i>K</i> daría 5,0 en vez de 4,6. Para mayor exactitud, pesar 1,00 mL del ácido que se usa.</p>
   </div>
   <div class="bloque-extra" id="incertidumbre">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Incertidumbre de tu <i>K</i></h3>
-    <label class="campo" style="max-width:420px">El mililitro de catalizador se midió con<select id="u-pip" data-guardar><option value="0.05">pipeta graduada (± 0,05 mL)</option><option value="0.01">pipeta aforada de 1 mL (± 0,01 mL, supuesto)</option></select></label>
+    <label class="campo" style="max-width:420px">El mililitro de catalizador se midió con<select id="u-pip" data-guardar><option value="0.01">pipeta aforada de 1 mL (± 0,01 mL, supuesto)</option><option value="0.05">pipeta graduada (± 0,05 mL)</option></select></label>
     <div data-informe="Incertidumbre instrumental de K" data-orden="4"><div id="u-tab"></div></div>
     <p class="note">Bureta de 50 mL: ± 0,05 mL (cuadro A.8), contada dos veces si hubo que recargar. El error del catalizador entra en el frasco y en el blanco. Se combinan como en A.5.6. Las masas, a ± 0,1 mg, no influyen. Si el mismo error de la pipeta se repite siempre, se cancela al restar el blanco: por eso esta estimación es por exceso.</p>
   </div>
@@ -818,7 +819,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, capítulo 20, pp. 79–82, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -826,7 +827,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -916,7 +917,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1359,8 +1360,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* =========================================================
    FQ-020 · Constante del equilibrio de esterificación
    (Tomo II, capítulo 20) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1378,9 +1379,9 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   /* =======================================================
      Modelo químico (moles, salvo indicación)
      ======================================================= */
-  const KEQ = 4;                      // manual, 20.1
-  const MA = 60.05, MB = 46.07;       // manual, 20.7
-  const W_MANUAL = 0.055, W_CAT = 0.049; // agua de 1,00 mL de H2SO4 3 M: manual y calculada con densidad 1,18 g/mL
+  const KEQ = 4;                      // 20.1
+  const MA = 60.05, MB = 46.07;       // 20.7
+  const W_CAT = 0.049; // agua de 1,00 mL de H2SO4 3 M, calculada con densidad 1,18 g/mL 
   const MEZ = { A: [3.0, 2.3], B: [3.0, 4.6], C: [1.5, 4.6] }; // g de ácido y de etanol (20.4)
   const arr = (Ea, T) => Math.exp(-Ea / 8.314 * (1 / (T + 273.15) - 1 / 298.15));
   const kA = T => 1.1e-4 * arr(65600, T);  // hidrólisis ácida del éster, L/(mol s)
@@ -1490,6 +1491,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   const frasco = (t, c, tapa) => mini(frascoT(50, 132, 62, 112, { rot: t, color: c, tapa, nivel: .75, fs: 11 }));
   $('#galeria-materiales').innerHTML = [
     ['Frasco con tapa hermética', mini(frascoT(50, 132, 60, 96, {}))], ['Pipeta graduada', LD.svg.pieza('pipetaGraduada')],
+    ['Pipeta aforada de 1 mL', LD.svg.pieza('pipetaAforada')], ['Probeta de 50 mL', LD.svg.pieza('probeta')],
     ['Propipeta', mini('<circle cx="50" cy="48" r="24" fill="#C2452D" stroke="#7E2415" stroke-width="2"/><rect x="46" y="12" width="8" height="14" rx="2" fill="#C2452D" stroke="#7E2415"/><rect x="45" y="70" width="10" height="46" rx="3" fill="#C2452D" stroke="#7E2415"/><path d="M55 90 h16 v8 h-16" fill="#C2452D" stroke="#7E2415"/><path d="M38 40 q4 -9 13 -10" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>')],
     ['Balanza analítica', LD.svg.pieza('balanzaDigital')], ['Erlenmeyer', LD.svg.pieza('erlenmeyer')], ['Bureta de 50 mL', LD.svg.pieza('bureta')], ['Soporte', LD.svg.pieza('soporte')],
     ['Ácido acético glacial', frasco(['Ácido', 'acético'], '#E9F3F7')], ['Etanol absoluto', frasco(['Etanol'], '#E9F3F7')], ['Ácido sulfúrico 3 M', frasco(['H₂SO₄', '3 M'], '#CFE9F5', '#D63A2F')],
@@ -1618,7 +1620,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       bit.push({ mez: e.mez, ma: e.ma, mb: e.mb, V: +v.toFixed(2), cond: e.cond.slice() }); LD.poner('bit', bit);
       const c = e.cond.join(' '), mal = e.cond.length > 0; let s = `Anotado: ${nom(e.mez)}, ${num(v, 2)} mL.`;
       if (pas) s += ` Hay unos ${num(paso, 1)} mL de más.`;
-      if (/espera|sin catal/.test(c)) s += ' ' + (Math.abs(kDe(e.n.a + e.n.e, e.n.b + e.n.e, W_CAT, e.n.a) / KEQ - 1) < .03 || /tapa/.test(c) ? 'El tiempo fue más corto que el del manual: conviene repetir más adelante para saber si ya no cambia.' : 'Quedó más ácido que en el equilibrio: el gasto es alto y el K que calcules saldrá bajo.');
+      if (/espera|sin catal/.test(c)) s += ' ' + (Math.abs(kDe(e.n.a + e.n.e, e.n.b + e.n.e, W_CAT, e.n.a) / KEQ - 1) < .03 || /tapa/.test(c) ? 'El tiempo fue más corto que el del procedimiento: conviene repetir más adelante para saber si ya no cambia.' : 'Quedó más ácido que en el equilibrio: el gasto es alto y el K que calcules saldrá bajo.');
       if (/tapa/.test(c)) s += ' Se escapó éster, y la reacción avanzó para reponerlo: queda menos ácido y el K calculado sale alto.';
       if (/titulada/.test(c)) s += ' Mientras esperaba, parte del éster se hidrolizó y volvió a dar ácido: el gasto es alto.';
       if (/enjuagar/.test(c)) s += ' Lo que quedó en el frasco no se tituló: el gasto es bajo.';
@@ -1707,13 +1709,13 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   $('#c201').innerHTML = FIL.map(([f, n]) => `<tr><th scope="row">${n}</th>${COL.map(c => `<td><input id="t-${c}${f}" data-guardar inputmode="decimal" autocomplete="off" aria-label="${n.replace(/<[^>]+>/g, '')}, mezcla ${c}"></td>`).join('')}</tr>`).join('');
   LD.vincular($('#c201'));
   const pos = (id, def) => { const v = leer($(id).value); return v > 0 ? v : def; };
-  const wUsada = () => { const v = leer($('#c-w').value); return v >= 0 ? v : W_MANUAL; };
+  const wUsada = () => { const v = leer($('#c-w').value); return v >= 0 ? v : W_CAT; };
   function res(c) {
     const [ma, mb, V] = ['ma', 'mb', 'v'].map(f => leer($(`#t-${c}${f}`).value)), vb = leer($('#c-vb').value), M = pos('#c-m', .5), w = wUsada();
     if (!(ma > 0 && mb > 0 && V > 0 && vb >= 0)) return null;
     const a = ma / MA, b = mb / MB, r = (V - vb) * M / 1000, x = a - r;
     if (!(r > 0) || x <= 0 || x >= b) return { c, a, b, V, vb, r, x, mal: true };
-    const dp = pos('#u-pip', .05), uV = .05 * (V > CAP ? Math.SQRT2 : 1), uB = .05, uc = dp * 6 / 1000; // mol de H+ por el error de la pipeta
+    const dp = pos('#u-pip', .01), uV = .05 * (V > CAP ? Math.SQRT2 : 1), uB = .05, uc = dp * 6 / 1000; // mol de H+ por el error de la pipeta
     const der = (kDe(a, b, w, r * 1.001) - kDe(a, b, w, r * .999)) / (.002 * r);
     const ub = Math.hypot(uV, uB) * M / 1000, up = Math.hypot(uc, uc), u = Math.hypot(ub, up) * Math.abs(der);
     return { c, a, b, V, vb, M, w, r, x, k: kDe(a, b, w, r), k2: kDe(a, b, W_CAT, r), y: 100 * x / Math.min(a, b), ub: ub * Math.abs(der), up: up * Math.abs(der), u };
@@ -1726,7 +1728,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     if (R.some(Boolean)) {
       h = tab(fila('<i>a</i> (mmol de ácido)', r => num(1000 * r.a, 1)) + fila('<i>b</i> (mmol de etanol)', r => num(1000 * r.b, 1)) + fila('Moles de etanol por mol de ácido', r => num(r.b / r.a, 2)) + fila('<i>a</i> − <i>x</i> (mmol)', R_) + fila('<i>x</i> (mmol de éster)', r => num(1000 * r.x, 1)) + fila(`${K_} con <i>w</i> = ${num(wUsada(), 3)} mol`, r => `<b>${num(r.k, 2)}</b>`) + (Math.abs(wUsada() - W_CAT) > 1e-4 ? fila(`${K_} con <i>w</i> = 0,049 mol`, r => num(r.k2, 2)) : '') + fila('Rendimiento en éster', r => num(r.y, 0) + ' %'));
       const s = LD.inc.estadistica(ok.map(r => r.k)), s2 = LD.inc.estadistica(ok.map(r => r.k2));
-      if (ok.length > 1) h += `<div class="readouts" style="margin:12px 0"><div class="readout"><b>${num(s.promedio, 2)}</b><span>${K_} promedio</span></div><div class="readout"><b>${num(s.desvio, 2)}</b><span>desvío estándar</span></div><div class="readout"><b>${num(100 * (s.promedio / KEQ - 1), 0)} %</b><span>diferencia con 4</span></div><div class="readout"><b>${num(s2.promedio, 2)}</b><span>promedio con <i>w</i> = 0,049 mol</span></div></div>`;
+      if (ok.length > 1) h += `<div class="readouts" style="margin:12px 0"><div class="readout"><b>${num(s.promedio, 2)}</b><span>${K_} promedio</span></div><div class="readout"><b>${num(s.desvio, 2)}</b><span>desvío estándar</span></div><div class="readout"><b>${num(100 * (s.promedio / KEQ - 1), 0)} %</b><span>diferencia con 4</span></div>${Math.abs(wUsada() - W_CAT) > 1e-4 ? `<div class="readout"><b>${num(s2.promedio, 2)}</b><span>promedio con <i>w</i> = 0,049 mol</span></div>` : ''}</div>`;
       if (R.some(r => r && r.mal)) h += '<p class="explain mal">Con esos datos queda más ácido del que se puso, o no queda ninguno. Revisá el volumen total y el blanco.</p>';
     }
     $('#r-tab').innerHTML = h;
@@ -1745,7 +1747,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     [[0, '#1E6B57', 'sin agua'], [1, '#2F64A3', '1 mol de agua'], [2, '#C9801B', '2 mol de agua']].forEach(([w, c, t], i) => { const p = []; for (let q = .02; q <= 6; q += .04) p.push([q, 100 * equilibrio(1, q, w)]); g += `<path d="${linea(p, E.X, E.Y)}" fill="none" stroke="${c}" stroke-width="3"/><text class="gr-tit" x="${E.X(5.9)}" y="${E.Y(36 - i * 11)}" text-anchor="end" style="fill:${c}">━ ${t}</text>`; });
     COL.forEach(c => { const n = inicial(c), y = 100 * equilibrio(n.a, n.b, n.w) / n.a, x = n.b / n.a; g += `<circle cx="${E.X(x)}" cy="${E.Y(y)}" r="5" fill="#16222A"/><text class="gr-tit" x="${E.X(x) + 10}" y="${E.Y(y) + 20}" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${c}: ${num(y, 0)} %</text>`; });
     ok.forEach(r => { const x = r.b / r.a, y = 100 * r.x / r.a; if (x <= 6) g += `<circle cx="${E.X(x)}" cy="${E.Y(y)}" r="9" fill="none" stroke="#C2452D" stroke-width="3"><title>Mezcla ${r.c}: ${num(y, 0)} %</title></circle>`; });
-    $('#y-graf').innerHTML = `<svg viewBox="0 0 640 360" role="img" aria-label="Porcentaje de ácido convertido según el exceso de etanol, para tres cantidades de agua inicial. Mezclas del manual calculadas: ${COL.map(c => { const n = inicial(c); return `${c}, ${num(100 * equilibrio(n.a, n.b, n.w) / n.a, 0)} por ciento`; }).join('; ')}.">${g}</svg>`;
+    $('#y-graf').innerHTML = `<svg viewBox="0 0 640 360" role="img" aria-label="Porcentaje de ácido convertido según el exceso de etanol, para tres cantidades de agua inicial. Mezclas de la práctica calculadas: ${COL.map(c => { const n = inicial(c); return `${c}, ${num(100 * equilibrio(n.a, n.b, n.w) / n.a, 0)} por ciento`; }).join('; ')}.">${g}</svg>`;
   }
   function comprobar() {
     const m = $('#c-msg'), av = []; let bien = 0, vacios = 0;

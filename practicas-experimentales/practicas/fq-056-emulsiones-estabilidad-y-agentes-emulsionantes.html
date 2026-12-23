@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -491,7 +499,7 @@ table.reg td.calc{text-align:right;font-weight:600}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -509,7 +517,7 @@ table.reg td.calc{text-align:right;font-weight:600}
   <div class="in">
     <p class="serie"><b>FQ-056</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Prácticas de Laboratorio para Química Experimental</p>
-    <p class="cat">Tomo II · Capítulo 56 · En el manual: FQ-SUP-006</p>
+    <p class="cat">Tomo II · Capítulo 56 · Código del capítulo: FQ-SUP-006</p>
     <h1>Emulsiones: estabilidad y agentes emulsionantes</h1>
   </div>
   <div class="pie"><a class="btn" href="#fundamento">Comenzar</a><span>Tus respuestas y datos se guardan en este navegador.</span></div>
@@ -523,9 +531,9 @@ table.reg td.calc{text-align:right;font-weight:600}
   <div class="def liquid"><div id="fig-ow"></div><span class="lbl">Aceite en agua (O/W)</span>Gotas de aceite en agua. Ejemplos: leche, mayonesa, cremas fluidas.</div>
   <div class="def gas"><div id="fig-wo"></div><span class="lbl">Agua en aceite (W/O)</span>Gotas de agua en aceite. Ejemplos: manteca, margarina, cremas grasas.</div>
 </div>
-<p>Al agitar aceite y agua se forma una emulsión, pero se separa en pocos minutos: las gotas chocan y se unen (<span class="term">coalescencia</span>), porque así disminuye el área de contacto entre los dos líquidos y, con ella, la energía de la interfase.</p>
+<p>Al agitar aceite y agua se forma una emulsión, pero se separa en pocos minutos: las gotas chocan y se unen (<span class="term">coalescencia</span>), porque así disminuye el área de contacto entre los dos líquidos y, con ella, la energía de la interfase. Además, las gotas de aceite suben porque son menos densas (cremado): eso también deja agua clara abajo, pero las gotas siguen enteras.</p>
 <p>Un <span class="term">agente emulsionante</span> estabiliza la emulsión. Es un tensioactivo (FQ-SUP-001 y 002) que se ubica en la superficie de las gotas, con su parte hidrófoba hacia el aceite y su parte hidrófila hacia el agua; así reduce la tensión entre ambos líquidos y forma una película que impide que las gotas se unan. En la mayonesa, el emulsionante es la lecitina de la yema de huevo. Otros emulsionantes son las proteínas de la leche, la mostaza, la goma arábiga y los detergentes. El tipo de emulsión que se forma depende, en general, de en cuál de los dos líquidos es más soluble el emulsionante.</p>
-<div class="nota extra obs"><p><b>Una emulsión puede separar agua sin romperse (observación principal).</b> Además de unirse, las gotas de aceite <i>suben</i>, porque el aceite es menos denso que el agua. Eso se llama cremado: arriba queda una capa blanca con las gotas amontonadas y abajo, agua clara. Las gotas siguen enteras y la emulsión se rehace con solo dar vuelta la probeta. La coalescencia, en cambio, no tiene vuelta sin agitar con energía y deja una capa de aceite libre arriba (<a href="https://pharmlabs.unc.edu/labexercises/compounding/emulsions" target="_blank" rel="noopener">Universidad de Carolina del Norte</a>).</p><p>El volumen de agua clara que pide el paso 3 mide las dos cosas juntas. Con 20 mL de aceite en gotas amontonadas, entre las gotas queda lugar para solo 7 a 11 mL de agua: el resto, <b>9 a 13 mL (45 a 65 %), puede separarse sin que se una una sola gota</b>. Para distinguirlos hay que anotar también el aceite libre de arriba; el <a href="#sim-estabilidad">simulador</a> permite probarlo.</p></div>
+<div class="nota extra"><p><b>Una emulsión puede separar agua sin romperse.</b> Además de unirse, las gotas de aceite <i>suben</i>, porque el aceite es menos denso que el agua. Eso se llama cremado: arriba queda una capa blanca con las gotas amontonadas y abajo, agua clara. Las gotas siguen enteras y la emulsión se rehace con solo dar vuelta la probeta. La coalescencia, en cambio, no tiene vuelta sin agitar con energía y deja una capa de aceite libre arriba (<a href="https://pharmlabs.unc.edu/labexercises/compounding/emulsions" target="_blank" rel="noopener">Universidad de Carolina del Norte</a>).</p><p>El volumen de agua clara que pide el paso 3 mide las dos cosas juntas. Con 20 mL de aceite en gotas amontonadas, entre las gotas queda lugar para solo 7 a 11 mL de agua: el resto, <b>9 a 13 mL (45 a 65 %), puede separarse sin que se una una sola gota</b>. Para distinguirlos hay que anotar también el aceite libre de arriba; el <a href="#sim-estabilidad">simulador</a> permite probarlo.</p></div>
 <div class="nota extra"><p><b>Prácticas relacionadas.</b> FQ-SUP-001 es la práctica digital FQ-051 (tensión superficial), FQ-SUP-002 es FQ-052 (concentración micelar crítica) y FQ-SUP-004 es FQ-054 (coloides y efecto Tyndall).</p></div>
 
 </section>
@@ -545,14 +553,14 @@ table.reg td.calc{text-align:right;font-weight:600}
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="56.3, 56.10">
 <header class="s-head"><div class="titles"><p class="kicker">Capítulo 56</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
 
-<p><b>Materiales.</b> Probetas de 50 mL con tapa (o tubos de ensayo grandes con tapón), cronómetro, portaobjetos, microscopio o lupa, conductímetro o circuito con pila y LED (TGL-010), batidor o mixer, bol y cucharas.</p>
-<p><b>Reactivos.</b> Aceite vegetal, agua, detergente, yema de huevo, mostaza, goma arábiga, solución de SDS al 1 %, azul de metileno (colorante hidrosoluble), manteca, leche y vinagre o jugo de limón.</p>
+<p><b>Materiales.</b> Probetas de 100 mL con tapa (o tubos de ensayo grandes con tapón), cronómetro, portaobjetos, microscopio o lupa, conductímetro o circuito con pila y LED (TGL-010), batidor o mixer, bol y cucharas, balanza, jeringas o pipetas de 1 mL, marcador, cubreobjetos y anteojos de seguridad.</p>
+<p><b>Reactivos.</b> Aceite vegetal, agua, detergente, yema de huevo, mostaza, goma arábiga, solución de SDS al 10 %, azul de metileno (colorante hidrosoluble), manteca, leche y vinagre o jugo de limón.</p>
 <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-<div class="nota extra obs"><p><b>Lo que falta en la lista.</b> Una balanza (para los 0,5 g de goma arábiga), jeringas o pipetas de 1 mL (detergente y SDS), un marcador para rotular las seis probetas y cubreobjetos.</p></div>
-<h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 56.10</span></h3>
+
+<h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 56.10</span></h3>
 <div class="fds-grid"><article class="fds"><h4>Aceite vegetal comestible (mezcla de triglicéridos)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article><article class="fds"><h4>Productos domésticos (lavandina, detergente, shampoo, gaseosa, café, etc.) (mezclas)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Según la etiqueta (la lavandina: GHS05, GHS09)</span></dd><dt>Indicaciones de peligro</dt><dd>Según la etiqueta; lavandina: H290, H314, H400 en concentrado (preliminar)</dd><dt>Estado de verificación</dt><dd>consultar etiquetas; nunca mezclar lavandina con ácidos ni con amoníaco</dd></dl></article><article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article><article class="fds"><h4>Dodecilsulfato de sodio (laurilsulfato, SDS) (C<sub>12</sub>H<sub>25</sub>OSO<sub>3</sub>Na)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS05 GHS07"></span>GHS02, GHS05, GHS07</dd><dt>Indicaciones de peligro</dt><dd>H228, H302, H315, H318, H335, H412 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar; sólido inflamable, polvo irritante: pesar sin generar polvo</dd></dl></article><article class="fds"><h4>Azul de metileno (solución para reductasa) (C<sub>16</sub>H<sub>18</sub>ClN<sub>3</sub>S)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302 para el sólido (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article><article class="fds"><h4>Leche (muestra alimentaria)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna; descartar si está alterada</dd><dt>Estado de verificación</dt><dd>no requiere FDS; no consumir muestras manipuladas en el laboratorio</dd></dl></article></div>
 <div class="nota extra"><p><b>Qué dicen los códigos de los reactivos que se usan.</b> H228: sólido inflamable. H302: nocivo en caso de ingestión. H315: provoca irritación cutánea. H318: provoca lesiones oculares graves. H335: puede irritar las vías respiratorias. H412: nocivo para los organismos acuáticos, con efectos nocivos duraderos.</p></div>
-<div class="nota extra obs"><p><b>Sobre las fichas.</b> Los códigos del azul de metileno coinciden con los de <a href="https://www.sigmaaldrich.com/product/sial/m9140" target="_blank" rel="noopener">Sigma-Aldrich</a>. Para el SDS, la <a href="https://www.sigmaaldrich.com/sds/sigma/l3771" target="_blank" rel="noopener">ficha del mismo proveedor</a> agrega H332 (nocivo si se inhala). Son peligros del sólido: la solución al 1 % es mucho menos peligrosa, así que conviene recibirla ya preparada. No tienen ficha propia la goma arábiga, la mostaza, la manteca ni el vinagre. La lavandina no se usa en esta práctica.</p></div>
+<div class="nota extra"><p><b>Sobre las fichas.</b> Los códigos del azul de metileno coinciden con los de <a href="https://www.sigmaaldrich.com/product/sial/m9140" target="_blank" rel="noopener">Sigma-Aldrich</a>. Para el SDS, la <a href="https://www.sigmaaldrich.com/sds/sigma/l3771" target="_blank" rel="noopener">ficha del mismo proveedor</a> agrega H332 (nocivo si se inhala). Son peligros del sólido: la solución al 10 % es menos peligrosa, pero también daña los ojos: conviene recibirla ya preparada y usar anteojos. No tienen ficha propia la goma arábiga, la mostaza, la manteca ni el vinagre. La lavandina no se usa en esta práctica.</p></div>
 
 </section>
 
@@ -560,34 +568,34 @@ table.reg td.calc{text-align:right;font-weight:600}
 <header class="s-head"><div class="titles"><p class="kicker">Capítulo 56</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
 
 <figure id="figura-56-1"><div class="fig561" id="fig561"></div><figcaption><b>Figura 56.1:</b> Estabilidad de emulsiones y papel del emulsionante.</figcaption></figure>
-<div class="nota extra obs"><p><b>“Emulsión estable” no quiere decir que no baje agua.</b> En la figura, las probetas con detergente y con yema quedan parejas de arriba abajo. Con agitación a mano las gotas son grandes y, con detergente, es esperable ver agua clara en el fondo en menos de una hora por cremado. Si eso pasa, la práctica no salió mal: hay que mirar si arriba apareció aceite libre.</p></div>
+<div class="nota extra"><p><b>“Emulsión estable” no quiere decir que no baje agua.</b> En la figura, las probetas con detergente y con yema quedan parejas de arriba abajo. Con agitación a mano las gotas son grandes y, con detergente, es esperable ver agua clara en el fondo en menos de una hora por cremado. Si eso pasa, la práctica no salió mal: hay que mirar si arriba apareció aceite libre.</p></div>
 <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
 <h3 class="parte"><span class="num">Parte 1</span>Estabilidad</h3>
 <ol class="pasos">
-<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar en cada probeta 20 mL de agua y 20 mL de aceite. Agregar: nada (control), 1 mL de detergente, media yema de huevo, una cucharadita de mostaza, 0,5 g de goma arábiga y 1 mL de SDS, respectivamente.</div></li>
-<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Tapar y agitar todas las probetas 30 veces, de la misma manera. Poner en marcha el cronómetro.</div></li>
-<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Registrar el volumen de fase acuosa clara separada en el fondo a los 1, 2, 5, 10, 30 y 60 minutos.<br><a class="ir no-print" href="#sim-estabilidad">Ensayarlo en el laboratorio virtual →</a></div></li>
+<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar en cada probeta 20 mL de agua y 20 mL de aceite. Agregar: nada (control), 1 mL de detergente, media yema de huevo, una cucharadita de mostaza, 5 g de goma arábiga (disueltos antes en los 20 mL de agua) y 1 mL de SDS al 10 %, respectivamente.</div></li>
+<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Tapar y agitar todas las probetas 30 veces, de la misma manera y a la vez, entre varias personas; si se agitan una por una, anotar la hora de cada una. Sujetar el tapón con un dedo. Poner en marcha el cronómetro.</div></li>
+<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Registrar el volumen de fase acuosa clara separada en el fondo a los 1, 2, 5, 10, 30 y 60 minutos. Registrar también el aceite libre de arriba. Al final, dar vuelta la probeta con suavidad: si vuelve a quedar pareja, era cremado; si queda aceite aparte, hubo coalescencia.<br><a class="ir no-print" href="#sim-estabilidad">Ensayarlo en el laboratorio virtual →</a></div></li>
 <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Observar una gota de cada emulsión al microscopio y comparar el tamaño de las gotas.<br><a class="ir no-print" href="#sim-micro">Ir al microscopio virtual →</a></div></li>
 </ol>
-<div class="nota extra obs"><p><b>El detergente y el SDS no van en dosis comparables.</b> 1 mL de SDS al 1 % aporta unos 0,01 g de tensioactivo. Un lavavajillas común tiene <a href="https://itemscatalogue.redcross.int/support--4/household--8/cleaning-products--19/dishwashing-liquid--HHYGDETE02.aspx" target="_blank" rel="noopener">alrededor de 10 a 15 %</a>, así que 1 mL aporta 0,10 a 0,15 g: diez a quince veces más. Si el SDS sale peor, puede ser por la dosis y no por la sustancia. Con 1 mL de SDS al 10 % se compararían de igual a igual. La <a href="#cobertura">calculadora de 56.7</a> muestra hasta qué tamaño de gota alcanza cada dosis.</p></div>
-<div class="nota extra obs"><p><b>La goma arábiga necesita agua antes que aceite.</b> En polvo forma grumos: conviene disolverla en los 20 mL de agua y esperar a que se hidrate. Además, la dosis es baja: las emulsiones de farmacia con goma arábiga usan <a href="https://pharmlabs.unc.edu/labexercises/compounding/emulsions" target="_blank" rel="noopener">4 partes de aceite, 2 de agua y 1 de goma</a>, que para 20 mL de aceite serían unos 5 g.</p></div>
-<div class="nota extra obs"><p><b>Casi no queda lugar para agitar.</b> Media yema ocupa unos 8 mL: con los 40 mL de líquido se llega a la marca de 48 mL de la probeta de 50 mL. Sin aire arriba, la mezcla casi no se mueve. Se puede trabajar con 15 mL y 15 mL en <i>todas</i> las probetas, o usar probetas de 100 mL.</p><p><b>El reloj es uno solo.</b> Las seis probetas deben agitarse a la vez, entre varias personas y contando en voz alta. Si se agitan una por una, hay que anotar la hora de cada una.</p></div>
+<div class="nota extra"><p><b>Por qué SDS al 10 %.</b> 1 mL de SDS al 1 % aporta unos 0,01 g de tensioactivo. Un lavavajillas común tiene <a href="https://itemscatalogue.redcross.int/support--4/household--8/cleaning-products--19/dishwashing-liquid--HHYGDETE02.aspx" target="_blank" rel="noopener">alrededor de 10 a 15 %</a>, así que 1 mL aporta 0,10 a 0,15 g: diez a quince veces más. Si el SDS sale peor, puede ser por la dosis y no por la sustancia. Con 1 mL al 10 % se comparan de igual a igual. La <a href="#cobertura">calculadora de 56.7</a> muestra hasta qué tamaño de gota alcanza cada dosis.</p></div>
+
+
 <h3 class="parte"><span class="num">Parte 2</span>Tipo de emulsión</h3>
 <ol class="pasos">
 <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Preparar una mayonesa: batir una yema con una cucharada de vinagre y agregar aceite en hilo (unos 150 mL) sin dejar de batir.<br><a class="ir no-print" href="#sim-mayonesa">Batirla en el laboratorio virtual →</a></div></li>
-<li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Para la mayonesa, la leche y la manteca: (a) colocar un poco en agua y observar si se dispersa; (b) espolvorear unos cristales de azul de metileno y observar si el color se difunde; (c) medir si conduce la corriente.<br><a class="ir no-print" href="#sim-tipo">Ir a los tres ensayos →</a></div></li>
+<li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Para la mayonesa, la leche y la manteca: (a) colocar un poco en agua y otro poco en aceite tibio y observar si se dispersa (la manteca, ablandada sin fundir); (b) espolvorear unos cristales de azul de metileno y observar si el color se difunde; (c) medir si conduce la corriente, lavando y secando los electrodos entre muestras; en la mayonesa, mejor con el conductímetro.<br><a class="ir no-print" href="#sim-tipo">Ir a los tres ensayos →</a></div></li>
 </ol>
-<div class="nota extra obs"><p><b>Tres cuidados para que los ensayos de tipo no engañen.</b> (1) La manteca fría es sólida y no se dispersa en agua ni en aceite: el ensayo (a) dice más si se la ablanda y se prueba también en aceite tibio, sin llegar a fundirla, porque fundida se separa. (2) En (c) hay que lavar y secar los electrodos entre muestras: una película de leche alcanza para que la manteca parezca conductora. (3) La mayonesa conduce mucho menos que la leche, porque el aceite ocupa la mayor parte del camino; el LED puede encender muy débil y conviene el conductímetro.</p></div>
+
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="56.5">
 <header class="s-head"><div class="titles"><p class="kicker">Capítulo 56</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
 
-<p class="lead">La práctica es de bajo riesgo. Los alimentos usados en el laboratorio no se consumen. El azul de metileno mancha.</p>
+<p class="lead">La práctica es de bajo riesgo. Los alimentos usados en el laboratorio no se consumen. El azul de metileno mancha. Usar anteojos al agitar las probetas con detergente o SDS. Lavarse las manos y limpiar la mesada después de usar huevo crudo, y avisar antes a quienes tengan alergia al huevo, la leche o la mostaza.</p>
 <p>Residuos: las emulsiones y el aceite no se vuelcan por la pileta; se reúnen en un recipiente para residuos de aceite (anexo A.3).</p>
 <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de los párrafos anteriores.</figcaption></figure>
-<div class="nota extra obs"><p><b>Huevo crudo.</b> Puede tener salmonela. Conviene lavarse las manos y limpiar la mesada después de usarlo, no dejar la mayonesa a temperatura ambiente de una clase para otra y avisar antes a quienes tengan alergia al huevo, a la leche o a la mostaza.</p><p><b>Anteojos al agitar.</b> El detergente y el SDS irritan los ojos y el tapón puede soltarse con la espuma: sostenerlo con un dedo.</p></div>
+
 
 </section>
 
@@ -615,13 +623,13 @@ table.reg td.calc{text-align:right;font-weight:600}
 <p class="note no-print">“Traer” completa solo las celdas vacías: lo que midas en la mesada real va primero.</p>
 <div class="bloque-extra" id="datos-extra">
 <span class="tag">Complementario</span>
-<h3 style="margin-top:4px">Lo que el cuadro no pide y hace falta</h3>
+<h3 style="margin-top:4px">Datos que completan el cuadro</h3>
 <div data-informe="Registro complementario de la parte 1" data-orden="2">
 <div class="tabla-wrap"><table class="reg" id="cuadro-extra" style="min-width:680px"><thead><tr><th>Emulsionante</th><th>Agua total en la probeta (mL)</th><th>Aceite libre arriba a los 60 min (mL)</th><th>Diámetro medio de las gotas (µm)</th><th>¿Se rehace al dar vuelta la probeta?</th></tr></thead><tbody></tbody></table></div>
 </div>
 <p class="note">El agua total viene cargada con 20 mL, como en 56.7. Corregila si querés contar el agua que aporta el emulsionante.</p>
 </div>
-<div class="nota extra obs"><p><b>El agua no siempre es 20 mL.</b> El detergente y el SDS agregan cerca de 1 mL de agua, media yema unos 4 mL y la cucharadita de mostaza otro tanto. Con el control no importa, pero en la yema y la mostaza dividir por 20 agranda el porcentaje hasta un quinto.</p></div>
+
 <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="5"><label for="obs-practica">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Espuma, grumos, color del agua separada, temperatura, quién agitó cada probeta…"></textarea></div>
 
 </section>
@@ -631,7 +639,7 @@ table.reg td.calc{text-align:right;font-weight:600}
 
 <p>Calcular, para cada emulsión, el porcentaje de agua separada:</p>
 <div class="formula" aria-label="porcentaje separada igual a 100 por V separado sobre V agua"><span class="up">% separada = 100 ×</span><span class="frac"><span><i>V</i><sub class="up">separado</sub></span><span><i>V</i><sub class="up">agua</sub></span></span></div>
-<p>y el tiempo en que se separa la mitad del agua.</p>
+<p>y el tiempo en que se separa la mitad del agua. <i>V</i><sub>agua</sub> es el agua total: los 20 mL más la que aporta el emulsionante (unos 4 mL la media yema o la mostaza; 1 mL el detergente o el SDS). Si no se llega a la mitad, informar “más de 60 min”; si se llega, interpolar entre las dos lecturas vecinas.</p>
 <div class="ejemplo"><p><b>Ejemplo.</b> Si en el control se separaron 18 mL de los 20 mL de agua a los 10 min, el 90 % del agua ya se separó; si con yema de huevo se separaron 1 mL en una hora, solo el 5 %.</p></div>
 <p><b>Fuentes de error:</b> agitación desigual entre probetas, cantidades de emulsionante no comparables (la yema y la mostaza no son sustancias puras), temperatura y dificultad para leer el límite entre las fases.</p>
 <div class="bloque-extra" id="calc-pct">
@@ -641,15 +649,15 @@ table.reg td.calc{text-align:right;font-weight:600}
 <div class="tabla-wrap"><table class="reg" id="tabla-pct" style="min-width:720px"><thead><tr><th>Emulsionante</th><th>1 min</th><th>2 min</th><th>5 min</th><th>10 min</th><th>30 min</th><th>60 min</th><th><i>t</i> de la mitad</th></tr></thead><tbody></tbody></table></div>
 <p class="explain" id="pct-lect"></p></div>
 </div>
-<div class="nota extra obs"><p><b>Muchas probetas no van a llegar a la mitad.</b> En esos casos la respuesta es “más de 60 min”, no un número. Cuando sí se llega, hay que interpolar entre dos lecturas: entre 10 y 30 min no se midió nada, así que el tiempo queda conocido con varios minutos de duda. La tabla lo hace con una recta entre las dos lecturas vecinas. Y como se vio en el fundamento, la mitad del agua puede separarse solo por cremado.</p></div>
+
 <div class="bloque-extra" id="cobertura">
 <span class="tag">Complementario</span>
 <h3 style="margin-top:4px">¿Alcanza el emulsionante para cubrir las gotas?</h3>
 <p>Partir 20 mL de aceite en gotas de diámetro <i>d</i> crea un área total de 6<i>V</i>/<i>d</i>. Cada molécula de tensioactivo cubre un área pequeña; si no alcanzan, las gotas se unen hasta que el área baja lo suficiente.</p>
-<div class="botones no-print"><button class="btn ghost sm" type="button" data-cob="sds">1 mL de SDS al 1 %</button><button class="btn ghost sm" type="button" data-cob="det">1 mL de detergente (12 %)</button></div>
+<div class="botones no-print"><button class="btn ghost sm" type="button" data-cob="sds">1 mL de SDS al 10 %</button><button class="btn ghost sm" type="button" data-cob="sds1">1 mL de SDS al 1 %</button><button class="btn ghost sm" type="button" data-cob="det">1 mL de detergente (12 %)</button></div>
 <div class="calc-z" style="margin-top:12px">
 <label class="campo">Aceite (mL)<input id="cb-v" inputmode="decimal" value="20" data-guardar></label>
-<label class="campo">Tensioactivo (mg)<input id="cb-m" inputmode="decimal" value="10" data-guardar></label>
+<label class="campo">Tensioactivo (mg)<input id="cb-m" inputmode="decimal" value="100" data-guardar></label>
 <label class="campo">Masa molar (g/mol)<input id="cb-M" inputmode="decimal" value="288,4" data-guardar></label>
 <label class="campo">Área por molécula (nm²)<input id="cb-a" inputmode="decimal" value="0,435" data-guardar></label>
 <label class="campo"><span>Diámetro de gota: <b id="cb-dv"></b></span><input type="range" id="cb-d" min="0" max="100" step="1" value="67" data-guardar></label>
@@ -711,7 +719,7 @@ table.reg td.calc{text-align:right;font-weight:600}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II (Fisicoquímica), capítulo 56, pp. 223–226. Gerardo Adrián Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -719,7 +727,7 @@ table.reg td.calc{text-align:right;font-weight:600}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -809,7 +817,7 @@ table.reg td.calc{text-align:right;font-weight:600}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1381,8 +1389,8 @@ table.reg td.calc{text-align:right;font-weight:600}
 /* =========================================================
    FQ-056 · Emulsiones: estabilidad y agentes emulsionantes
    (Tomo II, capítulo 56) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1417,8 +1425,8 @@ table.reg td.calc{text-align:right;font-weight:600}
     { k: 'det', n: 'Detergente', c: '1 mL de detergente', d0: 58, kd: .001, ko: .0002, eta: 1.05, ag: .9, vol: 1, esp: 5, sed: 0, col: '#2F64A3', m: 't' },
     { k: 'yema', n: 'Yema de huevo', c: 'media yema de huevo', d0: 27, kd: 0, ko: 0, eta: 1.8, ag: 4.3, vol: 8, esp: 0, sed: 0, col: '#C9801B', m: 'r' },
     { k: 'mos', n: 'Mostaza', c: 'una cucharadita de mostaza', d0: 48, kd: .001, ko: .0004, eta: 2.6, ag: 4, vol: 5, esp: 0, sed: .6, col: '#6A4C9C', m: 'd' },
-    { k: 'goma', n: 'Goma arábiga', c: '0,5 g de goma arábiga', d0: 82, kd: .006, ko: .004, eta: 1.6, ag: 0, vol: .3, esp: .8, sed: 0, col: '#138A82', m: 'v' },
-    { k: 'sds', n: 'SDS', c: '1 mL de SDS al 1 %', d0: 92, kd: .004, ko: .002, eta: 1, ag: 1, vol: 1, esp: 3, sed: 0, col: '#C2452D', m: 'x' }];
+    { k: 'goma', n: 'Goma arábiga', c: '5 g de goma arábiga', d0: 45, kd: .0008, ko: .0003, eta: 2.6, ag: 0, vol: 3, esp: .8, sed: 0, col: '#138A82', m: 'v' },
+    { k: 'sds', n: 'SDS', c: '1 mL de SDS al 10 %', d0: 60, kd: .001, ko: .0003, eta: 1, ag: 1, vol: 1, esp: 3, sed: 0, col: '#C2452D', m: 'x' }];
   const FI = 0.64;                                           // fracción de aceite en la crema (empaque al azar)
   const KS = 4e-5;                                           // mL de agua clara por minuto y por µm² (Stokes frenado, probeta de 22 mm)
   const DT = 0.05;
@@ -1444,17 +1452,17 @@ table.reg td.calc{text-align:right;font-weight:600}
   $('#fig-ow').innerHTML = `<svg viewBox="0 0 230 110" role="img" aria-label="Gotas de aceite, amarillas, dispersas en agua, celeste">${OW(230, 110, 26)}</svg>`;
   $('#fig-wo').innerHTML = `<svg viewBox="0 0 230 110" role="img" aria-label="Gotas de agua, celestes, dispersas en aceite, amarillo">${WO(230, 110, 26)}</svg>`;
 
-  /** Probeta de 50 mL. x: centro; y: base; h: alto de 50 mL; w: semiancho. s: {W,O,sed,tot,esp,mez} */
+  /** Probeta de s.cap mL (50 si no se indica). x: centro; y: base; h: alto de s.cap; w: semiancho. s: {W,O,sed,tot,esp,mez} */
   function probeta(x, y, h, w, s, det) {
-    const Y = v => y - v / 50 * h; let c = '';
+    const CAP = s.cap || 50, k = CAP / 50, Y = v => y - v / CAP * h; let c = '';
     const capa = (a, b, f, o) => { if (b > a) c += `<rect x="${x - w}" y="${Y(b).toFixed(1)}" width="${2 * w}" height="${(Y(a) - Y(b)).toFixed(1)}" fill="${f}"${o ? ` opacity="${o}"` : ''}/>`; };
     if (s.tot) {
       if (!s.mez) { capa(0, s.tot - 20, AGUA); capa(s.tot - 20, s.tot, ACEITE); }
       else { capa(0, s.W, AGUA, .75); capa(s.W, s.tot - s.O, CREMA); capa(s.tot - s.O, s.tot, ACEITE); if (s.sed) capa(0, s.sed, '#B98A2E'); }
       if (s.mez && s.W > .15) c += `<path d="M${x - w} ${Y(s.W)} H${x + w}" stroke="#8C7A3E" stroke-width="1"/>`;
-      if (s.esp > .1) { const n = Math.round(w / 3); for (let j = 0; j < Math.ceil(s.esp / 50 * h / 5); j++) for (let i = 0; i < n; i++) c += `<circle cx="${x - w + 3 + (i + (j % 2) / 2) * (2 * w - 5) / n}" cy="${Y(s.tot) - 2.5 - j * 5}" r="3" fill="#fff" stroke="#A9BAC2" stroke-width=".8"/>`; }
+      if (s.esp > .1) { const n = Math.round(w / 3); for (let j = 0; j < Math.ceil(s.esp / CAP * h / 5); j++) for (let i = 0; i < n; i++) c += `<circle cx="${x - w + 3 + (i + (j % 2) / 2) * (2 * w - 5) / n}" cy="${Y(s.tot) - 2.5 - j * 5}" r="3" fill="#fff" stroke="#A9BAC2" stroke-width=".8"/>`; }
     }
-    for (let v = 0; v <= 50; v += det ? 1 : 5) { const g = v % 10 === 0, m = v % 5 === 0; c += `<path d="M${x - w} ${Y(v)} h${(g ? .9 : m ? .7 : .4) * w}" stroke="#4A6A7C" stroke-width="${g ? 1.3 : .9}"/>`; if (g && v && s.num) c += `<text x="${x + w + 4}" y="${Y(v) + 4}" class="svg-n">${v}</text>`; }
+    for (let v = 0; v <= CAP; v += (det ? 1 : 5) * k) { const g = v % (10 * k) === 0, m = v % (5 * k) === 0; c += `<path d="M${x - w} ${Y(v)} h${(g ? .9 : m ? .7 : .4) * w}" stroke="#4A6A7C" stroke-width="${g ? 1.3 : .9}"/>`; if (g && v && s.num) c += `<text x="${x + w + 4}" y="${Y(v) + 4}" class="svg-n">${v}</text>`; }
     c += `<path d="M${x - w - 4} ${y - h * 1.2} L${x - w} ${y - h * 1.17} V${y} H${x + w} V${y - h * 1.17} L${x + w + 4} ${y - h * 1.2}" fill="none" stroke="#5F7F93" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x - w - 10} ${y + 9} L${x - w - 3} ${y} H${x + w + 3} L${x + w + 10} ${y + 9} Z" fill="#DCE8EE" stroke="#5F7F93" stroke-width="1.8" stroke-linejoin="round"/>`;
     if (s.tapa) c += `<path d="M${x - w - 6} ${y - h * 1.29} H${x + w + 6} L${x + w - 2} ${y - h * 1.13} H${x - w + 2} Z" fill="#8C989E" stroke="#4A5A63" stroke-width="1.6" stroke-linejoin="round"/>`;
     return c;
@@ -1485,8 +1493,9 @@ table.reg td.calc{text-align:right;font-weight:600}
     bol: '<path d="M10 66 H90 Q88 116 60 120 H40 Q12 116 10 66 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M16 80 H84 Q80 112 58 115 H42 Q20 112 16 80 Z" fill="#F7E3A0"/><path d="M66 74 L92 34" stroke="#AEB8BD" stroke-width="5" stroke-linecap="round"/>'
   };
   const pieza = (k, t) => `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${esc(t)}">${PROPIOS[k]}</svg>`;
-  PROPIOS.aceite = FRASCO('Aceite', '#F2CE4E'); PROPIOS.det = FRASCO('Detergente', '#5CC9A9').replace('9.5px', '8.6px'); PROPIOS.huevo = HUEVO; PROPIOS.sds = FRASCO('SDS', '#EAF3F8', '1 %'); PROPIOS.azul = FRASCO('Azul de', '#2F4FA3', 'metileno'); PROPIOS.leche = FRASCO('Leche', '#FDFCF7');
-  $('#galeria-materiales').innerHTML = [['prob', 'Probeta de 50 mL con tapa'], ['crono', 'Cronómetro'], ['porta', 'Portaobjetos'], ['micro', 'Microscopio o lupa'], ['led', 'Circuito con pila y LED'], ['batidor', 'Batidor'], ['bol', 'Bol y cuchara'], ['aceite', 'Aceite vegetal'], ['det', 'Detergente'], ['huevo', 'Yema de huevo'], ['sds', 'SDS al 1 %'], ['azul', 'Azul de metileno'], ['leche', 'Leche']].map(([k, t]) => `<div>${pieza(k, t)}${esc(t)}</div>`).join('');
+  PROPIOS.bal = '<rect x="10" y="88" width="80" height="30" rx="5" fill="#DCE4E8" stroke="#5F7F93" stroke-width="2"/><rect x="20" y="78" width="60" height="7" rx="3" fill="#A7B0B5" stroke="#5F7F93"/><rect x="28" y="96" width="44" height="14" rx="2" fill="#CFE9C6" stroke="#33424A"/>'; PROPIOS.jer = '<rect x="38" y="44" width="24" height="62" rx="3" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/><path d="M50 106 V128 M50 44 V20 M38 20 H62 M32 44 H68" stroke="#5F7F93" stroke-width="3"/><path d="M38 56 h8 M38 68 h8 M38 80 h8 M38 92 h8" stroke="#33424A"/>'; PROPIOS.marc = '<g transform="rotate(35 50 70)"><rect x="40" y="38" width="20" height="74" rx="3" fill="#20272C"/><path d="M42 38 L47 20 H53 L58 38 Z" fill="#4A5A63"/><rect x="40" y="62" width="20" height="22" fill="#fff"/></g>'; PROPIOS.ant = '<path d="M8 58 H92 V78 Q90 92 74 92 Q58 92 54 78 H46 Q42 92 26 92 Q10 92 8 78 Z" fill="#DCEFF7" stroke="#33424A" stroke-width="3"/><path d="M8 62 L2 52 M92 62 L98 52" stroke="#33424A" stroke-width="3"/>';
+  PROPIOS.aceite = FRASCO('Aceite', '#F2CE4E'); PROPIOS.det = FRASCO('Detergente', '#5CC9A9').replace('9.5px', '8.6px'); PROPIOS.huevo = HUEVO; PROPIOS.sds = FRASCO('SDS', '#EAF3F8', '10 %'); PROPIOS.azul = FRASCO('Azul de', '#2F4FA3', 'metileno'); PROPIOS.leche = FRASCO('Leche', '#FDFCF7');
+  $('#galeria-materiales').innerHTML = [['prob', 'Probeta de 100 mL con tapa'], ['crono', 'Cronómetro'], ['porta', 'Portaobjetos'], ['micro', 'Microscopio o lupa'], ['led', 'Circuito con pila y LED'], ['batidor', 'Batidor'], ['bol', 'Bol y cuchara'], ['aceite', 'Aceite vegetal'], ['det', 'Detergente'], ['huevo', 'Yema de huevo'], ['sds', 'SDS al 10 %'], ['azul', 'Azul de metileno'], ['leche', 'Leche'], ['bal', 'Balanza'], ['jer', 'Jeringa de 1 mL'], ['marc', 'Marcador'], ['ant', 'Anteojos de seguridad']].map(([k, t]) => `<div>${pieza(k, t)}${esc(t)}</div>`).join('');
 
   /* ---------- Pictogramas ---------- */
   (function () {
@@ -1573,12 +1582,12 @@ table.reg td.calc{text-align:right;font-weight:600}
         <div class="grupo"><p id="s1-cual"></p><div class="lect"><label class="campo">Agua clara, abajo (mL)<input id="s1-W" inputmode="decimal" autocomplete="off"></label><label class="campo">Aceite libre, arriba (mL)<input id="s1-O" inputmode="decimal" autocomplete="off"></label></div><div class="botones"><button class="btn sm" type="button" data-a="anotar">Anotar lectura</button><button class="btn ghost sm" type="button" data-a="ayuda">Que otro lea las demás</button></div></div>
         <p class="explain" id="s1-msg" aria-live="polite"></p></div></div>
       <div id="s1-reg"></div>
-      <p class="modelo"><b>Modelo.</b> Cada emulsión tiene un diámetro medio de gota que baja con la cantidad de agitaciones. Las gotas suben según la ley de Stokes, frenadas porque están muy juntas, y pueden unirse y formar aceite libre. En la crema, el aceite ocupa el 64 % del volumen. <b>Del manual</b> salen las cantidades, los tiempos y dos resultados del ejemplo de 56.7: 18 mL a los 10 min en el control y 1 mL en una hora con yema. <b>Todo lo demás es estimado</b>: tamaños de gota, viscosidades, velocidad de coalescencia, espuma y el orden entre detergente, mostaza, goma arábiga y SDS. En cada ensayo cambia un poco, como en la mesada. Volúmenes que aportan media yema y la mostaza: 8 y 5 mL, también aproximados.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada emulsión tiene un diámetro medio de gota que baja con la cantidad de agitaciones. Las gotas suben según la ley de Stokes, frenadas porque están muy juntas, y pueden unirse y formar aceite libre. En la crema, el aceite ocupa el 64 % del volumen. <b>De la práctica</b> salen las cantidades, los tiempos y dos resultados del ejemplo de 56.7: 18 mL a los 10 min en el control y 1 mL en una hora con yema. <b>Todo lo demás es estimado</b>: tamaños de gota, viscosidades, velocidad de coalescencia, espuma y el orden entre detergente, mostaza, goma arábiga y SDS. En cada ensayo cambia un poco, como en la mesada. Volúmenes que aportan media yema, la mostaza y la goma arábiga: 8, 5 y 3 mL, también aproximados.</p>`;
     const decir = (t, m) => { const e = $('#s1-msg'); e.innerHTML = t; e.classList.toggle('mal', !!m); };
     const prox = () => TM.find(t => t > S1.t + 1e-6);
     function pintar() {
       const ag = anim === 'ag', nc = ($('#s1-esc').clientWidth || 720) < 520 ? 3 : 6;
-      $('#s1-esc').innerHTML = `<svg viewBox="0 0 ${nc * 120} ${nc === 3 ? 660 : 330}" role="group" aria-label="Seis probetas de 50 mL"><rect width="720" height="660" fill="#F7FAFA"/><rect y="284" width="720" height="6" fill="#D9E2DF"/><rect y="614" width="720" height="6" fill="#D9E2DF"/>${EMU.map((e, i) => { const x = 60 + i % nc * 120, s = est(i); return `<g transform="translate(0 ${Math.floor(i / nc) * 330})" data-i="${i}" tabindex="0" role="button" aria-pressed="${S1.sel === i}" aria-label="Probeta con ${e.c}"><rect x="${x - 56}" y="4" width="112" height="322" rx="10" fill="transparent" ${S1.sel === i ? 'class="tb-sel"' : ''}/><g class="${ag ? 'agitando' : ''}">${probeta(x, 274, 190, 21, Object.assign(s, { num: true }))}</g><text x="${x}" y="307" text-anchor="middle" class="svg-tb" style="font-size:14px">${e.n}</text>${S1.lec[i][S1.t] ? `<text x="${x}" y="322" text-anchor="middle" class="svg-n" style="font-size:11.5px">✓ leída</text>` : ''}</g>`; }).join('')}</svg>`;
+      $('#s1-esc').innerHTML = `<svg viewBox="0 0 ${nc * 120} ${nc === 3 ? 660 : 330}" role="group" aria-label="Seis probetas de 100 mL"><rect width="720" height="660" fill="#F7FAFA"/><rect y="284" width="720" height="6" fill="#D9E2DF"/><rect y="614" width="720" height="6" fill="#D9E2DF"/>${EMU.map((e, i) => { const x = 60 + i % nc * 120, s = est(i); return `<g transform="translate(0 ${Math.floor(i / nc) * 330})" data-i="${i}" tabindex="0" role="button" aria-pressed="${S1.sel === i}" aria-label="Probeta con ${e.c}"><rect x="${x - 56}" y="4" width="112" height="322" rx="10" fill="transparent" ${S1.sel === i ? 'class="tb-sel"' : ''}/><g class="${ag ? 'agitando' : ''}">${probeta(x, 274, 190, 21, Object.assign(s, { num: true, cap: 100 }))}</g><text x="${x}" y="307" text-anchor="middle" class="svg-tb" style="font-size:14px">${e.n}</text>${S1.lec[i][S1.t] ? `<text x="${x}" y="322" text-anchor="middle" class="svg-n" style="font-size:11.5px">✓ leída</text>` : ''}</g>`; }).join('')}</svg>`;
       const e = EMU[S1.sel], s = est(S1.sel);
       /* lupa: dos ventanas, fondo e interfase superior */
       const vent = (y0, v0, tit) => { const k = 15, Y = v => y0 + 130 - (v - v0) * k; let c = ''; const cap = (a, b, f) => { a = Math.max(a, v0); b = Math.min(b, v0 + 130 / k); if (b > a) c += `<rect x="70" y="${Y(b)}" width="190" height="${Y(a) - Y(b)}" fill="${f}"/>`; };
@@ -1613,7 +1622,7 @@ table.reg td.calc{text-align:right;font-weight:600}
       const g = ev.target.closest('[data-i]'); if (g) { S1.sel = +g.dataset.i; $('#s1-W').value = $('#s1-O').value = ''; g1(); pintar(); return; }
       const n = ev.target.closest('[data-n]'); if (n) { S1.n = +n.dataset.n; g1(); pintar(); return; }
       const b = ev.target.closest('[data-a]'); if (!b || b.disabled || anim) return; const a = b.dataset.a;
-      if (a === 'cargar') { S1.fase = 1; decir('Cada probeta tiene 20 mL de agua, 20 mL de aceite y su emulsionante. Fijate hasta dónde llega el líquido en la de yema: casi no queda aire para agitar.'); }
+      if (a === 'cargar') { S1.fase = 1; decir('Cada probeta tiene 20 mL de agua, 20 mL de aceite y su emulsionante. En la de yema el líquido llega a unos 48 mL: en una probeta de 50 mL no quedaría aire para agitar.'); }
       if (a === 'agitar') { anim = 'ag'; pintar(); decir(`Agitando ${S1.n} veces…`); setTimeout(() => { anim = false; S1.fase = 2; S1.t = 0; S1.tb = EMU.map(e => ({ W: 0, O: 0, d: e.d0 * Math.pow(30 / S1.n, .4) * U(.95, 1.05), f: U(.94, 1.06) })); g1(); pintar(); decir('Todas quedaron blancas y parejas. El cronómetro está en marcha.'); LD.emit('sim1'); }, REDUCIR ? 50 : 1300); return; }
       if (a === 'seguir') { correr(prox()); return; }
       if (a === 'vaciar') { const k = S1.sel; S1 = nuevo1(); S1.sel = k; decir('Probetas limpias.'); LD.emit('sim1'); }
@@ -1649,7 +1658,7 @@ table.reg td.calc{text-align:right;font-weight:600}
         <div class="botones"><button class="btn ghost sm" type="button" data-b="campo">Mover el portaobjetos</button><button class="btn ghost sm" type="button" data-b="borrar">Borrar medidas</button></div>
         <div class="readouts" id="s2-ro"></div><p class="explain" id="s2-msg" aria-live="polite"></p>
         <button class="btn sm" type="button" data-b="pasar">Pasar el promedio al registro</button></div></div>
-      <p class="modelo"><b>Modelo.</b> La muestra está diluida con agua para que las gotas no se tapen. Los diámetros se reparten al azar alrededor del promedio que usa el simulador anterior, que es estimado y no del manual. La medida se redondea a la división de la escala.</p>`;
+      <p class="modelo"><b>Modelo.</b> La muestra está diluida con agua para que las gotas no se tapen. Los diámetros se reparten al azar alrededor del promedio que usa el simulador anterior, que es estimado. La medida se redondea a la división de la escala.</p>`;
     const cv = $('#s2-cv'), x = cv.getContext('2d'), esc2 = () => campo / 40;          // valor de una división
     const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2832 * Math.random());
     function armar() {
@@ -1697,7 +1706,7 @@ table.reg td.calc{text-align:right;font-weight:600}
         <div class="grupo"><p>Aceite</p><span class="seg" role="group" aria-label="Cómo cae el aceite"><button type="button" data-q="0">Cortar</button>${Q.map(([t, q]) => `<button type="button" data-q="${q}">${t}</button>`).join('')}</span></div>
         <div class="readouts" id="s3-ro"></div><p class="explain" id="s3-msg" aria-live="polite"></p>
         <div class="botones"><button class="btn ghost sm" type="button" data-b="otra">Empezar otra</button><button class="btn ghost sm" type="button" data-b="rescatar">Rescatar con otra yema</button></div></div></div>
-      <p class="modelo"><b>Modelo.</b> El batidor incorpora por segundo el 15 % del aceite suelto. Si el aceite suelto supera el 35 % de lo que ya está emulsionado, o si el aceite pasa del 90 % del total, la emulsión se invierte. <b>Esos tres números y los caudales son elegidos</b> para mostrar el efecto, no medidos. Del manual: una yema, una cucharada de vinagre y unos 150 mL de aceite. La yema (17 g, la mitad agua) y el vinagre (15 mL) dan unos 23 mL de fase acuosa. El tiempo corre seis veces más rápido.</p>`;
+      <p class="modelo"><b>Modelo.</b> El batidor incorpora por segundo el 15 % del aceite suelto. Si el aceite suelto supera el 35 % de lo que ya está emulsionado, o si el aceite pasa del 90 % del total, la emulsión se invierte. <b>Esos tres números y los caudales son elegidos</b> para mostrar el efecto, no medidos. Datos de la práctica: una yema, una cucharada de vinagre y unos 150 mL de aceite. La yema (17 g, la mitad agua) y el vinagre (15 mL) dan unos 23 mL de fase acuosa. El tiempo corre seis veces más rápido.</p>`;
     const msg = (t, m) => { const e = $('#s3-msg'); if (e._t === t) return; e._t = t; e.innerHTML = t; e.classList.toggle('mal', !!m); };
     const total = () => M.Vw + M.E + M.F;
     const fijo = (() => { const r = azar(17); return Array.from({ length: 170 }, () => [r(), r(), r()]); })();
@@ -1761,7 +1770,7 @@ table.reg td.calc{text-align:right;font-weight:600}
       <div class="botones"><label class="check"><input type="checkbox" id="s4-ac"> En el primer ensayo usar aceite en lugar de agua (control agregado)</label></div>
       <div class="grupo" style="margin-top:12px"><p>¿De qué tipo es?</p><div class="botones"><button class="btn ghost sm" type="button" data-r="1">Aceite en agua (O/W)</button><button class="btn ghost sm" type="button" data-r="0">Agua en aceite (W/O)</button></div></div>
       <p class="explain" id="s4-msg" aria-live="polite" style="margin-top:12px"></p>
-      <p class="modelo"><b>Modelo.</b> Es cualitativo: muestra lo que se espera según qué líquido es la fase continua. Los tipos de la mayonesa, la leche y la manteca son los del manual. La conductividad de la leche (4,0 a 5,5 mS/cm) es de <a href="https://agriculture.institute/milk-production-and-quality/electrical-conductivity-of-milk" target="_blank" rel="noopener">bibliografía</a>; el brillo con mayonesa es estimado. La mayonesa cortada y el ensayo en aceite no están en el manual.</p>`;
+      <p class="modelo"><b>Modelo.</b> Es cualitativo: muestra lo que se espera según qué líquido es la fase continua. Los tipos de la mayonesa, la leche y la manteca son los de la práctica. La conductividad de la leche (4,0 a 5,5 mS/cm) es de <a href="https://agriculture.institute/milk-production-and-quality/electrical-conductivity-of-milk" target="_blank" rel="noopener">bibliografía</a>; el brillo con mayonesa es estimado. La mayonesa cortada y el ensayo en aceite son agregados.</p>`;
     const pt = (() => { const r = azar(41); return Array.from({ length: 60 }, () => [r(), r(), r()]); })();
     function pintar() {
       const m = X[sel], ac = $('#s4-ac').checked, a = t.agua || 0, z = t.azul || 0, l = t.luz || 0;
@@ -1895,7 +1904,7 @@ table.reg td.calc{text-align:right;font-weight:600}
     L.classList.toggle('mal', C < A);
   }
   $('#cobertura').addEventListener('input', cobertura);
-  $('#cobertura').addEventListener('click', ev => { const b = ev.target.closest('[data-cob]'); if (!b) return; const s = b.dataset.cob === 'sds'; poner('cb-m', s ? '10' : '120'); poner('cb-M', s ? '288,4' : '420'); });
+  $('#cobertura').addEventListener('click', ev => { const b = ev.target.closest('[data-cob]'); if (!b) return; const s = b.dataset.cob !== 'det'; poner('cb-m', { sds: '100', sds1: '10', det: '120' }[b.dataset.cob]); poner('cb-M', s ? '288,4' : '420'); });
 
   ['#cuadro-56-1', '#cuadro-extra'].forEach(s => { $(s).addEventListener('input', calcular); $(s).addEventListener('change', calcular); });
   $('#cuadro-tipo').addEventListener('change', tipos);

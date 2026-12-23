@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -509,7 +519,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -560,7 +570,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
       <div class="pila">
         <label class="campo"><span>Temperatura: <b id="ft-v">25</b> °C</span><input type="range" id="ft-t" min="15" max="30" step="0.5" value="25"></label>
         <div class="tabla-wrap" style="margin:0"><table class="reg" id="ft-tabla" style="min-width:0"><thead><tr><th>Líquido</th><th><i>ρ</i> a 20 °C</th><th><i>ρ</i> a <span id="ft-v2">25</span> °C</th><th>Cambio</th></tr></thead><tbody></tbody></table></div>
-        <p class="note">Densidades en g mL<sup>−1</sup>. Valores a 20 °C de 13.8 (leche: 1,031, el centro del intervalo) y agua del cuadro A.14. Las variaciones con la temperatura de los otros tres líquidos son valores aproximados de tablas generales, tomados como lineales: <b>no son datos del manual</b>.</p>
+        <p class="note">Densidades en g mL<sup>−1</sup>. Valores a 20 °C de 13.8 (leche: 1,031, el centro del intervalo) y agua del cuadro A.14. Las variaciones con la temperatura de los otros tres líquidos son valores aproximados de tablas generales, tomados como lineales.</p>
       </div>
     </div>
   </div>
@@ -571,7 +581,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 13</p><h2>Objetivos</h2></div><div class="meta"></div></header>
   <ul class="orig objetivos">
     <li>Calibrar un picnómetro y una pipeta aforada usando agua como líquido de referencia.</li>
-    <li>Determinar la densidad de la leche, la glicerina y el etanol con ambos instrumentos.</li>
+    <li>Determinar la densidad de la leche, la glicerina y el etanol con ambos instrumentos (la glicerina, solo con el picnómetro).</li>
     <li>Comparar la exactitud y la precisión de los dos métodos.</li>
   </ul>
   <div class="nota extra">
@@ -582,20 +592,16 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="13.3, 13.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 13</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza (preferentemente de 0,01 g o mejor), picnómetro de 10 mL, pipeta aforada (de 5 mL o 25 mL), pera de goma o propipeta, pipetas Pasteur, vaso de precipitados de 100 mL y termómetro.</p>
-  <p><b>Reactivos.</b> Agua destilada, etanol, glicerina y leche.</p>
+  <p><b>Materiales.</b> Balanza (preferentemente de 0,01 g o mejor; 0,001 g si se quiere detectar leche aguada), picnómetro de 10 mL, pipeta aforada de 25 mL, pera de goma o propipeta, pipetas Pasteur, vaso de precipitados de 100 mL, papel absorbente y termómetro.</p>
+  <p><b>Reactivos.</b> Agua destilada, etanol absoluto o de 96 % en volumen (anotar cuál), glicerina y leche.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>¿Qué etanol?</b> La lista dice “etanol” y 13.8 da como referencia 0,789 g mL<sup>−1</sup>, que es el valor del etanol absoluto. El alcohol de uso habitual en el laboratorio escolar es de 96 % en volumen y tiene alrededor de 0,807 g mL<sup>−1</sup> a 20 °C. Quien use alcohol 96° y compare con 0,789 va a encontrar un “error” de +2,3 % aunque haya medido perfectamente. Conviene que la lista aclare la graduación, o que 13.8 dé los dos valores. Algo parecido, en el otro sentido, pasa con la glicerina, que absorbe humedad del aire: con agua, su densidad baja.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>¿Pipeta de 5 mL o de 25 mL?</b> No da lo mismo. Con una balanza de 0,01 g, la masa de líquido sale de restar dos pesadas (Δ<i>m</i> = 0,02 g): en 5 mL de agua eso es un 0,4 %, y en 25 mL, un 0,08 %. Para comparar los métodos (tercer objetivo) hay que tener en cuenta que el picnómetro es de 10 mL. La lista tampoco menciona el papel absorbente que pide el paso 3.</p>
-  </div>
+  
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 13.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 13.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
     <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
@@ -611,11 +617,9 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
 
   <figure id="figura-13-1">
     <div class="fig131" id="fig131"></div>
-    <figcaption><b>Figura 13.1:</b> Uso del picnómetro para medir la densidad de líquidos.</figcaption>
+    <figcaption><b>Figura 13.1:</b> Uso del picnómetro para medir la densidad de líquidos (con los datos del ejemplo de 13.7).</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Sobre la figura 13.1.</b> (1) El picnómetro dibujado es de 25 mL y la lista de 13.3 pide uno de 10 mL. (2) Las lecturas no corresponden a ningún líquido de la práctica: 49,215 − 25,354 = 23,861 g en 25 mL dan 0,954 g mL<sup>−1</sup>; con agua a 20 °C el lleno debería marcar unos 50,31 g. (3) En la figura <i>m</i><sub>1</sub> es la masa con “el líquido”, mientras que en el paso 3 y en la ecuación 13.2 <i>m</i><sub>1</sub> es la masa con agua. Además, <i>V</i> no es el valor grabado sino el volumen calibrado. (4) La pipeta descarga con la punta en el aire, y el paso 6 pide apoyarla en la pared del vaso. En el redibujo se conservaron los textos y los números; se corrigió solo la posición de la punta y el nivel del picnómetro del panel 3, que en el original no llega al tapón.</p>
-  </div>
+  
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
 
@@ -636,26 +640,24 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
 
   <h3 class="parte"><span class="num">Parte 3</span>Densidad de la leche, la glicerina y el etanol</h3>
   <ol class="pasos" start="8">
-    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Repetir los procedimientos anteriores con cada líquido. Antes de cambiar de líquido, enjuagar el material con una pequeña porción del líquido siguiente y secar el exterior.</div></li>
-    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>La glicerina es muy viscosa: cargar la pipeta lentamente y esperar a que escurra por completo antes de retirarla.<br><a class="ir no-print" href="#sim-pip">Ver qué pasa con la glicerina en la pipeta →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Hacer al menos dos determinaciones por líquido.</div></li>
+    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Repetir los procedimientos anteriores con cada líquido. Antes de cambiar de líquido, lavar el material con agua (con detergente después de la leche), enjuagarlo con agua destilada y después con una pequeña porción del líquido siguiente y secar el exterior.</div></li>
+    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>La glicerina es muy viscosa: determinarla solo con el picnómetro, cargándolo despacio para no atrapar burbujas.<br><a class="ir no-print" href="#sim-pip">Ver qué pasa con la glicerina en la pipeta →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Hacer al menos tres determinaciones por líquido.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>El enjuague del paso 8.</b> Enjuagar con el líquido siguiente funciona entre líquidos parecidos y fluidos, pero en este orden trae dos problemas: la glicerina es tan viscosa que una porción pequeña no arrastra la leche, y el etanol coagula las proteínas de la leche que hayan quedado y las deja pegadas al vidrio. Es más seguro lavar con agua (y detergente después de la leche) entre un líquido y otro, y recién entonces enjuagar con una porción del siguiente. El picnómetro también se puede secar por dentro enjuagándolo con etanol y dejándolo evaporar, lejos de toda llama.</p>
+  <div class="nota extra">
+    <p>El picnómetro también se puede secar por dentro enjuagándolo con etanol y dejándolo evaporar, lejos de toda llama. Si queda agua, el volumen de líquido siguiente es menor y la densidad sale mal.</p>
   </div>
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="13.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 13</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El etanol es inflamable: trabajar sin llamas encendidas en la mesada. Usar siempre la pera o propipeta; está prohibido pipetear con la boca. La leche no debe consumirse. Los restos de etanol y glicerina se recuperan en frascos rotulados para reutilizarlos o se descartan diluidos según la tabla del anexo A.3. La leche se descarta por la pileta con abundante agua.</p>
+  <p class="lead">El etanol es inflamable: trabajar sin llamas encendidas en la mesada. Usar siempre la pera o propipeta; está prohibido pipetear con la boca. La leche no debe consumirse. Los restos de etanol y glicerina se recuperan en frascos rotulados para reutilizarlos; el etanol que no se reutiliza va a “Solventes no halogenados” (anexo A.3). Usar leche pasteurizada, que se descarta por la pileta con abundante agua; la leche cruda se inactiva antes.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>El anexo A.3 dice otra cosa.</b> El párrafo permite descartar el etanol “diluido según la tabla del anexo A.3”, pero en esa tabla (cuadro A.4) el etanol figura entre los solventes no halogenados: recipiente de solventes, recuperar por destilación si es posible y entregar a gestor, sin mención de diluirlo. La glicerina no aparece en ninguna categoría. Y la leche, si es cruda, está en “Biológicos”: se inactiva antes de descartarla; por la pileta solo correspondería la leche comercial pasteurizada. Sugerencia: “el etanol se recupera o se junta con los solventes no halogenados”, agregar la glicerina al cuadro A.4 y aclarar qué leche se usa.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
@@ -680,7 +682,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
         <tbody></tbody>
       </table>
     </div>
-    <p class="cuadro-cap"><b>Cuadro 13.1:</b> Registro con picnómetro. Repetir la tabla para la pipeta. Temperatura de trabajo: <input class="t-in" id="c131-pic-T" data-guardar inputmode="decimal" aria-label="Temperatura de trabajo con picnómetro (°C)"> °C.</p>
+    <p class="cuadro-cap"><b>Cuadro 13.1:</b> Registro con picnómetro (una fila por determinación). Repetir la tabla para la pipeta. Temperatura de trabajo: <input class="t-in" id="c131-pic-T" data-guardar inputmode="decimal" aria-label="Temperatura de trabajo con picnómetro (°C)"> °C.</p>
     <p class="note" id="c131-pic-nota" aria-live="polite"></p>
   </div>
   <div class="botones no-print">
@@ -703,9 +705,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
     <button class="btn ghost sm" type="button" data-csv="pip">Descargar CSV</button>
   </div>
   <p class="note"><span class="tag">Complementario</span> La columna “Det.” agrega lugar para repetir cada determinación (paso 10). Las celdas violetas se calculan solas: hacé al menos una cuenta a mano para verificarlas. “Traer” completa solo las celdas vacías: lo que midas en la mesada real va primero.</p>
-  <div class="nota extra obs">
-    <p><b>Dos determinaciones y una sola fila.</b> El paso 10 pide al menos dos determinaciones por líquido, pero el cuadro 13.1 tiene una fila por líquido. Además, para comparar la <i>precisión</i> (tercer objetivo y pregunta 2) hace falta ver la dispersión, y con dos valores el desvío estándar dice muy poco (con <i>n</i> = 2, la <i>t</i> del cuadro A.9 es 12,71). Convendría pedir tres y agregar las filas; el cuadro tampoco reserva un lugar para anotar el volumen calibrado que sale del agua.</p>
-  </div>
+  
 
   <div class="tabla-wrap" style="margin-top:28px">
     <table class="reg" id="cuadro-13-2" style="min-width:620px">
@@ -728,21 +728,19 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
     <span class="grp"><span><i>V</i><sub>pic</sub></span><span class="up">=</span><span class="frac"><span><i>m</i><sub>1</sub> − <i>m</i><sub>0</sub></span><span><i>ρ</i><sub>agua</sub>(<i>T</i>)</span></span></span>
     <span class="grp"><span><i>ρ</i><sub>líquido</sub></span><span class="up">=</span><span class="frac"><span><i>m</i><sub>pic+líquido</sub> − <i>m</i><sub>0</sub></span><span><i>V</i><sub>pic</sub></span></span></span><span class="up eq-n">(13.2)</span>
   </div>
-  <p>El mismo cálculo se aplica a la pipeta, usando <i>m</i><sub>3</sub> − <i>m</i><sub>2</sub>.</p>
+  <p>El mismo cálculo se aplica a la pipeta, usando <i>m</i><sub>3</sub> − <i>m</i><sub>2</sub>, para la leche y el etanol. Para la glicerina no vale: la calibración con agua no cuenta la película gruesa que deja en la pared.</p>
   <div class="ejemplo">
-    <p><b>Ejemplo.</b> Picnómetro vacío 15,42 g; lleno de agua a 20 °C, 25,40 g. Entonces <i>V</i><sub>pic</sub> = 9,98/0,9982 = 10,00 mL. Si lleno de etanol pesa 23,31 g, <i>ρ</i> = 7,89/10,00 = 0,789 g mL<sup>−1</sup>.</p>
+    <p><b>Ejemplo.</b> Picnómetro vacío 15,42 g; lleno de agua a 20 °C, 25,40 g. Entonces <i>V</i><sub>pic</sub> = 9,98/0,9982 = 10,00 mL. Si lleno de etanol pesa 23,31 g, <i>ρ</i> = 7,89/10,00 = 0,789 g mL<sup>−1</sup>. Con Δ<i>m</i> = 0,02 g en cada diferencia de pesadas, 0,02/7,89 + 0,02/9,98 = 0,45 %, y <i>ρ</i> = (0,789 ± 0,004) g mL<sup>−1</sup>.</p>
   </div>
   <p><b>Fuentes de error:</b> líquido adherido al exterior, burbujas atrapadas (sobre todo con glicerina y leche), evaporación del etanol durante la pesada, drenaje incompleto de la pipeta y diferencia de temperatura entre la calibración y la medición.</p>
-  <div class="nota extra obs">
-    <p><b>Observación principal: la pipeta calibrada con agua no entrega el mismo volumen de glicerina.</b> “El mismo cálculo se aplica a la pipeta” supone que <i>V</i> vale para cualquier líquido. En el picnómetro es cierto, porque es un volumen <i>contenido</i>. La pipeta, en cambio, está hecha para <i>verter</i>: siempre queda una película en la pared, y la calibración con agua descuenta la película <i>del agua</i>. La glicerina es unas 1400 veces más viscosa y deja una película mucho más gruesa. Una estimación con la ley de escurrimiento de películas da cerca de un 5 % menos de volumen entregado si la pipeta de 5 mL se retira al minuto, y todavía un 2 a 3 % menos después de esperar entre 5 y 10 minutos como pide el paso 9 (con la de 25 mL, alrededor de un 2 %, pero tarda unos 20 minutos en descargar). La densidad sale baja en esa proporción. Esperar ayuda cada vez menos: el espesor disminuye solo con la raíz cuadrada del tiempo. No es un descuido del operador sino un límite del método, y convendría que 13.7 lo diga. Se evita pesando la pipeta cargada y descargada, o usando solo el picnómetro para la glicerina.</p>
+  <div class="nota extra">
+    <p><b>Por qué la pipeta falla con la glicerina.</b> El picnómetro mide un volumen <i>contenido</i>, igual para cualquier líquido. La pipeta <i>vierte</i>, y siempre queda una película en la pared. La de glicerina es mucho más gruesa que la de agua, y esperar ayuda cada vez menos, porque el espesor baja solo con la raíz cuadrada del tiempo. En el <a href="#sim-pip">simulador de la pipeta</a> se puede ver cuánto baja la densidad.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>El ejemplo no informa la incertidumbre.</b> La sección se llama “análisis de errores”, pero el resultado queda sin ella. Con Δ<i>m</i> = 0,02 g por diferencia de pesadas (balanza de 0,01 g): 0,02/7,89 + 0,02/9,98 = 0,45 %, es decir, <i>ρ</i> = (0,789 ± 0,004) g mL<sup>−1</sup>.</p>
-  </div>
+  
 
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
-    <h3 style="margin-top:4px">Verificar el ejemplo del manual</h3>
+    <h3 style="margin-top:4px">Verificar el ejemplo de la práctica</h3>
     <div class="readouts" id="ej-ro"></div>
     <p class="note" style="margin-top:10px">Reuniendo las dos ecuaciones 13.2, <i>ρ</i><sub>líquido</sub> = <i>ρ</i><sub>agua</sub>(<i>T</i>) · <i>m</i><sub>líquido</sub>/<i>m</i><sub>agua</sub>. El volumen se cancela: lo único que importa es que sea <i>el mismo</i> con los dos líquidos. Por eso tampoco influye casi nada el empuje del aire que se corrige con el factor <i>Z</i> en TGL-003: en el etanol y en la glicerina cambia el resultado en unos 0,0003 g mL<sup>−1</sup>.</p>
   </div>
@@ -757,15 +755,15 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
 <!-- ============ 10 · RESULTADOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="13.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 13</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Construir una tabla comparativa con la densidad de cada líquido obtenida con cada instrumento, el valor de referencia y el error relativo porcentual. Valores aproximados a 20 °C: etanol 0,789 g mL<sup>−1</sup>; glicerina 1,261 g mL<sup>−1</sup>; leche entera 1,028 g mL<sup>−1</sup> a 1,034 g mL<sup>−1</sup>. Indicar la fuente de los datos tabulados.</p>
+  <p>Construir una tabla comparativa con la densidad de cada líquido obtenida con cada instrumento, el valor de referencia y el error relativo porcentual. Valores aproximados a 20 °C: etanol absoluto 0,789 g mL<sup>−1</sup>; etanol de 96 %, 0,807 g mL<sup>−1</sup>; glicerina 1,261 g mL<sup>−1</sup>; leche entera 1,028 g mL<sup>−1</sup> a 1,034 g mL<sup>−1</sup>. Si se trabaja a otra temperatura, corregir la referencia: el etanol absoluto, por ejemplo, tiene 0,785 g mL<sup>−1</sup> a 25 °C. Indicar la fuente de los datos tabulados.</p>
 
   <div class="bloque-extra" id="comparativa">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tabla comparativa con tus datos</h3>
     <div class="calc-z">
       <label class="campo">Apreciación de la balanza<select id="cmp-dm" data-guardar><option value="0.01">0,01 g</option><option value="0.001">0,001 g</option><option value="0.1">0,1 g</option></select></label>
-      <label class="campo">Comparar con el valor de referencia<select id="cmp-ref" data-guardar><option value="20">a 20 °C (el del manual)</option><option value="T">llevado a la temperatura de trabajo</option></select></label>
-      <label class="campo">Etanol usado<select id="cmp-et" data-guardar><option value="abs">absoluto (el del manual, 0,789)</option><option value="96">96 % en volumen (0,807)</option></select></label>
+      <label class="campo">Comparar con el valor de referencia<select id="cmp-ref" data-guardar><option value="T">llevado a la temperatura de trabajo</option><option value="20">a 20 °C</option></select></label>
+      <label class="campo">Etanol usado<select id="cmp-et" data-guardar><option value="abs">absoluto (0,789)</option><option value="96">96 % en volumen (0,807)</option></select></label>
     </div>
     <div data-informe="Tabla comparativa (13.8)" data-orden="4">
       <div class="tabla-wrap" style="margin-top:12px">
@@ -778,8 +776,8 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
       <p class="note" id="cmp-nota" style="margin-top:10px"></p>
     </div>
   </div>
-  <div class="nota extra obs">
-    <p><b>Los valores de referencia son a 20 °C, y la práctica se hace a la temperatura del día.</b> El fundamento insiste en informar la temperatura, pero 13.8 compara sin corregirla. A 25 °C el etanol tiene unos 0,785 g mL<sup>−1</sup>: compararlo con 0,789 suma un −0,5 % que no es error de medición y es mayor que la incertidumbre del picnómetro. En la tabla podés elegir contra qué valor comparar.</p>
+  <div class="nota extra">
+    <p>En la tabla podés elegir contra qué valor comparar: el de 20 °C o el llevado a tu temperatura de trabajo.</p>
   </div>
 
   <div class="bloque-extra" id="aguado">
@@ -793,13 +791,13 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
     <p class="explain" id="ag-msg" style="margin-top:12px"></p>
     <p class="note">Mezcla ideal (sin contracción de volumen) de una leche de 1,031 g mL<sup>−1</sup> con agua a 20 °C. La incertidumbre es solo la de las pesadas, sumada como en A.5.6.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Con una balanza de 0,01 g la leche queda en el límite.</b> El intervalo de referencia de la leche entera va de 1,028 a 1,034, o sea ±0,003 g mL<sup>−1</sup>. Con el picnómetro de 10 mL y 0,01 g la incertidumbre es de ±0,004: más ancha que el intervalo. Se puede distinguir la leche del agua, pero no una leche normal de una con un 10 % de agua agregada, que es lo que sugiere la pregunta 3. Para eso hacen falta una balanza de 0,001 g o un lactodensímetro.</p>
+  <div class="nota extra">
+    <p><b>Leche aguada.</b> Con el picnómetro de 10 mL y la balanza de 0,01 g se distingue la leche del agua, pero no una leche normal de otra con un 10 % de agua. Para eso hacen falta la balanza de 0,001 g o un lactodensímetro.</p>
   </div>
 
   <div class="pregunta" data-informe="Comparación con los valores de referencia (13.8)" data-orden="7">
     <label for="disc-ref" style="font-weight:600">Comparar tus valores con los de referencia e indicar la fuente de los datos tabulados.</label>
-    <textarea id="disc-ref" data-guardar placeholder="Escribí tu comparación y la fuente (por ejemplo, el manual, sección 13.8, o un manual de datos)…"></textarea>
+    <textarea id="disc-ref" data-guardar placeholder="Escribí tu comparación y la fuente (por ejemplo, la sección 13.8 o un manual de datos)…"></textarea>
   </div>
 </section>
 
@@ -843,7 +841,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 13, pp. 53–56, y anexos A.3, A.5 y A.7.3. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -851,7 +849,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -941,7 +939,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1513,8 +1511,8 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
 /* =========================================================
    QGI-002 · Determinación de la densidad de líquidos
    (Tomo I, capítulo 13) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1533,7 +1531,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
   LD.iniciar({ codigo: 'QGI-002', titulo: 'Determinación de la densidad de líquidos' });
 
   /* =======================================================
-     Datos del manual (cuadro 13.2 y 13.8) y del modelo
+     Datos de la práctica (cuadro 13.2 y 13.8) y del modelo
      ======================================================= */
   const TABLA = [[15, 0.9991], [18, 0.9986], [20, 0.9982], [22, 0.9978], [25, 0.9970], [30, 0.9957]];   // cuadro 13.2
   /** Densidad del agua del cuadro 13.2, interpolada; NaN fuera de 15–30 °C. */
@@ -1649,7 +1647,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
     ['Etanol', 'inflamable: sin llamas encendidas en la mesada', `<svg viewBox="0 0 120 100"><path d="M60 16 C44 36 40 50 44 64 Q48 80 60 80 Q72 80 76 64 C80 50 72 40 60 16 Z" fill="#E98B2A"/><path d="M60 44 C52 56 52 66 56 74 L64 74 C68 66 68 56 60 44 Z" fill="#F6D04D"/>${NO}</svg>`],
     ['Pera o propipeta', 'usarla siempre; está prohibido pipetear con la boca', `<svg viewBox="0 0 120 100">${PERA(60, 66, 1)}<path d="M57 66 L57 96 M63 66 L63 96" stroke="#5F7F93" stroke-width="2.4"/></svg>`],
     ['Leche', 'es una muestra de laboratorio: no debe consumirse', `<svg viewBox="0 0 120 100"><path d="M42 20 L46 82 Q46 86 50 86 L70 86 Q74 86 74 82 L78 20 Z" fill="#F4F9FB" stroke="#5F7F93" stroke-width="2"/><path d="M44 40 L47 82 Q47 84 50 84 L70 84 Q73 84 73 82 L76 40 Z" fill="#FBF6E6" stroke="#B7A777"/>${NO}</svg>`],
-    ['Residuos', 'etanol y glicerina, a frascos rotulados; la leche, a la pileta con abundante agua', `<svg viewBox="0 0 120 100"><rect x="12" y="30" width="36" height="58" rx="5" fill="#DCEBF5" stroke="#5F7F93" stroke-width="2"/><rect x="21" y="18" width="18" height="12" rx="2" fill="#6A4C9C"/><rect x="17" y="48" width="26" height="18" fill="#fff" stroke="#9AA5AB"/><path d="M21 54 h18 M21 60 h12" stroke="#16222A" stroke-width="1.6"/><path d="M60 62 H112 L107 86 H65 Z" fill="#E6EEF8" stroke="#5F7F93" stroke-width="2"/><path d="M86 18 v16 q0 7 -5 10" fill="none" stroke="#5F7F93" stroke-width="5" stroke-linecap="round"/><path d="M80 48 v10" stroke="#2F7FB0" stroke-width="3" stroke-dasharray="3 3"/></svg>`]
+    ['Residuos', 'etanol y glicerina, a frascos rotulados; la leche pasteurizada, a la pileta con abundante agua', `<svg viewBox="0 0 120 100"><rect x="12" y="30" width="36" height="58" rx="5" fill="#DCEBF5" stroke="#5F7F93" stroke-width="2"/><rect x="21" y="18" width="18" height="12" rx="2" fill="#6A4C9C"/><rect x="17" y="48" width="26" height="18" fill="#fff" stroke="#9AA5AB"/><path d="M21 54 h18 M21 60 h12" stroke="#16222A" stroke-width="1.6"/><path d="M60 62 H112 L107 86 H65 Z" fill="#E6EEF8" stroke="#5F7F93" stroke-width="2"/><path d="M86 18 v16 q0 7 -5 10" fill="none" stroke="#5F7F93" stroke-width="5" stroke-linecap="round"/><path d="M80 48 v10" stroke="#2F7FB0" stroke-width="3" stroke-dasharray="3 3"/></svg>`]
   ].map(([t, d, s]) => `<div class="seg-card">${s}<b>${t}</b>${d}</div>`).join('');
 
   /* ---------- Figura 13.1 (redibujo) ---------- */
@@ -1658,22 +1656,22 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
     const fl = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#16222A" stroke-width="1.4"/><circle cx="${x2}" cy="${y2}" r="2.2" fill="#16222A"/>`;
     const pan = (n, x, l) => `<rect x="${x}" y="206" width="196" height="344" rx="10" fill="#FBFDFF" stroke="#9CC6E8" stroke-width="1.5"/><circle cx="${x + 20}" cy="228" r="12" fill="#1F6FB8"/><text x="${x + 20}" y="233" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="IBM Plex Sans, sans-serif">${n}</text>${l.map((t, i) => `<text x="${x + 38}" y="${227 + i * 16}" class="f-t">${t}</text>`).join('')}`;
     $('#fig131').innerHTML = `<div class="f-p"><svg viewBox="0 0 620 556" role="img" aria-label="Uso del picnómetro: pesarlo vacío, llenarlo hasta que el exceso salga por el capilar, secar el exterior sin tocar el capilar y pesar">
-      <g transform="translate(110 8)">${pic({ rotulo: '25 mL' })}</g>
+      <g transform="translate(110 8)">${pic({ rotulo: '10 mL' })}</g>
       <text x="18" y="120" class="f-t">Picnómetro</text>${fl(86, 118, 122, 144)}
       <text x="222" y="28" class="f-t">Tapa con capilar</text>${fl(218, 25, 178, 30)}
       <rect x="250" y="66" width="140" height="74" rx="10" fill="#FFF3CF" stroke="#8A6D1E" stroke-width="1.5"/>
-      <text x="264" y="110" class="f-eq" font-style="italic">ρ =</text><text x="342" y="96" text-anchor="middle" class="f-eq" style="font-size:18px">(m₁ − m₀)</text><line x1="302" x2="382" y1="104" y2="104" stroke="#16222A" stroke-width="1.6"/><text x="342" y="128" text-anchor="middle" class="f-eq" font-style="italic">V</text>
-      <text x="402" y="82" class="f-n" style="font-size:11.5px">m₀: masa del picnómetro vacío</text><text x="402" y="106" class="f-n" style="font-size:11.5px">m₁: masa del picnómetro con el líquido</text><text x="402" y="130" class="f-n" style="font-size:11.5px">V: volumen del picnómetro</text>
-      ${pan(1, 6, ['Pesar el picnómetro', 'vacío.'])}<g transform="translate(44 300)">${pic({ rotulo: '25 mL' })}</g><text x="14" y="296" class="f-n" style="font-size:11.5px">Picnómetro vacío</text>${fl(70, 302, 92, 350)}${bal(45, 487, 'm₀', '25,354 g')}
-      ${pan(2, 212, ['Llenar con el líquido', 'hasta el capilar', '(que el exceso escurra', 'por el capilar).'])}<g transform="translate(236 310)">${pic({ rotulo: '25 mL', liq: 'agua', lleno: 1, capilar: 'lleno', exceso: true })}</g>${['Exceso de', 'líquido', '(escurre por', 'el capilar)'].map((t, i) => `<text x="330" y="${306 + i * 13}" class="f-n" style="font-size:11px">${t}</text>`).join('')}
-      ${pan(3, 418, ['Secar el exterior', 'con papel sin tocar', 'el capilar y pesar.'])}<g transform="translate(440 300)">${pic({ rotulo: '25 mL', liq: 'agua', lleno: 1, capilar: 'lleno' })}</g><g transform="translate(534 402)">${PAPEL}</g><text x="562" y="378" class="f-n" style="font-size:11.5px">Papel</text>${fl(574, 383, 566, 404)}${bal(441, 487, 'm₁', '49,215 g')}
+      <text x="264" y="110" class="f-eq" font-style="italic">ρ =</text><text x="342" y="96" text-anchor="middle" class="f-eq" style="font-size:18px">(m − m₀)</text><line x1="302" x2="382" y1="104" y2="104" stroke="#16222A" stroke-width="1.6"/><text x="342" y="128" text-anchor="middle" class="f-eq" font-style="italic">V</text>
+      <text x="402" y="82" class="f-n" style="font-size:11.5px">m₀: masa del picnómetro vacío</text><text x="402" y="106" class="f-n" style="font-size:11.5px">m: masa del picnómetro con el líquido</text><text x="402" y="130" class="f-n" style="font-size:11.5px">V: volumen calibrado con agua</text>
+      ${pan(1, 6, ['Pesar el picnómetro', 'vacío.'])}<g transform="translate(44 300)">${pic({ rotulo: '10 mL' })}</g><text x="14" y="296" class="f-n" style="font-size:11.5px">Picnómetro vacío</text>${fl(70, 302, 92, 350)}${bal(45, 487, 'm₀', '15,42 g')}
+      ${pan(2, 212, ['Llenar con el líquido', 'hasta el capilar', '(que el exceso escurra', 'por el capilar).'])}<g transform="translate(236 310)">${pic({ rotulo: '10 mL', liq: 'etanol', lleno: 1, capilar: 'lleno', exceso: true })}</g>${['Exceso de', 'líquido', '(escurre por', 'el capilar)'].map((t, i) => `<text x="330" y="${306 + i * 13}" class="f-n" style="font-size:11px">${t}</text>`).join('')}
+      ${pan(3, 418, ['Secar el exterior', 'con papel sin tocar', 'el capilar y pesar.'])}<g transform="translate(440 300)">${pic({ rotulo: '10 mL', liq: 'etanol', lleno: 1, capilar: 'lleno' })}</g><g transform="translate(534 402)">${PAPEL}</g><text x="562" y="378" class="f-n" style="font-size:11.5px">Papel</text>${fl(574, 383, 566, 404)}${bal(441, 487, 'm', '23,31 g')}
     </svg></div>
     <div class="f-p"><svg viewBox="0 0 300 556" role="img" aria-label="Pipeta aforada de 25 mL con pera de goma descargando en un vaso sobre la balanza">
       <g transform="translate(62 372)">${vaso(25)}</g>${pipeta(147, 82, 455, 'agua', .5, '25 mL')}${PERA(147, 84, 1.1)}
       <text x="190" y="44" class="f-t">Pera de goma</text><text x="190" y="60" class="f-t">(o propipeta)</text>${fl(186, 48, 168, 50)}
       <text x="196" y="250" class="f-t">Pipeta</text><text x="196" y="266" class="f-t">aforada</text><text x="196" y="282" class="f-t">(25 mL)</text>${fl(192, 262, 166, 270)}
       <text x="216" y="410" class="f-t">Vaso</text>${fl(212, 406, 152, 414)}
-      ${bal(52, 482, 'm', '38,720 g')}
+      ${bal(52, 482, 'm₃', '38,72 g')}
     </svg></div>
     <div class="f-banner">${['Secar el exterior sin tocar el capilar (si se absorbe líquido del capilar, cambia el volumen).', 'Usar pera o propipeta.'].map(t => `<div style="border-color:#D0021B;background:#FFFBF2"><svg viewBox="0 0 40 40"><path d="M20 4 L38 35 H2 Z" fill="#fff" stroke="#D0021B" stroke-width="3.5" stroke-linejoin="round"/><rect x="18.2" y="14" width="3.6" height="11" rx="1.6" fill="#D0021B"/><circle cx="20" cy="29.5" r="2.2" fill="#D0021B"/></svg>${t}</div>`).join('')}</div>`;
   })();
@@ -1875,7 +1873,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
     const raiz = $('#sim-pic');
     const st = { liq: 'agua', lleno: 0, tapa: true, burb: 0, moj: 0, tocado: 0, mano: false, resto: 0, prev: null, exceso: false, m0: null, m0Obs: [], m1: null, m1d: [], ult: null, ap: LAB.ap };
     raiz.innerHTML = `
-      <h3>1 · Picnómetro de 10 mL <span class="ref manual">Pasos 1 a 4 y 8 a 10</span></h3>
+      <h3>1 · Picnómetro de 10 mL <span class="ref sec">Pasos 1 a 4 y 8 a 10</span></h3>
       <p class="note">Pesalo vacío, llenalo, tapalo, secalo por fuera y pesalo de nuevo. Primero con agua; después, con cada líquido.</p>
       ${segLiq('pn')}
       <div class="sim-grid pn-grid">
@@ -1904,7 +1902,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
           <div class="botones"><button class="btn" type="button" id="pn-calc">Calcular y registrar</button><button class="btn ghost" type="button" id="pn-rep" disabled>Repetir con la misma técnica</button></div>
         </div>
       </div>
-      <p class="modelo"><b>Modelo.</b> El volumen real del picnómetro se sortea una vez (difiere del grabado entre 0,04 y 0,12 mL) y cada llenado lo repite con un desvío de 0,0015 mL. Masa de líquido = volumen × densidad a la temperatura de trabajo, más los errores de técnica: burbujas de 0,05 a 0,25 mL, exterior mojado 0,05 a 0,2 g, 0,02 a 0,05 mL absorbidos del capilar, 3 °C de calentamiento con la mano, y 0,08 mL de resto si no se lava (el enjuague arrastra el 92 %, o el 65 % si hay glicerina). Densidades: agua, cuadro A.14; los otros, 13.8 con una variación lineal con la temperatura de −0,0003 (leche), −0,00065 (glicerina) y −0,00085 g mL<sup>−1</sup> °C<sup>−1</sup> (etanol); etanol 96 %, 0,807 g mL<sup>−1</sup>. Salvo los valores de 13.8 y del anexo, <b>no son datos del manual</b>. No se modelan el empuje del aire, la dilatación del vidrio ni la evaporación por el capilar, que es despreciable por su sección.</p>`;
+      <p class="modelo"><b>Modelo.</b> El volumen real del picnómetro se sortea una vez (difiere del grabado entre 0,04 y 0,12 mL) y cada llenado lo repite con un desvío de 0,0015 mL. Masa de líquido = volumen × densidad a la temperatura de trabajo, más los errores de técnica: burbujas de 0,05 a 0,25 mL, exterior mojado 0,05 a 0,2 g, 0,02 a 0,05 mL absorbidos del capilar, 3 °C de calentamiento con la mano, y 0,08 mL de resto si no se lava (el enjuague arrastra el 92 %, o el 65 % si hay glicerina). Densidades: agua, cuadro A.14; los otros, 13.8 con una variación lineal con la temperatura de −0,0003 (leche), −0,00065 (glicerina) y −0,00085 g mL<sup>−1</sup> °C<sup>−1</sup> (etanol); etanol 96 %, 0,807 g mL<sup>−1</sup>. Salvo los valores de 13.8 y del anexo. No se modelan el empuje del aire, la dilatación del vidrio ni la evaporación por el capilar, que es despreciable por su sección.</p>`;
     const msg = $('#pn-msg', raiz);
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
     const dib = (x) => pic(Object.assign({ liq: st.liq, lleno: st.lleno, tapa: st.tapa, capilar: st.lleno >= 1 ? (st.tocado ? 'bajo' : 'lleno') : null, exceso: st.exceso, mojado: st.moj > 0 && st.lleno >= 1, burbujas: st.burb > 0, rotulo: '10 mL' }, x));
@@ -2035,7 +2033,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
     const st = { ins: g.ins || 'p5', liq: 'agua', fase: 'vacia', h: 0, ojo: .5, burb: 0, aire: false, sopla: false, espera: 0, resto: 0, prev: null, vasoV: 0, vasoMoj: 0, quieto: 0, m2: null, m2Obs: [], m3: null, ult: null, ap: LAB.ap, d: null };
     const PARAL = 3;   // mm de corrimiento aparente con el ojo en el extremo
     raiz.innerHTML = `
-      <h3>2 · Pipeta aforada y pera <span class="ref manual">Pasos 5 a 10</span></h3>
+      <h3>2 · Pipeta aforada y pera <span class="ref sec">Pasos 5 a 10</span></h3>
       <p class="note">Pesá el vaso vacío, cargá la pipeta por encima del aforo, enrasá con el ojo a la altura de la marca, descargá en el vaso y pesalo de nuevo.</p>
       <div class="reg-sel"><div class="seg" id="pp-ins" role="group" aria-label="Pipeta"><button type="button" data-i="p5">Pipeta de 5 mL</button><button type="button" data-i="p25">Pipeta de 25 mL</button></div></div>
       ${segLiq('pp')}
@@ -2073,7 +2071,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
           <div class="botones"><button class="btn" type="button" id="pp-calc">Calcular y registrar</button><button class="btn ghost" type="button" id="pp-rep" disabled>Repetir con la misma técnica</button></div>
         </div>
       </div>
-      <p class="modelo"><b>Modelo.</b> El volumen que cada pipeta entrega con agua se sortea una vez (difiere del grabado hasta 0,03 mL en la de 5 y 0,06 mL en la de 25, el doble de la tolerancia clase A del cuadro A.8) y se repite con un desvío de 0,003 y 0,008 mL. Un milímetro en el aforo equivale a 0,013 y 0,020 mL; con el ojo en el extremo del control la marca se corre 3 mm. La película que queda en la pared tiene un espesor medio (2/3)·√(<i>μL</i>/<i>ρgt</i>), la ley del escurrimiento por gravedad, con 19 y 60 cm<sup>2</sup> de vidrio mojado; <i>t</i> es la mitad del tiempo de descarga más la espera. La descarga de la glicerina se calcula como flujo laminar por una punta cónica de 1 mm. Viscosidades a 20 °C: agua 1,0; etanol 1,2; leche 2,0; glicerina 1412 mPa s. Última gota: 0,03 y 0,05 mL. Evaporación del etanol en el vaso: 0,009 g/min. Son valores de tablas generales o estimaciones de orden de magnitud: <b>no son datos del manual</b>, y el porcentaje exacto con glicerina depende de la forma de cada pipeta.</p>`;
+      <p class="modelo"><b>Modelo.</b> El volumen que cada pipeta entrega con agua se sortea una vez (difiere del grabado hasta 0,03 mL en la de 5 y 0,06 mL en la de 25, el doble de la tolerancia clase A del cuadro A.8) y se repite con un desvío de 0,003 y 0,008 mL. Un milímetro en el aforo equivale a 0,013 y 0,020 mL; con el ojo en el extremo del control la marca se corre 3 mm. La película que queda en la pared tiene un espesor medio (2/3)·√(<i>μL</i>/<i>ρgt</i>), la ley del escurrimiento por gravedad, con 19 y 60 cm<sup>2</sup> de vidrio mojado; <i>t</i> es la mitad del tiempo de descarga más la espera. La descarga de la glicerina se calcula como flujo laminar por una punta cónica de 1 mm. Viscosidades a 20 °C: agua 1,0; etanol 1,2; leche 2,0; glicerina 1412 mPa s. Última gota: 0,03 y 0,05 mL. Evaporación del etanol en el vaso: 0,009 g/min. Son valores de tablas generales o estimaciones de orden de magnitud: <b>son valores del modelo</b>, y el porcentaje exacto con glicerina depende de la forma de cada pipeta.</p>`;
     const msg = $('#pp-msg', raiz);
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
     const P = () => PIP[st.ins];
@@ -2205,11 +2203,11 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
   /* =======================================================
      Cuadro 13.1 (picnómetro y pipeta)
      ======================================================= */
-  const DETS = { agua: 2, leche: 3, glicerina: 3, etanol: 3 };
+  const DETS = { agua: 3, leche: 3, glicerina: 3, etanol: 3 };
   ['pic', 'pip'].forEach(ins => {
     $(`#c131-${ins} tbody`).innerHTML = ORDEN.map(k => Array.from({ length: DETS[k] }, (_, i) => {
       const id = `c-${ins}-${k}-${i + 1}`, et = `${LIQ[k].n}, determinación ${i + 1}`;
-      return `<tr>${i === 0 ? `<th scope="rowgroup" rowspan="${DETS[k]}">${LIQ[k].n}</th>` : ''}<td class="cx">${i + 1}</td><td class="num"><input id="${id}-v" data-guardar inputmode="decimal" aria-label="Recipiente vacío (g), ${et}"></td><td class="num"><input id="${id}-l" data-guardar inputmode="decimal" aria-label="Lleno (g), ${et}"></td><td class="num calc" id="${id}-m">—</td><td class="num calc" id="${id}-V">—</td><td class="num calc" id="${id}-r">—</td></tr>`;
+      return `<tr>${i === 0 ? `<th scope="rowgroup" rowspan="${DETS[k]}">${LIQ[k].n}${ins === 'pip' && k === 'glicerina' ? ' (optativa: ver paso 9)' : ''}</th>` : ''}<td class="cx">${i + 1}</td><td class="num"><input id="${id}-v" data-guardar inputmode="decimal" aria-label="Recipiente vacío (g), ${et}"></td><td class="num"><input id="${id}-l" data-guardar inputmode="decimal" aria-label="Lleno (g), ${et}"></td><td class="num calc" id="${id}-m">—</td><td class="num calc" id="${id}-V">—</td><td class="num calc" id="${id}-r">—</td></tr>`;
     }).join('')).join('');
   });
   LD.vincular($('#datos'));
@@ -2292,7 +2290,7 @@ table.c131 td.cx{text-align:center;color:var(--ink-3)}
   function pintarComp(rs) {
     $('#tabla-cmp tbody').innerHTML = rs.map(o => `<tr><td>${LIQ[o.k].n}</td><td>${NOM[o.ins]}</td><td class="num">${o.n}</td><td class="num">${num(o.r, 4)}</td><td class="num">${o.n > 1 ? num(o.s, 4) : '—'}</td><td class="num"><b style="white-space:nowrap">${o.res.txt}</b></td><td class="num">${o.amp ? num(o.ref - o.amp, 3) + ' a ' + num(o.ref + o.amp, 3) : num(o.ref, 3)}</td><td class="num">${signo(100 * o.e, 2)} %${o.dentro ? '<br>dentro del intervalo' : ''}</td></tr>`).join('') || '<tr><td colspan="8">Completá el cuadro 13.1 con el agua, la temperatura y al menos un líquido.</td></tr>';
     const el = $('#graf-err');
-    $('#cmp-nota').innerHTML = rs.length ? `<i>s</i> es el desvío estándar (A.5.4). La incertidumbre del resultado es la mayor entre la de las pesadas, Δ<i>ρ</i>/<i>ρ</i> = 2Δ<i>b</i>/<i>m</i><sub>líquido</sub> + 2Δ<i>b</i>/<i>m</i><sub>agua</sub> (Δ<i>b</i>: apreciación de la balanza), y la semidiferencia entre los valores extremos. Para la leche, el error se calcula respecto del centro del intervalo. Referencias: ${$('#cmp-ref').value === 'T' ? 'llevadas a la temperatura de trabajo (corrección complementaria)' : 'a 20 °C, de 13.8'}${$('#cmp-et').value === '96' ? '; etanol de 96 % en volumen, 0,807 (no es del manual)' : ''}.` : '';
+    $('#cmp-nota').innerHTML = rs.length ? `<i>s</i> es el desvío estándar (A.5.4). La incertidumbre del resultado es la mayor entre la de las pesadas, Δ<i>ρ</i>/<i>ρ</i> = 2Δ<i>b</i>/<i>m</i><sub>líquido</sub> + 2Δ<i>b</i>/<i>m</i><sub>agua</sub> (Δ<i>b</i>: apreciación de la balanza), y la semidiferencia entre los valores extremos. Para la leche, el error se calcula respecto del centro del intervalo. Referencias: ${$('#cmp-ref').value === 'T' ? 'llevadas a la temperatura de trabajo (corrección complementaria)' : 'a 20 °C, de 13.8'}${$('#cmp-et').value === '96' ? '; etanol de 96 % en volumen, 0,807' : ''}.` : '';
     if (!rs.length) { el.innerHTML = '<div class="graf-vacio">Con tus datos, acá aparece el error relativo de cada método.</div>'; return; }
     const W = 720, x0 = 150, x1 = 690, A = 44, F = 30, H = A + rs.length * F + 58;
     let mx = Math.max(.6, ...rs.map(o => 100 * (Math.abs(o.e) + o.dr / o.ref))) * 1.12;

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -420,8 +428,8 @@ table.reg.c271{min-width:0;width:max-content}
 table.reg.c271 th,table.reg.c271 td{padding:5px 4px;text-align:center;font-size:14px}
 table.reg.c271 th[scope=row],table.reg.c271 thead th:first-child{position:sticky;left:0;z-index:1;background:var(--frasco-soft);text-align:left;padding:5px 10px;white-space:nowrap}
 table.reg.c271 td input{width:64px;padding:6px 4px;text-align:center;font-size:14px}
-table.reg.c271 thead th.ex{background:var(--extra-soft);color:var(--extra)}
-table.reg.c271 td.ex{background:#F8F5FC}
+table.reg.c271 thead th.ex{background:#FCF3DF;color:#875400}
+table.reg.c271 td.ex{background:#FFFBF2}
 .c271-t{font-family:var(--sans);font-size:16px;font-weight:600;margin:18px 0 4px;display:flex;gap:8px;align-items:center}
 .c271-t i{width:12px;height:12px;border-radius:50%}
 .tg-s{flex:1;min-width:200px}
@@ -452,7 +460,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -482,7 +490,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 27</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p class="lead">El carbonato de calcio reacciona con el ácido clorhídrico y desprende dióxido de carbono:</p>
   <div class="formula ec" aria-label="Carbonato de calcio sólido más 2 ácido clorhídrico acuoso da cloruro de calcio acuoso más agua líquida más dióxido de carbono gaseoso. Ecuación 27.1"><span class="up">CaCO<sub>3</sub>(s) + 2 HCl(aq) ⟶ CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</span><span class="up eq-n">(27.1)</span></div>
-  <p>Si la reacción se realiza en un recipiente abierto sobre una balanza, la masa disminuye a medida que escapa el CO<sub>2</sub>. La pérdida de masa acumulada es la masa de CO<sub>2</sub> formada, y su variación con el tiempo mide la velocidad de la reacción.</p>
+  <p>Si la reacción se realiza en un recipiente abierto sobre una balanza, la masa disminuye a medida que escapa el CO<sub>2</sub>. La pérdida de masa acumulada es, aproximadamente, la masa de CO<sub>2</sub> formada (al comienzo el gas que sale es en parte aire, y una parte del CO<sub>2</sub> queda disuelta), y su variación con el tiempo mide la velocidad de la reacción.</p>
   <p>La velocidad media entre dos instantes es ∆<i>m</i>/∆<i>t</i>. La velocidad instantánea es la pendiente de la recta tangente a la curva en un punto. Al comienzo la velocidad es máxima; luego disminuye a medida que se consumen los reactivos, hasta anularse cuando se agota el reactivo limitante.</p>
   <div class="bloque-extra" id="sec-tan"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">De la velocidad media a la instantánea</h3>
@@ -502,7 +510,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
       <div class="readouts" id="cu-ro"></div><p class="explain" id="cu-fb" aria-live="polite" style="margin:0"></p></div></div>
     <p class="note" style="margin-top:12px">Cubo de mármol de 10 mm de lado, con densidad 2,71 g cm<sup>−3</sup> (valor usual de la calcita, no es del capítulo). Al cortarlo, la masa no cambia.</p>
   </div>
-  <div class="nota extra obs"><p><b>La pérdida de masa no es igual a la masa de CO₂ formada mientras el erlenmeyer se llena de gas.</b> Cada burbuja que llega arriba empuja hacia afuera el gas que hay en el recipiente, que al principio es <b>aire</b>. Un litro de aire pesa 1,20 g y uno de CO<sub>2</sub>, 1,83 g: al comienzo la balanza registra cerca de dos tercios de la masa formada, y otra parte queda disuelta. Con el modelo de esta página, a los 30 s se formaron 0,80 g y la balanza muestra 0,53 g. Por eso la velocidad inicial medida es menor que la real. Se puede ver en el <a href="#sim-exp">explorador</a>.</p></div>
+  <div class="nota extra"><p><b>Cuánto se nota.</b> Con el modelo de esta página, a los 30 s se formaron 0,80 g de CO<sub>2</sub> y la balanza muestra 0,53 g. Se puede ver en el <a href="#sim-exp">explorador</a>.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="27.2">
@@ -517,39 +525,39 @@ table.reg.c271 td.ex{background:#F8F5FC}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="27.3, 27.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 27</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza (0,01 g), erlenmeyers de 250 mL, algodón, probeta de 50 mL, cronómetro y planilla de cálculo (o papel milimetrado).</p>
-  <p><b>Reactivos.</b> Trozos de mármol de tamaño similar (de 5 mm a 10 mm), carbonato de calcio en polvo, HCl 2 M y 1 M.</p>
-  <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista y del vidrio de reloj que pide el paso 1.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Faltan en la lista.</b> El vidrio de reloj (paso 1), los guantes y anteojos y el bicarbonato (27.5), y un recipiente más grande para el polvo: 27.5 pide “un erlenmeyer grande”, pero la lista solo trae los de 250 mL. Con 5,0 g de polvo se forma más de un litro de gas, la mayor parte en el primer minuto; conviene uno de 500 mL.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 27.10</span></h3>
+  <p><b>Materiales.</b> Balanza (0,01 g), erlenmeyers de 250 mL y uno de 500 mL (para el polvo), vidrio de reloj, guantes y anteojos de seguridad, algodón, probeta de 50 mL, cronómetro y planilla de cálculo (o papel milimetrado).</p>
+  <p><b>Reactivos.</b> Trozos de mármol de tamaño similar (de 5 mm a 10 mm), carbonato de calcio en polvo, HCl 2 M y 1 M y bicarbonato de sodio (para los residuos).</p>
+  <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption></figure>
+  <div class="nota extra"><p><b>Por qué uno más grande.</b> Con 5,0 g de polvo se forma más de un litro de gas, la mayor parte en el primer minuto, y la espuma sube.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 27.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Carbonato de calcio (CaCO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Ácido clorhídrico y ácido sulfúrico diluidos (0,1 N a 1 N) (HCl, H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd><dt>Indicaciones de peligro</dt><dd>H290; H314 o H315/H319 según concentración (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Ácido clorhídrico 1 M y 2 M (HCl)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>La ficha no cubre el ácido que se usa.</b> Está escrita para 0,1 N a 1 N, y dos de las tres experiencias usan HCl 2 M (2 N). También incluye ácido sulfúrico, que acá no se usa. El HCl 2 M tiene cerca de 7 % en masa. Según los límites de concentración de una <a href="https://www.itwreagents.com/download_file/sds/181023/es/sds_181023_es.pdf" rel="noopener">ficha de proveedor</a>, H315 y H319 se asignan desde 10 % y H314 desde 25 %, así que le correspondería solo H290. Los guantes y los anteojos se usan igual: que no lleve la frase no significa que no irrite.</p></div>
+  <div class="nota extra"><p><b>Los guantes y los anteojos se usan igual.</b> H290 quiere decir que puede ser corrosivo para los metales. Que la solución no lleve las frases de irritación no significa que no irrite.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="27.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 27</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-27-1"><div class="fig271" id="fig271"></div>
     <figcaption><b>Figura 27.1:</b> Velocidad de reacción medida por la pérdida de masa.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Las curvas de la figura 27.1 son ideales.</b> Llegan justo a 2,2 g y a 1,1 g, las masas teóricas. En la balanza se ve menos: queda CO<sub>2</sub> disuelto y llenando el erlenmeyer (hasta unos 0,24 g entre los dos). Además, con cantidades estequiométricas la curva de los trozos con HCl 2 M no se aplana a los 6 minutos: el ácido y el sólido se agotan juntos y el final es muy lento.</p></div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar 5,0 g de trozos de mármol en un vidrio de reloj. Colocar 50 mL de HCl 2 M en el erlenmeyer y apoyarlo sobre la balanza junto con el vidrio de reloj y un tapón de algodón.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar el mármol, tapar con el algodón (deja salir el gas pero retiene las salpicaduras) y poner en marcha el cronómetro.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Registrar la masa del conjunto cada 30 s durante unos 8 minutos, o hasta que no cambie.<br><a class="ir no-print" href="#sim-bal" data-exp="A">Hacerlo en la balanza virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir con 5,0 g de carbonato de calcio en polvo y HCl 2 M (registrar cada 10 s al comienzo).<br><a class="ir no-print" href="#sim-bal" data-exp="B">Hacerlo en la balanza virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar el mármol, dejar el vidrio de reloj vacío sobre el platillo, tapar con el algodón (deja salir el gas pero retiene las salpicaduras) y poner en marcha el cronómetro.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Registrar la masa del conjunto cada 30 s durante al menos 8 minutos, y seguir hasta que no cambie en 2 minutos.<br><a class="ir no-print" href="#sim-bal" data-exp="A">Hacerlo en la balanza virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir con 5,0 g de carbonato de calcio en polvo y HCl 2 M, en el erlenmeyer de 500 mL (registrar cada 10 s al comienzo). Anotar cuánto duró el agregado del polvo.<br><a class="ir no-print" href="#sim-bal" data-exp="B">Hacerlo en la balanza virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir con trozos de mármol y HCl 1 M.<br><a class="ir no-print" href="#sim-bal" data-exp="C">Hacerlo en la balanza virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El vidrio de reloj vacío tiene que volver al platillo.</b> La figura lo muestra, pero el paso 2 no lo dice. Si queda en la mesa, la balanza baja de golpe unas decenas de gramos y se pierde la referencia de <i>t</i> = 0. Conviene agregar: “dejar el vidrio de reloj vacío sobre el platillo”.</p></div>
-  <div class="nota extra obs"><p><b>Ocho minutos pueden no alcanzar.</b> La duración depende mucho del tamaño real de los trozos y de cuánto se mueva el líquido. Aun con el ritmo de la figura, a los 8 minutos falta reaccionar cerca del 6 %. Con un ritmo más lento, que estimamos posible para trozos de 7 u 8 mm, faltaría cerca de un tercio. Vale la segunda parte del paso 3: seguir “hasta que no cambie”.</p></div>
+  
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="27.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 27</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El HCl 2 M es irritante: usar guantes y anteojos de seguridad. La reacción con el polvo es muy rápida y produce espuma: usar un erlenmeyer grande y agregar el sólido con cuidado. Residuos: el líquido contiene CaCl<sub>2</sub> y ácido; neutralizarlo con bicarbonato y descartarlo con abundante agua. Los trozos de mármol sin reaccionar se lavan y se guardan.</p>
-  <div class="nota extra obs"><p><b>Agregar el polvo con cuidado y medir la velocidad inicial se contraponen.</b> Si el polvo se agrega de a poco, en 10 o 15 s, no hay un <i>t</i> = 0 definido y la pendiente inicial refleja en parte el ritmo con que se agregó. Conviene anotar cuánto duró el agregado y usar un erlenmeyer más grande para poder hacerlo más rápido.</p></div>
+  <p>El HCl 2 M es irritante: usar guantes y anteojos de seguridad. La reacción con el polvo es muy rápida y produce espuma: usar un erlenmeyer grande (de 500 mL) y agregar el sólido con cuidado. Residuos: el líquido contiene CaCl<sub>2</sub> y ácido; neutralizarlo con bicarbonato y descartarlo con abundante agua. Los trozos de mármol sin reaccionar se lavan y se guardan.</p>
+  
   <div class="nota extra"><p>El tapón de algodón va flojo, como advierte la figura 27.1. Con un tapón hermético la presión sube en segundos: la reacción completa forma 1,2 L de gas. En la <a href="#sim-bal">balanza virtual</a> podés ver qué pasa sin riesgo.</p></div>
 </section>
 
@@ -563,12 +571,12 @@ table.reg.c271 td.ex{background:#F8F5FC}
 
 <section class="hoja" id="datos" data-titulo="Datos y observaciones" data-ref="27.6">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 27</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
-  <p class="note">Las columnas en violeta son complementarias: agregan los tiempos que piden el paso 4 y el cálculo de 27.7.</p>
+  <p class="note">Las columnas de color agregan los tiempos que piden el paso 4 y el cálculo de 27.7.</p>
   <div data-informe="Cuadro 27.1: Registro de masa" data-orden="1"><div id="cuadros"></div>
   <p class="cuadro-cap"><b>Cuadro 27.1:</b> Registro de masa (una tabla por experiencia).</p></div>
   <div class="botones no-print"><button class="btn ghost" type="button" id="c-traer">Traer de la balanza virtual</button><button class="btn ghost" type="button" id="c-ver"><span>Comprobar CO<sub>2</sub> desprendido</span></button><button class="btn ghost" type="button" id="c-csv">Descargar CSV</button></div>
   <p class="note" id="c-fb" aria-live="polite" style="margin-top:10px"></p>
-  <div class="nota extra obs"><p><b>Al cuadro 27.1 le falta la columna de 300 s.</b> En 27.7 se pide la velocidad media entre 240 y 300 s, y el cuadro pasa de 240 a 360 s. Tampoco tiene lugar para las lecturas cada 10 s del polvo (paso 4), que es donde está casi toda su curva.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones (27.6)" data-orden="2"><label for="obs-lab" style="font-weight:600">Observaciones: aspecto del burbujeo, espuma, sólido que queda al final</label><textarea id="obs-lab" data-guardar></textarea></div>
 </section>
 
@@ -596,8 +604,8 @@ table.reg.c271 td.ex{background:#F8F5FC}
     <div data-informe="Velocidades de reacción (27.7)" data-orden="4"><div class="tabla-wrap"><table class="reg" id="tab-vel"><thead><tr><th>Experiencia</th><th>Media, 0 a 60 s (g/s)</th><th>Media, 240 a 300 s (g/s)</th><th>Inicial, por tangente (g/s)</th></tr></thead><tbody id="vel-cuerpo"></tbody></table></div></div>
     <div class="botones no-print"><button class="btn ghost" type="button" id="vel-ver">Comprobar</button></div><p class="note" id="vel-fb" aria-live="polite" style="margin-top:10px"></p>
   </div>
-  <p>Fuentes de error: CO<sub>2</sub> disuelto en el líquido (la pérdida total es algo menor que la teórica), evaporación de agua, gotas arrastradas por la espuma y oscilaciones de la balanza por el burbujeo.</p>
-  <div class="nota extra obs"><p><b>Falta el CO<sub>2</sub> que llena el erlenmeyer.</b> Es más que el disuelto: 0,25 L × (1,83 − 1,20) g/L = 0,16 g, contra unos 0,09 g disueltos en 50 mL si el gas de arriba es CO<sub>2</sub> puro. Los dos valores son iguales con HCl 1 M, donde el total es la mitad: ahí la falta relativa se duplica (de cerca de 11 % a 22 % de la masa teórica). Agitar y ventilar el erlenmeyer al final permite recuperar casi todo.</p></div>
+  <p>Fuentes de error: CO<sub>2</sub> disuelto en el líquido (la pérdida total es algo menor que la teórica), CO<sub>2</sub> que queda llenando el erlenmeyer en lugar del aire (unos 0,16 g en 250 mL), evaporación de agua, gotas arrastradas por la espuma y oscilaciones de la balanza por el burbujeo.</p>
+  <div class="nota extra"><p><b>Pesa más con HCl 1 M.</b> El CO<sub>2</sub> disuelto y el que llena el erlenmeyer suman casi lo mismo en las dos experiencias con trozos, pero con HCl 1 M el total es la mitad: la falta pasa de cerca de 11 % a 22 % de la masa teórica. Agitar y ventilar el erlenmeyer antes de la última lectura permite recuperar casi todo.</p></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (27.7)" data-orden="7"><label for="disc-errores" style="font-weight:600">¿Cuáles de estas fuentes hacen que la pérdida medida sea mayor que la masa de CO<sub>2</sub> formada, y cuáles menor? ¿Cuál pesó más en tus datos?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
 </section>
 
@@ -637,7 +645,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 27, pp. 107–109, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -645,7 +653,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -735,7 +743,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1178,8 +1186,8 @@ table.reg.c271 td.ex{background:#F8F5FC}
 /* =========================================================
    FQ-027 · Cinética de la reacción de carbonato de calcio con ácido
    por pérdida de masa (Tomo II, capítulo 27) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1205,7 +1213,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
 
   /* =======================================================
      Modelo
-     Del manual: 5,0 g, 50 mL, concentraciones, masa molar del CO2 y ritmo
+     Datos de la práctica: 5,0 g, 50 mL, concentraciones, masa molar del CO2 y ritmo
      de las curvas de la figura 27.1. Lo demás son supuestos declarados.
      ======================================================= */
   const M_CC = 100.09, M_CO2 = 44.01, M_AIRE = 28.96, VM = 24.055;    // g/mol; L/mol a 20 °C y 1 atm
@@ -1291,9 +1299,10 @@ table.reg.c271 td.ex{background:#F8F5FC}
 
   /* Galería y pictogramas */
   const VB = d => `<svg viewBox="0 0 100 140" class="ilus" aria-hidden="true">${d}</svg>`;
-  $('#galeria-materiales').innerHTML = [['balanzaDigital', 'Balanza de 0,01 g'], ['erlenmeyer', 'Erlenmeyers de 250 mL'], [null, 'Algodón', `<g transform="translate(48 330) scale(2.1)">${algodon}</g>`], ['probeta', 'Probeta de 50 mL'], [null, 'Cronómetro', '<rect x="44" y="24" width="12" height="14" fill="#AEB8BD" stroke="#4A5A63" stroke-width="2"/><rect x="38" y="16" width="24" height="10" rx="3" fill="#D9503F" stroke="#8F2A1C" stroke-width="2"/><circle cx="50" cy="82" r="44" fill="#D6DCDF" stroke="#4A5A63" stroke-width="2.5"/><circle cx="50" cy="82" r="35" fill="#fff" stroke="#4A5A63" stroke-width="1.5"/><rect x="24" y="70" width="52" height="24" rx="4" fill="#0F1A22"/><text x="50" y="88" text-anchor="middle" class="svg-visor" style="font-size:15px">0:00</text>'], ['vidrioReloj'],
+  $('#galeria-materiales').innerHTML = [['balanzaDigital', 'Balanza de 0,01 g'], ['erlenmeyer', 'Erlenmeyers de 250 mL y uno de 500 mL'], [null, 'Algodón', `<g transform="translate(48 330) scale(2.1)">${algodon}</g>`], ['probeta', 'Probeta de 50 mL'], [null, 'Cronómetro', '<rect x="44" y="24" width="12" height="14" fill="#AEB8BD" stroke="#4A5A63" stroke-width="2"/><rect x="38" y="16" width="24" height="10" rx="3" fill="#D9503F" stroke="#8F2A1C" stroke-width="2"/><circle cx="50" cy="82" r="44" fill="#D6DCDF" stroke="#4A5A63" stroke-width="2.5"/><circle cx="50" cy="82" r="35" fill="#fff" stroke="#4A5A63" stroke-width="1.5"/><rect x="24" y="70" width="52" height="24" rx="4" fill="#0F1A22"/><text x="50" y="88" text-anchor="middle" class="svg-visor" style="font-size:15px">0:00</text>'], ['vidrioReloj'],
     [null, 'Trozos de mármol', [[30, 112, 17, 10], [66, 110, 20, 60], [48, 82, 16, 120], [80, 84, 12, 200]].map(a => roca(...a)).join('')], [null, 'Carbonato en polvo', '<path d="M12 126 Q50 60 88 126 Z" fill="#fff" stroke="#9AA8AF" stroke-width="2"/><g fill="#B9C3C8"><circle cx="40" cy="108" r="1.5"/><circle cx="52" cy="102" r="1.5"/><circle cx="62" cy="114" r="1.5"/><circle cx="30" cy="118" r="1.5"/><circle cx="50" cy="118" r="1.5"/></g>']]
     .map(([k, t, d]) => `<div>${d ? VB(d) : LD.svg.pieza(k)}${t || LD.svg.nombre(k)}</div>`).join('');
+  $('#galeria-materiales').insertAdjacentHTML('beforeend', `<div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><g fill="#8DB6EA" stroke="#2F64A3" stroke-width="2.4" stroke-linejoin="round"><path d="M30 128 V84 L20 62 Q18 55 24 54 Q29 54 32 61 L36 70 V30 Q36 24 41 24 Q46 24 46 30 V22 Q46 16 51 16 Q56 16 56 22 V28 Q57 23 62 24 Q66 25 66 31 V40 Q67 36 71 37 Q75 38 75 44 V88 Q75 96 70 102 V128 Z"/><path d="M46 30 V60 M56 28 V60 M66 40 V64" fill="none"/><path d="M28 116 H72 V130 H28 Z" fill="#6F9BD6"/></g></svg>Guantes</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M10 58 H90 V68 Q88 92 70 92 Q55 92 53 75 H47 Q45 92 30 92 Q12 92 10 68 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/></svg>Anteojos de seguridad</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M30 48 Q30 40 40 38 V24 H60 V38 Q70 40 70 48 V126 Q70 132 64 132 H36 Q30 132 30 126 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.2"/><rect x="37" y="12" width="26" height="14" rx="2" fill="#1E6B57"/><rect x="31.5" y="74" width="37" height="34" fill="#fff" stroke="#5F7F93"/><text x="50" y="89" text-anchor="middle" style="font:600 8.5px IBM Plex Sans,sans-serif">NaHCO₃</text><text x="50" y="102" text-anchor="middle" style="font:600 7.6px IBM Plex Sans,sans-serif">(residuos)</text></svg>Bicarbonato de sodio</div>`);
   const GHS = {
     GHS07: ['Exclamación', '<rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/>'],
     GHS05: ['Corrosivo', '<path d="M12 11 l5 2 l-2 5 l-5 -2 Z M23 11 l5 2 l-2 5 l-5 -2 Z" fill="#16222A"/><path d="M14 19 v3 M25 19 v3" stroke="#16222A" stroke-width="1.4" stroke-dasharray="1.5 1.5"/><path d="M10 25 H17 L18 27 H10 Z" fill="#16222A"/><path d="M21 25 H31 V28 H24 L22.5 26.5 Z" fill="#16222A"/>']
@@ -1306,17 +1315,16 @@ table.reg.c271 td.ex{background:#F8F5FC}
     const fl = (a, b, c, d) => `<path d="M${a} ${b} L${c} ${d}" stroke="#16222A" stroke-width="1.3"/><circle cx="${c}" cy="${d}" r="2.6" fill="#16222A"/>`;
     const caja = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#FBF3DC" stroke="#B7A877" stroke-width="1.4"/>`;
     const X = t => 440 + t * 0.7, Y = m => 330 - m * 88;
-    const C = {
-      '#C2452D': [[0, 0], [23, 1.1], [43, 1.62], [70, 1.96], [120, 2.15], [180, 2.2], [240, 2.2], [300, 2.2], [360, 2.2], [420, 2.2], [480, 2.2]],
-      '#2F64A3': [[0, 0], [35, 0.78], [67, 1.2], [120, 1.63], [180, 1.92], [240, 2.05], [300, 2.15], [360, 2.2], [420, 2.2], [480, 2.2]],
-      '#1E6B57': [[0, 0], [35, 0.34], [67, 0.58], [120, 0.82], [180, 0.99], [240, 1.07], [300, 1.1], [360, 1.1], [420, 1.1], [480, 1.1]]
-    };
+    const C = {}; // pérdida de masa en la balanza según el modelo
+    [['#C2452D', 'B'], ['#2F64A3', 'A'], ['#1E6B57', 'C']].forEach(([c, e]) => { const T = e === 'B' ? [0, 10, 20, 30, 60, 90, 120, 180, 240, 300, 360, 420, 480] : [0, 30, 60, 90, 120, 180, 240, 300, 360, 420, 480]; C[c] = curva(BASE(e), 480, 10).filter(q => T.includes(q[0])).map(q => [q[0], q[2]]); });
+    const en = (c, t) => C[c].find(q => q[0] === t)[1];
     let s = '<rect x="398" y="66" width="412" height="316" rx="10" fill="#fff" stroke="#4F86C6" stroke-width="1.5"/>';
     [0, 0.5, 1, 1.5, 2, 2.5].forEach(m => { s += `<path d="M435 ${Y(m)} H440" stroke="#16222A"/><text class="gr-eje" x="432" y="${Y(m) + 4}" text-anchor="end">${num(m, 1)}</text>`; });
     [0, 60, 120, 180, 240, 300, 360, 420, 480].forEach(t => { s += `<path d="M${X(t)} 330 V335" stroke="#16222A"/><text class="gr-eje" x="${X(t)}" y="349" text-anchor="middle">${t}</text>`; });
     s += `<path d="M440 92 V330 H796" fill="none" stroke="#16222A" stroke-width="1.6"/><path d="M440 86 l-4 9 h8 Z M802 330 l-9 -4 v8 Z" fill="#16222A"/><text class="f-t" x="615" y="371" text-anchor="middle"><tspan font-style="italic">t</tspan> (s)</text><text class="f-t" transform="translate(410 210) rotate(-90)" text-anchor="middle" style="font-size:12px">Pérdida de masa (g)</text>`;
+    s += `<path d="M440 ${Y(2.2)} H790 M440 ${Y(1.1)} H790" stroke="#6B7A82" stroke-width="1.2" stroke-dasharray="6 4"/><text class="gr-eje" x="792" y="${Y(2.2) - 5}" text-anchor="end">teórica: 2,2 g</text><text class="gr-eje" x="512" y="${Y(1.1) + 14}" text-anchor="start">teórica: 1,1 g</text>`;
     Object.keys(C).forEach(c => { const L = suave(C[c]); s += `<path d="M${L.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' L')}" fill="none" stroke="${c}" stroke-width="2.2"/>` + C[c].map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="#fff" stroke="${c}" stroke-width="1.8"/>`).join(''); });
-    s += caja(494, 74, 152, 38) + T(570, 90, 'Polvo de mármol|(mayor velocidad)') + fl(510, 112, X(70), Y(1.96)) + caja(640, 172, 150, 38) + T(715, 188, 'Trozos de mármol|(menor velocidad)') + fl(640, 186, X(190), Y(1.94)) + caja(640, 262, 150, 26) + T(715, 280, 'Trozos con HCl 1 M') + fl(640, 272, X(240), Y(1.07));
+    s += caja(494, 74, 152, 38) + T(570, 90, 'Polvo de mármol|(mayor velocidad)') + fl(510, 112, X(60), Y(en('#C2452D', 60))) + caja(640, 188, 150, 38) + T(715, 204, 'Trozos de mármol|(menor velocidad)') + fl(640, 200, X(180), Y(en('#2F64A3', 180))) + caja(640, 262, 150, 26) + T(715, 280, 'Trozos con HCl 1 M') + fl(640, 272, X(240), Y(en('#1E6B57', 240)));
     s += caja(300, 10, 510, 42) + `<text class="f-t" x="555" y="37" text-anchor="middle" style="font-size:18px">CaCO₃ <tspan font-style="italic">(s)</tspan> + 2 HCl <tspan font-style="italic">(aq)</tspan> ⟶ CaCl₂ <tspan font-style="italic">(aq)</tspan> + CO₂ <tspan font-style="italic">(g)</tspan> + H₂O <tspan font-style="italic">(l)</tspan></text>`;
     const r = [[-20, -5, 6, 0], [-8, -5, 7, 40], [6, -5, 7, 100], [19, -5, 6, 170], [0, -13, 6, 220]].map(a => roca(...a)).join('');
     s += `<g transform="translate(194 272) scale(1.34)"><g transform="translate(-22 0)">${erlen({ burb: 0.35, rocas: r })}${algodon}</g><g transform="translate(66 0)">${vidrio()}</g>${balanza('', false)}<text x="0" y="46" text-anchor="middle" class="svg-visor" font-style="italic">m</text></g>`;
@@ -1326,7 +1334,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
       + '<text class="f-t" x="110" y="430" style="font-size:16px">El tapón de algodón<tspan x="110" dy="20">debe estar flojo,</tspan><tspan x="110" dy="20">no hermético.</tspan></text>'
       + `<clipPath id="f-rec"><rect x="280" y="404" width="220" height="78"/></clipPath><g clip-path="url(#f-rec)"><g transform="translate(340 560)">${erlen({})}${algodon}</g><g transform="translate(440 560)">${erlen({})}${TAPON}</g></g><circle cx="374" cy="424" r="13" fill="#2E9E4F"/><path d="M367 424 l5 6 l9 -11" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="476" cy="424" r="13" fill="#D0021B"/><path d="M470 418 l12 12 M482 418 l-12 12" stroke="#fff" stroke-width="3.4"/>`
       + '<circle cx="580" cy="443" r="33" fill="#2F64A3"/><path d="M556 434 Q556 429 562 429 H598 Q604 429 604 434 L602 449 Q601 455 594 455 H588 L580 449 L572 455 H566 Q559 455 558 449 Z" fill="#CFE6EF" stroke="#fff" stroke-width="2.6"/><text class="f-t" x="630" y="438" style="font-size:16px">Anteojos<tspan x="630" dy="20">de seguridad.</tspan></text>';
-    $('#fig271').innerHTML = `<svg viewBox="0 0 820 496" role="img" aria-label="Erlenmeyer con mármol y ácido, tapado con algodón flojo, sobre una balanza con el vidrio de reloj; cronómetro; y gráfico de pérdida de masa en función del tiempo: polvo y trozos con HCl 2 M llegan a 2,2 g y trozos con HCl 1 M a 1,1 g">${s}</svg>`;
+    $('#fig271').innerHTML = `<svg viewBox="0 0 820 496" role="img" aria-label="Erlenmeyer con mármol y ácido, tapado con algodón flojo, sobre una balanza con el vidrio de reloj; cronómetro; y gráfico de pérdida de masa en función del tiempo: las tres curvas quedan por debajo de las masas teóricas, 2,2 g con HCl 2 M y 1,1 g con HCl 1 M; el polvo sube mucho más rápido">${s}</svg>`;
   })();
 
   /* ---------- Portada: burbujas que suben ---------- */
@@ -1409,7 +1417,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
     <figure class="grafico ancho" id="mo-graf" style="margin:14px 0 0"></figure>
     <h4>Registro de ensayos</h4><div data-informe="Registro del laboratorio virtual" data-orden="10"><div class="bitacora" id="mo-bit"></div></div>
     <div class="botones" style="margin-top:8px"><button class="btn warn sm" type="button" id="mo-borrar">Vaciar registro</button><a class="btn ghost sm" href="#datos">Pasar los datos al cuadro 27.1</a></div>
-    <p class="modelo"><b>Modelo.</b> La velocidad es proporcional a la concentración de HCl y al área del sólido, que se achica a medida que se consume (granos que encogen por igual). El ritmo de los trozos (7,5 mm) está ajustado a la curva azul de la <b>figura 27.1</b>. El del polvo lo limita la mezcla con el ácido, con un tiempo de 14 s elegido para parecerse a la curva roja. <b>No son del manual:</b> ese tiempo; el volumen libre (250 mL y 530 mL); el ${CO2} disuelto según la ley de Henry (0,039 mol L<sup>−1</sup> atm<sup>−1</sup>); la mezcla pareja del gas sobre el líquido; el vapor de agua que arrastra (0,017 g por litro); la espuma y las salpicaduras. El primer orden respecto del ácido coincide con lo medido en <a href="https://pubs.rsc.org/en/content/articlelanding/1990/ft/ft9908600849" rel="noopener">mármol de Carrara</a>. No se simula el calentamiento del líquido (menos de 4 °C). En la práctica real los trozos pueden reaccionar bastante más despacio.</p>`;
+    <p class="modelo"><b>Modelo.</b> La velocidad es proporcional a la concentración de HCl y al área del sólido, que se achica a medida que se consume (granos que encogen por igual). El ritmo de los trozos (7,5 mm) está ajustado a la curva azul de la <b>figura 27.1</b>. El del polvo lo limita la mezcla con el ácido, con un tiempo de 14 s elegido para parecerse a la curva roja. <b>Valores del modelo:</b> ese tiempo; el volumen libre (250 mL y 530 mL); el ${CO2} disuelto según la ley de Henry (0,039 mol L<sup>−1</sup> atm<sup>−1</sup>); la mezcla pareja del gas sobre el líquido; el vapor de agua que arrastra (0,017 g por litro); la espuma y las salpicaduras. El primer orden respecto del ácido coincide con lo medido en <a href="https://pubs.rsc.org/en/content/articlelanding/1990/ft/ft9908600849" rel="noopener">mármol de Carrara</a>. No se simula el calentamiento del líquido (menos de 4 °C). En la práctica real los trozos pueden reaccionar bastante más despacio.</p>`;
   let S;
   const aviso = t => { if (!S.err.includes(t)) S.err.push(t); };
   const decir = (t, mal) => { $('#mo-fb').innerHTML = t; $('#mo-fb').classList.toggle('mal', !!mal); };
@@ -1417,7 +1425,7 @@ table.reg.c271 td.ex{background:#F8F5FC}
   function nuevo(e) {
     if (S && S.et === 'reac' && S.r.t >= 60) guardar();
     S = { id: Date.now() + '-' + Math.floor(Math.random() * 1e4), e, et: 'pesar', piezas: [], ms: 0, m0: null, err: [], serie: [], cae: 0, tarro: U(117, 124), vid: U(29, 34), corre: false, esp: 0, falta: 0, r: null };
-    $('#mo-erl').value = '250'; $('#mo-tap').value = 'alg'; $('#mo-vid').checked = true;
+    $('#mo-erl').value = e === 'B' ? '500' : '250'; $('#mo-tap').value = 'alg'; $('#mo-vid').checked = true;
     $$('#mo-exp button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === e ? 'true' : 'false'));
     $('#mo-sol').innerHTML = (e === 'B' ? [['g1', '+ 1 g'], ['g01', '+ 0,1 g'], ['m01', '− 0,1 g']] : [['tg', '+ trozo'], ['tc', '+ trozo chico'], ['tx', 'Sacar el último']]).map(a => `<button class="btn ghost sm" type="button" data-a="${a[0]}">${a[1]}</button>`).join('') + '<button class="btn sm" type="button" data-a="listo">Listo</button>';
     $('#mo-agr').innerHTML = e === 'B' ? '<button class="btn sm" type="button" data-a="poco">Agregar de a poco</button><button class="btn sm" type="button" data-a="golpe">Agregar de golpe</button>' : '<button class="btn sm" type="button" data-a="golpe">Agregar el mármol y arrancar el cronómetro</button>';

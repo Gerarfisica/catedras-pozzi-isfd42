@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -502,7 +510,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -553,7 +561,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
         <p class="note">Cuando se acaba el agua, la temperatura del vapor sube hasta la del solvente puro.</p>
       </div>
     </div>
-    <p class="note" style="margin-top:10px"><b>Modelo.</b> Líquidos totalmente inmiscibles y ecuación de Antoine; para el xileno se usó el isómero <i>meta</i>. No son datos del manual. A 1 atm da 84,4 °C con 19,6 % de agua en masa para el tolueno y 92,6 °C con 35,2 % para el <i>m</i>-xileno; los valores tabulados son 84,1 °C con 20,2 % y 92,0 °C con 35,8 %.</p>
+    <p class="note" style="margin-top:10px"><b>Modelo.</b> Líquidos totalmente inmiscibles y ecuación de Antoine; para el xileno se usó el isómero <i>meta</i>. Son valores del modelo. A 1 atm da 84,4 °C con 19,6 % de agua en masa para el tolueno y 92,6 °C con 35,2 % para el <i>m</i>-xileno; los valores tabulados son 84,1 °C con 20,2 % y 92,0 °C con 35,8 %.</p>
   </div>
 </section>
 
@@ -569,15 +577,15 @@ table.reg.angosta th[scope=row]{font-weight:500}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="31.3, 31.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 31</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza, balón de fondo redondo de 250 mL, trampa de Dean-Stark graduada (0,1 mL), refrigerante a reflujo con mangueras, manta calefactora, perlas de vidrio, soportes y pinzas, probeta y alambre de cobre o varilla para desprender gotas de la trampa.</p>
+  <p><b>Materiales.</b> Balanza, balón de fondo redondo de 250 mL, trampa de Dean-Stark graduada (0,1 mL), refrigerante a reflujo con mangueras, manta calefactora, perlas de vidrio, soportes y pinzas, probeta y alambre de cobre o varilla para desprender gotas de la trampa. Para la comparación: estufa a 105 °C, cápsula y desecador. Guantes de nitrilo y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Muestra de aceite y tolueno o xileno (saturados previamente con agua y destilados, para evitar errores por agua disuelta en el solvente).</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>El solvente saturado también aporta agua: hace falta un blanco.</b> A 25 °C el tolueno disuelve 0,055 % de agua en masa (valor recomendado por la IUPAC). Los 50 mL del paso 2, si están saturados, llevan unos 0,024 g. Durante el reflujo el tolueno del balón se seca, y esa agua termina en la trampa junto con la de la muestra: son 0,02 mL de más, el 0,24 % de una muestra de 10 g. Usar solvente seco evita ese exceso, pero entonces el solvente que llena la trampa disuelve algo de agua. Lo que corrige los dos efectos es un <b>ensayo en blanco</b>: repetir todo sin aceite, con el mismo solvente, y restar el volumen obtenido. El manual no lo pide. La estimación supone que el tolueno del balón queda seco al final.</p></div>
-  <div class="nota extra obs"><p><b>Faltan los materiales del otro método.</b> El tercer objetivo pide comparar con la estufa y la figura 31.1 la muestra, pero la lista no incluye estufa, cápsula ni desecador, y el procedimiento y el cuadro 31.1 solo cubren Dean-Stark. En <a href="#datos">Datos</a> se agregó un registro para quien pueda hacer también la estufa.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 31.10</span></h3>
+  
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 31.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo)</h4>
@@ -613,28 +621,30 @@ table.reg.angosta th[scope=row]{font-weight:500}
     <div class="fig311" id="fig311"></div>
     <figcaption><b>Figura 31.1:</b> Determinación de humedad por Dean-Stark y por estufa.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>El equipo de la figura 31.1 no funcionaría así armado.</b> En el dibujo el tubo graduado está justo encima del tapón del balón y el brazo lateral devuelve el solvente. En una trampa de Dean-Stark es al revés: el tubo graduado es ciego (o termina en un robinete) y cuelga al costado, debajo del refrigerante. El vapor sube del balón por el <b>brazo lateral</b>, y por ese mismo brazo vuelve el solvente cuando la trampa se llena. Con el tubo graduado abierto hacia el balón, el agua caería de nuevo en él. El redibujo conserva la disposición del manual; la correcta es la del <a href="#sim-ds">equipo virtual</a>.</p></div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar exactamente unos 10 g de aceite en el balón.<br><a class="ir no-print" href="#sim-mu">Ver cuánta muestra hace falta →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar unos 100 g de aceite en el balón y anotar la masa exacta. Usar un aceite virgen o uno con una cantidad conocida de agua agregada.<br><a class="ir no-print" href="#sim-mu">Ver cuánta muestra hace falta →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar 50 mL de tolueno o xileno y unas perlas de vidrio. Armar el equipo: balón, trampa y refrigerante.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Llenar la parte graduada de la trampa con solvente por la parte superior del refrigerante.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Calentar con la manta hasta ebullición suave y regular el reflujo a unas 2 gotas por segundo.<br><a class="ir no-print" href="#sim-ds">Hacerlo en el equipo virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Destilar hasta que el volumen de agua de la trampa permanezca constante durante 15 minutos (habitualmente, de 1 a 2 horas). Desprender las gotas adheridas al refrigerante y a la trampa con el alambre.</div></li>
     <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Dejar enfriar a temperatura ambiente y leer el volumen de agua.</div></li>
+    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div><b>Ensayo en blanco.</b> Repetir los pasos 2 a 6 sin aceite, con el mismo solvente y la misma trampa. Ese volumen se resta.</div></li>
+    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div><b>Estufa, para comparar.</b> Pesar unos 5 g de la misma muestra en una cápsula tarada, secar entre 100 °C y 105 °C, enfriar en el desecador y pesar. Repetir hasta masa constante.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Observación principal: con 10 g no se puede controlar un aceite.</b> El Código Alimentario Argentino admite hasta 0,2 % de agua y materiales volátiles en los aceites de oliva vírgenes (art. 535) y hasta 0,05 % de pérdida por calentamiento en los refinados de girasol, maíz y soja (arts. 528, 530 y 533). En 10 g eso es, como máximo, 0,02 mL y 0,005 mL de agua, y la división más chica de la trampa es 0,1 mL. Un aceite con 0,05 % de agua y otro con 0,2 % dan la misma lectura: casi nada. Sugerencias: llevar la muestra a 100 g (entran en el balón de 250 mL con los 50 mL de solvente) para los aceites vírgenes, o practicar con un aceite al que se le agregó una cantidad conocida de agua. Para los refinados ni 100 g alcanzan: se usa el método de Karl Fischer (norma ISO 8534).</p></div>
-  <div class="nota extra"><p><b>Las gotas adheridas pesan mucho acá.</b> Una gota de agua son unos 0,05 mL, tanto como toda el agua del ejemplo de 31.7. Por eso conviene que el refrigerante y la trampa estén muy limpios y sin grasa: en vidrio sucio el agua queda pegada.</p></div>
+  <div class="nota extra"><p><b>Los aceites refinados.</b> Tienen como máximo 0,05 % de agua y volátiles: en 100 g son 0,05 mL, media división de la trampa. Para controlarlos se usa el método de Karl Fischer (norma ISO 8534).</p></div>
+  <div class="nota extra"><p><b>Las gotas adheridas pesan mucho acá.</b> Una gota de agua son unos 0,05 mL, la cuarta parte del agua del ejemplo de 31.7. Por eso conviene que el refrigerante y la trampa estén muy limpios y sin grasa: en vidrio sucio el agua queda pegada.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="31.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 31</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El tolueno y el xileno son inflamables, nocivos por inhalación y el tolueno es sospechoso de dañar al feto. Trabajar <b>bajo campana</b>, calentar solo con manta (nunca con llama) y verificar que el agua del refrigerante circule antes de calentar. No calentar un sistema cerrado. Usar guantes de nitrilo y anteojos de seguridad. Residuos: el solvente se recupera por destilación o se recoge en el frasco de solventes orgánicos no halogenados (anexo A.3); el aceite residual se recoge como aceite usado.</p>
+  <p>El tolueno y el xileno son inflamables, nocivos por inhalación y el tolueno es sospechoso de dañar al feto. Trabajar <b>bajo campana</b>, calentar solo con manta (nunca con llama) y verificar que el agua del refrigerante circule antes de calentar. No calentar un sistema cerrado. Usar guantes de nitrilo y anteojos de seguridad. Residuos: en el balón, el aceite queda disuelto en el solvente, y toda la mezcla va al frasco de solventes orgánicos no halogenados (anexo A.3). Solo si el solvente se recupera por destilación, el aceite que queda se recoge como aceite usado.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>El aceite queda disuelto en el solvente.</b> En el balón no hay dos residuos, sino uno: una mezcla de aceite y tolueno o xileno. Solo si se recupera el solvente por destilación queda aceite para el recipiente de aceite usado, y conserva restos de solvente. Si no se destila, toda la mezcla va al frasco de solventes no halogenados.</p></div>
+  
   <div class="nota extra"><p><b>Guantes de nitrilo: contacto breve.</b> El anexo A.2 los indica para contacto breve con hidrocarburos. Si se salpican con tolueno o xileno, hay que cambiarlos enseguida.</p></div>
   <div class="nota extra"><p><b>Antes de abrir el equipo.</b> Se apaga la manta, se la retira y se deja correr el agua del refrigerante hasta que el balón esté frío. Las perlas se agregan siempre en frío: en un líquido caliente provocan una ebullición violenta.</p></div>
 </section>
@@ -658,7 +668,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
         <tr><th scope="row">Solvente utilizado</th><td><input id="d-sv" data-guardar aria-label="Solvente utilizado"></td></tr>
         <tr><th scope="row">Volumen de agua recogido (mL)</th><td class="num"><input id="d-v" data-guardar inputmode="decimal" aria-label="Volumen de agua recogido (mL)"></td></tr>
         <tr><th scope="row">Tiempo de destilación (min)</th><td class="num"><input id="d-t" data-guardar inputmode="decimal" aria-label="Tiempo de destilación (min)"></td></tr>
-        <tr><th scope="row">Volumen de agua del blanco (mL) <span class="tag">Complementario</span></th><td class="num"><input id="d-b" data-guardar inputmode="decimal" aria-label="Volumen de agua del blanco (mL)"></td></tr>
+        <tr><th scope="row">Volumen de agua del blanco (mL)</th><td class="num"><input id="d-b" data-guardar inputmode="decimal" aria-label="Volumen de agua del blanco (mL)"></td></tr>
       </tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 31.1:</b> Datos de la determinación por Dean-Stark.</p>
   </div>
@@ -669,7 +679,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
   <p class="note no-print" id="d-aviso" aria-live="polite">“Traer” solo funciona con el cuadro vacío: lo que midas en el laboratorio real va primero.</p>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
-    <h3 style="margin-top:4px">Si además usás la estufa</h3>
+    <h3 style="margin-top:4px">Registro de la estufa</h3>
     <div data-informe="Determinación en estufa (complementario)" data-orden="2">
       <div class="tabla-wrap"><table class="reg angosta"><thead><tr><th>Dato</th><th>Valor</th></tr></thead><tbody>
         <tr><th scope="row">Masa de la cápsula vacía (g)</th><td class="num"><input id="e-0" data-guardar inputmode="decimal" aria-label="Masa de la cápsula vacía (g)"></td></tr>
@@ -684,10 +694,11 @@ table.reg.angosta th[scope=row]{font-weight:500}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="31.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 31</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula larga"><span class="up">Humedad (% m/m) =</span><span class="frac"><span><i>V</i><sub>agua</sub> <span class="up">(mL)</span> × <i>ρ</i><sub>agua</sub></span><span><i>m</i><sub>muestra</sub> <span class="up">(g)</span></span></span><span class="up">× 100</span><span class="up eq-n">(31.1)</span></div>
-  <p><b>Ejemplo.</b> Si 10,05 g de aceite dan 0,05 mL de agua: humedad = 0,05 × 1,00/10,05 × 100 = 0,5 %. Con una trampa que aprecia 0,05 mL, la incertidumbre es del mismo orden que el resultado: para muestras muy secas, conviene aumentar la masa de muestra.</p>
-  <p><b>Fuentes de error:</b> gotas de agua retenidas en las paredes (resultados bajos), solvente no saturado de agua (resultados bajos), destilación incompleta, material húmedo y lectura del menisco en la interfase.</p>
-  <div class="nota extra obs"><p><b>0,1 mL o 0,05 mL.</b> La trampa de la lista de materiales está graduada cada 0,1 mL y la del ejemplo aprecia 0,05 mL. Coinciden solo si se estima media división. Con ese criterio, el resultado del ejemplo es (0,5 ± 0,5) %: dice que hay menos de 1 % de agua, no cuánta hay.</p></div>
-  <div class="nota extra obs"><p><b>El sentido de cada error.</b> El texto lo indica solo para dos. La destilación incompleta da resultados bajos y el material húmedo, altos. El solvente saturado que se seca en el balón también los da altos, como se explica en <a href="#materiales">Materiales</a>.</p></div>
+  <p><i>V</i><sub>agua</sub> es el volumen leído menos el del blanco.</p>
+  <p><b>Ejemplo.</b> Si 100,5 g de aceite dan 0,25 mL de agua y el blanco, 0,05 mL: humedad = (0,25 − 0,05) × 1,00/100,5 × 100 = 0,20 %. Con la trampa graduada cada 0,1 mL se estima media división (± 0,05 mL) en cada lectura, y el resultado es (0,20 ± 0,07) %. Para muestras muy secas, conviene aumentar la masa de muestra.</p>
+  <p><b>Fuentes de error:</b> gotas de agua retenidas en las paredes (resultados bajos), solvente no saturado de agua (resultados bajos), destilación incompleta (resultados bajos), material húmedo (resultados altos), solvente saturado sin restar el blanco (resultados altos) y lectura del menisco en la interfase.</p>
+  
+  
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tu humedad con su incertidumbre</h3>
@@ -706,7 +717,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="31.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 31</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Comparar el resultado con el límite de humedad y materias volátiles fijado por el Código Alimentario Argentino para el tipo de aceite analizado (capítulo VII, Alimentos grasos). Indicar el valor y el artículo consultados.</p>
+  <p>Comparar el resultado con el límite de humedad y materias volátiles fijado por el Código Alimentario Argentino para el tipo de aceite analizado (capítulo VII, Alimentos grasos). Indicar el valor y el artículo consultados. Dean-Stark mide solo el agua. Si el agua sola supera el límite, el aceite no cumple; si está por debajo, falta sumar los otros volátiles para afirmar que cumple.</p>
   <div data-informe="Comparación con el Código Alimentario Argentino (31.8)" data-orden="4">
     <div class="tabla-wrap"><table class="reg angosta"><thead><tr><th>Dato consultado</th><th>Valor</th></tr></thead><tbody>
       <tr><th scope="row">Tipo de aceite</th><td><input id="c-tipo" data-guardar aria-label="Tipo de aceite"></td></tr>
@@ -719,7 +730,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
   <details class="no-print" style="font-family:var(--sans);font-size:15px;margin:12px 0"><summary style="cursor:pointer;color:var(--extra);font-weight:600">Valores que encontramos en el Código (complementario)</summary>
     <div class="nota extra"><p>Versión del capítulo VII publicada en argentina.gob.ar, actualizada en julio de 2025: “contenido de agua y materiales volátiles”, máximo 0,2 g/100 g en aceites de oliva vírgenes y 0,1 g/100 g en los refinados (art. 535); “pérdida por calentamiento”, máximo 0,05 % en los refinados de girasol, maíz y soja (arts. 528, 530 y 533). Verificá que sigan vigentes.</p></div>
   </details>
-  <div class="nota extra obs"><p><b>El límite del Código no es de humedad.</b> Se fija como pérdida de masa por calentamiento, es decir, con el criterio de la estufa: cuenta el agua y también los otros volátiles. Dean-Stark mide solo el agua. Si el agua sola ya supera el límite, el aceite no cumple; si está por debajo, falta sumar los otros volátiles para afirmar que cumple.</p></div>
+  
   <div class="pregunta" data-informe="Conclusión de la comparación (31.8)" data-orden="5">
     <label for="disc-res" style="font-weight:600">¿Cumple el aceite analizado? ¿Alcanza tu incertidumbre para afirmarlo?</label>
     <textarea id="disc-res" data-guardar></textarea>
@@ -765,7 +776,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo IV, capítulo 31, pp. 131–134, y anexos A.2, A.3, A.5 y A.8. Gerardo Pozzi.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -773,7 +784,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -863,7 +874,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1435,7 +1446,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
 /* =========================================================
    QAl-002 · Determinación de humedad (Tomo IV, capítulo 31)
    Recursos propios. Todo lo que se arma aquí es material complementario;
-   el texto del manual está en index.html.
+   el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1559,24 +1570,20 @@ table.reg.angosta th[scope=row]{font-weight:500}
     e.innerHTML = e.dataset.picto.split(' ').map(k => `<svg viewBox="0 0 40 40" role="img" aria-label="${k}: ${PICT[k][0]}"><rect x="7.5" y="7.5" width="25" height="25" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="2.4"/><g transform="translate(20 20) scale(.78) translate(-20 -21)">${PICT[k][1]}</g></svg>`).join('');
   });
 
-  /* ---------- Figura 31.1 (conserva la disposición del manual) ---------- */
+  /* ---------- Figura 31.1 ---------- */
   const LLAMA = '<path d="M60 84 C36 84 32 60 46 46 C46 56 53 60 57 56 C50 38 60 22 70 14 C67 32 86 40 86 60 C86 74 76 84 60 84 Z" fill="#16222A"/>';
   const PROHIB = '<circle cx="60" cy="50" r="42" fill="none" stroke="#D0021B" stroke-width="7"/><path d="M31 21 L89 79" stroke="#D0021B" stroke-width="7"/>';
   const capsulaM = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="50" ry="11" fill="#fff" stroke="#5F7F93" stroke-width="2"/><path d="M-32 4 Q-10 -12 6 -8 Q24 -10 32 4 Q0 12 -32 4 Z" fill="#EBD79C" stroke="#C2A24E"/><path class="vid" d="M-50 0 Q-44 30 -18 32 H18 Q44 30 50 0 Q30 11 0 11 Q-30 11 -50 0 Z"/></g>`;
   (function figura() {
     const et = (x, y, t, w) => { const l = t.split('|'); return `<rect class="f-et" x="${x}" y="${y}" width="${w}" height="${l.length * 14 + 8}" rx="5"/>${l.map((s, i) => T(x + w / 2, y + 15 + i * 14, s, 'middle')).join('')}`; };
-    const izq = `<svg viewBox="0 0 580 500" role="img" aria-label="Equipo de Dean-Stark según el manual: manta, balón con la muestra, trampa graduada sobre el tapón, retorno lateral del solvente y refrigerante a reflujo; al lado, detalle de la trampa">
-      <rect x="112" y="60" width="9" height="380" fill="#AEB8BD" stroke="#4A5A63"/><path d="M121 128 H192 M121 300 H190" stroke="#6E7B82" stroke-width="6"/>
-      ${manta(200, 392, 52, true)}${balon(200, 392, 52, .55, ACEITE, { perlas: true })}
-      <path class="vid" d="M186 296 L182 286 V206 Q182 192 200 190 V184 H212 V190 Q232 192 232 212 V346 L226 360 H220 L224 346 V212 H208 V286 L204 296 Z"/><path d="M182 270 H208 V286 L204 296 H186 L182 286 Z" fill="${AGUA}"/>${Array.from({ length: 8 }, (_, i) => `<path class="marca" d="M184 ${210 + i * 10} h9"/>`).join('')}
-      <path d="M184 296 H206 L203 314 H187 Z" fill="#D08A3A" stroke="#8A5A1F"/><ellipse cx="223" cy="370" rx="3.5" ry="5" fill="${AGUA}"/>
-      ${refrigerante(206, 20, 184, true)}
-      ${et(290, 26, 'Salida de agua|(por arriba)', 104)}${et(290, 72, 'Refrigerante|a reflujo', 92)}${lin('M290 88 L226 98')}${et(290, 132, 'Entrada de|agua fría|(por abajo)', 92)}
-      ${et(4, 200, 'Trampa de|Dean-Stark|(graduada)', 84)}${lin('M88 224 L184 240')}${et(4, 318, 'Balón con la|muestra, tolueno|o xileno y perlas|de vidrio', 104)}${lin('M108 350 L160 384')}${et(4, 440, 'Manta|calefactora', 82)}${lin('M86 456 L138 450')}
-      ${et(252, 298, 'Retorno del|solvente|(al balón)', 84)}${lin('M252 322 L232 326')}
+    const izq = `<svg viewBox="0 0 580 500" role="img" aria-label="Equipo de Dean-Stark: manta, balón con la muestra, brazo lateral por donde sube el vapor y vuelve el solvente, trampa graduada ciega al costado y refrigerante a reflujo encima; al lado, detalle de la trampa">
+      <g transform="translate(70 0)">${equipo({ V: 2.6, cap: 10, fl: .55, col: ACEITE, perlas: true, on: true, g: 2, agua: true, llena: true })}</g>
+      ${et(382, 38, 'Salida de agua|(por arriba)', 104)}${et(382, 124, 'Entrada de agua|fría (por abajo)', 112)}${et(158, 36, 'Refrigerante|a reflujo', 92)}${lin('M250 58 L274 66')}
+      ${et(2, 168, 'Brazo lateral:|sube el vapor y|vuelve el solvente', 122)}${lin('M124 192 L176 194')}${et(200, 244, 'Trampa de|Dean-Stark', 70)}${lin('M270 262 L281 262')}
+      ${et(2, 318, 'Balón con la|muestra, tolueno|o xileno y perlas|de vidrio', 108)}${lin('M110 350 L146 370')}${et(2, 422, 'Manta|calefactora', 82)}${lin('M84 440 L118 440')}
       <rect x="346" y="214" width="228" height="276" rx="12" fill="#fff" stroke="#4F86C6" stroke-width="1.6"/><text class="f-n" x="460" y="236" text-anchor="middle" style="font-size:13px">Trampa de Dean-Stark (detalle)</text>
-      <path class="vid" d="M432 480 V456 L422 440 V284 Q422 266 446 262 V246 H468 V262 Q498 266 498 290 V480 H484 V292 Q484 284 476 284 H460 V440 L450 456 V480 Z"/><path d="M424 296 H458 V364 H424 Z" fill="${SOLV}"/><path d="M424 364 H458 V440 L449 455 H433 L424 440 Z" fill="${AGUA}"/>${Array.from({ length: 14 }, (_, i) => `<path class="marca" d="M424 ${296 + i * 10} h${i % 5 ? 10 : 16}"/>`).join('')}
-      ${et(352, 330, 'Escala|graduada|(lee el|volumen|de agua)', 62)}${lin('M414 364 L428 364')}${et(504, 290, 'Solvente|(tolueno o|xileno,|arriba)', 66)}${lin('M504 322 L448 330')}${et(500, 390, 'Agua|(acumulada,|abajo)', 72)}${lin('M504 414 L448 410')}</svg>`;
+      <path d="M425 281 H457 V368 H425 Z" fill="${SOLV}"/><path d="M425 368 H457 V446 Q441 467 425 446 Z" fill="${AGUA}"/><path class="vid" style="fill-opacity:.12" d="M424 248 V262 H384 V316 H400 V280 H424 V446 Q441 468 458 446 V248"/>${Array.from({ length: 15 }, (_, i) => `<path class="marca" d="M458 ${298 + i * 10} h${i % 5 ? -10 : -16}"/>`).join('')}
+      ${T(392, 330, 'al balón', 'middle')}${et(352, 344, 'Escala|graduada|(lee el|volumen|de agua)', 60)}${lin('M412 372 L442 368')}${et(504, 290, 'Solvente|(tolueno o|xileno,|arriba)', 66)}${lin('M504 322 L448 330')}${et(500, 390, 'Agua|(acumulada,|abajo)', 72)}${lin('M504 414 L448 410')}</svg>`;
     const des = `<g transform="translate(20 356) scale(.72)"><path class="vid" d="M22 84 H178 L170 128 L156 142 V178 Q156 186 146 186 H54 Q44 186 44 178 V142 L30 128 Z"/>${[0, 1].map(j => Array.from({ length: 9 - j }, (_, i) => `<circle cx="${60 + j * 5 + i * 10}" cy="${176 - j * 9}" r="5.4" fill="#5B8FD8" stroke="#2F64A3" stroke-width=".8"/>`).join('')).join('')}<ellipse cx="100" cy="142" rx="58" ry="8" fill="#DDE5E9" stroke="#5F7F93"/>${capsulaM(100, 108, .66)}<path class="vid" d="M14 84 Q20 34 92 26 H108 Q180 34 186 84 Z"/><path class="vid" d="M88 26 V14 H112 V26 M82 8 H118 V16 H82 Z"/></g>`;
     const ab = y => `<path d="M88 ${y} h12 v10 h8 l-14 14 l-14 -14 h8 Z" fill="#2F7FD8"/>`;
     const der = `<svg viewBox="0 0 270 500" role="img" aria-label="Método de estufa: cápsula con la muestra, estufa a 105 °C y desecador"><text class="f-n" x="135" y="28" text-anchor="middle" style="font-size:16px">Método de estufa</text>
@@ -1594,7 +1601,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
     ['Bajo campana', 'los vapores son nocivos e inflamables', '<path d="M22 92 V20 Q22 12 30 12 H90 Q98 12 98 20 V92 Z" fill="#EEF3F5" stroke="#4A5A63" stroke-width="3"/><path d="M28 18 H92 V46 H28 Z" fill="#DDEBF2" stroke="#4A5A63" stroke-width="2"/><path d="M60 84 V56 M50 66 L60 55 L70 66" stroke="#1E6B57" stroke-width="4" fill="none"/>'],
     ['Solo con manta', 'nunca con llama', LLAMA + PROHIB],
     ['Primero el agua', 'verificar que circule antes de calentar, y no cerrar el sistema', `<g transform="translate(14 -6) scale(.62)">${refrigerante(44, 10, 176, true)}</g>`],
-    ['Residuos', 'solventes no halogenados; aceite residual, como aceite usado', '<path d="M24 34 V88 Q24 94 30 94 H54 Q60 94 60 88 V34 Z" fill="#F3E3A6" stroke="#4A5A63" stroke-width="2.4"/><rect x="28" y="18" width="28" height="14" rx="3" fill="#C2452D"/><path d="M68 44 V88 Q68 94 74 94 H94 Q100 94 100 88 V44 Z" fill="#E9C94B" stroke="#4A5A63" stroke-width="2.4"/><rect x="72" y="30" width="24" height="12" rx="3" fill="#1E6B57"/>']
+    ['Residuos', 'la mezcla de aceite y solvente, a no halogenados', '<path d="M24 34 V88 Q24 94 30 94 H54 Q60 94 60 88 V34 Z" fill="#F3E3A6" stroke="#4A5A63" stroke-width="2.4"/><rect x="28" y="18" width="28" height="14" rx="3" fill="#C2452D"/><path d="M68 44 V88 Q68 94 74 94 H94 Q100 94 100 88 V44 Z" fill="#E9C94B" stroke="#4A5A63" stroke-width="2.4"/><rect x="72" y="30" width="24" height="12" rx="3" fill="#1E6B57"/>']
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 100" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
 
   /* ---------- Portada: gotas de agua que bajan en el solvente ---------- */
@@ -1650,7 +1657,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
   const MU = { ref: ['Aceite refinado', .04], vir: ['Aceite virgen', .18], agu: ['Aceite con agua agregada', .5], pro: ['Aceite problema', .8], bla: ['Blanco (sin muestra)', 0] };
   const TR = { g: { cap: 10, div: .1, sol: 8, n: '10 mL, cada 0,1 mL' }, c: { cap: 2, div: .05, sol: 3, n: '2 mL, cada 0,05 mL' } };
   const TA = 22, V_S = 50, H_MAX = .05;   // °C; mL de solvente; mL de agua que retienen las paredes
-  const nuevo = () => ({ et: 0, mu: 'agu', obj: 10, masa: null, tr: 'g', sv: 'tol', sat: 'si', cargado: false, perlas: false, llena: false, agua: false, g: 2, min: 0, T: TA, W: 0, sw: 0, V: 0, dis: 0, perd: 0, arr: 0, log: [], fin: null });
+  const nuevo = () => ({ et: 0, mu: 'agu', obj: 100, masa: null, tr: 'g', sv: 'tol', sat: 'si', cargado: false, perlas: false, llena: false, agua: false, g: 2, min: 0, T: TA, W: 0, sw: 0, V: 0, dis: 0, perd: 0, arr: 0, log: [], fin: null });
   const MS = LD.obtener('mesa', null) || { s: nuevo(), reg: [] };
   const guardarMS = () => LD.poner('mesa', MS);
 
@@ -1677,7 +1684,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
 
   (function equipoVirtual() {
     const raiz = $('#sim-ds'), EST = ['Pesar', 'Armar', 'Destilar', 'Enfriar y leer', 'Resultado'];
-    raiz.innerHTML = `<h3>1 · Equipo de Dean-Stark <span class="ref manual">Pasos 1 a 6</span></h3>
+    raiz.innerHTML = `<h3>1 · Equipo de Dean-Stark <span class="ref sec">Pasos 1 a 6</span></h3>
       <div class="ms-est" id="ds-est" role="group" aria-label="Etapas"></div>
       <div class="sim-grid ms-grid"><div class="escena ds-esc" id="ds-esc"></div><div class="pila ms-ctl" id="ds-ctl"></div></div>
       <div class="explain" id="ds-msg" aria-live="polite" style="margin-top:14px"></div>
@@ -1685,7 +1692,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
       <h4>Determinaciones terminadas</h4>
       <div data-informe="Registro del equipo virtual" data-orden="8"><div class="tabla-wrap"><table class="reg" style="min-width:680px"><thead><tr><th>N.º</th><th>Muestra</th><th>Masa (g)</th><th>Solvente</th><th>Trampa</th><th>Tiempo (min)</th><th><i>V</i> agua (mL)</th><th>Humedad (%)</th></tr></thead><tbody id="ds-reg"></tbody></table></div></div>
       <div class="botones no-print"><button class="btn ghost sm" type="button" id="ds-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Balance de masa del agua entre el balón, las paredes, el solvente de la trampa y la capa de agua. La solubilidad del agua en tolueno es la de la IUPAC (0,047 % a 20 °C, 0,098 % a 50 °C); la del xileno se tomó un 18 % menor, por el dato del <i>o</i>-xileno a 25 °C. <b>No son datos del manual</b>, sino valores ilustrativos: la humedad de las muestras; la velocidad con que el agua sale del balón (a 2 gotas por segundo, la mitad cada 15 minutos), elegida para que tarde entre 1 y 2 horas; los 0,05 mL que como máximo quedan pegados a las paredes; la trampa a 50 °C durante el reflujo; y el vapor que se pierde con más de 4 gotas por segundo. La trampa de 2 mL cada 0,05 mL no es la de la lista de materiales. Se dibuja la disposición real del equipo, no la de la figura 31.1.</p>`;
+      <p class="modelo"><b>Modelo.</b> Balance de masa del agua entre el balón, las paredes, el solvente de la trampa y la capa de agua. La solubilidad del agua en tolueno es la de la IUPAC (0,047 % a 20 °C, 0,098 % a 50 °C); la del xileno se tomó un 18 % menor, por el dato del <i>o</i>-xileno a 25 °C. <b>Son valores ilustrativos</b>: la humedad de las muestras; la velocidad con que el agua sale del balón (a 2 gotas por segundo, la mitad cada 15 minutos), elegida para que tarde entre 1 y 2 horas; los 0,05 mL que como máximo quedan pegados a las paredes; la trampa a 50 °C durante el reflujo; y el vapor que se pierde con más de 4 gotas por segundo. La trampa de 2 mL cada 0,05 mL no es la de la lista de materiales. El equipo es el de la figura 31.1.</p>`;
     const ctl = $('#ds-ctl'), msg = $('#ds-msg'), S = () => MS.s; let ocupado = false, fase = 0, alambre = false;
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
     const btn = (a, t, x) => `<button class="btn ${x && x.p ? '' : 'ghost '}sm" type="button" data-a="${a}"${(x && x.d) || ocupado ? ' disabled' : ''}><span>${t}</span></button>`;
@@ -1711,7 +1718,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
 
     const CTL = [
       s => `<p><b>Paso 1.</b> Elegí la muestra y pesala en el balón.</p>${sel('mu', 'Muestra', Object.entries(MU).map(([k, v]) => [k, v[0]]), s.mu, s.masa !== null)}
-        ${sel('obj', 'Masa que querés pesar', [[10, 'unos 10 g (manual)'], [25, 'unos 25 g'], [50, 'unos 50 g'], [100, 'unos 100 g']], s.obj, s.masa !== null || s.mu === 'bla')}
+        ${sel('obj', 'Masa que querés pesar', [[100, 'unos 100 g (paso 1)'], [50, 'unos 50 g'], [25, 'unos 25 g'], [10, 'unos 10 g']], s.obj, s.masa !== null || s.mu === 'bla')}
         <div class="botones">${btn('pesar', s.mu === 'bla' ? 'Usar el balón vacío' : 'Pesar', { p: 1, d: s.masa !== null })}</div><p class="note">La trampa y el solvente se eligen en la etapa siguiente.</p>`,
       s => `<p><b>Pasos 2 y 3.</b> Prepará el equipo.</p><div class="ms-dos">${sel('sv', 'Solvente', [['tol', 'tolueno'], ['xil', 'xileno']], s.sv, s.cargado)}${sel('sat', 'Preparación del solvente', [['si', 'saturado con agua (31.3)'], ['no', 'seco']], s.sat, s.cargado)}</div>
         ${sel('tr', 'Trampa', Object.entries(TR).map(([k, v]) => [k, v.n]), s.tr, s.cargado)}
@@ -1752,9 +1759,9 @@ table.reg.angosta th[scope=row]{font-weight:500}
       correr(min, dt => destilar(s, dt), () => {
         s.log.push([s.min, visto(s)]);
         const prev = s.log.filter(q => q[0] <= s.min - 14.9), cte = nHubo && prev.length && prev[prev.length - 1][1] === visto(s) && s.log.slice(s.log.indexOf(prev[prev.length - 1])).every(q => q[1] === visto(s));
-        if (s.g > 4) return decir('Demasiado reflujo: el refrigerante no alcanza y se escapa vapor, con parte del agua. El manual pide unas 2 gotas por segundo.', true);
+        if (s.g > 4) return decir('Demasiado reflujo: el refrigerante no alcanza y se escapa vapor, con parte del agua. La práctica pide unas 2 gotas por segundo.', true);
         const pg = s.sw > .015 ? ' Hay gotas pegadas en el refrigerante: usá el alambre.' : '';
-        decir((cte ? 'El volumen que se ve no cambió en 15 minutos.' + (s.min < 60 ? ' Pero el manual indica entre 1 y 2 horas, y con tan poca agua la escala no muestra cambios chicos.' : ' Ya podés apagar y enfriar.') : s.V < .01 ? 'Todavía no se ve agua en la trampa.' : 'El agua se junta en el fondo de la trampa.') + pg, cte && s.min < 60);
+        decir((cte ? 'El volumen que se ve no cambió en 15 minutos.' + (s.min < 60 ? ' Pero la práctica indica entre 1 y 2 horas, y con tan poca agua la escala no muestra cambios chicos.' : ' Ya podés apagar y enfriar.') : s.V < .01 ? 'Todavía no se ve agua en la trampa.' : 'El agua se junta en el fondo de la trampa.') + pg, cte && s.min < 60);
       });
     };
     const frio = min => s => { if (!s.min) return decir('Todavía no destilaste.', true); if (s.fin) return decir('Esta determinación ya terminó.', true); correr(min, dt => enfriarDS(s, dt), () => decir(s.T > 30 ? 'Todavía está tibio: el solvente de la trampa retiene agua disuelta y se ve turbio al enfriarse.' : 'La trampa está a temperatura ambiente y las fases se separaron. Ya podés leer.', s.T > 30)); };
@@ -1805,7 +1812,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
       <div class="sim-grid"><div class="escena" id="es-graf"></div><div class="pila"><label class="campo">Muestra<select id="es-m">${Object.entries(P).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></label>
       <label class="campo"><span>Temperatura de la estufa: <b id="es-tt"></b></span><input type="range" id="es-t" min="85" max="135" step="5" value="105"></label><label class="campo"><span>Tiempo: <b id="es-ht"></b></span><input type="range" id="es-h" min="0" max="12" step="0.25" value="4"></label><div class="readouts" id="es-ro"></div></div></div>
       <div class="explain" id="es-msg" aria-live="polite" style="margin-top:12px"></div>
-      <p class="modelo"><b>Modelo.</b> El agua y los demás volátiles salen a velocidad decreciente, que se duplica cada 10 °C; el aceite gana oxígeno después de una hora; por encima de 110 °C los alimentos con azúcares y proteínas empiezan a descomponerse. La humedad de la harina (13,5 %) y de la salchicha (58,2 %) son las de los ejemplos del manual en los capítulos 49 y 30. <b>Todo lo demás es ilustrativo:</b> la humedad del orégano y del aceite, los otros volátiles, las velocidades y la oxidación. La curva de Dean-Stark es ideal: supone que no quedan gotas ni agua del solvente.</p>`;
+      <p class="modelo"><b>Modelo.</b> El agua y los demás volátiles salen a velocidad decreciente, que se duplica cada 10 °C; el aceite gana oxígeno después de una hora; por encima de 110 °C los alimentos con azúcares y proteínas empiezan a descomponerse. La humedad de la harina (13,5 %) y de la salchicha (58,2 %) son las de los ejemplos de la práctica en los capítulos 49 y 30. <b>Todo lo demás es ilustrativo:</b> la humedad del orégano y del aceite, los otros volátiles, las velocidades y la oxidación. La curva de Dean-Stark es ideal: supone que no quedan gotas ni agua del solvente.</p>`;
     const val = k => $('#es-' + k);
     const estuf = (p, T, h) => { const f = 2 ** ((T - 105) / 10); return p[1] * ((1 - p[5]) * (1 - Math.exp(-p[4] * f * h)) + p[5] * (1 - Math.exp(-.06 * f * h))) + p[2] * (1 - Math.exp(-.8 * f * h)) + p[6] * (T > 110 ? .12 * 2 ** ((T - 115) / 8) * h : 0) - p[3] * (1 - Math.exp(-.35 * f * Math.max(0, h - 1))); };
     const dean = (p, h) => p[1] * (1 - Math.exp(-2.7 * h));
@@ -1839,10 +1846,10 @@ table.reg.angosta th[scope=row]{font-weight:500}
   (function muestra() {
     const raiz = $('#sim-mu');
     raiz.innerHTML = `<h3>3 · Cuánta muestra hace falta</h3><p class="note">El agua que se junta es la humedad por la masa. Buscá una masa con la que la lectura diga algo.</p>
-      <div class="sim-grid"><div class="escena" id="mu-esc"></div><div class="pila"><label class="campo">Muestra<select id="mu-h"><option value="0.05">Aceite refinado en el límite: 0,05 %</option><option value="0.2" selected>Aceite virgen en el límite: 0,2 %</option><option value="0.5">Ejemplo del manual: 0,5 %</option><option value="13.5">Harina: 13,5 %</option><option value="58.2">Salchicha: 58,2 %</option></select></label>
-      <label class="campo"><span>Masa de muestra: <b id="mu-mt"></b></span><input type="range" id="mu-m" min="0" max="100" step="1" value="23"></label><label class="campo">Trampa<select id="mu-t">${Object.entries(TR).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join('')}</select></label><div class="readouts" id="mu-ro"></div></div></div>
+      <div class="sim-grid"><div class="escena" id="mu-esc"></div><div class="pila"><label class="campo">Muestra<select id="mu-h"><option value="0.05">Aceite refinado en el límite: 0,05 %</option><option value="0.2" selected>Aceite virgen en el límite: 0,2 %</option><option value="0.5">Aceite con agua agregada: 0,5 %</option><option value="13.5">Harina: 13,5 %</option><option value="58.2">Salchicha: 58,2 %</option></select></label>
+      <label class="campo"><span>Masa de muestra: <b id="mu-mt"></b></span><input type="range" id="mu-m" min="0" max="100" step="1" value="91"></label><label class="campo">Trampa<select id="mu-t">${Object.entries(TR).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join('')}</select></label><div class="readouts" id="mu-ro"></div></div></div>
       <div class="explain" id="mu-msg" aria-live="polite" style="margin-top:12px"></div>
-      <p class="modelo"><b>Modelo.</b> Ecuación 31.1 con <i>ρ</i> = 1,00 g mL<sup>−1</sup>, sin pérdidas ni agua del solvente, y media división como incertidumbre de la lectura. Los límites de los aceites son del Código Alimentario Argentino (arts. 528 y 535), donde se expresan como pérdida por calentamiento y como agua y materiales volátiles. Harina y salchicha: ejemplos de los capítulos 49 y 30 del manual.</p>`;
+      <p class="modelo"><b>Modelo.</b> Ecuación 31.1 con <i>ρ</i> = 1,00 g mL<sup>−1</sup>, sin pérdidas ni agua del solvente, y media división como incertidumbre de la lectura. Los límites de los aceites son del Código Alimentario Argentino (arts. 528 y 535), donde se expresan como pérdida por calentamiento y como agua y materiales volátiles. Harina y salchicha: ejemplos de las prácticas QAl-020 y QAl-001.</p>`;
     const X = m => 56 + Math.log10(m / 2) / Math.log10(75) * 226, Y = r => 252 - lim(Math.log10(r) + 1, 0, 5) / 5 * 220;   // 2–150 g; 0,1–10000 %
     function pintar() {
       const h = +$('#mu-h').value, m = +(2 * 75 ** ($('#mu-m').value / 100)).toPrecision(2), tr = TR[$('#mu-t').value], v = h * m / 100, u = tr.div / 2, r = 100 * u / v, exc = v > tr.cap;
@@ -1887,7 +1894,7 @@ table.reg.angosta th[scope=row]{font-weight:500}
     else {
       ro.innerHTML = `<div class="readout"><b>${conInc(c.sin.h, c.sin.d)} %</b><span>humedad (ec. 31.1)</span></div>` + (c.con ? `<div class="readout"><b>${conInc(c.con.h, c.con.d).replace(/^-/, '−')} %</b><span>restando el blanco</span></div>` : '');
       const f = c.con || c.sin, r = f.d / Math.abs(f.h);
-      no.innerHTML = (r > 1 ? 'La incertidumbre es mayor que el resultado: solo podés afirmar que la humedad es menor que ' + num(Math.max(0, f.h) + f.d, 2) + ' %.' : r > .5 ? 'La incertidumbre es más de la mitad del resultado, como en el ejemplo del manual.' : `La incertidumbre relativa es ${num(100 * r, 0)} %.`) + (c.con ? ' Al restar el blanco, la incertidumbre crece porque son dos lecturas.' : ' Sin blanco no se sabe cuánta de esa agua vino con el solvente.');
+      no.innerHTML = (r > 1 ? 'La incertidumbre es mayor que el resultado: solo podés afirmar que la humedad es menor que ' + num(Math.max(0, f.h) + f.d, 2) + ' %.' : r > .5 ? 'La incertidumbre es más de la mitad del resultado, como pasa con 10 g de muestra.' : `La incertidumbre relativa es ${num(100 * r, 0)} %.`) + (c.con ? ' Al restar el blanco, la incertidumbre crece porque son dos lecturas.' : ' Sin blanco no se sabe cuánta de esa agua vino con el solvente.');
     }
     const e0 = val('e-0'), e1 = val('e-1'), e2 = val('e-2'), es = $('#e-res'), hE = e1 > e0 && e2 > 0 && e0 > 0 ? 100 * (e1 - e2) / (e1 - e0) : NaN;
     es.innerHTML = isFinite(hE) ? `Pérdida de masa: ${(hE < 0 ? '−' : '') + num(Math.abs(hE), 2)} % de la muestra.` + (hE < 0 ? ' La muestra ganó masa: pudo oxidarse, o no se enfrió en el desecador.' : hE > 100 ? ' No puede superar el 100 %: revisá las masas.' : c ? ` Dean-Stark dio ${conInc((c.con || c.sin).h, (c.con || c.sin).d)} %. La diferencia puede deberse a otros volátiles, a la oxidación o a la incertidumbre.` : '') : 'Pérdida de masa (%) = (cápsula con muestra − masa constante) / (cápsula con muestra − cápsula vacía) × 100.';

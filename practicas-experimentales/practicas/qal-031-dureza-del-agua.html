@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -515,7 +523,7 @@ table.reg.res{min-width:740px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -550,7 +558,7 @@ table.reg.res{min-width:740px}
   <div class="grid-def">
     <div class="def liquid"><span class="lbl">Dureza total</span>calcio más magnesio, valorados con EDTA a pH 10 con negro de eriocromo T (QA-COM-005).</div>
     <div class="def gas"><span class="lbl">Dureza cálcica</span>a pH 12–13 el magnesio precipita como Mg(OH)<sub>2</sub> y se valora solo el calcio, con murexida como indicador (de rosa a violeta). El magnesio se obtiene por diferencia.</div>
-    <div class="def heat"><span class="lbl">Dureza temporaria</span>la parte de la dureza asociada a bicarbonatos, que se elimina al hervir el agua, porque precipita el carbonato de calcio (ecuación 60.1).</div>
+    <div class="def heat"><span class="lbl">Dureza temporaria</span>la parte de la dureza asociada a bicarbonatos, que se elimina en parte al hervir el agua, porque precipita el carbonato de calcio (ecuación 60.1).</div>
     <div class="def solid"><span class="lbl">Dureza permanente</span>la que permanece después de hervir (asociada a sulfatos y cloruros).</div>
   </div>
   <div class="formula ec"><span class="up">Ca<sup>2+</sup> + 2 HCO<sub>3</sub><sup>−</sup> ⟶<sup style="font-size:.6em">Δ</sup> CaCO<sub>3</sub>(s) + CO<sub>2</sub>(g) + H<sub>2</sub>O</span><span class="eq-n up">(60.1)</span></div>
@@ -572,17 +580,16 @@ table.reg.res{min-width:740px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="60.3, 60.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 60</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Bureta de 25 mL, pipeta aforada de 50 mL, erlenmeyers de 250 mL, placa calefactora, embudo y papel de filtro, matraz aforado de 100 mL, tubos con tapón.</p>
-  <p><b>Reactivos.</b> EDTA 0,0100 M valorado, regulador de amoníaco y cloruro de amonio (pH 10), negro de eriocromo T, NaOH 2 M, murexida (mezcla sólida con NaCl), solución de jabón (jabón de tocador al 1 % en etanol-agua), muestras: agua de red, de pozo, mineral y destilada.</p>
+  <p><b>Materiales.</b> Bureta de 25 mL, pipeta aforada de 50 mL, erlenmeyers de 250 mL, placa calefactora, embudo y papel de filtro, matraz aforado de 100 mL, tubos con tapón, probeta o pipeta de 10 mL, gotero y balanza.</p>
+  <p><b>Reactivos.</b> EDTA 0,0100 M valorado (para la dureza cálcica, sin cloruro de magnesio o valorado aparte contra calcio, con murexida a pH 12–13), regulador de amoníaco y cloruro de amonio (pH 10), negro de eriocromo T, NaOH 2 M, murexida (mezcla sólida con NaCl), solución de jabón (jabón de tocador al 1 % en etanol-agua), muestras: agua de red, de pozo, mineral y destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>¿Con qué EDTA?</b> La preparación de QA-COM-005 (Tomo III) agrega 0,1 g de cloruro de magnesio por litro, para que el viraje del negro de eriocromo sea nítido, y valora la solución contra calcio a pH 10. Ese título sirve para la dureza total. A pH 12–13, en cambio, el magnesio agregado precipita y deja libre su EDTA, que también valora calcio. La solución rinde cerca de un 5 % más y la dureza cálcica sale baja en esa proporción. Para la valoración con murexida conviene un EDTA sin magnesio, o valorarlo aparte contra calcio en las mismas condiciones.</p>
-    <p><b>Faltan en la lista</b> una probeta o pipeta de 10 mL y un gotero para el paso 4, y un recipiente para llevar 150 mL al volumen inicial en el paso 3 (el matraz es de 100 mL).</p>
+  <div class="nota extra">
+    <p><b>Por qué importa qué EDTA se usa.</b> La preparación de QA-COM-005 (Tomo III) agrega 0,1 g de cloruro de magnesio por litro, para que el viraje del negro de eriocromo sea nítido, y valora la solución contra calcio a pH 10. Ese título sirve para la dureza total. A pH 12–13, en cambio, el magnesio agregado precipita y deja libre su EDTA, que también valora calcio. La solución rinde cerca de un 5 % más y la dureza cálcica sale baja en esa proporción.</p>
   </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 60.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 60.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>EDTA disódico dihidratado (Na<sub>2</sub>H<sub>2</sub>Y · 2 H<sub>2</sub>O)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS08"></span>GHS07 (exclamación), GHS08 (salud)</dd>
@@ -616,42 +623,38 @@ table.reg.res{min-width:740px}
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS09"></span>Según la etiqueta (la lavandina: GHS05, GHS09)</dd>
       <dt>Indicaciones de peligro</dt><dd>Según la etiqueta; lavandina: H290, H314, H400 en concentrado (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>consultar etiquetas; nunca mezclar lavandina con ácidos ni con amoníaco</dd></dl></article>
+<article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Qué ficha corresponde.</b> El regulador de esta práctica es el de amoníaco: valen las fichas del amoníaco y del cloruro de amonio, no la de los reguladores de calibración. El NaOH 2 M tiene cerca de 8 % de hidróxido: le corresponde H314 aunque la ficha hable de 0,1 a 1 N. La solución de jabón lleva etanol, que es inflamable y no tiene ficha en 60.10.</p></div>
+  <div class="nota extra"><p><b>Qué ficha corresponde.</b> El regulador de esta práctica es el de amoníaco: valen las fichas del amoníaco y del cloruro de amonio, no la de los reguladores de calibración. El NaOH 2 M tiene cerca de 8 % de hidróxido: le corresponde H314 aunque esté diluido. La solución de jabón lleva etanol, que es inflamable.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="60.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 60</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure>
     <div class="fig601" id="fig601"></div>
-    <figcaption><b>Figura 60.1:</b> Dureza total y cálcica del agua con EDTA.</figcaption>
+    <figcaption><b>Figura 60.1:</b> Dureza total y cálcica del agua con EDTA. La dureza de calcio se valora con NaOH 2 M; el hervor del paso 3 no está dibujado.</figcaption>
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
+  <p>Hacer cada valoración por duplicado y usar el agua destilada como blanco.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Dureza total.</b> A 50,00 mL de muestra agregar 2 mL de regulador de pH 10 y una pizca de NET; valorar con EDTA hasta el viraje de rojo vino a azul.<br><a class="ir no-print" href="#sim-val">Practicar la valoración →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Dureza total.</b> A 50,00 mL de muestra agregar 2 mL de regulador de pH 10 y una pizca de NET; valorar con EDTA hasta el viraje de rojo vino a azul, antes de 5 minutos. Si se gastan más de 15 mL, repetir con 25,00 mL de muestra llevados a 50 mL con agua destilada.<br><a class="ir no-print" href="#sim-val">Practicar la valoración →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Dureza cálcica.</b> A 50,00 mL de muestra agregar 2 mL de NaOH 2 M y una pizca de murexida; valorar enseguida hasta el viraje de rosa a violeta.<br><a class="ir no-print" href="#sim-val">Practicar con murexida →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Dureza permanente.</b> Hervir suavemente 150 mL de muestra durante 30 minutos, enfriar, llevar al volumen inicial con agua destilada, filtrar y determinar la dureza total del filtrado.<br><a class="ir no-print" href="#sim-herv">Practicar el hervor →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Espuma.</b> En tubos con 10 mL de cada agua, agregar solución de jabón de a gotas, agitando, hasta que se forme una espuma que dure 1 minuto. Registrar las gotas.<br><a class="ir no-print" href="#sim-jab">Practicar la espuma →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Dureza permanente.</b> Hervir suavemente 150 mL de muestra durante 30 minutos, enfriar, llevar al volumen inicial con agua destilada (reponiendo por pesada: misma masa que antes de hervir), filtrar y determinar la dureza total del filtrado.<br><a class="ir no-print" href="#sim-herv">Practicar el hervor →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Espuma.</b> En tubos con 10 mL de cada agua, agregar solución de jabón de a gotas, con el mismo gotero en todos los tubos, agitando, hasta que se forme una espuma que dure 1 minuto. Registrar las gotas.<br><a class="ir no-print" href="#sim-jab">Practicar la espuma →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Si el agua es muy dura, la bureta no alcanza.</b> Con 50,00 mL de muestra, los 25 mL de la bureta llegan a 500 mg L<sup>−1</sup>. El texto no dice qué hacer con un agua más dura: hay que tomar 25,00 mL y completar con agua destilada. El método normalizado (Standard Methods 2340 C) pide elegir la alícuota para gastar menos de 15 mL.</p>
-    <p><b>Cuánto es “enseguida”.</b> En el mismo método la valoración de dureza total tiene que terminar dentro de los 5 minutos de agregado el regulador, para que no precipite CaCO<sub>3</sub>. Vale también para el paso 1.</p>
-    <p><b>Volver a 150 mL.</b> El matraz de la lista es de 100 mL y las marcas de un erlenmeyer tienen ± 5 % (cuadro A.8). Alternativa: pesar el recipiente con el agua antes de hervir y reponer agua destilada, ya frío, hasta la misma masa.</p>
-    <p><b>Repeticiones.</b> No se piden duplicados. Conviene hacer al menos dos valoraciones de cada una, sobre todo porque el magnesio sale de una resta. El agua destilada funciona además como blanco: si no da azul de entrada, hay dureza en el agua o en los reactivos.</p>
-    <p><b>Figura.</b> En la dureza de calcio rotula “Buffer (pH 12)”, y el texto usa NaOH 2 M: hay que seguir el texto. Tampoco muestra el paso 3.</p>
-    <p><b>Gotas.</b> Una gota de solución con etanol es más chica que una de agua. Hay que usar el mismo gotero para todos los tubos y anotar el volumen de la gota.</p>
-  </div>
+  <div class="nota extra"><p><b>El volumen de la gota.</b> Contá cuántas gotas del gotero hacen 1 mL de la solución de jabón: con ese dato las gotas se pasan a mililitros y los grupos se pueden comparar.</p></div>
+
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="60.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 60</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El regulador de pH 10 contiene amoníaco, irritante: usarlo bajo campana. El NaOH 2 M es corrosivo. Usar guantes y anteojos.</p>
-  <p><b>Residuos:</b> las soluciones con EDTA y amoníaco se neutralizan y se descartan con abundante agua (anexo A.3).</p>
+  <p><b>Residuos:</b> las soluciones con EDTA y amoníaco se neutralizan bajo campana, hasta pH 6 a 9, y se descartan con abundante agua (anexo A.3). Los restos con NaOH de la dureza cálcica se neutralizan aparte. No usar lavandina en esa pileta.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Neutralizar bajo campana.</b> Los restos de la dureza cálcica tienen NaOH. Si se juntan con los del regulador, el pH sube y se desprende amoníaco. Conviene neutralizarlos por separado, hasta pH 6 a 9 (cuadro A.4), y no poner lavandina en esa pileta: con amoníaco forma cloraminas tóxicas (cuadro A.3).</p></div>
+  <div class="nota extra"><p><b>Por qué por separado.</b> Los restos de la dureza cálcica tienen NaOH. Si se juntan con los del regulador, el pH sube y se desprende amoníaco. La lavandina, con amoníaco, forma cloraminas tóxicas (cuadro A.3).</p></div>
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -687,7 +690,7 @@ table.reg.res{min-width:740px}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> En cada gota se resuelve el equilibrio entre el calcio, el magnesio, el EDTA y el indicador, según el pH: 10 con el regulador, 12,8 con NaOH y 7,5 sin nada. A pH 12,8 el magnesio queda como Mg(OH)<sub>2</sub>. La reacción tarda unos segundos: con el chorro abierto el color va atrasado. Una gota son 0,05 mL y la pipeta tiene una dispersión de 0,05 mL.</p>
-      <p><b>No son del manual:</b> la composición de las aguas, común a QAl-029 a 034. El pozo se armó para reproducir el ejemplo de 60.7 (9,60 y 6,40 mL). También son externas las constantes de estabilidad. <b>Son ilustrativos:</b> los colores, la demora de la reacción y el calcio que se pierde al esperar.</p>
+      <p><b>Valores del modelo:</b> la composición de las aguas, común a QAl-029 a 034. El pozo se armó para reproducir el ejemplo de 60.7 (9,60 y 6,40 mL). También son externas las constantes de estabilidad. <b>Son ilustrativos:</b> los colores, la demora de la reacción y el calcio que se pierde al esperar.</p>
     </div>
   </div>
 
@@ -734,7 +737,7 @@ table.reg.res{min-width:740px}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="j-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> Cada ion calcio o magnesio retiene dos iones de jabón y forma un sólido que no hace espuma. Recién cuando se termina la dureza, el jabón que sobra sostiene la espuma. El reloj corre diez veces más rápido.</p>
-      <p><b>No son del manual:</b> gotas de 0,030 mL, 80 % de sales de ácidos grasos en el jabón y masa molar media de 292 g/mol. Son supuestos: tus gotas van a ser otras, pero la relación con la dureza tiene que seguir siendo una recta. <b>Es ilustrativa</b> la duración de la espuma con poco jabón de sobra.</p>
+      <p><b>Valores del modelo:</b> gotas de 0,030 mL, 80 % de sales de ácidos grasos en el jabón y masa molar media de 292 g/mol. Son supuestos: tus gotas van a ser otras, pero la relación con la dureza tiene que seguir siendo una recta. <b>Es ilustrativa</b> la duración de la espuma con poco jabón de sobra.</p>
     </div>
   </div>
 
@@ -766,7 +769,7 @@ table.reg.res{min-width:740px}
         <div class="readouts" id="a-read"></div>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> Columna con 10 mL de resina sódica de 2 mmol de carga por mL (valor típico, no es del manual). Por cada Ca<sup>2+</sup> o Mg<sup>2+</sup> que se retiene salen dos Na<sup>+</sup>. La resina prefiere el calcio, por eso el magnesio se escapa primero. La forma de las curvas de salida es ilustrativa.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Columna con 10 mL de resina sódica de 2 mmol de carga por mL (valor típico). Por cada Ca<sup>2+</sup> o Mg<sup>2+</sup> que se retiene salen dos Na<sup>+</sup>. La resina prefiere el calcio, por eso el magnesio se escapa primero. La forma de las curvas de salida es ilustrativa.</p></div>
   </div>
 </section>
 
@@ -792,11 +795,10 @@ table.reg.res{min-width:740px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 60</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula"><span class="up">Dureza (mg CaCO<sub>3</sub>/L)</span> = <span class="frac"><span><i>c</i><sub>EDTA</sub> <i>V</i><sub>EDTA</sub> × 100,09 × 1000</span><span><i>V</i><sub>muestra</sub></span></span></div>
   <p>Con EDTA 0,0100 M y 50 mL de muestra, es 20,0 × <i>V</i><sub>EDTA</sub>.</p>
-  <p><b>Ejemplo.</b> Agua de pozo: total 9,60 mL (192 mg L<sup>−1</sup> de CaCO<sub>3</sub>: dura); cálcica 6,40 mL, es decir, 0,0640 mmol de calcio en 50 mL: 0,0640 × 40,08/0,050 = 51,3 mg L<sup>−1</sup> de Ca; magnesio: (9,60 − 6,40) × 0,0100 × 24,31/0,050 = 15,6 mg L<sup>−1</sup>. Después de hervir: 5,00 mL, dureza permanente 100 mg L<sup>−1</sup> y temporaria 192 − 100 = 92 mg L<sup>−1</sup>.</p>
+  <p><b>Ejemplo.</b> Agua de pozo: total 9,60 mL (192 mg L<sup>−1</sup> de CaCO<sub>3</sub>: dura); cálcica 6,40 mL, es decir, 0,0640 mmol de calcio en 50 mL: 0,0640 × 40,08/0,050 = 51,3 mg L<sup>−1</sup> de Ca; magnesio: (9,60 − 6,40) × 0,0100 × 24,31/0,050 = 15,6 mg L<sup>−1</sup>. Como CaCO<sub>3</sub>, la dureza cálcica es 6,40 × 20,0 = 128 mg L<sup>−1</sup> y la magnésica, 64 mg L<sup>−1</sup>: suman 192. Después de hervir: 5,00 mL, dureza permanente 100 mg L<sup>−1</sup> y temporaria 192 − 100 = 92 mg L<sup>−1</sup> (dureza eliminada en 30 minutos de hervor; compararla con la alcalinidad de QAl-030).</p>
   <p><b>Fuentes de error:</b> viraje poco nítido (indicador viejo, presencia de hierro o cobre que bloquean el indicador), precipitación de carbonato de calcio durante la valoración cálcica (valorar enseguida), evaporación no compensada al hervir y redisolución del precipitado al enfriar.</p>
-  <div class="nota extra obs">
-    <p><b>Hervir no separa exactamente la dureza “asociada a bicarbonatos”.</b> Lo que precipita es CaCO<sub>3</sub>: el magnesio queda en el agua, y también queda algo de calcio. En un agua con más alcalinidad que dureza, como la mineral de esta práctica (150 y 113 mg L<sup>−1</sup>), toda la dureza es temporaria según la definición de 60.1, pero después de hervir todavía se mide cerca de un tercio. Conviene informar “dureza eliminada en 30 minutos de hervor” y compararla con la alcalinidad de QAl-030. Lo podés ver en <a href="#sim-rel">Dureza y alcalinidad</a>.</p>
-    <p><b>En qué unidad va la dureza cálcica.</b> El ejemplo la da como 51,3 mg L<sup>−1</sup> de Ca, y las otras durezas van como CaCO<sub>3</sub>. No se pueden restar así. Como CaCO<sub>3</sub>, la cálcica es 128 y la magnésica 64 mg L<sup>−1</sup>: suman 192.</p>
+  <div class="nota extra">
+    <p><b>Hervir no separa exactamente la dureza “asociada a bicarbonatos”.</b> Lo que precipita es CaCO<sub>3</sub>: el magnesio queda en el agua, y también queda algo de calcio. En un agua con más alcalinidad que dureza, como la mineral de esta práctica (150 y 113 mg L<sup>−1</sup>), toda la dureza es temporaria según la definición de 60.1, pero después de hervir todavía se mide cerca de un tercio. Lo podés ver en <a href="#sim-rel">Dureza y alcalinidad</a>.</p>
   </div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
@@ -880,7 +882,7 @@ table.reg.res{min-width:740px}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 60, pp. 253–256. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -888,7 +890,7 @@ table.reg.res{min-width:740px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -978,7 +980,7 @@ table.reg.res{min-width:740px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1421,8 +1423,8 @@ table.reg.res{min-width:740px}
 /* =========================================================
    QAl-031 · Dureza del agua
    (Tomo IV, capítulo 60) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1551,7 +1553,7 @@ table.reg.res{min-width:740px}
     const camp = '<rect x="4" y="16" width="112" height="84" rx="5" fill="#8FA0A9" stroke="#3C484F" stroke-width="2"/><rect x="44" y="4" width="32" height="13" fill="#5B6A72"/><rect x="14" y="26" width="92" height="56" fill="#E3F2F9" stroke="#3C484F"/><path d="M26 80 v-10 h26 v10 z" fill="#BFE4F5" stroke="#4A5A63"/><path d="M72 58 h8 v8 l8 14 h-24 l8 -14 z" fill="#BFE4F5" stroke="#4A5A63"/><path d="M14 82 H106" stroke="#3C484F" stroke-width="3"/>';
     const got = `<path d="M47 0 v16 l3 8 h4 l3 -8 V0" fill="#CFE9F5" stroke="#4A5A63" stroke-width="2"/><rect x="42" y="6" width="20" height="9" rx="3" fill="#EDEFF0" stroke="#4A5A63"/><rect x="62" y="7" width="16" height="7" rx="3" fill="#C2452D" stroke="#7E2415"/><path d="M52 28 q-5 8 0 11 q5 -3 0 -11" fill="#5AA9D6"/>${erlen(52, 104, 62, 58, { id: 'f9', nivel: .55, color: AZUL, cuello: .2 })}`;
     $('#fig601').innerHTML = `<div class="p-m">${pan('0 0 250 390', 'Bureta con EDTA de aproximadamente 0,01 M sobre un erlenmeyer con 50 mL de agua', mont)}</div><div class="p-f"><h5>Dureza total (Ca<sup>2+</sup> + Mg<sup>2+</sup>)</h5>${pan('0 0 590 168', 'Buffer de amoníaco de pH 10 más negro de eriocromo T: de rojo vino al inicio a azul en el punto final. Dureza total igual a calcio más magnesio, con EDTA', fila('f2', ['Buffer de', 'amoníaco', '(pH 10)'], ['Negro de', 'eriocromo T'], '#C06AD0', VINO, AZUL, '(rojo vino)', '(azul)', ['Dureza total', '= ' + ca + mg, '(EDTA)']))}</div>` +
-      `<div class="p-f"><h5>Dureza de calcio (Ca<sup>2+</sup>)</h5>${pan('0 0 590 168', 'Buffer de pH 12 más murexida: de rosado al inicio a violeta en el punto final. Dureza de calcio, con EDTA', fila('f3', ['Buffer', '(pH 12)'], ['Murexida', '(indicador)'], '#C06AD0', ROSA, VIOL, '(rosado)', '(violeta)', ['Dureza de calcio', '= ' + ca, '(EDTA)']))}</div>` +
+      `<div class="p-f"><h5>Dureza de calcio (Ca<sup>2+</sup>)</h5>${pan('0 0 590 168', 'NaOH 2 M, pH 12 a 13, más murexida: de rosado al inicio a violeta en el punto final. Dureza de calcio, con EDTA', fila('f3', ['NaOH 2 M', '(pH 12–13)'], ['Murexida', '(indicador)'], '#C06AD0', ROSA, VIOL, '(rosado)', '(violeta)', ['Dureza de calcio', '= ' + ca, '(EDTA)']))}</div>` +
       `<div class="p-j"><h5>Prueba con jabón</h5>${pan('0 0 400 176', 'Tubo con espuma, agua blanda; tubo sin espuma, agua dura. Más espuma, menor dureza; menos espuma, mayor dureza', jab)}</div><div class="p-j"><h5 class="am">Reactivos principales</h5>${pan('0 0 400 176', 'EDTA en disolución valorada, buffer de amoníaco de pH 10, murexida y negro de eriocromo T', rea)}</div>` +
       `<div class="av">${av}<span>Buffer amoniacal bajo campana.</span>${pan('0 0 120 106', 'Campana', camp, 'gr ch')}</div><div class="av">${av}<span>Agregar el EDTA despacio cerca del final.</span>${pan('0 0 104 106', 'Gota de EDTA sobre un erlenmeyer azul', got, 'gr ch')}</div>`;
   })();
@@ -1664,12 +1666,12 @@ table.reg.res{min-width:740px}
       s += `<path d="M98 64 L102 72 V${y0 - 9} Q102 ${y0} 112 ${y0} H228 Q238 ${y0} 238 ${y0 - 9} V72 L242 64" fill="none" stroke="#5F7F93" stroke-width="2.6"/>` + [50, 100, 150].map(v => `<path d="M238 ${y0 - h * v / 200} h-16" stroke="#4A5A63" stroke-width="1.4"/><text class="svg-n" x="246" y="${y0 - h * v / 200 + 4}" style="font-size:13px">${v}</text>`).join('');
       s += TX(290, 52, AG[k].n, { a: 'start', s: 17 }) + [`${t} min de hervor`, `quedan ${num(V, 0)} mL`, x > .005 ? `precipitó CaCO₃:` : 'sin precipitado', x > .005 ? (prob ? 'filtralo y pesalo' : `${num(x * MCO * .15, 1)} mg`) : ''].map((l, i) => `<text class="svg-t" x="290" y="${76 + i * 20}" style="font-size:14px">${l}</text>`).join('');
       $('#h-esc').innerHTML = `<svg viewBox="0 0 440 300" role="img" aria-label="${AG[k].n}, ${t} minutos de hervor, quedan ${num(V, 0)} mL">${s}</svg>`;
-      $('#h-graf').hidden = prob; if (prob) return msg(!t ? 'Mové el tiempo de hervor. El manual pide 30 minutos.' : 'Es una muestra problema: la composición no se muestra. Guardala y valorala para saber cuánta dureza quedó.');
+      $('#h-graf').hidden = prob; if (prob) return msg(!t ? 'Mové el tiempo de hervor. La práctica pide 30 minutos.' : 'Es una muestra problema: la composición no se muestra. Guardala y valorala para saber cuánta dureza quedó.');
       const W = 560, H = 340, top = Math.max(1, Math.ceil(Math.max(m.Ca, m.Mg, m.Alk) * 1.1)), E = ejesDe(W, H, { x0: 0, x1: 60, y0: 0, y1: top, tx: [0, 15, 30, 45, 60], ty: [0, 1, 2, 3, 4, 5, 6, 7].filter(v => v <= top), lx: 'tiempo de hervor (min)', ly: 'mmol/L (vuelta a 150 mL)' });
       const S = [['HCO₃⁻', '#2F64A3', q => m.Alk - 2 * precip(m, q)], ['Ca²⁺', '#C2452D', q => m.Ca - precip(m, q)], ['Mg²⁺', '#6A4C9C', () => m.Mg]], T = Array.from({ length: 31 }, (_, i) => i * 2);
       const ys = S.map(([, , f]) => E.Y(f(60)) - 7); [...ys.keys()].sort((a, b) => ys[b] - ys[a]).reduce((prev, i) => { if (prev - ys[i] < 24) ys[i] = prev - 24; return ys[i]; }, 1e4);
       $('#h-graf').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Concentraciones durante el hervor. A los ${t} minutos: ${S.map(([n, , f]) => `${n} ${num(f(t), 2)}`).join(', ')} mmol/L">${E.g}<path d="M${E.X(t)} 20 V${E.Y(0)}" stroke="#8FA0A9" stroke-dasharray="4 4"/>${S.map(([n, c, f], i) => `<path d="${linea(T.map(q => [q, f(q)]), E.X, E.Y)}" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${E.X(t)}" cy="${E.Y(f(t))}" r="5.5" fill="${c}" stroke="#fff" stroke-width="2"/><text class="gr-tit" x="${E.X(59)}" y="${ys[i]}" text-anchor="end" style="fill:${c}">${n}</text>`).join('')}</svg>`;
-      msg(!t ? 'Mové el tiempo de hervor. El manual pide 30 minutos.' : k === 'dest' ? 'El agua destilada no tiene nada que precipitar.' : `Se fueron calcio y bicarbonato, uno por cada dos. El magnesio sigue igual. ${t < 25 ? 'Todavía puede precipitar más.' : 'Ya casi no cambia.'}`);
+      msg(!t ? 'Mové el tiempo de hervor. La práctica pide 30 minutos.' : k === 'dest' ? 'El agua destilada no tiene nada que precipitar.' : `Se fueron calcio y bicarbonato, uno por cada dos. El magnesio sigue igual. ${t < 25 ? 'Todavía puede precipitar más.' : 'Ya casi no cambia.'}`);
     }
     $('#h-mue').addEventListener('input', pinta); $('#h-t').addEventListener('input', pinta);
     $('#h-ok').addEventListener('click', () => {
@@ -1819,7 +1821,7 @@ table.reg.res{min-width:740px}
       [['t', 'tot'], ['c', 'cal'], ['h', 'per']].forEach(([f, t]) => { let L = B.filter(b => b.tipo === t); if (L.some(b => !b.cond.length)) L = L.filter(b => !b.cond.length); L = L.slice(-2); if (!L.length) return; n++; raro = raro || L.some(b => b.cond.length); pon(`d-${k}${f}`, num(L.reduce((a, b) => a + b.V, 0) / L.length, 2)); });
       const J = jab.filter(b => b.mue === k).pop(); if (J) { n++; pon(`d-${k}g`, String(J.n)); raro = raro || J.cond.length > 0; }
     });
-    m(n ? `Se copiaron tus datos virtuales. Donde había dos o más valoraciones quedó el promedio de las dos últimas hechas como en 60.4.${raro ? ' Alguna se hizo en condiciones distintas de las de 60.4.' : ''}${salt ? ' Las valoraciones con 25,00 mL de las aguas del manual no se copiaron, porque el cuadro 60.1 es para 50,00 mL.' : ''}${mixto ? ' En una muestra problema mezclaste alícuotas: se usó la última.' : ''} Son datos simulados: aclaralo en el informe.` : 'No hay datos registrados. Empezá por <a href="#sim-val">Valorar con EDTA</a>.', !n); recalcular();
+    m(n ? `Se copiaron tus datos virtuales. Donde había dos o más valoraciones quedó el promedio de las dos últimas hechas como en 60.4.${raro ? ' Alguna se hizo en condiciones distintas de las de 60.4.' : ''}${salt ? ' Las valoraciones con 25,00 mL de las aguas de la práctica no se copiaron, porque el cuadro 60.1 es para 50,00 mL.' : ''}${mixto ? ' En una muestra problema mezclaste alícuotas: se usó la última.' : ''} Son datos simulados: aclaralo en el informe.` : 'No hay datos registrados. Empezá por <a href="#sim-val">Valorar con EDTA</a>.', !n); recalcular();
   });
   $('#d-csv').addEventListener('click', () => LD.descargar('QAl-031-cuadro-60-1.csv', LD.informe.csv($('#cuadro-60-1')), 'text/csv;charset=utf-8'));
   $('#datos').addEventListener('input', recalcular); $('#t-res').addEventListener('input', ev => ev.target.classList.remove('bien', 'mal')); recalcular();

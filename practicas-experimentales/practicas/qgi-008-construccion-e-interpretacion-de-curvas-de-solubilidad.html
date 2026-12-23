@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -504,7 +514,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -566,17 +576,14 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="19.3, 19.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 19</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza, tubo de ensayo grande, gradilla, soporte universal con pinza, termómetro de 0 °C a 110 °C, agitador de alambre (anillo de alambre que se desliza alrededor del termómetro), vaso de precipitados de 400 mL para baño María, mechero con trípode y tela metálica con centro cerámico o placa calefactora, pinza de madera, pipeta graduada de 10 mL con propipeta y espátula.</p>
+  <p><b>Materiales.</b> Balanza de 0,01 g, tubo de ensayo grande (70 mL o más), gradilla, soporte universal con pinza, termómetro de 0 °C a 110 °C, agitador de alambre (anillo de alambre que se desliza alrededor del termómetro), vaso de precipitados de 400 mL para baño María, mechero con trípode y tela metálica con centro cerámico o placa calefactora, pinza de madera, pipeta graduada de 10 mL con propipeta, espátula, vidrio de reloj, un vaso con agua fresca, guantes y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Clorato de potasio y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que falta precisar en la lista.</b> (1) El vidrio de reloj, que 19.5 pide para pesar el clorato, no figura. (2) No se dice la capacidad del tubo: en la experiencia 7 contiene 50 g de agua más 5 g de sal, y además el termómetro y el agitador, así que debe ser de 70 mL o más. (3) No se indica la apreciación de la balanza: “5,00 g” pide 0,01 g.</p>
-  </div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 19.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 19.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Clorato de potasio (KClO<sub>3</sub>)</h4>
@@ -608,30 +615,20 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
     <div class="fig191" id="fig191"></div>
     <figcaption><b>Figura 19.1:</b> Montaje para construir la curva de solubilidad.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>El gráfico de la figura 19.1 no es el del clorato de potasio.</b> En el original, la curva pasa por unos 11 g a 0 °C, 19 g a 20 °C, 52 g a 60 °C y 77 g a 80 °C. El cuadro 19.2 da 3,3; 7,3; 23,8 y 37,6 g: la curva dibujada está más del doble de alto. Quien compare sus puntos con esa figura va a creer que midió mal. En esta versión el gráfico está redibujado con los valores del cuadro 19.2; el resto de la figura se mantiene.</p>
-  </div>
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar 5,00 g de clorato de potasio y colocarlos en el tubo de ensayo seco. Agregar 10,0 g de agua destilada (10,0 mL).</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pesar el tubo con su contenido y registrar la masa total.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pesar el tubo con su contenido y el agitador, sin el termómetro y seco por fuera, y registrar la masa total.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Sujetar el tubo con la pinza, sumergirlo en el baño María y calentar agitando suavemente con el agitador de alambre hasta la disolución total.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Retirar el tubo del baño, dejarlo enfriar en el aire y agitar de forma continua con el termómetro dentro de la solución.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Retirar el tubo del baño, dejarlo enfriar en el aire y agitar de forma continua con el agitador de alambre, con el termómetro dentro de la solución.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Registrar la temperatura a la que aparecen los primeros cristales. Para mejorar la lectura, recalentar hasta redisolver y repetir el enfriamiento; promediar ambas lecturas.<br><a class="ir no-print" href="#sim-cristales">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Volver a pesar el tubo. Si la masa disminuyó por evaporación, reponer el agua perdida con la pipeta.</div></li>
-    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Agregar agua hasta completar la masa total de solvente de la experiencia siguiente (tabla 19.1) y repetir los pasos 3 a 6.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Volver a pesar el tubo, otra vez con el agitador y seco por fuera. Si la masa disminuyó por evaporación, anotar el agua evaporada y calcular con ella la <i>S</i> de esta experiencia. Después, reponer el agua perdida con la pipeta.</div></li>
+    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Agregar agua hasta completar la masa total de solvente de la experiencia siguiente (cuadro 19.1) y repetir los pasos 3 a 6. En la experiencia 1, tener el termómetro a la vista antes de sacar el tubo del baño. En la 7, si a temperatura ambiente no cristaliza, enfriar en un vaso con agua fresca, agitando.</div></li>
   </ol>
 
-  <div class="nota extra obs">
-    <p><b>Reponer el agua no corrige la lectura ya hecha (observación principal).</b> El paso 6 repone el agua <i>después</i> de leer la temperatura. Eso deja bien preparada la experiencia siguiente, pero los cristales de esta aparecieron con menos agua que la del cuadro. En la experiencia 1, si se evaporaron 0,5 g, la solución tenía 9,5 g de agua y <i>S</i> = 52,6, no 50,0: el punto queda unos 2,5 °C a la derecha de la curva. Conviene calcular <i>S</i> con el agua que había realmente: agua del cuadro − (masa del paso 2 − masa del paso 6). Es una buena aproximación, algo exagerada para <i>T</i><sub>1</sub>, porque parte de esa agua se pierde entre las dos lecturas. El <a href="#cuadro-19-1">cuadro 19.1</a> digital agrega esa columna.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Los dos extremos de la serie son delicados.</b> Según el cuadro 19.2, las siete composiciones se saturan cerca de 94, 74, 62, 53, 46, 36 y 29 °C. La primera está a pocos grados de la temperatura del baño hirviendo: disuelve despacio y cristaliza casi al sacar el tubo, así que hay que tener el termómetro a la vista antes de retirarlo. La última está cerca de la temperatura ambiente: enfría muy lento y, en un aula a 28 °C, puede no cristalizar. En ese caso ayuda un vaso con agua fresca (no figura en el manual).</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Cómo pesar el tubo.</b> Los pasos 2 y 6 no aclaran que el tubo debe estar seco por fuera (sale mojado del baño y esa agua oculta la evaporada) ni si se pesa con el agitador adentro. Alcanza con hacerlo igual las dos veces. Y en el paso 4 se agita con el anillo de alambre, no con el termómetro, que puede romperse contra el fondo.</p>
-  </div>
+  <div class="nota extra"><p><b>Es una aproximación.</b> Al calcular <i>S</i> con el agua evaporada se exagera un poco la corrección de <i>T</i><sub>1</sub>, porque parte de esa agua se pierde entre las dos lecturas. Pesa mucho en la experiencia 1 (10 g de agua) y casi nada en la 7 (50 g).</p></div>
+  <div class="nota extra"><p><b>Qué temperaturas esperar.</b> Según el cuadro 19.2, las siete composiciones se saturan cerca de 94, 74, 62, 53, 46, 36 y 29 °C.</p></div>
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
@@ -643,9 +640,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de los párrafos anteriores.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Cuánto se recupera por cristalización.</b> Al final quedan 5 g de clorato en 50 g de agua. A 20 °C siguen disueltos 7,3 × 50/100 = 3,65 g, de modo que solo cristalizan 1,35 g (27 %); con baño de hielo, a 0 °C, 3,35 g (67 %). El resto queda en el líquido, que va al frasco de oxidantes inorgánicos. No conviene evaporar hasta sequedad para recuperarlo: es lo que esta misma sección pide evitar.</p>
-  </div>
+  <div class="nota extra"><p><b>Cuánto se recupera por cristalización.</b> Al final quedan 5 g de clorato en 50 g de agua. A 20 °C siguen disueltos 7,3 × 50/100 = 3,65 g, de modo que solo cristalizan 1,35 g (27 %); con baño de hielo, a 0 °C, 3,35 g (67 %). El resto queda en el líquido, que va al frasco de oxidantes inorgánicos. No conviene evaporar hasta sequedad para recuperarlo: es lo que esta misma sección pide evitar.</p></div>
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
@@ -664,11 +659,11 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   <div data-informe="Cuadro 19.1: Temperaturas de aparición de cristales" data-orden="1">
     <div class="tabla-wrap">
       <table class="reg" id="cuadro-19-1" style="min-width:860px">
-        <thead><tr><th>Experiencia</th><th>Soluto (g)</th><th>Agua (g)</th><th><i>S</i> (g cada 100 g de agua)</th><th><i>T</i><sub>1</sub> (°C)</th><th><i>T</i><sub>2</sub> (°C)</th><th class="cx">Promedio (°C)</th><th class="cx">Agua evaporada (g)</th><th class="cx"><i>S</i> corregida</th></tr></thead>
+        <thead><tr><th>Experiencia</th><th>Soluto (g)</th><th>Agua (g)</th><th><i>S</i> (g cada 100 g de agua)</th><th><i>T</i><sub>1</sub> (°C)</th><th><i>T</i><sub>2</sub> (°C)</th><th class="cx">Promedio (°C)</th><th>Agua evaporada (g)</th><th><i>S</i> corregida</th></tr></thead>
         <tbody id="c191-cuerpo"></tbody>
       </table>
     </div>
-    <p class="cuadro-cap"><b>Cuadro 19.1:</b> Temperaturas de aparición de cristales para cada composición. <span class="tag">Complementario</span> Las tres columnas violetas son agregadas.</p>
+    <p class="cuadro-cap"><b>Cuadro 19.1:</b> Temperaturas de aparición de cristales para cada composición. <span class="tag">Complementario</span> La columna del promedio es agregada. Las del agua evaporada y la <i>S</i> corregida completan el registro.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c191-traer">Traer lo medido en el laboratorio virtual</button>
@@ -701,6 +696,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   <div class="formula" aria-label="S igual a masa de soluto sobre masa de agua por 100 gramos. Ecuación 19.1">
     <span><i>S</i></span><span class="up">=</span><span class="frac"><span><i>m</i><sub class="up">soluto</sub></span><span><i>m</i><sub class="up">agua</sub></span></span><span class="up">× 100 g</span><span class="up eq-n">(19.1)</span>
   </div>
+  <p>La masa de agua es la que había al aparecer los cristales: <i>m</i><sub>agua</sub> = agua del cuadro 19.1 − agua evaporada.</p>
   <p>Para expresar la concentración por cada 100 g de solución, en lugar de por cada 100 g de agua:</p>
   <div class="formula" aria-label="c igual a masa de soluto sobre masa de soluto más masa de agua, por 100 gramos">
     <span><i>c</i></span><span class="up">=</span><span class="frac"><span><i>m</i><sub class="up">soluto</sub></span><span><i>m</i><sub class="up">soluto</sub> <span class="up">+</span> <i>m</i><sub class="up">agua</sub></span></span><span class="up">× 100 g.</span>
@@ -779,7 +775,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
 <section class="hoja" id="preguntas" data-titulo="Preguntas de discusión" data-ref="19.9">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 19</p><h2>Preguntas de discusión</h2></div><div class="meta"></div></header>
   <ol class="preguntas" data-informe="Preguntas de discusión (19.9)" data-orden="6">
-    <li class="pregunta"><p class="q-tit"><span>1.</span> Utilizando la curva experimental del clorato de potasio, resolver:</p>
+    <li class="pregunta"><p class="q-tit"><span>1.</span> Utilizando la curva experimental del clorato de potasio (o la de tabla, fuera del intervalo medido), resolver:</p>
       <div class="incisos" id="incisos"></div></li>
     <li class="pregunta"><p class="q-tit"><span>2.</span> <label for="q2">Si hay diferencias entre la curva experimental y la de tabla, justificarlas a partir de las fuentes de error.</label></p><textarea id="q2" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Mirá el signo de la columna “Diferencia” en la <a href="#mi-curva">comparación</a>. ¿Es igual en todos los puntos o crece con la concentración? Un termómetro mal calibrado y la evaporación no dejan la misma huella.</p></details></li>
@@ -787,12 +783,6 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       <details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-curva">explorador</a> mostrá la curva del NaCl. ¿Cuánto cambiaría la temperatura de saturación si agregaras un poco de agua? ¿Y cuánto cristalizaría al enfriar?</p></details></li>
   </ol>
 
-  <div class="nota extra obs">
-    <p><b>Sobre los incisos de la pregunta 1.</b></p>
-    <p><b>Rango.</b> La consigna pide usar la curva experimental, pero los siete puntos cubren de unos 29 °C a 94 °C. El inciso <i>f</i> necesita la solubilidad a 20 °C, que queda afuera: hay que extrapolar o usar la de tabla, y conviene decir cuál se usó.</p>
-    <p><b>Inciso <i>e</i>.</b> Con 8 g en 10 g de agua, <i>S</i> = 80, más que los 56,3 g que admite el agua a 100 °C. Esa mezcla no se disuelve por completo ni hirviendo, así que no puede ser una solución sobresaturada obtenida al enfriar. El enunciado la llama “una solución”; más preciso sería “un sistema de 8 g de soluto y 10 g de agua”.</p>
-    <p><b>Inciso <i>h</i>.</b> “Para saturar 50 g de solución” puede leerse de dos maneras. Acá se interpreta como la masa de soluto contenida en 50 g de solución saturada, igual que en el inciso <i>g</i>.</p>
-  </div>
 
   <div class="bloque-extra" id="marcar">
     <span class="tag">Complementario</span>
@@ -832,7 +822,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 19, pp. 79–82, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -840,7 +830,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -930,7 +920,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1502,8 +1492,8 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
 /* =========================================================
    QGI-008 · Construcción e interpretación de curvas de solubilidad
    (Tomo I, capítulo 19) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1546,7 +1536,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   const S = interpolador(TABLA);
   /** Temperatura de saturación (°C) para una concentración s (g cada 100 g de agua). */
   function Tsat(s) { let lo = 0, hi = 108; if (s <= S(0)) return 0; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (S(m) > s) hi = m; else lo = m; } return lo; }
-  /* NaCl: 10, 20 y 30 °C son del manual (18.8); el resto, valores de tabla habituales. */
+  /* NaCl: 10, 20 y 30 °C son de la práctica (18.8); el resto, valores de tabla habituales. */
   const NACL = [[0, 35.7], [10, 35.8], [20, 36.0], [30, 36.3], [60, 37.1], [80, 38.0], [100, 39.2]];
   const Sna = interpolador(NACL);
 
@@ -1814,7 +1804,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       </div>
       <div class="botones"><button class="btn ghost sm" type="button" id="s1-auto">Completar solo las experiencias que faltan</button><button class="btn warn sm" type="button" id="s1-reset">Empezar de nuevo</button></div>
       <details class="oculto"><summary>Ver lo que el laboratorio no muestra</summary><div class="readouts" id="s1-oc"></div></details>
-      <p class="modelo"><b>Modelo.</b> La solubilidad es la del cuadro 19.2, interpolada. El tubo intercambia calor con el entorno en forma exponencial (en el aire, con una constante de 24 a 31 minutos). Los cristales aparecen al pasar la temperatura de saturación en un margen al azar: 0,4 a 1,2 °C agitando y 4 a 9 °C sin agitar, mayor si el enfriamiento es rápido. <b>No son del manual</b> y son ilustrativos: esos márgenes, las velocidades de disolución y enfriamiento, la evaporación (0,045 g por minuto a 99 °C), la masa del tubo, los 0,4 g de agua que lo mojan por fuera y el agua fresca. Se ignoran el calor de cristalización y la solución que queda en el termómetro. El reloj se detiene durante la lectura y en la balanza, donde se pesa el tubo con el agitador, parado en un vaso ya tarado.</p>`;
+      <p class="modelo"><b>Modelo.</b> La solubilidad es la del cuadro 19.2, interpolada. El tubo intercambia calor con el entorno en forma exponencial (en el aire, con una constante de 24 a 31 minutos). Los cristales aparecen al pasar la temperatura de saturación en un margen al azar: 0,4 a 1,2 °C agitando y 4 a 9 °C sin agitar, mayor si el enfriamiento es rápido. <b>Valores del modelo:</b> y son ilustrativos: esos márgenes, las velocidades de disolución y enfriamiento, la evaporación (0,045 g por minuto a 99 °C), la masa del tubo, los 0,4 g de agua que lo mojan por fuera y el agua fresca. Se ignoran el calor de cristalización y la solución que queda en el termómetro. El reloj se detiene durante la lectura y en la balanza, donde se pesa el tubo con el agitador, parado en un vaso ya tarado.</p>`;
 
     let E = new Ensayo(SIM.agua, 22), vel = 30, pausa = false, leyendo = false, sucio = true, sinCal = false;
     const B = new LD.Balanza({ nombre: 'Balanza granataria de 0,01 g', apreciacion: 0.01, capacidad: 600, estabilizacion: 700 });
@@ -1887,7 +1877,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
         pesar();
         msg((reg().t.length ? 'Masa después de las lecturas, registrada.' : 'Masa inicial registrada.') + (E.mojado > .03 ? ' <b>El tubo está mojado por fuera</b>: secalo, o esa agua se cuenta como si fuera de la solución.' : reg().t.length ? ' Comparala con la inicial y reponé el agua que falte.' : ' Ahora, al baño.'), E.mojado > .03);
       } else if (l === 'bano') msg('Calentando. Esperá a que no quede sólido en el fondo y sacá el tubo enseguida: cada minuto de más evapora agua.');
-      else if (l === 'fresca') msg('El agua fresca acelera el enfriamiento, pero también aumenta la sobresaturación. No figura en el manual.');
+      else if (l === 'fresca') msg('El agua fresca acelera el enfriamiento, pero también aumenta la sobresaturación.');
       else msg(antes === 'balanza' ? 'El tubo está en el soporte.' : E.cr > .02 && !E.clara ? 'Todavía queda sólido sin disolver: así no hay forma de saber cuándo aparece el primer cristal. Volvé al baño.' : 'Enfriando en el aire. Mirá la solución y el termómetro.', antes === 'bano' && E.cr > .02 && !E.clara);
       SIM.agua = E.agua; guardarSim(); todo();
     }));
@@ -1998,7 +1988,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
         </div>
       </div>
       <div class="readouts" id="s2-ro" style="margin-top:14px"></div>
-      <p class="modelo"><b>Modelo.</b> Equilibrio según el cuadro 19.2, interpolado con una curva que pasa por sus seis valores; el sólido es lo que excede la solubilidad. La casilla elige entre las dos situaciones posibles por encima de la curva, sin predecir cuánto dura la sobresaturación. <b>No son del manual</b>: los valores entre los puntos del cuadro y la curva del NaCl fuera de 10 °C a 30 °C (los de 10, 20 y 30 °C son de 18.8).</p>`;
+      <p class="modelo"><b>Modelo.</b> Equilibrio según el cuadro 19.2, interpolado con una curva que pasa por sus seis valores; el sólido es lo que excede la solubilidad. La casilla elige entre las dos situaciones posibles por encima de la curva, sin predecir cuánto dura la sobresaturación. <b>Valores del modelo:</b> los valores entre los puntos del cuadro y la curva del NaCl fuera de 10 °C a 30 °C (los de 10, 20 y 30 °C son de 18.8).</p>`;
     const e = { T: 60, m: 30, a: 100 }; let g = null, arr = false;
     function pintar() {
       const s = 100 * e.m / e.a, cs = S(e.T), sobre = s > cs * 1.003, sob = sobre && $('#s2-sob').checked, na = $('#s2-na').checked;
@@ -2035,7 +2025,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
      ======================================================= */
   $('#c191-cuerpo').innerHTML = AGUAS.map((a, i) => `<tr><td class="num">${i + 1}</td><td class="num">${SOLUTO}</td><td class="num">${a}</td><td class="num">${num(100 * SOLUTO / a, 1)}</td>
     ${['t1', 't2'].map((k, j) => `<td class="num"><input id="c-${k}-${i}" data-guardar inputmode="decimal" aria-label="T${j + 1} de la experiencia ${i + 1} (°C)"></td>`).join('')}
-    <td class="num calc" id="c-pr-${i}">—</td><td class="num cx"><input id="c-ev-${i}" data-guardar inputmode="decimal" aria-label="Agua evaporada en la experiencia ${i + 1} (g)"></td><td class="num calc" id="c-sc-${i}">—</td></tr>`).join('');
+    <td class="num calc" id="c-pr-${i}">—</td><td class="num"><input id="c-ev-${i}" data-guardar inputmode="decimal" aria-label="Agua evaporada en la experiencia ${i + 1} (g)"></td><td class="num calc" id="c-sc-${i}">—</td></tr>`).join('');
   LD.vincular($('#c191-cuerpo'));
 
   function datos() {
@@ -2141,10 +2131,10 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
     ['A 60 °C, ¿cuántos gramos de clorato de potasio se disuelven en 50 g de agua?', 'La misma proporción, con <i>S</i> a 60 °C.'],
     ['¿A qué temperatura debe encontrarse una solución de 5 g de clorato de potasio en 25 g de solución para estar saturada?', 'Son 25 g de solución, no de agua. ¿Cuánta agua hay? ¿Qué experiencia del cuadro 19.1 tiene esa composición?'],
     ['¿En qué rango de temperatura debe encontrarse una solución de 2 g de soluto en 10 g de agua para no estar saturada?', 'Calculá <i>S</i> y buscá su temperatura de saturación. ¿De qué lado de la curva queda la zona no saturada?'],
-    ['Una solución de 8 g de soluto en 10 g de agua está a 30 °C. ¿Qué tipo de sistema es?', 'Compará 8 g en 10 g con lo que se disuelve a 30 °C y también a 100 °C. Podés ubicarlo en el explorador de la curva.'],
+    ['Un sistema formado por 8 g de soluto y 10 g de agua está a 30 °C. ¿Qué tipo de sistema es?', 'Compará 8 g en 10 g con lo que se disuelve a 30 °C y también a 100 °C. Podés ubicarlo en el explorador de la curva.'],
     ['¿Qué masa de soluto cristaliza al enfriar de 80 °C a 20 °C una solución saturada que contiene 100 g de agua?', 'El agua no cambia: restá las dos solubilidades. ¿Tu curva experimental llega a 20 °C?'],
     ['A 35 °C, ¿cuántos gramos de soluto hay en 100 g de solución saturada?', 'Leé <i>S</i> a 35 °C y pasala a gramos cada 100 g de solución con la segunda fórmula de 19.7.'],
-    ['A 73 °C, ¿cuántos gramos de soluto se necesitan para saturar 50 g de solución?', 'Como en <i>g</i>, pero para 50 g de solución.'],
+    ['A 73 °C, ¿cuántos gramos de soluto hay en 50 g de solución saturada?', 'Como en <i>g</i>, pero para 50 g de solución.'],
     ['Una solución de 25 g de clorato de potasio en 50 g de agua, ¿en qué rango de temperatura debe estar para ser sobresaturada?', '¿Qué experiencia del cuadro 19.1 tiene la misma <i>S</i>? La sobresaturación está por debajo de su temperatura de saturación, mientras no aparezcan cristales.'],
     ['Marcar en el gráfico un punto que represente una solución saturada y expresar su concentración en gramos de soluto cada 100 g de solución.', 'Usá el <a href="#marcar">gráfico para los incisos j y k</a> y la conversión de 19.7.'],
     ['Trazar en el gráfico un segmento que represente el pasaje de una solución sobresaturada a una saturada sin variar la temperatura, y otro que represente el pasaje de una no saturada a una saturada variando la temperatura.', 'Si la temperatura no varía, ¿cómo es el segmento? Si lo que no varía es la concentración, ¿cómo es?']

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -482,7 +490,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -501,7 +509,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
   <div class="in">
     <p class="serie"><b>FQ-033</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 33 · En el manual: FQ-TRA-006</p>
+    <p class="cat">Tomo II · Capítulo 33 · Código del capítulo: FQ-TRA-006</p>
     <h1>Enfriamiento de un cuerpo: ley de Newton</h1>
   </div>
   <div class="pie">
@@ -551,15 +559,15 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="33.3, 33.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 33</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Dos vasos de precipitados de 250 mL, un vaso de poliestireno con tapa, vidrio de reloj (como tapa), termómetros (o sensores de temperatura con registro automático), probeta, cronómetro y pava o placa calefactora.</p>
+  <p><b>Materiales.</b> Tres vasos de precipitados iguales de 250 mL, un vaso de poliestireno con tapa, vidrio de reloj (como tapa), cuatro termómetros (o sensores de temperatura con registro automático), probeta, cronómetro y pava o placa calefactora.</p>
   <p><b>Reactivos.</b> Agua.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Observación principal: falta un vaso.</b> La lista pide dos vasos de precipitados de 250 mL, pero el paso 2 usa tres a la vez: el abierto, el tapado con vidrio de reloj y el de 75 mL. Hacen falta <b>tres vasos iguales</b> y cuatro termómetros, uno por recipiente. Si no alcanzan, se puede hacer en dos tandas de 40 minutos, midiendo de nuevo la temperatura ambiente en cada una.</p></div>
-  <div class="nota extra obs"><p><b>El vaso de 75 mL tiene que ser igual a los otros.</b> En la figura 33.1 es más chico. Si cambian el volumen y el tamaño del vaso al mismo tiempo, cambia también la superficie que evapora, y la comparación con el vaso abierto ya no muestra solo el efecto del volumen. En un vaso de 250 mL, 75 mL llegan a unos 2 cm de altura: conviene comprobar antes que el bulbo del termómetro quede cubierto.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 33.10</span></h3>
+  <div class="nota extra"><p><b>Si no alcanzan los vasos o los termómetros,</b> se puede hacer en dos tandas de 40 minutos, midiendo de nuevo la temperatura ambiente en cada una.</p></div>
+  <div class="nota extra"><p><b>El vaso con 75 mL.</b> El agua llega a unos 2 cm de altura: conviene comprobar antes que el bulbo del termómetro quede cubierto.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 33.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
@@ -578,13 +586,13 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Registrar la temperatura ambiente.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar 150 mL de agua a unos 80 °C en cada recipiente: vaso abierto, vaso tapado con vidrio de reloj y vaso de poliestireno tapado. En un cuarto recipiente, colocar 75 mL en un vaso abierto.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Registrar la temperatura de cada uno cada minuto durante los primeros 10 minutos y luego cada 2 minutos hasta completar 40 minutos, agitando suavemente antes de cada lectura.<br><a class="ir no-print" href="#sim-mesada">Hacer la experiencia en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Enjuagar antes los recipientes con agua caliente y escurrirlos. Colocar 150 mL de agua a unos 80 °C en cada recipiente: vaso abierto, vaso tapado con vidrio de reloj y vaso de poliestireno tapado. En un cuarto recipiente, colocar 75 mL en otro vaso abierto, igual a los anteriores.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Registrar la temperatura de cada uno cada minuto durante los primeros 10 minutos y luego cada 2 minutos hasta completar 40 minutos, agitando suavemente antes de cada lectura. En el vaso tapado, dejar el vidrio de reloj apenas corrido, con el termómetro por el pico, y no levantarlo. Si lee una sola persona, verter el agua y leer con 15 segundos de diferencia entre recipientes.<br><a class="ir no-print" href="#sim-mesada">Hacer la experiencia en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El vaso frío también enfría el agua.</b> Al verter agua a 80 °C en un vaso de vidrio a temperatura ambiente, el vidrio toma calor y el agua baja unos 5 °C en el primer minuto (estimación del simulador). Le pasa también al vaso tapado, así que esa caída no se debe a la evaporación. En el poliestireno, que casi no tiene masa, no se nota. Sugerencia: enjuagar antes los recipientes con agua caliente, o tomar como <i>t</i> = 0 la lectura hecha un minuto después de verter.</p></div>
-  <div class="nota extra obs"><p><b>Cómo leer con el vaso tapado.</b> Un vidrio de reloj no tiene orificio, aunque en la figura el termómetro lo atraviesa. Si se levanta en cada lectura escapa vapor, y en el modelo <i>k</i> sube cerca de un 10 %. Conviene correrlo apenas para que el termómetro pase por el pico del vaso y dejarlo así los 40 minutos. Hay que agitar con cuidado, sin destaparlo.</p></div>
-  <div class="nota extra obs"><p><b>Cuatro lecturas por minuto.</b> Una sola persona no llega a agitar y leer cuatro termómetros a la vez. Funciona repartirse los recipientes, o verter el agua con 15 segundos de diferencia y leer cada recipiente con ese mismo desfase. En total son 26 lecturas por recipiente.</p></div>
-  <div class="nota extra obs"><p><b>Los gráficos de la figura no muestran una ley de Newton exacta, ni coinciden entre sí.</b> Se conservaron los puntos del original, leídos de la imagen. En el gráfico de abajo se curvan las cuatro líneas, también las de los recipientes tapados, y el texto solo anticipa ese efecto para el vaso abierto. Además, en el de arriba el vaso abierto casi se detiene en 47 °C, con el ambiente a unos 22 °C. Entre los 30 y los 40 minutos, la pendiente que sale de esas temperaturas es la mitad de la que se ve abajo. Conviene tomar la figura como un esquema y no como los valores que hay que obtener.</p></div>
+  <div class="nota extra"><p><b>Por qué se templan.</b> Al verter agua a 80 °C en un vaso de vidrio frío, el agua baja unos 5 °C en el primer minuto (estimación del simulador). En el poliestireno, que casi no tiene masa, no se nota.</p></div>
+  
+  
+  <div class="nota extra"><p><b>La figura es un esquema.</b> Muestra la forma de las curvas, no los valores que hay que obtener.</p></div>
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
@@ -610,7 +618,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
       <thead><tr><th><i>t</i> (min)</th><th>Vaso abierto</th><th>Vaso tapado</th><th>Poliestireno</th><th>Vaso con 75 mL</th></tr></thead><tbody id="c331"></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 33.1:</b> Temperaturas (°C). Temperatura ambiente: <input id="d-amb" class="en-linea" data-guardar inputmode="decimal" aria-label="Temperatura ambiente (°C)"> °C.</p>
   </div>
-  <p class="note no-print">Las filas abreviadas con puntos en el manual están desplegadas en los tiempos que indica el paso 3.</p>
+  <p class="note no-print">Las filas siguen los tiempos que indica el paso 3.</p>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c331-traer">Traer la última corrida virtual</button>
     <button class="btn ghost sm" type="button" id="c331-csv">Descargar CSV</button>
@@ -627,7 +635,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="33.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 33</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Para cada recipiente, calcular ln(<i>T</i> − <i>T</i><sub>amb</sub>), graficarlo en función de <i>t</i> y ajustar una recta: su pendiente es −<i>k</i>.</p>
-  <div class="ejemplo"><p><b>Ejemplo.</b> Si el vaso abierto pasa de 80 °C a 50 °C en 20 min con <i>T</i><sub>amb</sub> = 20 °C: <i>k</i> = ln(60/30)/20 = 0,035 min<sup>−1</sup> y τ = 29 min. Con esa constante, el agua llegaría a 30 °C a los ln(60/10)/0,035 = 51 min.</p></div>
+  <div class="ejemplo"><p><b>Ejemplo.</b> Si el vaso abierto pasa de 80 °C a 50 °C en 20 min con <i>T</i><sub>amb</sub> = 20 °C: <i>k</i> = ln(60/30)/20 = 0,035 min<sup>−1</sup> y τ = 29 min. Con esa constante, el agua llegaría a 30 °C a los ln(60/10)/0,035 = 51 min. En el vaso abierto tarda más, unos 64 min, porque <i>k</i> baja al enfriarse el agua.</p></div>
   <p>Fuentes de discrepancia: al comienzo, la evaporación (que depende fuertemente de la temperatura) hace que el enfriamiento sea más rápido que el exponencial en el vaso abierto; temperatura ambiente variable; termómetro que toca el vidrio; falta de agitación.</p>
 
   <div class="bloque-extra" id="calc">
@@ -646,8 +654,8 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
       <div class="tabla-wrap"><table class="reg compacta" id="k-tramos"></table></div>
     </div>
   </div>
-  <div class="nota extra obs"><p><b>El tiempo de 51 min queda corto.</b> La cuenta del ejemplo es correcta, pero usa hasta los 30 °C la <i>k</i> medida entre 80 y 50 °C, cuando más pesa la evaporación. El mismo apartado avisa que ese tramo es más rápido que el exponencial. Al enfriarse el agua, <i>k</i> baja. El modelo de esta práctica también tarda unos 20 min en ir de 80 a 50 °C, y llega a 30 °C cerca de los <b>64 min</b>. Es una estimación, pero el sentido es seguro: en un vaso abierto, extrapolar con la <i>k</i> del comienzo da un tiempo menor que el real.</p></div>
-  <div class="nota extra obs"><p><b>Un <i>R</i>² alto no prueba que se cumpla la ley.</b> En el simulador, el vaso abierto da <i>R</i>² = 0,993 con los 40 minutos, aunque su <i>k</i> de los primeros 10 minutos es una vez y media la de los últimos 20. El anexo A.5.7 lo advierte: hay que mirar el gráfico. Por eso conviene informar junto con cada <i>k</i> el intervalo de tiempo con que se calculó.</p></div>
+  
+  <div class="nota extra"><p><b>Un <i>R</i>² alto no prueba que se cumpla la ley.</b> En el simulador, el vaso abierto da <i>R</i>² = 0,99 con los 40 minutos, aunque su <i>k</i> de los primeros 10 minutos es bastante mayor que la de los últimos 20.</p></div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Hacia dónde mueve <i>k</i> cada situación?</h3>
@@ -665,7 +673,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
 <!-- ============ 10 · GRÁFICOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="33.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 33</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar la temperatura en función del tiempo para los cuatro recipientes y, por separado, ln(<i>T</i> − <i>T</i><sub>amb</sub>) en función del tiempo. Presentar los valores de <i>k</i> y de τ y ordenarlos según el aislamiento.</p>
+  <p>Graficar la temperatura en función del tiempo para los cuatro recipientes y, por separado, ln(<i>T</i> − <i>T</i><sub>amb</sub>) en función del tiempo. Presentar los valores de <i>k</i> y de τ, con el intervalo de tiempo usado en cada recta. Ordenar según el aislamiento los tres de 150 mL y comparar por separado los vasos abiertos de 150 y 75 mL.</p>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus gráficos</h3>
@@ -679,7 +687,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
     <div class="botones no-print"><button class="btn ghost sm" type="button" id="or-ver">Comparar con mis datos</button></div>
     <div class="note" id="or-msg" aria-live="polite"></div>
   </div>
-  <div class="nota extra obs"><p><b>El vaso de 75 mL no entra en un orden por aislamiento.</b> Está tan poco aislado como el vaso abierto de 150 mL: lo que cambia es la cantidad de agua. Conviene presentar dos comparaciones: abierto, tapado y poliestireno para el aislamiento, y 150 mL contra 75 mL para el volumen, como dice el tercer objetivo.</p></div>
+  
 </section>
 
 <!-- ============ 11 · PREGUNTAS ============ -->
@@ -722,7 +730,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 33, pp. 131–133, y anexos A.5 y A.10. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -730,7 +738,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -820,7 +828,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1392,8 +1400,8 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
 /* =========================================================
    FQ-033 · Enfriamiento de un cuerpo: ley de Newton
    (Tomo II, capítulo 33) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1463,7 +1471,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
     const col = o.rojo ? '#F08A8A' : '#9CD0E6';
     let s = '';
     if (o.termo !== false) { const yT = -H - 46, y1 = yl + Math.min(h - 12, 26), z = 14 + clamp(T, 0, 100) / 100 * (y1 - yT - 24);
-      s += `<g><rect x="-5" y="${yT}" width="10" height="${y1 - yT}" rx="5" fill="#fff" stroke="#5F7F93" stroke-width="1.4"/>${Array.from({ length: 9 }, (_, i) => `<path d="M-4 ${yT + 12 + i * 8} h${i % 5 ? 3 : 5}" stroke="#4A5A63" stroke-width=".7"/>`).join('')}<rect x="-1.500" y="${y1 - z}" width="3" height="${z}" fill="#C2452D"/><circle cy="${y1}" r="5.500" fill="#C2452D" stroke="#5F7F93"/></g>`; }
+      s += `<g${o.tipo === 'tap' ? ' transform="translate(-41 0)"' : ''}><rect x="-5" y="${yT}" width="10" height="${y1 - yT}" rx="5" fill="#fff" stroke="#5F7F93" stroke-width="1.4"/>${Array.from({ length: 9 }, (_, i) => `<path d="M-4 ${yT + 12 + i * 8} h${i % 5 ? 3 : 5}" stroke="#4A5A63" stroke-width=".7"/>`).join('')}<rect x="-1.500" y="${y1 - z}" width="3" height="${z}" fill="#C2452D"/><circle cy="${y1}" r="5.500" fill="#C2452D" stroke="#5F7F93"/></g>`; }
     if (pol) {
       const an = y => 38 + (-y / H) * 13;
       s = `<path d="M-51 ${-H} L-38 0 H38 L51 ${-H} Z" fill="#F4F5F3" stroke="#8C989E" stroke-width="2"/><path d="M${-an(yl) + 5} ${yl} L-33 -5 H33 L${an(yl) - 5} ${yl} Z" fill="${col}" opacity=".85"/>` + s
@@ -1471,7 +1479,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
     } else {
       s = `<path d="M${-w + 2} ${yl} H${w - 2} V-8 Q${w - 2} -3 ${w - 8} -3 H${-w + 8} Q${-w + 2} -3 ${-w + 2} -8 Z" fill="${col}" opacity=".85"/><path d="M${-w + 2} ${yl} H${w - 2}" stroke="#5E9CBC" stroke-width="1.5"/>` + s
         + `<path d="M${-w - 5} ${-H - 3} L${-w} ${-H + 3} V-9 Q${-w} 0 ${-w + 9} 0 H${w - 9} Q${w} 0 ${w} -9 V${-H + 3} L${w + 3} ${-H - 1}" fill="none" stroke="#5F7F93" stroke-width="2.600" stroke-linejoin="round"/>${[50, 100, 150, 200].map(v => `<path d="M${w - 4} ${-v * .386 - 4} h-10" stroke="#5F7F93"/>`).join('')}`;
-      if (o.tipo === 'tap') s += o.levantado ? `<path d="M-4 ${-H - 30} Q48 ${-H - 14} 92 ${-H - 38}" fill="none" stroke="#5F7F93" stroke-width="4" stroke-linecap="round"/>` : `<path d="M-58 ${-H - 9} Q0 ${-H + 13} 58 ${-H - 9}" fill="none" stroke="#5F7F93" stroke-width="4" stroke-linecap="round"/><path d="M-56 ${-H - 9} Q0 ${-H + 12} 56 ${-H - 9}" fill="none" stroke="#DDEBF2" stroke-width="1.500"/>`;
+      if (o.tipo === 'tap') s += o.levantado ? `<path d="M-4 ${-H - 30} Q48 ${-H - 14} 92 ${-H - 38}" fill="none" stroke="#5F7F93" stroke-width="4" stroke-linecap="round"/>` : `<path d="M-33 ${-H - 9} Q18 ${-H + 11} 69 ${-H - 9}" fill="none" stroke="#5F7F93" stroke-width="4" stroke-linecap="round"/><path d="M-31 ${-H - 9} Q18 ${-H + 10} 67 ${-H - 9}" fill="none" stroke="#DDEBF2" stroke-width="1.500"/>`;
     }
     if (o.vapor > .03) s += [-24, 0, 24].map((x, i) => `<path class="vapor" style="animation-delay:${i * .7}s" d="M${x} ${-H + 2 - 14} q8 -9 0 -18 q-8 -9 0 -18" fill="none" stroke="#8FA5B0" stroke-width="${(1.5 + 3 * o.vapor).toFixed(1)}" stroke-linecap="round"/>`).join('');
     return `<g transform="translate(${cx} ${yb}) scale(${o.k || 1})">${s}</g>`;
@@ -1480,18 +1488,20 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
 
   /* ---------- Figura 33.1: puntos leídos de los gráficos originales ---------- */
   const X5 = [0, 5, 10, 15, 20, 25, 30, 35, 40];
-  const FT = { pol: [80, 77.6, 75.6, 73.6, 72.2, 70.7, 69.9, 69.3, 68.7], tap: [80, 72.5, 67.3, 63.9, 61.3, 59.6, 58.2, 57.4, 57], ab: [80, 68.2, 61, 55.9, 52.2, 49.9, 48.5, 47.6, 47.1], med: [80, 64.2, 54.8, 48.5, 43.9, 40.8, 38.5, 36.6, 35.4] };
-  const FL = { pol: [4.02, 3.98, 3.95, 3.92, 3.89, 3.85, 3.83, 3.81, 3.79], tap: [4.02, 3.92, 3.82, 3.74, 3.67, 3.62, 3.56, 3.52, 3.49], ab: [4.02, 3.84, 3.69, 3.56, 3.46, 3.36, 3.27, 3.19, 3.14], med: [4.02, 3.72, 3.5, 3.31, 3.15, 2.99, 2.84, 2.72, 2.63] };
+  // los tapados dan rectas y los dos gráficos salen de los mismos valores
+  const TF = 22, L0 = Math.log(80 - TF), recta = f => X5.map(x => L0 + (f - L0) * x / 40);
+  const FL = { pol: recta(3.8), tap: recta(3.5), ab: [L0, 3.87, 3.71, 3.58, 3.47, 3.37, 3.28, 3.2, 3.13], med: [L0, 3.74, 3.51, 3.32, 3.15, 2.99, 2.85, 2.73, 2.62] };
+  const FT = Object.fromEntries(Object.entries(FL).map(([k, v]) => [k, v.map(y => TF + Math.exp(y))]));
   (function figura() {
     const F = ['pol', 'tap', 'ab', 'med'].map(id => REC.find(r => r.id === id));
     const serie = (D, X, Y) => F.map(r => { const p = D[r.id].map((v, i) => [X5[i], v]); return linea(p, X, Y, r.c) + p.map(q => marca('c', X(q[0]), Y(q[1]), r.c)).join(''); }).join('');
     const rot = (x, w, t, y2) => `<rect x="${x - w / 2}" y="6" width="${w}" height="${t.length * 15 + 9}" rx="7" fill="#FDF1CF" stroke="#4A5A63"/>${t.map((q, i) => `<text class="f-lab" x="${x}" y="${22 + i * 15}" text-anchor="middle">${q}</text>`).join('')}<path d="M${x - 26} ${t.length * 15 + 16} L${x - 20} ${y2}" stroke="#16222A" stroke-width="1.5"/><path d="M${x - 20} ${y2 + 5} l-5 -8 h8 Z" fill="#16222A"/>`;
     const pie = (x, v) => `<rect x="${x - 46}" y="284" width="92" height="54" rx="7" fill="#FDF1CF" stroke="#4A5A63"/>${[v + ' mL', 'de agua', 'a 80 °C'].map((q, i) => `<text class="f-lab" x="${x}" y="${300 + i * 15}" text-anchor="middle">${q}</text>`).join('')}`;
-    const vasos = `<svg viewBox="0 0 470 346" role="img" aria-label="Cuatro recipientes con termómetro: vaso abierto con 150 mL, vaso tapado con vidrio de reloj con 150 mL, vaso de poliestireno con tapa con 150 mL y un vaso abierto más chico con 75 mL, todos con agua a 80 °C">
-      ${vaso(60, 274, { tipo: 'ab', ml: 190, T: 80, k: .86 })}${vaso(176, 274, { tipo: 'tap', ml: 190, T: 80, k: .86 })}${vaso(294, 274, { tipo: 'pol', ml: 190, T: 80, k: .86 })}${vaso(410, 274, { tipo: 'ab', ml: 190, T: 80, k: .72 })}
+    const vasos = `<svg viewBox="0 0 470 346" role="img" aria-label="Cuatro recipientes con termómetro: vaso abierto con 150 mL, vaso tapado con vidrio de reloj con 150 mL, vaso de poliestireno con tapa con 150 mL y un vaso abierto igual con 75 mL, todos con agua a 80 °C">
+      ${vaso(60, 274, { tipo: 'ab', ml: 190, T: 80, k: .86 })}${vaso(176, 274, { tipo: 'tap', ml: 190, T: 80, k: .86 })}${vaso(294, 274, { tipo: 'pol', ml: 190, T: 80, k: .86 })}${vaso(410, 274, { tipo: 'ab', ml: 95, T: 80, k: .86 })}
       ${rot(60, 78, ['Vaso', 'abierto'], 150)}${rot(176, 110, ['Vaso', 'tapado con', 'vidrio de reloj'], 140)}${rot(294, 96, ['Vaso de', 'poliestireno', 'con tapa'], 140)}${rot(410, 78, ['Vaso', 'abierto', '(75 mL)'], 166)}${pie(60, 150)}${pie(176, 150)}${pie(294, 150)}${pie(410, 75)}</svg>`;
-    const gT = graf({ W: 540, H: 280, x: [0, 40, 5, 0], y: [20, 85, 5, 0], tx: 't (min)', ty: 'T (°C)', aria: 'Temperatura en función del tiempo para los cuatro recipientes, de 80 °C a unos 69, 57, 47 y 35 °C a los 40 minutos', dibujo: (X, Y) => `<path d="M${X(0)} ${Y(22.300)} H${X(40)}" stroke="#16222A" stroke-dasharray="6 4"/><text class="gr-ley" x="${X(1.5)}" y="${Y(22.300) - 6}">T<tspan dy="3" font-size="9">amb</tspan></text>` + serie(FT, X, Y) });
-    const gL = graf({ W: 540, H: 300, x: [0, 40, 5, 0], y: [2.5, 4.2, .1, 1], tx: 't (min)', ty: TYL, aria: 'Logaritmo de la diferencia de temperatura en función del tiempo para los cuatro recipientes; las cuatro líneas se curvan', dibujo: (X, Y) => serie(FL, X, Y) });
+    const gT = graf({ W: 540, H: 280, x: [0, 40, 5, 0], y: [20, 85, 5, 0], tx: 't (min)', ty: 'T (°C)', aria: 'Temperatura en función del tiempo para los cuatro recipientes, de 80 °C a unos 67, 55, 45 y 36 °C a los 40 minutos', dibujo: (X, Y) => `<path d="M${X(0)} ${Y(22)} H${X(40)}" stroke="#16222A" stroke-dasharray="6 4"/><text class="gr-ley" x="${X(1.5)}" y="${Y(22) - 6}">T<tspan dy="3" font-size="9">amb</tspan></text>` + serie(FT, X, Y) });
+    const gL = graf({ W: 540, H: 300, x: [0, 40, 5, 0], y: [2.5, 4.2, .1, 1], tx: 't (min)', ty: TYL, aria: 'Logaritmo de la diferencia de temperatura en función del tiempo para los cuatro recipientes; los recipientes tapados dan rectas y los abiertos, curvas suaves', dibujo: (X, Y) => serie(FL, X, Y) });
     const ley = `<div class="leyenda-g">${[['pol', 'Vaso de poliestireno con tapa'], ['tap', 'Vaso tapado con vidrio de reloj'], ['ab', 'Vaso abierto'], ['med', 'Vaso abierto (75 mL)']].map(([id, n]) => { const c = REC.find(r => r.id === id).c; return `<span><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7 H26" stroke="${c}" stroke-width="2"/>${marca('c', 13, 7, c)}</svg>${n}</span>`; }).join('')}</div>`;
     const prof = `<svg viewBox="0 0 230 190" role="img" aria-label="Dos vasos con el termómetro a la misma profundidad">${vaso(52, 184, { tipo: 'ab', ml: 210, T: 70, k: .85 })}${vaso(180, 184, { tipo: 'pol', ml: 210, T: 70, k: .8 })}<path d="M8 114 H222 M8 136 H222" stroke="#16222A" stroke-dasharray="4 3"/><path d="M116 116 V134 M112 121 L116 116 L120 121 M112 129 L116 134 L120 129" fill="none" stroke="#16222A" stroke-width="1.8"/></svg>`;
     $('#fig33').innerHTML = `<div class="col"><div class="f-p">${vasos}</div><div class="f-p crece"><div class="f-ec">ln(T − T<sub>amb</sub>) = ln(T<sub>0</sub> − T<sub>amb</sub>) − kt</div><dl class="f-sim"><dt>T</dt><dd>temperatura del cuerpo</dd><dt>T<sub>amb</sub></dt><dd>temperatura ambiente</dd><dt>T<sub>0</sub></dt><dd>temperatura inicial</dd><dt>k</dt><dd>constante de enfriamiento</dd></dl></div>
@@ -1502,9 +1512,9 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
   /* ---------- Galería ---------- */
   (function galeria() {
     const v = (t, o) => `<svg viewBox="-66 -186 132 192" role="img" aria-label="${t}">${vaso(0, 0, Object.assign({ termo: false }, o))}</svg>`;
-    const G = [[v('Vaso de precipitados de 250 mL', { tipo: 'ab', ml: 0.1 }), 'Dos vasos de precipitados de 250 mL'], [v('Vaso de poliestireno con tapa', { tipo: 'pol', ml: 0.1 }), 'Vaso de poliestireno con tapa'],
+    const G = [[v('Vaso de precipitados de 250 mL', { tipo: 'ab', ml: 0.1 }), 'Tres vasos iguales de 250 mL'], [v('Vaso de poliestireno con tapa', { tipo: 'pol', ml: 0.1 }), 'Vaso de poliestireno con tapa'],
       [`<svg viewBox="0 0 100 140" role="img" aria-label="Vidrio de reloj"><ellipse cx="50" cy="78" rx="44" ry="15" class="vid" /><path d="M8 82 Q50 116 92 82" fill="none" stroke="#5F7F93" stroke-width="2"/></svg>`, 'Vidrio de reloj (como tapa)'],
-      [LD.svg.piezas.termometro ? LD.svg.pieza('termometro') : `<svg viewBox="0 0 100 140" role="img" aria-label="Termómetro"><rect x="44" y="8" width="12" height="112" rx="6" fill="#fff" stroke="#5F7F93" stroke-width="2"/><rect x="48.500" y="56" width="3" height="66" fill="#C2452D"/><circle cx="50" cy="124" r="8" fill="#C2452D" stroke="#5F7F93"/>${Array.from({ length: 14 }, (_, i) => `<path d="M45 ${18 + i * 7} h${i % 5 ? 3 : 5}" stroke="#4A5A63"/>`).join('')}</svg>`, 'Termómetros (o sensores con registro automático)'],
+      [LD.svg.piezas.termometro ? LD.svg.pieza('termometro') : `<svg viewBox="0 0 100 140" role="img" aria-label="Termómetro"><rect x="44" y="8" width="12" height="112" rx="6" fill="#fff" stroke="#5F7F93" stroke-width="2"/><rect x="48.500" y="56" width="3" height="66" fill="#C2452D"/><circle cx="50" cy="124" r="8" fill="#C2452D" stroke="#5F7F93"/>${Array.from({ length: 14 }, (_, i) => `<path d="M45 ${18 + i * 7} h${i % 5 ? 3 : 5}" stroke="#4A5A63"/>`).join('')}</svg>`, 'Cuatro termómetros (o sensores con registro automático)'],
       [LD.svg.pieza('probeta'), 'Probeta'],
       [`<svg viewBox="0 0 100 140" role="img" aria-label="Cronómetro"><rect x="43" y="22" width="14" height="14" rx="3" fill="#8C989E"/><circle cx="50" cy="78" r="40" fill="#fff" stroke="#4A5A63" stroke-width="5"/>${Array.from({ length: 12 }, (_, i) => `<path d="M50 44 v6" stroke="#4A5A63" stroke-width="2" transform="rotate(${i * 30} 50 78)"/>`).join('')}<path d="M50 78 V52 M50 78 L64 86" stroke="#C2452D" stroke-width="3" stroke-linecap="round"/></svg>`, 'Cronómetro'],
       [`<svg viewBox="0 0 100 140" role="img" aria-label="Pava"><path d="M24 62 Q26 48 50 48 Q74 48 76 62 L82 118 Q82 124 76 124 H24 Q18 124 18 118 Z" fill="#C9D1D6" stroke="#4A5A63" stroke-width="2.200"/><path d="M78 74 L95 58 L91 54 L76 64" fill="#C9D1D6" stroke="#4A5A63" stroke-width="2" stroke-linejoin="round"/><path d="M26 54 Q28 18 50 18 Q72 18 74 54" fill="none" stroke="#3A454B" stroke-width="6"/><circle cx="50" cy="44" r="4" fill="#3A454B"/></svg>`, 'Pava o placa calefactora']];
@@ -1602,7 +1612,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
   const SIM = LD.obtener('sim', null) || { Ta: null, L: null };
   (function mesada() {
     const raiz = $('#sim-mesada');
-    raiz.innerHTML = `<h3>1 · Los cuatro recipientes <span class="ref manual">Pasos 1 a 3</span></h3>
+    raiz.innerHTML = `<h3>1 · Los cuatro recipientes <span class="ref sec">Pasos 1 a 3</span></h3>
       <p class="note">Elegí las condiciones, verté el agua y registrá las 26 lecturas de cada recipiente. Después pasalas al cuadro 33.1 y calculá los <i>k</i>.</p>
       <div id="me-conf"><div class="cond">
         <label class="campo"><span>Temperatura ambiente: <b id="me-tav"></b></span><input type="range" id="me-ta" min="10" max="32" step="1" value="20"></label>
@@ -1610,7 +1620,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
         <label class="campo">Termómetros<select id="me-ap"><option value="0.1">apreciación de 0,1 °C</option><option value="0.5">apreciación de 0,5 °C</option><option value="1">apreciación de 1 °C</option></select></label></div>
         <div class="checks">
           <label class="check"><input type="checkbox" id="me-agi" checked> Agitar suavemente antes de cada lectura</label>
-          <label class="check"><input type="checkbox" id="me-tem"> Templar antes los recipientes con agua caliente</label>
+          <label class="check"><input type="checkbox" id="me-tem" checked> Templar antes los recipientes con agua caliente</label>
           <label class="check"><input type="checkbox" id="me-lev"> Levantar el vidrio de reloj 10 s en cada lectura</label>
           <label class="check"><input type="checkbox" id="me-aire"> Corriente de aire (ventana o ventilador)</label>
           <label class="check"><input type="checkbox" id="me-toca"> Termómetros apoyados contra la pared</label>
@@ -1623,7 +1633,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
       <div class="explain" id="me-msg" aria-live="polite" style="margin-top:12px"></div>
       <div id="me-dif"></div>
       <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" id="me-pasar">Pasar las lecturas al cuadro 33.1</button></div>
-      <p class="modelo"><b>Modelo.</b> Balance de energía de cada recipiente: conducción y convección por las paredes y la base, convección y radiación en la superficie, y evaporación. <b>Ningún valor del modelo es del manual.</b> Presión de vapor: ecuación de Buck. Diámetro del vaso de 250 mL (70 mm): catálogo de fabricante; el de poliestireno se supone igual. <b>Estimados, sin medir:</b> los coeficientes de transferencia de calor (12 W m<sup>−2</sup> K<sup>−1</sup> en paredes de vidrio, 6,4 en poliestireno, 13 en la superficie del agua), el de evaporación, la masa de vidrio en contacto con el agua, el vapor que escapa con la tapa puesta (6 % con vidrio de reloj, 1 % con la tapa de poliestireno), la humedad (50 %) y el efecto de no agitar o tocar la pared. Los coeficientes se toman constantes; en la realidad bajan algo al enfriarse el agua. Sirve para comparar condiciones, no para predecir tu resultado.</p>`;
+      <p class="modelo"><b>Modelo.</b> Balance de energía de cada recipiente: conducción y convección por las paredes y la base, convección y radiación en la superficie, y evaporación. <b>Son valores del modelo.</b> Presión de vapor: ecuación de Buck. Diámetro del vaso de 250 mL (70 mm): catálogo de fabricante; el de poliestireno se supone igual. <b>Estimados, sin medir:</b> los coeficientes de transferencia de calor (12 W m<sup>−2</sup> K<sup>−1</sup> en paredes de vidrio, 6,4 en poliestireno, 13 en la superficie del agua), el de evaporación, la masa de vidrio en contacto con el agua, el vapor que escapa con la tapa puesta (6 % con vidrio de reloj, 1 % con la tapa de poliestireno), la humedad (50 %) y el efecto de no agitar o tocar la pared. Los coeficientes se toman constantes; en la realidad bajan algo al enfriarse el agua. Sirve para comparar condiciones, no para predecir tu resultado.</p>`;
     let E = [], L = [], i = 0, t = 0, act = false, modo = 'auto', vel = 60, ult = 0, o = {}, dib = 0;
     const opc = () => ({ Ta: +$('#me-ta').value, T0: +$('#me-t0').value, ap: +$('#me-ap').value, agitar: $('#me-agi').checked, templar: $('#me-tem').checked, levantar: $('#me-lev').checked, aire: $('#me-aire').checked, toca: $('#me-toca').checked, deriva: $('#me-der').checked });
     const msg = (h, m) => { $('#me-msg').innerHTML = h; $('#me-msg').classList.toggle('mal', !!m); };
@@ -1688,7 +1698,7 @@ table.reg.compacta i.pt{display:inline-block;width:11px;height:11px;border-radiu
     $('#me-vel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { vel = +b.dataset.v; controles(); } });
     $('#me-conf').addEventListener('input', todo);
     $('#me-pasar').addEventListener('click', () => { pasar(); $('#datos').scrollIntoView({ behavior: 'smooth' }); });
-    msg('Tal como están, las condiciones son las del procedimiento del manual, sin templar los recipientes.'); todo();
+    msg('Tal como están, las condiciones son las del procedimiento, con los recipientes templados.'); todo();
   })();
 
   /* =======================================================

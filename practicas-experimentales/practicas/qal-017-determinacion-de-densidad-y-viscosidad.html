@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -486,7 +494,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -516,10 +524,10 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p class="lead">La <span class="term">densidad</span> de un alimento líquido depende de su composición: los azúcares y las sales la aumentan, y la grasa y el alcohol la disminuyen. Por eso permite controlar la concentración de jugos y jarabes, detectar el aguado de la leche (QAl-020) o estimar el contenido alcohólico.</p>
   <p>En soluciones azucaradas hay una relación tabulada entre densidad y °Brix (QAl-016): por ejemplo, una solución de sacarosa al 10 % tiene una densidad de 1,038 g mL<sup>−1</sup> a 20 °C, y una al 20 %, 1,081 g mL<sup>−1</sup>.</p>
-  <p>La <span class="term">viscosidad</span> (FQ-TRA-001) es la resistencia a fluir. En los fluidos <span class="term">newtonianos</span> (agua, jugos claros, aceites, jarabes) es constante a una temperatura dada. Muchos alimentos son <span class="term">no newtonianos</span>: su viscosidad aparente cambia con la fuerza aplicada. El kétchup y la mayonesa son <span class="term">pseudoplásticos</span>: se vuelven más fluidos al agitarlos o al apretar el envase. Para estos alimentos se mide la <span class="term">consistencia</span> con métodos empíricos, como el consistómetro de Bostwick: la distancia que recorre la muestra por un canal inclinado en un tiempo fijo.</p>
+  <p>La <span class="term">viscosidad</span> (FQ-TRA-001) es la resistencia a fluir. En los fluidos <span class="term">newtonianos</span> (agua, jugos claros, aceites, jarabes) es constante a una temperatura dada. Muchos alimentos son <span class="term">no newtonianos</span>: su viscosidad aparente cambia con la fuerza aplicada. El kétchup y la mayonesa son <span class="term">pseudoplásticos</span>: se vuelven más fluidos al agitarlos o al apretar el envase. Para estos alimentos se mide la <span class="term">consistencia</span> con métodos empíricos, como el consistómetro de Bostwick: la distancia que recorre la muestra por un canal horizontal en un tiempo fijo.</p>
   <p>Ambas propiedades disminuyen con la temperatura (la viscosidad, mucho más), por lo que se miden a temperatura controlada.</p>
-  <div class="nota extra obs" id="obs-inclinado">
-    <p><b>¿Canal inclinado u horizontal? (observación principal)</b> Acá el canal es inclinado, y así está dibujado en la figura 46.1. El paso 4 pide colocarlo horizontal. Vale el paso 4: los métodos de referencia nivelan el aparato antes de cada medición. No es un detalle. En el modelo de esta práctica, un kétchup que avanza 6,5 cm en el canal nivelado avanza 8,7 cm con 5° de inclinación, casi lo mismo que calentarlo a 40 °C. <a class="no-print" href="#sim-cons">Probarlo en el consistómetro →</a></p>
+  <div class="nota extra" id="obs-inclinado">
+    <p><b>Por qué se nivela.</b> En el modelo de esta práctica, un kétchup que avanza 6,5 cm en el canal nivelado avanza 8,7 cm con 5° de inclinación. <a class="no-print" href="#sim-cons">Probarlo en el consistómetro →</a></p>
   </div>
   <div class="nota extra">
     <p><b>Dónde encontrar lo citado.</b> En el laboratorio digital, FQ-TRA-001 (viscosímetro de Ostwald) es la práctica FQ-028.</p>
@@ -535,20 +543,15 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 </section>
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="46.3, 46.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Picnómetro de 25 mL, densímetros (de 1,000 a 1,100 y de 0,900 a 1,000), probetas de 250 mL, viscosímetro de Ostwald (o pipeta graduada, FQ-TRA-001), baño de agua a 20 °C, termómetro, balanza analítica, cronómetro; consistómetro casero: canal de acrílico o de chapa de 25 cm graduado en centímetros, con una compuerta que retiene 75 mL de muestra.</p>
-  <p><b>Reactivos.</b> Agua destilada, jugos de fruta, aceite vegetal, jarabe (o almíbar), kétchup, salsa blanca, yogur bebible y yogur firme.</p>
+  <p><b>Materiales.</b> Picnómetro de 25 mL, densímetros (de 1,000 a 1,100 y de 0,900 a 1,000), probetas de 250 mL, viscosímetro de Ostwald (o pipeta graduada, FQ-TRA-001), baño de agua a 20 °C, termómetro, balanza analítica, cronómetro; consistómetro casero: canal de acrílico o de chapa de 25 cm graduado en centímetros, con una compuerta que retiene 75 mL de muestra; pera de goma, pipeta aforada, nivel, espátula recta, colador fino o filtro, y recipiente para el aceite usado.</p>
+  <p><b>Reactivos.</b> Agua destilada, jugos de fruta, aceite vegetal, almíbar de 20 a 30 °Bx, kétchup, salsa blanca, yogur bebible y yogur firme.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>“Jarabe (o almíbar)” abarca líquidos muy distintos, y define si la práctica se puede hacer (observación principal).</b> Un almíbar de 30 °Bx tiene 3,2 mPa s a 20 °C y pasa por el viscosímetro en unos 3 minutos. Un jarabe de 65 °Bx tiene 147 mPa s: en el mismo aparato (el de FQ-028, que da 62 s con agua a 25 °C) tardaría cerca de 2 horas. Conviene preparar un almíbar de concentración conocida, de 20 a 30 °Bx.</p>
-    <p>El densímetro de 1,000 a 1,100 llega hasta unos 24 °Bx. Para un jarabe más concentrado hay que usar el picnómetro u otro densímetro.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Para agregar a la lista:</b> pera de goma y pipeta aforada para el viscosímetro, un nivel y una espátula recta para nivelar el consistómetro y enrasar la muestra, un colador fino o un filtro para los jugos con pulpa, y un recipiente para juntar el aceite usado.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 46.10</span></h3>
+  <div class="nota extra"><p><b>Cómo preparar el almíbar.</b> Para 20 °Bx, 20 g de azúcar cada 100 g de solución. El densímetro de 1,000 a 1,100 llega hasta unos 24 °Bx: para uno más concentrado se usa solo el picnómetro. Un jarabe comercial, de unos 65 °Bx, tardaría cerca de 2 horas en el viscosímetro.</p></div>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 46.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
     <article class="fds"><h4>Aceite vegetal comestible (mezcla de triglicéridos)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
@@ -559,30 +562,20 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure>
     <div class="fig461" id="fig461"></div>
-    <figcaption><b>Figura 46.1:</b> Densidad, viscosidad y consistencia de alimentos. <span class="tag">Complementario</span> Redibujada.</figcaption>
+    <figcaption><b>Figura 46.1:</b> Densidad, viscosidad y consistencia de alimentos.</figcaption>
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Picnómetro.</b> Determinar la densidad del jugo y del aceite a 20 °C como en QGI-002.<br><a class="ir no-print" href="#sim-pic">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Densímetro.</b> Llenar la probeta con el jugo, introducir el densímetro limpio, hacerlo girar suavemente y leer en la base del menisco cuando se detenga. Comparar con el picnómetro.<br><a class="ir no-print" href="#sim-den">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Viscosidad.</b> Medir el tiempo de escurrimiento del agua, del jugo y del jarabe en el viscosímetro a 20 °C y calcular sus viscosidades (FQ-TRA-001).<br><a class="ir no-print" href="#sim-visc">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Consistencia.</b> Colocar el consistómetro horizontal, llenar el reservorio con la muestra a 20 °C, abrir la compuerta y medir la distancia que avanza el frente en 30 segundos. Repetir con cada alimento no newtoniano y con el kétchup a 40 °C.<br><a class="ir no-print" href="#sim-cons">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Picnómetro.</b> Determinar la densidad del jugo, del almíbar y del aceite a 20 °C como en QGI-002: pesar el picnómetro vacío, con agua y con cada muestra.<br><a class="ir no-print" href="#sim-pic">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Densímetro.</b> Llenar la probeta con el jugo, introducir el densímetro limpio, hacerlo girar suavemente y leer en la base del menisco cuando se detenga. Si el jugo es turbio, filtrarlo, o leer arriba, donde el menisco se une al vástago, y aclararlo. Comparar con el picnómetro.<br><a class="ir no-print" href="#sim-den">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Viscosidad.</b> Medir el tiempo de escurrimiento del agua, del jugo y del almíbar en el viscosímetro a 20 °C y calcular sus viscosidades (FQ-TRA-001). El aceite tardaría más de una hora en este viscosímetro: anotar el valor de tablas (girasol, 64 mPa s a 20 °C) y aclararlo, o usar uno de capilar más ancho.<br><a class="ir no-print" href="#sim-visc">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Consistencia.</b> Colocar el consistómetro horizontal, llenar el reservorio con la muestra a 20 °C, abrir la compuerta y medir la distancia que avanza el frente en 30 segundos. Repetir con cada alimento no newtoniano y con el kétchup a 40 °C. Enrasar con una espátula. Lavar y secar el canal entre muestras. Repetir, y hacer otra medición si difieren en más de 0,2 cm. Para los 40 °C, entibiar también el canal. Cargar el yogur firme sin revolver.<br><a class="ir no-print" href="#sim-cons">Ensayarlo en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Paso 1: falta el jarabe.</b> El cuadro 46.1 pide su densidad y el paso 3 la necesita para calcular la viscosidad, pero el paso 1 solo nombra el jugo y el aceite. Además, el volumen del picnómetro se obtiene pesándolo con agua: son tres pesadas la primera vez (vacío, con agua, con muestra).</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 2: en un jugo turbio la base del menisco no se ve.</b> El líquido tapa la escala. En líquidos opacos se lee arriba, donde el menisco se une al vástago, y se corrige (norma ISO 649-2). Por eso el lactodensímetro de QAl-020 se lee en la parte superior. Otra salida es filtrar el jugo.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 3: el aceite.</b> El cuadro 46.1 deja lugar para su viscosidad, pero este paso no lo mide. Con unos 64 mPa s a 20 °C, tardaría más de una hora en el viscosímetro de FQ-028. Hace falta uno de capilar más ancho, o tomar el valor de tablas y aclararlo.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 4: lo que conviene agregar.</b> Enrasar el reservorio con una espátula, lavar y secar el canal entre muestras, y hacer cada medición dos veces: el método oficial de los Estados Unidos para el kétchup (21 CFR 155.194) pide repetir si difieren en más de 0,2 cm. Para la medición a 40 °C hay que entibiar también el canal, porque si no la muestra se enfría al tocarlo. El yogur firme se carga sin revolver: al batirlo se rompe el gel y avanza mucho más.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Figura 46.1.</b> Muestra el canal inclinado y graduado hasta 30 cm (en 46.3 es de 25 cm), y el picnómetro lleno hasta la mitad. Para medir tiene que estar lleno hasta el extremo del capilar. El redibujo conserva los datos y las posiciones del original.</p>
-  </div>
+  
+  
+  
+  
+  
 </section>
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="46.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
@@ -609,7 +602,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
         <tbody id="c461"></tbody>
       </table>
     </div>
-    <p class="cuadro-cap"><b>Cuadro 46.1:</b> Densidad, viscosidad y consistencia a 20 °C.</p>
+    <p class="cuadro-cap"><b>Cuadro 46.1:</b> Densidad, viscosidad y consistencia a 20 °C. Anotar la temperatura de cada medición y los °Brix del almíbar.</p>
   </div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
@@ -626,9 +619,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
     <div class="explain dev no-print" id="c-dev" aria-live="polite" hidden></div>
     <p class="note no-print">“Traer” llena solo las celdas vacías con mediciones hechas sin errores de manejo. Las densidades del picnómetro y las viscosidades las calculás vos.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>El cuadro no pide la temperatura.</b> Es la primera fuente de error de 46.7. Conviene anotar con cada medición la que marcó el termómetro, y también qué jarabe se usó y sus °Brix.</p>
-  </div>
+  
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="3" style="margin-top:24px">
     <label for="obs-practica">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Temperatura de cada muestra, tipo de jugo y de jarabe, pulpa, burbujas, estado del yogur…"></textarea>
@@ -637,7 +628,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="46.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 46</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="ejemplo">
-    <p><b>Ejemplo.</b> Un jugo con densidad 1,045 g mL<sup>−1</sup> a 20 °C equivale, según las tablas de sacarosa, a unos 11,6 °Bx, lo que puede compararse con la lectura del refractómetro (QAl-016). Si el kétchup avanza 6,5 cm a 20 °C y 9,0 cm a 40 °C, su consistencia disminuyó al calentarlo.</p>
+    <p><b>Ejemplo.</b> Un jugo con densidad 1,045 g mL<sup>−1</sup> a 20 °C equivale, según las tablas de sacarosa, a unos 11,7 °Bx, lo que puede compararse con la lectura del refractómetro (QAl-016). Si el kétchup avanza 6,5 cm a 20 °C y 9,0 cm a 40 °C, su consistencia disminuyó al calentarlo.</p>
   </div>
   <p><b>Fuentes de error:</b> temperatura distinta de 20 °C, burbujas en el picnómetro, densímetro que toca la pared de la probeta, muestras con pulpa o gas, y diferencias en el llenado del consistómetro.</p>
   <div class="nota extra">
@@ -646,7 +637,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">De la densidad a los °Brix</h3>
-    <p class="note">Empieza con el dato del ejemplo. La tabla da 11,66 °Bx, que acá se redondea a 11,7; el manual dice “unos 11,6”.</p>
+    <p class="note">Empieza con el dato del ejemplo. La tabla da 11,66 °Bx.</p>
     <div class="calc-z">
       <label class="campo">Densidad leída (g/mL)<input id="k-r" inputmode="decimal" value="1,045"></label>
       <label class="campo">Incertidumbre (g/mL)<input id="k-dr" inputmode="decimal" value="0,001"></label>
@@ -737,7 +728,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 46, pp. 193–196. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -745,7 +736,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -835,7 +826,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1407,8 +1398,8 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 /* =========================================================
    QAl-017 · Determinación de densidad y viscosidad
    (Tomo IV, capítulo 46) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1527,9 +1518,9 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
     const mini = (x, g, ok) => `<rect x="${x + 1}" y="16" width="32" height="58" fill="#F0D558"/>${PROB(x, 8, 34, 66)}<g transform="translate(${x + (g ? 24 : 17)} 14) rotate(${g} 0 40) scale(.36)">${DEN(46)}</g><circle cx="${x + 17}" cy="86" r="10" fill="${ok ? '#2E8B57' : '#C2452D'}"/><path d="${ok ? `M${x + 12} 86 l4 4 l7 -8` : `M${x + 13} 82 l8 8 m0 -8 l-8 8`}" stroke="#fff" stroke-width="3" fill="none"/>`;
     $('#fig461').innerHTML = `<div class="cuatro">
       ${sv('Densímetro|(densidad)', `<rect x="51" y="132" width="78" height="232" fill="#F0D558"/>${PROB(50, 100, 80, 264)}${serie(150, 340, 19).map(y => `<path d="M130 ${y} h-12" stroke="#16222A"/>`).join('')}<g transform="translate(88 110)">${DEN(76)}</g>${lab(196, 126, 'Densímetro', 94, 140, 'middle', 156, 124)}${lab(202, 262, 'Probeta|con la|muestra', 128, 256, 'middle', 168, 244)}`)}
-      ${sv('Picnómetro|(densidad)', `<g transform="translate(66 96)">${pic({ c: '#F0D558', lleno: .5, tapa: true })}</g>${lab(196, 98, 'Tapa|capilar', 132, 112, 'middle', 168, 92)}${lab(206, 196, 'Picnómetro|(Volumen|conocido)', 160, 236, 'middle', 200, 202)}<path d="M66 284 H190 L198 296 H58 Z" class="met"/><rect x="40" y="296" width="176" height="74" rx="9" fill="#C9D1D6" stroke="#4A5A63" stroke-width="1.8"/><rect x="54" y="304" width="148" height="34" rx="5" fill="#DDF0FA" stroke="#2F64A3" stroke-width="2"/><text class="svg-tb" x="128" y="327" text-anchor="middle" style="font-size:17px"><tspan font-style="italic">m</tspan> = 25,384 g</text>${[84, 112, 140, 168].map(x => `<ellipse cx="${x}" cy="354" rx="9" ry="6" fill="#fff" stroke="#4A5A63"/>`).join('')}`)}
+      ${sv('Picnómetro|(densidad)', `<g transform="translate(66 96)">${pic({ c: '#F0D558', lleno: 1, tapa: true })}</g>${lab(196, 98, 'Tapa|capilar', 132, 112, 'middle', 168, 92)}${lab(206, 196, 'Picnómetro|(Volumen|conocido)', 160, 236, 'middle', 200, 202)}<path d="M66 284 H190 L198 296 H58 Z" class="met"/><rect x="40" y="296" width="176" height="74" rx="9" fill="#C9D1D6" stroke="#4A5A63" stroke-width="1.8"/><rect x="54" y="304" width="148" height="34" rx="5" fill="#DDF0FA" stroke="#2F64A3" stroke-width="2"/><text class="svg-tb" x="128" y="327" text-anchor="middle" style="font-size:17px"><tspan font-style="italic">m</tspan> = 25,384 g</text>${[84, 112, 140, 168].map(x => `<ellipse cx="${x}" cy="354" rx="9" ry="6" fill="#fff" stroke="#4A5A63"/>`).join('')}`)}
       ${sv('Viscosímetro|de Ostwald|(viscosidad)', `<path d="M62 172 V318 H206 V172 Z" fill="#9CD0E6" opacity=".5"/><g transform="translate(10 66) scale(.66)">${visc({ yL: 148, yR: 290, c: '#EDD658', marcas: false })}</g>${TERMO(186, 122, 150, 20)}<path d="M56 160 L62 166 V318 H206 V166 L212 160" fill="none" stroke="#5F7F93" stroke-width="2.6"/><rect x="30" y="84" width="8" height="238" fill="#AEB8BD" stroke="#4A5A63"/><path d="M34 100 H156" stroke="#5B6A72" stroke-width="5"/><rect x="22" y="320" width="214" height="54" rx="6" fill="#D5DBDE" stroke="#4A5A63" stroke-width="1.8"/><circle cx="46" cy="348" r="6" fill="#39B54A"/><rect x="80" y="334" width="86" height="27" rx="4" fill="#2A0D0D"/><text x="123" y="353" text-anchor="middle" class="svg-visor" style="fill:#FF6B57;font-size:16px">20,0 °C</text><circle cx="204" cy="348" r="14" fill="#8C989E" stroke="#33424A"/>${lab(204, 98, 'Viscosímetro|de Ostwald', 156, 124, 'middle', 188, 102)}<text class="f-lab" x="134" y="282" text-anchor="middle"></text><rect x="88" y="291" width="112" height="25" fill="#fff" fill-opacity=".85" rx="4"/><text class="f-lab" x="144" y="302" text-anchor="middle" style="font-size:11.5px">Baño termostatizado</text><text class="f-lab" x="144" y="314" text-anchor="middle" style="font-size:11.5px">(20 °C)</text>`)}
-      ${sv('Consistómetro|(Bostwick)|(consistencia/viscosidad)', `<path d="M30 214 V284 M212 254 V284" stroke="#4A5A63" stroke-width="7"/><g transform="translate(52 188) rotate(12)">${canal({ e: 5.8, L: 30, c: '#D8402E', d: `M-29 0 V-19 H0 C40 -16 50 -13 70 -9 S120 -4 128 0 Z`, b: 32 })}</g><text class="gr-eje" x="190" y="272" text-anchor="middle" style="fill:#16222A;font-size:12px">(cm)</text>${lab(86, 92, 'Compuerta', 56, 152, 'middle', 76, 96)}${lab(196, 138, 'Muestra|(kétchup, salsa,|yogur)', 132, 197, 'middle', 176, 142)}${CRONO(66, 330, '00:30')}<text class="f-lab" x="178" y="322" text-anchor="middle">Tiempo de</text><text class="f-lab" x="178" y="338" text-anchor="middle">escurrimiento:</text><text class="f-lab" x="178" y="356" text-anchor="middle">30 s</text>`)}
+      ${sv('Consistómetro|(Bostwick)|(consistencia/viscosidad)', `<path d="M36 236 V284 M206 236 V284" stroke="#4A5A63" stroke-width="7"/><g transform="translate(54 206)">${canal({ e: 6.8, c: '#D8402E', abierta: true, d: `M-34 0 V-9 H0 C22 -8 36 -6 44 0 Z`, b: 32 })}</g><text class="gr-eje" x="190" y="256" text-anchor="middle" style="fill:#16222A;font-size:12px">(cm)</text>${lab(86, 92, 'Compuerta', 56, 158, 'middle', 76, 96)}${lab(196, 138, 'Muestra|(kétchup, salsa,|yogur)', 84, 200, 'middle', 176, 142)}${CRONO(66, 330, '00:30')}<text class="f-lab" x="178" y="322" text-anchor="middle">Tiempo de</text><text class="f-lab" x="178" y="338" text-anchor="middle">escurrimiento:</text><text class="f-lab" x="178" y="356" text-anchor="middle">30 s</text>`)}
     </div><div class="dos"><div>${AL}<span>El densímetro debe flotar libre, sin tocar el fondo ni las paredes.</span><svg viewBox="0 0 120 98" aria-hidden="true">${mini(12, 0, 1)}${mini(72, -9, 0)}</svg></div>
       <div>${AL}<span>Temperatura controlada.</span><svg viewBox="0 0 120 98" aria-hidden="true">${TERMO(22, 4, 90, 24)}<rect x="44" y="34" width="70" height="32" rx="7" fill="#FFF3CF" stroke="#8A6D1E"/><text x="79" y="56" text-anchor="middle" class="svg-tb" style="font-size:18px">20 °C</text></svg></div></div>`;
   })();
@@ -1541,7 +1532,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
     ['Probetas de 250 mL', 0, 'probeta'], ['Viscosímetro de Ostwald', `<g transform="translate(-18 -6) scale(.36)">${visc({ yL: 148, yR: 284, c: '#EDD658', marcas: false })}</g>`], ['Pipeta graduada (alternativa)', 0, 'pipetaGraduada'],
     ['Baño de agua a 20 °C', '<path class="liq" d="M16 58 H84 V126 Q84 131 79 131 H21 Q16 131 16 126 Z"/><path class="vid" d="M10 38 L15 42 V127 Q15 132 20 132 H80 Q85 132 85 127 V42 L90 38"/>'], ['Termómetro', TERMO(50, 6, 128, 20)], ['Balanza analítica', 0, 'balanzaDigital'], ['Cronómetro', CRONO(50, 84, '30,0')],
     ['Consistómetro casero de 25 cm, con compuerta para 75 mL', `<g transform="translate(20 84)">${canal({ e: 3, c: '#D8402E', d: 'M-15 0 V-9 H0 V0 Z', b: 12, mudo: true })}</g>`],
-    ['Agua destilada', frasco('H₂O', LIQ.agua.c)], ['Jugos de fruta', frasco('Jugo', LIQ.jugo.c)], ['Aceite vegetal', frasco('Aceite', LIQ.aceite.c)], ['Jarabe o almíbar', frasco('Jarabe', LIQ.jar.c)], ['Kétchup', frasco('Kétchup', '#C8321F')], ['Salsa blanca', frasco('Salsa', '#F3EBD6')], ['Yogur bebible', frasco('Bebible', '#F6D9DE')], ['Yogur firme', frasco('Firme', '#FBF8F0')]
+    ['Agua destilada', frasco('H₂O', LIQ.agua.c)], ['Jugos de fruta', frasco('Jugo', LIQ.jugo.c)], ['Aceite vegetal', frasco('Aceite', LIQ.aceite.c)], ['Almíbar', frasco('Almíbar', LIQ.alm.c)], ['Kétchup', frasco('Kétchup', '#C8321F')], ['Salsa blanca', frasco('Salsa', '#F3EBD6')], ['Yogur bebible', frasco('Bebible', '#F6D9DE')], ['Yogur firme', frasco('Firme', '#FBF8F0')]
   ].map(([t, s, k]) => `<div>${k ? LD.svg.pieza(k, { titulo: t }) : `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${s}</svg>`}${t}</div>`).join('');
 
   /* ---------- Portada: flujo laminar ---------- */
@@ -1606,7 +1597,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
         <div class="grupo"><p>2. Temperatura y nivel</p><div class="botones"><button class="btn sm" type="button" id="pi-bano">15 minutos en el baño a 20 °C</button><button class="btn sm" type="button" id="pi-tapa">Completar y tapar</button></div><p class="note">Los líquidos están a 25 °C, la temperatura del laboratorio.</p></div>
         <div class="grupo"><p>3. Pesar</p><div class="botones"><button class="btn sm" type="button" id="pi-secar">Secar por fuera</button><button class="btn sm" type="button" id="pi-pesar">Pesar</button></div></div></div></div>
       <div id="pi-reg" style="margin-top:14px"></div>
-      <p class="modelo"><b>Modelo.</b> La masa es la del picnómetro vacío más la densidad por el volumen interior, que no es exactamente 25 mL y cambia de un navegador a otro: hay que calibrarlo con agua. El jugo se representa como una solución de sacarosa; las densidades salen de tablas de sacarosa a 20 °C, y la del aceite es un valor publicado para el de girasol (0,920 g mL<sup>−1</sup>). El cambio de densidad con la temperatura, el volumen de las burbujas (0,15 mL) y el agua que queda por fuera (0,06 g) son estimaciones. <b>No son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> La masa es la del picnómetro vacío más la densidad por el volumen interior, que no es exactamente 25 mL y cambia de un navegador a otro: hay que calibrarlo con agua. El jugo se representa como una solución de sacarosa; las densidades salen de tablas de sacarosa a 20 °C, y la del aceite es un valor publicado para el de girasol (0,920 g mL<sup>−1</sup>). El cambio de densidad con la temperatura, el volumen de las burbujas (0,15 mL) y el agua que queda por fuera (0,06 g) son estimaciones.</p>`;
     const anotar = registro('#pi-reg', 'pic', 'Laboratorio virtual: pesadas del picnómetro', ['Contenido', 'Masa', 'Condiciones'], f => [[nom(f.k)], [num(f.m, 4) + ' g', 'num'], cond(f.nota)], 10);
     const s = { k: 'vacio', cont: null, T: 25, burb: false, tapa: false, bajo: false, moj: false, mL: 0, m: null };
     const msg = (t, mal) => mensaje($('#pi-msg'), t, mal);
@@ -1649,7 +1640,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
         <div class="grupo"><p>2. Densímetro</p>${chips('de-h', ['a', 'b'], k => k === 'a' ? 'De 1,000 a 1,100' : 'De 0,900 a 1,000')}<div class="botones"><button class="btn sm" type="button" id="de-intro">Introducirlo</button><button class="btn sm" type="button" id="de-giro">Hacerlo girar</button><button class="btn ghost sm" type="button" id="de-pared">Empujarlo a un costado</button></div></div>
         <div class="grupo"><p>3. Leer</p><div class="lect"><label class="campo">Tu lectura (g/mL)<input id="de-l" inputmode="decimal" autocomplete="off"></label><button class="btn sm" type="button" id="de-ok">Registrar</button></div><p class="note">Cada división de la escala vale 0,001 g/mL.</p></div></div></div>
       <div id="de-reg" style="margin-top:14px"></div>
-      <p class="modelo"><b>Modelo.</b> El densímetro flota hasta desplazar su propia masa, así que marca la densidad del líquido a la temperatura que tenga. Se supone que el menisco sube 0,0015 g/mL sobre el vástago, que las burbujas pegadas al vidrio lo levantan 0,003 y que al rozar la pared se traba hasta 0,003 por encima o por debajo. No se tiene en cuenta la dilatación del vidrio, que es muy pequeña. El jugo con pulpa se representa como el filtrado, con 0,0008 g/mL más por la pulpa. <b>No son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> El densímetro flota hasta desplazar su propia masa, así que marca la densidad del líquido a la temperatura que tenga. Se supone que el menisco sube 0,0015 g/mL sobre el vástago, que las burbujas pegadas al vidrio lo levantan 0,003 y que al rozar la pared se traba hasta 0,003 por encima o por debajo. No se tiene en cuenta la dilatación del vidrio, que es muy pequeña. El jugo con pulpa se representa como el filtrado, con 0,0008 g/mL más por la pulpa.</p>`;
     const anotar = registro('#de-reg', 'den', 'Laboratorio virtual: lecturas del densímetro', ['Muestra', 'Lectura', 'Temperatura', 'Condiciones'], f => [[LIQ[f.k].n], [num(f.r, 4) + ' g/mL', 'num'], [num(f.T, 1) + ' °C', 'num'], cond(f.nota)], 11);
     const s = { k: 'jugo', h: 'a', T: 20, den: false, burb: false, pared: 0, giro: 0 }, msg = (t, m) => mensaje($('#de-msg'), t, m);
     const rango = () => s.h === 'a' ? [1, 1.1] : [.9, 1];
@@ -1707,7 +1698,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
         <div class="grupo"><p>3. Medir</p><div class="botones"><button class="btn sm" type="button" id="v-asp">Aspirar con la pera</button><button class="btn sm" type="button" id="v-sol">Retirar la pera</button></div><p class="note">Iniciá el cronómetro cuando el menisco pase por A y detenelo en B.</p><div class="botones" style="margin-top:8px"><button class="btn ghost sm" type="button" id="v-comp">Que mida un compañero (inmediato)</button></div></div>
         <p class="note">Volumen cargado, inclinación, burbujas y restos del líquido anterior se practican en FQ-028.</p></div></div>
       <div id="v-reg" style="margin-top:14px"></div>
-      <p class="modelo"><b>Modelo.</b> Es el mismo viscosímetro de FQ-028, que da 62,0 s con agua a 25 °C: ley de Poiseuille con corrección por energía cinética. Viscosidades del almíbar y del jarabe: tablas de sacarosa del NBS (Circular 440, suplemento), entre 15 y 25 °C. Jugo: el de una solución de sacarosa con los mismos °Brix. Aceite: valores publicados para el de girasol a 20 y 30 °C. <b>No son datos del manual.</b> Cada líquido se carga con el volumen justo y ya está a la temperatura del baño.</p>`;
+      <p class="modelo"><b>Modelo.</b> Es el mismo viscosímetro de FQ-028, que da 62,0 s con agua a 25 °C: ley de Poiseuille con corrección por energía cinética. Viscosidades del almíbar y del jarabe: tablas de sacarosa del NBS (Circular 440, suplemento), entre 15 y 25 °C. Jugo: el de una solución de sacarosa con los mismos °Brix. Aceite: valores publicados para el de girasol a 20 y 30 °C. Cada líquido se carga con el volumen justo y ya está a la temperatura del baño.</p>`;
     const anotar = registro('#v-reg', 'vis', 'Laboratorio virtual: tiempos de escurrimiento', ['Líquido', 'Tiempo', 'Baño', 'Condiciones'], f => [[LIQ[f.k].n], [f.t < 600 ? num(f.t, 1) + ' s' : `${num(f.t, 0)} s (${durac(f.t)})`, 'num'], [num(f.T, 1) + ' °C', 'num'], cond(f.nota)], 12);
     const s = { k: 'agua', T: 20, est: 'abajo', tau: 0, tv: 0, cr: null, crT: 0, z: 1 }, msg = (t, m) => mensaje($('#v-msg'), t, m); let raf = 0, ant = 0;
     const nota = () => Math.abs(s.T - 20) > .3 ? 'fuera de 20 °C' : '';
@@ -1788,7 +1779,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
         <div class="grupo"><p>2. Aparato</p><label class="campo"><span>Inclinación: <b id="co-av"></b></span><input type="range" id="co-a" min="0" max="10" step="1" value="0"></label><label class="campo" style="margin-top:8px">Llenado<select id="co-v"><option value="75">75 mL, enrasado</option><option value="65">65 mL, sin llegar al borde</option></select></label></div>
         <div class="grupo"><p>3. Medir</p><div class="botones"><button class="btn sm" type="button" id="co-abrir">Abrir la compuerta</button><button class="btn sm" type="button" id="co-marca">Marcar el frente</button></div><div class="lect" style="margin-top:8px"><label class="campo">Distancia (cm)<input id="co-l" inputmode="decimal" autocomplete="off"></label><button class="btn sm" type="button" id="co-ok">Registrar</button></div><div class="botones" style="margin-top:8px"><button class="btn ghost sm" type="button" id="co-comp">Que marque un compañero (inmediato)</button></div></div></div></div>
       <div id="co-reg" style="margin-top:14px"></div>
-      <p class="modelo"><b>Modelo.</b> La muestra avanza por su propio peso según el modelo de Herschel-Bulkley: no fluye hasta superar un esfuerzo umbral y después se vuelve más fluida cuanto más rápido se deforma. Se supone un reservorio de 5 × 5 × 3 cm, una capa delgada y paredes laterales sin rozamiento. Los parámetros del kétchup se ajustaron para dar las distancias del ejemplo de 46.7 (6,5 cm a 20 °C y 9,0 cm a 40 °C); los de los otros alimentos son ilustrativos. <b>No son datos del manual.</b> Las marcas comerciales pueden dar valores muy distintos.</p>`;
+      <p class="modelo"><b>Modelo.</b> La muestra avanza por su propio peso según el modelo de Herschel-Bulkley: no fluye hasta superar un esfuerzo umbral y después se vuelve más fluida cuanto más rápido se deforma. Se supone un reservorio de 5 × 5 × 3 cm, una capa delgada y paredes laterales sin rozamiento. Los parámetros del kétchup se ajustaron para dar las distancias del ejemplo de 46.7 (6,5 cm a 20 °C y 9,0 cm a 40 °C); los de los otros alimentos son ilustrativos. Las marcas comerciales pueden dar valores muy distintos.</p>`;
     const anotar = registro('#co-reg', 'con', 'Laboratorio virtual: consistómetro', ['Muestra', 'Distancia', 'Tiempo', 'Condiciones'], f => [[ALIM[f.k].n + (f.k === 'ketchup' ? ` a ${f.T} °C` : '')], [f.x > 24.9 ? 'más de 25 cm' : num(f.x, 1) + ' cm', 'num'], [num(f.t, 1) + ' s', 'num'], cond(f.nota)], 13);
     const s = { k: 'ketchup', T: 20, a: 0, V: 75, bat: false, cur: null, t: 0, m: null, corr: false, hist: [] }, msg = (t, m) => mensaje($('#co-msg'), t, m); let raf = 0, ant = 0;
     const calc = () => { const f = fluido(s.k, s.T, s.bat), e = 1 + .025 * gauss(); f.ty *= e; f.K *= e; return derrame(f, s.a, 60, s.V); };
@@ -1840,7 +1831,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
     $('#sim-flujo').innerHTML = `<h3>¿Newtoniano o no? <span class="tag">Simulador 5</span></h3>
       <div class="sim-grid"><div class="grafico" id="fl-gr"></div><div class="pila"><div class="chips" id="fl-s">${SIT.map(([g, t]) => `<button type="button" data-g="${g}">${t}</button>`).join('')}</div>
         <label class="campo"><span>Rapidez con que se deforma: <b id="fl-v"></b></span><input type="range" id="fl-g" min="-1" max="3" step="0.05" value="1"></label><div class="readouts" id="fl-ro"></div><p class="explain" id="fl-tx"></p></div></div>
-      <p class="modelo"><b>Modelo.</b> Viscosidad aparente a 20 °C en función de la velocidad de deformación (s<sup>−1</sup>), en escalas logarítmicas. El kétchup y el yogur usan los parámetros del simulador 4, ilustrativos. Las velocidades de cada situación son órdenes de magnitud. <b>No son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> Viscosidad aparente a 20 °C en función de la velocidad de deformación (s<sup>−1</sup>), en escalas logarítmicas. El kétchup y el yogur usan los parámetros del simulador 4, ilustrativos. Las velocidades de cada situación son órdenes de magnitud.</p>`;
     const vi = x => x >= 1e4 ? num(x / 1000, x < 1e5 ? 1 : 0) + ' Pa s' : num(x, x < 10 ? 1 : 0) + ' mPa s';
     function pintar() {
       const g0 = Math.pow(10, +$('#fl-g').value), W = ancho($('#fl-gr')); $('#fl-v').textContent = num(g0, g0 < 10 ? 1 : 0) + ' s⁻¹'; $$('#fl-s button').forEach(b => b.setAttribute('aria-pressed', Math.abs(Math.log10(+b.dataset.g / g0)) < .03));
@@ -1859,11 +1850,11 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
      Cuadro 46.1 y tabla auxiliar
      ======================================================= */
   const inp = (id, a) => `<input id="${id}" inputmode="decimal" data-guardar aria-label="${a}">`;
-  const DE = [['jugo', 'Jugo'], ['aceite', 'Aceite'], ['jarabe', 'Jarabe']], GUI = '<td class="gui">–</td>';
+  const DE = [['jugo', 'Jugo'], ['aceite', 'Aceite'], ['jarabe', 'Almíbar']], GUI = '<td class="gui">–</td>';
   const par = (id, a, u, m) => `<label><span>${a}</span>${inp(id, m + ' ' + a)}<span>${u}</span></label>`;
   $('#c461').innerHTML = DE.map(([k, n]) => `<tr><td>${n}</td><td>${inp('d-' + k + '-p', n + ': densidad con picnómetro')}</td><td>${inp('d-' + k + '-d', n + ': densidad con densímetro')}</td><td><div class="par">${par('d-' + k + '-v', 'viscosidad', 'mPa s', n)}</div></td></tr>`).join('') +
     `<tr><td>Kétchup (20 y 40 °C)</td>${GUI}${GUI}<td><div class="par">${par('x-k20', 'a 20 °C', 'cm', 'Kétchup')}${par('x-k40', 'a 40 °C', 'cm', 'Kétchup')}</div></td></tr><tr><td>Salsa blanca</td>${GUI}${GUI}<td><div class="par">${par('x-salsa', 'distancia', 'cm', 'Salsa blanca')}</div></td></tr><tr><td>Yogur bebible / firme</td>${GUI}${GUI}<td><div class="par">${par('x-beb', 'bebible', 'cm', 'Yogur')}${par('x-firme', 'firme', 'cm', 'Yogur')}</div></td></tr>`;
-  const AUX = [['vacio', 'Vacío'], ['agua', 'Agua'], ['jugo', 'Jugo'], ['aceite', 'Aceite'], ['jarabe', 'Jarabe']];
+  const AUX = [['vacio', 'Vacío'], ['agua', 'Agua'], ['jugo', 'Jugo'], ['aceite', 'Aceite'], ['jarabe', 'Almíbar']];
   $('#aux-b').innerHTML = AUX.map(([k, n]) => `<tr><td>${n}</td><td>${inp('a-' + k + '-m', n + ': masa')}</td>${k === 'vacio' ? '<td class="gui">–</td>'.repeat(4) : [1, 2, 3].map(i => `<td>${inp('a-' + k + '-t' + i, n + ': tiempo ' + i)}</td>`).join('') + `<td class="num" id="a-${k}-p">—</td>`}</tr>`).join('');
   LD.vincular($('#datos'));
   const val = id => leer($('#' + id).value), tiem = k => [1, 2, 3].map(i => val(`a-${k}-t${i}`)).filter(x => x > 0);

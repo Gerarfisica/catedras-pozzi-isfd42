@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -511,7 +519,7 @@ table.reg.c681{min-width:640px;table-layout:fixed}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -547,11 +555,11 @@ table.reg.c681{min-width:640px;table-layout:fixed}
     <li><b>Acidez:</b> se debe a ácidos orgánicos (glucónico, sobre todo, además de fórmico, cítrico y otros). Aumenta con la fermentación. Se expresa en miliequivalentes por kilogramo o, tradicionalmente, como porcentaje de ácido fórmico.</li>
     <li><b>Hidroximetilfurfural (HMF):</b> aldehído que se forma por deshidratación de la fructosa en medio ácido, lentamente durante el almacenamiento y rápidamente con el calor. La miel fresca casi no lo contiene. Un HMF alto indica calentamiento, almacenamiento prolongado o el agregado de azúcar invertido industrial. En la reacción de Fiehe, el HMF extraído con éter da color rojo con la resorcina en medio ácido.</li>
     <li><b>Actividad diastásica:</b> la diastasa (amilasa) que aportan las abejas hidroliza el almidón. Es sensible al calor, por lo que una miel calentada o vieja tiene poca actividad. Se mide como la mayor dilución de miel que todavía hidroliza el almidón en un tiempo dado: el almidón hidrolizado ya no da color azul con el lugol.</li>
-    <li><b>Glucosa comercial:</b> los jarabes de glucosa obtenidos del almidón contienen dextrinas, que precipitan con etanol absoluto en medio ácido. La miel genuina no tiene dextrinas.</li>
+    <li><b>Glucosa comercial:</b> los jarabes de glucosa obtenidos del almidón contienen dextrinas, que precipitan con etanol absoluto en medio ácido. La miel genuina tiene muy pocas dextrinas.</li>
     <li><b>Reacción de Lund:</b> la miel genuina contiene proteínas (del polen y de las abejas) que precipitan con ácido tánico. Una miel artificial no da precipitado o da solo vestigios.</li>
   </ul>
-  <div class="nota extra obs">
-    <p><b>“La miel genuina no tiene dextrinas” es una simplificación.</b> El art. 783 del Código admite hasta 3 % de dextrinas totales en la miel de flores. Por eso una opalescencia débil no alcanza para hablar de adulteración, y el paso 13 pide repetir el ensayo sin proteínas.</p>
+  <div class="nota extra">
+    <p><b>Cuánto es muy poco.</b> El art. 783 del Código, leído en el texto de 2023, admite hasta 3 % de dextrinas totales en la miel de flores.</p>
     <p><b>Un jarabe de azúcar invertido no tiene dextrinas.</b> El ensayo con etanol no lo detecta. Esa adulteración se busca con el HMF y con la reacción de Lund.</p>
   </div>
 </section>
@@ -568,16 +576,13 @@ table.reg.c681{min-width:640px;table-layout:fixed}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="68.3, 68.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 68</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza, baño María a 50 °C y a 37 °C, vasos de precipitados, varilla, erlenmeyers, bureta de 25 mL, tubos de ensayo con tapa y gradilla, pipetas de 1 mL y 5 mL con propipeta, matraz aforado de 50 mL, embudo y papel de filtro, y probetas de 50 mL con tapa.</p>
+  <p><b>Materiales.</b> Balanza, baño María a 50 °C y a 37 °C, vasos de precipitados, varilla, erlenmeyers, bureta de 25 mL, tubos de ensayo con tapa y gradilla, pipetas de 1 mL y 5 mL con propipeta, matraz aforado de 50 mL, embudo y papel de filtro, y probetas de 50 mL con tapa, campana, guantes, anteojos, termómetro, cronómetro, recipiente con agua y hielo, goteros y, si se prepara la miel testigo, baño a 90 °C.</p>
   <p><b>Reactivos.</b> Muestras de miel (de productor, comercial y, si es posible, una calentada a 90 °C durante una hora como testigo), NaOH 0,1 N valorado, fenolftaleína, éter etílico, resorcina al 1 % en HCl concentrado (recién preparada), buffer de acetato de pH 5,3, cloruro de sodio al 1 %, almidón soluble al 0,05 %, lugol, HCl concentrado, etanol absoluto, ácido tricloroacético al 10 %, ácido tánico al 5 % y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> La campana y los guantes y anteojos que piden 68.4 y 68.5, un termómetro, un cronómetro, un recipiente con agua y hielo para el paso 10, un lugar oscuro para el paso 4, goteros, y un baño a 90 °C si se prepara la miel testigo.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 68.10</span></h3>
+    <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 68.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
 <article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
@@ -590,7 +595,7 @@ table.reg.c681{min-width:640px;table-layout:fixed}
 <article class="fds"><h4>Yodo (I<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS08 GHS09"></span>GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H312, H332, H315, H319, H335, H372, H400 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Ácido clorhídrico concentrado (36 % a 37 %) (HCl)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314, H335 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Ácido tricloroacético (solución al 10 %) (CCl<sub>3</sub>COOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS09"></span>GHS05 (corrosivo), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H314, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Ácido tricloroacético (solución al 10 %) (CCl<sub>3</sub>COOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H314, H335, H411 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Ácido tánico (C<sub>76</sub>H<sub>52</sub>O<sub>46</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
 </section>
@@ -609,60 +614,47 @@ table.reg.c681{min-width:640px;table-layout:fixed}
 <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Disolver 10 g de miel en 100 mL de agua destilada libre de CO<sub>2</sub>.</div></li>
 <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar 4 o 5 gotas de fenolftaleína y titular con NaOH 0,1 N hasta un rosa que persista 10 s.<br><a class="ir no-print" href="#sim-banco">Practicarlo en la mesada virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El rosa se va, y no es un error.</b> La miel también tiene lactonas (sobre todo la del ácido glucónico), que en medio alcalino se abren y dan más ácido. Por eso el paso 2 pide solo 10 s: la ecuación 68.1 mide la acidez libre. Si se sigue agregando NaOH cada vez que el rosa se borra, se empieza a sumar la acidez de las lactonas.</p></div>
+  <div class="nota extra"><p><b>El rosa se va, y no es un error.</b> La miel también tiene lactonas (sobre todo la del ácido glucónico), que en medio alcalino se abren y dan más ácido. Por eso el paso 2 pide solo 10 s: la ecuación 68.1 mide la acidez libre. Si se sigue agregando NaOH cada vez que el rosa se borra, se empieza a sumar la acidez de las lactonas.</p></div>
   <h3 class="parte"><span class="num">Parte 2</span>Hidroximetilfurfural (reacción de Fiehe)</h3>
   <ol class="pasos">
-<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Bajo campana y sin llamas, mezclar intensamente 1 g de miel con 7 mL de éter durante 5 min.</div></li>
+<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Bajo campana y sin llamas, mezclar intensamente 1 g de miel con 7 mL de éter durante 5 min, destapando seguido para soltar la presión.</div></li>
 <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pasar la fase etérea a un tubo de ensayo, agregar 2 mL de resorcina al 1 % en HCl y dejar en la oscuridad 10 min.</div></li>
-<li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Mezclar por inversión, esperar 20 s y observar. Positivo: color rojo; negativo: rosa pálido o amarillento.</div></li>
+<li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Mezclar por inversión, despacio, y destapar de a poco bajo la campana; esperar 20 s y observar. Positivo: color rojo; negativo: rosa pálido o amarillento. Un negativo no asegura menos de 40 mg/kg: para comparar con el Código hay que medir el HMF por espectrofotometría o HPLC.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Un resultado negativo no asegura menos de 40 mg/kg.</b> La reacción es cualitativa y el manual no dice desde qué contenido aparece el rojo. Una guía de la Universidad Federal de Paraná lo asocia con más de 200 mg/kg, cinco veces el máximo del Código. Para comparar con el límite hay que medir el HMF por espectrofotometría o HPLC.</p>
-    <p><b>Al invertir, la tapa puede saltar.</b> El éter hierve a unos 35 °C y junta presión dentro del tubo. Invertir despacio y destapar de a poco, bajo la campana.</p>
-  </div>
-  <h3 class="parte"><span class="num">Parte 3</span>Actividad diastásica</h3>
+    <h3 class="parte"><span class="num">Parte 3</span>Actividad diastásica</h3>
   <ol class="pasos">
 <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Mezclar 2 g de miel con 1 mL de buffer de pH 5,3.</div></li>
 <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Colocar 1 mL de NaCl al 1 % en cada uno de 10 tubos numerados.</div></li>
 <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Agregar 1 mL de la mezcla de miel al tubo 1 y mezclar. Pasar 1 mL del tubo 1 al tubo 2, mezclar, y así sucesivamente hasta el tubo 9, del que se descarta 1 mL. El tubo 10 es el testigo, sin miel.</div></li>
 <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Agregar a cada tubo 1 mL de almidón al 0,05 %. Colocar 30 min a 37 °C.</div></li>
-<li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Enfriar rápidamente y agregar a cada tubo una gota de lugol. Registrar qué tubos quedan incoloros (almidón hidrolizado) y cuáles azules.</div></li>
+<li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Enfriar rápidamente y agregar a cada tubo una gota de lugol. Registrar qué tubos quedan incoloros (almidón hidrolizado), cuáles azules y cuáles violetas o rojizos, que no cuentan como incoloros.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Entre los incoloros y los azules puede haber un tubo violeta o rojizo.</b> Ahí el almidón se cortó solo hasta dextrinas. No es incoloro: el último tubo incoloro es el anterior. Conviene anotarlo aparte. Además, el lugol en sí es amarillento: “incoloro” quiere decir sin azul ni violeta.</p></div>
+  <div class="nota extra"><p><b>El lugol en sí es amarillento.</b> “Incoloro” quiere decir sin azul ni violeta. En los tubos violetas o rojizos el almidón se cortó solo hasta dextrinas.</p></div>
   <h3 class="parte"><span class="num">Parte 4</span>Glucosa comercial</h3>
   <ol class="pasos">
-<li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Disolver 1 g de miel en 5 mL de agua.</div></li>
+<li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Disolver 2 g de miel en 10 mL de agua.</div></li>
 <li class="paso"><input type="checkbox" id="p12" data-guardar aria-label="Paso 12 realizado"><span class="n">12</span><div>En un tubo, colocar 1 mL de esta solución, 2 gotas de HCl concentrado y 5 mL de etanol absoluto. Tapar, agitar y observar.</div></li>
-<li class="paso"><input type="checkbox" id="p13" data-guardar aria-label="Paso 13 realizado"><span class="n">13</span><div>Si el resultado es dudoso, tratar 5 mL de la solución con 5 mL de ácido tricloroacético al 10 %, filtrar y repetir el ensayo con el filtrado.</div></li>
+<li class="paso"><input type="checkbox" id="p13" data-guardar aria-label="Paso 13 realizado"><span class="n">13</span><div>Si el resultado es dudoso, tratar 5 mL de la solución con 5 mL de ácido tricloroacético al 10 %, filtrar y repetir el ensayo con el filtrado y, como testigo, con la solución de miel diluida 1:1 en agua.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>La solución no alcanza para el paso 13.</b> 1 g de miel en 5 mL de agua da unos 5,7 mL. Después de usar 1 mL en el paso 12 quedan 4,7, y el paso 13 pide 5. Conviene preparar el doble desde el principio.</p>
-    <p><b>El filtrado tiene la mitad de miel.</b> El ácido tricloroacético saca las proteínas, pero también diluye 1:1. Una opalescencia que baja a la mitad no prueba que venía de las proteínas. Para comparar, hacer otro tubo con la solución diluida 1:1 en agua.</p>
-  </div>
-  <h3 class="parte"><span class="num">Parte 5</span>Reacción de Lund</h3>
+    <h3 class="parte"><span class="num">Parte 5</span>Reacción de Lund</h3>
   <ol class="pasos">
 <li class="paso"><input type="checkbox" id="p14" data-guardar aria-label="Paso 14 realizado"><span class="n">14</span><div>Disolver 10 g de miel en 30 mL de agua caliente, filtrar a un matraz de 50 mL, lavar el filtro con agua caliente, enfriar y enrasar.</div></li>
 <li class="paso"><input type="checkbox" id="p15" data-guardar aria-label="Paso 15 realizado"><span class="n">15</span><div>Colocar 10 mL en una probeta graduada de 50 mL con tapa, agregar 0,5 mL de ácido tánico al 5 % y llevar a 40 mL con agua.</div></li>
 <li class="paso"><input type="checkbox" id="p16" data-guardar aria-label="Paso 16 realizado"><span class="n">16</span><div>Agitar y dejar en reposo 24 horas. Leer el volumen del precipitado.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El intervalo de 1 a 4 mL vale para esta receta.</b> La guía de la Universidad Federal de Paraná usa la misma masa de miel, 2 g, pero 5 mL de ácido tánico al 5 %, diez veces más, y espera de 0,6 a 3 mL. No conviene mezclar la receta de una con los límites de la otra. Una probeta de 50 mL con divisiones de 1 mL permite leer con ± 0,5 mL, que es mucho para distinguir 1 mL de vestigios.</p></div>
+  <div class="nota extra"><p><b>El intervalo de 1 a 4 mL vale para esta receta.</b> La guía de la Universidad Federal de Paraná usa la misma masa de miel, 2 g, pero 5 mL de ácido tánico al 5 %, diez veces más, y espera de 0,6 a 3 mL. No conviene mezclar la receta de una con los límites de la otra. Una probeta de 50 mL con divisiones de 1 mL permite leer con ± 0,5 mL, que es mucho para distinguir 1 mL de vestigios.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="68.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 68</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El éter es extremadamente inflamable: usarlo bajo campana y sin ninguna llama en el laboratorio.</p>
   <p>La resorcina en HCl concentrado y el ácido tricloroacético son corrosivos: usar guantes y anteojos de seguridad.</p>
-  <p><b>Residuos:</b> el éter se recoge en el frasco de solventes no halogenados; las soluciones ácidas se neutralizan antes de descartarlas (anexo A.3). No consumir las muestras.</p>
+  <p><b>Residuos:</b> en los tubos de Fiehe, separar primero la capa de HCl y neutralizarla aparte, despacio y en frío; el éter se recoge en el frasco de solventes no halogenados; las soluciones ácidas se neutralizan antes de descartarlas (anexo A.3). Los tubos con etanol de la parte 4 van a solventes no halogenados, y el ácido tricloroacético neutralizado, a un recipiente rotulado para el gestor. No consumir las muestras.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Los tubos de Fiehe tienen las dos cosas.</b> Al final hay éter sobre HCl concentrado. Antes de llevar el éter al frasco de solventes hay que separar la capa ácida, que se neutraliza aparte, despacio y en frío.</p>
-    <p><b>Los tubos de la parte 4 tienen más de 80 % de etanol.</b> El anexo A.3 lista el etanol entre los solventes no halogenados. El apartado 68.5 no lo menciona.</p>
-    <p><b>Neutralizar el ácido tricloroacético no le quita la toxicidad para el ambiente.</b> Su ficha dice H410. Consultar con el docente si se junta para un gestor en lugar de ir a la pileta.</p>
-  </div>
-</section>
+  </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
@@ -690,7 +682,7 @@ table.reg.c681{min-width:640px;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> <b>Acidez:</b> balance de cargas con ácido glucónico y otros grupos débiles; las lactonas se abren más rápido cuanto más alto es el pH. NaOH 0,0985 N, como ejemplo de solución valorada; una gota son 0,05 mL. <b>Diastasa:</b> el almidón de cada tubo se compara con el que puede hidrolizar la miel que contiene, según la definición de la escala de Schade (0,01 g de almidón por hora a 40 °C). <b>La miel calentada</b> es la de productor después de 1 h a 90 °C, calculada con el segundo simulador.</p>
-      <p><b>No son del manual:</b> la composición de las seis mieles. <b>Son ilustrativos:</b> los contenidos desde los que se ve rosa o rojo en Fiehe, los de cada grado de turbidez, el volumen y la rapidez con que baja el precipitado de Lund, la velocidad de las lactonas y el efecto de la temperatura sobre la diastasa (a 37 °C, 85 % de la actividad a 40 °C).</p>
+      <p><b>Valores del modelo:</b> la composición de las seis mieles. <b>Son ilustrativos:</b> los contenidos desde los que se ve rosa o rojo en Fiehe, los de cada grado de turbidez, el volumen y la rapidez con que baja el precipitado de Lund, la velocidad de las lactonas y el efecto de la temperatura sobre la diastasa (a 37 °C, 85 % de la actividad a 40 °C).</p>
     </div>
   </div>
 
@@ -711,7 +703,7 @@ table.reg.c681{min-width:640px;table-layout:fixed}
         <p class="explain" id="h-msg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> La diastasa se pierde a la mitad cada cierto tiempo (25 h a 60 °C y 1,2 h a 80 °C; la recta de Arrhenius entre esos dos valores reproduce con menos de 30 % de diferencia los publicados entre 20 y 70 °C). El HMF crece a velocidad constante, ajustada a los tiempos publicados para juntar 30 mg/kg a 40 °C y a 60 °C, basados en White y otros (1964). <b>Por encima de 80 °C se extrapola.</b> En cada miel cambian con el pH, el agua y la composición: tomalos como órdenes de magnitud. No se cuenta el tiempo que tarda la miel en calentarse. Nada de esto es del manual.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> La diastasa se pierde a la mitad cada cierto tiempo (25 h a 60 °C y 1,2 h a 80 °C; la recta de Arrhenius entre esos dos valores reproduce con menos de 30 % de diferencia los publicados entre 20 y 70 °C). El HMF crece a velocidad constante, ajustada a los tiempos publicados para juntar 30 mg/kg a 40 °C y a 60 °C, basados en White y otros (1964). <b>Por encima de 80 °C se extrapola.</b> En cada miel cambian con el pH, el agua y la composición: tomalos como órdenes de magnitud. No se cuenta el tiempo que tarda la miel en calentarse. <b>Son valores del modelo.</b></p></div>
   </div>
 
   <div class="sim" id="sim-tubos">
@@ -759,10 +751,9 @@ table.reg.c681{min-width:640px;table-layout:fixed}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 68</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula ec"><span class="up">Acidez (meq/kg) = </span><span class="frac"><span><i>V</i> <i>N</i> × 1000</span><span><i>m</i> <span class="up">(g)</span></span></span><span class="up">% ácido fórmico = </span><span class="frac"><span><i>V</i> <i>N</i> × 46,03</span><span><i>m</i> <span class="up">(g)</span> × 10</span></span><span class="up eq-n">(68.1)</span></div>
   <p><b>Ejemplo.</b> Si 10,00 g de miel consumen 3,00 mL de NaOH 0,1000 N: acidez = 30,0 meq/kg, es decir, 0,138 % expresada como ácido fórmico.</p>
-  <p><b>Diastasa.</b> Según la guía de origen, la actividad se expresa como U.D. = 2× (dilución del último tubo que quedó incoloro). Cuanto más diluida es la muestra que todavía hidroliza el almidón, mayor es la actividad. Una miel calentada no decolora ninguno de los tubos, o solo el primero.</p>
-  <div class="nota extra obs">
-    <p><b>Observación principal: las U.D. de la guía no son grados de la escala de Schade.</b> El mínimo de 8 que cita 68.8 no se puede comparar con ese número. Con las cantidades de 68.4, una miel de 8 grados deja incoloro hasta el tubo 5. La dilución de ese tubo es 1:32, o sea 64 U.D. Con 8 U.D. (tubo 2) la actividad ronda apenas medio grado o un grado. Ver <a href="#sim-tubos">del último tubo a la escala del Código</a>.</p>
-    <p><b>La miel testigo puede decolorar más de un tubo.</b> Con los tiempos de vida media publicados, 1 h a 90 °C deja alrededor de un 10 % de la actividad. Eso son 3 o 4 tubos menos que la miel sin calentar, no necesariamente ninguno. Lo que hay que comparar es la diferencia con la misma miel sin calentar.</p>
+  <p><b>Diastasa.</b> Según la guía de origen, la actividad se expresa como U.D. = 2× (dilución del último tubo que quedó incoloro). Cuanto más diluida es la muestra que todavía hidroliza el almidón, mayor es la actividad. Las U.D. no son grados de la escala de Schade: sirven para comparar mieles ensayadas igual. Con estas cantidades, una miel de 8 grados deja incoloro hasta el tubo 5. Si el último incoloro es el 6 o uno posterior, supera los 8; si es el 4 o uno anterior, no llega; si es el 5, no se puede decidir. Una miel calentada decolora menos tubos que la misma miel sin calentar: 3 o 4 menos, después de una hora a 90 °C.</p>
+  <div class="nota extra">
+    <p><b>De dónde sale el tubo 5.</b> Un grado de la escala de Schade hidroliza 0,01 g de almidón por hora y por gramo de miel a 40 °C. La cuenta está en <a href="#sim-tubos">del último tubo a la escala del Código</a>. Es aproximada: el Código pide otro método.</p>
   </div>
   <p><b>Interpretación de la glucosa comercial:</b> negativo, mezcla límpida u opalescencia muy débil; dudoso, opalescencia débil; positivo, turbidez franca y líquido opaco; positivo fuerte, enturbiamiento lechoso o precipitado. <b>Lund:</b> mieles puras, de 1 a 4 mL de precipitado; mieles artificiales, sin precipitado o con vestigios.</p>
   <p><b>Fuentes de error:</b> CO<sub>2</sub> en el agua (acidez alta); éter con peróxidos o resorcina vieja (falsos positivos en Fiehe); temperatura o tiempo de incubación incorrectos en la diastasa; y lectura del precipitado antes de que sedimente.</p>
@@ -781,7 +772,7 @@ table.reg.c681{min-width:640px;table-layout:fixed}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="68.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 68</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Comparar con los requisitos del Código Alimentario Argentino para la miel (capítulo X; acidez libre máxima del orden de 40 a 50 meq/kg, HMF máximo de 40 mg/kg y actividad diastásica mínima de 8 en la escala de Schade; verificar el artículo y los valores vigentes). Redactar una conclusión sobre la genuinidad y el estado de cada miel.</p>
+  <p>Comparar con los requisitos del Código Alimentario Argentino para la miel (capítulo X; acidez libre máxima del orden de 40 a 50 meq/kg, HMF máximo de 40 mg/kg y actividad diastásica mínima de 8 en la escala de Schade, que se compara con el último tubo incoloro y no con las U.D.; verificar el artículo y los valores vigentes). Redactar una conclusión sobre la genuinidad y el estado de cada miel.</p>
   <div class="nota extra">
     <p><b>Los valores del Código.</b> El art. 783 (Resolución 2256, de 1985), leído en el capítulo X que publica la ANMAT, fija: acidez, máximo <b>40 meq/kg</b>; HMF, máximo <b>40 mg/kg</b>; índice de diastasa, mínimo <b>8 en la escala de Gothe</b>, o 3 en mieles con poca enzima, como las de cítricos, si el HMF no supera 15 mg/kg; dextrinas totales, máximo 3 % en miel de flores.</p>
     <p><b>De dónde sale el 50.</b> El reglamento técnico del Mercosur, leído en el decreto uruguayo que lo adopta, admite 50 meq/kg y 60 mg/kg de HMF. Gothe y Schade nombran la misma escala. Antes de citar estos valores, confirmalos en la versión vigente.</p>
@@ -840,7 +831,7 @@ table.reg.c681{min-width:640px;table-layout:fixed}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 68, pp. 291–296, y anexos A.3, A.5 y A.8. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -848,7 +839,7 @@ table.reg.c681{min-width:640px;table-layout:fixed}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -938,7 +929,7 @@ table.reg.c681{min-width:640px;table-layout:fixed}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1381,8 +1372,8 @@ table.reg.c681{min-width:640px;table-layout:fixed}
 /* =========================================================
    QAl-039 · Análisis fisicoquímico de mieles
    (Tomo IV, capítulo 68) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1483,7 +1474,7 @@ table.reg.c681{min-width:640px;table-layout:fixed}
 
   /* =======================================================
      Constantes de la miel
-     Límites: art. 783 del Código (Res. 2256/85) y reglamento Mercosur; no son del manual.
+     Límites: art. 783 del Código (Res. 2256/85) y reglamento Mercosur.
      ======================================================= */
   const CAA = { ac: 40, hmf: 40, dn: 8 }, MERCO = 50;
   const N_SIM = 0.0985, R = 8.314;
@@ -1562,12 +1553,13 @@ table.reg.c681{min-width:640px;table-layout:fixed}
     ['Balanza', LD.svg.pieza('balanzaDigital')], ['Baños María a 50 °C y a 37 °C', LD.svg.pieza('banoTermostatico')], ['Vasos de precipitados', LD.svg.pieza('vaso')], ['Varilla', LD.svg.pieza('varilla')], ['Erlenmeyers', LD.svg.pieza('erlenmeyer')], ['Bureta de 25 mL', LD.svg.pieza('bureta')],
     ['Tubos con tapa', mini(tubo(34, 26, 24, 104, [], { tapa: '#2F64A3' }) + tubo(68, 26, 24, 104, [], { tapa: '#2F64A3' }))], ['Gradilla', LD.svg.pieza('gradilla')], ['Pipetas de 1 y 5 mL', LD.svg.pieza('pipetaGraduada')], ['Matraz aforado de 50 mL', LD.svg.pieza('matrazAforado')], ['Embudo y papel de filtro', LD.svg.pieza('embudo')], ['Probetas de 50 mL con tapa', mini(probeta(48, 40, 124, 30, 0, 0))],
     ['Muestras de miel', frasco(['Miel'], '#E9A526', '#F0D9A0')], ['NaOH 0,1 N valorado', frasco(['NaOH', '0,1 N'], '#CFE9F5')], ['Fenolftaleína', frasco(['Fenolft.'], '#E9F1EE')], ['Éter etílico', frasco(['Éter', 'etílico'], '#A5642E', '#C2452D')], ['Resorcina al 1 % en HCl', frasco(['Resorcina', '1 % en HCl'], '#A5642E', '#C2452D', 10)], ['Buffer de acetato', frasco(['Buffer', 'pH 5,3'], '#CFE9F5')],
-    ['NaCl al 1 %', frasco(['NaCl', '1 %'], '#CFE9F5')], ['Almidón al 0,05 %', frasco(['Almidón', '0,05 %'], '#EEF3F2')], ['Lugol', frasco(['Lugol'], '#8A3E12', '#5B3A22')], ['HCl concentrado', frasco(['HCl', 'conc.'], '#E4F1F8', '#C2452D')], ['Etanol absoluto', frasco(['Etanol', 'absoluto'], '#E4F1F8', '#2F64A3')], ['Ácido tricloroacético al 10 %', frasco(['Tricloro-', 'acético', '10 %'], '#E4F1F8', '#C2452D')], ['Ácido tánico al 5 %', frasco(['Ácido', 'tánico 5 %'], '#B07A3A')], ['Agua destilada', frasco(['Agua'], '#CFE9F5', '#2F64A3')]
+    ['NaCl al 1 %', frasco(['NaCl', '1 %'], '#CFE9F5')], ['Almidón al 0,05 %', frasco(['Almidón', '0,05 %'], '#EEF3F2')], ['Lugol', frasco(['Lugol'], '#8A3E12', '#5B3A22')], ['HCl concentrado', frasco(['HCl', 'conc.'], '#E4F1F8', '#C2452D')], ['Etanol absoluto', frasco(['Etanol', 'absoluto'], '#E4F1F8', '#2F64A3')], ['Ácido tricloroacético al 10 %', frasco(['Tricloro-', 'acético', '10 %'], '#E4F1F8', '#C2452D')], ['Ácido tánico al 5 %', frasco(['Ácido', 'tánico 5 %'], '#B07A3A')], ['Agua destilada', frasco(['Agua'], '#CFE9F5', '#2F64A3')],
+    ['Termómetro', LD.svg.pieza('termometro')]
   ].map(([n, s]) => `<div>${s}${n}</div>`).join('');
   $('#seg-cards').innerHTML = [
     ['Éter bajo campana', 'Sin ninguna llama en el laboratorio.', '<path d="M60 8 C44 24 40 36 42 50 C44 66 76 66 78 50 C79 38 70 34 68 22 C64 26 62 30 62 34 C58 28 58 18 60 8 Z" fill="#F08A24" stroke="#16222A" stroke-width="2.500"/><circle cx="60" cy="42" r="38" fill="none" stroke="#C2452D" stroke-width="6"/><path d="M33 15 L87 69" stroke="#C2452D" stroke-width="6"/>'],
     ['Guantes y anteojos', 'Resorcina en HCl y tricloroacético: corrosivos.', '<path d="M14 34 Q16 18 32 18 H88 Q104 18 106 34 Q106 60 84 60 Q68 60 60 44 Q52 60 36 60 Q14 60 14 34 Z" fill="#DCEFF7" stroke="#16222A" stroke-width="4"/>'],
-    ['Residuos separados', 'Éter: solventes no halogenados. Ácidos: neutralizar.', `<g transform="translate(-4 0)">${frascoT(40, 84, 44, 76, { rot: ['Éter'], color: '#E9F1EE', tapa: '#C2452D' })}${frascoT(90, 84, 44, 76, { rot: ['pH', '6 a 9'], color: '#CFE9F5' })}</g>`],
+    ['Residuos separados', 'Separar el HCl del éter. Éter y etanol: solventes no halogenados.', `<g transform="translate(-4 0)">${frascoT(40, 84, 44, 76, { rot: ['Éter'], color: '#E9F1EE', tapa: '#C2452D' })}${frascoT(90, 84, 44, 76, { rot: ['pH', '6 a 9'], color: '#CFE9F5' })}</g>`],
     ['No se consume', 'Las muestras de miel no se comen.', '<path d="M38 28 H82 V70 Q82 78 74 78 H46 Q38 78 38 70 Z" fill="#E9A526" stroke="#8A5A0C" stroke-width="3"/><rect x="35" y="18" width="50" height="11" rx="3" fill="#F6E9AE" stroke="#8A5A0C" stroke-width="3"/><circle cx="60" cy="44" r="38" fill="none" stroke="#C2452D" stroke-width="6"/><path d="M33 17 L87 71" stroke="#C2452D" stroke-width="6"/>']
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 88" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
 

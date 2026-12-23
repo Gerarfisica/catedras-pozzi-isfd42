@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -469,7 +477,7 @@ table.reg.angosta{min-width:0}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -487,7 +495,7 @@ table.reg.angosta{min-width:0}
   <div class="in">
     <p class="serie"><b>FQ-040</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Prácticas de Laboratorio para Química Experimental</p>
-    <p class="cat">Tomo II · Capítulo 40 · En el manual: FQ-CUA-001</p>
+    <p class="cat">Tomo II · Capítulo 40 · Código del capítulo: FQ-CUA-001</p>
     <h1>Espectros de emisión con espectroscopio de red</h1>
   </div>
   <div class="pie"><a class="btn" href="#fundamento">Comenzar</a><span>Tus respuestas y datos se guardan en este navegador.</span></div>
@@ -502,14 +510,15 @@ table.reg.angosta{min-width:0}
   <ul class="orig">
     <li>Un sólido incandescente (el filamento de una lámpara) emite un <b>espectro continuo</b>, con todos los colores.</li>
     <li>Un gas excitado por una descarga eléctrica emite un <b>espectro de líneas</b>, porque sus átomos solo pueden pasar entre niveles de energía discretos. Cada elemento tiene su propio conjunto de líneas.</li>
+    <li>Un LED y algunos recubrimientos fluorescentes emiten un <b>espectro de bandas</b>: zonas de color de unos pocos a decenas de nanómetros, con principio y fin.</li>
   </ul>
-  <p>Los tubos fluorescentes contienen vapor de mercurio, cuyas líneas violeta (436 nm), verde (546 nm) y amarilla (577 nm y 579 nm) se ven superpuestas al espectro continuo del recubrimiento fluorescente. Esas líneas sirven para calibrar el espectroscopio.</p>
+  <p>Los tubos fluorescentes contienen vapor de mercurio, cuyas líneas violeta (436 nm), verde (546 nm) y amarilla (577 nm y 579 nm) se ven superpuestas a la luz del recubrimiento fluorescente, que es continua en los tubos antiguos y de bandas en los de trifósforo. Esas líneas sirven para calibrar el espectroscopio.</p>
   <p>En el átomo de hidrógeno, las líneas visibles (<span class="term">serie de Balmer</span>) corresponden a transiciones desde niveles <i>n</i> ≥ 3 hasta el nivel 2, y cumplen la fórmula de Rydberg:</p>
   <div class="formula" aria-label="Fórmula de Rydberg, ecuación 40.2"><span class="frac"><span>1</span><span><i>λ</i></span></span><span class="up">=</span><span><i>R</i><sub>H</sub></span><span class="up">(</span><span class="frac"><span>1</span><span>2<sup>2</sup></span></span><span class="up">−</span><span class="frac"><span>1</span><span><i>n</i><sup>2</sup></span></span><span class="up">)</span><span class="up" style="font-size:.7em">&emsp;<i>R</i><sub>H</sub> = 1,097 × 10<sup>7</sup> m<sup>−1</sup></span><span class="up eq-n">(40.2)</span></div>
   <p>La explicación de estas líneas por Bohr fue uno de los fundamentos del modelo cuántico del átomo.</p>
   <figure><div class="panel tipos" id="tipos"></div><figcaption><span class="tag">Complementario</span> Los tres tipos de espectro que nombra el segundo objetivo, con un ejemplo de cada uno.</figcaption></figure>
-  <div class="nota extra obs" id="obs-bandas"><p><b>Falta definir el espectro de bandas.</b> El segundo objetivo pide distinguir espectros continuos, de líneas y de bandas, pero acá se describen solo dos. En esta práctica las bandas aparecen en los LED (pregunta 4), en muchos recubrimientos fluorescentes y en las llamas de calcio, estroncio, bario, cobre y boro: son zonas de color de unos pocos a decenas de nanómetros, con principio y fin, más anchas que una línea y mucho más angostas que un continuo.</p></div>
-  <div class="nota extra obs"><p><b>No todos los tubos dan un fondo continuo.</b> La descripción vale para los tubos antiguos. Los tubos y las lámparas de bajo consumo con tierras raras (“trifósforo”) emiten en bandas angostas. Una de ellas, verde, está cerca de 542 nm, pegada a la línea del mercurio de 546 nm; otra, roja anaranjada, está en 611 nm y no es del mercurio. Para calibrar hay que tomar la verde de la derecha. Se puede ver en el <a href="#sim-esp">espectroscopio virtual</a>.</p></div>
+  <div class="nota extra" id="obs-bandas"><p><b>Dónde aparecen bandas en esta práctica.</b> En los LED (pregunta 4), en muchos recubrimientos fluorescentes y en las llamas de calcio, estroncio, bario, cobre y boro.</p></div>
+  <div class="nota extra"><p><b>Si el tubo es de trifósforo.</b> Una banda verde está cerca de 542 nm, pegada a la línea del mercurio de 546 nm: para calibrar hay que tomar la de la derecha. La roja anaranjada de 611 nm no es del mercurio. Se puede ver en el <a href="#sim-esp">espectroscopio virtual</a>.</p></div>
   <div class="nota extra"><p><b>Condición de la ecuación 40.1.</b> Supone que la luz llega perpendicular a la red. Si el CD queda inclinado, los ángulos cambian. La calibración con líneas conocidas corrige justamente eso, siempre que la red no se mueva después.</p></div>
 </section>
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="40.2">
@@ -523,12 +532,12 @@ table.reg.angosta{min-width:0}
 </section>
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="40.3, 40.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Espectroscopio de red con escala (o espectroscopio casero: caja oscura con rendija y un trozo de CD o DVD como red), lámpara incandescente, tubo o lámpara fluorescente, LED de distintos colores, tubos de descarga de hidrógeno, helio o neón con su fuente (si se dispone), y el mechero con las sales del ensayo a la llama (QGI-016).</p>
+  <p><b>Materiales.</b> Espectroscopio de red con escala (o espectroscopio casero: caja oscura con rendija y un trozo de CD sin la capa metálica, que se retira con cinta adhesiva, como red), lámpara incandescente, tubo o lámpara fluorescente, LED de distintos colores, tubos de descarga de hidrógeno, helio o neón con su fuente (si se dispone), y el mechero con las sales del ensayo a la llama (QGI-016).</p>
   <p><b>Reactivos.</b> Sales del ensayo a la llama (QGI-016), opcionales.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 40.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 40.10</span></h3>
   <p>No se usan reactivos químicos, salvo las sales opcionales de QGI-016 (ver sus fichas en esa práctica).</p>
-  <div class="nota extra obs" id="obs-cd"><p><b>Un CD entero no deja pasar la luz.</b> La figura 40.1 muestra el trozo de CD atravesado por la luz, pero la capa metálica la refleja. Para usarlo como en la figura hay que retirar esa capa (en un CD sale pegándole cinta adhesiva y tirando) y conviene cortar el trozo cerca del borde, donde las pistas son casi rectas. La alternativa es mirarlo por reflexión, con el disco inclinado. Entre los dos, el CD (pistas cada 1,6 µm) es más cómodo que el DVD (0,74 µm): con luz perpendicular, el DVD desvía el rojo de 656 nm unos 62°, y sale de una caja común.</p></div>
+  <div class="nota extra" id="obs-cd"><p><b>El trozo de CD.</b> Conviene cortarlo cerca del borde, donde las pistas son casi rectas. La alternativa es usar el disco entero por reflexión, inclinado.</p></div>
   <div class="nota extra"><p><b>Si no hay lámpara incandescente,</b> sirve una halógena: también es un filamento caliente. Una lámpara LED blanca no la reemplaza, porque su espectro tiene un pico azul y una banda ancha.</p></div>
 </section>
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="40.4">
@@ -537,20 +546,20 @@ table.reg.angosta{min-width:0}
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Apuntar el espectroscopio hacia la lámpara incandescente y dibujar el espectro observado.<br><a class="ir no-print" href="#dibujo">Dibujar el espectro →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Apuntar al tubo fluorescente. Identificar las líneas del mercurio y registrar su posición en la escala (o el ángulo de desviación). Usar las tres longitudes de onda conocidas para construir una curva de calibración.<br><a class="ir no-print" href="#sim-esp">Practicarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Apuntar al tubo fluorescente. Identificar las líneas del mercurio y registrar su posición en la escala (o el ángulo de desviación). Usar las tres longitudes de onda conocidas y, si se dispone, una línea roja conocida (helio, 668 nm, o litio en la llama, 671 nm) para construir una curva de calibración.<br><a class="ir no-print" href="#sim-esp">Practicarlo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Observar los LED de distintos colores y describir sus espectros.<br><a class="ir no-print" href="#datos-led">Registrar la descripción →</a></div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Si se dispone de tubos de descarga, observar sus espectros y registrar la posición de cada línea. En el de hidrógeno, identificar las líneas roja, celeste y violeta.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Opcional: observar las llamas coloreadas de QGI-016 con el espectroscopio.</div></li>
   </ol>
-  <div class="nota extra obs" id="obs-fig"><p><b>La figura no sirve para reconocer las líneas del mercurio.</b> Si se toma como escala la fila del hidrógeno, las líneas de la lámpara fluorescente caen cerca de 407, 422, 436, 465, 497, 514, 518, 558, 601, 629 y 657 nm. La violeta de 436 nm está, pero faltan la verde de 546 y la amarilla de 577–579, que son las que pide el paso 2, y tampoco aparece el fondo que describe 40.1. En la fila del helio hay dos líneas amarillas y una verde cerca de 535 nm; el helio tiene una sola amarilla intensa (587,6 nm) y su verde está en 501,6 nm. La figura se redibujó tal como está en el manual; las posiciones reales se ven en el <a href="#sim-esp">espectroscopio virtual</a>.</p></div>
-  <div class="nota extra obs"><p><b>El hidrógeno muestra una línea más.</b> La figura dibuja cuatro líneas y el texto nombra tres. La cuarta es la de <i>n</i> = 6 (410 nm), violeta y débil. Para evitar confusiones: la “violeta” del cuadro 40.1 es la de 434 nm, más intensa y más cercana al azul.</p></div>
+  <div class="nota extra" id="obs-fig"><p><b>Cómo leer la figura.</b> Las cuatro tiras de líneas comparten la escala, de 404 a 690 nm. En la lámpara fluorescente, de izquierda a derecha: 404,7 nm (violeta débil), 435,8, 546,1 y el par amarillo de 577 y 579 nm, que un espectroscopio casero muestra como una sola línea.</p></div>
+  <div class="nota extra"><p><b>El hidrógeno muestra una línea más.</b> La cuarta línea de la figura es la de <i>n</i> = 6 (410 nm), violeta y débil. La «violeta» del cuadro 40.1 es la de 434 nm, más intensa y más cercana al azul.</p></div>
 </section>
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="40.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">Los tubos de descarga funcionan con alta tensión: los conecta y opera solo el docente, y no se tocan mientras están encendidos.</p>
-  <p>No mirar directamente el Sol con el espectroscopio. No genera residuos.</p>
-  <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del texto y de la nota que sigue.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Lo que falta agregar.</b> El tubo fluorescente contiene mercurio. Si se rompe, hay que ventilar, no barrer en seco y juntar los restos en un recipiente cerrado, rotulado como residuo de mercurio (anexo A.3: recipiente exclusivo, a gestor); un tubo agotado tampoco va a la basura común. Las lámparas incandescentes y los tubos queman después de unos minutos. Los trozos de CD tienen bordes filosos: conviene cubrirlos con cinta. Y si se hace el paso 5, valen la seguridad y los residuos de QGI-016.</p></div>
+  <p>No mirar directamente el Sol con el espectroscopio. Las lámparas y los tubos queman: esperar antes de tocarlos. Cubrir con cinta los bordes filosos del CD. El tubo fluorescente contiene mercurio: si se rompe, ventilar, no barrer en seco y juntar los restos en un recipiente cerrado y rotulado, exclusivo para mercurio, que va a gestor. Un tubo agotado tampoco va a la basura común. En el paso 5 valen la seguridad y los residuos de QGI-016. Los demás pasos no generan residuos.</p>
+  <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del texto.</figcaption></figure>
+  
 </section>
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
@@ -564,31 +573,29 @@ table.reg.angosta{min-width:0}
 <section class="hoja" id="datos" data-titulo="Datos y observaciones" data-ref="40.6">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 40.1: Posiciones y longitudes de onda de las líneas" data-orden="1">
-    <div class="tabla-wrap"><table class="reg" id="cuadro-40-1"><thead><tr><th>Fuente y línea</th><th>Posición en la escala</th><th><i>λ</i> medida (nm)</th><th><i>λ</i> de tabla (nm)</th></tr></thead><tbody><tr><th scope="row">Hg, violeta</th><td class="num"><input id="po-hgv" data-guardar inputmode="decimal" aria-label="Posición en la escala: Hg, violeta"></td><td class="fijo">(calibración)</td><td class="num">436</td></tr><tr><th scope="row">Hg, verde</th><td class="num"><input id="po-hgg" data-guardar inputmode="decimal" aria-label="Posición en la escala: Hg, verde"></td><td class="fijo">(calibración)</td><td class="num">546</td></tr><tr><th scope="row">Hg, amarilla</th><td class="num"><input id="po-hga" data-guardar inputmode="decimal" aria-label="Posición en la escala: Hg, amarilla"></td><td class="fijo">(calibración)</td><td class="num">578</td></tr><tr><th scope="row">H, roja</th><td class="num"><input id="po-hr" data-guardar inputmode="decimal" aria-label="Posición en la escala: H, roja"></td><td class="num"><input id="me-hr" data-guardar inputmode="decimal" aria-label="Longitud de onda medida: H, roja"></td><td class="num">656</td></tr><tr><th scope="row">H, celeste</th><td class="num"><input id="po-hc" data-guardar inputmode="decimal" aria-label="Posición en la escala: H, celeste"></td><td class="num"><input id="me-hc" data-guardar inputmode="decimal" aria-label="Longitud de onda medida: H, celeste"></td><td class="num">486</td></tr><tr><th scope="row">H, violeta</th><td class="num"><input id="po-hv" data-guardar inputmode="decimal" aria-label="Posición en la escala: H, violeta"></td><td class="num"><input id="me-hv" data-guardar inputmode="decimal" aria-label="Longitud de onda medida: H, violeta"></td><td class="num">434</td></tr></tbody></table></div>
+    <div class="tabla-wrap"><table class="reg" id="cuadro-40-1"><thead><tr><th>Fuente y línea</th><th>Posición en la escala</th><th><i>λ</i> medida (nm)</th><th><i>λ</i> de tabla (nm)</th></tr></thead><tbody><tr><th scope="row">Hg, violeta</th><td class="num"><input id="po-hgv" data-guardar inputmode="decimal" aria-label="Posición en la escala: Hg, violeta"></td><td class="fijo">(calibración)</td><td class="num">436</td></tr><tr><th scope="row">Hg, verde</th><td class="num"><input id="po-hgg" data-guardar inputmode="decimal" aria-label="Posición en la escala: Hg, verde"></td><td class="fijo">(calibración)</td><td class="num">546</td></tr><tr><th scope="row">Hg, amarilla</th><td class="num"><input id="po-hga" data-guardar inputmode="decimal" aria-label="Posición en la escala: Hg, amarilla"></td><td class="fijo">(calibración)</td><td class="num">578</td></tr><tr><th scope="row">Roja conocida <select id="k-ex" data-guardar aria-label="Línea roja conocida"></select></th><td class="num"><input id="k-exp" data-guardar inputmode="decimal" aria-label="Posición en la escala de la línea roja conocida"></td><td class="fijo">(calibración)</td><td class="num" id="k-exl">—</td></tr><tr><th scope="row">H, roja</th><td class="num"><input id="po-hr" data-guardar inputmode="decimal" aria-label="Posición en la escala: H, roja"></td><td class="num"><input id="me-hr" data-guardar inputmode="decimal" aria-label="Longitud de onda medida: H, roja"></td><td class="num">656</td></tr><tr><th scope="row">H, celeste</th><td class="num"><input id="po-hc" data-guardar inputmode="decimal" aria-label="Posición en la escala: H, celeste"></td><td class="num"><input id="me-hc" data-guardar inputmode="decimal" aria-label="Longitud de onda medida: H, celeste"></td><td class="num">486</td></tr><tr><th scope="row">H, violeta</th><td class="num"><input id="po-hv" data-guardar inputmode="decimal" aria-label="Posición en la escala: H, violeta"></td><td class="num"><input id="me-hv" data-guardar inputmode="decimal" aria-label="Longitud de onda medida: H, violeta"></td><td class="num">434</td></tr></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 40.1:</b> Posiciones y longitudes de onda de las líneas.</p>
     <label class="campo" style="max-width:320px">La escala está en (complementario)<select id="c-esc" data-guardar><option value="mm">milímetros o divisiones</option><option value="gr">grados (ángulo de desviación)</option></select></label>
   </div>
   <div class="botones no-print" style="margin-top:12px"><button class="btn ghost sm" type="button" id="c-traer">Traer las lecturas del laboratorio virtual</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button><span class="note" id="c-msg" aria-live="polite"></span></div>
-  <div class="nota extra obs"><p><b>La violeta del hidrógeno casi coincide con la del mercurio.</b> Están en 434,0 y 435,8 nm. Con una escala leída al medio milímetro no se distinguen, así que esa fila sirve para controlar la calibración: las dos posiciones tienen que dar casi iguales.</p></div>
-  <div class="bloque-extra" id="datos-led" style="margin-top:28px"><span class="tag">Complementario</span>
-    <h3 style="margin-top:4px">Pasos 1 a 3: descripción de los espectros</h3>
-    <p class="note">El cuadro 40.1 no tiene lugar para las lámparas ni para los LED.</p>
-    <div data-informe="Descripción de los espectros (pasos 1 a 3)" data-orden="2"><div class="tabla-wrap"><table class="reg" id="t-desc"><thead><tr><th>Fuente</th><th>Qué colores se ven y cómo</th><th>Tipo de espectro</th></tr></thead><tbody><tr><th scope="row">Lámpara incandescente</th><td><input id="led-inc-c" data-guardar aria-label="Colores que se ven: Lámpara incandescente"></td><td><select id="led-inc-t" data-guardar aria-label="Tipo de espectro: Lámpara incandescente"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">Tubo fluorescente</th><td><input id="led-fl-c" data-guardar aria-label="Colores que se ven: Tubo fluorescente"></td><td><select id="led-fl-t" data-guardar aria-label="Tipo de espectro: Tubo fluorescente"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">LED rojo</th><td><input id="led-r-c" data-guardar aria-label="Colores que se ven: LED rojo"></td><td><select id="led-r-t" data-guardar aria-label="Tipo de espectro: LED rojo"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">LED amarillo</th><td><input id="led-a-c" data-guardar aria-label="Colores que se ven: LED amarillo"></td><td><select id="led-a-t" data-guardar aria-label="Tipo de espectro: LED amarillo"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">LED verde</th><td><input id="led-v-c" data-guardar aria-label="Colores que se ven: LED verde"></td><td><select id="led-v-t" data-guardar aria-label="Tipo de espectro: LED verde"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">LED azul</th><td><input id="led-z-c" data-guardar aria-label="Colores que se ven: LED azul"></td><td><select id="led-z-t" data-guardar aria-label="Tipo de espectro: LED azul"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr></tbody></table></div></div>
+  <div class="nota extra"><p><b>La violeta del hidrógeno casi coincide con la del mercurio.</b> Están en 434,0 y 435,8 nm. Con una escala leída al medio milímetro no se distinguen, así que esa fila sirve para controlar la calibración: las dos posiciones tienen que dar casi iguales.</p></div>
+  <div id="datos-led" style="margin-top:28px">
+    <h3 style="margin-top:4px">Pasos 1 a 4: descripción de los espectros</h3>
+    
+    <div data-informe="Descripción de los espectros (pasos 1 a 4)" data-orden="2"><div class="tabla-wrap"><table class="reg" id="t-desc"><thead><tr><th>Fuente</th><th>Qué colores se ven y cómo</th><th>Tipo de espectro</th></tr></thead><tbody><tr><th scope="row">Lámpara incandescente</th><td><input id="led-inc-c" data-guardar aria-label="Colores que se ven: Lámpara incandescente"></td><td><select id="led-inc-t" data-guardar aria-label="Tipo de espectro: Lámpara incandescente"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">Tubo fluorescente</th><td><input id="led-fl-c" data-guardar aria-label="Colores que se ven: Tubo fluorescente"></td><td><select id="led-fl-t" data-guardar aria-label="Tipo de espectro: Tubo fluorescente"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">LED rojo</th><td><input id="led-r-c" data-guardar aria-label="Colores que se ven: LED rojo"></td><td><select id="led-r-t" data-guardar aria-label="Tipo de espectro: LED rojo"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">LED amarillo</th><td><input id="led-a-c" data-guardar aria-label="Colores que se ven: LED amarillo"></td><td><select id="led-a-t" data-guardar aria-label="Tipo de espectro: LED amarillo"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">LED verde</th><td><input id="led-v-c" data-guardar aria-label="Colores que se ven: LED verde"></td><td><select id="led-v-t" data-guardar aria-label="Tipo de espectro: LED verde"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">LED azul</th><td><input id="led-z-c" data-guardar aria-label="Colores que se ven: LED azul"></td><td><select id="led-z-t" data-guardar aria-label="Tipo de espectro: LED azul"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">Tubo de helio</th><td><input id="led-z-c-he" data-guardar aria-label="Colores que se ven: Tubo de helio"></td><td><select id="led-z-t-he" data-guardar aria-label="Tipo de espectro: Tubo de helio"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr><tr><th scope="row">Tubo de neón</th><td><input id="led-z-c-ne" data-guardar aria-label="Colores que se ven: Tubo de neón"></td><td><select id="led-z-t-ne" data-guardar aria-label="Tipo de espectro: Tubo de neón"><option value="">Elegir…</option><option>Continuo</option><option>De líneas</option><option>De bandas</option></select></td></tr></tbody></table></div></div>
   </div>
 </section>
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="40.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Con las líneas del mercurio, ajustar la recta de calibración (longitud de onda en función de la posición en la escala) e interpolar las demás líneas.</p>
+  <p>Con las líneas del mercurio y la línea roja conocida, ajustar la curva de calibración: una parábola de la longitud de onda en función de la posición o, si la escala es en grados, la recta de <i>λ</i> en función de sen <i>θ</i>. Interpolar las demás líneas. Sin una línea roja conocida, la roja del hidrógeno se extrapola: hay que aclararlo al informar el resultado.</p>
   <p>Para el hidrógeno, graficar 1/<i>λ</i> en función de (1/4 − 1/<i>n</i><sup>2</sup>) con <i>n</i> = 3, 4 y 5 (rojo, celeste y violeta): la pendiente es <i>R</i><sub>H</sub>.</p>
   <div class="ejemplo"><p><b>Ejemplo.</b> Para la línea roja (<i>n</i> = 3), 1/<i>λ</i> = 1,097 × 10<sup>7</sup> × (1/4 − 1/9) = 1,524 × 10<sup>6</sup> m<sup>−1</sup>, de modo que <i>λ</i> = 656 nm.</p></div>
   <p><b>Fuentes de error:</b> escala del espectroscopio poco precisa, rendija ancha (líneas borrosas), luz ambiente y paralaje en la lectura.</p>
-  <div class="nota extra obs" id="obs-recta"><p><b>Observación principal: la roja del hidrógeno no se interpola, se extrapola, y con una recta sale mal.</b> Las tres líneas del mercurio cubren de 436 a 578 nm, y la roja está en 656. Además, la ecuación 40.1 es una recta en sen <i>θ</i>, no en el ángulo ni en la posición sobre una escala plana. Con lecturas perfectas, la recta da para la roja 657 a 661 nm en una red de 500 líneas/mm, pero 664 a 683 nm en una de 1000, y la pendiente de Rydberg llega a 1,19 × 10<sup>7</sup> m<sup>−1</sup> sin que nadie haya leído mal. Se corrige de tres maneras: graficar <i>λ</i> en función de sen <i>θ</i> si la escala es angular, ajustar una curva en lugar de una recta, o sumar una línea roja conocida (helio, 667,8 nm; litio, 670,8 nm).</p></div>
+  <div class="nota extra" id="obs-recta"><p><b>Por qué no alcanza una recta con las tres líneas del mercurio.</b> Con lecturas perfectas, esa recta da para la roja 657 a 661 nm en una red de 500 líneas/mm, pero 664 a 683 nm en una de 1000, y la pendiente de Rydberg llega a 1,19 × 10<sup>7</sup> m<sup>−1</sup> sin que nadie haya leído mal. Con una línea conocida en el rojo, los 656 nm quedan entre dos valores conocidos.</p></div>
   <div class="sim" id="sim-recta"></div>
   <div class="bloque-extra" id="calibracion"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tu calibración</h3>
     <p class="note">Usa las posiciones que escribiste en el <a href="#datos">cuadro 40.1</a>.</p>
-    <div class="calc-z no-print"><label class="campo">Ajuste<select id="k-met" data-guardar><option value="recta">Recta (la del manual)</option><option value="par">Parábola</option><option value="sen">Recta en sen θ (solo escala en grados)</option></select></label>
-      <label class="campo">Línea conocida de más<select id="k-ex" data-guardar></select></label>
-      <label class="campo">Su posición en la escala<input id="k-exp" data-guardar inputmode="decimal"></label></div>
+    <div class="calc-z no-print"><label class="campo">Ajuste<select id="k-met" data-guardar><option value="par">Parábola</option><option value="recta">Recta</option><option value="sen">Recta en sen θ (solo escala en grados)</option></select></label></div>
     <div data-informe="Curva de calibración (40.7)" data-orden="3"><figure class="grafico" id="k-g"></figure>
       <div class="tabla-wrap"><table class="reg angosta" id="k-t"><thead><tr><th>Línea</th><th><i>λ</i> calculada (nm)</th><th>De tabla (nm)</th><th>Diferencia (nm)</th></tr></thead><tbody></tbody></table></div>
       <p class="explain" id="k-tx"></p></div>
@@ -633,7 +640,7 @@ table.reg.angosta{min-width:0}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, capítulo 40, pp. 159–161, y anexo A.3. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -641,7 +648,7 @@ table.reg.angosta{min-width:0}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -731,7 +738,7 @@ table.reg.angosta{min-width:0}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1126,7 +1133,7 @@ table.reg.angosta{min-width:0}
    FQ-040 · Espectros de emisión con espectroscopio de red
    (Tomo II, capítulo 40) — recursos propios de la práctica.
    Todo lo que se arma aquí es material complementario, salvo el
-   redibujo de la figura 40.1; el texto del manual está en index.html.
+   redibujo de la figura 40.1; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1313,30 +1320,26 @@ table.reg.angosta{min-width:0}
     const fl = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), p = (k, r) => `${(x2 - r * Math.cos(a + k)).toFixed(1)} ${(y2 - r * Math.sin(a + k)).toFixed(1)}`; return `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#16222A" stroke-width="2"/><path d="M${x2} ${y2} L${p(.4, 13)} L${p(-.4, 13)} Z" fill="#16222A"/>`; };
     const COL = ['#D9401F', '#F0851C', '#F6E03A', '#3FAE3A', '#2B7FE0', '#6A30B8'];
     const haz = COL.map((c, i) => `<path d="M140 176 L322 ${128 + i * 9} L322 ${137 + i * 9} Z" fill="${c}"/>`).join('');
-    const caja = `<svg viewBox="0 0 540 236" role="img" aria-label="Espectroscopio casero: caja oscura de cartón con una rendija estrecha en un extremo, un trozo de CD o DVD como red de difracción y un orificio para el ojo">
+    const caja = `<svg viewBox="0 0 540 236" role="img" aria-label="Espectroscopio casero: caja oscura de cartón con una rendija estrecha en un extremo, un trozo de CD sin la capa metálica como red de difracción y un orificio para el ojo">
       <defs><linearGradient id="f-cd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFF0C8"/><stop offset=".25" stop-color="#F6B8E4"/><stop offset=".45" stop-color="#8FE6EE"/><stop offset=".62" stop-color="#F4F0A0"/><stop offset=".8" stop-color="#D9A6F0"/><stop offset="1" stop-color="#A8E8D0"/></linearGradient></defs>
       <path d="M96 110 L350 78 L430 97 L138 130 Z" fill="#5B5F63" stroke="#16222A" stroke-width="2.4"/><path d="M96 110 L138 130 V226 L96 206 Z" fill="#4A4E52" stroke="#16222A" stroke-width="2.4"/><path d="M138 130 L430 97 V194 L138 226 Z" fill="#33373B" stroke="#16222A" stroke-width="2.4"/>
       <path d="M140 206 L378 178 M378 104 V178 L428 193" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="7 5"/>${haz}
       <path d="M322 114 C350 116 372 146 374 194 L322 180 Z" fill="url(#f-cd)" stroke="#16222A" stroke-width="1.8"/><rect x="114" y="146" width="5" height="52" fill="#fff" stroke="#16222A"/><ellipse cx="419" cy="153" rx="8" ry="15" fill="#0B0D0F" stroke="#C9D1D6" stroke-width="3"/>
-      ${rot(70, 26, 118, 'Caja oscura', '(de cartón)')}${fl(150, 72, 172, 104)}${rot(258, 10, 178, 'Trozo de CD o DVD', '(red de difracción)')}${fl(350, 56, 344, 124)}${rot(4, 128, 84, 'Rendija', '(estrecha)')}${fl(88, 158, 112, 170)}${rot(436, 74, 102, 'Orificio', '(para el ojo)')}${fl(462, 120, 430, 146)}</svg>`;
-    // Posiciones de las líneas medidas en la figura del manual (px de 334 a 1421): no se corrigen.
-    const E = [
-      ['Espectro de hidrógeno', '(H₂)', [[388, '#8702E9'], [452, '#2D1EE9'], [644, '#23C6EF'], [1292, '#F30805']]],
-      ['Espectro de helio', '(He)', [[380, '#8702E9'], [440, '#2D1EE9'], [638, '#23C6EF'], [830, '#3AFA1B'], [1020, '#FBFA2E'], [1048, '#FCE400'], [1314, '#F30805']]],
-      ['Espectro de neón', '(Ne)', [[834, '#9CF32A'], [956, '#FFF824'], [976, '#FAF833'], [1048, '#FB9F00'], [1106, '#F78B05'], [1136, '#F76F1B'], [1176, '#EC441F'], [1196, '#F72B08'], [1270, '#F10505'], [1338, '#F50B0C'], [1350, '#F90001'], [1372, '#F40200']]],
-      ['Espectro de lámpara fluorescente', '', [[380, '#8D08ED'], [420, '#4B09F3'], [458, '#3717F8'], [566, '#0063F9'], [686, '#06C5F1'], [750, '#01F852'], [766, '#06F42F'], [918, '#F1F733'], [1084, '#F99C11'], [1188, '#F72808'], [1296, '#FA0000']]]
-    ];
+      ${rot(70, 26, 118, 'Caja oscura', '(de cartón)')}${fl(150, 72, 172, 104)}${rot(258, 10, 178, 'CD sin capa metálica', '(red de difracción)')}${fl(350, 56, 344, 124)}${rot(4, 128, 84, 'Rendija', '(estrecha)')}${fl(88, 158, 112, 170)}${rot(436, 74, 102, 'Orificio', '(para el ojo)')}${fl(462, 120, 430, 146)}</svg>`;
+    // Líneas en su longitud de onda real (NIST); la escala es la de la fila del hidrógeno del original.
+    const PX = l => 452 + (l - 434) * 3.784, LN = (L, min) => L.filter(l => l[1] >= min && PX(l[0]) > 340 && PX(l[0]) < 1418).map(l => [Math.round(PX(l[0])), css(colorL(l[0]))]);
+    const E = [['Espectro de hidrógeno', '(H₂)', LN(H, 0)], ['Espectro de helio', '(He)', LN(HE, .3)], ['Espectro de neón', '(Ne)', LN(NE, .7)], ['Espectro de lámpara fluorescente', '', LN(HG, 0), 1]];
     const cont = '<defs><linearGradient id="f-con"><stop offset="0" stop-color="#16001F"/><stop offset=".04" stop-color="#3A0086"/><stop offset=".17" stop-color="#0000FF"/><stop offset=".32" stop-color="#00F5FF"/><stop offset=".43" stop-color="#00F000"/><stop offset=".58" stop-color="#FFFF00"/><stop offset=".7" stop-color="#FF8A00"/><stop offset=".85" stop-color="#FF0000"/><stop offset="1" stop-color="#4A0000"/></linearGradient></defs><rect width="1087" height="56" fill="url(#f-con)"/>';
     const tira = (t, c) => `<svg viewBox="0 0 1087 56" preserveAspectRatio="none" role="img" aria-label="${t}">${c}</svg>`;
     $('#fig401').innerHTML = `<div class="f-p f-lamp"><div><svg viewBox="0 0 100 104" style="height:62px" aria-hidden="true">${bombilla}</svg><span>Lámpara incandescente</span></div>${[['Hidrógeno', '(H₂)', '#E86BD8', 16], ['Helio', '(He)', '#FFD21F', 16], ['Neón', '(Ne)', '#FF7A45', 16], ['Lámpara fluorescente', '', '#CFEFF5', 26]].map(l => `<div><svg viewBox="0 0 160 40" aria-hidden="true">${tubo(l[2], l[3])}</svg><span>${l[0]}<small>${l[1]}</small></span></div>`).join('')}</div>
       <div class="f-p" style="display:flex;align-items:center">${caja}</div>
-      <div class="f-p f-esp"><div><span>Espectro continuo<small>(lámpara incandescente)</small></span>${tira('Espectro continuo del violeta al rojo', cont)}</div>${E.map(e => `<div><span>${e[0]}<small>${e[1]}</small></span>${tira(e[0] + ', ' + e[2].length + ' líneas', '<rect width="1087" height="56"/>' + e[2].map(l => `<rect x="${l[0] - 337}" width="6" height="56" fill="${l[1]}"/>`).join(''))}</div>`).join('')}</div>
+      <div class="f-p f-esp"><div><span>Espectro continuo<small>(lámpara incandescente)</small></span>${tira('Espectro continuo del violeta al rojo', cont)}</div>${E.map(e => `<div><span>${e[0]}<small>${e[1]}</small></span>${tira(e[0] + ', ' + e[2].length + ' líneas' + (e[3] ? ' sobre un fondo de color' : ''), '<rect width="1087" height="56"/>' + (e[3] ? '<rect width="1087" height="56" fill="url(#f-con)" opacity=".38"/>' : '') + e[2].map(l => `<rect x="${l[0] - 337}" width="6" height="56" fill="${l[1]}"/>`).join(''))}</div>`).join('')}</div>
       <div class="f-avs"><div class="f-av">${aviso}<span>No mirar directamente el Sol.</span><svg viewBox="0 0 110 76" aria-hidden="true">${solX}</svg></div><div class="f-av">${aviso}<span>Los tubos de descarga funcionan con alta tensión: los conecta el docente.</span><svg viewBox="0 0 114 76" aria-hidden="true">${fuenteAT}</svg></div></div>`;
   })();
   const led = (x, c) => `<g transform="translate(${x} 0)"><path d="M10 46 V28 A11 11 0 0 1 32 28 V46 Z" fill="${c}" stroke="#16222A" stroke-width="1.8"/><rect x="7" y="46" width="28" height="6" fill="${c}" stroke="#16222A" stroke-width="1.8"/><path d="M16 52 V88 M26 52 V80" stroke="#6B7B83" stroke-width="2.6"/></g>`;
   const cajaS = '<path d="M6 40 L74 28 L114 38 L44 52 Z" fill="#5B5F63" stroke="#16222A" stroke-width="2"/><path d="M6 40 L44 52 V86 L6 72 Z" fill="#4A4E52" stroke="#16222A" stroke-width="2"/><path d="M44 52 L114 38 V72 L44 86 Z" fill="#33373B" stroke="#16222A" stroke-width="2"/><rect x="22" y="52" width="3" height="22" fill="#fff"/><path d="M56 60 l40 -9" stroke="#5CC9A9" stroke-width="2"/>';
   const cdS = '<circle cx="60" cy="52" r="42" fill="url(#cd-g)" stroke="#6B7B83" stroke-width="2"/><circle cx="60" cy="52" r="12" fill="#EAF3F8" stroke="#6B7B83" stroke-width="2"/><circle cx="60" cy="52" r="5" fill="#fff" stroke="#6B7B83" stroke-width="1.6"/><path d="M76 20 L98 40 L92 66 L78 50 Z" fill="none" stroke="#C2452D" stroke-width="2.4" stroke-dasharray="5 3"/><defs><linearGradient id="cd-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9E3E8"/><stop offset=".3" stop-color="#F3C6EA"/><stop offset=".5" stop-color="#A8ECEF"/><stop offset=".7" stop-color="#F4F0B0"/><stop offset="1" stop-color="#D9E3E8"/></linearGradient></defs>';
-  $('#galeria-materiales').innerHTML = [['Espectroscopio de red o caja con rendija', cajaS, 120], ['Trozo de CD o DVD', cdS, 120], ['Lámpara incandescente', bombilla, 100], ['Tubo o lámpara fluorescente', `<g transform="translate(0 32)">${tubo('#CFEFF5', 26)}</g>`, 160], ['LED de distintos colores', led(-4, '#E8412F') + led(26, '#F4C53A') + led(56, '#3FAE5A') + led(86, '#3D6FE0'), 124], ['Tubo de descarga y su fuente', `<g transform="translate(0 14)">${fuenteAT}</g>`, 114], ['Mechero y sales de QGI-016 (opcional)', LD.svg.g('mechero'), 100]].map(x => `<div><svg viewBox="0 0 ${x[2]} ${x[2] === 100 && x[0][0] === 'M' ? 140 : 104}" role="img" aria-label="${x[0]}">${x[1]}</svg>${x[0]}</div>`).join('');
+  $('#galeria-materiales').innerHTML = [['Espectroscopio de red o caja con rendija', cajaS, 120], ['Trozo de CD sin la capa metálica', cdS, 120], ['Lámpara incandescente', bombilla, 100], ['Tubo o lámpara fluorescente', `<g transform="translate(0 32)">${tubo('#CFEFF5', 26)}</g>`, 160], ['LED de distintos colores', led(-4, '#E8412F') + led(26, '#F4C53A') + led(56, '#3FAE5A') + led(86, '#3D6FE0'), 124], ['Tubo de descarga y su fuente', `<g transform="translate(0 14)">${fuenteAT}</g>`, 114], ['Mechero y sales de QGI-016 (opcional)', LD.svg.g('mechero'), 100]].map(x => `<div><svg viewBox="0 0 ${x[2]} ${x[2] === 100 && x[0][0] === 'M' ? 140 : 104}" role="img" aria-label="${x[0]}">${x[1]}</svg>${x[0]}</div>`).join('');
   $('#seg-cards').innerHTML = [
     ['Alta tensión', 'el docente conecta y opera los tubos de descarga', `<g transform="translate(3 2)">${fuenteAT}</g>`],
     ['El Sol, nunca', 'tampoco a través del espectroscopio', `<g transform="translate(5 2)">${solX}</g>`],
@@ -1373,7 +1376,7 @@ table.reg.angosta{min-width:0}
           <div class="botones"><button class="btn sm" type="button" id="es-an">Anotar</button></div></div></div>
       <p class="explain" id="es-msg" aria-live="polite" style="margin-top:12px"></p>
       <div style="margin-top:12px"><div data-informe="Registro del laboratorio virtual" data-orden="7"><div class="bitacora" id="es-bit"></div></div><div class="botones" style="margin-top:8px"><button class="btn warn sm" type="button" id="es-vac">Vaciar el registro</button></div></div>
-      <p class="modelo"><b>Modelo.</b> Cada longitud de onda se desvía según la ecuación 40.1 en primer orden (<i>n</i> = 1), con la luz perpendicular a la red. En la escala plana la posición es <i>L</i> tan <i>θ</i> menos un cero arbitrario, con <i>L</i> = 200 mm (100 mm para el DVD). Cada línea es la imagen de la rendija: si es más ancha, la imagen también lo es y el fondo se ve más claro. Con el ojo corrido, la escala se desplaza respecto del espectro. <b>No son valores del manual:</b> las distancias del aparato; las posiciones de las líneas de H, He, Ne y Hg (NIST, <i>Handbook of Basic Atomic Spectroscopic Data</i>); el pico de los LED y el ancho del verde y del azul (hojas de datos de Broadcom y Avago); las bandas del trifósforo en 542 y 611 nm (D. Klipstein); los pasos de pista del CD (1,6 µm) y del DVD (0,74 µm); y las llamas, que son las de QGI-016. <b>Son ilustrativos</b> los brillos, los colores en pantalla, el fondo del tubo continuo, las demás bandas del trifósforo y el ancho de los LED rojo y amarillo.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada longitud de onda se desvía según la ecuación 40.1 en primer orden (<i>n</i> = 1), con la luz perpendicular a la red. En la escala plana la posición es <i>L</i> tan <i>θ</i> menos un cero arbitrario, con <i>L</i> = 200 mm (100 mm para el DVD). Cada línea es la imagen de la rendija: si es más ancha, la imagen también lo es y el fondo se ve más claro. Con el ojo corrido, la escala se desplaza respecto del espectro. <b>No son valores de la práctica:</b> las distancias del aparato; las posiciones de las líneas de H, He, Ne y Hg (NIST, <i>Handbook of Basic Atomic Spectroscopic Data</i>); el pico de los LED y el ancho del verde y del azul (hojas de datos de Broadcom y Avago); las bandas del trifósforo en 542 y 611 nm (D. Klipstein); los pasos de pista del CD (1,6 µm) y del DVD (0,74 µm); y las llamas, que son las de QGI-016. <b>Son ilustrativos</b> los brillos, los colores en pantalla, el fondo del tubo continuo, las demás bandas del trifósforo y el ancho de los LED rojo y amarillo.</p>`;
     const S = { reg: LD.obtener('lecturas', []), c: .5 };
     const cv = $('#es-cv'), lu = $('#es-lu');
     const cfg = () => { const r = $('#es-r').value, e = $('#es-e').value, R = RED[r], w = +$('#es-w').value, k = e === 'gr' ? 1 / R.L / RAD : 1; return { r, e, R, f: w / .5, w: w * k, s: .09 * k, wm: w, amb: +$('#es-a').value / 100 * .8, dz: +$('#es-o').value * .5 * k, p0: aPos(390, R, e), p1: aPos(R.l1, R, e) }; };
@@ -1448,7 +1451,7 @@ table.reg.angosta{min-width:0}
     $('#sim-red').innerHTML = `<h3>Cómo separa los colores una red</h3><div class="sim-grid"><div class="escena montaje"><svg id="rd-g" viewBox="0 0 520 350" role="img" aria-label="Luz que atraviesa la red y se desvía según la longitud de onda y el orden"></svg></div>
       <div class="pila"><label class="campo">Red<select id="rd-r">${Object.keys(RED).map(k => `<option value="${k}">${RED[k].n}</option>`).join('')}</select></label><label class="campo"><span>Longitud de onda: <span id="rd-lo"></span></span><input type="range" id="rd-l" min="400" max="700" step="1" value="546"></label>
       <label class="campo" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rd-b" checked style="width:20px;min-height:20px;height:20px">Mostrar también la luz blanca</label><div class="readouts" id="rd-ro"></div><p class="explain" id="rd-tx" aria-live="polite"></p></div></div>
-      <p class="modelo"><b>Modelo.</b> Ecuación 40.1 con luz perpendicular a la red, vista desde arriba. Se dibujan los órdenes <i>n</i> = 1, 2 y 3 que existen (sen <i>θ</i> no puede pasar de 1). El brillo de cada orden depende de la forma del surco y no se representa. El paso de pista del CD y del DVD no figura en el manual.</p>`;
+      <p class="modelo"><b>Modelo.</b> Ecuación 40.1 con luz perpendicular a la red, vista desde arriba. Se dibujan los órdenes <i>n</i> = 1, 2 y 3 que existen (sen <i>θ</i> no puede pasar de 1). El brillo de cada orden depende de la forma del surco y no se representa. El paso de pista es 1,6 µm en el CD y 0,74 µm en el DVD.</p>`;
     function pintar() {
       const R = RED[$('#rd-r').value], l = +$('#rd-l').value, x0 = 120, y0 = 175, r = 380, c = css(CL[l - L0]); let s = '<defs><clipPath id="rd-c"><rect width="520" height="350"/></clipPath></defs><rect width="520" height="350" fill="#0F1A22"/><g clip-path="url(#rd-c)">';
       const T = (n, w) => { const q = n * w / R.d; return q < 1 ? Math.asin(q) : null; }, pt = (t, k) => `${(x0 + k * Math.cos(t)).toFixed(1)} ${(y0 - k * Math.sin(t)).toFixed(1)}`;
@@ -1471,7 +1474,7 @@ table.reg.angosta{min-width:0}
     $('#sim-bohr').innerHTML = `<h3>De dónde salen las líneas del hidrógeno</h3><div class="sim-grid"><div class="escena"><svg id="bo-g" viewBox="0 0 480 380" role="img" aria-label="Niveles de energía del hidrógeno y transición elegida"></svg></div>
       <div class="pila"><div class="calc-z"><label class="campo">Nivel inicial<select id="bo-a">${[2, 3, 4, 5, 6, 7].map(n => `<option${n === 3 ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label class="campo">Nivel final<select id="bo-b">${[1, 2, 3].map(n => `<option${n === 2 ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
       <div class="readouts" id="bo-ro"></div><p class="explain" id="bo-tx" aria-live="polite"></p></div></div><canvas id="bo-cv" width="900" height="50" style="width:100%;height:50px;border-radius:8px;margin-top:12px;display:block" role="img" aria-label="Serie de Balmer entre 380 y 720 nanómetros"></canvas>
-      <p class="modelo"><b>Modelo.</b> Fórmula de Rydberg generalizada, 1/<i>λ</i> = <i>R</i><sub>H</sub>(1/<i>n</i><sub>f</sub><sup>2</sup> − 1/<i>n</i><sub>i</sub><sup>2</sup>), con el <i>R</i><sub>H</sub> de la ecuación 40.2. El manual la da solo para <i>n</i><sub>f</sub> = 2; los otros niveles finales, la energía de los niveles y <i>h</i> y <i>c</i> son agregados. La tira marca todas las líneas de Balmer hasta <i>n</i> = 7, con brillo ilustrativo.</p>`;
+      <p class="modelo"><b>Modelo.</b> Fórmula de Rydberg generalizada, 1/<i>λ</i> = <i>R</i><sub>H</sub>(1/<i>n</i><sub>f</sub><sup>2</sup> − 1/<i>n</i><sub>i</sub><sup>2</sup>), con el <i>R</i><sub>H</sub> de la ecuación 40.2. En 40.2 está escrita para <i>n</i><sub>f</sub> = 2; los otros niveles finales, la energía de los niveles y <i>h</i> y <i>c</i> son agregados. La tira marca todas las líneas de Balmer hasta <i>n</i> = 7, con brillo ilustrativo.</p>`;
     function pintar() {
       let a = +$('#bo-a').value; const b = +$('#bo-b').value; if (a <= b) { a = b + 1; $('#bo-a').value = a; }
       const l = 1e9 / (RH * (1 / b / b - 1 / a / a)), E = J / (l * 1e-9), eV = n => -RH * J / 1.602e-19 / n / n, vis = l >= 380 && l <= 780, c = vis ? css(colorL(l)) : '#6B7B83', Y = n => 344 - ({ 1: 0, 2: 130, 3: 196, 4: 234, 5: 260, 6: 280, 7: 296 })[n];
@@ -1525,7 +1528,7 @@ table.reg.angosta{min-width:0}
 
   let calc = {};
   function calibrar() {
-    const e = $('#c-esc').value, um = e === 'gr' ? '°' : 'mm o divisiones', pos = k => leer($('#po-' + k).value), P = CAL.map(c => ({ k: c[0], p: pos(c[0]), l: c[1] })).filter(c => isFinite(c.p)), ex = EXTRA.find(x => x[0] === $('#k-ex').value), xp = leer($('#k-exp').value); if (ex && isFinite(xp)) P.push({ k: ex[0], p: xp, l: ex[2] });
+    const e = $('#c-esc').value, um = e === 'gr' ? '°' : 'mm o divisiones', pos = k => leer($('#po-' + k).value), P = CAL.map(c => ({ k: c[0], p: pos(c[0]), l: c[1] })).filter(c => isFinite(c.p)), ex = EXTRA.find(x => x[0] === $('#k-ex').value), exl = $('#k-exl').textContent = ex ? num(ex[2], 1) : '—', xp = leer($('#k-exp').value); if (ex && isFinite(xp)) P.push({ k: ex[0], p: xp, l: ex[2] });
     let m = $('#k-met').value; const g = $('#k-g'), tb = $('#k-t tbody'), tx = $('#k-tx'); calc = {}; $('#k-t').hidden = true; tx.classList.remove('mal');
     const min = m === 'par' ? 3 : 2, dist = new Set(P.map(c => c.p)).size;
     if (P.length < min || dist < min) { g.innerHTML = ''; g.hidden = true; tx.textContent = `Para este ajuste hacen falta al menos ${min} líneas conocidas con posiciones distintas.`; return; }

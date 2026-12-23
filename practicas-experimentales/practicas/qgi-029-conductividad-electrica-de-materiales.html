@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -487,7 +497,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -522,7 +532,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   <ul class="orig">
     <li><b>Metales:</b> sus electrones de valencia están deslocalizados en todo el cristal (mar de electrones) y se mueven con facilidad. Son muy buenos conductores; su resistencia aumenta con la temperatura.</li>
     <li><b>Grafito:</b> el carbono forma capas de anillos con electrones deslocalizados, que conducen a lo largo de las capas. Es un no metal conductor; por eso se usa en electrodos y en las minas de lápiz.</li>
-    <li><b>Semiconductores</b> (silicio, germanio): tienen pocos electrones libres, pero su número aumenta mucho con la temperatura o con la luz. En una fotorresistencia (LDR), la resistencia disminuye mucho al iluminarla. En un diodo, como un LED (FQ-CUA-002), la corriente circula en un solo sentido.</li>
+    <li><b>Semiconductores</b> (silicio, germanio): tienen pocos electrones libres, pero su número aumenta mucho con la temperatura o con la luz. En una fotorresistencia (LDR), la resistencia disminuye mucho al iluminarla. En un diodo, como un LED (FQ-CUA-002), la corriente circula en un solo sentido, por la unión entre dos zonas del semiconductor con distintas impurezas.</li>
     <li><b>Sólidos iónicos:</b> los iones están fijos en la red y no conducen en estado sólido; sí conducen fundidos o disueltos, cuando los iones pueden moverse (QGI-015).</li>
     <li><b>Sólidos moleculares y covalentes reticulares</b> (azúcar, plásticos, vidrio, diamante): no tienen portadores libres: son aislantes.</li>
   </ul>
@@ -533,21 +543,19 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   </div>
   <figure>
     <div class="grafico" id="escala-rho"></div>
-    <figcaption><span class="tag">Complementario</span> Resistividad de los materiales de la práctica, cerca de 20 °C. La escala es logarítmica: sumar 1 al exponente es multiplicar por diez. El cobre y la mina son los valores de 40.7; los demás son valores habituales de tabla o estimados, <b>no son datos del manual</b>. Las barras indican intervalos.</figcaption>
+    <figcaption><span class="tag">Complementario</span> Resistividad de los materiales de la práctica, cerca de 20 °C. La escala es logarítmica: sumar 1 al exponente es multiplicar por diez. El cobre y la mina son los valores de 40.7; los demás son valores habituales de tabla o estimados. Las barras indican intervalos.</figcaption>
   </figure>
   <div class="nota extra">
     <p><b>Resistividad y conductividad.</b> La conductividad es la inversa de la resistividad: <i>κ</i> = 1/<i>ρ</i>. Es la magnitud que da el conductímetro de TGL-010 (capítulo 10) para las soluciones.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Un LED enciende en un solo sentido por cómo está construido.</b> El semiconductor solo, como el de la LDR, conduce igual en los dos sentidos. Lo que deja pasar la corriente en uno solo es la unión entre dos zonas del semiconductor con distintas impurezas. Por eso la fila del LED en el cuadro 40.1 informa sobre un dispositivo, no sobre un material.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 3 · OBJETIVOS ============ -->
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="40.2">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Objetivos</h2></div><div class="meta"></div></header>
   <ul class="orig objetivos">
-    <li>Clasificar materiales en conductores, semiconductores y aislantes.</li>
+    <li>Clasificar materiales en conductores, semiconductores, aislantes y conductores iónicos.</li>
     <li>Medir la resistividad del grafito.</li>
     <li>Relacionar la conductividad con el tipo de enlace y de estructura.</li>
   </ul>
@@ -559,17 +567,15 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="40.3, 40.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Multímetro (escala de resistencia y de tensión), portapilas con 2 pilas de 1,5 V, LED con resistencia de 220 Ω, cables con pinzas cocodrilo, alambres de cobre, de aluminio y de hierro de 30 cm, minas de grafito de 2 mm de diámetro, calibre, regla, fotorresistencia (LDR), linterna, trozos de plástico, vidrio, madera y goma, vasos pequeños y dos electrodos de cobre o de grafito.</p>
+  <p><b>Materiales.</b> Multímetro (escala de resistencia y de tensión), portapilas con 2 pilas de 1,5 V (y una tercera para el paso 2), LED rojo con resistencia de 220 Ω, cables con pinzas cocodrilo, alambres de cobre, de aluminio y de hierro de 30 cm sin esmalte y lijados, 10 m de alambre de cobre esmaltado de 0,2 mm, minas de grafito de 2 mm de diámetro o, mejor, de 0,5 mm (de portaminas), calibre, regla, fotorresistencia (LDR), linterna, trozos de plástico, vidrio, madera y goma, vasos pequeños y dos electrodos de cobre o de grafito.</p>
   <p><b>Reactivos.</b> Cloruro de sodio (cristales y solución al 5 %), sacarosa (cristales y solución al 5 %), agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que conviene precisar en la lista.</b> (1) El color del LED: con 3 V sirve uno rojo, que necesita cerca de 1,8 V. Uno azul o blanco necesita alrededor de 3 V y casi no encendería. (2) El diámetro de los alambres: sin él no se puede calcular la resistividad del cobre. (3) Los alambres sin esmalte y lijados: el cobre de bobinas viene barnizado y parecería aislante.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 40.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 40.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Cloruro de sodio (NaCl)</h4>
@@ -603,32 +609,22 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-40-1">
     <div class="fig401" id="fig401"></div>
-    <figcaption><b>Figura 40.1:</b> Circuito para comparar la conductividad eléctrica de distintos materiales. <span class="tag">Complementario</span> Redibujada. En el original las dos pilas tienen el polo + del mismo lado y no se ve la conexión en serie; acá están alternadas y conectadas.</figcaption>
+    <figcaption><b>Figura 40.1:</b> Circuito para comparar la conductividad eléctrica de distintos materiales. Las pilas van alternadas y conectadas en serie. Los 0,20 Ω del multímetro son casi por completo de los cables.</figcaption>
   </figure>
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Clasificación.</b> Con el circuito de pilas, resistencia y LED, ensayar cada material sólido: alambres, mina de grafito, plástico, vidrio, madera, goma, cristal de sal y de azúcar. Registrar si el LED enciende.<br><a class="ir no-print" href="#sim-circuito">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Soluciones.</b> Sumergir los electrodos en agua destilada, en solución de sacarosa y en solución de sal, y repetir.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Resistividad del grafito.</b> Medir con el multímetro la resistencia de una mina de grafito entre pinzas separadas 2, 4, 6, 8 y 10 cm. Medir su diámetro con el calibre. Medir también la resistencia de 30 cm de alambre de cobre.<br><a class="ir no-print" href="#sim-multimetro">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Clasificación.</b> Con el circuito de pilas, resistencia y LED, unir antes las dos pinzas (el LED tiene que encender) y ensayar cada material sólido: alambres, mina de grafito, plástico, vidrio, madera, goma, cristal de sal y de azúcar. Registrar si el LED enciende. Medir también la tensión <i>V</i> sobre la resistencia de 220 Ω: la corriente es <i>I</i> = <i>V</i>/220 Ω.<br><a class="ir no-print" href="#sim-circuito">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Soluciones.</b> Sumergir los electrodos en agua destilada, en solución de sacarosa y en solución de sal, y repetir. Entre una y otra, enjuagar los electrodos con agua destilada y secarlos. Si con la solución de sal el LED no enciende, agregar una tercera pila (4,5 V).</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Resistividad del grafito.</b> (Las resistencias se miden fuera del circuito, sin pilas.) Medir con el multímetro la resistencia de una mina de grafito entre pinzas separadas 2, 4, 6, 8 y 10 cm. Hacer dos lecturas en cada distancia, volviendo a colocar las pinzas. Medir su diámetro con el calibre. Medir también la resistencia de los cables unidos entre sí y la de 10 m de alambre de cobre esmaltado de 0,2 mm, con los extremos lijados.<br><a class="ir no-print" href="#sim-multimetro">Ensayarlo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Semiconductores.</b> Medir la resistencia de la fotorresistencia en la oscuridad (cubierta) y con la linterna. Conectar el LED en un sentido y en el otro en el circuito y observar.</div></li>
   </ol>
 
-  <div class="nota extra obs">
-    <p><b>Paso 3: la mina de 2 mm está en el límite del multímetro (observación principal).</b> Con los valores del ejemplo de 40.7, las cinco resistencias van de 0,24 Ω (2 cm) a 1,2 Ω (10 cm). Un multímetro común lee de a 0,1 Ω y su manual declara ±(0,8 % + 2 dígitos): cerca de ±0,2 Ω, que es el 17 % de la lectura mayor y más del 80 % de la menor. La mina se puede medir igual gracias a la pendiente, como pide 40.7: los cables y el corrimiento del multímetro suman lo mismo en las cinco lecturas y no la cambian. Ayuda repetir cada lectura volviendo a morder la mina. También ayuda usar minas de portaminas de 0,5 mm: a igual resistividad, su resistencia es 16 veces mayor.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 3: 30 cm de cobre no se pueden medir así.</b> Con 1 mm de diámetro tienen 0,0065 Ω, quince veces menos que la última cifra de un multímetro común. El 0,20 Ω que muestra la figura 40.1 es, casi por completo, la resistencia de los cables y las pinzas: conviene unirlos entre sí, anotar esa lectura y compararla. Con 10 m de alambre fino, de 0,2 mm, la resistencia sería de unos 5,4 Ω y sí se podría medir.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Paso 2: con 3 V, la solución de sal puede dejar el LED apagado.</b> La corriente pasa del cable a la solución mediante reacciones en los electrodos, y esas reacciones también necesitan tensión. Con electrodos de grafito hacen falta más de 2 V para descomponer la solución, y al LED rojo no le quedan los 1,8 V que necesita. Con electrodos de cobre la tensión necesaria es menor y se espera un brillo débil. Son estimaciones: hay que probarlo antes de la clase. Si no enciende, alcanza con agregar una tercera pila (4,5 V). QGI-015 usa pilas de 4,5 V o 9 V para el mismo ensayo.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Dos controles que faltan en los pasos 1 y 2.</b> (a) Antes de empezar, unir las dos pinzas: el LED tiene que encender. Si no enciende, puede estar al revés, y entonces todo parecería aislante. No es el cortocircuito que prohíbe 40.5, porque la resistencia y el LED quedan en el circuito. (b) Entre una solución y otra, enjuagar los electrodos con agua destilada y secarlos, como en QGI-015: restos de sal hacen conducir al agua.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>La escala de tensión está en la lista de materiales, pero ningún paso la usa.</b> Sirve para saber cuánta corriente circula: se mide la tensión <i>V</i> sobre la resistencia de 220 Ω y se calcula <i>I</i> = <i>V</i>/220 Ω. Es más sensible que mirar si el LED enciende. Las resistencias, en cambio, se miden siempre con la muestra fuera del circuito, sin pilas conectadas.</p>
-  </div>
+  
+  
+  
+  
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
@@ -662,7 +658,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
         <tbody id="c401-cuerpo"></tbody>
       </table>
     </div>
-    <p class="cuadro-cap"><b>Cuadro 40.1:</b> Conductividad de materiales. Registrar aparte las resistencias del grafito en función de la longitud.<br><span class="tag">Complementario</span> La columna violeta separa las muestras de cada fila, y “Clasificación y tipo de enlace” se dividió en dos. La fila del agua destilada es agregada.</p>
+    <p class="cuadro-cap"><b>Cuadro 40.1:</b> Conductividad de materiales. Registrar aparte las resistencias del grafito en función de la longitud.<br><span class="tag">Complementario</span> La columna violeta separa las muestras de cada fila, y “Clasificación y tipo de enlace” se dividió en dos. Se agregan la fila del agua destilada y la categoría “conductor iónico”.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c401-traer">Traer lo ensayado en el laboratorio virtual</button>
@@ -670,9 +666,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
     <button class="btn ghost sm" type="button" id="c401-csv">Descargar CSV</button>
   </div>
   <div class="explain dev no-print" id="c401-dev" aria-live="polite" hidden></div>
-  <div class="nota extra obs">
-    <p><b>El cuadro 40.1 y las tres categorías del objetivo 1.</b> (a) El paso 2 ensaya agua destilada, pero el cuadro no tiene dónde anotarla. Es el control: sin ella no se sabe si conduce la sal o el agua. (b) La solución de sal conduce con iones, no con electrones, y no entra en “conductor, semiconductor o aislante”. Acá se agrega “conductor iónico (electrolito)”, que es la clasificación de QGI-015. (c) El LED encendido no distingue el cobre de la mina: los dos tienen muchísima menos resistencia que los 220 Ω del circuito. Tampoco un LED apagado distingue un aislante de una LDR a oscuras. Para eso hace falta el multímetro.</p>
-  </div>
+  <div class="nota extra"><p><b>Lo que el LED no distingue.</b> El LED brilla igual con el cobre que con la mina: los dos tienen muchísima menos resistencia que los 220 Ω del circuito. Tampoco un LED apagado distingue un aislante de una LDR a oscuras. Para eso hace falta el multímetro.</p></div>
 
   <h3>Resistencias medidas con el multímetro</h3>
   <p class="note">40.6 pide registrarlas aparte, sin dar un formato. Este cuadro es <span class="tag">Complementario</span></p>
@@ -690,7 +684,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
           <tr><td>Diámetro de la mina</td><td class="num"><input id="d-mina" inputmode="decimal" data-guardar aria-label="Diámetro de la mina en milímetros"></td><td>mm</td></tr>
           <tr><td>Apreciación del calibre</td><td class="num"><input id="d-ap" inputmode="decimal" data-guardar value="0,05" aria-label="Apreciación del calibre en milímetros"></td><td>mm</td></tr>
           <tr><td>Cables unidos entre sí</td><td class="num"><input id="r-cab" inputmode="decimal" data-guardar aria-label="Resistencia de los cables unidos en ohm"></td><td>Ω</td></tr>
-          <tr><td>30 cm de alambre de cobre</td><td class="num"><input id="r-cu" inputmode="decimal" data-guardar aria-label="Resistencia del alambre de cobre en ohm"></td><td>Ω</td></tr>
+          <tr><td>10 m de alambre de cobre de 0,2 mm</td><td class="num"><input id="r-cu" inputmode="decimal" data-guardar aria-label="Resistencia del alambre de cobre en ohm"></td><td>Ω</td></tr>
           <tr><td>LDR en la oscuridad (cubierta)</td><td class="num"><input id="r-osc" inputmode="decimal" data-guardar aria-label="Resistencia de la LDR en la oscuridad en kiloohm"></td><td>kΩ</td></tr>
           <tr><td>LDR con la linterna</td><td class="num"><input id="r-luz" inputmode="decimal" data-guardar aria-label="Resistencia de la LDR con la linterna en kiloohm"></td><td>kΩ</td></tr>
         </tbody>
@@ -714,12 +708,10 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Graficar la resistencia de la mina en función de la longitud; la pendiente es <i>ρ</i>/<i>A</i>, de donde <i>ρ</i> = pendiente × <i>A</i>.</p>
   <div class="ejemplo">
-    <p><b>Ejemplo.</b> Una mina de 2,0 mm de diámetro (<i>A</i> = π × (1,0 × 10<sup>−3</sup>)<sup>2</sup> = 3,14 × 10<sup>−6</sup> m<sup>2</sup>) tiene 1,2 Ω cada 10 cm: <i>ρ</i> = 1,2 × 3,14 × 10<sup>−6</sup>/0,10 = 3,8 × 10<sup>−5</sup> Ω m. La resistividad del cobre es 1,7 × 10<sup>−8</sup> Ω m: el grafito conduce unas 2000 veces peor que el cobre, pero muchísimo mejor que un aislante.</p>
+    <p><b>Ejemplo.</b> Una mina de 2,0 mm de diámetro (<i>A</i> = π × (1,0 × 10<sup>−3</sup>)<sup>2</sup> = 3,14 × 10<sup>−6</sup> m<sup>2</sup>) tiene una pendiente de 1,2 Ω cada 10 cm: <i>ρ</i> = 1,2 × 3,14 × 10<sup>−6</sup>/0,10 = 3,8 × 10<sup>−5</sup> Ω m. La resistividad del cobre es 1,7 × 10<sup>−8</sup> Ω m: el grafito conduce unas 2000 veces peor que el cobre, pero muchísimo mejor que un aislante.</p>
   </div>
   <p><b>Fuentes de error:</b> la resistencia de los contactos y de los cables (importante cuando la resistencia medida es pequeña, como la de los alambres de metal: conviene restar la resistencia de los cables unidos entre sí), minas con aglomerantes (arcilla) que modifican la resistividad, y lecturas con el multímetro en una escala inadecuada.</p>
-  <div class="nota extra obs">
-    <p><b>El “1,2 Ω cada 10 cm” del ejemplo es una pendiente, no una lectura.</b> Si la lectura con las pinzas a 10 cm fuera 1,2 Ω y los cables tuvieran 0,2 Ω, la mina tendría 1,0 Ω y <i>ρ</i> daría 3,1 × 10<sup>−5</sup> Ω m, un 17 % menos. Con la pendiente, los cables no influyen: solo corren la recta hacia arriba.</p>
-  </div>
+  
 
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
@@ -727,8 +719,8 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
     <p class="note">Aplica la ecuación 40.1 y la compara con lo que puede leer un multímetro común en la escala de 200 Ω: de a 0,1 Ω, con ±(0,8 % + 2 dígitos).</p>
     <div class="calc-z">
       <label class="campo">Material<select id="cc-m" data-guardar></select></label>
-      <label class="campo">Longitud (cm)<input id="cc-l" inputmode="decimal" value="30" data-guardar></label>
-      <label class="campo">Diámetro (mm)<input id="cc-d" inputmode="decimal" value="1" data-guardar></label>
+      <label class="campo">Longitud (cm)<input id="cc-l" inputmode="decimal" value="1000" data-guardar></label>
+      <label class="campo">Diámetro (mm)<input id="cc-d" inputmode="decimal" value="0,2" data-guardar></label>
     </div>
     <div class="readouts" id="cc-ro" style="margin-top:12px"></div>
   </div>
@@ -796,7 +788,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 40, pp. 171–174, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -804,7 +796,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -894,7 +886,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1466,8 +1458,8 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
 /* =========================================================
    QGI-029 · Conductividad eléctrica de materiales
    (Tomo I, capítulo 40) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1501,7 +1493,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
      Datos
      ======================================================= */
   const LS = [2, 4, 6, 8, 10];                            // separaciones del paso 3, cm
-  const RHO_CU = 1.7e-8, RHO_EJ = 3.8e-5;                 // manual, 40.7
+  const RHO_CU = 1.7e-8, RHO_EJ = 3.8e-5;                 // 40.7
   const RHO = { cu: ['Cobre', RHO_CU], al: ['Aluminio', 2.7e-8], fe: ['Hierro', 9.7e-8], gr: ['Mina de grafito (ejemplo de 40.7)', RHO_EJ] };
 
   /* =======================================================
@@ -1549,10 +1541,10 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
     const v = (g, vb) => `<svg viewBox="${vb || '0 0 120 80'}" aria-hidden="true">${g}</svg>`;
     const vaso = c => `<path d="M34 12 V66 Q34 72 40 72 H80 Q86 72 86 66 V12" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M35.5 34 H84.5 V65 Q84.5 70.6 79 70.6 H41 Q35.5 70.6 35.5 65 Z" fill="${c}"/>`;
     $('#galeria-materiales').innerHTML = [
-      ['Multímetro', v(multimetro(37, 2, .47, '0,20', 'Ω', 60))], ['Portapilas con 2 pilas de 1,5 V', v(`<g transform="translate(35 2) scale(.65)">${pilas(0, 0, 2)}</g>`)],
-      ['LED', v(led(60, 48, 0))], ['Resistencia de 220 Ω', v(resistor(60, 40))], ['Cables con pinzas cocodrilo', v(cable('M36 26 Q60 0 84 26 Q108 60 60 58') + `<g transform="translate(60 58) scale(.8)">${pinza(-52, 0, -1, '#C2292D')}</g>`)],
-      ['Alambres de cobre, aluminio y hierro', v(barra(12, 108, 20, '#D07A3A', '#7A4A22', 3) + barra(12, 108, 40, '#D5DCE0', '#6B7B83', 3) + barra(12, 108, 60, '#7C8388', '#3A464D', 3))],
-      ['Minas de grafito de 2 mm', v(barra(16, 104, 30, '#3A464D', '#16222A', 4) + barra(16, 104, 50, '#3A464D', '#16222A', 4))],
+      ['Multímetro', v(multimetro(37, 2, .47, '0,20', 'Ω', 60))], ['Portapilas con 2 pilas de 1,5 V (y una más)', v(`<g transform="translate(35 2) scale(.65)">${pilas(0, 0, 2)}</g>`)],
+      ['LED rojo', v(led(60, 48, 0))], ['Resistencia de 220 Ω', v(resistor(60, 40))], ['Cables con pinzas cocodrilo', v(cable('M36 26 Q60 0 84 26 Q108 60 60 58') + `<g transform="translate(60 58) scale(.8)">${pinza(-52, 0, -1, '#C2292D')}</g>`)],
+      ['Alambres de cobre, aluminio y hierro, sin esmalte; cobre de 0,2 mm', v(barra(12, 108, 20, '#D07A3A', '#7A4A22', 3) + barra(12, 108, 40, '#D5DCE0', '#6B7B83', 3) + barra(12, 108, 60, '#7C8388', '#3A464D', 3))],
+      ['Minas de grafito de 2 o 0,5 mm', v(barra(16, 104, 30, '#3A464D', '#16222A', 4) + barra(16, 104, 50, '#3A464D', '#16222A', 4))],
       ['Calibre', v(`<path d="M8 24 H112 V36 H20 V66 L12 58 V36 H8 Z" fill="#D6DCDF" stroke="#4A5A63" stroke-width="2"/><path d="M42 20 H78 V46 H52 V58 L42 66 Z" fill="#B9C5CB" stroke="#4A5A63" stroke-width="2"/>`)],
       ['Regla', v(`<rect x="6" y="28" width="108" height="24" rx="2" fill="#F3E3B5" stroke="#8A6D1E" stroke-width="2"/>${Array.from({ length: 13 }, (_, i) => `<path d="M${12 + i * 8} 28 v${i % 5 ? 7 : 12}" stroke="#8A6D1E" stroke-width="1.4"/>`).join('')}`)],
       ['Fotorresistencia (LDR)', v(`<path d="M52 50 V76 M68 50 V76" stroke="#7C8E97" stroke-width="3"/>` + LDR(60, 34))], ['Linterna', v(`<path d="M42 26 L6 6 V74 L42 54 Z" fill="#FFF1B8"/>` + linterna(46, 40, -90))],
@@ -1675,7 +1667,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
   (function circuito() {
     const raiz = $('#sim-circuito'); let msg = null;
     const chip = ks => ks.map(k => `<button type="button" data-v="${k}">${M[k][0].replace(' (control)', '')}</button>`).join('');
-    raiz.innerHTML = `<h3>1 · ¿Enciende el LED? <span class="tag">Simulador</span> <span class="ref manual">Pasos 1, 2 y 4</span></h3>
+    raiz.innerHTML = `<h3>1 · ¿Enciende el LED? <span class="tag">Simulador</span> <span class="ref sec">Pasos 1, 2 y 4</span></h3>
       <p class="note">Empezá por el control: con las pinzas unidas el LED tiene que encender. Después elegí cada muestra, mirá el LED y la tensión sobre la resistencia, y registrá.</p>
       <div class="sim-grid"><div class="pila fija"><div class="escena" id="s1-esc"></div><div class="readouts" id="s1-ro"></div></div>
       <div class="pila">
@@ -1693,7 +1685,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       </div></div>
       <div class="pie-tabla"><div data-informe="Laboratorio virtual: ensayos con el LED" data-orden="10"><div class="bitacora"><table><thead><tr><th>Muestra</th><th>Condiciones</th><th>LED</th><th>V sobre 220 Ω</th></tr></thead><tbody id="s1-log"></tbody></table></div></div>
       <div class="botones" style="margin-top:8px"><button class="btn ghost sm" type="button" id="s1-borrar">Borrar registro</button></div></div>
-      <p class="modelo"><b>Modelo.</b> Circuito en serie: tensión de las pilas = tensión del LED + tensión de los electrodos + <i>I</i> × (220 Ω + cables + muestra). El LED rojo necesita 1,8 V a 1 mA y 0,1 V más por cada década de corriente; invertido deja pasar 1 nA. “Enciende” es desde 2 mA y “brillo débil” desde 0,1 mA, como en QGI-015. La conductividad de la solución de sal usa el mismo ajuste que TGL-010; el agua destilada tiene 2 µS/cm. Los electrodos consumen, a 1 mA, 0,95 V si son de cobre y 2,4 V si son de grafito, más 0,24 V por década: <b>son estimaciones y dependen mucho de la superficie y del tiempo</b>. Sin enjuagar, pasan 0,1 mL de solución de sal a 50 mL del vaso siguiente. Fuera de las pilas, los 220 Ω y las concentraciones, <b>los valores no son del manual</b>. No se modelan el desgaste de las pilas, la humedad de las muestras ni las burbujas.</p>`;
+      <p class="modelo"><b>Modelo.</b> Circuito en serie: tensión de las pilas = tensión del LED + tensión de los electrodos + <i>I</i> × (220 Ω + cables + muestra). El LED rojo necesita 1,8 V a 1 mA y 0,1 V más por cada década de corriente; invertido deja pasar 1 nA. “Enciende” es desde 2 mA y “brillo débil” desde 0,1 mA, como en QGI-015. La conductividad de la solución de sal usa el mismo ajuste que TGL-010; el agua destilada tiene 2 µS/cm. Los electrodos consumen, a 1 mA, 0,95 V si son de cobre y 2,4 V si son de grafito, más 0,24 V por década: <b>son estimaciones y dependen mucho de la superficie y del tiempo</b>. Sin enjuagar, pasan 0,1 mL de solución de sal a 50 mL del vaso siguiente. Fuera de las pilas, los 220 Ω y las concentraciones, son valores del modelo. No se modelan el desgaste de las pilas, la humedad de las muestras ni las burbujas.</p>`;
 
     function escena(I) {
       const liq = LIQ.includes(s1.m), ldr = s1.m === 'ldo' || s1.m === 'ldl', cristal = s1.m === 'nas' || s1.m === 'azs';
@@ -1802,8 +1794,8 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
     s.R = RL(LUZ.aula[1]);
     const contacto = () => { s.c = 0.015 + Math.abs(U(-1, 1) + U(-1, 1)) * 0.025; };
     contacto();
-    raiz.innerHTML = `<h3>2 · Medir con el multímetro <span class="tag">Simulador</span> <span class="ref manual">Pasos 3 y 4</span></h3>
-      <div class="seg" id="s2-est" role="group" aria-label="Medición"><button type="button" data-v="graf">Mina de grafito</button><button type="button" data-v="cal">Diámetro de la mina</button><button type="button" data-v="cob">Alambre de cobre</button><button type="button" data-v="ldr">Fotorresistencia</button></div>
+    raiz.innerHTML = `<h3>2 · Medir con el multímetro <span class="tag">Simulador</span> <span class="ref sec">Pasos 3 y 4</span></h3>
+      <div class="seg" id="s2-est" role="group" aria-label="Medición"><button type="button" data-v="graf">Mina de grafito</button><button type="button" data-v="cal">Diámetro de la mina</button><button type="button" data-v="cob">Cobre: 10 m de 0,2 mm</button><button type="button" data-v="co3">Cobre: 30 cm</button><button type="button" data-v="ldr">Fotorresistencia</button></div>
       <div class="sim-grid"><div class="pila fija"><div class="escena" id="s2-esc"></div><div class="lupa-cal" id="s2-lupa"></div></div>
       <div class="pila">
         <div class="grupo" id="s2-gmina"><p>Mina</p><div class="chips" id="s2-mina"><button type="button" data-v="A">Mina A</button><button type="button" data-v="B">Mina B, con más arcilla</button></div></div>
@@ -1820,10 +1812,10 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       </div></div>
       <div class="pie-tabla"><div data-informe="Laboratorio virtual: lecturas del multímetro" data-orden="11"><div class="bitacora"><table><thead><tr><th>Medición</th><th>Escala</th><th>Lectura</th></tr></thead><tbody id="s2-log"></tbody></table></div></div>
       <div class="botones" style="margin-top:8px"><button class="btn ghost sm" type="button" id="s2-borrar">Borrar lecturas</button></div></div>
-      <p class="modelo"><b>Modelo.</b> Lectura = resistencia de la muestra (ecuación 40.1) + 0,20 Ω de cables + contacto de las pinzas (0,015 a 0,065 Ω, cambia cada vez que se vuelve a morder) + corrimiento propio del multímetro, redondeada a la última cifra de la escala. El multímetro común tiene las escalas y la apreciación habituales (<a href="https://static.rapidonline.com/pdf/90-6559.pdf" target="_blank" rel="noopener">hoja de datos</a> de un equipo de ese tipo: 200 Ω, de a 0,1 Ω, ±0,8 % ± 2 dígitos). La mina A se sortea alrededor de la resistividad del ejemplo de 40.7 (±7 %); la B tiene cerca del triple, valor ilustrativo. Diámetros entre 1,90 y 2,08 mm. Cobre: 30 cm de 1 mm de diámetro. LDR tipo <a href="https://www.digikey.sg/htmldatasheets/production/2014143/0/0/1/gl5528.html" target="_blank" rel="noopener">GL5528</a>: 14 kΩ a 10 lux, <i>R</i> proporcional a <i>E</i><sup>−0,7</sup>, más de 1 MΩ a oscuras, y tarda unos segundos en llegar. El calibre no tiene error de cero. Fuera de las dimensiones y el ejemplo de 40.7, <b>los valores no son del manual</b>. No se modela que la mina se quiebre ni se caliente.</p>`;
+      <p class="modelo"><b>Modelo.</b> Lectura = resistencia de la muestra (ecuación 40.1) + 0,20 Ω de cables + contacto de las pinzas (0,015 a 0,065 Ω, cambia cada vez que se vuelve a morder) + corrimiento propio del multímetro, redondeada a la última cifra de la escala. El multímetro común tiene las escalas y la apreciación habituales (<a href="https://static.rapidonline.com/pdf/90-6559.pdf" target="_blank" rel="noopener">hoja de datos</a> de un equipo de ese tipo: 200 Ω, de a 0,1 Ω, ±0,8 % ± 2 dígitos). La mina A se sortea alrededor de la resistividad del ejemplo de 40.7 (±7 %); la B tiene cerca del triple, valor ilustrativo. Diámetros entre 1,90 y 2,08 mm. Cobre: 10 m de 0,2 mm de diámetro, o 30 cm con 1 mm (supuesto). LDR tipo <a href="https://www.digikey.sg/htmldatasheets/production/2014143/0/0/1/gl5528.html" target="_blank" rel="noopener">GL5528</a>: 14 kΩ a 10 lux, <i>R</i> proporcional a <i>E</i><sup>−0,7</sup>, más de 1 MΩ a oscuras, y tarda unos segundos en llegar. El calibre no tiene error de cero. Fuera de las dimensiones y el ejemplo de 40.7, son valores del modelo. No se modela que la mina se quiebre ni se caliente.</p>`;
 
     const rngs = () => MULT[s.mult].r;
-    function real() { return s.unidas ? 0 : s.est === 'graf' ? SES[s.mina].rho * s.L / 1000 / (Math.PI * Math.pow(SES[s.mina].d / 2000, 2)) : s.est === 'cob' ? 0.0065 : s.R; }
+    function real() { return s.unidas ? 0 : s.est === 'graf' ? SES[s.mina].rho * s.L / 1000 / (Math.PI * Math.pow(SES[s.mina].d / 2000, 2)) : s.est === 'cob' ? RHO_CU * 10 / (Math.PI * 1e-8) : s.est === 'co3' ? 0.0065 : s.R; }
     function lectura() {
       const [max, res] = rngs()[s.rng], R = (real() + R_CAB + (s.unidas ? 0.01 : s.c)) * SES.g + (s.mult === 'A' ? SES.oA : SES.oB) * (res <= .1 ? 1 : 0);
       if (R >= max) return { fuera: true, txt: '1', uni: '', res, max };
@@ -1840,8 +1832,8 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
         const a = x0, b = x0 + s.L / 10 * px;
         m = regla(x0, y + 14, px) + barra(x0 - 10, x0 + 11.7 * px, y, s.mina === 'A' ? '#3A464D' : '#6A6F70', '#16222A', 4);
         p = cable(`${jN} V288 H186 V170 H${a} V${y - 66}`, NEGRO) + cable(`${jR} V276 H172 V140 H${b} V${y - 66}`) + pinV(a, y, NEGRO) + pinV(b, y, '#C2292D');
-      } else if (s.est === 'cob') {
-        m = `<path d="M262 250 C300 190 320 330 350 260 S400 190 430 250 S470 300 494 250" fill="none" stroke="#7A4A22" stroke-width="7"/><path d="M262 250 C300 190 320 330 350 260 S400 190 430 250 S470 300 494 250" fill="none" stroke="#D07A3A" stroke-width="4.6"/><text x="378" y="340" text-anchor="middle" class="svg-t">30 cm de alambre de cobre, 1 mm de diámetro</text><text x="378" y="358" text-anchor="middle" class="svg-n">(no está a escala)</text>`;
+      } else if (s.est === 'cob' || s.est === 'co3') {
+        m = `<path d="M262 250 C300 190 320 330 350 260 S400 190 430 250 S470 300 494 250" fill="none" stroke="#7A4A22" stroke-width="7"/><path d="M262 250 C300 190 320 330 350 260 S400 190 430 250 S470 300 494 250" fill="none" stroke="#D07A3A" stroke-width="4.6"/><text x="378" y="340" text-anchor="middle" class="svg-t">${s.est === 'cob' ? '10 m de alambre de cobre, 0,2 mm de diámetro' : '30 cm de alambre de cobre, 1 mm de diámetro'}</text><text x="378" y="358" text-anchor="middle" class="svg-n">(no está a escala)</text>`;
         p = cable(`${jN} V300 H186 V250 H196`, NEGRO) + cable(`${jR} V284 H172 V150 H572 V250 H562`) + pinza(262, 250, 1, NEGRO) + pinza(496, 250, -1, '#C2292D');
       } else {
         const lin = s.luz === 'lej' || s.luz === 'cer', yl = s.luz === 'cer' ? 96 : 34;
@@ -1871,9 +1863,9 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       $('#s2-rng').innerHTML = rngs().map((r, i) => `<button type="button" data-v="${i}">${r[2]}</button>`).join(''); apretar($('#s2-rng'), s.rng);
       if (cal) escenaCal(); else escenaMult();
       const el = $('#s2-msg');
-      el.textContent = msg ? msg[0] : cal ? 'Los milímetros enteros se leen a la izquierda del 0 del vernier. La fracción la da la línea del vernier que coincide con una de la escala principal.' : s.est === 'graf' ? 'Empezá por medir los cables con las pinzas unidas. Después tomá las cinco separaciones con la misma mina.' : s.est === 'cob' ? 'Compará esta lectura con la de las pinzas unidas.' : 'Elegí una escala que no se pase y que muestre la mayor cantidad de cifras. Esperá a que la lectura se estabilice.';
+      el.textContent = msg ? msg[0] : cal ? 'Los milímetros enteros se leen a la izquierda del 0 del vernier. La fracción la da la línea del vernier que coincide con una de la escala principal.' : s.est === 'graf' ? 'Empezá por medir los cables con las pinzas unidas. Después tomá las cinco separaciones con la misma mina.' : s.est === 'cob' || s.est === 'co3' ? 'Compará esta lectura con la de las pinzas unidas.' : 'Elegí una escala que no se pase y que muestre la mayor cantidad de cifras. Esperá a que la lectura se estabilice.';
       el.classList.toggle('mal', !!(msg && msg[1]));
-      const N = { graf: l => `Mina ${l.mina}, ${num(l.L / 10, 1)} cm`, cab: () => 'Cables unidos', cob: () => '30 cm de cobre', ldr: l => 'LDR: ' + LUZ[l.luz][0].toLowerCase(), cal: l => `Diámetro de la mina ${l.mina}` };
+      const N = { graf: l => `Mina ${l.mina}, ${num(l.L / 10, 1)} cm`, cab: () => 'Cables unidos', cob: () => '10 m de cobre', co3: () => '30 cm de cobre', ldr: l => 'LDR: ' + LUZ[l.luz][0].toLowerCase(), cal: l => `Diámetro de la mina ${l.mina}` };
       $('#s2-log').innerHTML = C2.lect.length ? C2.lect.map(l => `<tr><td>${N[l.t](l)}</td><td>${l.t === 'cal' ? 'calibre' : l.rng}</td><td class="num">${l.txt} ${l.uni}</td></tr>`).join('') : '<tr><td colspan="3">Todavía no registraste lecturas.</td></tr>';
     }
     // La LDR tarda en responder: rápido con la luz, lento a oscuras.
@@ -1911,7 +1903,8 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       if (grueso) msg = ['Escala inadecuada: la lectura tiene muy pocas cifras. Bajá la escala y repetí.', true];
       else if (t === 'cab') msg = [`Los cables y las pinzas suman ${l.txt} ${l.uni}. Esa resistencia está incluida en todas las lecturas.`];
       else if (t === 'graf') msg = [l.res >= .1 ? `La última cifra vale 0,1 Ω: en esta lectura es el ${num(100 * l.res / Math.max(l.R, l.res), 0)} %.` : 'Con 0,01 Ω se distingue mejor cada separación.'];
-      else if (t === 'cob') msg = ['Casi todo lo que marca es la resistencia de los cables. El alambre solo tiene 0,0065 Ω.'];
+      else if (t === 'cob') msg = ['Restá la resistencia de los cables: quedan unos 5,4 Ω, que sí se pueden medir.'];
+      else if (t === 'co3') msg = ['Casi todo lo que marca es la resistencia de los cables. El alambre solo tiene 0,0065 Ω.'];
       else msg = [`Lectura con “${LUZ[s.luz][0].toLowerCase()}”. ` + (s.luz === 'dedo' ? 'El dedo deja pasar luz: no es la oscuridad.' : s.luz === 'osc' && s.R < SES.osc * .95 ? 'Todavía estaba subiendo: esperá unos segundos y repetí.' : '')];
       pintar();
     });
@@ -1944,7 +1937,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       azu: ['Azúcar sólida', 'ninguno: moléculas neutras', 'ninguno', [['#E9C46A', 'Moléculas de sacarosa']]]
     };
     const s = { m: 'metal', on: true, T: 20, luz: false }; let W = 0, H = 320, red = [], P = [], t = 0;
-    raiz.innerHTML = `<h3>3 · Qué se mueve adentro <span class="tag">Simulador</span> <span class="ref manual">40.1</span></h3>
+    raiz.innerHTML = `<h3>3 · Qué se mueve adentro <span class="tag">Simulador</span> <span class="ref sec">40.1</span></h3>
       <div class="seg" id="s3-m" role="group" aria-label="Material">${Object.keys(D).map(k => `<button type="button" data-v="${k}">${D[k][0]}</button>`).join('')}</div>
       <div class="sim-grid"><div class="escena"><canvas id="s3-lienzo" role="img"></canvas><div class="s3-ley" id="s3-ley"></div></div>
       <div class="pila"><div class="grupo"><p>Condiciones</p>
@@ -1952,7 +1945,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
         <label class="check" id="s3-lc"><input type="checkbox" id="s3-luz"> Iluminar</label>
         <label class="campo" id="s3-tc"><span>Temperatura: <b id="s3-tv"></b></span><input type="range" id="s3-T" min="0" max="80" step="5" value="20"></label></div>
         <div class="readouts" id="s3-ro"></div><p class="explain" id="s3-msg" aria-live="polite"></p></div></div>
-      <p class="modelo"><b>Modelo.</b> Dibujo cualitativo en dos dimensiones, sin escala: la cantidad de partículas y su velocidad no son proporcionales a las reales. Un electrón de un metal avanza en promedio menos de un milímetro por segundo. La resistencia relativa usa +0,39 % por °C para el cobre, la ley exponencial del silicio puro (energía de 1,12 eV) y −2 % por °C para la solución. El grafito y los sólidos no conductores se muestran sin efecto de la temperatura. <b>Las cantidades de portadores no son del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> Dibujo cualitativo en dos dimensiones, sin escala: la cantidad de partículas y su velocidad no son proporcionales a las reales. Un electrón de un metal avanza en promedio menos de un milímetro por segundo. La resistencia relativa usa +0,39 % por °C para el cobre, la ley exponencial del silicio puro (energía de 1,12 eV) y −2 % por °C para la solución. El grafito y los sólidos no conductores se muestran sin efecto de la temperatura. Las cantidades de portadores son ilustrativas.</p>`;
     const cv = $('#s3-lienzo'), ctx = cv.getContext('2d');
     /** Resistencia respecto de la de 20 °C. */
     const rel = () => { const K = s.T + 273.15; if (s.m === 'metal') return 1 + .0039 * (s.T - 20); if (s.m === 'nal') return 1 / (1 + .02 * (s.T - 20)); if (s.m === 'semi') return Math.exp(1.12 / 2 / 8.617e-5 * (1 / K - 1 / 293.15)); return null; };
@@ -2025,7 +2018,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
     ['Plástico, vidrio, madera, goma', [['pl', 'Plástico', 'N', 'ais', 'mol'], ['vi', 'Vidrio', 'N', 'ais', 'ret'], ['ma', 'Madera', 'N', 'ais', 'mol'], ['go', 'Goma', 'N', 'ais', 'mol']]],
     ['Cristal de NaCl / solución de NaCl', [['nas', 'Cristal', 'N', 'ais', 'ion'], ['nal', 'Solución', 'SP', 'ion', 'ion']]],
     ['Cristal de azúcar / solución de azúcar', [['azs', 'Cristal', 'N', 'ais', 'mol'], ['azl', 'Solución', 'N', 'ais', 'mol']]],
-    ['Agua destilada (control)', [['ag', 'Agua', 'N', 'ais', 'mol']], true],
+    ['Agua destilada (control)', [['ag', 'Agua', 'N', 'ais', 'mol']]],
     ['Fotorresistencia (oscuridad / luz)', [['ldo', 'Oscuridad', 'NP', 'semi', 'ret'], ['ldl', 'Luz', 'SP', 'semi', 'ret']]],
     ['LED (un sentido / el otro)', [['led1', 'Un sentido', 'S', 'semi', 'ret'], ['led2', 'El otro', 'N', 'semi', 'ret']]]
   ];
@@ -2042,7 +2035,7 @@ table.reg td.calc,table.reg th.cx,table.reg td.cx{background:var(--extra-soft);f
       });
       avisar(ev.target, n ? `${n} ${n === 1 ? 'resultado traído' : 'resultados traídos'}` : 'No hay ensayos nuevos para traer');
     });
-    const PIS = { nas: 'El cristal de sal tiene iones, pero fijos en la red.', nal: 'En la solución de sal los que se mueven son iones, no electrones. Si el LED no encendió, mirá la observación sobre el paso 2.', gr: 'El grafito es un no metal: sus átomos están unidos por enlaces covalentes en capas.', vi: 'El vidrio es una red de átomos unidos por enlaces covalentes, no moléculas sueltas.', azl: 'El azúcar disuelto sigue siendo moléculas neutras.', ldo: 'La LDR es el mismo material con luz y sin luz.', ldl: 'La LDR es el mismo material con luz y sin luz.', led1: 'El LED está hecho de un semiconductor.', led2: 'Que no conduzca en un sentido no lo hace aislante.', ag: 'El agua destilada casi no tiene iones.' };
+    const PIS = { nas: 'El cristal de sal tiene iones, pero fijos en la red.', nal: 'En la solución de sal los que se mueven son iones, no electrones. Si el LED no encendió, mirá la nota del paso 2.', gr: 'El grafito es un no metal: sus átomos están unidos por enlaces covalentes en capas.', vi: 'El vidrio es una red de átomos unidos por enlaces covalentes, no moléculas sueltas.', azl: 'El azúcar disuelto sigue siendo moléculas neutras.', ldo: 'La LDR es el mismo material con luz y sin luz.', ldl: 'La LDR es el mismo material con luz y sin luz.', led1: 'El LED está hecho de un semiconductor.', led2: 'Que no conduzca en un sentido no lo hace aislante.', ag: 'El agua destilada casi no tiene iones.' };
     const limpiar = () => { $$('#c401-cuerpo td').forEach(td => td.classList.remove('mal', 'bien')); $('#c401-dev').hidden = true; };
     $('#c401-comprobar').addEventListener('click', () => {
       limpiar(); let ok = 0, mal = 0; const pistas = [];

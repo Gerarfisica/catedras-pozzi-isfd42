@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -474,7 +482,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -506,11 +514,11 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 19</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p class="lead">Un indicador ácido-base es un ácido débil cuya forma ácida (HIn) y cuya forma básica (In<sup>−</sup>) tienen colores distintos (ver QA-PH-001):</p>
   <div class="formula" aria-label="HIn en equilibrio con H más e In menos; pKa igual a pH menos logaritmo de In menos sobre HIn. Ecuación 19.1"><span class="up">HIn ⇌ H<sup>+</sup> + In<sup>−</sup></span><span style="width:14px"></span><span class="up">p<i>K</i><sub>a</sub> = pH − log</span><span class="frac"><span><span class="up">[In<sup>−</sup>]</span></span><span><span class="up">[HIn]</span></span></span><span class="up eq-n">(19.1)</span></div>
-  <p>El azul de bromotimol es amarillo en medio ácido y azul en medio básico. A 615 nm solo absorbe la forma básica. Si <i>A</i><sub>a</sub> es la absorbancia de la solución totalmente ácida, <i>A</i><sub>b</sub> la de la totalmente básica y <i>A</i> la de una solución de pH intermedio, con la misma concentración total de indicador, entonces</p>
+  <p>El azul de bromotimol es amarillo en medio ácido y azul en medio básico. A 615 nm absorbe casi solo la forma básica. Si <i>A</i><sub>a</sub> es la absorbancia de la solución totalmente ácida, <i>A</i><sub>b</sub> la de la totalmente básica y <i>A</i> la de una solución de pH intermedio, con la misma concentración total de indicador, entonces</p>
   <div class="formula" aria-label="In menos sobre HIn igual a A menos Aa sobre Ab menos A, entonces pKa igual a pH menos logaritmo de A menos Aa sobre Ab menos A. Ecuación 19.2"><span class="frac"><span><span class="up">[In<sup>−</sup>]</span></span><span><span class="up">[HIn]</span></span></span><span>=</span><span class="frac"><span>A − A<sub>a</sub></span><span>A<sub>b</sub> − A</span></span><span class="up">⇒</span><span class="up">p<i>K</i><sub>a</sub> = pH − log</span><span class="frac"><span>A − A<sub>a</sub></span><span>A<sub>b</sub> − A</span></span><span class="up eq-n">(19.2)</span></div>
   <p>Midiendo <i>A</i> en soluciones reguladoras de pH conocido, se obtiene el p<i>K</i><sub>a</sub> del indicador. Gráficamente, si se representa log[(<i>A</i> − <i>A</i><sub>a</sub>)/(<i>A</i><sub>b</sub> − <i>A</i>)] en función del pH, se obtiene una recta de pendiente 1 que corta el eje horizontal en pH = p<i>K</i><sub>a</sub>.</p>
-  <div class="nota extra obs"><p><b>“Solo absorbe la forma básica” es una aproximación.</b> La sección 19.7 nombra la “absorción residual de la forma ácida a 615 nm”, y en el ejemplo <i>A</i><sub>a</sub> = 0,02, no cero. No es un problema: la ecuación 19.2 resta <i>A</i><sub>a</sub> y vale igual aunque las dos formas absorban, siempre que absorban distinto. Se puede probar en <a href="#sim-esp">el simulador de espectros</a>.</p></div>
-  <div class="nota extra obs"><p><b>Las cargas de HIn e In<sup>−</sup> son esquemáticas.</b> El azul de bromotimol tiene además un grupo sulfónico, que a estos pH ya perdió su protón: el equilibrio que se mide es HIn<sup>−</sup> ⇌ H<sup>+</sup> + In<sup>2−</sup>. La ecuación 19.2 no cambia, pero explica por qué el p<i>K</i><sub>a</sub> depende de la fuerza iónica, como dice 19.7: es el mismo tipo de par (−1/−2) que H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup>.</p></div>
+  <div class="nota extra"><p><b>Que la forma ácida absorba algo no es un problema.</b> La ecuación 19.2 resta <i>A</i><sub>a</sub> y vale igual aunque las dos formas absorban, siempre que absorban distinto. Se puede probar en <a href="#sim-esp">el simulador de espectros</a>.</p></div>
+  <div class="nota extra"><p><b>Las cargas de HIn e In<sup>−</sup> son esquemáticas.</b> El azul de bromotimol tiene además un grupo sulfónico, que a estos pH ya perdió su protón: el equilibrio que se mide es HIn<sup>−</sup> ⇌ H<sup>+</sup> + In<sup>2−</sup>. La ecuación 19.2 no cambia, pero explica por qué el p<i>K</i><sub>a</sub> depende de la fuerza iónica, como dice 19.7: es el mismo tipo de par (−1/−2) que H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup>.</p></div>
 
 </section>
 
@@ -526,21 +534,21 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="19.3, 19.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 19</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Espectrofotómetro o colorímetro (615 nm o filtro naranja-rojo) con cubetas, pH-metro calibrado, matraces aforados de 25 mL, pipetas graduadas con propipeta y vasos pequeños.</p>
-  <p><b>Reactivos.</b> Azul de bromotimol al 0,04 %, dihidrogenofosfato de potasio 0,10 M, hidrogenofosfato de sodio 0,10 M, HCl 0,1 M, NaOH 0,1 M y agua destilada.</p>
+  <p><b>Materiales.</b> Espectrofotómetro o colorímetro (615 nm o filtro naranja-rojo) con cubetas, pH-metro calibrado, matraces aforados de 25 mL (siete), pipetas graduadas con propipeta, una de ellas de 1 mL para el indicador, y vasos pequeños (cinco), y piseta.</p>
+  <p><b>Reactivos.</b> Azul de bromotimol al 0,04 %, dihidrogenofosfato de potasio 0,10 M, hidrogenofosfato de sodio 0,10 M, HCl 0,1 M, NaOH 0,1 M, soluciones patrón de pH 4,00, 7,00 y 10,00 y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Cantidades para una serie.</b> Hacen falta siete matraces de 25 mL y cinco vasos. Con 30 mL de cada buffer se gastan 75 mL de KH<sub>2</sub>PO<sub>4</sub> y 75 mL de Na<sub>2</sub>HPO<sub>4</sub>, más unos 25 mL de HCl, 25 mL de NaOH y 7 mL de indicador. Para calibrar el pH-metro se necesitan las soluciones patrón de la figura 19.1 (pH 4,00, 7,00 y 10,00), que no están en la lista, y una piseta con agua destilada para enjuagar el electrodo.</p></div>
-  <div class="nota extra obs"><p><b>La pipeta del indicador.</b> El paso 2 pide 1,00 mL, pero una pipeta graduada de 10 mL tiene ± 0,05 mL (cuadro A.8): un 5 % de diferencia posible entre matraces, justo el error que 19.7 pide evitar. Conviene una pipeta de 1 mL, graduada o aforada.</p></div>
-  <div class="nota extra obs"><p><b>El indicador al 0,04 % y el cuadro A.6.</b> El anexo A.4.3 titula “Azul de bromotimol 0,1 %” una receta de 0,1 g llevados a 250 mL, que en realidad da 0,04 % m/v (0,1/250 × 100). Es justo la solución de esta práctica: se prepara con esa receta, sin diluir.</p></div>
+  <div class="nota extra"><p><b>Cantidades para una serie.</b> Con 30 mL de cada buffer se gastan 75 mL de KH<sub>2</sub>PO<sub>4</sub> y 75 mL de Na<sub>2</sub>HPO<sub>4</sub>, más unos 25 mL de HCl, 25 mL de NaOH y 7 mL de indicador. La piseta con agua destilada es para enjuagar el electrodo.</p></div>
+  
+  <div class="nota extra"><p><b>Cómo preparar el indicador al 0,04 %.</b> Disolver 0,1 g de azul de bromotimol y llevar a 250 mL: 0,1/250 × 100 = 0,04 % m/v. Se usa así, sin diluir.</p></div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 19.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 19.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Azul de bromotimol (solución indicadora) (C<sub>27</sub>H<sub>28</sub>Br<sub>2</sub>O<sub>5</sub>S)</h4><dl><dt>Pictogramas</dt><dd>Según el solvente de la solución (GHS02 si es etanólica)</dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones para el sólido en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Dihidrogenofosfato de potasio e hidrogenofosfato de sodio (KH<sub>2</sub>PO<sub>4</sub>, Na<sub>2</sub>HPO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma o GHS07 según proveedor</dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones o H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Ácido clorhídrico y ácido sulfúrico diluidos (0,1 N a 1 N) (HCl, H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd><dt>Indicaciones de peligro</dt><dd>H290; H314 o H315/H319 según concentración (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Las soluciones 0,1 M están en el extremo más suave de esas fichas.</b> El NaOH 0,1 M tiene 0,4 %: queda por debajo del 0,5 % desde el que las fichas de proveedores asignan H290, H315 y H319 (H314 empieza en 2 %). El HCl 0,1 M tiene 0,36 %, lejos del 10 % desde el que se asignan H315 y H319; le puede corresponder H290. Los anteojos se usan igual, como indica 19.5. Para el azul de bromotimol, la ficha de Sigma-Aldrich de la sal sódica no asigna peligros, pero otras fuentes le ponen GHS07 al sólido: confirmar contra la FDS del frasco.</p></div>
+  <div class="nota extra"><p><b>Las soluciones 0,1 M están en el extremo más suave de esas fichas.</b> El NaOH 0,1 M tiene 0,4 %: queda por debajo del 0,5 % desde el que las fichas de proveedores asignan H290, H315 y H319 (H314 empieza en 2 %). El HCl 0,1 M tiene 0,36 %, lejos del 10 % desde el que se asignan H315 y H319; le puede corresponder H290. Los anteojos se usan igual, como indica 19.5. Para el azul de bromotimol, la ficha de Sigma-Aldrich de la sal sódica no asigna peligros, pero otras fuentes le ponen GHS07 al sólido: confirmar contra la FDS del frasco.</p></div>
 
 </section>
 
@@ -548,17 +556,17 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 19</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Preparar en vasos unos 30 mL de buffers de fosfato mezclando las soluciones de KH<sub>2</sub>PO<sub>4</sub> y Na<sub>2</sub>HPO<sub>4</sub> en distintas proporciones (por ejemplo, 9:1, 7:3, 5:5, 3:7 y 1:9). Medir el pH de cada uno con el pH-metro.<br><a class="ir no-print" href="#sim-mesa">Prepararlos en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>En matraces de 25 mL, colocar 1,00 mL de indicador y enrasar con cada buffer.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Preparar en vasos unos 30 mL de buffers de fosfato mezclando las soluciones de KH<sub>2</sub>PO<sub>4</sub> y Na<sub>2</sub>HPO<sub>4</sub> en distintas proporciones (por ejemplo, 9:1, 7:3, 5:5, 3:7 y 1:9). Medir el pH de cada uno con el pH-metro, calibrado ese día con las soluciones patrón.<br><a class="ir no-print" href="#sim-mesa">Prepararlos en la mesada virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>En matraces de 25 mL, colocar 1,00 mL de indicador (siempre con la misma pipeta de 1 mL) y enrasar con cada buffer, no con agua.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Preparar del mismo modo una solución con HCl 0,1 M (forma ácida) y otra con NaOH 0,1 M (forma básica).</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Medir la absorbancia de todas las soluciones a 615 nm, usando agua como blanco. Opcionalmente, registrar los espectros de las formas ácida y básica entre 400 nm y 700 nm.<br><a class="ir no-print" href="#sim-esp">Ver los espectros →</a></div></li>
   </ol>
   <figure id="figura-19-1"><div class="escena" id="fig191"></div>
-    <figcaption><b>Figura 19.1:</b> Color del azul de bromotimol según el pH y determinación del p<i>K</i>a.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Los puntos de la figura 19.1 no salen de estos cinco buffers.</b> La figura llega a pH 8,5 en los matraces y a 8,7 en el gráfico. Las mezclas de 9:1 a 1:9 dan, calculadas con p<i>K</i><sub>a2</sub> = 7,20 y corrección por fuerza iónica, pH 5,9; 6,5; 6,8; 7,2 y 7,7, en acuerdo con las tablas de Sørensen para buffer 0,1 M. La absorbancia irá de cerca de 0,08 a 0,8: la meseta azul no se ve en los buffers, la da solo el NaOH. Con una mezcla 1:19 se llega a pH 8,1.</p></div>
-  <div class="nota extra obs"><p><b>En el gráfico de la figura, el p<i>K</i><sub>a</sub> no es 7,1.</b> Leyendo los puntos, <i>A</i> = 0,50 cae en pH 7,0, y la línea punteada baja ahí, aunque el cartel dice 7,1. Además, el criterio es la semisuma (<i>A</i><sub>a</sub> + <i>A</i><sub>b</sub>)/2, que con las mesetas de la figura vale 0,48, no 0,50. Y si se linealizan esos puntos con 19.2, la pendiente da cerca de 1,3 en lugar de 1: la curva es más empinada que la de un ácido monoprótico. Se redibujó como está; sirve para ver la forma, no para sacar el p<i>K</i><sub>a</sub>.</p></div>
-  <div class="nota extra obs"><p><b>Otros detalles de la figura.</b> Los matraces están llenos solo en el bulbo y el paso 2 pide enrasar: acá se redibujaron con el líquido en el aforo. Las absorbancias <i>A</i><sub>HIn</sub> y <i>A</i><sub>In<sup>−</sup></sub> de la figura son las <i>A</i><sub>a</sub> y <i>A</i><sub>b</sub> del texto.</p></div>
-  <div class="nota extra obs"><p><b>El pH se mide antes de poner el indicador.</b> La absorbancia corresponde al matraz, donde 1 mL de los 25 es indicador. Como el buffer es 0,1 M y el indicador queda en 2,6 × 10<sup>−5</sup> M, el pH cambia menos de 0,01: es correcto medirlo en el vaso. Por eso hay que enrasar con el buffer y no con agua. Los 30 mL alcanzan justo: 24 mL van al matraz y quedan 6 mL para el electrodo y los enjuagues.</p></div>
+    <figcaption><b>Figura 19.1:</b> Color del azul de bromotimol según el pH y determinación del p<i>K</i>a. Los pH son los que dan las cinco mezclas del paso 1; el p<i>K</i><sub>a</sub> se lee donde <i>A</i> es la semisuma de <i>A</i><sub>a</sub> y <i>A</i><sub>b</sub>.</figcaption></figure>
+  <div class="nota extra"><p><b>Qué absorbancias esperar.</b> Las mezclas de 9:1 a 1:9 dan pH 5,9; 6,5; 6,8; 7,2 y 7,7 (p<i>K</i><sub>a2</sub> = 7,20 con corrección por fuerza iónica, en acuerdo con las tablas de Sørensen). La absorbancia irá de cerca de 0,08 a 0,8: la meseta azul no se ve en los buffers, la da solo el NaOH. Para acercarse más, agregar una mezcla 1:19, que llega a pH 8,1.</p></div>
+  
+  
+  <div class="nota extra"><p><b>El pH se mide antes de poner el indicador.</b> La absorbancia corresponde al matraz, donde 1 mL de los 25 es indicador. Como el buffer es 0,1 M y el indicador queda en 2,6 × 10<sup>−5</sup> M, el pH cambia menos de 0,01: es correcto medirlo en el vaso. Por eso hay que enrasar con el buffer y no con agua. Los 30 mL alcanzan justo: 24 mL van al matraz y quedan 6 mL para el electrodo y los enjuagues.</p></div>
 
 </section>
 
@@ -588,11 +596,11 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <tbody><tr><th scope="row">pH</th><td><input id="c-p0" data-guardar inputmode="decimal" aria-label="pH de HCl"></td><td><input id="c-p1" data-guardar inputmode="decimal" aria-label="pH de 9:1"></td><td><input id="c-p2" data-guardar inputmode="decimal" aria-label="pH de 7:3"></td><td><input id="c-p3" data-guardar inputmode="decimal" aria-label="pH de 5:5"></td><td><input id="c-p4" data-guardar inputmode="decimal" aria-label="pH de 3:7"></td><td><input id="c-p5" data-guardar inputmode="decimal" aria-label="pH de 1:9"></td><td><input id="c-p6" data-guardar inputmode="decimal" aria-label="pH de NaOH"></td></tr>
       <tr><th scope="row"><i>A</i><sub>615</sub></th><td><span class="pre"><span><i>A</i><sub>a</sub> =&nbsp;</span><input id="c-a0" data-guardar inputmode="decimal" aria-label="Absorbancia de HCl"></span></td><td><input id="c-a1" data-guardar inputmode="decimal" aria-label="Absorbancia de 9:1"></td><td><input id="c-a2" data-guardar inputmode="decimal" aria-label="Absorbancia de 7:3"></td><td><input id="c-a3" data-guardar inputmode="decimal" aria-label="Absorbancia de 5:5"></td><td><input id="c-a4" data-guardar inputmode="decimal" aria-label="Absorbancia de 3:7"></td><td><input id="c-a5" data-guardar inputmode="decimal" aria-label="Absorbancia de 1:9"></td><td><span class="pre"><span><i>A</i><sub>b</sub> =&nbsp;</span><input id="c-a6" data-guardar inputmode="decimal" aria-label="Absorbancia de NaOH"></span></td></tr>
       <tr><th scope="row" style="white-space:nowrap">log <span class="fr"><span><i>A</i> − <i>A</i><sub>a</sub></span><span><i>A</i><sub>b</sub> − <i>A</i></span></span></th><td>—</td><td><input id="c-l1" data-guardar inputmode="decimal" aria-label="Logaritmo de 9:1"></td><td><input id="c-l2" data-guardar inputmode="decimal" aria-label="Logaritmo de 7:3"></td><td><input id="c-l3" data-guardar inputmode="decimal" aria-label="Logaritmo de 5:5"></td><td><input id="c-l4" data-guardar inputmode="decimal" aria-label="Logaritmo de 3:7"></td><td><input id="c-l5" data-guardar inputmode="decimal" aria-label="Logaritmo de 1:9"></td><td>—</td></tr></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 19.1:</b> Absorbancia del azul de bromotimol a distintos pH.</p>
+    <p class="cuadro-cap"><b>Cuadro 19.1:</b> Absorbancia del azul de bromotimol a distintos pH. El pH del HCl y el del NaOH no se usan en el cálculo: pueden quedar en blanco.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-ver">Verificar los logaritmos</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <p class="note no-print" id="c-fb" aria-live="polite" style="margin-top:10px">Los datos pueden venir del laboratorio real o de la mesada virtual. Calculá vos los logaritmos.</p>
-  <div class="nota extra obs"><p><b>El pH del HCl y del NaOH.</b> El cuadro deja lugar para esos dos valores, pero ningún paso pide medirlos y el cálculo no los usa: solo importa que estén muy lejos del p<i>K</i><sub>a</sub> (cerca de 1 y de 13), para que todo el indicador esté en una sola forma. Se pueden dejar en blanco. Si se miden, a pH 13 el electrodo de vidrio puede leer de menos.</p></div>
+  <div class="nota extra"><p><b>El pH del HCl y del NaOH.</b> Para el cálculo solo importa que estén muy lejos del p<i>K</i><sub>a</sub> (cerca de 1 y de 13), para que todo el indicador esté en una sola forma. Si se miden, a pH 13 el electrodo de vidrio puede leer de menos.</p></div>
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="2" style="margin-top:24px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Color de cada matraz, calibración del pH-metro, longitud de onda o filtro usado…"></textarea></div>
 </section>
 
@@ -606,8 +614,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="cols c-11"><div class="campos2"><label class="campo"><span><i>A</i><sub>a</sub></span><input id="k-aa" data-guardar inputmode="decimal" value="0,02"></label><label class="campo"><span><i>A</i><sub>b</sub></span><input id="k-ab" data-guardar inputmode="decimal" value="0,95"></label><label class="campo"><span>pH del buffer</span><input id="k-ph" data-guardar inputmode="decimal" value="7,05"></label><label class="campo"><span><i>A</i></span><input id="k-a" data-guardar inputmode="decimal" value="0,43"></label></div>
     <div class="readouts" id="k-ro"></div></div><p class="note" id="k-fb" aria-live="polite"></p>
   </div>
-  <div class="nota extra obs"><p><b>Un error de calibración pasa entero al p<i>K</i><sub>a</sub>.</b> En 19.2 el pH entra sumando: si el pH-metro lee 0,10 de más en todos los buffers, el p<i>K</i><sub>a</sub> sale 0,10 más alto y la recta sigue teniendo pendiente 1, así que el gráfico no lo delata. Con ± 0,02 en el pH, ± 0,005 en la absorbancia y 1 % en el indicador (valores supuestos), la incertidumbre es cercana a ± 0,03 en el buffer 5:5 y a ± 0,06 en el 9:1. Ver <a href="#sim-err">qué buffers convienen</a>.</p></div>
-  <div class="nota extra obs"><p><b>La fuerza iónica no es la misma en los cinco buffers.</b> Al mezclar soluciones 0,10 M, pasa de 0,12 M (9:1) a 0,28 M (1:9), porque el HPO<sub>4</sub><sup>2−</sup> pesa más. Lo que se obtiene es entonces un p<i>K</i><sub>a</sub> aparente para ese intervalo, y la pendiente puede dar un poco más de 1 aunque todo esté bien hecho (entre 1,01 y 1,04 según cómo se corrija). Un valor publicado para fuerza iónica 0,1 M es 7,12.</p></div>
+  <div class="nota extra"><p><b>Un error de calibración pasa entero al p<i>K</i><sub>a</sub>.</b> En 19.2 el pH entra sumando: si el pH-metro lee 0,10 de más en todos los buffers, el p<i>K</i><sub>a</sub> sale 0,10 más alto y la recta sigue teniendo pendiente 1, así que el gráfico no lo delata. Con ± 0,02 en el pH, ± 0,005 en la absorbancia y 1 % en el indicador (valores supuestos), la incertidumbre es cercana a ± 0,03 en el buffer 5:5 y a ± 0,06 en el 9:1. Ver <a href="#sim-err">qué buffers convienen</a>.</p></div>
+  <div class="nota extra"><p><b>La fuerza iónica no es la misma en los cinco buffers.</b> Al mezclar soluciones 0,10 M, pasa de 0,12 M (9:1) a 0,28 M (1:9), porque el HPO<sub>4</sub><sup>2−</sup> pesa más. Lo que se obtiene es entonces un p<i>K</i><sub>a</sub> aparente para ese intervalo, y la pendiente puede dar un poco más de 1 aunque todo esté bien hecho (entre 1,01 y 1,04 según cómo se corrija). Un valor publicado para fuerza iónica 0,1 M es 7,12.</p></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (19.7)" data-orden="6"><label for="disc-errores" style="font-weight:600">¿Cuál de las fuentes de error enumeradas pudo afectar más a tu p<i>K</i><sub>a</sub>? ¿En qué lo notarías?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
 </section>
 
@@ -630,7 +638,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 <section class="hoja" id="preguntas" data-titulo="Preguntas de discusión" data-ref="19.9">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 19</p><h2>Preguntas de discusión</h2></div><div class="meta"></div></header>
   <ol class="preguntas" data-informe="Preguntas de discusión (19.9)" data-orden="8">
-    <li class="pregunta"><label for="q1">¿Por qué a 615 nm se mide solo la forma básica?</label><textarea id="q1" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Mirá los dos espectros en <a href="#sim-esp">el simulador</a>. ¿Qué color de luz corresponde a 615 nm? ¿Qué colores deja pasar una solución amarilla?</p></details></li>
+    <li class="pregunta"><label for="q1">¿Por qué a 615 nm se mide casi solo la forma básica?</label><textarea id="q1" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Mirá los dos espectros en <a href="#sim-esp">el simulador</a>. ¿Qué color de luz corresponde a 615 nm? ¿Qué colores deja pasar una solución amarilla?</p></details></li>
     <li class="pregunta"><label for="q2">¿Qué color tiene el indicador cuando pH = p<i>K</i><sub>a</sub>? ¿Por qué?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Reemplazá pH = p<i>K</i><sub>a</sub> en 19.1: ¿cuánto vale [In<sup>−</sup>]/[HIn]? ¿Qué se ve cuando hay cantidades iguales de una forma amarilla y una azul?</p></details></li>
     <li class="pregunta"><label for="q3">¿Por qué el intervalo de viraje es aproximadamente p<i>K</i><sub>a</sub> ± 1?</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Calculá qué porcentaje está en cada forma a p<i>K</i><sub>a</sub> − 1 y a p<i>K</i><sub>a</sub> + 1. Después compará con el cuadro A.19, que da 6,0 a 7,6: el intervalo real no está centrado en 7,1, porque el ojo no nota los dos colores por igual.</p></details></li>
     <li class="pregunta"><label for="q4">¿Por qué los buffers de fosfato son adecuados en este rango de pH?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Buscá el p<i>K</i><sub>a</sub> de la segunda ionización del ácido fosfórico en el cuadro A.16. ¿En qué rango regula bien un buffer?</p></details></li>
@@ -661,7 +669,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II (Fisicoquímica), capítulo 19, pp. 75–77, y anexos A.3, A.4, A.5 y A.7. Gerardo Adrián Pozzi. Diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -669,7 +677,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -759,7 +767,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1331,8 +1339,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* =========================================================
    FQ-019 · Constante de acidez de un indicador por espectrofotometría
    (Tomo II, capítulo 19) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1353,7 +1361,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Datos y modelo
      ======================================================= */
-  // Del manual: 1,00 mL de indicador al 0,04 % en 25 mL; Aa = 0,02 y Ab = 0,95 (ejemplo de 19.7); pKa2 del fosfórico = 7,20 (cuadro A.16)
+  // Datos de la práctica: 1,00 mL de indicador al 0,04 % en 25 mL; Aa = 0,02 y Ab = 0,95 (ejemplo de 19.7); pKa2 del fosfórico = 7,20 (cuadro A.16)
   const AA = 0.02, AB = 0.95, PK2 = 7.20;
   const C_IND = 0.4 / 624.4 / 25;                       // mol/L en el matraz
   // pKa del indicador: 7,12 a I = 0,1 M (Schill, citado en ADMET & DMPK 2023) y 7,30 a I = 0 (extremo del intervalo de 19.7)
@@ -1413,7 +1421,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   const CUB = (x, y, c, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})"><path d="M0 8 L10 0 H44 V78 L34 86 H0 Z" fill="#F1F6F9" stroke="#5F7F93" stroke-width="2" stroke-linejoin="round"/><path d="M1 34 H33 V85 H1 Z" fill="${c}"/><path d="M34 34 L43 27 V78 L34 85 Z" fill="${c}" opacity=".75"/><path d="M34 8 L44 0 V78 L34 86 Z" fill="#8FA3AE" opacity=".38"/><path d="M0 8 H34 V86 M34 8 L44 0" fill="none" stroke="#5F7F93" stroke-width="2"/></g>`;
 
   const PROPI = `<path d="M50 6 C34 6 30 22 34 32 C38 42 62 42 66 32 C70 22 66 6 50 6 Z" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.6"/><rect x="44" y="40" width="12" height="30" rx="3" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.6"/><rect x="56" y="46" width="12" height="8" rx="2" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.4"/><path d="M46 70 L46 96 L54 96 L54 70" fill="#E4573D" stroke="#9B2F1E" stroke-width="1.4"/>`;
-  $('#galeria-materiales').innerHTML = [[null, 'Espectrofotómetro o colorímetro', `<g transform="translate(4 40) scale(.4)">${ESP('615 nm', '')}</g>`], [null, 'Cubetas', CUB(28, 30, 'rgba(70,140,200,.6)', 1)], ['phmetro', 'pH-metro calibrado'], ['matrazAforado', 'Matraces aforados de 25 mL'], ['pipetaGraduada', 'Pipetas graduadas'], [null, 'Propipeta', PROPI], ['vaso', 'Vasos pequeños']]
+  $('#galeria-materiales').innerHTML = [[null, 'Espectrofotómetro o colorímetro', `<g transform="translate(4 40) scale(.4)">${ESP('615 nm', '')}</g>`], [null, 'Cubetas', CUB(28, 30, 'rgba(70,140,200,.6)', 1)], ['phmetro', 'pH-metro calibrado'], ['matrazAforado', 'Matraces aforados de 25 mL'], ['pipetaGraduada', 'Pipetas graduadas'], [null, 'Propipeta', PROPI], ['vaso', 'Vasos pequeños'], ['piseta', 'Piseta']]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t}</div>`).join('');
 
   const GHS = {
@@ -1422,36 +1430,36 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   };
   $$('[data-picto]').forEach(el => { el.innerHTML = el.dataset.picto.split(' ').map(k => `<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="${k}: ${GHS[k][0]}"><title>${k}: ${GHS[k][0]}</title><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/>${GHS[k][1]}</svg>`).join(''); });
 
-  /* ---------- Figura 19.1 (redibujo; datos y rótulos del original) ---------- */
+  /* ---------- Figura 19.1 (redibujo; pH de las mezclas del paso 1 y curva de la ecuación 19.2) ---------- */
   (function figura() {
     const T = (x, y, t, a, sz) => `<text class="f-t" x="${x}" y="${y}" text-anchor="${a || 'middle'}"${sz ? ` style="font-size:${sz}px"` : ''}>${t}</text>`;
     const caja = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${f || '#FBF3DC'}" stroke="#4A5A63" stroke-width="1.2"/>`;
     const marco = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fff" stroke="${c || '#2F7BE0'}" stroke-width="1.8"/>`;
     const sub = t => `<tspan dy="4" style="font-size:10px">${t}</tspan><tspan dy="-4">&#8203;</tspan>`;
     let s = marco(6, 6, 372, 284) + caja(62, 14, 260, 50) + T(192, 34, 'Indicador: azul de bromotimol', 'middle', 15) + T(192, 54, 'HIn (amarillo) ⇌ In⁻ (azul)');
-    [['5,5', '#FFD400'], ['6,2', '#C6DD12'], ['7,1', '#43B649'], ['8,0', '#17BFA5'], ['8,5', '#0A7DF0']].forEach(([p, c], i) => {
-      const x = 46 + i * 73; s += matraz(x, 98, { nivel: 2, c, tapon: true }) + caja(x - 34, 220, 68, i === 2 ? 42 : 25) + T(x, 237, 'pH = ' + p, 'middle', 12.5) + (i === 2 ? T(x, 254, '(≈ pKa)', 'middle', 12.5) : '');
+    [['5,9', '#F5D800'], ['6,5', '#C6DD12'], ['6,8', '#7CC832'], ['7,2', '#35AE5A'], ['7,7', '#1799B8']].forEach(([p, c], i) => {
+      const x = 46 + i * 73; s += matraz(x, 98, { nivel: 2, c, tapon: true }) + caja(x - 34, 220, 68, i === 3 ? 42 : 25) + T(x, 237, 'pH = ' + p, 'middle', 12.5) + (i === 3 ? T(x, 254, '(≈ pKa)', 'middle', 12.5) : '');
     });
     s += marco(386, 6, 376, 300);
     const X = p => 444 + (p - 5) * 73, Y = a => 254 - a * 214;
     for (let i = 0; i <= 10; i++) s += `<path d="M440 ${Y(i / 10)} h8" stroke="#16222A" stroke-width="1.4"/>` + T(435, Y(i / 10) + 4, num(i / 10, 1), 'end', 12);
     for (let p = 5; p <= 9; p += .5) s += `<path d="M${X(p)} 254 v5" stroke="#16222A" stroke-width="1.4"/>` + T(X(p), 272, num(p, 1), 'middle', 12);
     s += `<path d="M444 254 V24 m-4 8 l4 -9 l4 9 M444 254 H752 m-8 -4 l9 4 l-9 4" fill="none" stroke="#16222A" stroke-width="1.8"/>` + T(598, 294, 'pH') + `<text class="f-t" transform="translate(405 146) rotate(-90)" text-anchor="middle">Absorbancia (615 nm)</text>`;
-    const P = [[5.47, .051], [5.98, .078], [6.38, .169], [6.72, .323], [7.0, .496], [7.295, .672], [7.63, .807], [8.135, .873], [8.67, .897]];
-    let d = `M${X(P[0][0])} ${Y(P[0][1])}`;
-    const tg = i => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); };
-    for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], h = (b[0] - a[0]) / 3; d += ` C${X(a[0] + h)} ${Y(a[1] + h * tg(i - 1))} ${X(b[0] - h)} ${Y(b[1] - h * tg(i))} ${X(b[0])} ${Y(b[1])}`; }
-    s += `<path d="M444 ${Y(.496)} H${X(7.03)} V254" fill="none" stroke="#2A2AE0" stroke-width="1.6" stroke-dasharray="7 4"/><path d="${d}" fill="none" stroke="#E3191B" stroke-width="2.8"/>` + P.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#fff" stroke="#E3191B" stroke-width="2"/>`).join('');
-    s += caja(476, 78, 88, 30) + T(520, 98, 'pKa ≈ 7,1') + `<path d="M560 108 L${X(6.96)} ${Y(.525)}" stroke="#16222A" stroke-width="1.6"/>`;
+    const AF = q => .02 + .93 * frac(q, 7.1), P = [5.9, 6.5, 6.8, 7.2, 7.7].map(q => [q, AF(q)]);
+    let d = '';
+    for (let q = 5; q <= 8.81; q += .1) d += `${d ? 'L' : 'M'}${X(q).toFixed(1)} ${Y(AF(q)).toFixed(1)}`;
+    s += `<path d="M444 ${Y(.95)} H${X(8.9)} M444 ${Y(.02)} H${X(8.9)}" stroke="#8A979E" stroke-width="1.3" stroke-dasharray="3 4"/>` + T(X(5.5), Y(.95) - 6, 'Ab (NaOH)', 'middle', 12) + T(X(8.55), Y(.02) - 7, 'Aa (HCl)', 'middle', 12);
+    s += `<path d="M444 ${Y(.485)} H${X(7.1)} V254" fill="none" stroke="#2A2AE0" stroke-width="1.6" stroke-dasharray="7 4"/><path d="${d}" fill="none" stroke="#E3191B" stroke-width="2.8"/>` + P.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#fff" stroke="#E3191B" stroke-width="2"/>`).join('');
+    s += caja(476, 78, 88, 30) + T(520, 98, 'pKa ≈ 7,1') + `<path d="M560 108 L${X(7.07)} ${Y(.51)}" stroke="#16222A" stroke-width="1.6"/>`;
     s += marco(6, 298, 372, 158) + `<g transform="translate(12 312) scale(.84)">${vasoB(178, 48, 'rgba(120,200,235,.55)', 50)}${PHM('pH = 7,10').replace('font-size:16px', 'font-size:14px')}</g><g transform="translate(196 316) scale(.78)">${ESP('λ = 615 nm', '')}</g>` + caja(26, 426, 80, 24) + T(66, 443, 'pH-metro') + caja(218, 426, 136, 24) + T(286, 443, 'Espectrofotómetro');
-    s += marco(386, 314, 376, 142) + caja(394, 340, 196, 74, '#D5EAF9') + T(402, 382, 'pH = pKa + log', 'start', 13.5) + T(546, 367, `A − A${sub('HIn')}`, 'middle', 14) + '<path d="M508 377 H584" stroke="#16222A" stroke-width="1.6"/>' + T(546, 398, `A${sub('In⁻')} − A`, 'middle', 14);
-    s += caja(598, 324, 158, 122) + [['A: absorbancia a 615 nm', 344], [`A${sub('HIn')}: absorbancia de la`, 368], ['forma ácida (amarilla)', 385], [`A${sub('In⁻')}: absorbancia de la`, 411], ['forma básica (azul)', 428]].map(([t, y], i) => T(i === 2 || i === 4 ? 618 : 604, y, t, 'start', 12)).join('');
+    s += marco(386, 314, 376, 142) + caja(394, 340, 196, 74, '#D5EAF9') + T(402, 382, 'pH = pKa + log', 'start', 13.5) + T(546, 367, `A − A${sub('a')}`, 'middle', 14) + '<path d="M508 377 H584" stroke="#16222A" stroke-width="1.6"/>' + T(546, 398, `A${sub('b')} − A`, 'middle', 14);
+    s += caja(598, 324, 158, 122) + [['A: absorbancia a 615 nm', 344], [`A${sub('a')}: absorbancia de la`, 368], ['forma ácida (amarilla)', 385], [`A${sub('b')}: absorbancia de la`, 411], ['forma básica (azul)', 428]].map(([t, y], i) => T(i === 2 || i === 4 ? 618 : 604, y, t, 'start', 12)).join('');
     const av = x => `<path d="M${x + 36} 484 L${x + 64} 536 H${x + 8} Z" fill="#fff" stroke="#E3191B" stroke-width="6" stroke-linejoin="round"/><text x="${x + 36}" y="531" text-anchor="middle" style="font:700 30px var(--sans)" fill="#E3191B">!</text>`;
     s += marco(6, 464, 372, 100, '#E3191B') + av(14) + ['Calibrar el', 'pH-metro', 'antes.'].map((t, i) => T(92, 494 + i * 21, t, 'start', 16)).join('');
     [['4,00', '#F2A9B5'], ['7,00', '#A6DBA0'], ['10,00', '#A5D5F2']].forEach(([p, c], i) => { const x = 210 + i * 54; s += `<rect x="${x + 6}" y="474" width="32" height="13" rx="3" fill="#8A979E" stroke="#4A5A63"/><path d="M${x + 6} 487 H${x + 38} Q${x + 46} 494 ${x + 46} 502 V550 Q${x + 46} 556 ${x + 40} 556 H${x + 4} Q${x - 2} 556 ${x - 2} 550 V502 Q${x - 2} 494 ${x + 6} 487 Z" fill="${c}" stroke="#4A5A63" stroke-width="1.6"/><rect x="${x + 1}" y="506" width="42" height="36" rx="3" fill="#fff"/>` + T(x + 22, 521, 'pH', 'middle', 12) + T(x + 22, 537, p, 'middle', 12); });
     s += marco(386, 464, 376, 100, '#E3191B') + av(394) + ['Cubetas por', 'las caras', 'esmeriladas.'].map((t, i) => T(472, 494 + i * 21, t, 'start', 16)).join('');
     s += `<g transform="translate(640 472)"><path d="M0 10 L12 0 H52 V72 L40 82 H0 Z" fill="#F1F6F9" stroke="#16222A" stroke-width="1.8" stroke-linejoin="round"/><rect x="1" y="36" width="38" height="45" fill="#4AA3E3" opacity=".85"/><path d="M40 10 L52 0 V72 L40 82 Z" fill="#8FA3AE" opacity=".45"/><path d="M0 10 L12 0 V72 L0 82 Z" fill="#8FA3AE" opacity=".35"/><path d="M0 10 H40 V82 M40 10 L52 0" fill="none" stroke="#16222A" stroke-width="1.8"/><path d="M-34 46 H-10 m-8 -6 l9 6 l-9 6 M88 46 H62 m8 -6 l-9 6 l9 6" fill="none" stroke="#1A1AE6" stroke-width="4"/></g>`;
-    $('#fig191').innerHTML = `<svg viewBox="0 0 768 570" role="img" aria-label="Cinco matraces con azul de bromotimol, de amarillo a pH 5,5 a azul a pH 8,5; gráfico sigmoideo de la absorbancia a 615 nm en función del pH con pKa indicado como 7,1; pH-metro, espectrofotómetro, ecuación y dos advertencias: calibrar el pH-metro antes y tomar las cubetas por las caras esmeriladas.">${s}</svg>`;
+    $('#fig191').innerHTML = `<svg viewBox="0 0 768 570" role="img" aria-label="Cinco matraces con azul de bromotimol, de amarillo a pH 5,9 a azul verdoso a pH 7,7; gráfico sigmoideo de la absorbancia a 615 nm en función del pH con pKa indicado como 7,1; pH-metro, espectrofotómetro, ecuación y dos advertencias: calibrar el pH-metro antes y tomar las cubetas por las caras esmeriladas.">${s}</svg>`;
   })();
 
   (function residuos() {
@@ -1517,7 +1525,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <h4>Registro</h4>
     <label class="chk no-print"><input type="checkbox" id="me-ver">Mostrar el pH verdadero según el modelo</label>
     <div class="bitacora" id="me-bit" data-informe="Registro de la mesada virtual" data-orden="7"></div>
-    <p class="modelo"><b>Modelo.</b> <b>Del manual:</b> volúmenes y concentraciones, p<i>K</i><sub>a2</sub> del ácido fosfórico = 7,20 (cuadro A.16), <i>A</i><sub>a</sub> = 0,02 y <i>A</i><sub>b</sub> = 0,95 (ejemplo de 19.7), de donde sale la absortividad de la forma básica. <b>No son del manual:</b> el pH de los buffers se corrige por fuerza iónica con la ecuación de Davies (coincide dentro de 0,05 con la tabla de Sørensen para buffer 0,1 M); el ${PKA} del indicador vale 7,12 a fuerza iónica 0,1 M (Schill, citado en ADMET &amp; DMPK, 2023) y se lo lleva a 7,30 a dilución infinita, el extremo del intervalo de 19.7. Son supuestos ilustrativos los errores: hasta 0,3 de corrimiento sin calibrar, 6 % de pendiente con un solo patrón, ± 0,01 en el pH, ± 0,002 en la absorbancia, la huella en la cubeta y el resto de 8 % si no se la enjuaga.</p>`;
+    <p class="modelo"><b>Modelo.</b> <b>Datos de la práctica:</b> volúmenes y concentraciones, p<i>K</i><sub>a2</sub> del ácido fosfórico = 7,20 (cuadro A.16), <i>A</i><sub>a</sub> = 0,02 y <i>A</i><sub>b</sub> = 0,95 (ejemplo de 19.7), de donde sale la absortividad de la forma básica. <b>Valores del modelo:</b> el pH de los buffers se corrige por fuerza iónica con la ecuación de Davies (coincide dentro de 0,05 con la tabla de Sørensen para buffer 0,1 M); el ${PKA} del indicador vale 7,12 a fuerza iónica 0,1 M (Schill, citado en ADMET &amp; DMPK, 2023) y se lo lleva a 7,30 a dilución infinita, el extremo del intervalo de 19.7. Son supuestos ilustrativos los errores: hasta 0,3 de corrimiento sin calibrar, 6 % de pendiente con un solo patrón, ± 0,01 en el pH, ± 0,002 en la absorbancia, la huella en la cubeta y el resto de 8 % si no se la enjuaga.</p>`;
   let S;
   const nueva = () => ({ v: 1, i: 3, sesgo: +(U(.15, .3) * (Math.random() < .5 ? -1 : 1)).toFixed(3), fino: +U(-.012, .012).toFixed(4), cero: null, phAnt: 7, cub: null, uPH: null, uA: null,
     s: SOL.map(() => ({ va: null, vb: null, pH: null, I: null, lee: null, ind: 0, enr: false, mez: false, desp: U(.35, 1.6), A: null, l: null, av: [] })) });
@@ -1638,7 +1646,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <div class="botones"><button class="btn ghost sm" type="button" data-l="433">433 nm</button><button class="btn ghost sm" type="button" data-l="iso">Punto isosbéstico</button><button class="btn ghost sm" type="button" data-l="615">615 nm</button></div></div>
       <div class="readouts" id="es-ro"></div></div>
     <div class="explain" id="es-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Mezcla de dos especies con la concentración de la práctica (1,00 mL de indicador al 0,04 % en 25 mL, cubeta de 1 cm) y ${PKA} = 7,1. <b>Del manual:</b> <i>A</i> = 0,02 y 0,95 a 615 nm. <b>No es del manual:</b> la forma de los espectros, armada con bandas ilustrativas (máximos cerca de 433 y 616 nm), ni los ± 0,005 de absorbancia. El punto isosbéstico sale de ese modelo: el valor real hay que leerlo en los espectros medidos en el paso 4.</p>`;
+    <p class="modelo"><b>Modelo.</b> Mezcla de dos especies con la concentración de la práctica (1,00 mL de indicador al 0,04 % en 25 mL, cubeta de 1 cm) y ${PKA} = 7,1. <b>Datos de la práctica:</b> <i>A</i> = 0,02 y 0,95 a 615 nm. <b>Valor del modelo:</b> la forma de los espectros, armada con bandas ilustrativas (máximos cerca de 433 y 616 nm), ni los ± 0,005 de absorbancia. El punto isosbéstico sale de ese modelo: el valor real hay que leerlo en los espectros medidos en el paso 4.</p>`;
   const ISO = (() => { let a = 450, b = 560; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (EA(m) > EB(m)) a = m; else b = m; } return Math.round(a); })();
   function pintarEsp() {
     const p = +$('#es-p').value, l = +$('#es-l').value, f = frac(p, PK_REF), a = x => EA(x) * C_IND, b = x => EB(x) * C_IND, m = x => a(x) * (1 - f) + b(x) * f;
@@ -1669,7 +1677,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <label class="campo"><span>Incertidumbre de cada absorbancia: <b id="er-l2"></b></span><input type="range" id="er-a" min="0.001" max="0.02" step="0.001" value="0.005"></label>
       <label class="campo"><span>Incertidumbre del volumen de indicador: <b id="er-l3"></b></span><input type="range" id="er-v" min="0" max="5" step="0.5" value="1"></label>
       <div class="explain" id="er-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Propagación en cuadratura (A.5.6) de la ecuación 19.2, con <i>A</i><sub>a</sub> = 0,02, <i>A</i><sub>b</sub> = 0,95 y ${PKA} = 7,1. Los valores iniciales de los controles son supuestos; la pipeta graduada de 10 mL (± 0,05 mL, cuadro A.8) equivale a 5 %. Los puntos 19:1 y 1:19 no están en el manual. No incluye errores sistemáticos de calibración.</p>`;
+    <p class="modelo"><b>Modelo.</b> Propagación en cuadratura (A.5.6) de la ecuación 19.2, con <i>A</i><sub>a</sub> = 0,02, <i>A</i><sub>b</sub> = 0,95 y ${PKA} = 7,1. Los valores iniciales de los controles son supuestos; la pipeta graduada de 10 mL (± 0,05 mL, cuadro A.8) equivale a 5 %. Los puntos 19:1 y 1:19 son un agregado para comparar. No incluye errores sistemáticos de calibración.</p>`;
   function uPK(pH, up, ua, uv) {
     const A = AA + (AB - AA) * frac(pH, PK_REF), n = A - AA, d = AB - A, w = x => Math.hypot(ua, uv * x), k = .4343, r = [k * (1 / n + 1 / d) * w(A), k / n * w(AA), k / d * w(AB)];
     return Math.hypot(up, ...r);
@@ -1696,7 +1704,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <label class="campo"><span>Volumen agregado: <b id="ti-l"></b></span><input type="range" id="ti-v" min="0" max="40" step="0.05" value="20"></label>
       <div class="ti-fila"><div id="ti-er"></div><div class="readouts" id="ti-ro" style="grid-template-columns:1fr"></div></div>
       <div class="explain" id="ti-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Balance de cargas y de masas a 25 °C, sin corrección por fuerza iónica. <b>Del manual:</b> ${PKA} del ácido acético (4,74) y del ion amonio (9,25), cuadro A.16; intervalos de viraje, cuadro A.19. <b>No es del manual:</b> el criterio de “sirve”, que el viraje completo caiga a menos de 0,10 mL del punto de equivalencia, y los colores de la heliantina y la fenolftaleína, aproximados.</p>`;
+    <p class="modelo"><b>Modelo.</b> Balance de cargas y de masas a 25 °C, sin corrección por fuerza iónica. <b>Datos de la práctica:</b> ${PKA} del ácido acético (4,74) y del ion amonio (9,25), cuadro A.16; intervalos de viraje, cuadro A.19. <b>Valor del modelo:</b> el criterio de “sirve”, que el viraje completo caiga a menos de 0,10 mL del punto de equivalencia, y los colores de la heliantina y la fenolftaleína, aproximados.</p>`;
   const IND = { btb: ['azul de bromotimol', 6.0, 7.6], hel: ['heliantina', 3.1, 4.4, [226, 70, 50], [246, 186, 70]], fen: ['fenolftaleína', 8.2, 10.0, [250, 250, 250], [226, 60, 150]] };
   function phTit(t, V) {
     const vt = 25 + V, ca = 2.5 / vt, ct = .1 * V / vt, g = pH => {

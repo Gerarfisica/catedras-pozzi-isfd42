@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -424,9 +432,9 @@ sup,sub{line-height:0}
 
 /* Tablas */
 #cuadro-56-1 textarea,#tabla-prob textarea,#tabla-con textarea{width:100%;border:1px solid var(--rule);border-radius:8px;padding:6px 8px;font-family:var(--sans);font-size:15px;line-height:1.4;resize:vertical;min-height:58px;field-sizing:content;background:var(--sheet)}
-#cuadro-56-1{min-width:680px}
-#cuadro-56-1 th:first-child{width:22%}
-#cuadro-56-1 td:last-child{width:19%}
+#cuadro-56-1{min-width:780px}
+#cuadro-56-1 th:first-child{width:18%}
+#cuadro-56-1 td:last-child{width:17%}
 #tabla-tit{min-width:0}
 #tabla-tit td input,#tabla-con td input,#tabla-con td select,#tabla-prob td select,#cuadro-56-1 td select{border-color:var(--rule)}
 #tabla-tit td{width:26%}
@@ -462,7 +470,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -498,12 +506,11 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
   <p>Fundamento de los ensayos cualitativos:</p>
   <ul class="orig">
     <li><b>Agua oxigenada:</b> el titanio(IV) forma con el H<sub>2</sub>O<sub>2</sub> un peroxocomplejo amarillo anaranjado.</li>
-    <li><b>Hipocloritos:</b> oxidan el yoduro a yodo en medio ácido, lo que da color pardo y azul con el almidón (ver QA-YOD-002).</li>
+    <li><b>Hipocloritos:</b> oxidan el yoduro a yodo en medio ácido, lo que da color pardo y azul con el almidón (ver QA-YOD-002). El agua oxigenada hace lo mismo: un positivo se interpreta junto con el ensayo de titanio.</li>
     <li><b>Ácido salicílico:</b> con el Fe<sup>3+</sup> forma un complejo violeta, característico de los fenoles.</li>
     <li><b>Formol:</b> en caliente, en medio ácido y con Fe<sup>3+</sup>, el formaldehído reacciona con las proteínas de la leche y produce un color violeta.</li>
   </ul>
-<div class="nota extra obs"><p><b>El título promete “componentes funcionales” y el capítulo no los trata.</b> Todos los ensayos buscan neutralizantes y conservantes no permitidos en leche. Convendría cambiar el título o agregar un ensayo de un componente funcional.</p></div>
-<div class="nota extra obs"><p><b>El agua oxigenada también da positivo en el ensayo de hipocloritos.</b> En medio ácido oxida el yoduro a yodo, igual que el hipoclorito, y con almidón aparece el mismo azul. Por eso un positivo con KI se interpreta junto con el ensayo de titanio, que solo da el agua oxigenada. Se puede comprobar en <a href="#sim-mesada">la mesada</a>.</p></div>
+<div class="nota extra"><p><b>El agua oxigenada también da positivo en el ensayo de hipocloritos.</b> En medio ácido oxida el yoduro a yodo, igual que el hipoclorito, y con almidón aparece el mismo azul. Por eso un positivo con KI se interpreta junto con el ensayo de titanio, que solo da el agua oxigenada. Se puede comprobar en <a href="#sim-mesada">la mesada</a>.</p></div>
 
 </section>
 
@@ -519,12 +526,14 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="56.3, 56.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 56</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos de ensayo, gradilla, pipetas con propipeta, varilla de vidrio, embudo y papel de filtro, baño María, cápsula de porcelana, mufla, desecador, erlenmeyers, bureta y placa calefactora.</p>
-  <p><b>Reactivos.</b> Muestras de leche (y una leche testigo adicionada por el docente con cada sustancia), solución alcohólica de alizarina al 1 %, reactivo de titanio (lo prepara el docente: 2 g de TiO<sub>2</sub> con 25 mL de H<sub>2</sub>SO<sub>4</sub> concentrado, a ebullición bajo campana durante 2 horas; se enfría, se diluye con cuidado a 100 mL y se centrifuga), yoduro de potasio al 7 %, HCl diluido, almidón al 1 %, éter etílico, cloruro de hierro(III) al 0,5 % y al 10 % (este último con 0,2 mL de HCl al 25 % cada 10 mL), HCl 0,1 M, cloruro de calcio al 40 %, NaOH 0,1 M y fenolftaleína.</p>
+  <p><b>Materiales.</b> Tubos de ensayo, gradilla, pipetas con propipeta, varilla de vidrio, embudo y papel de filtro, baño María, cápsula de porcelana, mufla, desecador, erlenmeyers, bureta y placa calefactora. Vidrio de reloj, tubo con tapa o ampolla de decantación, pipetas aforadas de 20 y 50 mL, agua hervida, balanza, termómetro, goteros y campana.</p>
+  <p><b>Reactivos.</b> Muestras de leche (y una leche testigo adicionada por el docente con cada sustancia), solución alcohólica de alizarina al 1 %, reactivo de titanio (lo prepara el docente: 2 g de TiO<sub>2</sub> con 25 mL de H<sub>2</sub>SO<sub>4</sub> concentrado, a ebullición bajo campana durante 2 horas; se enfría, se diluye con cuidado a 100 mL y se centrifuga), yoduro de potasio al 7 %, HCl diluido, almidón al 1 %, éter etílico, cloruro de hierro(III) al 0,5 %, reactivo para formol (HCl concentrado con 1 mL de FeCl<sub>3</sub> al 10 % cada 500 mL; lo prepara y dosifica el docente, bajo campana), HCl 0,1 M, cloruro de calcio al 40 %, NaOH 0,1 M y fenolftaleína.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption></figure>
-<div class="nota extra obs"><p><b>Reactivo para el formol: revisar las proporciones.</b> La lista pide FeCl<sub>3</sub> al 10 % con muy poco HCl: 0,2 mL de HCl al 25 % cada 10 mL deja el ácido cerca de 0,15 M. El ensayo publicado por la FSSAI (India), llamado de Leach, es al revés: HCl concentrado con 1 mL de FeCl<sub>3</sub> al 10 % en 500 mL. Es posible que las cantidades estén invertidas. Además, el FeCl<sub>3</sub> al 10 % es de color pardo intenso y puede tapar el violeta. Conviene probarlo con la leche testigo antes de la clase. Si se usa HCl concentrado, va bajo campana y lo maneja el docente.</p></div>
-<div class="nota extra obs"><p><b>Faltan en la lista</b> el vidrio de reloj y un tubo con tapa o una ampolla para agitar con éter (paso 4), la pipeta aforada de 50 mL (paso 7), agua hervida, balanza, termómetro, goteros y campana. Tampoco está la concentración del “HCl diluido”.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 56.10</span></h3>
+<div class="nota extra"><p><b>Probalo antes de la clase</b> con leche adicionada y con leche sin formol. El límite de 0,02 % depende de cómo se haga el ensayo: hay que ver cuánto detecta el tuyo.</p></div>
+
+<div class="nota extra"><p><b>Qué concentración de HCl usar</b> en los pasos 3 y 4. Se define antes de la clase con la leche testigo adicionada: tiene que coagular y dar positivo en el ensayo.</p></div>
+
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 56.10</span></h3>
   <div class="fds-grid"><article class="fds"><h4>Leche (muestra alimentaria)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; descartar si está alterada</dd><dt>Estado de verificación</dt><dd>no requiere FDS; no consumir muestras manipuladas en el laboratorio</dd></dl></article>
 <article class="fds"><h4>Alizarina (solución alcohólica al 1 %) (C<sub>14</sub>H<sub>8</sub>O<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 por el etanol</dd><dt>Indicaciones de peligro</dt><dd>H225 (solvente); el sólido: H317 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Dióxido de titanio (TiO<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Según proveedor y clasificación vigente: sin pictograma o GHS08</dd><dt>Indicaciones de peligro</dt><dd>Depende de la forma y la clasificación del proveedor (H351 por inhalación en algunas FDS): pendiente</dd><dt>Estado de verificación</dt><dd>pendiente de revisión: la clasificación ha cambiado en los últimos años</dd></dl></article>
@@ -537,32 +546,39 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
 <article class="fds"><h4>Cloruro de calcio (CaCl<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Fenolftaleína (solución indicadora en etanol) (C<sub>20</sub>H<sub>14</sub>O<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS08"></span>GHS02 (llama), GHS08 (salud)</dd><dt>Indicaciones de peligro</dt><dd>H225, H341, H350, H361f (preliminar; la clasificación depende de la concentración de la solución)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS de la solución usada</dd></dl></article>
+<article class="fds"><h4>Formaldehído en solución (formol) (CH<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS06 GHS08"></span>GHS05, GHS06, GHS08</dd><dt>Indicaciones de peligro</dt><dd>H301, H311, H331, H314, H317, H341, H350</dd><dt>Estado de verificación</dt><dd>lo manipula solo el docente, bajo campana; confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Ácido clorhídrico concentrado (36 % a 37 %) (HCl)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314, H335 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Hipoclorito de sodio (lavandina, unos 55 g Cl/L) (NaClO)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS09"></span>GHS05, GHS09</dd><dt>Indicaciones de peligro</dt><dd>H314 (concentrado) o H315, H319 (diluido), H410; EUH031: libera gas tóxico en contacto con ácidos</dd><dt>Estado de verificación</dt><dd>no mezclar con ácidos ni con amoníaco fuera del procedimiento indicado</dd></dl></article>
+<article class="fds"><h4>Peróxido de hidrógeno (3 % a 6 %) (H<sub>2</sub>O<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS05"></span>Al 3 %, sin pictograma. De 5 % a menos de 8 %, GHS07; desde 8 %, GHS05</dd><dt>Indicaciones de peligro</dt><dd>Al 3 %, ninguna. De 5 % a menos de 8 %, H319; desde 8 %, H318 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Ácido salicílico (C<sub>7</sub>H<sub>6</sub>O<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS08"></span>GHS05, GHS07, GHS08</dd><dt>Indicaciones de peligro</dt><dd>H302, H318, H361d (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Carbonato de sodio anhidro (p.a.) (Na<sub>2</sub>CO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 </div>
-<div class="nota extra obs"><p><b>Fichas que faltan o que hay que revisar.</b></p><ul><li><b>No están las sustancias que se agregan a la leche testigo:</b> formol, hipoclorito, agua oxigenada, ácido salicílico y carbonato. La del formol es la más importante: una ficha de Agilent trae H301, H311, H331, H314, H317, H341 y <b>H350 (puede provocar cáncer)</b>.</li><li><b>HCl al 25 %:</b> se usa en el reactivo del formol y la ficha del ácido diluido llega a 1 N.</li><li><b>Dióxido de titanio:</b> el Tribunal de Justicia de la Unión Europea confirmó el 1/8/2025 la anulación de la clasificación europea como posible cancerígeno por inhalación.</li></ul></div>
+<div class="nota extra"><p>Se agregaron las fichas de las sustancias que se suman a la leche testigo y la del HCl concentrado. Sobre el dióxido de titanio: el Tribunal de Justicia de la Unión Europea confirmó el 1/8/2025 la anulación de la clasificación europea como posible cancerígeno por inhalación.</p></div>
+
 
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="56.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 56</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure id="figura-56-1"><div id="fig561" class="fig561"></div><figcaption><b>Figura 56.1:</b> Investigación de conservantes y aditivos en leche.</figcaption></figure>
-<div class="nota extra obs"><p><b>La figura 56.1 simplifica los tubos.</b> En el de hipocloritos, el azul aparece en el líquido, debajo de un coágulo blanco, y la figura no muestra el color pardo previo al almidón. El de ácido salicílico no termina en un tubo, sino en un vidrio de reloj con el residuo del éter (paso 4).</p></div>
+  <figure id="figura-56-1"><div id="fig561" class="fig561"></div><figcaption><b>Figura 56.1:</b> Investigación de conservantes y aditivos en leche. Los colores y los recipientes son los de los pasos.</figcaption></figure>
+
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <p class="parte"><span class="num">Parte 1</span>Ensayos cualitativos</p>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Carbonatos y bicarbonatos.</b> A 5 mL de leche agregar 2 o 3 gotas de alizarina y agitar. Positivo: rojo violáceo; negativo: amarillo.<br><a class="ir no-print" href="#sim-mesada" data-ens="car">Hacerlo en la mesada virtual →</a></div></li><li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Agua oxigenada.</b> A 10 mL de leche agregar 10 gotas de reactivo de titanio. Positivo: color amarillo.<br><a class="ir no-print" href="#sim-mesada" data-ens="per">Hacerlo en la mesada virtual →</a></div></li><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Hipocloritos.</b> A 5 mL de leche agregar 1,5 mL de KI y observar. Agregar 4 mL de HCl diluido, mezclar con la varilla y observar el coágulo. Llevar 10 min a baño María a 85 °C, hasta que el coágulo flote. Enfriar y observar el coágulo y el líquido. Agregar 1 mL de almidón por debajo del coágulo. Positivo: pardo rojizo sin almidón y azul con almidón.<br><a class="ir no-print" href="#sim-mesada" data-ens="clo">Hacerlo en la mesada virtual →</a></div></li><li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Ácido salicílico.</b> Coagular 5 mL de leche con gotas de HCl y filtrar. Bajo campana, agitar el filtrado con 2 mL de éter, separar la capa etérea y evaporarla en un vidrio de reloj sobre baño María tibio, sin llamas. Agregar al residuo gotas de FeCl<sub>3</sub> al 0,5 %. Positivo: color violeta.<br><a class="ir no-print" href="#sim-mesada" data-ens="sal">Hacerlo en la mesada virtual →</a></div></li><li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div><b>Formol.</b> A 2 mL de leche agregar 10 mL del reactivo de FeCl<sub>3</sub> al 10 % con HCl. Calentar a ebullición suave durante un minuto. Positivo (más de 0,02 % m/v): color violeta.<br><a class="ir no-print" href="#sim-mesada" data-ens="for">Hacerlo en la mesada virtual →</a></div></li></ol>
-<div class="nota extra obs"><p><b>Paso 1: una leche fresca no da amarillo con alizarina.</b> La leche normal tiene pH 6,6 a 6,8, justo donde la alizarina está virando. Un curso de análisis de leche describe de pardo rojizo a lila para la leche normal, <b>amarillo para la ácida</b> y violeta para la alcalina. Con la regla del manual, una leche buena puede parecer dudosa. Conviene comparar siempre con una leche fresca sin adulterar, tratada igual.</p></div>
-<div class="nota extra obs"><p><b>Un negativo tiene límites.</b></p><ul><li><b>Neutralización justa:</b> si se agrega solo lo necesario para volver a pH 6,7, la alizarina no lo ve. Para eso está la parte 2. Se puede probar en <a href="#sim-neu">el segundo simulador</a>.</li><li><b>Agua oxigenada:</b> las enzimas de la leche cruda la descomponen. Hay que analizar enseguida.</li><li><b>Hipoclorito:</b> reacciona con la materia orgánica de la leche y también se pierde.</li><li><b>Formol:</b> por debajo de 0,02 % el ensayo da negativo aunque haya. Y con mucho formol, otro ensayo con hierro pierde sensibilidad (norma ecuatoriana NTE INEN 1500).</li></ul></div>
-<div class="nota extra obs"><p><b>Paso 4: evaporar éter hasta un residuo contradice el anexo A.3.3,</b> que dice “no evaporarlo hasta sequedad”, porque puede concentrar peróxidos explosivos. Son solo 2 mL, pero conviene aclarar que se usa éter de un frasco recién abierto o controlado, y que se deja un resto de líquido.</p></div>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Carbonatos y bicarbonatos.</b> A 5 mL de leche agregar 2 o 3 gotas de alizarina y agitar. Positivo: rojo violáceo; negativo: igual que una leche fresca testigo, de pardo rojizo a lila. El amarillo es de una leche ácida.<br><a class="ir no-print" href="#sim-mesada" data-ens="car">Hacerlo en la mesada virtual →</a></div></li><li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Agua oxigenada.</b> A 10 mL de leche agregar 10 gotas de reactivo de titanio. Positivo: color amarillo.<br><a class="ir no-print" href="#sim-mesada" data-ens="per">Hacerlo en la mesada virtual →</a></div></li><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Hipocloritos.</b> A 5 mL de leche agregar 1,5 mL de KI y observar. Agregar 4 mL de HCl diluido, mezclar con la varilla y observar el coágulo. Llevar 10 min a baño María a 85 °C, hasta que el coágulo flote. Enfriar y observar el coágulo y el líquido. Agregar 1 mL de almidón por debajo del coágulo. Positivo: pardo rojizo sin almidón y azul con almidón; confirmar con el ensayo de titanio que no sea agua oxigenada.<br><a class="ir no-print" href="#sim-mesada" data-ens="clo">Hacerlo en la mesada virtual →</a></div></li><li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Ácido salicílico.</b> Coagular 5 mL de leche con gotas de HCl y filtrar. Bajo campana, agitar el filtrado con 2 mL de éter, separar la capa etérea y evaporarla casi por completo, sin llegar a sequedad, en un vidrio de reloj sobre baño María tibio, sin llamas. Usar éter de un frasco recién abierto o controlado. Agregar al residuo gotas de FeCl<sub>3</sub> al 0,5 %. Positivo: color violeta.<br><a class="ir no-print" href="#sim-mesada" data-ens="sal">Hacerlo en la mesada virtual →</a></div></li><li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div><b>Formol.</b> Bajo campana, a 5 mL de leche el docente agrega 5 mL del reactivo para formol. Llevar 5 minutos a baño de agua hirviente. Positivo (más de 0,02 % m/v): color violeta o rosado pardusco.<br><a class="ir no-print" href="#sim-mesada" data-ens="for">Hacerlo en la mesada virtual →</a></div></li></ol>
+
+<div class="nota extra"><p><b>Un negativo tiene límites.</b></p><ul><li><b>Neutralización justa:</b> si se agrega solo lo necesario para volver a pH 6,7, la alizarina no lo ve. Para eso está la parte 2. Se puede probar en <a href="#sim-neu">el segundo simulador</a>.</li><li><b>Agua oxigenada:</b> las enzimas de la leche cruda la descomponen. Hay que analizar enseguida.</li><li><b>Hipoclorito:</b> reacciona con la materia orgánica de la leche y también se pierde.</li><li><b>Formol:</b> por debajo de 0,02 % el ensayo da negativo aunque haya. Y con mucho formol, otro ensayo con hierro pierde sensibilidad (norma ecuatoriana NTE INEN 1500).</li></ul></div>
+
   <p class="parte"><span class="num">Parte 2</span>Alcalinidad de cenizas (carbonato de sodio)</p>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Pesar 20 mL de leche en una cápsula tarada, evaporar a baño María y calcinar en mufla a 530 °C a 550 °C hasta cenizas blancas. Enfriar en desecador.</div></li><li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Trasvasar las cenizas a un erlenmeyer con pequeñas porciones de agua hervida. Agregar 50,00 mL de HCl 0,1 M y hervir 5 min para eliminar el CO<sub>2</sub>.</div></li><li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Enfriar, agregar 30 mL de CaCl<sub>2</sub> al 40 % (que precipita los fosfatos, para que no interfieran en la titulación). Dejar reposar 5 min, agregar 5 gotas de fenolftaleína y titular el exceso de ácido con NaOH 0,1 M.<br><a class="ir no-print" href="#sim-tit">Practicar la titulación →</a></div></li><li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Procesar del mismo modo una leche testigo sin adulterar.</div></li></ol><div class="nota extra obs"><p><b>Paso 6: “pesar 20 mL”.</b> Una balanza da masa, y la ecuación 56.1 usa volumen. O se miden 20 mL con pipeta aforada, o se pesan y se divide por la densidad: 20 mL son unos 20,6 g.</p></div>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Medir 20,00 mL de leche con pipeta aforada en una cápsula, evaporar a baño María y calcinar en mufla a 530 °C a 550 °C hasta cenizas blancas. Enfriar en desecador.</div></li><li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Trasvasar las cenizas a un erlenmeyer con pequeñas porciones de agua hervida. Agregar 50,00 mL de HCl 0,1 M y hervir 5 min para eliminar el CO<sub>2</sub>.</div></li><li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Enfriar, agregar 30 mL de CaCl<sub>2</sub> al 40 % (que precipita los fosfatos, para que no interfieran en la titulación). Dejar reposar 5 min, agregar 5 gotas de fenolftaleína y titular el exceso de ácido con NaOH 0,1 M.<br><a class="ir no-print" href="#sim-tit">Practicar la titulación →</a></div></li><li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Procesar del mismo modo una leche testigo sin adulterar, del mismo tipo que la muestra (cruda, pasteurizada o larga vida).</div></li></ol>
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="56.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 56</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El reactivo de titanio contiene ácido sulfúrico concentrado: lo prepara y manipula el docente, bajo campana, con protección facial. El éter es extremadamente inflamable: ninguna llama encendida en el laboratorio mientras se usa. El HCl y el FeCl<sub>3</sub> concentrados son corrosivos. La mufla y las cápsulas calientes producen quemaduras graves: usar pinzas largas y guantes térmicos. Usar anteojos de seguridad.</p>
-  <p><b>Residuos:</b> las soluciones ácidas se neutralizan antes de descartarlas; el éter se recoge en el frasco de solventes no halogenados; las leches adicionadas con formol se recogen aparte (anexo A.3).</p>
-  <figure><div class="residuos" id="residuos"></div><figcaption><span class="tag">Complementario</span> Destino de cada tubo. En violeta, lo que el párrafo no menciona.</figcaption></figure>
-<div class="nota extra obs"><p><b>Riesgos y residuos que el párrafo no menciona.</b></p><ul><li><b>Formol:</b> es tóxico y cancerígeno. El docente prepara la leche testigo, y el paso 5, que hierve una mezcla ácida con formol, va bajo campana. El cuadro A.4 no tiene una categoría para el formol.</li><li><b>Ácido sobre hipoclorito libera Cl<sub>2</sub></b> (cuadro A.3). Por eso en el paso 3 el KI va primero. Nunca acidificar la lavandina que sobró.</li><li><b>Los tubos con FeCl<sub>3</sub></b> van a metales pesados: el hierro figura en el cuadro A.4.</li><li><b>El yodo</b> se reduce con tiosulfato antes de descartar (A.3.3).</li></ul></div>
+  <p>El reactivo de titanio contiene ácido sulfúrico concentrado: lo prepara y manipula el docente, bajo campana, con protección facial. El éter es extremadamente inflamable: ninguna llama encendida en el laboratorio mientras se usa. El HCl y el FeCl<sub>3</sub> concentrados son corrosivos. La mufla y las cápsulas calientes producen quemaduras graves: usar pinzas largas y guantes térmicos. Usar anteojos de seguridad. El formol es tóxico y cancerígeno: el docente prepara la leche testigo, y el paso 5 va bajo campana. En el paso 3, el KI va siempre antes que el HCl; nunca acidificar la lavandina, porque libera cloro gaseoso.</p>
+  <p><b>Residuos:</b> las soluciones ácidas se neutralizan antes de descartarlas; el éter se recoge en el frasco de solventes no halogenados; las leches adicionadas con formol se recogen aparte (anexo A.3), junto con los tubos del ensayo de formol. Los tubos con FeCl<sub>3</sub> van a metales pesados. Los que tienen yodo se tratan con tiosulfato hasta que pierden el color, antes de neutralizar.</p>
+  <figure><div class="residuos" id="residuos"></div><figcaption><span class="tag">Complementario</span> Destino de cada tubo. En violeta, los detalles.</figcaption></figure>
+<div class="nota extra"><p><b>El motivo de cada cuidado.</b></p><ul><li><b>Formol:</b> es tóxico y cancerígeno. Se junta aparte y se consulta al gestor.</li><li><b>Ácido sobre hipoclorito libera Cl<sub>2</sub></b> (cuadro A.3). Por eso en el paso 3 el KI va primero. Nunca acidificar la lavandina que sobró.</li><li><b>Los tubos con FeCl<sub>3</sub></b> van a metales pesados: el hierro figura en el cuadro A.4.</li><li><b>El yodo</b> se reduce con tiosulfato antes de descartar (A.3.3).</li></ul></div>
 
 </section>
 
@@ -577,11 +593,12 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
 
 <section class="hoja" id="datos" data-titulo="Datos y observaciones" data-ref="56.6">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 56</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
-  <div data-informe="Cuadro 56.1: Resultados de los ensayos cualitativos" data-orden="1"><div class="tabla-wrap"><table class="reg" id="cuadro-56-1"><thead><tr><th>Ensayo</th><th>Muestra</th><th>Testigo adicionado</th><th>Resultado</th></tr></thead><tbody><tr><th scope="row">Carbonatos (alizarina)</th><td><textarea id="mu-car" data-guardar rows="2" aria-label="Muestra, Carbonatos (alizarina)"></textarea></td><td><textarea id="ad-car" data-guardar rows="2" aria-label="Testigo adicionado, Carbonatos (alizarina)"></textarea></td><td><select id="re-car" data-guardar aria-label="Resultado, Carbonatos (alizarina)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr><tr><th scope="row">Agua oxigenada (titanio)</th><td><textarea id="mu-per" data-guardar rows="2" aria-label="Muestra, Agua oxigenada (titanio)"></textarea></td><td><textarea id="ad-per" data-guardar rows="2" aria-label="Testigo adicionado, Agua oxigenada (titanio)"></textarea></td><td><select id="re-per" data-guardar aria-label="Resultado, Agua oxigenada (titanio)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr><tr><th scope="row">Hipocloritos (KI y almidón)</th><td><textarea id="mu-clo" data-guardar rows="2" aria-label="Muestra, Hipocloritos (KI y almidón)"></textarea></td><td><textarea id="ad-clo" data-guardar rows="2" aria-label="Testigo adicionado, Hipocloritos (KI y almidón)"></textarea></td><td><select id="re-clo" data-guardar aria-label="Resultado, Hipocloritos (KI y almidón)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr><tr><th scope="row">Ácido salicílico (FeCl<sub>3</sub>)</th><td><textarea id="mu-sal" data-guardar rows="2" aria-label="Muestra, Ácido salicílico (FeCl3)"></textarea></td><td><textarea id="ad-sal" data-guardar rows="2" aria-label="Testigo adicionado, Ácido salicílico (FeCl3)"></textarea></td><td><select id="re-sal" data-guardar aria-label="Resultado, Ácido salicílico (FeCl3)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr><tr><th scope="row">Formol (FeCl<sub>3</sub> y HCl)</th><td><textarea id="mu-for" data-guardar rows="2" aria-label="Muestra, Formol (FeCl3 y HCl)"></textarea></td><td><textarea id="ad-for" data-guardar rows="2" aria-label="Testigo adicionado, Formol (FeCl3 y HCl)"></textarea></td><td><select id="re-for" data-guardar aria-label="Resultado, Formol (FeCl3 y HCl)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr></tbody></table></div>
+  <div data-informe="Cuadro 56.1: Resultados de los ensayos cualitativos" data-orden="1"><div class="tabla-wrap"><table class="reg" id="cuadro-56-1"><thead><tr><th>Ensayo</th><th>Muestra</th><th>Testigo sin adulterar</th><th>Testigo adicionado</th><th>Resultado</th></tr></thead><tbody><tr><th scope="row">Carbonatos (alizarina)</th><td><textarea id="mu-car" data-guardar rows="2" aria-label="Muestra, Carbonatos (alizarina)"></textarea></td><td><textarea id="na-car" data-guardar rows="2" aria-label="Testigo sin adulterar, Carbonatos (alizarina)"></textarea></td><td><textarea id="ad-car" data-guardar rows="2" aria-label="Testigo adicionado, Carbonatos (alizarina)"></textarea></td><td><select id="re-car" data-guardar aria-label="Resultado, Carbonatos (alizarina)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr><tr><th scope="row">Agua oxigenada (titanio)</th><td><textarea id="mu-per" data-guardar rows="2" aria-label="Muestra, Agua oxigenada (titanio)"></textarea></td><td><textarea id="na-per" data-guardar rows="2" aria-label="Testigo sin adulterar, Agua oxigenada (titanio)"></textarea></td><td><textarea id="ad-per" data-guardar rows="2" aria-label="Testigo adicionado, Agua oxigenada (titanio)"></textarea></td><td><select id="re-per" data-guardar aria-label="Resultado, Agua oxigenada (titanio)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr><tr><th scope="row">Hipocloritos (KI y almidón)</th><td><textarea id="mu-clo" data-guardar rows="2" aria-label="Muestra, Hipocloritos (KI y almidón)"></textarea></td><td><textarea id="na-clo" data-guardar rows="2" aria-label="Testigo sin adulterar, Hipocloritos (KI y almidón)"></textarea></td><td><textarea id="ad-clo" data-guardar rows="2" aria-label="Testigo adicionado, Hipocloritos (KI y almidón)"></textarea></td><td><select id="re-clo" data-guardar aria-label="Resultado, Hipocloritos (KI y almidón)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr><tr><th scope="row">Ácido salicílico (FeCl<sub>3</sub>)</th><td><textarea id="mu-sal" data-guardar rows="2" aria-label="Muestra, Ácido salicílico (FeCl3)"></textarea></td><td><textarea id="na-sal" data-guardar rows="2" aria-label="Testigo sin adulterar, Ácido salicílico (FeCl3)"></textarea></td><td><textarea id="ad-sal" data-guardar rows="2" aria-label="Testigo adicionado, Ácido salicílico (FeCl3)"></textarea></td><td><select id="re-sal" data-guardar aria-label="Resultado, Ácido salicílico (FeCl3)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr><tr><th scope="row">Formol (FeCl<sub>3</sub> y HCl)</th><td><textarea id="mu-for" data-guardar rows="2" aria-label="Muestra, Formol (FeCl3 y HCl)"></textarea></td><td><textarea id="na-for" data-guardar rows="2" aria-label="Testigo sin adulterar, Formol (FeCl3 y HCl)"></textarea></td><td><textarea id="ad-for" data-guardar rows="2" aria-label="Testigo adicionado, Formol (FeCl3 y HCl)"></textarea></td><td><select id="re-for" data-guardar aria-label="Resultado, Formol (FeCl3 y HCl)"><option value="">Elegir…</option><option>Positivo</option><option>Negativo</option><option>No permite decidir</option></select></td></tr></tbody></table></div>
   <p class="cuadro-cap"><b>Cuadro 56.1:</b> Resultados de los ensayos cualitativos.</p></div>
   <div class="botones no-print"><label class="campo">Muestra de la mesada<select id="c-mue"></select></label><button class="btn ghost sm" type="button" id="c-traer">Traer lo registrado</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button><button class="btn warn sm" type="button" id="c-borrar">Vaciar el cuadro</button></div>
   <p class="note no-print" id="c-aviso" aria-live="polite">“Traer” completa solo las casillas vacías: lo que veas en la mesada real va primero. El resultado lo decidís vos.</p>
-<div class="nota extra obs"><p><b>El cuadro no tiene lugar para la leche sin adulterar ni para la parte 2.</b> Un testigo adicionado muestra cómo se ve un positivo; hace falta también uno sin adulterar para ver el negativo. Los datos de la titulación tienen su planilla en <a href="#calculos">56.7</a>.</p></div>
+<div class="nota extra"><p>Los datos de la titulación tienen su planilla en <a href="#calculos">56.7</a>.</p></div>
+
   <div class="bloque-extra" id="problema"><span class="tag">Complementario</span><h3 style="margin-top:4px">Muestras problema</h3>
   <p>Cinco leches sin rótulo. Ensayalas en <a href="#sim-mesada">la mesada</a> y decidí qué tiene cada una. Una de ellas necesita además <a href="#sim-tit">la titulación</a>.</p>
   <div data-informe="Identificación de las muestras problema" data-orden="4"><div class="tabla-wrap"><table class="reg" id="tabla-prob"><thead><tr><th>Muestra</th><th>Tiene…</th><th>Ensayos que lo prueban</th></tr></thead><tbody><tr><th scope="row">Problema A</th><td><select id="pr-A" data-guardar aria-label="Qué tiene el problema A"><option value="">Elegir…</option><option>Nada de lo investigado</option><option>Carbonato o bicarbonato</option><option>Agua oxigenada</option><option>Hipoclorito</option><option>Ácido salicílico</option><option>Formol</option></select></td><td><textarea id="pj-A" data-guardar rows="2" aria-label="Pruebas del problema A"></textarea></td></tr><tr><th scope="row">Problema B</th><td><select id="pr-B" data-guardar aria-label="Qué tiene el problema B"><option value="">Elegir…</option><option>Nada de lo investigado</option><option>Carbonato o bicarbonato</option><option>Agua oxigenada</option><option>Hipoclorito</option><option>Ácido salicílico</option><option>Formol</option></select></td><td><textarea id="pj-B" data-guardar rows="2" aria-label="Pruebas del problema B"></textarea></td></tr><tr><th scope="row">Problema C</th><td><select id="pr-C" data-guardar aria-label="Qué tiene el problema C"><option value="">Elegir…</option><option>Nada de lo investigado</option><option>Carbonato o bicarbonato</option><option>Agua oxigenada</option><option>Hipoclorito</option><option>Ácido salicílico</option><option>Formol</option></select></td><td><textarea id="pj-C" data-guardar rows="2" aria-label="Pruebas del problema C"></textarea></td></tr><tr><th scope="row">Problema D</th><td><select id="pr-D" data-guardar aria-label="Qué tiene el problema D"><option value="">Elegir…</option><option>Nada de lo investigado</option><option>Carbonato o bicarbonato</option><option>Agua oxigenada</option><option>Hipoclorito</option><option>Ácido salicílico</option><option>Formol</option></select></td><td><textarea id="pj-D" data-guardar rows="2" aria-label="Pruebas del problema D"></textarea></td></tr><tr><th scope="row">Problema E</th><td><select id="pr-E" data-guardar aria-label="Qué tiene el problema E"><option value="">Elegir…</option><option>Nada de lo investigado</option><option>Carbonato o bicarbonato</option><option>Agua oxigenada</option><option>Hipoclorito</option><option>Ácido salicílico</option><option>Formol</option></select></td><td><textarea id="pj-E" data-guardar rows="2" aria-label="Pruebas del problema E"></textarea></td></tr></tbody></table></div></div><p class="note no-print">La clave la tiene tu docente.</p></div>
@@ -594,12 +611,12 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
   <div class="formula ec"><span class="up">Na<sub>2</sub>CO<sub>3</sub> (g L<sup>−1</sup>)</span> = <span class="frac"><span>n <em class="up">(mmol) × 52,99</em></span><span>V<sub class="up">leche</sub> <em class="up">(mL)</em></span></span><span class="eq-n up">(56.1)</span></div>
   <p>La leche normal tiene una alcalinidad de cenizas propia. Un valor claramente mayor que el de la leche testigo indica agregado de neutralizantes. <b>Ejemplo.</b> Si la muestra consume 3,10 mmol de HCl y el testigo 1,80 mmol, el exceso de 1,30 mmol en 20 mL equivale a 1,30 × 52,99/20 = 3,4 g L<sup>−1</sup> de Na<sub>2</sub>CO<sub>3</sub> agregado.</p>
   <p><b>Fuentes de error:</b> calcinación incompleta (cenizas grises), pérdida de CO<sub>2</sub> insuficiente, interferencia de fosfatos y falsos positivos por reactivos contaminados (por eso se usa el testigo).</p>
-<div class="nota extra obs"><p><b>El testigo tiene que ser del mismo tipo de leche.</b> El Código permite citrato de sodio, sin máximo, y fosfatos en la leche larga vida (art. 560 bis). Al calcinar, el citrato deja carbonato: 1 g/L de citrato de sodio dihidratado suma lo mismo que 0,54 g/L de Na<sub>2</sub>CO<sub>3</sub>. Una leche larga vida legal, comparada con una cruda, parece neutralizada.</p></div>
-<div class="nota extra obs"><p><b>Los números del ejemplo son altos.</b> La cuenta está bien, pero con los minerales habituales de la leche, y los fosfatos ya precipitados, se esperan unos 0,2 mmol en 20 mL y no 1,80. Es una estimación por balance de cargas, sin comprobar en el laboratorio. Y 3,4 g/L de carbonato en una leche fresca la llevarían a un pH cercano a 9: la alizarina ya lo mostraría.</p></div>
+<div class="nota extra"><p><b>El testigo tiene que ser del mismo tipo de leche.</b> El Código permite citrato de sodio, sin máximo, y fosfatos en la leche larga vida (art. 560 bis). Al calcinar, el citrato deja carbonato: 1 g/L de citrato de sodio dihidratado suma lo mismo que 0,54 g/L de Na<sub>2</sub>CO<sub>3</sub>. Una leche larga vida legal, comparada con una cruda, parece neutralizada.</p></div>
+<div class="nota extra"><p><b>Cuánto esperar en una leche real.</b> Con los minerales habituales de la leche, y los fosfatos ya precipitados, se esperan unos 0,2 mmol en 20 mL (estimado por balance de cargas), bastante menos que los 1,80 del ejemplo. Una leche fresca con 3,4 g/L de carbonato llegaría a un pH cercano a 9: la alizarina ya lo mostraría.</p></div>
   <div class="bloque-extra" id="planilla"><span class="tag">Complementario</span><h3 style="margin-top:4px">Planilla de la titulación</h3>
   <p>Cargá tus datos y calculá las tres últimas filas. El botón revisa las cuentas.</p>
   <div data-informe="Alcalinidad de las cenizas (56.7)" data-orden="2"><div class="tabla-wrap"><table class="reg" id="tabla-tit"><thead><tr><th>Dato</th><th>Muestra</th><th>Testigo</th></tr></thead><tbody><tr><th scope="row"><i>V</i><sub>leche</sub> (mL)</th><td class="num"><input id="t-m-vl" data-guardar inputmode="decimal" autocomplete="off" aria-label="Vleche (mL), muestra"></td><td class="num"><input id="t-t-vl" data-guardar inputmode="decimal" autocomplete="off" aria-label="Vleche (mL), testigo"></td></tr><tr><th scope="row"><i>V</i><sub>HCl</sub> (mL)</th><td class="num"><input id="t-m-va" data-guardar inputmode="decimal" autocomplete="off" aria-label="VHCl (mL), muestra"></td><td class="num"><input id="t-t-va" data-guardar inputmode="decimal" autocomplete="off" aria-label="VHCl (mL), testigo"></td></tr><tr><th scope="row">Concentración del HCl (mol/L)</th><td class="num"><input id="t-m-ca" data-guardar inputmode="decimal" autocomplete="off" aria-label="Concentración del HCl (mol/L), muestra"></td><td class="num"><input id="t-t-ca" data-guardar inputmode="decimal" autocomplete="off" aria-label="Concentración del HCl (mol/L), testigo"></td></tr><tr><th scope="row"><i>V</i><sub>NaOH</sub> (mL)</th><td class="num"><input id="t-m-vb" data-guardar inputmode="decimal" autocomplete="off" aria-label="VNaOH (mL), muestra"></td><td class="num"><input id="t-t-vb" data-guardar inputmode="decimal" autocomplete="off" aria-label="VNaOH (mL), testigo"></td></tr><tr><th scope="row">Concentración del NaOH (mol/L)</th><td class="num"><input id="t-m-cb" data-guardar inputmode="decimal" autocomplete="off" aria-label="Concentración del NaOH (mol/L), muestra"></td><td class="num"><input id="t-t-cb" data-guardar inputmode="decimal" autocomplete="off" aria-label="Concentración del NaOH (mol/L), testigo"></td></tr><tr><th scope="row"><i>n</i> (mmol)</th><td class="num"><input id="t-m-n" data-guardar inputmode="decimal" autocomplete="off" aria-label="n (mmol), muestra"></td><td class="num"><input id="t-t-n" data-guardar inputmode="decimal" autocomplete="off" aria-label="n (mmol), testigo"></td></tr><tr><th scope="row">Alcalinidad (mL de HCl 0,1 M por 100 mL)</th><td class="num"><input id="t-m-al" data-guardar inputmode="decimal" autocomplete="off" aria-label="Alcalinidad (mL de HCl 0,1 M por 100 mL), muestra"></td><td class="num"><input id="t-t-al" data-guardar inputmode="decimal" autocomplete="off" aria-label="Alcalinidad (mL de HCl 0,1 M por 100 mL), testigo"></td></tr><tr><th scope="row">Na<sub>2</sub>CO<sub>3</sub> equivalente (g/L)</th><td class="num"><input id="t-m-g" data-guardar inputmode="decimal" autocomplete="off" aria-label="Na2CO3 equivalente (g/L), muestra"></td><td class="num"><input id="t-t-g" data-guardar inputmode="decimal" autocomplete="off" aria-label="Na2CO3 equivalente (g/L), testigo"></td></tr></tbody></table></div><div id="t-res"></div></div>
-  <div class="botones no-print"><button class="btn sm" type="button" id="t-ver">Revisar mis cuentas</button><button class="btn ghost sm" type="button" id="t-traer">Traer la titulación virtual</button><button class="btn ghost sm" type="button" id="t-ej">Ver con el ejemplo del manual</button></div><p class="note" id="t-msg2" aria-live="polite" style="margin-top:10px"></p></div>
+  <div class="botones no-print"><button class="btn sm" type="button" id="t-ver">Revisar mis cuentas</button><button class="btn ghost sm" type="button" id="t-traer">Traer la titulación virtual</button><button class="btn ghost sm" type="button" id="t-ej">Ver con el ejemplo de la práctica</button></div><p class="note" id="t-msg2" aria-live="polite" style="margin-top:10px"></p></div>
   <div class="pregunta" data-informe="Fuentes de error (56.7)" data-orden="6"><label for="disc-errores">¿Cuáles de esas fuentes de error pudieron afectar tus resultados? ¿En qué sentido? <span class="tag">Complementario</span></label><textarea id="disc-errores" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Repetí <a href="#sim-tit">la titulación virtual</a> cambiando de a una condición y mirá si la alcalinidad sube o baja.</p></details></div>
 </section>
 
@@ -629,7 +646,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, Prácticas de Laboratorio para Química Orgánica, Biológica y de los Alimentos, capítulo 56, pp. 235–239, y anexos A.3, A.4 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -637,7 +654,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -727,7 +744,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1299,7 +1316,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
 /* =========================================================
    QAl-027 · Identificación de componentes funcionales y aditivos
    (Tomo IV, capítulo 56). Recursos propios. Todo lo que se arma aquí
-   es material complementario; el texto del manual está en index.html.
+   es material complementario; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1383,21 +1400,23 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
       <rect x="${x - 9}" y="${y1 + 24}" width="18" height="11" rx="3" fill="#EDEFF0" stroke="#4A5A63"/><rect x="${abierta ? x - 3 : x + 9}" y="${abierta ? y1 + 16 : y1 + 26}" width="${abierta ? 6 : 16}" height="${abierta ? 26 : 7}" rx="3" fill="#C2452D" stroke="#7E2415"/>`;
   }
 
-  /* ---------- Figura 56.1 (redibujada; los rótulos y resultados son los del manual) ---------- */
+  /* ---------- Figura 56.1 (redibujada; los rótulos y resultados son los de la práctica) ---------- */
   (function figura() {
     const T = c => ({ vol: 4, c, op: 1 }), bl = '#F4F3EE';
     const mt = (c, t) => `<svg viewBox="0 0 46 100" role="img" aria-label="${t}">${tubo(23, 6, 28, 90, T(c), 11)}</svg>`;
     const fr = (col, tapa, ls, got) => `<svg viewBox="0 0 66 96" role="img" aria-label="Frasco: ${ls.join(' ')}">${got ? `<path d="M29 20 V8 Q29 1 33 1 Q37 1 37 8 V20 Z" fill="#333"/>` : ''}<rect x="${got ? 24 : 19}" y="${got ? 18 : 10}" width="${got ? 18 : 28}" height="14" rx="3" fill="${got ? '#333' : tapa}" stroke="#16222A"/><path d="M20 ${got ? 32 : 24} H46 Q59 36 59 46 V88 Q59 94 53 94 H13 Q7 94 7 88 V46 Q7 36 20 ${got ? 32 : 24} Z" fill="${col}" stroke="#16222A" stroke-width="1.4"/><rect x="8" y="46" width="50" height="36" fill="#fff" stroke="#8A8577"/>${ls.map((l, i) => `<text x="33" y="${64 - (ls.length - 1) * 5.5 + i * 11 + 3}" text-anchor="middle" style="font:600 ${ls.some(z => z.length > 8) ? 8.6 : 10}px var(--sans)" fill="#16222A">${l}</text>`).join('')}</svg>`;
     const am = '#8A5426', ce = '#DCEBF2', az = '#1F62B5';
-    const pan = (t, re, c1, c2, rs, f) => `<div class="f-pan"><div class="f-t1">${t}</div><div class="f-re">${re}</div><div class="f-tu"><span>${mt(c1, 'Control, negativo')}Control<br>(−)</span><span>${mt(c2, 'Muestra, positivo')}Muestra<br>(+)</span></div><div class="f-rs"><span>Resultado (+):</span>${rs}</div><div class="f-fr">${f}</div></div>`;
+    const coa = (c, t) => mt(c, t).replace('</svg>', '<path d="M10.500 45 H35.500 V56 Q29 60 23 57 Q16 60 10.500 56 Z" fill="#FFFEF8" stroke="#C9C3A8"/></svg>');
+    const relo = (c, t) => `<svg viewBox="0 0 46 100" role="img" aria-label="${t}"><ellipse cx="23" cy="62" rx="21" ry="10" fill="#EAF3F7" stroke="#5F7F93" stroke-width="1.4"/><ellipse cx="23" cy="63" rx="11" ry="5" fill="${c}"/></svg>`;
+    const pan = (t, re, c1, c2, rs, f, q = mt) => `<div class="f-pan"><div class="f-t1">${t}</div><div class="f-re">${re}</div><div class="f-tu"><span>${q(c1, 'Control, negativo')}Control<br>(−)</span><span>${q(c2, 'Muestra, positivo')}Muestra<br>(+)</span></div><div class="f-rs"><span>Resultado (+):</span>${rs}</div><div class="f-fr">${f}</div></div>`;
     const tri = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L37 35 H3 Z" fill="#fff" stroke="#D0021B" stroke-width="3" stroke-linejoin="round"/><rect x="18.4" y="14" width="3.2" height="11" rx="1.5" fill="#D0021B"/><circle cx="20" cy="29.500" r="2" fill="#D0021B"/></svg>';
     const gu = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 38 V22 L5 15 q0 -4 4 -2 l4 5 V6 q2 -3 4 0 V16 V3 q2 -3 4 0 V16 V5 q2 -3 4 0 V17 V9 q2 -3 4 0 V26 L26 38 Z" fill="#6DB3EE" stroke="#1F4E86" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     const no = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8 V32 M11 8 V15 H17 V8 M26 8 V32 M26 8 Q31 12 26 20" fill="none" stroke="#16222A" stroke-width="2.6"/><circle cx="20" cy="20" r="17" fill="none" stroke="#D0021B" stroke-width="3"/><path d="M8 8 L32 32" stroke="#D0021B" stroke-width="3"/></svg>';
-    $('#fig561').innerHTML = pan('Carbonatos y bicarbonatos', 'Reactivo:<br>Alizarina', '#F7DE1E', '#B51E63', 'color rojo violáceo', fr(am, '', ['Alizarina'], 1))
+    $('#fig561').innerHTML = pan('Carbonatos y bicarbonatos', 'Reactivo:<br>Alizarina', '#CFA095', '#B51E63', 'color rojo violáceo', fr(am, '', ['Alizarina'], 1))
       + pan('Agua oxigenada', 'Reactivo:<br>reactivo de titanio', bl, '#FBC913', 'color amarillo anaranjado', fr('#F7EC8C', az, ['Reactivo', 'de titanio']))
-      + pan('Hipocloritos', 'Reactivos:<br>Yoduro de potasio + ácido + almidón', bl, '#1747C9', 'color azul', fr(ce, az, ['KI', '(yoduro de', 'potasio)']) + fr(ce, '#D0222B', ['HCl', '(ácido)']) + fr(am, az, ['Almidón', '(solución)']))
-      + pan('Ácido salicílico', 'Extracción y reactivo:<br>Cloruro férrico (FeCl₃)', bl, '#9A4BD0', 'color violeta', fr(ce, az, ['Solvente', 'de', 'extracción']) + fr(am, '', ['FeCl₃', '(cloruro', 'férrico)'], 1))
-      + pan('Formol', 'Reactivo:<br>FeCl₃ al 10 % con HCl<br>(en caliente)', bl, '#6B22B5', 'color violeta', fr(am, az, ['FeCl₃', '(10 %)']) + fr(ce, az, ['HCl', '(ácido)']))
+      + pan('Hipocloritos', 'Reactivos:<br>Yoduro de potasio + ácido + almidón', bl, '#1747C9', 'color azul', fr(ce, az, ['KI', '(yoduro de', 'potasio)']) + fr(ce, '#D0222B', ['HCl', '(ácido)']) + fr(am, az, ['Almidón', '(solución)']), coa)
+      + pan('Ácido salicílico', 'Extracción y reactivo:<br>Cloruro férrico (FeCl₃)', '#E9CF7A', '#9A4BD0', 'color violeta', fr(ce, az, ['Solvente', 'de', 'extracción']) + fr(am, '', ['FeCl₃', '(cloruro', 'férrico)'], 1), relo)
+      + pan('Formol', 'Reactivo:<br>HCl concentrado con FeCl₃<br>(en caliente)', bl, '#6B22B5', 'color violeta', fr(ce, '#D0222B', ['HCl conc.', 'con FeCl₃']))
       + `<div class="f-av">${tri}<span>Reactivos con guantes.</span>${gu}</div><div class="f-av am"><span>El formol solo se usa para conservar <em>MUESTRAS</em> de laboratorio; en la leche de consumo está prohibido.</span></div><div class="f-av">${tri}<span>Las muestras no se consumen.</span>${no}</div>`;
   })();
 
@@ -1408,7 +1427,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
     const papel = '<path d="M50 24 L86 84 Q50 104 14 84 Z" fill="#fff" stroke="#8A8577" stroke-width="2"/><path d="M50 24 L50 94" stroke="#C9C4B4" stroke-width="1.5"/>';
     const p = (k, t) => [LD.svg.pieza(k, { titulo: t }), t], c = '#E6F1F6';
     $('#galeria-materiales').innerHTML = [p('tubo', 'Tubos de ensayo'), p('gradilla', 'Gradilla'), p('pipetaGraduada', 'Pipetas con propipeta'), p('varilla', 'Varilla de vidrio'), p('embudo', 'Embudo'), [svg(papel, 'Papel de filtro'), 'Papel de filtro'], p('banoTermostatico', 'Baño María'), p('capsula', 'Cápsula de porcelana'), p('mufla', 'Mufla'), p('desecador', 'Desecador'), p('erlenmeyer', 'Erlenmeyers'), p('bureta', 'Bureta'), p('placaCalefactora', 'Placa calefactora')]
-      .concat([['#FBFAF3', 'Leche', 'Muestras de leche'], ['#FBFAF3', '+', 'Leche testigo adicionada'], ['#D9A32B', 'Alizarina', 'Alizarina al 1 % en alcohol'], [c, 'Ti(IV)', 'Reactivo de titanio (docente)'], [c, 'KI', 'Yoduro de potasio al 7 %'], [c, 'HCl dil.', 'HCl diluido'], ['#F2F4F2', 'Almidón', 'Almidón al 1 %'], [c, 'Éter', 'Éter etílico'], ['#E9C77A', 'FeCl₃', 'FeCl₃ al 0,5 %'], ['#A8622A', 'FeCl₃/HCl', 'FeCl₃ al 10 % con HCl'], [c, 'HCl', 'HCl 0,1 M'], [c, 'CaCl₂', 'Cloruro de calcio al 40 %'], [c, 'NaOH', 'NaOH 0,1 M'], [c, 'Fenolft.', 'Fenolftaleína']].map(([a, r, t]) => [svg(frasco(a, r), t), t]))
+      .concat([['#FBFAF3', 'Leche', 'Muestras de leche'], ['#FBFAF3', '+', 'Leche testigo adicionada'], ['#D9A32B', 'Alizarina', 'Alizarina al 1 % en alcohol'], [c, 'Ti(IV)', 'Reactivo de titanio (docente)'], [c, 'KI', 'Yoduro de potasio al 7 %'], [c, 'HCl dil.', 'HCl diluido'], ['#F2F4F2', 'Almidón', 'Almidón al 1 %'], [c, 'Éter', 'Éter etílico'], ['#E9C77A', 'FeCl₃', 'FeCl₃ al 0,5 %'], ['#F3EBC4', 'HCl/FeCl₃', 'Reactivo para formol (docente)'], [c, 'HCl', 'HCl 0,1 M'], [c, 'CaCl₂', 'Cloruro de calcio al 40 %'], [c, 'NaOH', 'NaOH 0,1 M'], [c, 'Fenolft.', 'Fenolftaleína']].map(([a, r, t]) => [svg(frasco(a, r), t), t]))
       .map(([d, t]) => `<div>${d}${esc(t)}</div>`).join('');
     $('#residuos').innerHTML = [
       ['#8E3B46', 'Formol', 'Leches adicionadas: frasco aparte.', 'También el tubo del ensayo, que además tiene hierro. Entregar a gestor.'],
@@ -1463,18 +1482,18 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
   const ADI = { car: Object.assign({ que: '2 g/L de carbonato de sodio' }, neutra('co3', 2)), per: { per: .05, que: '0,05 % de agua oxigenada' }, clo: { clo: 300, que: '300 mg/L de cloro activo' }, sal: { sal: .05, que: '0,05 % de ácido salicílico' }, for: { for: .05, que: '0,05 % de formol' } };
   const PROB = { A: { per: .04 }, B: Object.assign({ ac: AGR }, neutra('hco3', 1)), C: { sal: .04 }, D: { ac: 7 }, E: { clo: 150 } };
   const OPC = {
-    car: [['g', 'Alizarina al 1 %', [['3', '3 gotas (manual)'], ['0', 'No agregar']]]],
-    per: [['t', 'Cuándo se analiza', [['0', 'Enseguida'], ['1', 'Al día siguiente']]], ['g', 'Reactivo de titanio', [['10', '10 gotas (manual)'], ['1', '1 gota']]]],
-    clo: [['o', 'Orden', [['0', 'KI y después HCl (manual)'], ['1', 'HCl primero']]], ['b', 'Baño a 85 °C', [['1', '10 minutos (manual)'], ['0', 'No calentar']]], ['f', 'Antes del almidón', [['1', 'Enfriar (manual)'], ['0', 'No enfriar']]]],
-    sal: [['h', 'HCl', [['0', 'Gotas, hasta coagular (manual)'], ['1', 'Más gotas, hasta pH 2']]], ['e', 'Evaporar el éter', [['0', 'Baño tibio, sin llamas (manual)'], ['1', 'Con un mechero cerca']]]],
-    for: [['t', 'Calentamiento', [['1', 'Hervir 1 minuto (manual)'], ['0', 'No calentar']]]]
+    car: [['g', 'Alizarina al 1 %', [['3', '3 gotas (procedimiento)'], ['0', 'No agregar']]]],
+    per: [['t', 'Cuándo se analiza', [['0', 'Enseguida'], ['1', 'Al día siguiente']]], ['g', 'Reactivo de titanio', [['10', '10 gotas (procedimiento)'], ['1', '1 gota']]]],
+    clo: [['o', 'Orden', [['0', 'KI y después HCl (procedimiento)'], ['1', 'HCl primero']]], ['b', 'Baño a 85 °C', [['1', '10 minutos (procedimiento)'], ['0', 'No calentar']]], ['f', 'Antes del almidón', [['1', 'Enfriar (procedimiento)'], ['0', 'No enfriar']]]],
+    sal: [['h', 'HCl', [['0', 'Gotas, hasta coagular (procedimiento)'], ['1', 'Más gotas, hasta pH 2']]], ['e', 'Evaporar el éter', [['0', 'Baño tibio, sin llamas (procedimiento)'], ['1', 'Con un mechero cerca']]]],
+    for: [['t', 'Calentamiento', [['1', '5 minutos en baño hirviente (procedimiento)'], ['0', 'No calentar']]]]
   };
   const CON = { pos: 'Positivo', neg: 'Negativo', inv: 'No permite decidir' };
   const LE = '#FBFAF3', SU = '#EEF0D2';
   const PKS = 2.97, KETER = 10 ** 2.37, extraido = p => { const d = KETER / (1 + 10 ** (p - PKS)) * 2 / 5; return d / (1 + d); };
   function ensayo(e, M, o) {
     const E = [], add = (a, ve, s) => E.push({ a, ve, s: Object.assign({}, E.length ? E[E.length - 1].s : {}, { hot: 0 }, s) }); let ok, why;
-    const v0 = { car: 5, per: 10, clo: 5, sal: 5, for: 2 }[e];
+    const v0 = { car: 5, per: 10, clo: 5, sal: 5, for: 5 }[e];
     add(`${v0} mL de leche`, 'Blanca y opaca.', { vol: v0, c: LE, op: 1 });
     if (e === 'car') {
       const p = pHde(M);
@@ -1483,7 +1502,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
         const n = nomAli(p); add('3 gotas de alizarina al 1 % y agitar', n[0].toUpperCase() + n.slice(1) + '.', { vol: 5.15, c: colorAli(p) });
         if (p >= 6.9) { ok = ['pos']; why = `El pH es ${num(p, 1)}: la leche está alcalina respecto de una normal.`; }
         else if (p < 6.5) { ok = ['neg']; why = `No hay alcalinidad. El color se corre hacia el amarillo porque la leche está ácida (pH ${num(p, 1)}).`; }
-        else { ok = ['neg']; why = `El pH es ${num(p, 1)}, normal. El color no es amarillo, como dice el paso 1, porque la alizarina está justo virando.`; }
+        else { ok = ['neg']; why = `El pH es ${num(p, 1)}, normal. A ese pH la alizarina está justo virando.`; }
         why += ' Comparalo siempre con una leche fresca.';
       }
     }
@@ -1517,16 +1536,16 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
       add('Agitar con 2 mL de éter y dejar separar', 'Dos capas: el éter queda arriba.', { vol: 2, c: '#F4FAFC', op: .5, inf: { vol: 4.4, c: SU } });
       if (+o.e) { add('Evaporar con un mechero cerca', 'Los vapores de éter se encienden.', { fuego: 1 }); ok = ['inv']; why = 'El vapor de éter es más pesado que el aire, viaja sobre la mesada y se enciende lejos del vidrio de reloj. Se perdió el ensayo y es un accidente grave.'; }
       else {
-        add('Evaporar la capa etérea en baño tibio', s ? 'Queda un residuo blanco, apenas visible.' : 'Casi no queda residuo.', { reloj: s ? '#FFFFFF' : 'none' });
+        add('Evaporar la capa etérea en baño tibio, sin llegar a sequedad', s ? 'Quedan una gota y un residuo blanco, apenas visible.' : 'Queda una gota, casi sin residuo.', { reloj: s ? '#FFFFFF' : 'none' });
         add('Gotas de FeCl₃ al 0,5 %', s ? 'Violeta.' : 'Amarillo claro, el color del reactivo.', { reloj: s ? '#7A35A8' : '#E9CF7A' });
         ok = [s ? 'pos' : 'neg']; why = (s ? 'El Fe³⁺ se unió al ácido salicílico.' : 'No hay ácido salicílico.') + ` A pH ${num(p, 1)} pasa al éter cerca del ${num(100 * x, 0)} % en una extracción, porque ${+o.h ? 'casi todo está sin ionizar' : 'la mayor parte está como salicilato, que prefiere el agua'}.`;
       }
     }
     if (e === 'for') {
       const f = M.for || 0, si = f > .02;
-      add('10 mL de FeCl₃ al 10 % con HCl', 'Pardo amarillento.', { vol: 12, c: '#C9964A', op: .85 });
-      if (+o.t) add('Hervir suavemente 1 minuto', si ? 'Violeta.' : 'Sigue pardo amarillento.', { hot: 1, c: si ? '#6E3391' : '#C08A40', op: .9 });
-      if (!+o.t) { ok = ['inv']; why = 'La reacción con la proteína necesita calor.'; } else if (si) { ok = ['pos']; why = 'El formaldehído reaccionó con la proteína de la leche en medio ácido y con Fe³⁺.'; } else { ok = ['neg']; why = f ? 'Tiene formol, 0,01 %, y el ensayo no lo ve: el manual da un límite de 0,02 %. Un negativo no significa cero.' : 'No hay formol por encima de 0,02 %.'; }
+      add('5 mL de HCl concentrado con FeCl₃ (docente, bajo campana)', 'Amarillento claro.', { vol: 10, c: '#EFE6C0', op: .9 });
+      if (+o.t) add('5 minutos en baño hirviente', si ? 'Violeta.' : 'Amarillento, sin violeta.', { hot: 1, c: si ? '#6E3391' : '#E6D9A6', op: .9 });
+      if (!+o.t) { ok = ['inv']; why = 'La reacción con la proteína necesita calor.'; } else if (si) { ok = ['pos']; why = 'El formaldehído reaccionó con la proteína de la leche en medio ácido y con Fe³⁺.'; } else { ok = ['neg']; why = f ? 'Tiene formol, 0,01 %, y el ensayo no lo ve: la práctica da un límite de 0,02 %. Un negativo no significa cero.' : 'No hay formol por encima de 0,02 %.'; }
     }
     return { E, ok, why };
   }
@@ -1534,7 +1553,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
   const REG = LD.obtener('m-reg', []); let abrir;
   (function mesada() {
     let m = 'te', e = 'car', o = {}, k = 0, r = null, hecho = false;
-    $('#sim-mesada').innerHTML = `<h3>1 · Mesada de ensayos <span class="ref manual">Pasos 1 a 5 · cuadro 56.1</span></h3>
+    $('#sim-mesada').innerHTML = `<h3>1 · Mesada de ensayos <span class="ref sec">Pasos 1 a 5 · cuadro 56.1</span></h3>
       <div class="ctrl"><label class="campo ancho"><span>Leche</span><select id="b-m">${Object.keys(MU).map(x => `<option value="${x}">${MU[x].t}</option>`).join('')}${Object.keys(PROB).map(x => `<option value="p${x}">Problema ${x}</option>`).join('')}</select></label>
       <label class="campo ancho"><span>Ensayo</span><select id="b-e">${Object.keys(ENS).map(x => `<option value="${x}">${ENS[x]}</option>`).join('')}</select></label></div>
       <div class="ctrl" id="b-o" style="margin-top:12px"></div><p class="note" id="b-ad" style="margin:10px 0 0"></p>
@@ -1545,7 +1564,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
       <h4>Registro</h4>
       <div data-informe="Registro de la mesada virtual" data-orden="20"><div class="bitacora"><table><thead><tr><th>Leche</th><th>Ensayo</th><th>Condiciones</th><th>Se vio</th><th>Conclusión</th><th>Revisión</th></tr></thead><tbody id="b-bit"></tbody></table></div></div>
       <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borra">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> El programa aplica reglas a lo que tiene cada leche. La alizarina toma el color que corresponde al pH, que se calcula como en el simulador 2. <b>No son del manual:</b> lo que se agregó a cada leche; el límite de 0,01 % para el agua oxigenada; los límites del hipoclorito, 40 mg/L de cloro para el primer violáceo y más de 200 para el azul, tomados de la escala de la norma NTE INEN 1500 y simplificados; cuánta agua oxigenada queda al día siguiente (2 %, ilustrativo); el pH 4,6 al coagular, y los colores. Extracción: log P éter/agua 2,37 (tabla publicada por la RSC) y p<i>K</i><sub>a</sub> 2,97 (valor usual). El ensayo de formol se comporta como dice el manual, aunque las proporciones del reactivo están en duda (ver la nota de 56.3).</p>`;
+      <p class="modelo"><b>Modelo.</b> El programa aplica reglas a lo que tiene cada leche. La alizarina toma el color que corresponde al pH, que se calcula como en el simulador 2. <b>Valores del modelo:</b> lo que se agregó a cada leche; el límite de 0,01 % para el agua oxigenada; los límites del hipoclorito, 40 mg/L de cloro para el primer violáceo y más de 200 para el azul, tomados de la escala de la norma NTE INEN 1500 y simplificados; cuánta agua oxigenada queda al día siguiente (2 %, ilustrativo); el pH 4,6 al coagular, y los colores. Extracción: log P éter/agua 2,37 (tabla publicada por la RSC) y p<i>K</i><sub>a</sub> 2,97 (valor usual). El ensayo de formol se comporta como dice la práctica, aunque las proporciones del reactivo están en duda (ver la nota de 56.3).</p>`;
     const mu = () => (m[0] === 'p' ? PROB[m[1]] : m === 'ad' ? ADI[e] : MU[m]), nom = () => (m[0] === 'p' ? 'Problema ' + m[1] : MU[m].t);
     function limpio() { r = ensayo(e, mu(), o); k = 0; hecho = false; $('#b-ad').hidden = m !== 'ad'; $('#b-ad').textContent = `El testigo adicionado para este ensayo tiene ${ADI[e].que}.`; pintar(); }
     function opciones(f) {
@@ -1574,7 +1593,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
     $('#b-con').addEventListener('click', v => {
       const b = v.target.closest('button'); if (!b) return;
       const c = b.dataset.v, prob = m[0] === 'p', bien = r.ok.includes(c), g = $('#b-msg'), std = OPC[e].every(([q, , L]) => o[q] === L[0][0]); hecho = true;
-      REG.push({ k: m, m: nom(), e, o: std ? 'Las del manual' : OPC[e].map(([q, t, L]) => t + ': ' + L.find(z => z[0] === o[q])[1].replace(/ \(.*/, '')).join('; '), std, ve: r.E[r.E.length - 1].ve, c, r: prob ? 'Muestra problema' : bien ? 'Correcto' : 'Revisar' });
+      REG.push({ k: m, m: nom(), e, o: std ? 'Las del procedimiento' : OPC[e].map(([q, t, L]) => t + ': ' + L.find(z => z[0] === o[q])[1].replace(/ \(.*/, '')).join('; '), std, ve: r.E[r.E.length - 1].ve, c, r: prob ? 'Muestra problema' : bien ? 'Correcto' : 'Revisar' });
       LD.poner('m-reg', REG); lista(); pintar(); g.classList.toggle('mal', !prob && !bien);
       g.innerHTML = prob ? 'Registrado. En las muestras problema no hay corrección: compará con los dos testigos.' : `<b>${bien ? 'Bien.' : 'Revisalo: ' + r.ok.map(z => CON[z].toLowerCase()).join(' o ') + '.'}</b> ${r.why}`;
     });
@@ -1594,7 +1613,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
       <label class="campo ancho"><span>Neutralizante agregado: <b id="n-dv"></b></span><input type="range" id="n-d" min="0" max="4" step="0.05" value="0"></label></div>
       <div class="ctrl" style="margin-top:12px"><div class="campo"><span>Neutralizante</span><div class="seg" id="n-k" role="group" aria-label="Neutralizante">${Object.keys(NEU).map(x => `<button type="button" data-v="${x}">${NEU[x].t}</button>`).join('')}</div></div><button class="btn ghost sm" type="button" id="n-jus">Agregar lo justo para pH 6,7</button><button class="btn ghost sm" type="button" id="n-ej">Lo del ejemplo: 3,4 g/L</button></div>
       <div class="sim-grid" style="margin-top:14px"><div class="escena" id="n-esc"></div><div class="pila"><ul class="controles" id="n-con"></ul><div class="explain" id="n-msg" aria-live="polite"></div></div></div>
-      <p class="modelo"><b>Modelo.</b> El pH sale de un balance de cargas: 29 mmol de ácido por litro bajan el pH una unidad y 11,4 mmol de base lo suben una, valores ajustados para que coincidan con las leches de QAl-020 (pH 6,70 con 16,5 °D y 6,38 con 8,5 °D más). El CO₂ que no se disuelve (más de 1 mmol/L) se va. Las cenizas suman todo el sodio agregado. La densidad sube cerca de 1 g/L por cada g/L de carbonato. <b>Nada de esto es del manual</b>; es una aproximación, menos segura por encima de pH 8,5.</p>`;
+      <p class="modelo"><b>Modelo.</b> El pH sale de un balance de cargas: 29 mmol de ácido por litro bajan el pH una unidad y 11,4 mmol de base lo suben una, valores ajustados para que coincidan con las leches de QAl-020 (pH 6,70 con 16,5 °D y 6,38 con 8,5 °D más). El CO₂ que no se disuelve (más de 1 mmol/L) se va. Las cenizas suman todo el sodio agregado. La densidad sube cerca de 1 g/L por cada g/L de carbonato. Es una aproximación, menos segura por encima de pH 8,5.</p>`;
     const leer = () => ({ a: +$('#n-a').value, d: +$('#n-d').value }), arma = (a, d, q) => Object.assign({ ac: a / .9008 }, neutra(q || k, d));
     function pintar() {
       const { a, d } = leer(), M = arma(a, d), p = pHde(M), D = dornic(M), alc = M.na * .05299, W = 440, H = 330, L = 50, B = 270, X = v => L + v / 4 * (W - L - 16), Y = v => 24 + (9.5 - v) / 4 * (B - 24);
@@ -1623,18 +1642,18 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
   let TB = LD.obtener('t-bit', []);
   (function titular() {
     let e = null, flujo = null;
-    $('#sim-tit').innerHTML = `<h3>3 · Titular las cenizas <span class="ref manual">Pasos 7 a 9 · ecuación 56.1</span></h3>
+    $('#sim-tit').innerHTML = `<h3>3 · Titular las cenizas <span class="ref sec">Pasos 7 a 9 · ecuación 56.1</span></h3>
       <div class="ctrl"><label class="campo ancho"><span>Cenizas de 20 mL de</span><select id="t-mue">${Object.keys(TIT).map(x => `<option value="${x}">${TIT[x][0]}</option>`).join('')}</select></label>
-      <label class="campo ancho"><span>Calcinación</span><select id="t-gri"><option value="0">Cenizas blancas (manual)</option><option value="1">Cenizas grises</option></select></label></div>
-      <div class="ctrl" style="margin-top:12px"><label class="campo ancho"><span>Con 50,00 mL de HCl 0,1 M</span><select id="t-her"><option value="1">Hervir 5 min (manual)</option><option value="0">No hervir</option></select></label>
-      <label class="campo ancho"><span>CaCl₂ al 40 %</span><select id="t-cac"><option value="1">30 mL (manual)</option><option value="0">No agregar</option></select></label><button class="btn sm" type="button" id="t-emp">Preparar el erlenmeyer</button></div>
+      <label class="campo ancho"><span>Calcinación</span><select id="t-gri"><option value="0">Cenizas blancas (procedimiento)</option><option value="1">Cenizas grises</option></select></label></div>
+      <div class="ctrl" style="margin-top:12px"><label class="campo ancho"><span>Con 50,00 mL de HCl 0,1 M</span><select id="t-her"><option value="1">Hervir 5 min (procedimiento)</option><option value="0">No hervir</option></select></label>
+      <label class="campo ancho"><span>CaCl₂ al 40 %</span><select id="t-cac"><option value="1">30 mL (procedimiento)</option><option value="0">No agregar</option></select></label><button class="btn sm" type="button" id="t-emp">Preparar el erlenmeyer</button></div>
       <div class="sim-grid" style="margin-top:14px"><div><div class="escena" id="t-esc"></div><div class="escena lupa" id="t-lupa"></div></div><div class="pila">
         <div class="botones" role="group" aria-label="Agregar NaOH">${[[5, '5 mL'], [1, '1 mL'], [.2, '0,2 mL'], [.05, 'Una gota']].map(([v, t]) => `<button class="btn ghost sm" type="button" data-v="${v}">${t}</button>`).join('')}</div>
         <label class="campo"><span>Lectura de la bureta, <i>V</i><sub>NaOH</sub> (mL)</span><input id="t-lec" inputmode="decimal" autocomplete="off"></label>
         <button class="btn sm" type="button" id="t-ano" style="align-self:flex-start">Anotar</button><div class="explain" id="t-msg" aria-live="polite"></div></div></div>
       <h4>Registro</h4><div data-informe="Registro de la titulación virtual" data-orden="21"><div class="bitacora"><table><thead><tr><th>Cenizas de</th><th>Condiciones</th><th><i>V</i> NaOH 0,1 M (mL)</th><th>Observación</th></tr></thead><tbody id="t-bit"></tbody></table></div></div>
       <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="t-borra">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> El NaOH titula el HCl que las cenizas no consumieron. <b>Son del ejemplo del manual:</b> 1,80 mmol para el testigo y 3,10 mmol para la muestra. <b>No son del manual:</b> las otras leches, que suman al testigo el sodio agregado o el del citrato; que sin CaCl₂ cada fosfato (30 mmol/L) retenga un H⁺ más al virar la fenolftaleína; que sin hervir quede disuelto el 40 % del CO₂, y que las cenizas grises entreguen un 8 % menos. Los dos últimos valores son ilustrativos. Las dos soluciones se toman como 0,1000 M y una gota son 0,05 mL.</p>`;
+      <p class="modelo"><b>Modelo.</b> El NaOH titula el HCl que las cenizas no consumieron. <b>Son del ejemplo de la práctica:</b> 1,80 mmol para el testigo y 3,10 mmol para la muestra. <b>Valores del modelo:</b> las otras leches, que suman al testigo el sodio agregado o el del citrato; que sin CaCl₂ cada fosfato (30 mmol/L) retenga un H⁺ más al virar la fenolftaleína; que sin hervir quede disuelto el 40 % del CO₂, y que las cenizas grises entreguen un 8 % menos. Los dos últimos valores son ilustrativos. Las dos soluciones se toman como 0,1000 M y una gota son 0,05 mL.</p>`;
     const msg = (t, mal) => { const g = $('#t-msg'); g.innerHTML = t; g.classList.toggle('mal', !!mal); };
     const estado = () => { const x = e.V - e.veq; return x < -.06 ? ['incoloro', '#EDF6F9'] : x < 0 ? ['rosa que se va al agitar', '#F7E6EE'] : x < .16 ? ['rosa tenue', '#F6C6DA'] : ['fucsia', '#DE3C91']; };
     function dibujar() {
@@ -1654,11 +1673,11 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
       e.V = Math.round((e.V + q) * 100) / 100; flujo = 1; dibujar(); clearTimeout(e.t); e.t = setTimeout(() => { flujo = null; dibujar(); }, 350);
       const [s] = estado(); msg(s === 'incoloro' ? 'Sigue incoloro: todavía sobra ácido.' : s === 'rosa tenue' ? '<b>Rosa tenue que persiste:</b> es el punto final. Leé la bureta y anotá.' : s === 'fucsia' ? 'Te pasaste: el fucsia indica exceso de NaOH. Esa lectura da una alcalinidad baja.' : 'El rosa aparece y se va al agitar: falta una gota.', s === 'fucsia');
     });
-    function lista() { $('#t-bit').innerHTML = TB.length ? TB.map(x => `<tr><td>${TIT[x.k][0]}</td><td class="${x.c === 'Las del manual' ? '' : 'err'}">${x.c}</td><td class="num">${num(x.V, 2)}</td><td class="${x.ok ? '' : 'err'}">${x.ob}</td></tr>`).join('') : '<tr><td colspan="4">Todavía no hay titulaciones.</td></tr>'; }
+    function lista() { $('#t-bit').innerHTML = TB.length ? TB.map(x => `<tr><td>${TIT[x.k][0]}</td><td class="${x.c === 'Las del procedimiento' ? '' : 'err'}">${x.c}</td><td class="num">${num(x.V, 2)}</td><td class="${x.ok ? '' : 'err'}">${x.ob}</td></tr>`).join('') : '<tr><td colspan="4">Todavía no hay titulaciones.</td></tr>'; }
     $('#t-ano').addEventListener('click', () => {
       const L = LD.leer($('#t-lec').value); if (!isFinite(L)) return msg('Escribí la lectura de la bureta. La lupa ayuda.', true); if (Math.abs(L - e.V) > .051) return msg('Esa lectura no coincide con el menisco. Mirá la lupa otra vez.', true);
       const [s] = estado(), ok = s === 'rosa tenue', c = [e.o.gri && 'cenizas grises', !e.o.her && 'sin hervir', !e.o.cac && 'sin CaCl₂'].filter(Boolean); if (s === 'incoloro' || s.startsWith('rosa que')) return msg('Todavía no llegaste al punto final.', true);
-      TB.push({ k: e.k, c: c.length ? c.join(', ') : 'Las del manual', V: L, ok, ob: ok ? 'Rosa tenue' : 'Pasada' }); LD.poner('t-bit', TB); lista();
+      TB.push({ k: e.k, c: c.length ? c.join(', ') : 'Las del procedimiento', V: L, ok, ob: ok ? 'Rosa tenue' : 'Pasada' }); LD.poner('t-bit', TB); lista();
       msg((ok ? 'Anotado. ' : 'Anotado, pero con el punto final pasado. ') + (c.length ? [e.o.gri && 'Con cenizas grises, el carbón retiene sales y la alcalinidad sale baja.', !e.o.her && 'Sin hervir, el CO₂ disuelto gasta NaOH y la alcalinidad sale baja.', !e.o.cac && 'Sin CaCl₂, los fosfatos retienen ácido y la alcalinidad sale alta: parece neutralizada sin estarlo.'].filter(Boolean).join(' ') : 'Hacé los cálculos en la <a href="#planilla">planilla de 56.7</a>.'), !ok || c.length); e = null; dibujar();
     });
     LD.confirmar($('#t-borra'), () => { TB = []; LD.poner('t-bit', TB); lista(); });
@@ -1671,11 +1690,11 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
   $('#c-mue').innerHTML = Object.keys(MU).filter(k => k !== 'ad').map(k => `<option value="${k}">${MU[k].t}</option>`).join('') + Object.keys(PROB).map(k => `<option value="p${k}">Problema ${k}</option>`).join('');
   $('#c-traer').addEventListener('click', () => {
     let n = 0; const mk = $('#c-mue').value;
-    Object.keys(ENS).forEach(k => [['mu', mk], ['ad', 'ad']].forEach(([c, q]) => { const x = REG.filter(z => z.k === q && z.e === k && z.std).pop(), el = $(`#${c}-${k}`); if (x && !el.value.trim()) { fijar(el, x.ve); n++; } }));
-    $('#c-aviso').textContent = n ? `Se ${n > 1 ? 'completaron ' + n + ' casillas' : 'completó una casilla'} con la mesada virtual.` : 'No hay ensayos de esa leche ni del testigo adicionado, en las condiciones del manual, para las casillas vacías.';
+    Object.keys(ENS).forEach(k => [['mu', mk], ['na', 'te'], ['ad', 'ad']].forEach(([c, q]) => { const x = REG.filter(z => z.k === q && z.e === k && z.std).pop(), el = $(`#${c}-${k}`); if (x && !el.value.trim()) { fijar(el, x.ve); n++; } }));
+    $('#c-aviso').textContent = n ? `Se ${n > 1 ? 'completaron ' + n + ' casillas' : 'completó una casilla'} con la mesada virtual.` : 'No hay ensayos de esa leche ni del testigo adicionado, en las condiciones de la práctica, para las casillas vacías.';
   });
   LD.confirmar($('#c-borrar'), () => $$('#cuadro-56-1 textarea, #cuadro-56-1 select').forEach(e => fijar(e, '')));
-  $('#c-csv').addEventListener('click', () => LD.descargar('QAl-027-cuadro-56-1.csv', '\uFEFF' + [['Ensayo', 'Muestra', 'Testigo adicionado', 'Resultado']].concat(Object.keys(ENS).map(k => [ENS[k], campo('mu-' + k), campo('ad-' + k), campo('re-' + k)])).map(f => f.map(x => `"${x.replace(/"/g, '""')}"`).join(';')).join('\r\n'), 'text/csv;charset=utf-8'));
+  $('#c-csv').addEventListener('click', () => LD.descargar('QAl-027-cuadro-56-1.csv', '\uFEFF' + [['Ensayo', 'Muestra', 'Testigo sin adulterar', 'Testigo adicionado', 'Resultado']].concat(Object.keys(ENS).map(k => [ENS[k], campo('mu-' + k), campo('na-' + k), campo('ad-' + k), campo('re-' + k)])).map(f => f.map(x => `"${x.replace(/"/g, '""')}"`).join(';')).join('\r\n'), 'text/csv;charset=utf-8'));
 
   (function planilla() {
     const v = (k, s) => LD.leer(campo(`t-${s}-${k}`)), CAL = ['n', 'al', 'g'], msg = t => { $('#t-msg2').innerHTML = t; };
@@ -1694,7 +1713,7 @@ td.bien{background:var(--frasco-soft)}td.mal{background:var(--heat-soft)}
     });
     const poner = (s, V) => ['vl', 'va', 'ca', 'vb', 'cb'].forEach((k, i) => fijar($(`#t-${s}-${k}`), [ '20', '50,00', '0,1', V, '0,1'][i]));
     const limpiar = () => CAL.forEach(k => ['m', 't'].forEach(s => { const el = $(`#t-${s}-${k}`); fijar(el, ''); el.closest('td').classList.remove('bien', 'mal'); }));
-    $('#t-traer').addEventListener('click', () => { const b = TB.filter(x => x.ok && x.c === 'Las del manual'), t = b.filter(x => x.k === 'te').pop(), m = b.filter(x => x.k !== 'te').pop(); if (!t && !m) return msg('No hay titulaciones virtuales bien terminadas, en las condiciones del manual.'); if (m) poner('m', num(m.V, 2)); if (t) poner('t', num(t.V, 2)); limpiar(); resumen(); msg(`Se cargaron los datos de: ${[m, t].filter(Boolean).map(x => TIT[x.k][0]).join(' y ')}. Ahora calculá.`); });
+    $('#t-traer').addEventListener('click', () => { const b = TB.filter(x => x.ok && x.c === 'Las del procedimiento'), t = b.filter(x => x.k === 'te').pop(), m = b.filter(x => x.k !== 'te').pop(); if (!t && !m) return msg('No hay titulaciones virtuales bien terminadas, en las condiciones de la práctica.'); if (m) poner('m', num(m.V, 2)); if (t) poner('t', num(t.V, 2)); limpiar(); resumen(); msg(`Se cargaron los datos de: ${[m, t].filter(Boolean).map(x => TIT[x.k][0]).join(' y ')}. Ahora calculá.`); });
     $('#t-ej').addEventListener('click', () => { poner('m', '19,00'); poner('t', '32,00'); limpiar(); resumen(); msg('Volúmenes de NaOH que corresponden al ejemplo de 56.7 (3,10 y 1,80 mmol). Calculá las tres últimas filas.'); });
     resumen();
   })();

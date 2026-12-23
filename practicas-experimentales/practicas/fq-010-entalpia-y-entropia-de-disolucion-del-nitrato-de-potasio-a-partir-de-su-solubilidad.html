@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -514,7 +522,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -549,7 +557,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
   <div class="formula" aria-label="Nitrato de potasio sólido en equilibrio con ion potasio acuoso más ion nitrato acuoso; K igual a concentración de potasio por concentración de nitrato, igual a s al cuadrado. Ecuación 10.1">
     <span class="up">KNO<sub>3</sub>(s) ⇌ K<sup>+</sup>(aq) + NO<sub>3</sub><sup>−</sup>(aq)</span><span class="f-sep"></span><span><i>K</i> <span class="up">=</span> <span class="up">[K<sup>+</sup>][NO<sub>3</sub><sup>−</sup>] =</span> <i>s</i><sup class="up">2</sup></span><span class="up eq-n">(10.1)</span>
   </div>
-  <p>donde <i>s</i> es la solubilidad molar. (En soluciones tan concentradas la aproximación ignora los coeficientes de actividad, pero sirve para obtener valores de buen orden de magnitud.)</p>
+  <p>donde <i>s</i> es la solubilidad molar. En ln <i>K</i> va el valor numérico de <i>s</i> en mol/L. (En soluciones tan concentradas la aproximación ignora los coeficientes de actividad, pero sirve para obtener valores de buen orden de magnitud.)</p>
   <p>La constante de equilibrio se relaciona con la energía libre estándar y esta, con la entalpía y la entropía:</p>
   <div class="formula" aria-label="Delta G estándar igual a menos R T logaritmo natural de K, igual a delta H estándar menos T delta S estándar. Ecuación 10.2">
     <span>Δ<i>G</i>° <span class="up">= −</span><i>R T</i> <span class="up">ln</span> <i>K</i> <span class="up">=</span> Δ<i>H</i>° <span class="up">−</span> <i>T</i> Δ<i>S</i>°</span><span class="up eq-n">(10.2)</span>
@@ -562,7 +570,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
   <div class="nota extra">
     <p><b>Prácticas relacionadas.</b> En el Tomo II, FQ-TER-005 es el código de los anexos para el capítulo 9 (FQ-009, procesos de disolución exotérmicos y endotérmicos). El método de la temperatura de cristalización es el mismo de QGI-008, con otra sal.</p>
   </div>
-  <div class="nota extra obs">
+  <div class="nota extra">
     <p><b>Un logaritmo no lleva unidades.</b> Para calcular ln <i>K</i> se usa el valor numérico de <i>s</i> en mol/L (cada concentración dividida por 1 mol/L). La elección pesa: con la misma medición expresada en mol por kg de agua cambian la pendiente y la ordenada, y por lo tanto Δ<i>H</i>° y Δ<i>S</i>°. Se puede ver en el <a href="#sim-vant">explorador</a>.</p>
   </div>
 </section>
@@ -581,17 +589,15 @@ svg.gr-caja{overflow:hidden;max-width:none}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="10.3, 10.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 10</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubo de ensayo grande graduado (o probeta de 25 mL resistente al calor), balanza, bureta o pipeta graduada para el agua, termómetro, agitador de alambre, vaso para baño María y placa calefactora.</p>
+  <p><b>Materiales.</b> Tubo de ensayo grande graduado, con divisiones de 0,2 mL o menores, balanza (0,01 g), bureta o pipeta graduada para el agua, termómetro con divisiones de 1 °C, agitador de alambre, vaso para baño María, placa calefactora, pinza para el tubo caliente, soporte con pinza y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Nitrato de potasio y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que falta precisar en la lista.</b> (1) La pinza para el tubo caliente que pide 10.5 y el soporte con pinza de la figura 10.1 no figuran. (2) La probeta de 25 mL suele tener divisiones de 0,5 mL y la primera solución ocupa unos 4,8 mL: un error de 0,25 mL ya es un 5 % en <i>s</i> y 0,1 en ln <i>K</i>. Conviene el tubo graduado, con divisiones de 0,2 mL o menores. (3) No se indica la apreciación de la balanza ni la del termómetro.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 10.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 10.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Nitrato de potasio (KNO<sub>3</sub>)</h4>
@@ -620,41 +626,39 @@ svg.gr-caja{overflow:hidden;max-width:none}
 
   <figure id="figura-10-1">
     <div class="fig101" id="fig101"></div>
-    <figcaption><b>Figura 10.1:</b> Solubilidad del nitrato de potasio a distintas temperaturas.</figcaption>
+    <figcaption><b>Figura 10.1:</b> Solubilidad del nitrato de potasio a distintas temperaturas. El gráfico tiene los valores que corresponden a <i>K</i> = <i>s</i>².</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>El gráfico de la figura 10.1 no corresponde a <i>K</i> = <i>s</i>².</b> Está redibujado con los valores del original. Su recta tiene una pendiente cercana a −5400 K, que daría Δ<i>H</i>° ≈ 45 kJ/mol, y no los 34,9 kJ/mol del ejemplo de 10.7. Además, a 78 °C marca ln <i>K</i> ≈ 5,4, es decir <i>s</i> ≈ 15 mol/L, cuando una solución saturada a esa temperatura tiene unos 9 mol/L. Los puntos se parecen, en cambio, a los que se obtienen si la solubilidad se expresa en mol por kg de agua. Tus puntos, calculados como pide el cuadro 10.1, van a quedar más abajo y con menos pendiente: no es un error tuyo.</p>
-  </div>
+  
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar exactamente unos 4,0 g de nitrato de potasio y colocarlos en el tubo graduado. Agregar 3,0 mL de agua.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Calentar en baño María, agitando, hasta disolución total. Leer el volumen de la solución en caliente.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Calentar en baño María, agitando, hasta disolución total. Levantar el termómetro y el agitador, dejarlos escurrir y leer enseguida el volumen de la solución en caliente.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Retirar del baño y dejar enfriar agitando con el termómetro y el agitador. Registrar la temperatura a la que aparecen los primeros cristales.<br><a class="ir no-print" href="#sim-tubo">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Agregar 1,0 mL de agua y repetir los pasos 2 y 3. Continuar hasta un volumen total de agua de unos 8 mL.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Agregar 1,0 mL de agua y repetir los pasos 2 y 3. Continuar hasta un volumen total de agua de unos 8 mL. Si en la última medición no aparecen cristales, sumergir el tubo en un vaso con agua fresca y seguir agitando.</div></li>
   </ol>
 
-  <div class="nota extra obs">
-    <p><b>El volumen se lee sin el termómetro ni el agitador.</b> El paso 2 no lo aclara. Sumergidos, desplazan parte del líquido y la escala marca de más. Si desplazan 0,6 mL (valor estimado, depende del termómetro), la primera lectura pasa de 4,8 a 5,4 mL y la última de 10,0 a 10,6 mL. Como el error pesa más en las soluciones concentradas, la recta se aplana y Δ<i>H</i>° baja un 8 %. Conviene levantarlos, dejar escurrir y leer enseguida.</p>
+  <div class="nota extra">
+    <p><b>Por qué se levantan el termómetro y el agitador.</b> Sumergidos, desplazan parte del líquido y la escala marca de más. Si desplazan 0,6 mL (valor estimado, depende del termómetro), la primera lectura pasa de 4,8 a 5,4 mL y la última de 10,0 a 10,6 mL. Como el error pesa más en las soluciones concentradas, la recta se aplana y Δ<i>H</i>° baja un 8 %.</p>
   </div>
-  <div class="nota extra obs">
+  <div class="nota extra">
     <p><b>Qué evaporación importa.</b> <i>s</i> se calcula con el volumen leído, no con el agua agregada. Por eso el agua que se evapora <i>antes</i> de leer el volumen no introduce error: solo cambia la composición, y el punto sigue siendo válido. La que molesta es la que se pierde <i>después</i> de leerlo. Conviene leer y retirar el tubo del baño enseguida.</p>
   </div>
   <div class="nota extra">
-    <p><b>Qué temperaturas esperar.</b> Con 4,0 g de sal y 3, 4, 5, 6, 7 y 8 mL de agua, los cristales deberían aparecer cerca de 68, 56, 48, 41, 36 y 32 °C (calculado con <a href="https://chemister.ru/Databases/Chemdatabase/properties-en.php?id=513" target="_blank" rel="noopener">solubilidades de tabla</a>). La última está cerca de la temperatura ambiente en un día de calor: puede tardar o hacer falta un vaso con agua fresca.</p>
+    <p><b>Qué temperaturas esperar.</b> Con 4,0 g de sal y 3, 4, 5, 6, 7 y 8 mL de agua, los cristales deberían aparecer cerca de 68, 56, 48, 41, 36 y 32 °C (calculado con <a href="https://chemister.ru/Databases/Chemdatabase/properties-en.php?id=513" target="_blank" rel="noopener">solubilidades de tabla</a>).</p>
   </div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="10.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 10</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El nitrato de potasio es comburente: no mezclarlo con materia orgánica ni calentarlo en seco. Usar anteojos de seguridad y pinza para el tubo caliente.</p>
-  <p><b>Residuos:</b> el nitrato de potasio se recupera por cristalización para reutilizarlo.</p>
+  <p><b>Residuos:</b> el nitrato de potasio se recupera por cristalización en baño de hielo para reutilizarlo. El líquido que queda todavía tiene nitrato: guardarlo rotulado para la próxima vez.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de los párrafos anteriores.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Cuánto se recupera.</b> Al final quedan 4,0 g de sal en unos 8 mL de agua. A 20 °C siguen disueltos 31,6 × 8/100 = 2,5 g, así que cristalizan 1,5 g (37 %); con baño de hielo, a 0 °C, unos 3,0 g (74 %). El líquido que queda todavía contiene nitrato: conviene guardarlo rotulado para la próxima vez.</p>
+  <div class="nota extra">
+    <p><b>Cuánto se recupera.</b> Al final quedan 4,0 g de sal en unos 8 mL de agua. A 20 °C siguen disueltos 31,6 × 8/100 = 2,5 g, así que cristalizan 1,5 g (37 %); con baño de hielo, a 0 °C, unos 3,0 g (74 %).</p>
   </div>
 </section>
 
@@ -694,13 +698,13 @@ svg.gr-caja{overflow:hidden;max-width:none}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 10</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p><i>s</i> = <i>n</i><sub>KNO<sub>3</sub></sub>/<i>V</i><sub>solución</sub>, con <i>n</i> = <i>m</i>/101,10 g mol<sup>−1</sup>. Ajustar la recta ln <i>K</i> = <i>a</i> (1/<i>T</i>) + <i>b</i>; entonces Δ<i>H</i>° = −<i>a R</i> y Δ<i>S</i>° = <i>b R</i>.</p>
   <div class="ejemplo">
-    <p><b>Ejemplo.</b> Si la recta es ln <i>K</i> = −4200/<i>T</i> + 15,6: Δ<i>H</i>° = 4200 × 8,314 = 34,9 kJ mol<sup>−1</sup> y Δ<i>S</i>° = 15,6 × 8,314 = 130 J mol<sup>−1</sup> K<sup>−1</sup>. A 298 K, Δ<i>G</i>° = 34,9 − 298 × 0,130 = −3,8 kJ mol<sup>−1</sup>: la disolución es espontánea aunque sea endotérmica.</p>
+    <p><b>Ejemplo.</b> Si la recta es ln <i>K</i> = −4200/<i>T</i> + 15,6: Δ<i>H</i>° = 4200 × 8,314 = 34,9 kJ mol<sup>−1</sup> y Δ<i>S</i>° = 15,6 × 8,314 = 130 J mol<sup>−1</sup> K<sup>−1</sup>. A 298 K, Δ<i>G</i>° = 34,9 − 298 × 0,130 = −3,8 kJ mol<sup>−1</sup>: <i>K</i> es mayor que 1. La sal se disuelve mientras <i>Q</i> &lt; <i>K</i> (Δ<i>G</i> &lt; 0), aunque sea endotérmica, porque aumenta la entropía.</p>
   </div>
-  <p><b>Fuentes de error:</b> lectura del volumen en caliente, sobresaturación al enfriar (temperaturas bajas), evaporación de agua durante el calentamiento y la aproximación <i>K</i> = <i>s</i><sup>2</sup>, que ignora las actividades.</p>
+  <p><b>Fuentes de error:</b> lectura del volumen en caliente, sobresaturación al enfriar (temperaturas bajas), evaporación de agua después de leer el volumen y la aproximación <i>K</i> = <i>s</i><sup>2</sup>, que ignora las actividades.</p>
 
-  <div class="nota extra obs">
-    <p><b>El signo de Δ<i>G</i>° no decide si la sal se disuelve (observación principal).</b> Δ<i>G</i>° compara con el estado estándar, en el que cada ion está a 1 mol/L. Que sea negativo significa <i>K</i> &gt; 1, o sea, una solubilidad mayor que 1 mol/L. Lo que decide es Δ<i>G</i> = Δ<i>G</i>° + <i>R T</i> ln <i>Q</i>: mientras la solución no esté saturada, <i>Q</i> &lt; <i>K</i> y la sal se disuelve, aunque Δ<i>G</i>° sea positivo; en la solución saturada, Δ<i>G</i> = 0.</p>
-    <p>Además, el valor −3,8 kJ/mol depende de haber ignorado las actividades. A 25 °C la solución saturada tiene 3,75 mol por kg de agua, y el coeficiente de actividad medio es de alrededor de 0,24 (extrapolado de la <a href="https://srd.nist.gov/jpcrdreprint/1.3253108.pdf" target="_blank" rel="noopener">tabla de Hamer y Wu</a>, que da 0,246 a 3,5 mol/kg). Con actividades, <i>K</i> ≈ (3,75 × 0,24)<sup>2</sup> ≈ 0,8 y Δ<i>G</i>° ≈ +0,5 kJ/mol, casi cero. Las entropías de tabla dan lo mismo: Δ<i>S</i>° = 102,5 + 146,4 − 133,1 = 116 J mol<sup>−1</sup> K<sup>−1</sup> y, con Δ<i>H</i>° = 35 kJ/mol, Δ<i>G</i>° ≈ +0,5 kJ/mol. La sal se disuelve igual, y el papel de la entropía que señala el manual sigue en pie: sin el término <i>T</i> Δ<i>S</i>°, una disolución endotérmica de esta magnitud apenas ocurriría.</p>
+  <div class="nota extra">
+    <p><b>El signo de Δ<i>G</i>° no decide si la sal se disuelve .</b> Δ<i>G</i>° compara con el estado estándar, en el que cada ion está a 1 mol/L. Que sea negativo significa <i>K</i> &gt; 1, o sea, una solubilidad mayor que 1 mol/L. Lo que decide es Δ<i>G</i> = Δ<i>G</i>° + <i>R T</i> ln <i>Q</i>: mientras la solución no esté saturada, <i>Q</i> &lt; <i>K</i> y la sal se disuelve, aunque Δ<i>G</i>° sea positivo; en la solución saturada, Δ<i>G</i> = 0.</p>
+    <p>El valor −3,8 kJ/mol depende de haber ignorado las actividades. A 25 °C la solución saturada tiene 3,75 mol por kg de agua, y el coeficiente de actividad medio es de alrededor de 0,24 (extrapolado de la <a href="https://srd.nist.gov/jpcrdreprint/1.3253108.pdf" target="_blank" rel="noopener">tabla de Hamer y Wu</a>, que da 0,246 a 3,5 mol/kg). Con actividades, <i>K</i> ≈ (3,75 × 0,24)<sup>2</sup> ≈ 0,8 y Δ<i>G</i>° ≈ +0,5 kJ/mol, casi cero. Las entropías de tabla dan lo mismo: Δ<i>S</i>° = 102,5 + 146,4 − 133,1 = 116 J mol<sup>−1</sup> K<sup>−1</sup> y, con Δ<i>H</i>° = 35 kJ/mol, Δ<i>G</i>° ≈ +0,5 kJ/mol. La sal se disuelve igual, y el papel de la entropía es el mismo: sin el término <i>T</i> Δ<i>S</i>°, una disolución endotérmica de esta magnitud apenas ocurriría.</p>
   </div>
 
   <div class="bloque-extra">
@@ -737,7 +741,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
     </div>
     <p class="note">Recta por cuadrados mínimos (anexo A.5.7). El ± es el error estándar del ajuste: refleja la dispersión de los puntos, no los errores sistemáticos ni la aproximación <i>K</i> = <i>s</i>².</p>
   </div>
-  <div class="nota extra obs">
+  <div class="nota extra">
     <p><b>La temperatura a la que Δ<i>G</i>° = 0 es una extrapolación.</b> Con la recta del ejemplo da 4200/15,6 = 269 K (−4 °C); con solubilidades de tabla, unos 254 K (−19 °C). Las mediciones van de unos 32 a 68 °C, y la mezcla de agua y KNO<sub>3</sub> ya está toda congelada por debajo de unos <a href="https://arxiv.org/pdf/1906.03069" target="_blank" rel="noopener">−2,8 °C</a>. El valor sirve como ejercicio: indica dónde la recta daría <i>s</i> = 1 mol/L, no un cambio que se pueda observar. Tampoco es la temperatura a la que la sal deja de disolverse.</p>
   </div>
 </section>
@@ -747,8 +751,8 @@ svg.gr-caja{overflow:hidden;max-width:none}
   <ol class="preguntas" data-informe="Preguntas de discusión (10.9)" data-orden="6">
     <li class="pregunta"><label for="q1">¿Qué indica el signo de la pendiente del gráfico de van ’t Hoff?</label><textarea id="q1" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>La pendiente es −Δ<i>H</i>°/<i>R</i>. En el <a href="#sim-vant">explorador</a> poné un Δ<i>H</i>° negativo y mirá hacia dónde se inclina la recta y qué hace la solubilidad al calentar.</p></details></li>
-    <li class="pregunta"><label for="q2">¿Por qué la disolución del KNO<sub>3</sub> es espontánea a temperatura ambiente si es endotérmica?</label><textarea id="q2" data-guardar></textarea>
-      <details><summary>Pista (complementaria)</summary><p>Compará Δ<i>H</i>° con <i>T</i> Δ<i>S</i>° a 298 K. Después mirá la observación principal de <a href="#calculos">Cálculos</a>: ¿qué se compara con Δ<i>G</i>° y qué con Δ<i>G</i>?</p></details></li>
+    <li class="pregunta"><label for="q2">¿Por qué la disolución del KNO<sub>3</sub> es espontánea a temperatura ambiente, en agua sin saturar, si es endotérmica?</label><textarea id="q2" data-guardar></textarea>
+      <details><summary>Pista (complementaria)</summary><p>Compará Δ<i>H</i>° con <i>T</i> Δ<i>S</i>° a 298 K. Después mirá la nota de <a href="#calculos">Cálculos</a> sobre el signo de Δ<i>G</i>°: ¿qué se compara con Δ<i>G</i>° y qué con Δ<i>G</i>?</p></details></li>
     <li class="pregunta"><label for="q3">¿Por qué aumenta la entropía al disolver la sal?</label><textarea id="q3" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Compará cómo están los iones en el cristal y en la solución. Las moléculas de agua que rodean a cada ion quedan más ordenadas: ¿qué efecto predomina, según el signo que obtuviste?</p></details></li>
     <li class="pregunta"><label for="q4">Comparar el Δ<i>H</i>° obtenido con el medido por calorimetría en FQ-TER-005.</label><div class="q4"><label class="campo"><span>Δ<i>H</i>° por calorimetría (kJ/mol)</span><input id="q4-cal" inputmode="decimal" data-guardar placeholder="tu valor de FQ-009"></label><p class="explain" id="q4-lect"></p></div><textarea id="q4" data-guardar></textarea>
@@ -781,7 +785,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 10, pp. 39–41, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -789,7 +793,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -879,7 +883,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1322,8 +1326,8 @@ svg.gr-caja{overflow:hidden;max-width:none}
 /* =========================================================
    FQ-010 · Entalpía y entropía de disolución del nitrato de potasio
    a partir de su solubilidad (Tomo II, capítulo 10) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1350,7 +1354,6 @@ svg.gr-caja{overflow:hidden;max-width:none}
   const FI = 0.044;       // volumen aparente del KNO3 disuelto, L/mol (de densidades a 20 °C: 39,8 a 10 % y 41,2 a 20 %; extrapolado)
   const DESPL = 0.6;      // mL que desplazan termómetro y agitador sumergidos (estimado)
   const EJ = { a: -4200, b: 15.6 };                                   // ejemplo de 10.7
-  const FIG = [[2.85, 5.42], [2.934, 4.97], [3.015, 4.5], [3.1, 4.07], [3.18, 3.64], [3.247, 3.27]]; // figura 10.1: (1000/T, ln K)
 
   /** Interpolador: spline cúbico natural de ln S. Pasa exactamente por los puntos dados. */
   function interpolador(P) {
@@ -1474,7 +1477,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
     placa: `<g transform="translate(4 50) scale(.48)">${placa(96, 60, true)}</g>`
   };
   const pieza = (k, t) => PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${esc(t)}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t });
-  $('#galeria-materiales').innerHTML = [['tuboG', 'Tubo de ensayo grande graduado'], ['balanzaDigital', 'Balanza'], ['bure', 'Bureta para el agua'], ['termo', 'Termómetro'], ['agit', 'Agitador de alambre'], ['vaso', 'Vaso para baño María'], ['placa', 'Placa calefactora']]
+  $('#galeria-materiales').innerHTML = [['tuboG', 'Tubo de ensayo grande graduado'], ['balanzaDigital', 'Balanza'], ['bure', 'Bureta para el agua'], ['termo', 'Termómetro'], ['agit', 'Agitador de alambre'], ['vaso', 'Vaso para baño María'], ['placa', 'Placa calefactora'], ['pinzaMadera', 'Pinza para el tubo'], ['soporte', 'Soporte']]
     .map(([k, t]) => `<div>${pieza(k, t)}${esc(t)}</div>`).join('');
 
   /* ---------- Pictogramas (10.10) ---------- */
@@ -1486,10 +1489,10 @@ svg.gr-caja{overflow:hidden;max-width:none}
     ['No calentarlo en seco', 'Siempre con agua y en baño María.', '<path d="M44 6 V42 A11 11 0 0 0 66 42 V6" fill="#F4F9FB" stroke="#5F7F93" stroke-width="2.2"/><path d="M46 42 H64 A9 9 0 0 1 46 42 Z" fill="#fff" stroke="#7C8E97"/><path d="M55 76 C44 70 47 62 55 56 C63 62 66 70 55 76 Z" fill="#7FB2EE"/><path d="M34 72 L78 14" stroke="#C2452D" stroke-width="4"/>'],
     ['Anteojos de seguridad', 'Durante toda la práctica.', '<path d="M16 30 H94 V38 Q92 56 74 56 Q60 56 58 42 H52 Q50 56 36 56 Q18 56 16 38 Z" fill="#DDEFF8" stroke="#4A5A63" stroke-width="2.6"/>'],
     ['Pinza para el tubo caliente', 'Sale del baño a más de 80 °C.', '<path d="M64 6 V52 A10 10 0 0 0 84 52 V6" fill="#F4F9FB" stroke="#5F7F93" stroke-width="2.2"/><path d="M65 34 H83 V52 A9 9 0 0 1 65 52 Z" fill="#BFE3F1"/><path d="M4 20 H88 V27 H4 Z M4 29 H88 V36 H4 Z" fill="#D9B98C" stroke="#8A6A3F" stroke-width="1.6"/>'],
-    ['Recuperar la sal', 'Cristalizarla y guardarla para reutilizarla.', '<path d="M14 40 Q55 78 96 40 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.2"/><path d="M34 40 l6 -16 5 16 M46 40 l8 -24 7 24 M62 40 l6 -14 6 14" fill="#fff" stroke="#5B7785" stroke-width="1.6" stroke-linejoin="round"/>']
+    ['Recuperar la sal', 'Cristalizarla en baño de hielo. Guardar también el líquido.', '<path d="M14 40 Q55 78 96 40 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.2"/><path d="M34 40 l6 -16 5 16 M46 40 l8 -24 7 24 M62 40 l6 -14 6 14" fill="#fff" stroke="#5B7785" stroke-width="1.6" stroke-linejoin="round"/>']
   ].map(([t, d, g]) => `<div class="seg-card"><svg viewBox="0 0 110 80" aria-hidden="true">${g}</svg><b>${t}</b>${d}</div>`).join('');
 
-  /* ---------- Figura 10.1 (redibujada; el gráfico conserva los valores del original) ---------- */
+  /* ---------- Figura 10.1 (redibujada; el gráfico usa la serie sin errores) ---------- */
   (function fig101() {
     const fl = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#16222A" stroke-width="1.3"/>`;
     const rot = (x, y, ls, a) => `<text x="${x}" y="${y}" text-anchor="${a || 'start'}" class="f-t">${ls.map((l, i) => `<tspan x="${x}" dy="${i ? 14 : 0}">${l}</tspan>`).join('')}</text>`;
@@ -1500,8 +1503,8 @@ svg.gr-caja{overflow:hidden;max-width:none}
     const det = (o, r, x) => `<svg viewBox="0 -10 190 ${x ? 310 : 310}" role="img" aria-label="${r[1]}">${tubo(62, 78, o)}${x || ''}${rot(110, 118, r[0])}${r[2] || ''}</svg>`;
     const bur = '<path d="M56 -10 V22 L60 30 H64 L68 22 V-10" class="vid"/><path d="M57 -10 H67 V22 L63 29 H61 L57 22 Z" class="liq"/><rect x="46" y="29" width="30" height="7" rx="3" fill="#C2452D"/><path d="M60 36 L61 52 H63 L64 36 Z" class="vid"/>';
     const g = graf({
-      W: 470, H: 300, x: [2.8, 3.3, .1, 1], y: [3, 6, .5, 1], tx: EJEX, ty: EJEY, aria: 'Gráfico del original: ln K baja de 5,4 a 3,3 cuando 1/T aumenta de 0,00285 a 0,00325',
-      extra: (X, Y) => { const f = ajuste(FIG); return linea(X, Y, x => f.a * x + f.b, 2.82, 3.28, '#C2452D') + FIG.map(p => punto(X, Y, p, '#C2452D', '', true)).join(''); }
+      W: 470, H: 300, x: [2.8, 3.3, .1, 1], y: [2.5, 4.5, .5, 1], tx: EJEX, ty: EJEY, aria: 'Gráfico: ln K baja de 4,2 a 2,8 cuando 1/T aumenta de 0,00293 a 0,00327',
+      extra: (X, Y) => { const FIG = serie(0, 0).map(q => [1000 * q[0], q[1]]), f = ajuste(FIG); return linea(X, Y, x => f.a * x + f.b, 2.88, 3.29, '#C2452D') + FIG.map(p => punto(X, Y, p, '#C2452D', '', true)).join(''); }
     });
     $('#fig101').innerHTML = `<div class="f-pasos"><div class="f-p f-m">${p1}<h4 class="f-sin">Calentamiento</h4></div>
       <div class="f-p">${det({ V: 6, T: 85, id: 'f2' }, [['Solución', 'en caliente', '(todo el', 'KNO₃', 'disuelto)'], 'Solución en caliente, todo disuelto'])}<h4 class="f-vio">Disolución en caliente<small>(hasta disolver todo)</small></h4></div>
@@ -1606,7 +1609,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
       </div>
       <div class="botones"><button class="btn ghost sm" type="button" id="s1-auto">Completar solo las mediciones que faltan</button><button class="btn warn sm" type="button" id="s1-reset">Empezar de nuevo</button></div>
       <details class="oculto"><summary>Ver lo que el laboratorio no muestra</summary><div class="readouts" id="s1-oc"></div></details>
-      <p class="modelo"><b>Modelo.</b> La solubilidad se interpola de <a href="https://chemister.ru/Databases/Chemdatabase/properties-en.php?id=513" target="_blank" rel="noopener">valores de tabla</a>. El volumen es el del agua a esa temperatura más 44 mL por mol de sal, estimado a partir de densidades de soluciones de hasta 20 % a 20 °C; en soluciones más concentradas es una extrapolación. Los cristales aparecen un poco por debajo de la saturación, en un margen al azar: 0,3 a 1 °C agitando y 4 a 9 °C sin agitar, mayor si el enfriamiento es rápido. <b>No son del manual</b> y son ilustrativos: esos márgenes, las velocidades, la evaporación (0,03 g por minuto a 99 °C), los 95 °C del baño, el agua fresca y los 0,6 mL que desplazan el termómetro y el agitador. Se ignoran el calor de cristalización y la solución que queda adherida. El reloj se detiene durante las lecturas.</p>`;
+      <p class="modelo"><b>Modelo.</b> La solubilidad se interpola de <a href="https://chemister.ru/Databases/Chemdatabase/properties-en.php?id=513" target="_blank" rel="noopener">valores de tabla</a>. El volumen es el del agua a esa temperatura más 44 mL por mol de sal, estimado a partir de densidades de soluciones de hasta 20 % a 20 °C; en soluciones más concentradas es una extrapolación. Los cristales aparecen un poco por debajo de la saturación, en un margen al azar: 0,3 a 1 °C agitando y 4 a 9 °C sin agitar, mayor si el enfriamiento es rápido. <b>Valores del modelo:</b> y son ilustrativos: esos márgenes, las velocidades, la evaporación (0,03 g por minuto a 99 °C), los 95 °C del baño, el agua fresca y los 0,6 mL que desplazan el termómetro y el agitador. Se ignoran el calor de cristalización y la solución que queda adherida. El reloj se detiene durante las lecturas.</p>`;
 
     let E = new Ensayo(SIM.masa, SIM.agua, 22), vel = 30, pausa = false, leyendo = null, sucio = true, fuera = false;
     const msg = (t, mal) => { const m = $('#s1-msg'); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
@@ -1657,7 +1660,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
     $$('[data-l]', raiz).forEach(b => b.addEventListener('click', () => {
       const l = b.dataset.l; E.lugar = l;
       if (l === 'bano') msg('Calentando. Cuando no quede sólido, leé el volumen y retirá el tubo.');
-      else if (l === 'fresca') msg('El agua fresca acelera el enfriamiento, pero también aumenta la sobresaturación. No figura en el manual.');
+      else if (l === 'fresca') msg('El agua fresca acelera el enfriamiento, pero también aumenta la sobresaturación. Dejala para la última mezcla, si no cristaliza.');
       else if (E.cr > .02 && !E.clara) msg('Todavía queda sólido sin disolver: así no se distingue el primer cristal. Volvé al baño.', true);
       else if (reg().V === null) msg('Retiraste el tubo sin leer el volumen en caliente. Volvé al baño y leelo.', true);
       else if (fuera) msg('Bajá el termómetro y el agitador: hacen falta para agitar y para leer la temperatura.', true);
@@ -1675,7 +1678,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
     $$('[data-q]', raiz).forEach(b => b.addEventListener('click', () => {
       const q = b.dataset.q;
       if (q === 'V' && E.cr > .02) { msg(E.clara ? 'Ya hay cristales. El volumen se lee en caliente, con todo disuelto: volvé al baño.' : 'Todavía queda sólido. El volumen se lee con todo disuelto.', true); return; }
-      if (q === 'V' && E.T < 60) { msg('La solución ya se enfrió. El manual pide leer el volumen en caliente.', true); return; }
+      if (q === 'V' && E.T < 60) { msg('La solución ya se enfrió. La práctica pide leer el volumen en caliente.', true); return; }
       if (q === 'T' && fuera) { msg('El termómetro está levantado: no mide la temperatura de la solución.', true); return; }
       if (q === 'T' && !E.visto) { msg(E.cr > .02 ? 'Ese sólido no se disolvió todavía: no son cristales nuevos.' : 'Todavía no se ven cristales. Seguí mirando la solución.', true); return; }
       leyendo = q; todo(); $('#s1-et').textContent = q === 'V' ? 'Volumen que marca la escala (mL)' : 'Temperatura que marca el termómetro (°C)';
@@ -1753,7 +1756,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
       <div class="s2-gr"><div class="grafico" id="s2-g1"></div><div class="grafico" id="s2-g2"></div></div>
       <div class="readouts" id="s2-ro"></div>
       <p class="explain" id="s2-ex" aria-live="polite" style="margin-top:12px"></p>
-      <p class="modelo"><b>Modelo.</b> Ecuaciones 10.2 y 10.3 con ${dH} y ${dS} constantes, <i>K</i> = <i>s</i>² y <i>Q</i> = <i>c</i>², sin coeficientes de actividad. <b>No son del manual</b>: los puntos (solubilidad de tabla, 4,0 g de sal en 3 a 8 mL de agua; volumen estimado con 44 mL por mol de sal), la concentración <i>c</i> y el caso exotérmico, que es inventado para comparar.</p>`;
+      <p class="modelo"><b>Modelo.</b> Ecuaciones 10.2 y 10.3 con ${dH} y ${dS} constantes, <i>K</i> = <i>s</i>² y <i>Q</i> = <i>c</i>², sin coeficientes de actividad. <b>Valores del modelo:</b> los puntos (solubilidad de tabla, 4,0 g de sal en 3 a 8 mL de agua; volumen estimado con 44 mL por mol de sal), la concentración <i>c</i> y el caso exotérmico, que es inventado para comparar.</p>`;
     const e = { H: 34.9, S: 130, T: 25, c: 1, u: 'L' };
     function pintar() {
       const T = e.T + 273.15, G = e.H - T * e.S / 1000, lnK = -G * 1000 / (R * T), K = Math.exp(lnK), s = Math.sqrt(K), dg = G + R * T / 1000 * 2 * Math.log(e.c), um = e.u === 'L' ? 'mol/L' : 'mol/kg';
@@ -1819,7 +1822,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
     let t = 'Con tres o más puntos aparece una lectura del ajuste.';
     if (AJ && AJ.n >= 3) {
       const Rf = ajuste(serie(0, 0)), d = P.reduce((s, r) => s + r.l - (Rf.a * r.x + Rf.b), 0) / P.length;
-      t = `${AJ.H > 0 ? 'La pendiente es negativa: la disolución es endotérmica.' : 'La pendiente es positiva, lo que indicaría una disolución exotérmica: revisá los datos.'} ${dH} difiere ${signo(100 * (AJ.H - 34.9) / 34.9, 0)} % del ejemplo del manual (34,9 kJ/mol). `
+      t = `${AJ.H > 0 ? 'La pendiente es negativa: la disolución es endotérmica.' : 'La pendiente es positiva, lo que indicaría una disolución exotérmica: revisá los datos.'} ${dH} difiere ${signo(100 * (AJ.H - 34.9) / 34.9, 0)} % del ejemplo de la práctica (34,9 kJ/mol). `
         + (Math.abs(d) < .1 ? 'En promedio, tus puntos coinciden con los que se esperan de la solubilidad de tabla.' : d > 0 ? 'Tus puntos están por encima de lo esperado de la solubilidad de tabla: es lo que dejan un volumen leído de menos o una temperatura de cristalización baja (sobresaturación).' : 'Tus puntos están por debajo de lo esperado de la solubilidad de tabla: es lo que dejan un volumen leído de más (termómetro sumergido) o una temperatura leída antes de tiempo.')
         + (AJ.r2 < .98 ? ' <i>R</i>² es bajo: mirá en el gráfico qué punto se aparta.' : '');
     }

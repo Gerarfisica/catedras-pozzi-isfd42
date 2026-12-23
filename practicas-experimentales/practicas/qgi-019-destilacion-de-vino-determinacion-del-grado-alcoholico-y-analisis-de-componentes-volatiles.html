@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -509,7 +519,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -553,16 +563,13 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
       </div>
       <div class="pila"><div class="readouts" id="di-ro"></div><p class="explain" id="di-msg" aria-live="polite"></p></div>
     </div>
-    <p class="note">Cada gramo por litro de extracto aumenta la densidad en unos 0,00039 g mL<sup>−1</sup>. Los extractos son valores típicos. <b>No son datos del manual.</b></p>
+    <p class="note">Cada gramo por litro de extracto aumenta la densidad en unos 0,00039 g mL<sup>−1</sup>. Los extractos son valores típicos.</p>
   </div>
 
   <p>La <b>destilación simple</b> separa los componentes de una mezcla líquida según su volatilidad. Al calentar, el vapor es más rico en el componente más volátil (el etanol hierve a 78,4 °C y el agua a 100 °C). El vapor se condensa en el refrigerante y se recoge como destilado. Como el etanol y el agua forman una mezcla no ideal, la temperatura en el cabezal aumenta de forma gradual a medida que el destilado se empobrece en alcohol.</p>
   <p>Si se destila todo el etanol de 100 mL de vino y el destilado se lleva a 100 mL con agua, el porcentaje en volumen de etanol del destilado es igual al del vino. La densidad de las mezclas de agua y etanol a 20 °C está tabulada, de modo que, una vez medida la densidad del destilado con un picnómetro, se lee en la tabla el grado alcohólico.</p>
   <p>Además del etanol, el vino contiene otros componentes volátiles: ácido acético (que forma la <b>acidez volátil</b>, un indicador de alteración), ésteres y aldehídos. Su análisis queda propuesto como ampliación.</p>
-  <div class="nota extra obs">
-    <p><b>El título promete más que la práctica.</b> El capítulo se llama “…y análisis de componentes volátiles”, pero ese análisis queda solo como una pregunta de ampliación: no hay objetivo, procedimiento ni reactivos para hacerlo. Convendría sacarlo del título o agregar la titulación de la acidez volátil como segunda parte.</p>
-  </div>
-</section>
+  </section>
 
 <!-- ============ 3 · OBJETIVOS ============ -->
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="30.2">
@@ -580,20 +587,14 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="30.3, 30.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 30</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Equipo de destilación simple (balón de destilación de 250 mL, cabeza de destilación o tapón con termómetro, refrigerante de Liebig con mangueras, alargadera), manta calefactora o placa calefactora, soportes y pinzas, probeta de 100 mL, matraz aforado de 100 mL, picnómetro de 25 mL o 50 mL, balanza (0,001 g o 0,01 g), termómetro, perlas de vidrio o trozos de porcelana porosa y baño de agua fría o hielo para el matraz colector.</p>
+  <p><b>Materiales.</b> Equipo de destilación simple (balón de destilación de 500 mL, cabeza de destilación o tapón con termómetro, refrigerante de Liebig con mangueras, alargadera), manta calefactora o placa calefactora, soportes y pinzas, probeta de 100 mL, matraz aforado de 100 mL, picnómetro de 25 mL o 50 mL, balanza de 0,001 g (si solo hay de 0,01 g, usar el picnómetro de 50 mL), termómetro, marcador indeleble, anteojos de seguridad, perlas de vidrio o trozos de porcelana porosa y baño de agua fría o hielo para el matraz colector.</p>
   <p><b>Reactivos.</b> Vino (o cerveza u otra bebida alcohólica) y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>150 mL en un balón de 250 mL.</b> El paso 3 lleva la muestra a unos 150 mL: el balón queda lleno al 60 %. El fundamento de TGL-005 (5.1) indica llenarlo “entre un tercio y la mitad”. Con vino seco suele funcionar, pero con cerveza o con un vino dulce la espuma puede pasar al refrigerante. Un balón de 500 mL (30 %) deja más margen.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Probeta para tomar la muestra, matraz para el destilado.</b> El método compara los dos volúmenes: si no son iguales, el error pasa entero al resultado. La probeta de 100 mL tiene una tolerancia de ±0,5 mL (clase A) o ±1 mL (clase B), según el cuadro A.8: hasta 0,12 % v/v en un vino de 12 %. Si la muestra se mide con el mismo matraz aforado que después recibe el destilado, enjuagándolo hacia el balón, esa diferencia se cancela.</p>
-  </div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 30.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 30.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Vino u otra bebida alcohólica (muestra alimentaria)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma (el destilado concentrado puede ser inflamable)</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna para la muestra; el destilado no debe consumirse</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras o destilados</dd></dl></article>
     <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
@@ -608,46 +609,35 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
     <div class="fig301" id="fig301"></div>
     <figcaption><b>Figura 30.1:</b> Equipo de destilación simple.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Sobre la figura 30.1.</b> (1) En el original el extremo del termómetro está doblado y metido en el brazo lateral; el bulbo va derecho, en el eje de la cabeza, a la altura de la salida. (2) El picnómetro está dibujado como un matraz con tapón macizo de bolita. El de la práctica QGI-002 (figura 13.1) tiene tapón con capilar, que es lo que hace que el volumen se repita. En el redibujo se corrigieron esas dos cosas y se conservaron todos los textos.</p>
-  </div>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Armar el equipo de destilación como en la figura 30.1. El bulbo del termómetro debe quedar a la altura de la salida lateral hacia el refrigerante. El agua entra al refrigerante por la parte inferior y sale por la superior. Verificar todas las uniones.<br><a class="ir no-print" href="#sim-dest">Armar y verificar el equipo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Si la muestra es gasificada, como la cerveza, desgasificarla antes agitándola en un vaso y vertiéndola varias veces de un recipiente a otro.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir 100 mL de la bebida a 20 °C, transferirlos al balón y agregar agua destilada hasta unos 150 mL, enjuagando la probeta.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir 100 mL de la bebida a 20 °C con el mismo matraz aforado que después recibe el destilado, transferirlos al balón y agregar agua destilada hasta unos 150 mL, enjuagando el matraz.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Agregar perlas de vidrio o porcelana porosa para regular la ebullición.</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Colocar el matraz aforado como colector, sumergido en agua fría, con la alargadera introducida en su cuello.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Colocar el matraz aforado como colector, sumergido en agua fría, con la alargadera introducida en su cuello. Marcar antes los niveles en el matraz: agregar agua con la probeta de a 10 mL, señalar cada nivel y el de 75 mL, y vaciarlo.</div></li>
     <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Calentar de modo que la destilación sea lenta pero continua (unas 2 o 3 gotas por segundo). Registrar la temperatura a la que cae la primera gota y la temperatura cada 10 mL de destilado.</div></li>
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Destilar hasta recoger unos 75 mL. Detener el calentamiento.<br><a class="ir no-print" href="#sim-rec">Ver cuánto etanol falta si se corta antes →</a></div></li>
     <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Llevar el destilado a 20 °C, enrasar a 100 mL con agua destilada y homogeneizar.</div></li>
-    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Pesar el picnómetro vacío y seco, luego lleno de agua destilada y luego lleno del destilado, siempre a 20 °C (ver QGI-002).<br><a class="ir no-print" href="#sim-pic">Pesar el picnómetro en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Pesar el picnómetro vacío y seco, luego lleno de agua destilada y, después de enjuagarlo dos veces con un poco de destilado, lleno del destilado, siempre a 20 °C (ver QGI-002).<br><a class="ir no-print" href="#sim-pic">Pesar el picnómetro en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>El matraz aforado no tiene escala.</b> El paso 6 pide la temperatura cada 10 mL y el paso 7, detenerse en unos 75 mL, pero el colector tiene una sola marca, la de 100 mL. Hay que prepararlo antes: con la probeta, agregar agua de a 10 mL y marcar cada nivel (y el de 75 mL) con un marcador indeleble o una tira de cinta; después vaciarlo. No hace falta secarlo, porque al final se completa con agua.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Entre el agua y el destilado hay que enjuagar el picnómetro.</b> El paso 9 pasa de uno a otro sin decirlo. Unos 0,2 mL de agua que queden en un picnómetro de 25 mL bajan el resultado alrededor de 0,1 % v/v. Se enjuaga dos veces con un poco del destilado antes de llenarlo, como indica QGI-002.</p>
-  </div>
+  <div class="nota extra"><p>No hace falta secar el matraz después de marcarlo ni después de enjuagarlo: al final se completa con agua.</p></div>
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="30.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 30</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">Los vapores de etanol son inflamables: calentar con manta o placa, sin llamas en la mesada. Nunca calentar un sistema cerrado: el colector debe quedar abierto a la atmósfera. Verificar que circule el agua del refrigerante antes de calentar. No dejar que el balón se seque. El vidrio caliente produce quemaduras: dejar enfriar antes de desarmar. Está prohibido consumir las muestras o el destilado. Residuos: el residuo del balón y el destilado se descartan con abundante agua. Las perlas de vidrio se lavan y se reutilizan.</p>
+  <p class="lead">Los vapores de etanol son inflamables: calentar con manta o placa, sin llamas en la mesada. Nunca calentar un sistema cerrado: el colector debe quedar abierto a la atmósfera. Verificar que circule el agua del refrigerante antes de calentar. No dejar que el balón se seque. El vidrio caliente produce quemaduras: dejar enfriar antes de desarmar. Está prohibido consumir las muestras o el destilado. Usar anteojos de seguridad. Residuos: el destilado se guarda rotulado para reutilizarlo en TGL-005 o va al recipiente de solventes no halogenados (anexo A.3); el residuo del balón se descarta con abundante agua. Las perlas de vidrio se lavan y se reutilizan.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>El destilado, ¿a la pileta?</b> El cuadro A.4 (anexo A.3) manda el etanol al recipiente de solventes no halogenados, y TGL-005 pide lo mismo para sus fracciones. El destilado ya enrasado tiene la graduación de un vino, así que el riesgo es chico, pero convendría que el capítulo diga por qué se aparta del anexo o que proponga reutilizarlo, por ejemplo como mezcla para TGL-005.</p>
-  </div>
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
-  <p>Primero se destila la bebida y se enrasa el destilado; después se pesa en el picnómetro. Todo empieza armado como indica el manual. Podés cometer errores a propósito y ver cuánto mueven el grado alcohólico.</p>
+  <p>Primero se destila la bebida y se enrasa el destilado; después se pesa en el picnómetro. Todo empieza armado como indica la práctica. Podés cometer errores a propósito y ver cuánto mueven el grado alcohólico.</p>
   <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Armar el vidrio sin forzarlo, regular la manta y secar bien el picnómetro se aprenden en el laboratorio, bajo la supervisión del docente.</p></div>
   <div class="sim" id="sim-dest"></div>
   <div class="sim" id="sim-pic"></div>
@@ -671,16 +661,13 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
   </div>
   <div data-informe="Temperatura del cabezal cada 10 mL (paso 6)" data-orden="2">
     <div class="tabla-wrap"><table class="reg tv" id="cuadro-tv" style="min-width:680px"></table></div>
-    <p class="cuadro-cap"><span class="tag">Complementario</span> Temperatura del cabezal en función del volumen de destilado.</p>
+    <p class="cuadro-cap">Temperatura del cabezal en función del volumen de destilado.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="d-traer">Traer lo medido en el laboratorio virtual</button>
     <button class="btn ghost sm" type="button" id="d-csv">Descargar CSV</button>
   </div>
   <p class="note" id="d-aviso" aria-live="polite">“Traer” completa solo las celdas vacías: lo que midas en la mesada real va primero.</p>
-  <div class="nota extra obs">
-    <p><b>Falta dónde anotar la temperatura cada 10 mL.</b> El paso 6 la pide y 30.8 la grafica, pero el cuadro 30.1 solo tiene lugar para la primera gota. Se agregó la segunda tabla.</p>
-  </div>
 
   <div class="tabla-wrap" style="margin-top:28px"><table class="reg" id="cuadro-30-2" style="min-width:640px"><tbody>
     <tr><th scope="row">Etanol (% v/v)</th><td class="num">0</td><td class="num">4</td><td class="num">6</td><td class="num">8</td><td class="num">10</td><td class="num">12</td><td class="num">14</td><td class="num">16</td></tr>
@@ -708,24 +695,20 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
   </div>
   <p>y su densidad, <i>ρ</i><sub>20</sub> = <i>d</i><sub>20/20</sub> × 0,9982 g mL<sup>−1</sup>. Con ese valor se lee el % v/v en la tabla, interpolando si es necesario.</p>
   <div class="ejemplo"><p><b>Ejemplo.</b> Con <i>m</i><sub>0</sub> = 20,105 g, <i>m</i><sub>1</sub> = 45,060 g y <i>m</i><sub>2</sub> = 44,729 g resulta <i>d</i><sub>20/20</sub> = 24,624/24,955 = 0,9867 y <i>ρ</i><sub>20</sub> = 0,9850 g mL<sup>−1</sup>, que corresponde aproximadamente a 10 % v/v.</p></div>
-  <p>Observar la sensibilidad del método: entre 10 % y 12 % la densidad cambia solo 0,003 g mL<sup>−1</sup>. Por eso se necesita una balanza de al menos 0,01 g y un buen control de la temperatura. Otras fuentes de error son el alcohol no destilado o perdido por evaporación en el colector, el arrastre de gotas de la muestra al destilado y la diferencia entre la temperatura de las pesadas y 20 °C.</p>
+  <p>Observar la sensibilidad del método: entre 10 % y 12 % la densidad cambia solo 0,0024 g mL<sup>−1</sup>. Por eso se necesita una balanza de 0,001 g, o de 0,01 g con el picnómetro de 50 mL, y un buen control de la temperatura. Otras fuentes de error son el alcohol no destilado o perdido por evaporación en el colector, el arrastre de gotas de la muestra al destilado y la diferencia entre la temperatura de las pesadas y 20 °C.</p>
 
-  <div class="nota extra obs">
-    <p><b>Observación principal: con una balanza de 0,01 g no se puede controlar la etiqueta.</b> Con el picnómetro de 25 mL del ejemplo, propagar 0,01 g en cada pesada como indica el anexo A.5.6 da una incertidumbre de <b>±0,7 % v/v</b> (±1,3 % si se suman, en el nivel secundario). Es más que la tolerancia de ±0,5 % v/v con la que 30.8 pide comparar. Aun descontando que <i>m</i><sub>0</sub> es la misma en las dos diferencias y casi se cancela, queda ±0,5 %: toda la tolerancia. Con 50 mL baja a ±0,3 %, y con 25 mL y una balanza de 0,001 g, a ±0,07 %. Sugerencia: pedir 0,001 g, o el picnómetro de 50 mL si solo hay 0,01 g. El mismo ejemplo usa pesadas con tres decimales.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>El cuadro 30.2 redondeado agrega hasta 0,3 % v/v.</b> Con tres decimales, un paso de tabla equivale a casi 1 % v/v. El ejemplo da 0,9850 g mL<sup>−1</sup>: son 10,0 % según el cuadro 30.2, y 9,8 % con la tabla de la OIV. El manual ya avisa que el cuadro es orientativo; además, entre 10 % y 12 % el cambio real es 0,0024, no 0,003 g mL<sup>−1</sup>.</p>
-  </div>
+  <div class="nota extra"><p><b>De dónde sale.</b> Es la propagación de las tres pesadas en cuadratura; con suma simple, ±0,7 % pasa a ±1,3 %. Si se descuenta que <i>m</i><sub>0</sub> es la misma en las dos diferencias, queda ±0,5 %: toda la tolerancia. Podés compararlo en <a href="#precision">¿Qué balanza hace falta?</a></p></div>
+  <div class="nota extra"><p><b>El cuadro 30.2 es solo orientativo.</b> Con tres decimales, un paso de tabla equivale a casi 1 % v/v, y leerlo agrega hasta 0,3 % v/v. El ejemplo da 10,0 % con el cuadro 30.2 y 9,8 % con la tabla de la OIV (cuadro 30.3).</p></div>
 
   <div class="bloque-extra" id="calc-tuyo">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">El cálculo con tus datos</h3>
     <div class="calc-z">
       <label class="campo">Apreciación de la balanza<select id="c-ap" data-guardar><option value="0.001">0,001 g</option><option value="0.01">0,01 g</option></select></label>
-      <label class="campo">Tabla de densidades<select id="c-tab" data-guardar><option value="oiv">cuadro 30.3 (OIML/OIV)</option><option value="man">cuadro 30.2 del manual</option></select></label>
+      <label class="campo">Tabla de densidades<select id="c-tab" data-guardar><option value="oiv">cuadro 30.3 (OIML/OIV)</option><option value="man">cuadro 30.2</option></select></label>
       <label class="campo">Propagación (A.5.6)<select id="c-prop" data-guardar><option value="cuad">en cuadratura</option><option value="suma">suma simple (nivel secundario)</option></select></label>
     </div>
-    <div class="botones no-print" style="margin-top:12px"><button class="btn ghost sm" type="button" id="c-ej" aria-pressed="false">Ver el ejemplo del manual</button></div>
+    <div class="botones no-print" style="margin-top:12px"><button class="btn ghost sm" type="button" id="c-ej" aria-pressed="false">Ver el ejemplo de la práctica</button></div>
     <div data-informe="Cálculo del grado alcohólico (30.7)" data-orden="4">
       <div class="readouts" id="c-ro" style="margin-top:12px"></div>
       <p class="note" id="c-nota" style="margin-top:10px" aria-live="polite"></p>
@@ -791,12 +774,10 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
       <details><summary>Pista (complementaria)</summary><p>Destilá sin perlas en el <a href="#sim-dest">simulador</a> y mirá el color del destilado. Después probá cambiar el sentido del agua.</p></details></li>
     <li class="pregunta"><label for="q5">El resultado, ¿coincide con la etiqueta? Analizar las diferencias.</label><textarea id="q5" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Antes de decir que no coincide, compará la diferencia con tu incertidumbre y con la tolerancia.</p></details></li>
-    <li class="pregunta"><label for="q6"><i>Ampliación.</i> Proponer cómo determinar la acidez volátil del vino a partir de un destilado.</label><textarea id="q6" data-guardar></textarea>
+    <li class="pregunta"><label for="q6"><i>Ampliación.</i> Proponer cómo determinar la acidez volátil del vino a partir de un destilado obtenido por arrastre con vapor. ¿Por qué no sirve el de esta práctica?</label><textarea id="q6" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>El ácido acético reacciona con una base de concentración conocida. ¿Con qué indicador? ¿Pasó todo el ácido acético al destilado?</p></details></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Pregunta 6: este destilado no sirve tal como está.</b> El ácido acético es <i>menos</i> volátil que el agua. Con una volatilidad relativa cercana a 0,65, al destilar la mitad del líquido pasa solo algo más de un tercio del ácido, y titularlo daría una acidez volátil muy baja. Por eso los métodos usuales arrastran el ácido con vapor de agua hasta agotarlo. Convendría que la pregunta lo advierta. Para el grado alcohólico pasa lo contrario: el método de la OIV agrega hidróxido de calcio antes de destilar, para que los ácidos volátiles queden en el balón.</p>
-  </div>
+  <div class="nota extra"><p>Para el grado alcohólico pasa lo contrario: el método de la OIV agrega hidróxido de calcio antes de destilar, para que los ácidos volátiles queden en el balón.</p></div>
 </section>
 
 <!-- ============ 12 · INFORME ============ -->
@@ -822,7 +803,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 30, pp. 129–132, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -830,7 +811,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -920,7 +901,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1492,8 +1473,8 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
 /* =========================================================
    QGI-019 · Destilación de vino: grado alcohólico
    (Tomo I, capítulo 30) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1519,7 +1500,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
      ======================================================= */
   const OA = [998.20123, -192.9769495, 389.1238958, -1668.103923, 13522.15441, -88292.78388, 306287.4042, -613838.1234, 747017.2998, -547846.1354, 223446.0334, -39032.85426];
   const OB = [-0.20618513, -0.0052682542, 3.6130013e-5, -3.8957702e-7, 7.169354e-9, -9.9739231e-11];
-  const OC1 = [0.1693443461530087, -10.46914743455169, 71.96353469546523, -704.7478054272792, 3924.090430035045, -12101.64659068747, 22486.46550400788, -26055.62982188164, 18522.73922069467, -7420.201433430137, 1285.617841998974];
+  const OC1 = [0.1693443461530087, -10.46914743455169, 71.96353469546523, -704.7478054272792, 3924.090430035045, -12101.64659068747, 22486.46550400788, -26055.62982188164, 18523.73922069467, -7420.201433430137, 1285.617841998974];
   const OC2 = [-1.19301300505701e-2, 0.2517399633803461, -2.170575700536993, 13.53034988843029, -50.29988758547014, 109.635566657757, -142.2753946421155, 108.043594285623, -44.14153236817392, 7.442971530188783];
   function rhoP(p, t) {
     const d = t - 20; let r = 0;
@@ -1717,7 +1698,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
   const BOTELLA = `<path d="M42 10 h16 v30 q14 10 14 26 v58 q0 8 -8 8 h-28 q-8 0 -8 -8 v-58 q0 -16 14 -26 Z" fill="#3F5B3A" stroke="#26391F" stroke-width="2"/><rect x="41" y="8" width="18" height="16" rx="2" fill="#8E1F3B"/><rect x="29" y="76" width="42" height="34" fill="#FBFAF6" stroke="#8A8577"/><text x="50" y="91" text-anchor="middle" font-size="10" font-weight="600" font-family="IBM Plex Sans, sans-serif" fill="#16222A">VINO</text><text x="50" y="103" text-anchor="middle" font-size="7" font-family="IBM Plex Sans, sans-serif" fill="#16222A">Alc. % vol.</text>`;
   const BANO = `<rect x="16" y="62" width="68" height="66" fill="#D5ECF7"/>${[[20, 66], [38, 72], [58, 64], [66, 84], [24, 90], [46, 94], [62, 106], [30, 110]].map(([x, y]) => `<rect x="${x}" y="${y}" width="14" height="12" rx="3" fill="#fff" stroke="#9CC6DD"/>`).join('')}<path class="vid" fill-opacity="0" d="M10 34 L16 38 V130 H84 V38 L88 34"/>`;
   $('#galeria-materiales').innerHTML = [
-    ['Balón de 250 mL', LD.svg.pieza('balon')], ['Cabeza de destilación', caja('Cabeza de destilación', CABEZA)], ['Termómetro', caja('Termómetro', TERMO)],
+    ['Balón de 500 mL', LD.svg.pieza('balon')], ['Cabeza de destilación', caja('Cabeza de destilación', CABEZA)], ['Termómetro', caja('Termómetro', TERMO)],
     ['Refrigerante de Liebig con mangueras', caja('Refrigerante', LIEBIG)], ['Alargadera', caja('Alargadera', ALARGADERA)],
     ['Manta calefactora', LD.svg.pieza('mantaCalefactora')], ['Placa calefactora', LD.svg.pieza('placaCalefactora')], ['Soportes', LD.svg.pieza('soporte')], ['Pinzas', LD.svg.pieza('pinza')],
     ['Probeta de 100 mL', LD.svg.pieza('probeta')], ['Matraz aforado de 100 mL', LD.svg.pieza('matrazAforado')],
@@ -1754,13 +1735,13 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
     const T = (x, y, l, anc) => `<text x="${x}" y="${y}" text-anchor="${anc || 'start'}" class="f-t">${l.map((t, i) => `<tspan x="${x}" dy="${i ? 14 : 0}">${t}</tspan>`).join('')}</text>`;
     const L = (a, b, c, d) => `<path d="M${a} ${b} L${c} ${d}" stroke="#16222A" stroke-width="1.2" marker-end="url(#f301-fn)"/>`;
     const liq = 354 - 30;
-    $('#fig301').innerHTML = `<div class="f-marco"><svg viewBox="-60 60 850 372" role="img" aria-label="Equipo de destilación simple: manta calefactora, balón de 250 mL con vino diluido y perlas de vidrio, cabeza de destilación con termómetro cuyo bulbo está frente a la salida lateral, refrigerante de Liebig con entrada de agua abajo y salida arriba, alargadera y matraz aforado de 100 mL en baño de hielo; al costado, picnómetro sobre una balanza">
+    $('#fig301').innerHTML = `<div class="f-marco"><svg viewBox="-60 60 850 372" role="img" aria-label="Equipo de destilación simple: manta calefactora, balón de 500 mL con vino diluido y perlas de vidrio, cabeza de destilación con termómetro cuyo bulbo está frente a la salida lateral, refrigerante de Liebig con entrada de agua abajo y salida arriba, alargadera y matraz aforado de 100 mL en baño de hielo; al costado, picnómetro sobre una balanza">
       <rect x="-60" y="400" width="850" height="32" fill="#E6ECE9"/>${s}<defs><marker id="f301-fn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16222A"/></marker></defs>
       ${T(196, 92, ['Termómetro'])}${L(194, 96, 156, g.yTop + 22)}
       ${T(196, 122, ['Bulbo del termómetro', '(frente a la salida lateral)'])}${L(194, 138, 157, g.S - 6)}
       ${T(36, g.Ht - 14, ['Cabeza de', 'destilación'], 'end')}${L(39, g.Ht - 6, 138, g.Ht + 10)}
       ${T(36, g.B + 8, ['Pinza'], 'end')}${L(39, g.B + 5, 132, g.B + 9)}
-      ${T(36, 284, ['Balón', '(250 mL)'], 'end')}${L(39, 286, 108, 296)}
+      ${T(36, 284, ['Balón', '(500 mL)'], 'end')}${L(39, 286, 108, 296)}
       ${T(36, 322, ['Vino', 'diluido'], 'end')}${L(39, 326, 122, liq + 4)}
       ${T(36, 356, ['Perlas', 'de vidrio'], 'end')}${L(39, 360, 132, 351)}
       ${T(18, 384, ['Manta', 'calefactora'], 'end')}<path d="M21 386 L104 378" stroke="#16222A" stroke-width="1.2" marker-end="url(#f301-fn)"/>
@@ -1856,20 +1837,20 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
     Object.keys(BEB).forEach(k => { s.real[k] = +(BEB[k].etq + (k === 'picado' ? U(-1, -.7) : U(-.4, .4))).toFixed(2); });   // el vino picado perdió alcohol
     LD.poner('sesion', s); return s;
   })();
-  const CFG0 = { gas: 'si', medida: 'probeta', enjuague: 'si', dil: '150', balon: '250', perlas: 'si', bulbo: 'correcto', agua: 'abajo', colector: 'bano', fuente: 'manta', pot: 'media', stop: '75' };
+  const CFG0 = { gas: 'si', medida: 'matraz', enjuague: 'si', dil: '150', balon: '500', perlas: 'si', bulbo: 'correcto', agua: 'abajo', colector: 'bano', fuente: 'manta', pot: 'media', stop: '75' };
   const OPC = {
     gas: ['Muestra gasificada (paso 2)', [['si', 'Desgasificada'], ['no', 'Sin desgasificar']]],
-    medida: ['Medir los 100 mL con (paso 3)', [['probeta', 'Probeta de 100 mL'], ['matraz', 'El mismo matraz aforado']]],
+    medida: ['Medir los 100 mL con (paso 3)', [['matraz', 'El mismo matraz aforado'], ['probeta', 'Probeta de 100 mL']]],
     enjuague: ['Al pasar al balón (paso 3)', [['si', 'Enjuagar el recipiente'], ['no', 'Sin enjuagar']]],
     dil: ['Agua destilada (paso 3)', [['150', 'Hasta unos 150 mL'], ['100', 'Sin agregar agua']]],
-    balon: ['Balón', [['250', '250 mL (manual)'], ['500', '500 mL']]],
+    balon: ['Balón', [['500', '500 mL'], ['250', '250 mL']]],
     perlas: ['Regulador de ebullición (paso 4)', [['si', 'Con perlas de vidrio'], ['no', 'Sin perlas']]],
     bulbo: ['Bulbo del termómetro (paso 1)', [['correcto', 'A la altura de la salida'], ['alto', 'Por encima'], ['bajo', 'Por debajo']]],
     agua: ['Agua del refrigerante (paso 1)', [['abajo', 'Entra por abajo'], ['arriba', 'Entra por arriba'], ['sin', 'Sin circular']]],
     colector: ['Matraz colector (paso 5)', [['bano', 'En agua fría, abierto'], ['sinbano', 'Sin baño frío, abierto'], ['cerrado', 'En agua fría, tapado']]],
     fuente: ['Fuente de calor', [['manta', 'Manta calefactora'], ['mechero', 'Mechero']]],
     pot: ['Potencia (paso 6)', [['baja', 'Baja: 1 gota por segundo'], ['media', 'Media: 2 o 3 gotas por segundo'], ['alta', 'Alta: 6 gotas por segundo']]],
-    stop: ['Detener al recoger (paso 7)', [['25', '25 mL'], ['50', '50 mL'], ['75', '75 mL (manual)'], ['95', '95 mL']]]
+    stop: ['Detener al recoger (paso 7)', [['25', '25 mL'], ['50', '50 mL'], ['75', '75 mL (procedimiento)'], ['95', '95 mL']]]
   };
   const GPS = { baja: 1, media: 2.5, alta: 6 }, T0 = { baja: 900, media: 600, alta: 330 }, GOTA = .05;
   const G = Object.assign({ beb: 'tinto', cfg: Object.assign({}, CFG0), vel: '60', run: null }, LD.obtener('dest', {}));
@@ -1880,7 +1861,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
     it('enj', c.enjuague === 'si', 'Trasvase', c.enjuague === 'si' ? 'El agua de enjuague va al balón: pasa toda la muestra.' : 'Queda alrededor de 1 mL de bebida en las paredes, y con él su alcohol.');
     it('dil', c.dil === '150', 'Dilución', c.dil === '150' ? 'Con 150 mL quedan unos 75 mL en el balón al terminar.' : 'Con 100 mL, al recoger 75 quedan solo 25 mL: el extracto se concentra, puede quemarse y el balón se acerca a secarse.');
     const f = +c.dil / +c.balon;
-    it('balon', f <= .6, 'Llenado del balón', `${c.dil} mL en ${c.balon} mL: lleno al ${num(100 * f, 0)} %. ${f > .5 ? 'Es lo que resulta del manual, por encima de la mitad que recomienda TGL-005: hay que vigilar la espuma.' : 'Hay lugar para la espuma.'}`);
+    it('balon', f <= .5, 'Llenado del balón', `${c.dil} mL en ${c.balon} mL: lleno al ${num(100 * f, 0)} %. ${f > .5 ? 'Es más de la mitad, el máximo que recomienda TGL-005: la espuma puede pasar al refrigerante.' : 'Hay lugar para la espuma.'}`);
     it('perlas', c.perlas === 'si', 'Ebullición', c.perlas === 'si' ? 'Las perlas dan puntos donde nacen las burbujas.' : 'Sin perlas el líquido hierve a los saltos y salpica hacia el refrigerante.');
     it('bulbo', c.bulbo === 'correcto', 'Termómetro', c.bulbo === 'correcto' ? 'El bulbo queda bañado por el vapor que pasa al refrigerante.' : `Con el bulbo ${c.bulbo === 'alto' ? 'por encima de la salida, el vapor no lo baña: marca de menos' : 'por debajo de la salida, marca de más'}. No cambia el grado alcohólico, pero sí la curva de temperatura.`);
     it('agua', c.agua === 'abajo', 'Agua del refrigerante', c.agua === 'abajo' ? 'Entra por abajo: la camisa queda llena.' : c.agua === 'arriba' ? 'La camisa no se llena y parte del vapor escapa sin condensar.' : 'Sin agua el vapor sale sin condensar, y es inflamable.');
@@ -1895,10 +1876,10 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
     const guardar = () => LD.poner('dest', G);
     const sel = k => `<label class="campo" data-op="${k}">${OPC[k][0]}<select data-cfg="${k}">${OPC[k][1].map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`;
     raiz.innerHTML = `
-      <h3>1 · Destilar la bebida <span class="ref manual">Pasos 1 a 8</span></h3>
+      <h3>1 · Destilar la bebida <span class="ref sec">Pasos 1 a 8</span></h3>
       <p class="note">Elegí la bebida, revisá el armado y encendé la manta. El grado real de cada botella se sortea y puede no coincidir con la etiqueta.</p>
       <div class="tec"><label class="campo">Bebida<select id="ds-beb">${Object.entries(BEB).map(([k, b]) => `<option value="${k}">${b.n} · etiqueta ${num(b.etq, 1)} %</option>`).join('')}</select></label>${Object.keys(OPC).map(sel).join('')}</div>
-      <div class="botones" style="margin-top:10px"><button class="btn ghost sm" type="button" data-acc="verificar">Verificar el armado</button><button class="btn ghost sm" type="button" data-acc="manual">Volver a lo que indica el manual</button></div>
+      <div class="botones" style="margin-top:10px"><button class="btn ghost sm" type="button" data-acc="verificar">Verificar el armado</button><button class="btn ghost sm" type="button" data-acc="manual">Volver a lo que indica la práctica</button></div>
       <ul class="verif" id="ds-verif"></ul>
       <div class="sim-grid dst-grid">
         <div class="pila"><div class="escena" id="ds-escena"></div><div class="readouts dst-ro" id="ds-ro"></div></div>
@@ -1912,7 +1893,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
           <div class="grupo"><p>Temperatura del cabezal</p><div id="ds-graf"></div></div>
         </div>
       </div>
-      <p class="modelo"><b>Modelo.</b> Equilibrio etanol-agua a 1 atm con las ecuaciones de Antoine y van Laar, el mismo de TGL-005, y balón que se agota según la ecuación de Rayleigh (una sola etapa). El termómetro se lee a 0,5 °C; una gota son 0,05 mL. Extracto y ácido acético de cada bebida son valores típicos; del ácido pasa solo una parte (volatilidad relativa 0,65). Las pérdidas (1 mL sin enjuagar, 3 a 6 mL de gas, 8 % del vapor con el agua al revés, 2 % del etanol sin baño frío, 3 % con potencia alta) y lo que salpica sin perlas son valores ilustrativos. <b>No son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> Equilibrio etanol-agua a 1 atm con las ecuaciones de Antoine y van Laar, el mismo de TGL-005, y balón que se agota según la ecuación de Rayleigh (una sola etapa). El termómetro se lee a 0,5 °C; una gota son 0,05 mL. Extracto y ácido acético de cada bebida son valores típicos; del ácido pasa solo una parte (volatilidad relativa 0,65). Las pérdidas (1 mL sin enjuagar, 3 a 6 mL de gas, 8 % del vapor con el agua al revés, 2 % del etanol sin baño frío, 3 % con potencia alta) y lo que salpica sin perlas son valores ilustrativos.</p>`;
     const msg = $('#ds-msg', raiz), decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
     let R = null, iv = null, marcas = [];
     function nuevo() {
@@ -2000,7 +1981,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
     function verificar() {
       const P = problemas(), mal = P.filter(p => !p.ok); marcas = mal.map(p => p.k);
       $('#ds-verif', raiz).innerHTML = P.map(p => `<li class="${p.ok ? '' : 'no'}"><b>${p.ok ? '✓' : '✗'} ${p.t}.</b> ${p.d}</li>`).join('');
-      decir(mal.length ? `<b>${mal.length === 1 ? 'Hay un punto' : 'Hay ' + mal.length + ' puntos'} para corregir.</b> Podés destilar igual y ver qué pasa.` : '<b>Todo como indica el manual.</b> Ya podés calentar.', mal.length > 0); pintar();
+      decir(mal.length ? `<b>${mal.length === 1 ? 'Hay un punto' : 'Hay ' + mal.length + ' puntos'} para corregir.</b> Podés destilar igual y ver qué pasa.` : '<b>Todo como indica la práctica.</b> Ya podés calentar.', mal.length > 0); pintar();
     }
     const limpiar = () => { marcas = []; $('#ds-verif', raiz).innerHTML = ''; };
     raiz.addEventListener('change', e => {
@@ -2059,7 +2040,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
     const raiz = $('#sim-pic'), vacio = () => ({ m: null });
     const st = { cont: null, T: 20, mojado: 0, burb: 0, resto: 0, restoDe: null, m0: null, m1: null, m2: null, runId: null };
     raiz.innerHTML = `
-      <h3>2 · Pesar el destilado en el picnómetro <span class="ref manual">Paso 9 · 30.7</span></h3>
+      <h3>2 · Pesar el destilado en el picnómetro <span class="ref sec">Paso 9 · 30.7</span></h3>
       <p class="note" id="pn-run"></p>
       <div class="tec"><label class="campo">Picnómetro<select id="pn-V"><option value="25">25 mL</option><option value="50">50 mL</option></select></label>
         <label class="campo">Balanza<select id="pn-ap"><option value="0.001">0,001 g</option><option value="0.01">0,01 g</option></select></label>
@@ -2078,7 +2059,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
           <div class="readouts" id="pn-ro"></div>
           <div class="botones"><button class="btn" type="button" id="pn-calc">Calcular y registrar</button></div></div>
       </div>
-      <p class="modelo"><b>Modelo.</b> El volumen real de cada picnómetro se sortea una vez y se repite con un desvío de 0,0015 mL. Masa = volumen × densidad a la temperatura del líquido (fórmula de la OIML), más los errores: 0,05 a 0,2 g por fuera si no se seca, burbujas de 0,03 a 0,1 mL, 0,2 mL de resto si se vacía sin enjuagar. Si el destilado no se homogeneizó, del cuello del matraz sale una porción con entre 20 % y 60 % de su alcohol. No se modelan la dilatación del vidrio ni el empuje del aire. <b>Esos valores no son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> El volumen real de cada picnómetro se sortea una vez y se repite con un desvío de 0,0015 mL. Masa = volumen × densidad a la temperatura del líquido (fórmula de la OIML), más los errores: 0,05 a 0,2 g por fuera si no se seca, burbujas de 0,03 a 0,1 mL, 0,2 mL de resto si se vacía sin enjuagar. Si el destilado no se homogeneizó, del cuello del matraz sale una porción con entre 20 % y 60 % de su alcohol. No se modelan la dilatación del vidrio ni el empuje del aire. <b>Esos valores son del modelo.</b></p>`;
     const msg = $('#pn-msg', raiz), decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
     const m0real = () => (LAB.V === 25 ? SES.m25 : SES.m50), Vreal = () => (LAB.V === 25 ? SES.V25 : SES.V50);
     const dib = () => pic({ liq: st.cont === 'dest' ? (G.run && G.run.tenido ? 'tenido' : 'destilado') : 'agua', lleno: st.cont ? 1 : 0, capilar: st.cont ? 'lleno' : null, mojado: st.mojado > 0, burbujas: st.burb > 0, rotulo: LAB.V + ' mL' });
@@ -2177,12 +2158,12 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
   const ejes = (W, H, L, Rr, A, B, xs, X, ys, Y, tx, ty, fy) => xs.map(v => `<line class="gr-grid" x1="${X(v)}" x2="${X(v)}" y1="${A}" y2="${H - B}"/><text class="gr-eje" x="${X(v)}" y="${H - B + 16}" text-anchor="middle">${v}</text>`).join('') + ys.map(v => `<line class="gr-grid" x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="gr-eje" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${fy ? fy(v) : v}</text>`).join('') + `<text class="gr-tit" x="${(L + W - Rr) / 2}" y="${H - 6}" text-anchor="middle">${tx}</text><text class="gr-tit" transform="translate(14 ${(A + H - B) / 2}) rotate(-90)" text-anchor="middle">${ty}</text>`;
   (function recuperacion() {
     const raiz = $('#sim-rec');
-    raiz.innerHTML = `<h3>3 · ¿Hasta dónde hay que destilar? <span class="ref manual">Paso 7 · pregunta 2</span></h3>
+    raiz.innerHTML = `<h3>3 · ¿Hasta dónde hay que destilar? <span class="ref sec">Paso 7 · pregunta 2</span></h3>
       <div class="tec"><label class="campo"><span>Volumen recogido: <b id="rc-vv"></b> mL</span><input type="range" id="rc-v" min="5" max="90" step="5" value="30"></label>
       <label class="campo"><span>Grado del vino: <b id="rc-qv"></b> % v/v</span><input type="range" id="rc-q" min="4" max="16" step="1" value="12"></label>
       <label class="campo">Muestra de 100 mL<select id="rc-d"><option value="150">diluida a 150 mL</option><option value="100">sin diluir</option></select></label></div>
       <figure class="grafico" id="rc-graf" style="margin:12px 0"></figure><div class="readouts" id="rc-ro"></div><p class="explain" id="rc-msg" style="margin-top:12px" aria-live="polite"></p>
-      <p class="modelo"><b>Modelo.</b> El mismo del simulador 1, sin pérdidas. <b>No son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> El mismo del simulador 1, sin pérdidas.</p>`;
     function pintar() {
       const V = +$('#rc-v').value, q = +$('#rc-q').value, V0 = +$('#rc-d').value, c = curva(q, V0, 90, 5), p = c.find(o => o.V === V) || c[c.length - 1], leido = q * p.f, queda = V0 - V;
       $('#rc-vv').textContent = V; $('#rc-qv').textContent = q;
@@ -2233,7 +2214,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
       $('#c-nota').innerHTML = c ? c.mal : 'Completá <i>m</i><sub>0</sub>, <i>m</i><sub>1</sub> y <i>m</i><sub>2</sub> en el cuadro 30.1.';
     } else {
       $('#c-ro').innerHTML = RO([[num(c.mA, dd) + ' g', '<i>m</i><sub>1</sub> − <i>m</i><sub>0</sub>, agua'], [num(c.mD, dd) + ' g', '<i>m</i><sub>2</sub> − <i>m</i><sub>0</sub>, destilado'], [num(c.d, 4), '<i>d</i><sub>20/20</sub>'], [num(c.r, 4), '<i>ρ</i><sub>20</sub> (g mL<sup>−1</sup>)'], [c.res.txt + ' %', 'grado alcohólico (v/v)']]);
-      $('#c-nota').innerHTML = `${verEj ? '<b>Ejemplo del manual.</b> ' : ''}La incertidumbre es solo la de las pesadas (A.5.6). ${isFinite(c.qm) && isFinite(c.qo) ? `Con el cuadro 30.2 se lee ${num(c.qm, 1)} %; con el 30.3, ${num(c.qo, 1)} %.` : ''}`;
+      $('#c-nota').innerHTML = `${verEj ? '<b>Ejemplo de la práctica.</b> ' : ''}La incertidumbre es solo la de las pesadas (A.5.6). ${isFinite(c.qm) && isFinite(c.qo) ? `Con el cuadro 30.2 se lee ${num(c.qm, 1)} %; con el 30.3, ${num(c.qo, 1)} %.` : ''}`;
     }
     $('#c-ej').setAttribute('aria-pressed', verEj);
     grafT(); grafD(c && !c.mal ? c : null); grafE(c && !c.mal ? c : null);
@@ -2265,7 +2246,7 @@ button[aria-pressed="true"].btn.ghost{background:var(--frasco);color:#fff}
   }
   function grafE(c) {
     const e = leer($('#d-etq').value), m = $('#cmp-msg');
-    if (verEj || !c || !(e > 0)) { vacio('#graf-E', verEj ? 'El ejemplo del manual no da una etiqueta para comparar.' : 'Hacen falta las tres pesadas y la graduación de la etiqueta.'); m.innerHTML = ''; m.classList.remove('mal'); return; }
+    if (verEj || !c || !(e > 0)) { vacio('#graf-E', verEj ? 'El ejemplo de la práctica no da una etiqueta para comparar.' : 'Hacen falta las tres pesadas y la graduación de la etiqueta.'); m.innerHTML = ''; m.classList.remove('mal'); return; }
     const dif = c.q - e, mx = Math.max(1.2, (Math.abs(dif) + c.u) * 1.15), W = 640, H = 150, L = 30, X = q => W / 2 + (q - e) / mx * (W / 2 - L), pas = mx > 6 ? 5 : mx > 2.4 ? 1 : .5;
     let s = `<rect x="${X(e - .5)}" y="16" width="${X(e + .5) - X(e - .5)}" height="82" fill="#E3EFE9"/><line x1="${X(e)}" x2="${X(e)}" y1="16" y2="98" stroke="#1E6B57" stroke-width="2"/><text class="gr-eje" x="${X(e)}" y="12" text-anchor="middle">etiqueta ± 0,5</text>`;
     for (let k = -Math.floor(mx / pas); k * pas <= mx; k++) s += `<line x1="${X(e + k * pas)}" x2="${X(e + k * pas)}" y1="98" y2="104" stroke="#6B7B83"/><text class="gr-eje" x="${X(e + k * pas)}" y="118" text-anchor="middle">${num(e + k * pas, 1)}</text>`;

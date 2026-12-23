@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -504,7 +514,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -550,7 +560,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     </div>
     <div class="def liquid">
       <span class="lbl">Sólidos irregulares que se hunden</span>
-      <p>El volumen se determina por desplazamiento de líquido. Al sumergir el cuerpo en una probeta con agua, el nivel sube en un volumen igual al del sólido (principio de Arquímedes).</p>
+      <p>El volumen se determina por desplazamiento de líquido. Al sumergir el cuerpo en una probeta con agua, el nivel sube en un volumen igual al del sólido (método de desplazamiento).</p>
     </div>
     <div class="def gas">
       <span class="lbl">Sólidos livianos que flotan</span>
@@ -558,11 +568,9 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     </div>
   </div>
 
-  <p>Cada método tiene una resolución distinta. Un calibre aprecia 0,05 mm o 0,02 mm, mientras que una probeta de 100 mL aprecia en general 1 mL. Por eso conviene comparar no solo los valores obtenidos sino también su incertidumbre.</p>
+  <p>Cada método tiene una resolución distinta. Un calibre aprecia 0,1 mm, 0,05 mm o 0,02 mm, según su vernier, mientras que una probeta de 100 mL aprecia en general 1 mL. Por eso conviene comparar no solo los valores obtenidos sino también su incertidumbre.</p>
 
-  <div class="nota extra obs">
-    <p><b>¿Principio de Arquímedes?</b> Que el nivel suba en un volumen igual al del sólido no es el principio de Arquímedes: es simplemente que dos cuerpos no ocupan el mismo lugar (el sólido desplaza su propio volumen de agua). El principio de Arquímedes se refiere al <i>empuje</i>: un cuerpo sumergido recibe una fuerza hacia arriba igual al peso del líquido que desaloja. Ese principio explica por qué el corcho flota y da lugar a otro método, la pesada hidrostática, que se describe como complemento en <a href="#resultados">Gráficos y resultados</a>. Sugerencia: “(método de desplazamiento)” o “(el sólido desaloja un volumen de agua igual al suyo)”.</p>
-  </div>
+  
 
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
@@ -575,7 +583,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
           <button type="button" data-m="al">Aluminio</button><button type="button" data-m="cu">Cobre</button><button type="button" data-m="co">Corcho</button>
         </div>
         <div class="readouts" id="int-ro"></div>
-        <p class="note">La masa y el volumen crecen juntos (con el cubo de la arista); su cociente no cambia. Densidades de 12.8, a 20 °C (corcho: 0,18 g cm<sup>−3</sup>, el centro del intervalo del manual).</p>
+        <p class="note">La masa y el volumen crecen juntos (con el cubo de la arista); su cociente no cambia. Densidades de 12.8, a 20 °C (corcho: 0,18 g cm<sup>−3</sup>, el centro del intervalo de la práctica).</p>
       </div>
     </div>
   </div>
@@ -598,7 +606,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="12.3, 12.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 12</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza, probeta de 100 mL, regla, calibre (Vernier), frasco lavador, aguja, sólidos de forma regular (pirámides, cubos, cilindros, prismas, esferas), piedra pequeña y corcho.</p>
+  <p><b>Materiales.</b> Balanza de 0,01 g, probeta de 100 mL, regla, calibre (Vernier), frasco lavador, aguja, sólidos de forma regular (pirámides, cubos, cilindros, prismas, esferas), varias piedras pequeñas del mismo material (en conjunto, 30 a 40 mL) y corcho.</p>
   <p><b>Reactivos.</b> Agua de canilla o destilada.</p>
 
   <figure>
@@ -606,11 +614,9 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
 
-  <div class="nota extra obs">
-    <p><b>¿Qué balanza?</b> La lista no dice la apreciación de la balanza. El ejemplo de 12.7 usa Δ<i>m</i> = 0,1 g, que alcanza para la piedra (0,4 % en 27 g), pero no para el corcho: un corcho de unos 2 g pesado con 0,1 g ya tiene un 5 % de incertidumbre solo por la masa. Con una granataria de 0,01 g (cuadro A.8) ese aporte baja al 0,5 %.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 12.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 12.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Agua destilada (H<sub>2</sub>O)</h4>
@@ -631,9 +637,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     <div class="fig121" id="fig121"></div>
     <figcaption><b>Figura 12.1:</b> Densidad de sólidos: regular (con calibre), irregular y liviano (por desplazamiento de agua).</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Sobre la figura 12.1.</b> (1) La ampliación del calibre dice “Escala del vernier (0,1 mm)”, mientras que el texto de 12.1 dice que un calibre aprecia 0,05 mm o 0,02 mm. Existen calibres de 0,1 mm (vernier de 10 divisiones); conviene que figura y texto coincidan o que el texto mencione los tres. (2) En el panel “Sólido liviano” del original, la primera probeta tiene mal numerada la escala: después de 60 aparece “50” en la marca que corresponde a 40 y luego sigue 30, de modo que <i>V</i><sub>1</sub> no se puede leer. En esta versión la escala está corregida. El resto de la figura (<i>V</i><sub>2</sub> − <i>V</i><sub>1</sub> = 70 − 50 = 20 mL; lectura del menisco a la altura de los ojos) es coherente con el texto.</p>
-  </div>
+  
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
 
@@ -647,8 +651,8 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
   <h3 class="parte"><span class="num">Parte 2</span>Densidad de un sólido irregular</h3>
   <ol class="pasos" start="4">
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Colocar en la probeta exactamente 50 mL de agua, leyendo la parte inferior del menisco a la altura de los ojos (<i>V</i><sub>1</sub>).<br><a class="ir no-print" href="#sim-desplazamiento">Enrasar y leer la probeta en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Pesar la piedra.</div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Inclinar la probeta e introducir la piedra deslizándola por la pared, para no salpicar ni romper el fondo.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Pesar las piedras, todas juntas.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Inclinar la probeta e introducir las piedras de a una, deslizándolas por la pared, para no salpicar ni romper el fondo.</div></li>
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Registrar el nuevo volumen (<i>V</i><sub>2</sub>). El volumen del sólido es <i>V</i><sub>2</sub> − <i>V</i><sub>1</sub>.</div></li>
     <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Calcular la densidad.</div></li>
   </ol>
@@ -656,12 +660,12 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
   <h3 class="parte"><span class="num">Parte 3</span>Densidad de un sólido liviano</h3>
   <ol class="pasos" start="9">
     <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Pesar el corcho.</div></li>
-    <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Colocar agua en la probeta y registrar el volumen exacto (<i>V</i><sub>1</sub>).</div></li>
+    <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Colocar unos 50 mL de agua en la probeta y registrar el volumen exacto (<i>V</i><sub>1</sub>).</div></li>
     <li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Introducir el corcho y empujarlo suavemente con la aguja hasta que quede totalmente cubierto por el agua. Registrar el volumen (<i>V</i><sub>2</sub>) con el corcho sumergido.<br><a class="ir no-print" href="#sim-desplazamiento">Sumergir el corcho en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p12" data-guardar aria-label="Paso 12 realizado"><span class="n">12</span><div>Calcular la densidad.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>¿Cuánta agua para el corcho?</b> El paso 10 no indica cuánta agua poner. Hace falta la suficiente para que el corcho quede cubierto lejos del fondo, y dejar lugar para que el nivel suba sin pasar los 100 mL. Con unos 50 mL, como en la parte 2, alcanza para un corcho de botella. Conviene, además, pesar el corcho antes de mojarlo (como indica el paso 9) y no reutilizar la medición si se lo pesa después: el agua que retiene aumenta la masa.</p>
+  <div class="nota extra">
+    <p>El corcho se pesa seco, antes de mojarlo (paso 9): el agua que retiene aumenta la masa.</p>
   </div>
 </section>
 
@@ -746,25 +750,19 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
   <div class="formula" aria-label="Delta rho sobre rho aproximadamente igual a delta m sobre m más delta V sobre V. Ecuación 12.2">
     <span class="frac"><span>Δ<i>ρ</i></span><span><i>ρ</i></span></span><span class="up">≈</span><span class="frac"><span>Δ<i>m</i></span><span><i>m</i></span></span><span class="up">+</span><span class="frac"><span>Δ<i>V</i></span><span><i>V</i></span></span><span class="up eq-n">(12.2)</span>
   </div>
-  <p>En el método de desplazamiento Δ<i>V</i> = Δ<i>V</i><sub>1</sub> + Δ<i>V</i><sub>2</sub>, es decir, el doble de la apreciación de la probeta. Para un cubo de arista <i>a</i>, Δ<i>V</i>/<i>V</i> = 3 Δ<i>a</i>/<i>a</i>.</p>
+  <p>En el método de desplazamiento Δ<i>V</i> = Δ<i>V</i><sub>1</sub> + Δ<i>V</i><sub>2</sub>, es decir, el doble de la apreciación de la probeta. Para un cubo de arista <i>a</i>, Δ<i>V</i>/<i>V</i> = 3 Δ<i>a</i>/<i>a</i>; para un prisma o una pirámide de base rectangular, Δ<i>a</i>/<i>a</i> + Δ<i>b</i>/<i>b</i> + Δ<i>h</i>/<i>h</i>; para un cilindro, 2 Δ<i>d</i>/<i>d</i> + Δ<i>h</i>/<i>h</i>; para una esfera, 3 Δ<i>d</i>/<i>d</i>. De las tres mediciones de cada dimensión se usa el promedio, y Δ<i>a</i> es la apreciación del instrumento o, si es mayor, la mitad de la diferencia entre la lectura mayor y la menor.</p>
   <div class="ejemplo">
-    <p><b>Ejemplo.</b> Una piedra de 27,4 g desplaza el agua de 50 mL a 60 mL. Entonces <i>ρ</i> = 27,4/10 = 2,74 g mL<sup>−1</sup>. Con Δ<i>V</i> = 2 mL y Δ<i>m</i> = 0,1 g, la incertidumbre relativa es de alrededor del 20 %, de modo que el resultado debe informarse como <i>ρ</i> = (2,7 ± 0,5) g mL<sup>−1</sup>.</p>
+    <p><b>Ejemplo.</b> Una piedra de 27,4 g desplaza el agua de 50 mL a 60 mL. Entonces <i>ρ</i> = 27,4/10 = 2,74 g mL<sup>−1</sup>. Con Δ<i>V</i> = 2 mL y Δ<i>m</i> = 0,1 g, la incertidumbre relativa es de alrededor del 20 %, de modo que el resultado debe informarse como <i>ρ</i> = (2,7 ± 0,6) g mL<sup>−1</sup>.</p>
   </div>
   <p><b>Fuentes de error a considerar:</b> lectura del menisco (paralaje), burbujas de aire adheridas al sólido, sólidos porosos que absorben agua, volumen sumergido de la aguja y desgaste o irregularidades en los sólidos «regulares».</p>
 
-  <div class="nota extra obs">
-    <p><b>¿±0,5 o ±0,6?</b> Con la ecuación 12.2 (suma de incertidumbres relativas), 0,1/27,4 + 2/10 = 0,0036 + 0,200 = 20,4 %, y 2,74 × 0,204 = 0,56 g mL<sup>−1</sup>. Con una cifra significativa (A.5.3) eso es ±0,6, no ±0,5. El ±0,5 sale de sumar en cuadratura, como en el ejemplo idéntico del anexo A.5.6: √(0,0036² + 0,20²) = 20,0 % y 2,74 × 0,200 = 0,55, que se informa ±0,5. Las dos formas son válidas (A.5.6 dice que la suma da una estimación por exceso), pero el ejemplo del capítulo debería usar la misma que su ecuación: <i>ρ</i> = (2,7 ± 0,6) g mL<sup>−1</sup>.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Tres mediciones de cada dimensión.</b> El paso 2 pide medir cada dimensión tres veces, pero 12.7 no dice qué hacer con ellas. Lo habitual es usar el promedio y tomar como Δ<i>a</i> la apreciación del calibre o, si es mayor, la mitad de la diferencia entre la mayor y la menor lectura (la dispersión indica que el sólido no es perfectamente regular). Así lo calcula esta versión digital.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>Δ<i>V</i> en otras formas.</b> El texto da la regla solo para el cubo. Para las otras formas de la lista: prisma, Δ<i>V</i>/<i>V</i> = Δ<i>a</i>/<i>a</i> + Δ<i>b</i>/<i>b</i> + Δ<i>h</i>/<i>h</i>; cilindro medido por su diámetro, 2 Δ<i>d</i>/<i>d</i> + Δ<i>h</i>/<i>h</i>; esfera, 3 Δ<i>d</i>/<i>d</i>; pirámide de base rectangular, Δ<i>a</i>/<i>a</i> + Δ<i>b</i>/<i>b</i> + Δ<i>h</i>/<i>h</i>. Como π, 4/3 y 1/3 no tienen incertidumbre, no suman nada.</p>
-  </div>
+  
+  
+  
 
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
-    <h3 style="margin-top:4px">Verificar el ejemplo del manual</h3>
+    <h3 style="margin-top:4px">Verificar el ejemplo de la práctica</h3>
     <div class="readouts" id="ej-ro"></div>
     <p class="note">Las cuentas del ejemplo con las dos formas de propagar del anexo A.5.6.</p>
   </div>
@@ -774,7 +772,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     <h3 style="margin-top:4px">Incertidumbre de tus resultados</h3>
     <div class="calc-z">
       <label class="campo">Apreciación de la balanza (g)
-        <select id="inc-dm" data-guardar="inc-dm"><option value="0.1">0,1 g (granataria)</option><option value="0.01">0,01 g (granataria)</option><option value="0.001">0,001 g</option></select></label>
+        <select id="inc-dm" data-guardar="inc-dm"><option value="0.1">0,1 g (granataria)</option><option value="0.01" selected>0,01 g (granataria)</option><option value="0.001">0,001 g</option></select></label>
       <label class="campo">Apreciación de la probeta (mL)
         <select id="inc-dv" data-guardar="inc-dv"><option value="1">1 mL (probeta de 100 mL)</option><option value="0.5">0,5 mL (probeta de 50 mL)</option><option value="0.2">0,2 mL (probeta de 25 mL)</option></select></label>
       <label class="campo">Forma de combinar (anexo A.5.6)
@@ -801,7 +799,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
 <!-- ============ 10 · GRÁFICOS Y RESULTADOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="12.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 12</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Comparar los valores obtenidos con valores de referencia a 20 °C (aproximados): aluminio 2,70 g cm<sup>−3</sup>; hierro 7,87 g cm<sup>−3</sup>; latón 8,4 g cm<sup>−3</sup> a 8,7 g cm<sup>−3</sup>; cobre 8,96 g cm<sup>−3</sup>; vidrio 2,4 g cm<sup>−3</sup> a 2,8 g cm<sup>−3</sup>; granito 2,6 g cm<sup>−3</sup> a 2,8 g cm<sup>−3</sup>; corcho 0,12 g cm<sup>−3</sup> a 0,24 g cm<sup>−3</sup>. Indicar la fuente de los datos tabulados.</p>
+  <p>Comparar los valores obtenidos con valores de referencia a 20 °C (aproximados): aluminio 2,70 g cm<sup>−3</sup>; hierro 7,87 g cm<sup>−3</sup>; latón 8,4 g cm<sup>−3</sup> a 8,7 g cm<sup>−3</sup>; cobre 8,96 g cm<sup>−3</sup>; vidrio 2,4 g cm<sup>−3</sup> a 2,8 g cm<sup>−3</sup>; granito 2,6 g cm<sup>−3</sup> a 2,8 g cm<sup>−3</sup>; corcho 0,12 g cm<sup>−3</sup> a 0,24 g cm<sup>−3</sup>. Indicar la fuente de los datos tabulados. Con el desplazamiento en probeta el resultado solo indica con qué materiales es compatible: no alcanza para distinguir aluminio, vidrio y granito. Para eso hay que medir el volumen con calibre o por pesada hidrostática.</p>
   <div class="nota docente">
     <p><b>Nota para el docente.</b> Si se dispone de varios cuerpos del mismo material y distinto tamaño, se puede graficar la masa en función del volumen. Los puntos se alinean sobre una recta que pasa por el origen, cuya pendiente es la densidad. Así se muestra que la densidad es intensiva y se obtiene un valor más confiable que con una sola medición.</p>
   </div>
@@ -821,8 +819,8 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     <p class="note">Cada barra es tu resultado ± su incertidumbre (del cuadro de incertidumbres); las franjas son los valores de referencia de 12.8. Un material es compatible si su franja se superpone con tu intervalo. La escala es logarítmica para que entren el corcho y los metales.</p>
   </div>
 
-  <div class="nota extra obs">
-    <p><b>Observación principal: con la probeta de 100 mL la piedra no se puede identificar.</b> El cuarto objetivo es usar la densidad para identificar materiales, pero el propio ejemplo de 12.7 da (2,7 ± 0,5) g mL<sup>−1</sup>, es decir, entre 2,2 y 3,2: ese intervalo contiene a la vez al aluminio, al vidrio y al granito de la lista de 12.8. Con una incertidumbre del 20 % el método de desplazamiento solo separa grupos muy distintos (corcho, “piedras y vidrios”, metales pesados), y ni siquiera distingue hierro de latón o cobre. La causa es que 10 mL desplazados en una probeta que aprecia 1 mL dan Δ<i>V</i>/<i>V</i> = 20 %. Se mejora con una probeta más angosta (25 mL, apreciación 0,2 a 0,5 mL), con una piedra más grande que desplace 30 a 40 mL, o con la pesada hidrostática (abajo). Conviene que 12.8 o la pregunta 2 lo hagan explícito; si no, el estudiante cree “identificar” un granito que el método no permite distinguir del aluminio.</p>
+  <div class="nota extra">
+    <p><b>Qué separa cada método.</b> Con 10 mL desplazados en una probeta que aprecia 1 mL, Δ<i>V</i>/<i>V</i> es 20 %: alcanza para separar el corcho, las piedras y los metales pesados, pero no para distinguir hierro de latón o cobre. Con 35 mL baja a un 6 % y el hierro ya se separa del cobre. La pesada hidrostática (abajo) llega al 1 %.</p>
   </div>
 
   <div class="bloque-extra">
@@ -854,12 +852,12 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     <h3 style="margin-top:4px">Otro método para la piedra: la pesada hidrostática</h3>
     <p>Por el principio de Arquímedes, la piedra colgada de un hilo y sumergida en agua (sin tocar el fondo ni las paredes) “pesa” menos: la balanza que sostiene el vaso con agua marca un aumento <i>m</i><sub>e</sub> igual a la masa del agua desalojada. Entonces <i>V</i> = <i>m</i><sub>e</sub>/<i>ρ</i><sub>agua</sub>, y el volumen se mide con la balanza en lugar de la probeta.</p>
     <div class="readouts" id="hid-ro"></div>
-    <p class="note">Con la piedra del ejemplo (27,4 g, 10 cm<sup>3</sup>) la balanza de 0,1 g marca un aumento de 10,0 g: Δ<i>V</i>/<i>V</i> ≈ 0,1/10 = 1 %, veinte veces menos que con la probeta. Este método no figura en el capítulo; se agrega porque responde a la pregunta 2 y a la observación anterior.</p>
+    <p class="note">Con la piedra del ejemplo (27,4 g, 10 cm<sup>3</sup>) la balanza de 0,1 g marca un aumento de 10,0 g: Δ<i>V</i>/<i>V</i> ≈ 0,1/10 = 1 %, veinte veces menos que con la probeta. Este método ayuda a responder la pregunta 2.</p>
   </div>
 
   <div class="pregunta" data-informe="Comparación con los valores de referencia (12.8)" data-orden="8">
     <label for="disc-ref" style="font-weight:600">Comparar tus valores con los de referencia e indicar la fuente de los datos tabulados.</label>
-    <textarea id="disc-ref" data-guardar placeholder="Escribí tu comparación y la fuente (por ejemplo, el manual, sección 12.8, o un manual de datos)…"></textarea>
+    <textarea id="disc-ref" data-guardar placeholder="Escribí tu comparación y la fuente (por ejemplo, la sección 12.8 o un manual de datos)…"></textarea>
   </div>
 </section>
 
@@ -903,7 +901,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 12, pp. 49–52, y anexos A.5 y A.7.3. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -911,7 +909,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -1001,7 +999,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1573,8 +1571,8 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
 /* =========================================================
    QGI-001 · Determinación de la densidad de sólidos
    (Tomo I, capítulo 12) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1658,7 +1656,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     <circle cx="38" cy="104" r="2" fill="#6F6662"/><circle cx="60" cy="112" r="2.4" fill="#C9C0BB"/><circle cx="52" cy="98" r="1.6" fill="#6F6662"/>`;
   const CORCHO = `<path d="M30 76 L70 76 L66 128 L34 128 Z" fill="#D9A766" stroke="#8A5A1E" stroke-width="1.6"/><ellipse cx="50" cy="76" rx="20" ry="5" fill="#E8C089" stroke="#8A5A1E" stroke-width="1.4"/>
     ${[[42, 92], [56, 100], [46, 112], [60, 118], [40, 122]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.5" fill="#A8743A"/>`).join('')}`;
-  const PROPIOS = { regla: ['Regla', REGLA], calibre: ['Calibre (Vernier)', CALIBRE], aguja: ['Aguja', AGUJA], solidos: ['Sólidos regulares', SOLIDOS], piedra: ['Piedra pequeña', PIEDRA], corcho: ['Corcho', CORCHO] };
+  const PROPIOS = { regla: ['Regla', REGLA], calibre: ['Calibre (Vernier)', CALIBRE], aguja: ['Aguja', AGUJA], solidos: ['Sólidos regulares', SOLIDOS], piedra: ['Piedras pequeñas', PIEDRA], corcho: ['Corcho', CORCHO] };
   const pieza = k => PROPIOS[k]
     ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${PROPIOS[k][0]}"><title>${PROPIOS[k][0]}</title>${PROPIOS[k][1]}</svg>`
     : LD.svg.pieza(k, k === 'piseta' ? { titulo: 'Frasco lavador' } : undefined);
@@ -1692,8 +1690,8 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     if (nivel > 0) s += `<path d="M${x + 2} ${yN + 2} Q${x + w / 2} ${yN + 5} ${x + w - 2} ${yN + 2} L${x + w - 2} ${bot} L${x + 2} ${bot} Z" fill="#9FD3EA" fill-opacity=".9"/>
       <path d="M${x + 2} ${yN} Q${x + w / 2} ${yN + 5} ${x + w - 2} ${yN}" fill="none" stroke="#2F7FB0" stroke-width="1.4"/>`;
     // muestra
-    if (o.piedra) {
-      const cx = x + w / 2, cy = bot - w * 0.24, r = w * 0.3;
+    if (o.piedra) for (let q = 0; q < (o.varias ? 4 : 1); q++) {
+      const r = w * (o.varias ? 0.36 : 0.3), cx = x + w / 2 + (o.varias ? (q % 2 ? 1 : -1) * w * .08 : 0), cy = bot - w * 0.24 - q * r * 1.55;
       s += `<path d="M${cx - r} ${cy + r * .6} Q${cx - r * 1.1} ${cy - r * .3} ${cx - r * .3} ${cy - r * .7} Q${cx + r * .5} ${cy - r} ${cx + r} ${cy - r * .1} Q${cx + r * 1.05} ${cy + r * .7} ${cx} ${cy + r * .75} Z" fill="${o.porosa ? '#B9754E' : '#9A8F8A'}" stroke="#5C524E" stroke-width="1.2"/>`;
       if (o.porosa) s += [[-.4, .1], [.1, -.3], [.5, .2], [-.1, .4]].map(([a, b]) => `<circle cx="${cx + a * r}" cy="${cy + b * r}" r="${r * .1}" fill="#7A4528"/>`).join('');
     }
@@ -1983,7 +1981,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     const guardarReg = () => LD.poner('reg-regular', REG.lista);
 
     raiz.innerHTML = `
-      <h3>1 · Sólido regular: calibre, regla y balanza <span class="ref manual">Figura 12.1 · pasos 1 a 3</span></h3>
+      <h3>1 · Sólido regular: calibre, regla y balanza <span class="ref sec">Figura 12.1 · pasos 1 a 3</span></h3>
       <p class="note">Elegí un sólido y un instrumento. Leé el calibre como en la figura 12.1: los milímetros enteros en la escala principal, a la izquierda del 0 del vernier, y la fracción en la línea del vernier que coincide con una de la escala principal (usá la lupa). Medí cada dimensión tres veces, en distintas posiciones. Después pesalo.</p>
       <div class="reg-sel">
         <div class="seg piezas-sel" id="rg-piezas" role="group" aria-label="Sólido">${CATALOGO.map(p => `<button type="button" data-p="${p.id}" title="${nombrePieza(p)}">${p.id}</button>`).join('')}</div>
@@ -2035,7 +2033,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
         <button class="btn ghost sm" type="button" id="rg-ver" aria-pressed="false">Mostrar los valores del modelo</button>
         <button class="btn ghost sm" type="button" id="rg-borrar">Borrar el registro</button>
       </div>
-      <p class="modelo"><b>Modelo.</b> Cada sólido tiene dimensiones verdaderas sorteadas (hasta ±0,1 mm alrededor de un valor redondo) y está un poco gastado: en las posiciones 2 y 3 la dimensión difiere de la posición 1 hasta ±0,04 mm en los metales, ±0,08 mm en el vidrio y ±0,2 mm en el granito. Masa = densidad × volumen, con densidades de 12.8 (latón 8,53 y granito 2,68 g cm<sup>−3</sup>, dentro de los intervalos del manual; vidrio 2,50) y una variación de ±0,4 % entre piezas. El vernier tiene <i>N</i> divisiones que abarcan <i>N</i> − 1 mm (10, 20 o 50 divisiones para 0,1, 0,05 o 0,02 mm), y la lectura correcta es la de la línea que coincide. Cada calibre puede tener un error de cero (la mitad de las veces, entre 0,04 y 0,16 mm). La regla se lee al milímetro. La balanza redondea a su apreciación después de estabilizarse; el papel de pesada pesa 0,38 g. Los sólidos, sus dimensiones y los errores de cero son ilustrativos: <b>no son datos del manual</b>. No se modelan la presión de las mordazas, la temperatura ni la deriva de la balanza.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada sólido tiene dimensiones verdaderas sorteadas (hasta ±0,1 mm alrededor de un valor redondo) y está un poco gastado: en las posiciones 2 y 3 la dimensión difiere de la posición 1 hasta ±0,04 mm en los metales, ±0,08 mm en el vidrio y ±0,2 mm en el granito. Masa = densidad × volumen, con densidades de 12.8 (latón 8,53 y granito 2,68 g cm<sup>−3</sup>, dentro de los intervalos de la práctica; vidrio 2,50) y una variación de ±0,4 % entre piezas. El vernier tiene <i>N</i> divisiones que abarcan <i>N</i> − 1 mm (10, 20 o 50 divisiones para 0,1, 0,05 o 0,02 mm), y la lectura correcta es la de la línea que coincide. Cada calibre puede tener un error de cero (la mitad de las veces, entre 0,04 y 0,16 mm). La regla se lee al milímetro. La balanza redondea a su apreciación después de estabilizarse; el papel de pesada pesa 0,38 g. Los sólidos, sus dimensiones y los errores de cero son ilustrativos. No se modelan la presión de las mordazas, la temperatura ni la deriva de la balanza.</p>`;
 
     const escena = $('#rg-escena', raiz), lupa = $('#rg-lupa', raiz), lupaR = $('#rg-lupa-r', raiz), msg = $('#rg-msg', raiz), entrada = $('#rg-lectura', raiz);
     const ceroV = $('#rg-cero-v', raiz);
@@ -2282,12 +2280,13 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
       };
       LD.poner('sesion', SES);
     }
+    if (!SES.desp.varias) { const Vs = U(33, 38); SES.desp.varias = { V: +Vs.toFixed(3), m: +(Vs * 2.68 * (1 + gauss() * .005)).toFixed(3) }; LD.poner('sesion', SES); }
     const D = SES.desp;
-    const MUESTRAS = { piedra: 'Piedra (granito)', porosa: 'Piedra porosa (ladrillo)', corcho: 'Corcho' };
+    const MUESTRAS = { varias: 'Cuatro piedras (granito)', piedra: 'Una piedra (granito)', porosa: 'Piedra porosa (ladrillo)', corcho: 'Corcho' };
     const HERR = { aguja: ['Aguja fina (0,8 mm)', 0.01], varilla: ['Varilla de vidrio (5 mm)', 0.6], dedo: ['El dedo', null] };
     const TAU = 45, PAR = 1.4;
     const raiz = $('#sim-desplazamiento');
-    const st = { mu: 'piedra', agua: 0, dentro: false, modo: 'fuera', herr: 'aguja', herrV: 0, burb: 0, t: 0, mojado: 0, salp: 0, rota: false, ojo: 0.6, ens: null };
+    const st = { mu: 'varias', agua: 0, dentro: false, modo: 'fuera', herr: 'aguja', herrV: 0, burb: 0, t: 0, mojado: 0, salp: 0, rota: false, ojo: 0.6, ens: null };
     const nuevoEns = () => ({ mu: st.mu, m: null, mOk: true, mObs: [], V1: null, V2: null, l1: [], l2: [], obs1: [], obs2: [], salpDesde: 0 });
     st.ens = nuevoEns();
     const guardar = () => LD.poner('ens-desp', DESP.ensayos);
@@ -2301,7 +2300,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     const nivel = () => Math.min(100, st.agua + desplazado());
 
     raiz.innerHTML = `
-      <h3>2 · Desplazamiento de agua: piedra y corcho <span class="ref manual">Figura 12.1 · pasos 4 a 12</span></h3>
+      <h3>2 · Desplazamiento de agua: piedra y corcho <span class="ref sec">Figura 12.1 · pasos 4 a 12</span></h3>
       <p class="note">Elegí la muestra. Llená la probeta, leé <i>V</i><sub>1</sub> con el ojo a la altura del menisco, introducí la muestra y leé <i>V</i><sub>2</sub>. Pesá la muestra cuando corresponda. Al final, revisá el ensayo: el simulador te dice qué errores cometiste y hacia dónde movieron la densidad.</p>
       <div class="seg" id="dp-mu" role="group" aria-label="Muestra">${Object.entries(MUESTRAS).map(([k, v]) => `<button type="button" data-m="${k}">${v}</button>`).join('')}</div>
       <div class="sim-grid dp-grid">
@@ -2343,7 +2342,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
         <div class="bitacora"><table><thead><tr><th>N.º</th><th>Muestra</th><th>Masa (g)</th><th><i>V</i><sub>1</sub> (mL)</th><th><i>V</i><sub>2</sub> (mL)</th><th><i>ρ</i> (g mL<sup>−1</sup>)</th><th>Modelo</th><th>Revisión</th></tr></thead><tbody id="dp-bit"></tbody></table></div>
       </div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="dp-borrar">Borrar los ensayos</button></div>
-      <p class="modelo"><b>Modelo.</b> Probeta de 100 mL graduada cada 1 mL. El nivel es el agua más el volumen desplazado; la lectura aparente se corre hasta ±1,4 mL con el ojo en el extremo del control (paralaje). Piedra de granito de 9 a 12 cm<sup>3</sup> (2,68 g cm<sup>−3</sup>); piedra porosa de 10 a 13 cm<sup>3</sup> (1,75 g cm<sup>−3</sup> aparente) con un 22 % de poros abiertos que se llenan de agua con una constante de tiempo de 45 s; corcho de 10 a 14 cm<sup>3</sup> (0,18 g cm<sup>−3</sup>), que flotando desplaza solo su masa en agua. Burbujas adheridas: 0,3 a 0,9 mL (más si se deja caer la muestra); se desprenden golpeando la probeta. Dejar caer la piedra salpica 0,6 a 2 mL fuera del agua y, una vez de cada cuatro, rompe el fondo. Volumen sumergido de la herramienta: aguja 0,01 mL, varilla 0,6 mL, dedo 1,5 a 3 mL. La muestra mojada retiene agua (0,1 a 0,3 g; la porosa, además, la de sus poros). Todos estos valores son ilustrativos: <b>no son datos del manual</b>. No se modelan la tensión superficial, la temperatura del agua ni la disolución de la muestra.</p>`;
+      <p class="modelo"><b>Modelo.</b> Probeta de 100 mL graduada cada 1 mL. El nivel es el agua más el volumen desplazado; la lectura aparente se corre hasta ±1,4 mL con el ojo en el extremo del control (paralaje). Piedra de granito de 9 a 12 cm<sup>3</sup> (2,68 g cm<sup>−3</sup>); cuatro piedras, 33 a 38 cm<sup>3</sup> en total; piedra porosa de 10 a 13 cm<sup>3</sup> (1,75 g cm<sup>−3</sup> aparente) con un 22 % de poros abiertos que se llenan de agua con una constante de tiempo de 45 s; corcho de 10 a 14 cm<sup>3</sup> (0,18 g cm<sup>−3</sup>), que flotando desplaza solo su masa en agua. Burbujas adheridas: 0,3 a 0,9 mL (más si se deja caer la muestra); se desprenden golpeando la probeta. Dejar caer la piedra salpica 0,6 a 2 mL fuera del agua y, una vez de cada cuatro, rompe el fondo. Volumen sumergido de la herramienta: aguja 0,01 mL, varilla 0,6 mL, dedo 1,5 a 3 mL. La muestra mojada retiene agua (0,1 a 0,3 g; la porosa, además, la de sus poros). Todos estos valores son ilustrativos. No se modelan la tensión superficial, la temperatura del agua ni la disolución de la muestra.</p>`;
 
     const escena = $('#dp-escena', raiz), msg = $('#dp-msg', raiz), ojo = $('#dp-ojo', raiz), entrada = $('#dp-lectura', raiz);
     function decir(t, mal) { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); }
@@ -2353,7 +2352,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
       const lv = nivel(), ap = lv + PAR * st.ojo;    // ojo arriba: la marca alineada con el menisco es más alta
       // Vista general
       const gen = probeta(40, 40, 46, 300, {
-        nivel: lv, piedra: st.dentro && st.mu !== 'corcho', porosa: st.mu === 'porosa',
+        nivel: lv, piedra: st.dentro && st.mu !== 'corcho', porosa: st.mu === 'porosa', varias: st.mu === 'varias',
         corcho: st.dentro && st.mu === 'corcho' ? (st.modo === 'flota' ? 'flota' : 'hundido') : null,
         aguja: st.dentro && st.mu === 'corcho' && st.modo === 'hundido' ? st.herr : null,
         burbujas: st.burb, rota: st.rota, paso: 2
@@ -2415,6 +2414,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
       if (k === 'deslizar' || k === 'caer') {
         if (st.agua < 20) { decir('Primero poné agua en la probeta: la muestra tiene que quedar cubierta.', true); return; }
         if (bal.B.objeto('mu')) { decir('La muestra está sobre la balanza. Retirala primero.', true); return; }
+        if (st.agua + s.V > 98) { decir('Con tanta agua, el nivel pasaría los 100 mL. Dejá unos 50 mL.', true); return; }
         st.dentro = true; st.t = 5; st.modo = st.mu === 'corcho' ? 'flota' : 'fondo';
         const cae = k === 'caer';
         if (cae && st.mu !== 'corcho' && Math.random() < 0.25) {
@@ -2639,7 +2639,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
   $('#c122-traer').addEventListener('click', () => {
     const ult = mu => DESP.ensayos.filter(r => mu.includes(r.mu)).slice(-1)[0];
     const pon = (s, v) => { const el = $('#c122-' + s); if (!el.value && v != null) { el.value = num(v, dec(v)); el.dispatchEvent(new Event('input', { bubbles: true })); } };
-    const p = ult(['piedra', 'porosa']), c = ult(['corcho']);
+    const p = ult(['varias', 'piedra', 'porosa']), c = ult(['corcho']);
     const ponM = (k, r) => { const el = $('#c122-' + k); if (!el.value) { el.value = num(r.m, LD.inc.decimales(r.ap || 0.01)); el.dispatchEvent(new Event('input', { bubbles: true })); } };
     if (p) { ponM('pm', p); pon('p1', p.V1); pon('p2', p.V2); }
     if (c) { ponM('cm', c); pon('c1', c.V1); pon('c2', c.V2); }
@@ -2728,6 +2728,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
     const p = MV.map(r => ({ x: leer(r.V), y: leer(r.m), n: r.n })).filter(q => q.x > 0 && q.y > 0);
     const el = $('#graf-mv'), ro = $('#mv-ro');
     if (p.length < 2) { el.innerHTML = '<div class="graf-vacio">Cargá al menos dos cuerpos.</div>'; ro.innerHTML = ''; return; }
+    if (Math.max(...p.map(q => q.x)) - Math.min(...p.map(q => q.x)) < 1e-9) { el.innerHTML = '<div class="graf-vacio">Los volúmenes son iguales: cargá cuerpos de distinto tamaño.</div>'; ro.innerHTML = ''; return; }
     const n = p.length, sx = p.reduce((a, q) => a + q.x, 0), sy = p.reduce((a, q) => a + q.y, 0);
     const sxx = p.reduce((a, q) => a + q.x * q.x, 0), sxy = p.reduce((a, q) => a + q.x * q.y, 0);
     const a = (n * sxy - sx * sy) / (n * sxx - sx * sx), b = sy / n - a * sx / n, a0 = sxy / sxx;
@@ -2751,7 +2752,7 @@ button.quitar:hover{border-color:var(--heat);color:var(--heat)}
       <div class="readout"><b>${num(R2, 4)}</b><span><i>R</i>² (anexo A.5.7)</span></div>`;
   }
 
-  /* ---------- Ejemplo del manual y pesada hidrostática ---------- */
+  /* ---------- Ejemplo de la práctica y pesada hidrostática ---------- */
   (function ejemplos() {
     const rho = 27.4 / 10, rs = 0.1 / 27.4 + 2 / 10, rc = Math.sqrt((0.1 / 27.4) ** 2 + (2 / 10) ** 2);
     const a = conInc(rho, rho * rs), b = conInc(rho, rho * rc);

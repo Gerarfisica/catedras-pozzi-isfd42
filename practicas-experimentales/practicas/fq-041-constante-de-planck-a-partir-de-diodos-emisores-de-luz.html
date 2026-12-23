@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -478,7 +486,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -497,7 +505,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
   <div class="in">
     <p class="serie"><b>FQ-041</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 41 · En el manual: FQ-CUA-002</p>
+    <p class="cat">Tomo II · Capítulo 41 · Código del capítulo: FQ-CUA-002</p>
     <h1>Constante de Planck a partir de diodos emisores de luz</h1>
   </div>
   <div class="pie">
@@ -509,14 +517,14 @@ table.iv th,table.iv td{padding:6px;text-align:center}
 <section class="hoja" id="fundamento" data-titulo="Fundamento" data-ref="41.1">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 41</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p class="lead">Un <span class="term">LED</span> (diodo emisor de luz) es un semiconductor en el que los electrones, al atravesar una unión entre dos materiales, pasan a un nivel de menor energía y emiten la diferencia como un fotón. La energía de ese salto es característica del material (su <span class="term">brecha de energía</span>) y determina el color de la luz.</p>
-  <p>Para que el LED emita, la energía que recibe cada electrón de la fuente (<i>e V</i>) debe ser al menos igual a la energía del fotón. Así, la <span class="term">tensión umbral</span> <i>V<sub>u</sub></i> a partir de la cual el LED se enciende cumple aproximadamente:</p>
+  <p>Para que el LED emita, la energía que recibe cada electrón de la fuente (<i>e V</i>) debe ser cercana a la energía del fotón; un poco antes ya se emite algo de luz. Así, la <span class="term">tensión umbral</span> <i>V<sub>u</sub></i> a partir de la cual el LED se enciende cumple aproximadamente:</p>
   <div class="formula" aria-label="e por V u aproximadamente igual a h nu, igual a h c sobre lambda; entonces V u igual a h c sobre e, por uno sobre lambda. Ecuación 41.1">
     <span><i>e V<sub>u</sub></i></span><span class="up">≈</span><span><i>h ν</i></span><span class="up">=</span><span class="frac"><span><i>h c</i></span><span><i>λ</i></span></span><span class="up">⟹</span><span><i>V<sub>u</sub></i></span><span class="up">=</span><span class="frac"><span><i>h c</i></span><span><i>e</i></span></span><span class="up">·</span><span class="frac"><span class="up">1</span><span><i>λ</i></span></span><span class="up eq-n">(41.1)</span>
   </div>
   <p>donde <i>h</i> es la constante de Planck, <i>c</i> la velocidad de la luz y <i>e</i> = 1,602 × 10<sup>−19</sup> C la carga del electrón. Un gráfico de <i>V<sub>u</sub></i> en función de 1/<i>λ</i> es una recta de pendiente <i>h c</i>/<i>e</i>. Por eso los LED azules necesitan más tensión que los rojos.</p>
-  <p>Esta experiencia muestra que la energía de la luz está cuantizada: cada fotón tiene una energía proporcional a su frecuencia, como propuso Planck en 1900 y Einstein usó en 1905 para explicar el efecto fotoeléctrico.</p>
-  <div class="nota extra obs"><p><b>La luz aparece un poco antes de <i>e V</i> = <i>h ν</i>.</b> La condición “al menos igual” es una aproximación. Los electrones tienen energías repartidas alrededor de un promedio y, aun con menos tensión, unos pocos se recombinan y emiten. Con detectores muy sensibles se midió emisión con tensiones de solo <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9253117/" target="_blank" rel="noopener">36 a 60 % de la brecha</a> en LED de muchos materiales. Por eso el umbral depende de cuánta luz haga falta para notarla. El propio ejemplo de 41.7 lo muestra: 1,85 V es menos que los 1,97 eV de un fotón de 630 nm.</p></div>
-  <div class="nota extra"><p><b>Quién propuso qué.</b> En 1900 Planck supuso cuantizada la energía que la materia intercambia con la radiación. La idea de que la luz misma está formada por cuantos (los fotones) es de Einstein, en 1905.</p></div>
+  <p>Esta experiencia muestra que la energía de la luz está cuantizada: cada fotón tiene una energía proporcional a su frecuencia. Planck supuso en 1900 cuantizada la energía que la materia intercambia con la radiación, y Einstein propuso en 1905 que la luz misma está formada por cuantos, con lo que explicó el efecto fotoeléctrico.</p>
+  <div class="nota extra"><p><b>Por qué aparece luz antes de <i>e V</i> = <i>h ν</i>.</b> Los electrones tienen energías repartidas alrededor de un promedio y, aun con menos tensión, unos pocos se recombinan y emiten. Con detectores muy sensibles se midió emisión con tensiones de solo <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9253117/" target="_blank" rel="noopener">36 a 60 % de la brecha</a> en LED de muchos materiales. Por eso el umbral depende de cuánta luz haga falta para notarla.</p></div>
+  
 
 </section>
 
@@ -533,15 +541,15 @@ table.iv th,table.iv td{padding:6px;text-align:center}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="41.3, 41.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 41</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> LED de cinco colores (infrarrojo, rojo, amarillo, verde y azul) con su longitud de onda de pico, fuente de tensión regulable de 0 a 5 V (o pila de 4,5 V con potenciómetro de 1 kΩ), resistencia de 330 Ω, voltímetro y miliamperímetro (dos multímetros), cables, protoboard y un tubo opaco para observar el LED a oscuras.</p>
+  <p><b>Materiales.</b> LED de cinco colores (infrarrojo, rojo, amarillo, verde y azul) con su longitud de onda de pico (no la dominante; el verde puede ser de unos 527 nm o de unos 565 nm, según el material), fuente de tensión regulable de 0 a 5 V (o pila de 4,5 V con potenciómetro de 1 kΩ), resistencia de 330 Ω, voltímetro y miliamperímetro (dos multímetros), cables, protoboard y un tubo opaco para observar el LED a oscuras.</p>
   <p><b>Reactivos.</b> No se usan.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Qué longitud de onda pedir.</b> El manual pide la de <i>pico</i>, que es la correcta. Muchas fichas informan en cambio la <i>dominante</i> (el color que percibe el ojo), y no son iguales. En un <a href="https://www.mouser.com/datasheet/2/427/tlhb510-1766903.pdf" target="_blank" rel="noopener">LED azul antiguo</a> el pico está en 428 nm y la dominante en 466 nm: usar una por otra cambia <i>h</i> un 9 %.</p></div>
-  <div class="nota extra obs"><p><b>Hay dos clases de LED verdes.</b> Los de <a href="https://www.farnell.com/datasheets/2050819.pdf" target="_blank" rel="noopener">fosfuro de galio</a> emiten cerca de 565 nm y trabajan con unos 2,4 V a 20 mA; los de <a href="https://static.chipdip.ru/lib/524/DOC016524263.pdf" target="_blank" rel="noopener">nitruros</a>, cerca de 527 nm y con unos 3,2 V. Hay que saber cuál se tiene antes de anotar <i>λ</i>.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 41.10</span></h3>
+  <div class="nota extra"><p><b>Pico y dominante.</b> La dominante es el color que percibe el ojo; la de pico, la del máximo de emisión. En un <a href="https://www.mouser.com/datasheet/2/427/tlhb510-1766903.pdf" target="_blank" rel="noopener">LED azul antiguo</a> el pico está en 428 nm y la dominante en 466 nm.</p></div>
+  <div class="nota extra"><p><b>Hay dos clases de LED verdes.</b> Los de <a href="https://www.farnell.com/datasheets/2050819.pdf" target="_blank" rel="noopener">fosfuro de galio</a> emiten cerca de 565 nm y trabajan con unos 2,4 V a 20 mA; los de <a href="https://static.chipdip.ru/lib/524/DOC016524263.pdf" target="_blank" rel="noopener">nitruros</a>, cerca de 527 nm y con unos 3,2 V.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 41.10</span></h3>
   <p>No se usan reactivos químicos.</p>
 </section>
 
@@ -551,13 +559,13 @@ table.iv th,table.iv td{padding:6px;text-align:center}
     <div class="fig411" id="fig411"></div>
     <figcaption><b>Figura 41.1:</b> Circuito para determinar la constante de Planck con LED.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Con 330 Ω y 5 V no se llega a 20 mA (observación principal).</b> La corriente máxima es (5 V − <i>V</i><sub>LED</sub>)/330 Ω: unos 11 mA para el infrarrojo, 9 mA para el rojo y 6 mA para el azul. Para 20 mA harían falta unos 8,6 V en la fuente con un LED de 2 V. Las curvas de la figura 41.1 llegan a 20 mA y tu gráfico no lo hará: no es un error tuyo. La resistencia ya cuida que no se supere el límite. Los cinco o seis valores se pueden repartir entre 1 mA y el máximo que alcance cada LED.</p></div>
-  <div class="nota extra obs"><p><b>Los visores de la figura no coinciden con su gráfico.</b> Está redibujada con los valores del original: el LED infrarrojo aparece con 1,20 V y 20,0 mA, pero en el gráfico de la derecha a 1,20 V pasa alrededor de 1 mA, y los 20 mA recién se alcanzan con 1,5 V.</p></div>
+  <div class="nota extra"><p><b>De dónde sale el máximo.</b> La corriente máxima es (5 V − <i>V</i><sub>LED</sub>)/330 Ω. Por eso la resistencia ya cuida que no se superen los 20 mA. Con la pila de 4,5 V el máximo es un poco menor.</p></div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Armar el circuito: fuente, resistencia de 330 Ω, miliamperímetro y LED en serie (respetando la polaridad: la pata larga va al positivo), con el voltímetro en paralelo con el LED.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Partiendo de 0 V, aumentar lentamente la tensión, observando el LED a través del tubo opaco. Registrar la tensión sobre el LED en el instante en que comienza a verse luz.<br><a class="ir no-print" href="#sim-banco">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Continuar aumentando la tensión y registrar la corriente para cinco o seis valores, sin superar los 20 mA.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Continuar aumentando la tensión y registrar la corriente para cinco o seis valores, desde 1 mA hasta el máximo que dé la fuente (con 330 Ω y 5 V, unos 11 mA el infrarrojo, 9 mA el rojo y 6 mA el azul), sin superar los 20 mA.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir con cada LED. Para el infrarrojo, usar la cámara de un celular para ver cuándo se enciende.</div></li>
   </ol>
   <div class="nota extra"><p><b>Si el celular no muestra el infrarrojo,</b> probá con la otra cámara. Muchas tienen un filtro que bloquea esa luz, y el de la cámara frontal suele ser más débil. Antes de empezar, probala con un control remoto: al apretar un botón se tiene que ver una luz violácea.</p></div>
@@ -600,10 +608,10 @@ table.iv th,table.iv td{padding:6px;text-align:center}
   </div>
   <p class="note no-print">Escribí <i>λ</i> y <i>V<sub>u</sub></i>; 1/<i>λ</i> y <i>h</i> se calculan solos. Hacé al menos una fila a mano para comprobarla. “Traer” completa solo las celdas vacías: lo que midas en la mesada real va primero.</p>
 
-  <div class="nota extra obs"><p><b>Falta un cuadro para la corriente.</b> El paso 3 pide registrar cinco o seis valores por LED y 41.8 pide graficarlos, pero el manual no da dónde anotarlos. Se agrega el siguiente.</p></div>
+  
   <div data-informe="Corriente y tensión de cada LED (paso 3)" data-orden="2">
     <div class="tabla-wrap"><table class="reg iv" id="cuadro-iv" style="min-width:820px"><thead id="iv-h"></thead><tbody id="iv-b"></tbody></table></div>
-    <p class="cuadro-cap"><span class="tag">Complementario</span> Tensión sobre el LED (V) y corriente (mA).</p>
+    <p class="cuadro-cap">Tensión sobre el LED (V) y corriente (mA), para el paso 3.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="iv-csv">Descargar CSV</button></div>
 
@@ -617,8 +625,8 @@ table.iv th,table.iv td{padding:6px;text-align:center}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 41</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Para cada LED, <i>h</i> ≈ <i>e V<sub>u</sub> λ</i>/<i>c</i>.</p>
   <div class="ejemplo"><p><b>Ejemplo.</b> Un LED rojo de 630 nm que se enciende a 1,85 V: <i>h</i> = 1,602 × 10<sup>−19</sup> × 1,85 × 630 × 10<sup>−9</sup>/2,998 × 10<sup>8</sup> = 6,2 × 10<sup>−34</sup> J s (valor aceptado: 6,626 × 10<sup>−34</sup> J s).</p></div>
-  <p>Con todos los LED, ajustar la recta <i>V<sub>u</sub></i> = <i>a</i> (1/<i>λ</i>) + <i>b</i> y calcular <i>h</i> = <i>a e</i>/<i>c</i>. <b>Fuentes de error:</b> criterio para decidir cuándo se enciende el LED (conviene un ambiente oscuro y siempre el mismo observador), ancho del espectro de emisión del LED, longitud de onda nominal distinta de la real y caídas de tensión internas del diodo.</p>
-  <div class="nota extra obs"><p><b>Qué significa la ordenada <i>b</i>.</b> La ecuación 41.1 predice una recta que pasa por el origen, pero acá se ajusta con <i>b</i> libre, y está bien hacerlo: <i>b</i> junta los corrimientos parecidos en todos los LED, como el del criterio visual. Un <i>b</i> negativo es lo esperable cuando se mira a oscuras. Conviene informarlo junto con <i>h</i>.</p></div>
+  <p>Con todos los LED, ajustar la recta <i>V<sub>u</sub></i> = <i>a</i> (1/<i>λ</i>) + <i>b</i> y calcular <i>h</i> = <i>a e</i>/<i>c</i>. La ordenada <i>b</i> reúne los corrimientos comunes a todos los LED, como el del criterio visual, y se informa junto con <i>h</i>. <b>Fuentes de error:</b> criterio para decidir cuándo se enciende el LED (conviene un ambiente oscuro y siempre el mismo observador), ancho del espectro de emisión del LED, longitud de onda nominal distinta de la real y caídas de tensión internas del diodo.</p>
+  <div class="nota extra"><p><b>El signo de <i>b</i>.</b> Un <i>b</i> negativo es lo esperable cuando se mira a oscuras: la luz se nota antes de llegar a <i>h c</i>/(<i>e λ</i>).</p></div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Cuánto pesa cada error?</h3>
@@ -642,7 +650,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="41.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 41</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar <i>V<sub>u</sub></i> en función de 1/<i>λ</i> y trazar la recta de ajuste. Graficar también la corriente en función de la tensión para cada LED: extrapolando el tramo recto de cada curva hasta corriente nula se obtiene otra estimación de <i>V<sub>u</sub></i>, menos subjetiva.</p>
+  <p>Graficar <i>V<sub>u</sub></i> en función de 1/<i>λ</i> y trazar la recta de ajuste. Graficar también la corriente en función de la tensión para cada LED: extrapolando el tramo recto de cada curva hasta corriente nula se obtiene otra estimación de <i>V<sub>u</sub></i>, que no depende del ojo, pero sí de los puntos que se tomen como tramo recto: usar el mismo criterio con todos los LED.</p>
   <div class="bloque-extra" id="mi-recta">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus gráficos</h3>
@@ -656,8 +664,8 @@ table.iv th,table.iv td{padding:6px;text-align:center}
     </div>
     <p class="note" style="margin-top:10px">Rectas por cuadrados mínimos (anexo A.5.7). El ± es el error estándar del ajuste: refleja la dispersión de los puntos, no los errores sistemáticos. La última columna usa <i>h</i> = 6,626 × 10<sup>−34</sup> J s y sirve solo para comparar.</p>
   </div>
-  <div class="nota extra obs"><p><b>Menos subjetiva no quiere decir más exacta.</b> La curva de un LED no tiene un tramo realmente recto: se va empinando, y la tensión extrapolada depende de los puntos elegidos. Probá mover el comienzo del tramo. Además incluye las caídas internas de cada material, que no son iguales en todos los LED. Lo importante es usar el mismo criterio con los cinco y comparar los dos valores de <i>h</i>.</p></div>
-  <div class="nota extra obs"><p><b>La recta de la figura 41.1.</b> En ese gráfico los puntos están unidos con segmentos, y el anexo A.5.8 pide trazar una sola recta de ajuste. Con los valores leídos de la figura (1,18; 1,65; 1,89; 2,16 y 2,60 V), el ajuste da una pendiente de unos 1,34 V µm, es decir <i>h</i> ≈ 7,2 × 10<sup>−34</sup> J s, un 8 % mayor que el aceptado.</p></div>
+  <div class="nota extra"><p><b>Por qué no es más exacta.</b> La tensión extrapolada incluye las caídas internas de cada material, que no son iguales en todos los LED. Probá mover el comienzo del tramo y compará los dos valores de <i>h</i>.</p></div>
+  <div class="nota extra"><p><b>La recta de la figura 41.1.</b> Con los valores leídos de la figura (1,18; 1,65; 1,89; 2,16 y 2,60 V), la pendiente es de unos 1,34 V µm, es decir <i>h</i> ≈ 7,2 × 10<sup>−34</sup> J s, un 8 % mayor que el aceptado.</p></div>
 
 </section>
 
@@ -700,7 +708,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 41, pp. 163–165, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -708,7 +716,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -798,7 +806,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1241,8 +1249,8 @@ table.iv th,table.iv td{padding:6px;text-align:center}
 /* =========================================================
    FQ-041 · Constante de Planck a partir de diodos emisores de luz
    (Tomo II, capítulo 41) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1262,7 +1270,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
   /* =======================================================
      Datos y modelo
      ======================================================= */
-  const QE = 1.602e-19, C = 2.998e8, H = 6.626e-34;      // valores del manual (41.1 y 41.7)
+  const QE = 1.602e-19, C = 2.998e8, H = 6.626e-34;      // valores de la práctica (41.1 y 41.7)
   const HCE = H * C / QE * 1e6;                          // h c / e en V·µm (1,240)
   const VT = 0.02569;                                    // kT/e a 25 °C, en V
   const RS = 330, RM = 10;                               // resistencia en serie y del miliamperímetro (RM estimada), en ohm
@@ -1405,17 +1413,19 @@ table.iv th,table.iv td{padding:6px;text-align:center}
   (function fig() {
     const CF = { ir: '#4A5A63', ro: '#E0211B', am: '#E8BE00', ve: '#12A02C', az: '#2458D6' };
     const CURV = { ir: [[1.14, .3], [1.25, 1.5], [1.33, 5.5], [1.42, 12.2], [1.5, 20]], ro: [[.33, .1], [.55, .1], [.77, .1], [1, .1], [1.37, .1], [1.5, .3], [1.62, 1.5], [1.68, 5.5], [1.76, 12.2], [1.83, 20]], am: [[1.77, .1], [1.89, 1.5], [1.94, 5.5], [2, 12.2], [2.07, 20]], ve: [[2, .2], [2.12, 1.5], [2.17, 5.5], [2.24, 12.2], [2.32, 20]], az: [[2.34, .3], [2.57, 1.7], [2.63, 5.5], [2.71, 12.2], [2.8, 20]] };
+    // Cada curva termina donde corta la recta de carga de la fuente: I = (5 V − V) / 330 Ω.
+    KS.forEach(k => { const c = CURV[k], g = q => q[1] - (5 - q[0]) / .33, n = c.findIndex(q => g(q) > 0); if (n < 1) return; const a = c[n - 1], b = c[n], t = -g(a) / (g(b) - g(a)); CURV[k] = c.slice(0, n).concat([[a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]]); });
     const REC = [[1.09, 1.18, 'ir'], [1.55, 1.65, 'ro'], [1.69, 1.89, 'am'], [1.9, 2.16, 've'], [2.14, 2.6, 'az']];
     const pol = (X, Y, P, c) => `<path d="M${P.map(p => X(p[0]) + ' ' + Y(p[1])).join(' L')}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
-    const g1 = graf({ W: 420, H: 300, x: [0, 3, .5, 1], y: [0, 22.5, 2.5, 1], tx: EJEV, ty: EJEI, aria: 'Curvas de corriente en función de la tensión del original, hasta 20 mA', ley: KS.map(k => [CF[k], LEDS[k].n]),
+    const g1 = graf({ W: 420, H: 300, x: [0, 3, .5, 1], y: [0, 12.5, 2.5, 1], tx: EJEV, ty: EJEI, aria: 'Curvas de corriente en función de la tensión, hasta la corriente máxima con 5 V y 330 ohm', ley: KS.map(k => [CF[k], LEDS[k].n]),
       extra: (X, Y) => KS.map(k => pol(X, Y, [[0, 0], ...CURV[k]], CF[k]) + CURV[k].map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.6" fill="#fff" stroke="${CF[k]}" stroke-width="1.8"/>`).join('')).join('') });
-    const g2 = graf({ W: 420, H: 270, x: [1, 2.4, .2, 1], y: [1, 3, .2, 1], tx: EJEX, ty: EJEV, aria: 'Tensión en función de la inversa de la longitud de onda del original; puntos unidos con segmentos',
-      extra: (X, Y) => pol(X, Y, [[1, 1], ...REC], '#16222A') + REC.map(p => punto(X, Y, p, CF[p[2]], '', true)).join('') + `<rect x="${X(1.72)}" y="${Y(1.5)}" width="138" height="26" rx="6" fill="#FBF0CF" stroke="#8A6D1E"/><text x="${X(1.72) + 69}" y="${Y(1.5) + 17}" text-anchor="middle" class="f-t">Pendiente = <tspan font-style="italic">h</tspan>·<tspan font-style="italic">c</tspan>/<tspan font-style="italic">e</tspan></text><path d="M${X(1.72)} ${Y(1.44)} L${X(1.58)} ${Y(1.58)}" stroke="#16222A" stroke-width="1.6"/>` });
+    const g2 = graf({ W: 420, H: 270, x: [1, 2.4, .2, 1], y: [1, 3, .2, 1], tx: EJEX, ty: EJEV, aria: 'Tensión en función de la inversa de la longitud de onda con la recta de ajuste',
+      extra: (X, Y) => pol(X, Y, [[1.02, 1.338 * 1.02 - .344], [2.3, 1.338 * 2.3 - .344]], '#16222A') + REC.map(p => punto(X, Y, p, CF[p[2]], '', true)).join('') + `<rect x="${X(1.72)}" y="${Y(1.5)}" width="138" height="26" rx="6" fill="#FBF0CF" stroke="#8A6D1E"/><text x="${X(1.72) + 69}" y="${Y(1.5) + 17}" text-anchor="middle" class="f-t">Pendiente = <tspan font-style="italic">h</tspan>·<tspan font-style="italic">c</tspan>/<tspan font-style="italic">e</tspan></text><path d="M${X(1.72)} ${Y(1.44)} L${X(1.58)} ${Y(1.58)}" stroke="#16222A" stroke-width="1.6"/>` });
     const simb = `<svg viewBox="0 0 600 150" role="img" aria-label="Símbolo del LED y patas: ánodo, pata larga, positivo; cátodo, pata corta, negativo"><path d="M60 60 H100 M150 60 H200" stroke="#16222A" stroke-width="3"/><path d="M100 36 V84 L148 60 Z" fill="#fff" stroke="#16222A" stroke-width="3"/><path d="M149 36 V84" stroke="#16222A" stroke-width="4"/><path d="M128 32 L144 12 M142 36 L158 16" stroke="#D0021B" stroke-width="2.6"/><path d="M147 8 L145 18 L137 12 Z M161 12 L159 22 L151 16 Z" fill="#D0021B"/>
       <text x="130" y="112" text-anchor="middle" class="vio">Símbolo del LED</text><text x="130" y="130" text-anchor="middle" class="f-t">(diodo emisor de luz)</text><g transform="translate(400 74) scale(1.35)">${led(0, 0, '#6E7B82', 0, { suelto: true })}</g>
       <text x="318" y="96" text-anchor="middle" class="vio">Ánodo</text><text x="318" y="114" text-anchor="middle" class="f-t">(pata larga, +)</text><text x="490" y="96" text-anchor="middle" class="vio">Cátodo</text><text x="490" y="114" text-anchor="middle" class="f-t">(pata corta, −)</text></svg>`;
     const mini = s => `<svg viewBox="0 0 60 64" class="b-led" aria-hidden="true">${s}</svg>`;
-    $('#fig411').innerHTML = `<div class="f-arr"><div>${dibCircuito({ fuente: '0–5 V', V: '1,20 V', I: '20,0 mA', res: true, col: '#6E7B82', led: 'LED (infrarrojo)', largo: true, ang: 40 })}${simb}</div><div class="f-der"><div>${g1}</div><div>${g2}</div></div></div>
+    $('#fig411').innerHTML = `<div class="f-arr"><div>${dibCircuito({ fuente: '0–5 V', V: '1,20 V', I: '1,0 mA', res: true, col: '#6E7B82', led: 'LED (infrarrojo)', largo: true, ang: 40 })}${simb}</div><div class="f-der"><div>${g1}</div><div>${g2}</div></div></div>
       <div class="f-av"><div class="f-banner">${AVISO}<span>Usar una resistencia limitadora de corriente.</span>${mini(`<g transform="translate(-5 14) scale(.58)">${resistor(60, 30)}</g>`)}</div>
       <div class="f-banner">${AVISO}<span>Identificar la polaridad del LED (pata larga = ánodo, +).</span>${mini(`<g transform="translate(30 36) scale(.8)">${led(0, 0, CF.ro, .8, { suelto: true, mini: true })}</g><text x="8" y="60" class="vio" style="fill:#D0021B">+</text><text x="46" y="60" class="vio">−</text>`)}</div>
       <div class="f-banner">${AVISO}<span>No superar la corriente máxima del LED.</span>${mini(`<g transform="translate(30 38) scale(.8)">${led(0, 0, CF.ro, 1, { mini: true })}</g><path d="M8 14 L2 10 M14 5 L10 -1 M30 2 V-4 M46 5 L50 -1 M52 14 L58 10" transform="translate(0 5)" stroke="#D0021B" stroke-width="2.4"/>`)}</div></div>`;
@@ -1451,7 +1461,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
 
   (function sim1() {
     const raiz = $('#sim-banco'), e = { Vs: 0, res: true, inv: false, mira: 'tubo', q: false };
-    raiz.innerHTML = `<h3>Tensión umbral y curva de cada LED <span class="tag">Simulador</span> <span class="ref manual">Pasos 1 a 4</span></h3>
+    raiz.innerHTML = `<h3>Tensión umbral y curva de cada LED <span class="tag">Simulador</span> <span class="ref sec">Pasos 1 a 4</span></h3>
       <p class="note">Elegí un LED, subí la fuente de a poco y registrá el umbral cuando empieces a ver luz. Después seguí subiendo y registrá cinco o seis puntos de la curva.</p>
       <div class="chips" id="s1-led" role="group" aria-label="LED" style="margin-bottom:12px"></div>
       <div class="sim-grid"><div class="s1-vista"><div class="escena" id="s1-esc"></div><div class="escena vista-ojo"><svg viewBox="0 0 150 150" id="s1-ojo" role="img" aria-label="Lo que se ve"></svg><div id="s1-ve" aria-live="polite"></div></div></div>
@@ -1466,7 +1476,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
       </div></div>
       <div data-informe="Registro del laboratorio virtual" data-orden="9"><div class="tabla-wrap"><table class="reg" id="s1-tabla" style="min-width:600px"><thead><tr><th>LED</th><th><i>λ</i> (nm)</th><th><i>V<sub>u</sub></i> (V)</th><th>Puntos (<i>V</i>; <i>I</i>), en V y mA</th></tr></thead><tbody></tbody></table></div></div>
       <div class="botones"><button class="btn ghost sm" type="button" id="s1-auto">Completar los LED que falten</button><button class="btn warn sm" type="button" id="s1-bor">Borrar el LED actual</button></div>
-      <p class="modelo"><b>Modelo.</b> Cada LED sigue <i>V</i> = <i>V</i><sub>1</sub> + <i>n</i>(<i>kT</i>/<i>e</i>) ln(<i>I</i>/1 mA) + <i>R<sub>i</sub> I</i>, y se resuelve en serie con la resistencia y 10 Ω del miliamperímetro. <b>No son del manual</b>: las longitudes de onda y la tensión de cada LED, tomadas de fichas (<a href="https://www.vishay.com/en/product/81010" target="_blank" rel="noopener">infrarrojo</a>, <a href="https://www.farnell.com/datasheets/2050819.pdf" target="_blank" rel="noopener">rojo, amarillo y verde de 565 nm</a>, <a href="https://static.chipdip.ru/lib/524/DOC016524263.pdf" target="_blank" rel="noopener">verde de 527 nm y azul</a>). Para estos dos últimos la ficha da la longitud de onda dominante, y acá se usa como si fuera la de pico. Son estimados, sin fuente: el reparto entre <i>V</i><sub>1</sub>, <i>n</i> y <i>R<sub>i</sub></i>, la corriente a la que se empieza a ver cada color, el efecto de la luz del aula, los 30 mA a los que se quema y la diferencia entre ejemplares (±0,02 V). El brillo en pantalla es ilustrativo. No se fuerza el resultado: tu <i>h</i> no tiene por qué dar 6,626.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada LED sigue <i>V</i> = <i>V</i><sub>1</sub> + <i>n</i>(<i>kT</i>/<i>e</i>) ln(<i>I</i>/1 mA) + <i>R<sub>i</sub> I</i>, y se resuelve en serie con la resistencia y 10 Ω del miliamperímetro. <b>Valores del modelo:</b> las longitudes de onda y la tensión de cada LED, tomadas de fichas (<a href="https://www.vishay.com/en/product/81010" target="_blank" rel="noopener">infrarrojo</a>, <a href="https://www.farnell.com/datasheets/2050819.pdf" target="_blank" rel="noopener">rojo, amarillo y verde de 565 nm</a>, <a href="https://static.chipdip.ru/lib/524/DOC016524263.pdf" target="_blank" rel="noopener">verde de 527 nm y azul</a>). Para estos dos últimos la ficha da la longitud de onda dominante, y acá se usa como si fuera la de pico. Son estimados, sin fuente: el reparto entre <i>V</i><sub>1</sub>, <i>n</i> y <i>R<sub>i</sub></i>, la corriente a la que se empieza a ver cada color, el efecto de la luz del aula, los 30 mA a los que se quema y la diferencia entre ejemplares (±0,02 V). El brillo en pantalla es ilustrativo. No se fuerza el resultado: tu <i>h</i> no tiene por qué dar 6,626.</p>`;
     const msg = (t, mal) => { const m = $('#s1-msg'); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
     const INI = 'Partí de 0 V y subí de a poco, como pide el paso 2.';
     let r = { I: 0, V: 0 };
@@ -1545,7 +1555,7 @@ table.iv th,table.iv td{padding:6px;text-align:center}
       <div class="calc-z" style="margin:14px 0"><label class="campo"><span>Longitud de onda: <b id="s2-lv"></b></span><input type="range" id="s2-l" min="380" max="1000" step="1"></label>
       <label class="campo"><span>Tensión sobre el LED: <b id="s2-vv"></b></span><input type="range" id="s2-v" min="0" max="3.5" step="0.01"></label></div>
       <div class="foton-g"><div class="escena" id="s2-esc"></div><div class="pila"><div class="readouts" id="s2-ro"></div><p class="explain" id="s2-ex" aria-live="polite"></p></div></div>
-      <p class="modelo"><b>Modelo.</b> <i>E</i> = <i>h c</i>/<i>λ</i> con las constantes del manual, y el salto igual a la energía del fotón. Es el caso ideal de la ecuación 41.1: en un LED real la luz empieza a verse antes, porque los electrones tienen energías repartidas. <b>No son del manual</b>: las longitudes de onda de los botones. El color en pantalla es aproximado.</p>`;
+      <p class="modelo"><b>Modelo.</b> <i>E</i> = <i>h c</i>/<i>λ</i> con las constantes de la práctica, y el salto igual a la energía del fotón. Es el caso ideal de la ecuación 41.1: en un LED real la luz empieza a verse antes, porque los electrones tienen energías repartidas. <b>Valores del modelo:</b> las longitudes de onda de los botones. El color en pantalla es aproximado.</p>`;
     function pintar() {
       const E = H * C / (e.l * 1e-9), eV = E / QE, W = 520, y0 = 270, k = 62, yg = y0 - eV * k, yv = y0 - e.V * k, ok = e.V >= eV - .005, vis = e.l >= 385 && e.l <= 720, c = rgb(e.l);
       $('#s2-l').value = e.l; $('#s2-v').value = e.V; $('#s2-lv').textContent = e.l + ' nm'; $('#s2-vv').textContent = num(e.V, 2) + ' V';

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -501,7 +509,7 @@ table.reg.fina small{color:var(--ink-2)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -552,39 +560,26 @@ table.reg.fina small{color:var(--ink-2)}
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="65.3, 65.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 65</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
   <p><b>Materiales.</b> Matraces aforados de 100 mL y 500 mL, embudo, varilla, erlenmeyers de 250 mL, bureta de 25 mL, balanza analítica, vasos de precipitados, baño María, papel de filtro, tubos de Nessler de 50 mL (o matraces de 50 mL y espectrofotómetro a 540 nm) y pipetas con propipeta.</p>
-  <p><b>Reactivos.</b> Cenizas de QAl-035; nitrato de plata 0,1 N valorado, dextrina y diclorofluoresceína (o, para la variante de Mohr, cromato de potasio al 10 %); reactivo de Carrez I (106 g de K<sub>4</sub>[Fe(CN)<sub>6</sub>] · 3 H<sub>2</sub>O por litro) y Carrez II (220 g de acetato de cinc dihidratado y 30 mL de ácido acético glacial por litro); reactivo de Griess A (sulfanilamida al 0,5 % en ácido acético al 30 %) y B (NED al 0,1 % en agua, guardado en frasco oscuro); solución patrón de nitrito de 1 µg de NO<sub>2</sub><sup>−</sup> por mililitro (preparada por dilución a partir de NaNO<sub>2</sub> seco: 0,150 g por litro contienen 100 mg L<sup>−1</sup> de NO<sub>2</sub><sup>−</sup>); muestras de embutidos o carnes curadas.</p>
+  <p><b>Reactivos.</b> Cenizas de QAl-035; nitrato de plata 0,1 N valorado (y 0,01 N, si se analiza carne fresca), dextrina y diclorofluoresceína (o, para la variante de Mohr, cromato de potasio al 5 %); reactivo de Carrez I (106 g de K<sub>4</sub>[Fe(CN)<sub>6</sub>] · 3 H<sub>2</sub>O por litro) y Carrez II (220 g de acetato de cinc dihidratado y 30 mL de ácido acético glacial por litro); reactivo de Griess A (sulfanilamida al 0,5 % en ácido acético al 30 %) y B (NED al 0,1 % en agua, guardado en frasco oscuro); solución patrón de nitrito de 1 µg de NO<sub>2</sub><sup>−</sup> por mililitro (preparada por dilución a partir de NaNO<sub>2</sub> seco: 0,150 g por litro contienen 100 mg L<sup>−1</sup> de NO<sub>2</sub><sup>−</sup>; de esa se diluyen 5,00 mL a 500 mL, el mismo día); muestras de embutidos o carnes curadas.</p>
   <figure><div class="galeria" id="galeria"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs">
-    <p><b>De la solución madre al patrón hay una dilución de 1 en 100:</b> 100 mg/L son 100 µg/mL y el patrón tiene 1 µg/mL. Por ejemplo, 5,00 mL en 500 mL. Conviene hacerla el mismo día, porque el nitrito diluido se oxida (65.7).</p>
-    <p><b>El cromato aparece con dos concentraciones:</b> al 10 % en la lista y en el paso 5, y al 5 % en la hoja de seguridad.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 65.10</span></h3>
+    <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 65.10</span></h3>
   <div class="fds-grid" id="fds"></div>
   <div class="nota extra"><p><b>Qué dicen los códigos.</b> H226: líquido y vapores inflamables. H272: puede agravar un incendio. H290: puede ser corrosivo para los metales. H301: tóxico en caso de ingestión. H302: nocivo en caso de ingestión. H314: provoca quemaduras graves en la piel y lesiones oculares graves. H315 y H319: irrita la piel y los ojos. H317: puede provocar una reacción alérgica en la piel. H335: puede irritar las vías respiratorias. H340 y H350i: puede provocar defectos genéticos, y cáncer por inhalación. H400, H410 y H412: tóxico o nocivo para los organismos acuáticos.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="65.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 65</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure><div class="fig651" id="fig651"></div><figcaption><b>Figura 65.1:</b> Cloruros por el método de Fajans y nitritos por Griess en chacinados.</figcaption></figure>
-  <div class="nota extra obs">
-    <p><b>La figura y el texto no coinciden en tres puntos.</b> El texto enrasa a 500 mL y después filtra; la figura filtra y después lleva a volumen. Las dos formas sirven, pero en la segunda hay que lavar el precipitado, o el nitrito que retiene se pierde. Seguí el texto.</p>
-    <p>La escala de la figura va de 0,00 a 0,50 mg/L. Los patrones del texto, llevados a 50 mL, son 0; 0,04; 0,10; 0,20; 0,40 y 0,60 mg/L. Y la figura muestra un solo reactivo de Griess, pero el texto usa dos, A y B, con 5 minutos entre uno y otro.</p>
-  </div>
-  <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
+  <figure><div class="fig651" id="fig651"></div><figcaption><b>Figura 65.1:</b> Cloruros por el método de Fajans y nitritos por Griess en chacinados. Primero se lleva a volumen y después se filtra. Patrones de 0 a 0,60 mg/L; Griess A y B se agregan por separado.</figcaption></figure>
+    <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span> Cloruros</h3>
   <ol class="pasos">
 <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Disolver las cenizas con agua destilada caliente y trasvasarlas al matraz de 100 mL con ayuda del embudo y la varilla. Enfriar y enrasar.<br><a class="ir no-print" href="#sim-cl">Practicarlo en el laboratorio virtual →</a></div></li>
-<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pasar todo (o una alícuota medida) a un erlenmeyer de 250 mL. Verificar que el pH esté entre 4 y 10.</div></li>
-<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar una punta de espátula de dextrina y 5 gotas de diclorofluoresceína. Titular con AgNO<sub>3</sub> 0,1 N hasta que el precipitado vire a rosa.<br><a class="ir no-print" href="#sim-grano">Ver por qué vira →</a></div></li>
+<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pasar todo (o una alícuota medida) a un erlenmeyer de 250 mL. Verificar que el pH esté entre 4 y 10. Para el duplicado, tomar otra alícuota. Si se titula todo, hay que incinerar otra porción de muestra.</div></li>
+<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar una punta de espátula de dextrina y 5 gotas de diclorofluoresceína. Titular con AgNO<sub>3</sub> 0,1 N hasta que el precipitado vire a rosa. Para carne fresca, usar AgNO<sub>3</sub> 0,01 N para titular todas las cenizas, y también en el blanco.<br><a class="ir no-print" href="#sim-grano">Ver por qué vira →</a></div></li>
 <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Hacer un ensayo en blanco.</div></li>
-<li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Variante de Mohr (a cargo del docente): agregar 2 mL de cromato de potasio al 10 % y titular hasta un tinte rojizo persistente.</div></li>
+<li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Variante de Mohr (a cargo del docente): verificar que el pH esté entre 6,5 y 10, agregar 2 mL de cromato de potasio al 5 % y titular hasta un tinte rojizo persistente.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Para la carne fresca, el AgNO<sub>3</sub> 0,1 N es demasiado concentrado.</b> Con 0,15 % de NaCl, las cenizas de 3 g gastan 0,77 mL: las lecturas de bureta y la gota final, de la muestra y del blanco, ya suman un 11 % de incertidumbre. Conviene titular todas las cenizas, sin alícuota, y usar AgNO<sub>3</sub> 0,01 N.</p>
-    <p><b>Si se pasan los 100 mL completos no queda para repetir.</b> El duplicado tiene que salir de otras cenizas. Con un embutido alcanza una alícuota de 25 o 50 mL, y se puede repetir la titulación.</p>
-    <p><b>La variante de Mohr necesita otro pH:</b> entre 6,5 y 10 (QA-PRE-001), no entre 4 y 10.</p>
-  </div>
-  <h3 class="parte"><span class="num">Parte 2</span> Nitritos</h3>
+    <h3 class="parte"><span class="num">Parte 2</span> Nitritos</h3>
   <ol class="pasos">
 <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Pesar 5 g de muestra picada en un vaso de precipitados, agregar 100 mL de agua a unos 70&nbsp;°C y dispersar con la varilla. Mantener 15 min en baño María, agitando.<br><a class="ir no-print" href="#sim-no">Practicarlo en el laboratorio virtual →</a></div></li>
 <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Enfriar, trasvasar con lavados al matraz de 500 mL, agregar 5 mL de Carrez I, mezclar, agregar 5 mL de Carrez II y mezclar. Enrasar, dejar reposar 30 min y filtrar.</div></li>
@@ -592,7 +587,7 @@ table.reg.fina small{color:var(--ink-2)}
 <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Agregar a cada tubo 2 mL de Griess A, mezclar, esperar 5 min y agregar 2 mL de Griess B. Llevar a 50 mL con agua y mezclar.</div></li>
 <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Esperar 15 min y comparar el color de la muestra con los patrones, mirando desde arriba sobre fondo blanco (o medir la absorbancia a 540 nm).<br><a class="ir no-print" href="#cuadro">Ir al cuadro 65.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs">
+  <div class="nota extra">
     <p><b>Mirar desde arriba sirve para los colores débiles.</b> Un tubo de 50 mL y 2 cm de diámetro interno tiene unos 16 cm de líquido: con 10 µg o más casi toda la luz verde se absorbe y los patrones se parecen entre sí. De 10 µg en adelante se distinguen mejor mirando de costado. Probalo en el <a href="#sim-no">simulador</a>.</p>
     <p><b>Entre 10 y 20 µg no hay ningún patrón,</b> y ahí se decide si la muestra pasa el límite (ver <a href="#resultados">65.8</a>). Ayuda agregar uno de 12 y otro de 15 µg.</p>
   </div>
@@ -603,7 +598,7 @@ table.reg.fina small{color:var(--ink-2)}
   <p>El nitrato de plata es corrosivo y mancha la piel; el cromato de potasio (variante) es cancerígeno y lo manipula solo el docente. La sulfanilamida y la NED son irritantes. El hexacianoferrato(II) no debe calentarse con ácidos fuertes. El nitrito de sodio sólido es tóxico y comburente: lo pesa el docente. Usar guantes y anteojos de seguridad.</p>
   <p><b>Residuos:</b> los de plata van al frasco de recuperación de plata; los de cromato, al de cromo(VI); las soluciones de Griess y de Carrez, al frasco de metales pesados (por el cinc) (anexo A.3).</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Los tubos de los patrones no tienen cinc.</b> En la práctica de nitritos en agua (QA-INS-005), las mismas soluciones coloreadas van al frasco de residuos orgánicos acuosos. Acá van con los metales pesados porque el filtrado lleva cinc del Carrez II.</p></div>
+  <div class="nota extra"><p><b>Por qué estos tubos van con los metales pesados.</b> El filtrado lleva cinc del Carrez II. En la determinación de nitritos en agua (QAl-033), las mismas soluciones coloreadas no tienen cinc y van al frasco de residuos orgánicos acuosos.</p></div>
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -632,7 +627,7 @@ table.reg.fina small{color:var(--ink-2)}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> Precipitación 1:1 con <i>K</i><sub>ps</sub> = 1,8 × 10<sup>−10</sup> en unos 100 mL (si la alícuota es menor, se completa con agua). El rosa aparece cuando la plata libre llega a 5 × 10<sup>−5</sup> M, que son los 0,05 mL del blanco del ejemplo de 65.7. Una gota son 0,05 mL.</p>
-      <p><b>No son del manual:</b> el contenido de sal de las muestras, salvo la hamburguesa (2,50 %, el ejemplo de 65.7), y la normalidad 0,0985 N, que es un ejemplo de solución valorada. <b>Son ilustrativos:</b> el cloruro que se pierde a 700 °C y cuánto se demora el viraje sin dextrina.</p>
+      <p><b>Valores del modelo:</b> el contenido de sal de las muestras, salvo la hamburguesa (2,50 %, el ejemplo de 65.7), y la normalidad 0,0985 N, que es un ejemplo de solución valorada. <b>Son ilustrativos:</b> el cloruro que se pierde a 700 °C y cuánto se demora el viraje sin dextrina.</p>
     </div>
   </div>
 
@@ -672,7 +667,7 @@ table.reg.fina small{color:var(--ink-2)}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="n-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> Ley de Lambert-Beer con la pendiente del ejemplo de QA-INS-005 (3,2 L/mg de N, que son 0,974 L/mg de NO<sub>2</sub><sup>−</sup> en cubeta de 1 cm). El color de cada tubo se calcula con una banda centrada en 540 nm y el camino que recorre la luz: 16 cm desde arriba y 2 cm de costado, para un tubo de 50 mL de 2 cm de diámetro interno.</p>
-      <p><b>No son del manual:</b> el nitrito de las muestras y el ancho de la banda. <b>Son ilustrativos:</b> cuánto se pierde con una extracción corta, con tiempos cortos o con patrones viejos, y la turbidez sin Carrez. El color depende también de tu pantalla.</p>
+      <p><b>Valores del modelo:</b> el nitrito de las muestras y el ancho de la banda. <b>Son ilustrativos:</b> cuánto se pierde con una extracción corta, con tiempos cortos o con patrones viejos, y la turbidez sin Carrez. El color depende también de tu pantalla.</p>
     </div>
   </div>
 </section>
@@ -684,7 +679,7 @@ table.reg.fina small{color:var(--ink-2)}
     <div class="tabla-wrap"><table class="reg c651" id="cuadro"><thead><tr><th>Dato</th><th>Valor</th><th>Duplicado</th></tr></thead><tbody id="c1"></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 65.1:</b> Datos de cloruros y nitritos.</p>
   </div>
-  <p class="note">Lo violeta no está en el cuadro del manual. La normalidad del AgNO<sub>3</sub> hace falta para la ecuación 65.1. Las dos últimas filas son para tus cálculos.</p>
+  <p class="note">Lo violeta no está en el cuadro de la práctica. Las dos últimas filas son para tus cálculos.</p>
   <div class="botones no-print" style="margin-top:14px"><button class="btn sm" type="button" id="c-ver">Comprobar mis cálculos</button><button class="btn ghost sm" type="button" id="c-traer">Traer los datos del laboratorio virtual</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <p class="explain no-print" id="c-msg" aria-live="polite" style="margin-top:12px">Completá los datos y calculá con la ecuación 65.1.</p>
   <div class="pregunta" style="margin-top:16px" data-informe="Observaciones durante la práctica" data-orden="3"><label for="obs-prac">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-prac" data-guardar placeholder="Color de las cenizas, pH, aspecto del filtrado, viraje, color de los tubos…"></textarea></div>
@@ -694,7 +689,7 @@ table.reg.fina small{color:var(--ink-2)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 65</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula ec"><span class="up">% NaCl =</span><span class="frac"><span>(<i>V</i> − <i>V</i><sub>b</sub>) <i>N</i> × 58,44 × <span class="frac chica"><span>100</span><span><i>V</i><sub>alícuota</sub></span></span></span><span><i>m</i> (mg)</span></span><span class="up">× 100</span></div>
   <div class="formula ec"><span class="up">NO<sub>2</sub><sup>−</sup> (mg/kg) =</span><span class="frac"><span><span class="up">µg en el tubo ×</span> <span class="frac chica"><span>500</span><span>10</span></span></span><span><i>m</i> (g)</span></span><span class="eq-n">(65.1)</span></div>
-  <p><b>Ejemplo.</b> Si 3,120 g de embutido (todas sus cenizas) consumen 13,40 mL de AgNO<sub>3</sub> 0,1000 N (blanco, 0,05 mL): % NaCl = 13,35 × 0,1000 × 58,44/3120 × 100 = 2,50 %. Si el tubo de la muestra iguala al patrón de 10 µg con 5,00 g de muestra: 10 × 50/5,00 = 100 mg kg<sup>−1</sup> de nitrito.</p>
+  <p><b>Ejemplo.</b> Si 3,120 g de embutido (todas sus cenizas) consumen 13,40 mL de AgNO<sub>3</sub> 0,1000 N (blanco, 0,05 mL): % NaCl = 13,35 × 0,1000 × 58,44/3120 × 100 = 2,50 %. Si el tubo de la muestra iguala al patrón de 10 µg con 5,00 g de muestra: 10 × 50/5,00 = 100 mg kg<sup>−1</sup> de nitrito, que expresados como nitrito de sodio son 100 × 69,00/46,01 = 150 mg kg<sup>−1</sup>. Los límites del Código se dan como nitrito de sodio: hay que convertir antes de comparar.</p>
   <p><b>Fuentes de error:</b> pérdida de cloruros en una calcinación a más de 550 °C; filtrado turbio en nitritos (desproteinización incompleta); patrones envejecidos (el nitrito se oxida); y comparación visual subjetiva.</p>
   <div class="nota extra"><p><b>El 10 de la segunda fórmula es la alícuota del filtrado.</b> Si ponés otro volumen en el tubo, va ese número. Las masas están en unidades distintas: miligramos para la sal, gramos para el nitrito.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus resultados con su incertidumbre</h3>
@@ -712,11 +707,7 @@ table.reg.fina small{color:var(--ink-2)}
       <div class="tabla-wrap"><table class="reg cal"><thead><tr><th>NO<sub>2</sub><sup>−</sup> (µg)</th><th>0</th><th>2</th><th>5</th><th>10</th><th>20</th><th>30</th></tr></thead><tbody><tr id="cal-f"><th scope="row"><i>A</i> (540 nm)</th></tr></tbody></table></div>
       <figure class="grafico" id="cal-graf"></figure></div>
   </div>
-  <div class="nota extra obs">
-    <p><b>Observación principal: el límite del Código se expresa como nitrito de sodio, y la ecuación 65.1 da ion nitrito.</b> Hay que multiplicar por 69,00/46,01 = 1,50 antes de comparar. Los 100 mg/kg del ejemplo son 150 mg/kg de NaNO<sub>2</sub>: están justo en el máximo, no por debajo.</p>
-    <p><b>Los 200 y 500 ppm de la guía no coinciden con el Código.</b> En el texto que consultamos, el máximo residual es 0,015 g/100 g (150 mg/kg) de nitrito y 0,03 g/100 g (300 mg/kg) de nitrato, los dos expresados como nitrito de sodio: artículo 323 bis para chacinados y 286 para salazones.</p>
-    <p><b>Y puede haber una exigencia más.</b> La Resolución GMC 10/22 del Mercosur pide que la suma de nitritos y nitratos no pase de 0,015 g/100 g. No pudimos confirmar si ya está incorporada al Código. Esta práctica no mide nitratos: con ella se puede demostrar que un producto no cumple, pero no que cumple.</p>
-  </div>
+  <div class="nota extra"><p><b>Con los límites del Código,</b> los 150 mg/kg de NaNO<sub>2</sub> del ejemplo están justo en el máximo, no por debajo. El máximo residual es 0,015 g/100 g (150 mg/kg) de nitrito y 0,03 g/100 g (300 mg/kg) de nitrato, los dos expresados como nitrito de sodio: artículo 323 bis para chacinados y 286 para salazones.</p> <p><b>Puede haber una exigencia más.</b> La Resolución GMC 10/22 del Mercosur pide que la suma de nitritos y nitratos no pase de 0,015 g/100 g. Confirmá en la versión vigente si ya está incorporada. Esta práctica no mide nitratos: con ella se puede demostrar que un producto no cumple, pero no que cumple.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tu producto frente al Código</h3>
     <div data-informe="Comparación con el Código (65.8)" data-orden="5">
       <label class="campo" style="max-width:420px">Tipo de producto<select id="r-tipo" data-guardar></select></label>
@@ -759,7 +750,7 @@ table.reg.fina small{color:var(--ink-2)}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 65, pp. 273–277, y anexos A.3 y A.5; Tomo III, QA-PRE-001 y QA-INS-005. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -767,7 +758,7 @@ table.reg.fina small{color:var(--ink-2)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -857,7 +848,7 @@ table.reg.fina small{color:var(--ink-2)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1300,8 +1291,8 @@ table.reg.fina small{color:var(--ink-2)}
 /* =========================================================
    QAl-036 · Cloruros y nitritos en productos cárnicos
    (Tomo IV, capítulo 65) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1319,7 +1310,7 @@ table.reg.fina small{color:var(--ink-2)}
   /* =======================================================
      Datos y cuentas
      ======================================================= */
-  const M_NACL = 58.44, KPS = 1.8e-10;                // manual, 65.7 y Tomo III, 26.1
+  const M_NACL = 58.44, KPS = 1.8e-10;                // 65.7 y Tomo III, 26.1
   const F_NA = 22.99 / 58.44 * 1000;                  // % de NaCl → mg de Na por 100 g
   const F_NIT = 69.00 / 46.01;                        // ion nitrito → nitrito de sodio
   const GOTA = 0.05, U_BUR = 0.03;                    // cuadro A.8; gota, supuesto
@@ -1446,12 +1437,12 @@ table.reg.fina small{color:var(--ink-2)}
     const it = (s, t, vb, cl) => `<div class="it ${cl || ''}"><svg viewBox="${vb || '0 0 100 130'}" aria-hidden="true">${s}</svg><span>${t}</span></div>`, fl = '<i class="fle" aria-hidden="true"></i>', fila = (...a) => `<div class="fila">${a.join('')}</div>`;
     const bur = (id, col) => soporte(14, 292, 270, 150) + '<path d="M18 120 H88" stroke="#4A5A63" stroke-width="6"/>' + bureta(92, 34, 134, 4) + erlen(92, 291, 88, 92, { id, nivel: .5, color: col });
     $('#fig651').innerHTML = `<section><h5 class="v">Extracción para cloruros (cenizas)</h5>${fila(it(capsula(50, 118, 90, '#A9AFB3'), 'Cenizas (de QAl-035)'), fl, it(vaso(50, 122, 70, 96, .5, AGUA) + granos(50, 108, 54, 18, 24).replace(/fill="#fff"/g, 'fill="#B4BABD"'), 'Disolver y llevar a volumen (100 mL)'), fl, it(matraz(50, 124, 118, 1, AGUA), 'Extracto para determinación de cloruros'))}</section>
-      <section><h5 class="v">Extracción para nitritos</h5>${fila(it(capsula(50, 118, 90, '#DE7C86'), 'Muestra (5 g)'), fl, it(vapor(50, 34) + placa(50, 88, 92) + vaso(50, 88, 58, 50, .6, AGUA) + granos(50, 78, 42, 12, 18).replace(/fill="#fff"/g, 'fill="#DE7C86"'), 'Extracción con agua caliente'), fl, it(vaso(50, 122, 70, 96, .5, '#FFFFFF') + granos(50, 98, 56, 36, 30), 'Defecación (reactivos de Carrez)'), fl, it(erlen(50, 126, 66, 74, { id: 'fg1', nivel: .4 }) + embudo(50, 14, 62, 62), 'Filtrado'), fl, it(matraz(50, 124, 118, 1, AGUA), 'Llevar a volumen (500 mL)'))}</section>
+      <section><h5 class="v">Extracción para nitritos</h5>${fila(it(capsula(50, 118, 90, '#DE7C86'), 'Muestra (5 g)'), fl, it(vapor(50, 34) + placa(50, 88, 92) + vaso(50, 88, 58, 50, .6, AGUA) + granos(50, 78, 42, 12, 18).replace(/fill="#fff"/g, 'fill="#DE7C86"'), 'Extracción con agua caliente'), fl, it(vaso(50, 122, 70, 96, .5, '#FFFFFF') + granos(50, 98, 56, 36, 30), 'Defecación (reactivos de Carrez)'), fl, it(matraz(50, 124, 118, 1, AGUA), 'Llevar a volumen (500 mL)'), fl, it(erlen(50, 126, 66, 74, { id: 'fg1', nivel: .4 }) + embudo(50, 14, 62, 62), 'Filtrado'))}</section>
       <section><h5 class="a">Cloruros (método de Fajans)</h5><div class="fila arr"><div class="col2">${it(bur('fg2', '#EFD6EA'), '', '0 0 160 304', 'alto')}<div class="rots"><b>Bureta con AgNO₃ (0,1 N)</b><b>Muestra + dextrina + diclorofluoresceína</b></div>
         ${fila(it(erlen(50, 84, 70, 74, { id: 'fg3', nivel: .5, color: '#F1F3F4' }), 'Precipitado blanco', '0 0 100 88'), fl, it(erlen(50, 84, 70, 74, { id: 'fg4', nivel: .5, color: '#F07FB6' }), 'Punto final (color rosa)', '0 0 100 88'))}</div>
         <div class="var"><h6>Variante (solo el docente)</h6>${it(bur('fg5', '#F3CB2E'), '', '0 0 160 304', 'alto')}<div class="rots"><b>Bureta con AgNO₃ (≈ 0,1 N)</b><b>Muestra + cromato de potasio (indicador)</b></div><p>Viraje: amarillo → rojo ladrillo (Ag₂CrO₄)</p></div></div></section>
-      <section><h5 class="a">Nitritos (reactivo de Griess)</h5>${fila(it(tubo(50, 10, 26, 112, 52, AGUA), 'Alícuota de 10 mL del extracto'), '<i class="mas" aria-hidden="true">+</i>', it(frascoT(50, 126, 76, 116, { rot: ['Reactivo', 'de Griess'], color: '#F6FAFB', tapa: '#2F64A3', nivel: .8 }), '(sulfanilamida + NED)'), fl, it(tubo(50, 10, 26, 112, 78, '#F0189A'), 'Color rosa fucsia (540 nm)'))}
-        <h6>Comparación en tubos de Nessler</h6><svg viewBox="0 0 320 124" class="nes" role="img" aria-label="Cinco tubos de color creciente: 0,00; 0,05; 0,10; 0,25 y 0,50 mg/L de nitrito">${[['0,00', '#F3EAF6'], ['0,05', '#F8D3E6'], ['0,10', '#F5A9D0'], ['0,25', '#EE4DB0'], ['0,50', '#EA1F9F']].map(([t, c], i) => tubo(40 + i * 60, 6, 22, 78, 50, c) + `<text class="f-n" x="${40 + i * 60}" y="102" text-anchor="middle">${t}</text>`).join('')}<text class="f-n" x="160" y="119" text-anchor="middle">NO₂⁻ (mg/L)</text></svg>
+      <section><h5 class="a">Nitritos (reactivo de Griess)</h5>${fila(it(tubo(50, 10, 26, 112, 52, AGUA), 'Alícuota de 10 mL del extracto'), '<i class="mas" aria-hidden="true">+</i>', it(frascoT(50, 126, 76, 116, { rot: ['Griess A', 'y Griess B'], color: '#F6FAFB', tapa: '#2F64A3', nivel: .8 }), 'A (sulfanilamida) y, a los 5 min, B (NED)'), fl, it(tubo(50, 10, 26, 112, 78, '#F0189A'), 'Color rosa fucsia (540 nm)'))}
+        <h6>Comparación en tubos de Nessler</h6><svg viewBox="0 0 320 124" class="nes" role="img" aria-label="Seis tubos de color creciente: 0,00; 0,04; 0,10; 0,20; 0,40 y 0,60 mg/L de nitrito">${[['0,00', '#F3EAF6'], ['0,04', '#F8D8E9'], ['0,10', '#F5A9D0'], ['0,20', '#F06BBB'], ['0,40', '#EB30A6'], ['0,60', '#D9128D']].map(([t, c], i) => tubo(30 + i * 52, 6, 22, 78, 50, c) + `<text class="f-n" x="${30 + i * 52}" y="102" text-anchor="middle">${t}</text>`).join('')}<text class="f-n" x="160" y="119" text-anchor="middle">NO₂⁻ (mg/L)</text></svg>
         <h6>Espectrofotómetro (alternativa)</h6><svg viewBox="-6 -50 290 196" class="esp" role="img" aria-label="Espectrofotómetro: A = 0,523 a 540 nm">${aparato(0, 0, 'A = 0,523', 'λ = 540 nm', '#F07FB6')}</svg></section>
       <div class="av">${TRI}<span>Nitrato de plata: guantes.</span><svg viewBox="0 0 60 60" class="gr" aria-hidden="true">${GUANTE}</svg></div><div class="av">${TRI}<span>Los nitritos son tóxicos: manipular el patrón con cuidado.</span><svg viewBox="0 0 70 90" class="gr" aria-hidden="true">${frascoT(35, 88, 62, 86, { rot: ['Patrón de', 'nitrito', '(NO₂⁻)'], color: '#F6FAFB', tapa: '#C2452D', nivel: .9, fs: 10.5 })}</svg></div>`;
   })();
@@ -1630,7 +1621,7 @@ table.reg.fina small{color:var(--ink-2)}
      Cuadro 65.1, curva y resultados
      ======================================================= */
   const inp = (id, r, v) => `<input id="${id}" data-guardar inputmode="decimal" autocomplete="off" aria-label="${r}"${v ? ` value="${v}"` : ''}>`, NN = 'NO<sub>2</sub><sup>−</sup>';
-  const FIL = [['m', 'Masa de muestra incinerada (g)'], ['a', 'Alícuota titulada (mL de los 100 mL)'], [['v', 'b'], '<i>V</i><sub>AgNO<sub>3</sub></sub> y blanco (mL)'], ['c', 'Normalidad del AgNO<sub>3</sub>', 1], ['w', 'Masa de muestra para nitritos (g)'], [['p', 'x'], `Patrón de color más parecido (µg de ${NN}) o absorbancia`], ['f', 'Filtrado en el tubo (mL)', 1, '10'], ['s', 'NaCl (%)', 1], ['n', `${NN} (mg/kg)`, 1]];
+  const FIL = [['m', 'Masa de muestra incinerada (g)'], ['a', 'Alícuota titulada (mL de los 100 mL)'], [['v', 'b'], '<i>V</i><sub>AgNO<sub>3</sub></sub> y blanco (mL)'], ['c', 'Normalidad del AgNO<sub>3</sub>', 0], ['w', 'Masa de muestra para nitritos (g)'], [['p', 'x'], `Patrón de color más parecido (µg de ${NN}) o absorbancia`], ['f', 'Filtrado en el tubo (mL)', 1, '10'], ['s', 'NaCl (%)', 1], ['n', `${NN} (mg/kg)`, 1]];
   const ROT = { v: ['AgNO₃', 'mL de AgNO3'], b: ['blanco', 'mL del blanco'], p: ['µg', 'patrón en µg'], x: ['<i>A</i>', 'absorbancia'] };
   $('#c1').innerHTML = FIL.map(([f, n, x, d]) => `<tr${x ? ' class="comp"' : ''}><th scope="row">${n}</th>${['1', '2'].map(c => `<td>${Array.isArray(f) ? `<div class="par">${f.map(k => `<label><small>${ROT[k][0]}</small>${inp('t-' + c + k, ROT[k][1] + ', ' + (c === '1' ? 'valor' : 'duplicado'))}</label>`).join('')}</div>` : inp('t-' + c + f, n.replace(/<[^>]+>/g, '') + ', ' + (c === '1' ? 'valor' : 'duplicado'), d)}</td>`).join('')}</tr>`).join('');
   $('#cal-f').innerHTML += PAT.map((p, i) => `<td>${inp('k-' + i, `Absorbancia del patrón de ${p} µg`)}</td>`).join('');

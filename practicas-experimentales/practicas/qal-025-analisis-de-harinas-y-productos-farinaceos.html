@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -525,7 +533,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -575,7 +583,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
         <p class="explain" id="g-msg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> Al subir la extracción entra primero todo el endosperma y después el germen y el salvado. El reparto del grano (83 % endosperma, 14,5 % salvado y 2,5 % germen) es el usual en los textos. <b>No es del manual y es ilustrativa</b> la curva de cenizas, que cambia con el trigo y el molino. Los límites de cada tipo son los del Código, art. 661.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Al subir la extracción entra primero todo el endosperma y después el germen y el salvado. El reparto del grano (83 % endosperma, 14,5 % salvado y 2,5 % germen) es el usual en los textos. <b>Es ilustrativa</b> la curva de cenizas, que cambia con el trigo y el molino. Los límites de cada tipo son los del Código, art. 661.</p></div>
   </div>
 </section>
 
@@ -591,54 +599,48 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="54.3, 54.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 54</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Los de QAl-002, QAl-014 y QOB-027; erlenmeyers con tapón, bureta, probetas, horno o estufa a 200 °C (para la prueba de panificación), bol, balanza.</p>
-  <p><b>Reactivos.</b> Harinas de trigo 000, 0000 e integral; etanol al 67 % neutralizado; NaOH 0,050 M valorado; fenolftaleína; levadura y sal (para la prueba de panificación).</p>
+  <p><b>Materiales.</b> Los de QAl-002, QAl-014 y QOB-027; erlenmeyers con tapón, bureta, probetas, horno o estufa a 200 °C (para la prueba de panificación), bol, balanza. Embudo, papel de filtro y pipeta aforada de 25 mL (acidez); semillas de mijo o colza y una probeta de 500 mL o 1 L (volumen de los bollos).</p>
+  <p><b>Reactivos.</b> Harinas de trigo 000, 0000 e integral; etanol al 67 % neutralizado; NaOH 0,050 M valorado; fenolftaleína; levadura y sal (para la prueba de panificación). Lugol (gluten).</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados y de los que se usan de las prácticas citadas.</figcaption></figure>
   <div class="nota extra">
     <p><b>Qué traer de cada práctica citada.</b> De QAl-002, solo la parte de estufa: cápsulas, estufa a 105 °C y desecador (el equipo de Dean-Stark no hace falta). De QAl-014: crisoles, mufla, pinza larga, desecador y balanza analítica. De QOB-027: bol, gasa o colador fino, estufa y cápsulas taradas.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Faltan en la lista:</b> lugol, para saber cuándo terminar de lavar el gluten (lo pide QOB-027); embudo, papel de filtro y pipeta aforada de 25 mL, para la acidez; y algo para medir el volumen de los bollos, por ejemplo semillas de mijo o colza y una probeta grande.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 54.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 54.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
 <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Hidróxido de sodio diluido (0,05 N a 1 N) (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Fenolftaleína (solución indicadora en etanol) (C<sub>20</sub>H<sub>14</sub>O<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS08"></span>GHS02 (llama), GHS08 (salud)</dd><dt>Indicaciones de peligro</dt><dd>H225, H341, H350, H361f (preliminar; la clasificación depende de la concentración de la solución)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS de la solución usada</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>El NaOH de esta práctica queda fuera de la ficha.</b> La ficha cubre de 0,1 N a 1 N y acá se usa 0,050 M, es decir, 0,2 % en masa. La precaución de usar anteojos no cambia.</p></div>
+  
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="54.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 54</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
-  <figure><div class="fig541" id="fig541"></div><figcaption><b>Figura 54.1:</b> Análisis de harinas.</figcaption></figure>
+  <figure><div class="fig541" id="fig541"></div><figcaption><b>Figura 54.1:</b> Análisis de harinas. La acidez y la absorción de agua también se hacen en las tres harinas. El gluten se lava hasta que el agua no dé azul con lugol.</figcaption></figure>
   <ol class="pasos">
 <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Humedad</b> (QAl-002) y <b>cenizas</b> (QAl-014) de cada harina, por duplicado.<br><a class="ir no-print" href="#sim-tipo">Practicarlo en el laboratorio virtual →</a></div></li>
 <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Gluten</b> húmedo y seco (QOB-027).<br><a class="ir no-print" href="#sim-glu">Practicar el lavado →</a></div></li>
 <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Acidez.</b> Agitar 5,00 g de harina con 50 mL de etanol al 67 % durante 30 minutos, filtrar y valorar 25,0 mL del filtrado con NaOH 0,050 M y fenolftaleína.<br><a class="ir no-print" href="#sim-aci">Practicar la valoración →</a></div></li>
 <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Absorción de agua.</b> A 50,0 g de harina agregar agua desde una bureta, amasando, hasta obtener una masa lisa que no se pegue en las manos. Registrar el volumen.<br><a class="ir no-print" href="#sim-pan">Probar cuánta agua admite →</a></div></li>
-<li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div><b>Panificación</b> (opcional). Preparar bollos iguales con cada harina, levadura, sal y el agua determinada; dejar levar 1 hora, hornear y comparar el volumen.<br><a class="ir no-print" href="#sim-pan">Hornear los tres bollos →</a></div></li>
+<li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div><b>Panificación</b> (opcional). Preparar bollos iguales con cada harina, levadura, sal y el agua determinada (50,0 g de harina, 1 g de levadura seca, 1 g de sal y el agua del paso 4); dejar levar 1 hora, hornear los tres juntos, unos 20 minutos a 200 °C, y comparar el volumen por desplazamiento de semillas.<br><a class="ir no-print" href="#sim-pan">Hornear los tres bollos →</a></div></li>
   </ol>
   <div class="nota extra">
     <p><b>Lo que remite a QOB-027</b> (capítulo 27). Amasar 25,0 g de harina con unos 15 mL de agua hasta formar un bollo y dejar reposar 10 minutos. Lavar el bollo bajo un hilo de agua sobre la gasa, amasándolo, hasta que el agua de lavado no dé color azul con lugol. Escurrir y pesar el gluten húmedo. Secarlo en la estufa y pesar el gluten seco.</p>
     <p><b>Lo que remite a QAl-002 y QAl-014.</b> Humedad: estufa de 100 °C a 105 °C, hasta masa constante. Cenizas: 550 °C, hasta cenizas blancas o grises, en crisol tarado.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>La figura no muestra todo.</b> En la tabla de la figura 54.1 faltan la acidez y la absorción de agua, que son los pasos 3 y 4. Hay que hacerlas también en las tres harinas.</p>
-    <p><b>“Hasta que el agua salga clara” no alcanza.</b> Un agua que se ve casi clara todavía puede tener almidón. El criterio de QOB-027 es mejor: que no dé azul con lugol.</p>
-    <p><b>Faltan cantidades en el paso 5.</b> No se indican la harina de cada bollo, la levadura, la sal, ni el tiempo de horno. Para que la comparación valga, tienen que ser las mismas en los tres, y conviene anotarlas.</p>
-  </div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="54.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 54</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">La mufla y el horno producen quemaduras: usar guantes térmicos. El etanol es inflamable.</p>
   <p>El polvo de harina en el aire puede arder: no generar nubes de harina cerca de llamas. Los productos no se consumen.</p>
-  <p><b>Residuos:</b> los restos se desechan como residuo orgánico; las soluciones valoradas, con abundante agua.</p>
+  <p><b>Residuos:</b> los restos se desechan como residuo orgánico; las soluciones valoradas y el filtrado que sobra, que son mayormente etanol, al recipiente de solventes no halogenados (anexo A.3).</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Las soluciones valoradas son mayormente etanol.</b> El anexo A.3 (cuadro A.4) manda el etanol al recipiente de solventes no halogenados, no a la pileta. Entre el filtrado que se valora y el que sobra hay casi 50 mL de etanol al 67 % por ensayo. Conviene acordar el destino con el docente.</p></div>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -661,7 +663,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
     <div data-informe="Pesadas de humedad y cenizas (laboratorio virtual)" data-orden="7" style="margin-top:14px"><div class="bitacora" id="a-bit"></div></div><div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="a-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> La harina pierde el agua y el carbón se quema con velocidades de primer orden. Cada repetición varía un poco, como en el laboratorio, y la balanza agrega su propio error. La muestra ya se carbonizó en la placa antes de la mufla: ese paso está en QAl-014.</p>
-      <p><b>No son del manual:</b> la composición de las harinas, elegida dentro de lo que informan un interlaboratorio del INTI (2023) para harina 000 y los límites del Código. <b>Son ilustrativos:</b> las velocidades de secado y de calcinación.</p>
+      <p><b>Valores del modelo:</b> la composición de las harinas, elegida dentro de lo que informan un interlaboratorio del INTI (2023) para harina 000 y los límites del Código. <b>Son ilustrativos:</b> las velocidades de secado y de calcinación.</p>
     </div>
   </div>
 
@@ -723,9 +725,9 @@ table.reg.plan{min-width:640px;table-layout:fixed}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 54</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 54.1: Calidad de las harinas" data-orden="1">
     <div class="tabla-wrap"><table class="reg cuad" id="cuadro-54-1"><thead><tr><th>Parámetro</th><th>Harina 000</th><th>Harina 0000</th><th>Integral</th></tr></thead><tbody id="c-cuad"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 54.1:</b> Calidad de las harinas.</p>
+    <p class="cuadro-cap"><b>Cuadro 54.1:</b> Calidad de las harinas. El volumen del pan es relativo a la harina 000, que vale 100: 100 × <i>V</i>/<i>V</i><sub>000</sub>.</p>
   </div>
-  <div class="nota extra obs"><p><b>Volumen “relativo”, ¿a qué?</b> El cuadro no lo dice. Acá se toma la harina 000 como referencia: vale 100, y las otras se calculan como 100 × <i>V</i> / <i>V</i><sub>000</sub>.</p></div>
+  
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Planilla de laboratorio</h3>
@@ -743,7 +745,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
   <p><b>Acidez.</b> Si 25,0 mL del extracto (equivalentes a 2,50 g de harina) gastan 1,20 mL de NaOH 0,050 M, la acidez es 1,20 × 10/2,50 = 4,8 mL de NaOH 0,05 M por 10 g de harina.</p>
   <p><b>Fuentes de error:</b> las de cada determinación; en las cenizas, como los valores son pequeños, los errores de pesada tienen gran peso relativo (usar balanza analítica y crisoles a peso constante).</p>
   <div class="nota extra"><p><b>El ejemplo muestra por qué importa la base seca.</b> El máximo de la harina 0000 es 0,492 %. Con 0,48 % en base húmeda la muestra parecería una 0000; con 0,55 % en base seca, que es lo que pide el Código, es una 000.</p></div>
-  <div class="nota extra obs"><p><b>El Código usa otras temperaturas.</b> El artículo 661 determina las cenizas a 900–920 °C y la humedad a 130 °C durante 1 hora; esta práctica usa 550 °C y 105 °C. En un interlaboratorio del INTI (2023), una misma harina 000 dio 0,732 % a 550 °C y 0,708 % a 910 °C: una diferencia menor que la dispersión entre laboratorios, pero que puede decidir un resultado cercano al límite.</p></div>
+  <div class="nota extra"><p><b>El Código usa otras temperaturas.</b> El artículo 661 determina las cenizas a 900–920 °C y la humedad a 130 °C durante 1 hora; esta práctica usa 550 °C y 105 °C. En un interlaboratorio del INTI (2023), una misma harina 000 dio 0,732 % a 550 °C y 0,708 % a 910 °C: una diferencia menor que la dispersión entre laboratorios, pero que puede decidir un resultado cercano al límite.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Incertidumbre de tus resultados</h3>
     <div data-informe="Incertidumbre" data-orden="6"><div id="u-tab"></div></div>
     <p class="note">Balanza analítica: ± 0,1 mg en cada pesada (cuadro A.8); como las cenizas salen de una resta, ± 0,14 mg. Bureta de 25 mL: ± 0,03 mL, combinados con una gota de punto final, 0,05 mL (supuesto). Absorción: ± 0,5 mL en los 50 g, por la dificultad de decidir cuándo la masa está lista (supuesto).</p></div>
@@ -752,14 +754,14 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="54.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 54</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Presentar el cuadro comparativo de las harinas y relacionar las cenizas con el grado de refinamiento, el gluten con la absorción de agua y el volumen del pan.</p>
+  <p>Presentar el cuadro comparativo de las harinas y relacionar las cenizas con el grado de refinamiento, el gluten con la absorción de agua y el volumen del pan, primero en las dos harinas blancas y después en la integral.</p>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus harinas frente al Código</h3>
     <div data-informe="Comparación con el Código (54.7 y 54.8)" data-orden="4"><div id="r-lim"></div></div>
     <div data-informe="Gráficos comparativos (54.8)" data-orden="5" id="inf-graf"><figure class="grafico" id="r-regla"></figure><figure class="grafico" id="r-graf"></figure></div>
     <details class="abre"><summary>Ver los límites del Código usados acá</summary><div id="caa-tab"></div>
     <p class="note">Código Alimentario Argentino, capítulo IX, artículos 661 y 662, en el texto publicado en argentina.gob.ar. Las cenizas van sobre producto seco. El artículo 661 admite una tolerancia de hasta 3 % sobre los valores de cenizas. Antes de citarlos en el informe, confirmá los valores vigentes, como pide 54.7.</p></details>
   </div>
-  <div class="nota extra obs"><p><b>La harina integral rompe la relación entre gluten y volumen.</b> Puede dar un gluten húmedo parecido al de una 000 y un pan mucho más chico: el salvado corta la red de gluten, y además parte queda atrapado y se pesa como gluten. También absorbe más agua por la fibra, no por el gluten. Con solo tres harinas, y una integral, conviene discutir la relación con cuidado.</p></div>
+  <div class="nota extra"><p><b>La harina integral rompe la relación entre gluten y volumen.</b> Puede dar un gluten húmedo parecido al de una 000 y un pan mucho más chico: el salvado corta la red de gluten, y además parte queda atrapado y se pesa como gluten. También absorbe más agua por la fibra, no por el gluten.</p></div>
 <div class="pregunta" data-informe="Relaciones entre parámetros (54.8)" data-orden="12"><label for="disc-res">¿Cómo se relacionan las cenizas con el refinamiento, y el gluten con la absorción de agua y el volumen del pan?</label><textarea id="disc-res" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Mirá primero las dos harinas blancas y después sumá la integral. ¿Se mantiene la misma tendencia?</p></details></div>
 </section>
 
@@ -796,7 +798,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 54, pp. 227–230, y anexos A.3 y A.5; QOB-027, QAl-002 y QAl-014 en los capítulos 27, 31 y 43 del mismo tomo. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -804,7 +806,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -894,7 +896,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1337,7 +1339,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 /* =========================================================
    QAl-025 · Análisis de harinas y productos farináceos (Tomo IV, capítulo 54)
    Recursos propios. Todo lo que se arma aquí es material
-   complementario; el texto del manual está en index.html.
+   complementario; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1489,16 +1491,16 @@ table.reg.plan{min-width:640px;table-layout:fixed}
     const frac = (y, t, a, b) => `<rect x="8" y="${y}" width="204" height="48" rx="8" fill="#EFE8FA" stroke="#6A4C9C"/><text class="f-t" x="13" y="${y + 29}" style="font-size:12.5px">${t}</text><text class="f-t" x="146" y="${y + 19}" text-anchor="middle" style="font-size:13px;font-style:italic">${a}</text><path d="M114 ${y + 25} H176" stroke="#16222A" stroke-width="1.4"/><text class="f-t" x="146" y="${y + 40}" text-anchor="middle" style="font-size:13px;font-style:italic">${b}</text><text class="f-t" x="179" y="${y + 29}" style="font-size:12px">· 100</text>`;
     const sub = (a, b) => `${a}<tspan dy="4" style="font-size:9.5px">${b}</tspan>`;
     const p0 = [['Harina 000', 'a', 78], ['Harina 0000', 'b', 226], ['Harina integral', 'i', 374]].map(([t, k, x]) => bol(x, 158, 128, monton(x, 110, 108, FL[k].c, FL[k].sal)) + rot(x - 58, 14, 116, [t])).join('');
-    const xs = [106, 178, 250, 322, 446], ys = [34, 74, 102, 130, 158]; let p1 = '<rect x="6" y="4" width="440" height="26" rx="8" fill="#D9CCF2"/><text class="f-t" x="226" y="22" text-anchor="middle">Análisis (sobre las tres harinas)</text>';
-    [['Humedad'], ['Cenizas'], ['Gluten', 'húmedo'], ['Panificación']].forEach((t, i) => { const x0 = xs[i], x1 = xs[i + 1]; p1 += `<rect x="${x0}" y="34" width="${x1 - x0}" height="40" fill="#FAF3DF" stroke="#8A7B4D"/>${t.map((l, j) => `<text class="f-n" x="${(x0 + x1) / 2}" y="${(t.length > 1 ? 50 : 58) + j * 16}" text-anchor="middle">${l}</text>`).join('')}`; for (let r = 1; r < 4; r++) p1 += `<rect x="${x0}" y="${ys[r]}" width="${x1 - x0}" height="28" fill="#fff" stroke="#8A7B4D"/><path d="M${(x0 + x1) / 2 - 9} ${ys[r] + 14} l6 7 l12 -14" stroke="#1E8A2E" stroke-width="4" fill="none"/>`; });
-    ['Harina 000', 'Harina 0000', 'Harina integral'].forEach((t, r) => { p1 += `<rect x="6" y="${ys[r + 1]}" width="100" height="28" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-n" x="12" y="${ys[r + 1] + 19}">${t}</text>`; });
+    const xs = [100, 158, 212, 264, 320, 382, 446], ys = [34, 74, 102, 130, 158]; let p1 = '<rect x="6" y="4" width="440" height="26" rx="8" fill="#D9CCF2"/><text class="f-t" x="226" y="22" text-anchor="middle">Análisis (sobre las tres harinas)</text>';
+    [['Humedad'], ['Cenizas'], ['Gluten', 'húmedo'], ['Acidez'], ['Absorc.', 'de agua'], ['Panific.']].forEach((t, i) => { const x0 = xs[i], x1 = xs[i + 1]; p1 += `<rect x="${x0}" y="34" width="${x1 - x0}" height="40" fill="#FAF3DF" stroke="#8A7B4D"/>${t.map((l, j) => `<text class="f-n" x="${(x0 + x1) / 2}" y="${(t.length > 1 ? 50 : 58) + j * 16}" text-anchor="middle">${l}</text>`).join('')}`; for (let r = 1; r < 4; r++) p1 += `<rect x="${x0}" y="${ys[r]}" width="${x1 - x0}" height="28" fill="#fff" stroke="#8A7B4D"/><path d="M${(x0 + x1) / 2 - 9} ${ys[r] + 14} l6 7 l12 -14" stroke="#1E8A2E" stroke-width="4" fill="none"/>`; });
+    ['Harina 000', 'Harina 0000', 'Harina integral'].forEach((t, r) => { p1 += `<rect x="6" y="${ys[r + 1]}" width="94" height="28" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-n" x="9" y="${ys[r + 1] + 19}">${t}</text>`; });
     const h = cab(['Humedad', '(pérdida por secado)']) + capsula(74, 116, 100, '#F6F1E3') + rot(128, 64, 84, ['Cápsula', 'con harina'], 92, 86) + fl(74, 124) + estufa(20, 158, 130, 180, 105, capsula(85, 250, 56, '#F6F1E3')) + `<path d="M150 170 L186 160 V296 L150 288 Z" class="met"/>` + rot(146, 108, 66, ['Estufa', '(105 °C)'], 130, 190) + frac(346, 'Humedad (%) =', sub('m', 'i') + '<tspan dy="-4"> − m</tspan><tspan dy="4" style="font-size:9.5px">f</tspan>', sub('m', 'i'));
     const c = cab(['Cenizas', '(residuo mineral)']) + capsula(74, 116, 100, '#A9ACAB') + rot(126, 64, 88, ['Cápsula', 'con cenizas'], 92, 86) + fl(74, 124) + mufla(40, 158, 150, 180, 550, capsula(115, 262, 60, '#D9DAD6')) + rot(146, 108, 66, ['Mufla', '(550 °C)'], 156, 200) + frac(346, 'Cenizas (%) =', sub('m', 'ceniza'), sub('m', 'muestra'));
     const col = (x, y) => `<path d="M${x - 52} ${y} H${x + 52}" stroke="#4A5A63" stroke-width="5" stroke-linecap="round"/><path d="M${x - 44} ${y} Q${x - 38} ${y + 38} ${x} ${y + 40} Q${x + 38} ${y + 38} ${x + 44} ${y} Z" fill="#D6DCDF" stroke="#4A5A63" stroke-width="1.6"/>${[-30, -18, -6, 6, 18, 30].map(k => `<path d="M${x + k} ${y + 2} V${y + 36 - Math.abs(k) * .4}" stroke="#6B7B83" stroke-width=".9"/>`).join('')}${[10, 20, 30].map(k => `<path d="M${x - 41 + k * .5} ${y + k} H${x + 41 - k * .5}" stroke="#6B7B83" stroke-width=".9"/>`).join('')}`;
-    const g = cab(['Gluten húmedo', '(lavado de la masa)']) + bol(66, 118, 104, bollo(66, 100, 70, .56, '#F1E3BF', '#A98F55')) + rot(118, 66, 96, ['Masa', '(harina + agua)'], 88, 82) + fl(66, 124) + canilla(68, 166, .8) + `<path d="M73.500 178 V200" stroke="#5AA9D6" stroke-width="6"/>` + bollo(66, 212, 52, .5, '#F1E3BF', '#A98F55') + col(66, 208) + bol(66, 296, 92, `<ellipse cx="66" cy="260" rx="38" ry="6" fill="#CFE9F5"/>`) + '<path d="M56 250 v8 M66 250 v10 M76 250 v8" stroke="#5AA9D6" stroke-width="3" stroke-linecap="round"/>' + rot(128, 196, 86, ['Lavado', 'con agua', '(hasta que', 'el agua', 'salga clara)'], 108, 230) + fl(66, 302) + `<ellipse cx="66" cy="376" rx="56" ry="11" class="vid"/>` + bollo(66, 376, 76, .5, '#EAD9A8', '#A98F55') + rot(132, 334, 80, ['Gluten', 'húmedo'], 98, 356);
+    const g = cab(['Gluten húmedo', '(lavado de la masa)']) + bol(66, 118, 104, bollo(66, 100, 70, .56, '#F1E3BF', '#A98F55')) + rot(118, 66, 96, ['Masa', '(harina + agua)'], 88, 82) + fl(66, 124) + canilla(68, 166, .8) + `<path d="M73.500 178 V200" stroke="#5AA9D6" stroke-width="6"/>` + bollo(66, 212, 52, .5, '#F1E3BF', '#A98F55') + col(66, 208) + bol(66, 296, 92, `<ellipse cx="66" cy="260" rx="38" ry="6" fill="#CFE9F5"/>`) + '<path d="M56 250 v8 M66 250 v10 M76 250 v8" stroke="#5AA9D6" stroke-width="3" stroke-linecap="round"/>' + rot(128, 196, 86, ['Lavado', 'con agua', '(hasta que', 'no dé azul', 'con lugol)'], 108, 230) + fl(66, 302) + `<ellipse cx="66" cy="376" rx="56" ry="11" class="vid"/>` + bollo(66, 376, 76, .5, '#EAD9A8', '#A98F55') + rot(132, 334, 80, ['Gluten', 'húmedo'], 98, 356);
     const pn = cab(['Prueba de', 'panificación']) + bol(74, 130, 124, bollo(74, 112, 108, .44, '#F6EBCB', '#A98F55') + motas(74, 88, 36, 12, 9, '#D9C68F')) + rot(148, 74, 66, ['Masa', 'leudada'], 118, 100) + fl(74, 140) + bandeja(74, 246, 140, 60) + [-40, 0, 40].map(k => bollo(74 + k, 222, 34, .7, '#F3E3B8', '#A98F55')).join('') + rot(142, 166, 72, ['Bollitos', 'en el horno'], 128, 208) + fl(74, 256) + bandeja(74, 366, 140, 60) + [-40, 0, 40].map(k => panH(74 + k, 344, 40, .72)).join('') + rot(142, 284, 72, ['Bollitos', 'horneados'], 126, 326);
     const av = '<svg viewBox="0 0 44 40" class="tri" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.4" fill="#E3261B"/></svg>';
-    $('#fig541').innerHTML = pan('Tres boles con harina 000, harina 0000 y harina integral', p0, 452, 172, 'd2') + pan('Tabla: humedad, cenizas, gluten húmedo y panificación, marcados para las tres harinas', p1, 452, 172, 'd2') + pan('Humedad: cápsula con harina en estufa a 105 °C. Humedad (%) = (masa inicial − masa final) / masa inicial · 100', h) + pan('Cenizas: cápsula con cenizas en mufla a 550 °C. Cenizas (%) = masa de ceniza / masa de muestra · 100', c) + pan('Gluten húmedo: masa de harina y agua, lavada en un colador hasta que el agua salga clara; queda el gluten húmedo', g) + pan('Prueba de panificación: masa leudada, bollitos en el horno y bollitos horneados', pn) +
+    $('#fig541').innerHTML = pan('Tres boles con harina 000, harina 0000 y harina integral', p0, 452, 172, 'd2') + pan('Tabla: humedad, cenizas, gluten húmedo, acidez, absorción de agua y panificación, marcados para las tres harinas', p1, 452, 172, 'd2') + pan('Humedad: cápsula con harina en estufa a 105 °C. Humedad (%) = (masa inicial − masa final) / masa inicial · 100', h) + pan('Cenizas: cápsula con cenizas en mufla a 550 °C. Cenizas (%) = masa de ceniza / masa de muestra · 100', c) + pan('Gluten húmedo: masa de harina y agua, lavada en un colador hasta que el agua no dé azul con lugol; queda el gluten húmedo', g) + pan('Prueba de panificación: masa leudada, bollitos en el horno y bollitos horneados', pn) +
       `<div class="av">${av}<span>Mufla y horno: pinza y guantes térmicos.</span><svg viewBox="0 0 170 110" class="gr" aria-hidden="true">${pinzaLarga(40, 54, .8)}${guante(98, 58, .8)}${guante(140, 62, .8, '#F2B632')}</svg></div><div class="av">${av}<span>Los productos no se consumen.</span><svg viewBox="0 0 110 110" class="gr ch" aria-hidden="true">${panH(55, 78, 66, .7)}<circle cx="55" cy="55" r="46" fill="none" stroke="#E3261B" stroke-width="9"/><path d="M23 23 L87 87" stroke="#E3261B" stroke-width="9"/></svg></div>`;
   })();
 
@@ -1551,7 +1553,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
   })();
 
   const mensaje = id => (t, mal) => { const m = $(id); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
-  const err = c => c.length ? `<span class="err">${c.join(', ')}</span>` : 'como en el manual';
+  const err = c => c.length ? `<span class="err">${c.join(', ')}</span>` : 'como en el procedimiento';
 
   /* =======================================================
      Simulador 1 · humedad, cenizas y tipo
@@ -1582,7 +1584,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
       if (Math.abs(W - ce) > Math.max(.0055, .02 * ce)) return msg(Math.abs(W * 100 - ce) < .01 ? 'Falta multiplicar por 100.' : 'Revisá las cenizas en base húmeda: cenizas / masa de harina × 100, promediando las dos últimas.', true);
       const s = ce / (1 - hu / 100); if (Math.abs(S - s) > Math.max(.0065, .02 * s)) return msg(Math.abs(S - ce * (1 - hu / 100)) < .008 ? 'Multiplicaste por la fracción seca. Hay que dividir: las mismas cenizas están en menos masa.' : Math.abs(S - ce) < .006 ? 'Ese valor sigue en base húmeda. Dividilo por (1 − humedad/100).' : 'Revisá la base seca: cenizas en base húmeda / (1 − humedad/100), como en 54.7.', true);
       const u = 100 * Math.SQRT2 * C[C.length - 1].u / C[C.length - 1].m / (1 - hu / 100); $('#a-regla').hidden = false; $('#a-regla').innerHTML = regla([{ t: FL[k].n.split(':')[0], v: S, h: W, u, c: '#C2452D' }]);
-      const cerca = CAA.slice(0, 5).some(c => Math.abs(S - c[1]) < u); msg(`Cuentas correctas. En base seca: ${num(S, u < .01 ? 3 : 2)} ± ${num(u, u < .01 ? 3 : 2)} %. ${cerca ? 'La incertidumbre toca un límite: con estos datos no se puede decidir el tipo.' : FL[k].prob ? 'Mirá en qué franja cae y compará con el rótulo. Revisá también la humedad máxima.' : `${k === 'i' ? 'Queda por debajo del máximo de la integral, 2,30 %' : 'Queda en la franja ' + tipo(S)}.`}${B.some(b => b.cond.length) ? ' Ojo: hay pesadas con condiciones distintas de las del manual.' : ''}`, cerca);
+      const cerca = CAA.slice(0, 5).some(c => Math.abs(S - c[1]) < u); msg(`Cuentas correctas. En base seca: ${num(S, u < .01 ? 3 : 2)} ± ${num(u, u < .01 ? 3 : 2)} %. ${cerca ? 'La incertidumbre toca un límite: con estos datos no se puede decidir el tipo.' : FL[k].prob ? 'Mirá en qué franja cae y compará con el rótulo. Revisá también la humedad máxima.' : `${k === 'i' ? 'Queda por debajo del máximo de la integral, 2,30 %' : 'Queda en la franja ' + tipo(S)}.`}${B.some(b => b.cond.length) ? ' Ojo: hay pesadas con condiciones distintas de las del procedimiento.' : ''}`, cerca);
     });
     function pinta() { $('#a-bit').innerHTML = `<table><thead><tr><th>Muestra</th><th>Ensayo</th><th>Recipiente vacío (g)</th><th>Harina (g)</th><th>Después de secar o calcinar (g)</th><th>Condiciones</th></tr></thead><tbody>${bit.length ? bit.map(b => `<tr><td>${esc(FL[b.k].n)}</td><td>${b.t === 'h' ? 'humedad' : 'cenizas'}</td><td>${num(b.vac, dec(b.u))}</td><td>${num(b.m, dec(b.u))}</td><td><b>${num(b.r, dec(b.u))}</b></td><td>${err(b.cond)}</td></tr>`).join('') : '<tr><td colspan="6">Todavía no hay pesadas.</td></tr>'}</tbody></table>`; }
     LD.confirmar($('#a-borrar'), () => { bit = []; LD.poner('a-bit', bit); pinta(); });
@@ -1763,7 +1765,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
       raro = raro || us.some(b => b.cond.length);
     });
     $$('.cuad input').forEach(x => x.classList.remove('bien', 'mal')); recalcular(); m.classList.toggle('mal', !hay || raro);
-    m.innerHTML = !hay ? 'Todavía no hay registros en el <a href="#laboratorio">laboratorio virtual</a>.' : `Datos copiados${pr.length ? ` (usé ${pr.join(' y ')} en la columna de su rótulo)` : ''}. Ahora calculá y completá el cuadro 54.1.${raro ? ' Algunos ensayos se hicieron en condiciones distintas de las del manual: mirá el registro.' : ''}`;
+    m.innerHTML = !hay ? 'Todavía no hay registros en el <a href="#laboratorio">laboratorio virtual</a>.' : `Datos copiados${pr.length ? ` (usé ${pr.join(' y ')} en la columna de su rótulo)` : ''}. Ahora calculá y completá el cuadro 54.1.${raro ? ' Algunos ensayos se hicieron en condiciones distintas de las del procedimiento: mirá el registro.' : ''}`;
   });
   $('#c-csv').addEventListener('click', () => LD.descargar('QAl-025-datos.csv', LD.informe.csv($('#cuadro-54-1')) + '\r\n\r\n' + LD.informe.csv($('#planilla')).slice(1), 'text/csv;charset=utf-8'));
   $('#datos').addEventListener('input', ev => { if (ev.target.id === 'obs-prac') return; ev.target.classList.remove('bien', 'mal'); recalcular(); });

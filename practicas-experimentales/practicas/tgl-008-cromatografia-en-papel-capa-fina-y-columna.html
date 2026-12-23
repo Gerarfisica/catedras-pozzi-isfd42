@@ -52,7 +52,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 
 /* ---------- Barra superior ---------- */
 .topbar{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:40;background:var(--night);color:#DDE7E3;display:flex;align-items:center;gap:12px;padding:0 16px;font-family:var(--sans);font-size:15px}
-.topbar .menu{display:none}
+.topbar .ctl.menu{display:none}
 .topbar .code{font-weight:600;color:#5CC9A9;white-space:nowrap}
 .topbar .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#BFD3CB}
 .topbar .ctl{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer;font-family:var(--sans);font-size:14px}
@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -112,7 +113,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
   .hoja{padding:32px 30px 36px}
 }
 @media (max-width:960px){
-  .topbar .menu{display:inline-flex}
+  .topbar .ctl.menu{display:inline-flex}
   .indice{transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   body.indice-abierto .indice{transform:none}
   body.indice-abierto .velo{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(15,26,34,.45);z-index:25}
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -286,6 +288,11 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora th{position:sticky;top:0;background:var(--frasco-soft);font-size:13px}
 .bitacora td.num{text-align:right;font-variant-numeric:tabular-nums}
 .bitacora .err{color:var(--heat)}
+/* En el informe el registro se muestra completo, sin recorte */
+.inf-doc .bitacora{max-height:none}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -301,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -482,7 +495,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -516,7 +529,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
 
   <p class="lead">La <span class="term">cromatografía</span> separa los componentes de una mezcla según su distinta distribución entre dos fases: una <span class="term">fase estacionaria</span>, fija (papel, sílica gel, alúmina), y una <span class="term">fase móvil</span>, que se desplaza sobre ella (un solvente o una mezcla de solventes, llamada <span class="term">eluyente</span>). Cada componente avanza a una velocidad que depende de su afinidad relativa por ambas fases: los que interactúan más con la fase estacionaria avanzan menos.</p>
   <ul class="orig">
-    <li>En la cromatografía en papel, la fase estacionaria es el agua retenida por la celulosa, y el eluyente asciende por capilaridad.</li>
+    <li>En la cromatografía en papel, la fase estacionaria es el agua retenida por la celulosa cuando el eluyente es un solvente orgánico; con un eluyente acuoso, como el de la parte 1, los colorantes se retienen por adsorción sobre la celulosa. El eluyente asciende por capilaridad.</li>
     <li>En la cromatografía en capa fina (TLC, por sus siglas en inglés), la fase estacionaria es una capa delgada de sílica gel (polar) sobre una placa. Las sustancias más polares quedan más retenidas.</li>
     <li>En la cromatografía en columna, la fase estacionaria rellena un tubo y el eluyente desciende por gravedad. Permite separar y recoger cantidades mayores de cada componente.</li>
   </ul>
@@ -527,16 +540,14 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
     <span class="eq-n">(8.1)</span>
   </div>
 
-  <div class="nota extra obs">
-    <p><b>La fase estacionaria del papel con un eluyente acuoso.</b> La descripción “la fase estacionaria es el agua retenida por la celulosa” corresponde a la cromatografía de reparto en papel, en la que el eluyente es un solvente orgánico (o una mezcla poco miscible con agua) y cada sustancia se reparte entre el agua fija en las fibras y ese solvente que se mueve. En la parte 1 de esta práctica, en cambio, el eluyente es una solución acuosa de NaCl al 1 %: la fase móvil también es agua, de modo que no hay dos líquidos distintos entre los cuales repartirse. Lo que retiene a los colorantes en ese caso es sobre todo su adsorción sobre la propia celulosa, que cambia de un colorante a otro según su tamaño, su carga y sus grupos polares (la sal del eluyente modifica esa adsorción). La idea general de la sección (cada componente avanza según su afinidad por una fase y por la otra) sigue valiendo; lo que no se aplica a esta experiencia es la identificación de la fase estacionaria con el agua retenida.</p>
-  </div>
+  
 
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">El <i>R</i><sub>f</sub> como fracción del tiempo en la fase móvil</h3>
     <p>Una molécula no avanza de manera continua: pasa un rato disuelta en el eluyente, que la arrastra, y otro rato retenida en la fase estacionaria, quieta. Mientras el frente recorre una distancia, la molécula recorre solo la fracción de esa distancia que corresponde al tiempo que pasó en la fase móvil. Por eso el <i>R</i><sub>f</sub> está siempre entre 0 y 1, y es tanto menor cuanto más “se pega” la sustancia a la fase estacionaria.</p>
     <div class="reparto" id="reparto"></div>
-    <p class="note">Modelo ideal: las dos sustancias son hipotéticas y el <i>R</i><sub>f</sub> se calcula como la fracción del tiempo que cada molécula pasa en la fase móvil. Sirve para entender la ecuación 8.1; los valores no son datos del manual.</p>
+    <p class="note">Modelo ideal: las dos sustancias son hipotéticas y el <i>R</i><sub>f</sub> se calcula como la fracción del tiempo que cada molécula pasa en la fase móvil. Sirve para entender la ecuación 8.1; los valores son valores del modelo.</p>
   </div>
 </section>
 
@@ -556,20 +567,17 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="8.3, 8.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 8</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tiras de papel de filtro o de cromatografía, placas de sílica gel (o portaobjetos recubiertos), capilares o escarbadientes, vasos de precipitados con tapa de vidrio de reloj (cámaras de desarrollo), regla, lápiz, columna de vidrio (o pipeta Pasteur con algodón), tubos colectores y soporte.</p>
-  <p><b>Reactivos.</b> Colorantes alimentarios (rojo, azul, amarillo y verde), marcadores al agua de distintos colores, extracto de pigmentos de hojas (TGL-006), sílica gel para columna, solución de NaCl al 1 %, etanol, hexano y acetona.</p>
+  <p><b>Materiales.</b> Tiras de papel de filtro o de cromatografía (unos 10 cm de ancho y 15 cm de alto para siete u ocho manchas), placas de sílica gel (o portaobjetos recubiertos), capilares o escarbadientes, vasos de precipitados con tapa de vidrio de reloj (cámaras de desarrollo), regla, lápiz, columna de vidrio (o pipeta Pasteur con algodón), tubos colectores, soporte, probeta de 10 mL, broche y varilla, tijera, gotero o pipeta Pasteur para eluir y gradilla.</p>
+  <p><b>Reactivos.</b> Colorantes alimentarios (rojo, azul, amarillo y verde), marcadores al agua de distintos colores, extracto de pigmentos de hojas (TGL-006), sílica gel para columna, solución de NaCl al 1 %, etanol, hexano, acetona, agua destilada y etanol al 50 % (volúmenes iguales de etanol y agua).</p>
 
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
 
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> <i>Agua destilada</i>: hace falta para preparar el etanol al 50 % de la parte 3 y para el cambio de eluyente del paso 7 (“cambiar a agua”), y no figura entre los reactivos. Tampoco se dice cómo preparar ese etanol al 50 % (por ejemplo, volúmenes iguales de etanol y agua medidos con probeta). Faltan además una probeta o pipeta para poner el eluyente en las cámaras (0,5 cm en el paso 2); algo para sostener la tira dentro del vaso, como el broche y la varilla que se ven en la figura 8.1; una tijera; una pipeta Pasteur o un gotero para agregar el eluyente a la columna (también en la figura); y una gradilla para los tubos colectores. El extracto de pigmentos es el del paso 8 de TGL-006, que la sección 6.5 indica recoger como solvente: si se lo quiere usar aquí, hay que reservarlo, como dice el propio paso 8.</p>
-    <p><b>Medidas que no se dan.</b> No se indican el largo y el ancho de las tiras ni el tamaño de las placas. Con manchas separadas 1 cm (paso 1), los cuatro colorantes y varios marcadores no entran en una tira angosta: hace falta una hoja de unos 10 cm de ancho, o varias tiras. Para la capa fina no se indica a qué altura sembrar; en un portaobjetos de 7,5 cm lo habitual es 1 cm.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 8.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 8.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Colorantes alimentarios comerciales y tintas de marcadores al agua (mezclas)</h4>
@@ -584,6 +592,14 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
       <dl>
         <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma (sílice amorfa, alúmina)</span></dd>
         <dt>Indicaciones de peligro</dt><dd>Evitar inhalar el polvo fino (preliminar)</dd>
+        <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
+      </dl>
+    </article>
+    <article class="fds">
+      <h4>Sílica gel en polvo para columna (agregada)</h4>
+      <dl>
+        <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma (sílice amorfa)</span></dd>
+        <dt>Indicaciones de peligro</dt><dd>Evitar inhalar el polvo: pasarla con espátula, sin soplar ni sacudir el frasco (preliminar)</dd>
         <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd>
       </dl>
     </article>
@@ -622,7 +638,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
   </div>
   <div class="nota extra">
     <p><b>Qué dicen los códigos.</b> H225: líquido y vapores muy inflamables. H304: puede ser mortal en caso de ingestión y penetración en las vías respiratorias. H315: provoca irritación cutánea. H319: provoca irritación ocular grave. H336: puede provocar somnolencia o vértigo. H361f: se sospecha que perjudica a la fertilidad. H373: puede provocar daños en los órganos tras exposiciones prolongadas o repetidas. H411: tóxico para los organismos acuáticos, con efectos nocivos duraderos. EUH066: la exposición repetida puede provocar sequedad o formación de grietas en la piel.</p>
-    <p>La hoja 8.10 no tiene una entrada propia para la sílica gel suelta de la columna, que es un polvo más fino y más fácil de levantar que la capa de una placa; le corresponde la misma indicación (sílice amorfa, evitar inhalar el polvo) y se maneja con espátula, sin soplar ni sacudir el frasco. El extracto de pigmentos es una solución en etanol: lleva los cuidados del etanol.</p>
+    <p>El extracto de pigmentos es una solución en etanol: lleva los cuidados del etanol.</p>
   </div>
 </section>
 
@@ -632,29 +648,27 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
 
   <figure id="figura-8-1">
     <div class="fig81" id="fig81"></div>
-    <figcaption><b>Figura 8.1:</b> Cromatografía en papel, en capa fina (cálculo de Rf) y en columna.</figcaption>
+    <figcaption><b>Figura 8.1:</b> Cromatografía en papel, en capa fina (cálculo de Rf) y en columna (colorante verde, separado en azul y amarillo).</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Sobre la figura 8.1.</b> El panel de la columna muestra la separación de los pigmentos de las hojas (bandas de xantofilas, clorofilas y carotenos, y fracciones amarilla, verde y anaranjada), pero el paso 7 hace la columna con colorante verde y etanol al 50 %, que se separa en un componente azul y uno amarillo. La figura sirve como esquema del montaje, pero los colores que se van a ver en la práctica son otros, y el eluyente de los pigmentos no sería el etanol al 50 % (los carotenos son prácticamente insolubles en mezclas con tanta agua). La versión redibujada conserva el contenido del original; la separación del colorante verde se ve en el <a href="#sim-columna">simulador 3</a>.</p>
-  </div>
+  
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
 
   <h3 class="parte"><span class="num">Parte 1</span>Cromatografía en papel</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Trazar con lápiz una línea de base a 1,5 cm del borde inferior de la tira. Sembrar pequeñas manchas de cada colorante y de cada marcador sobre la línea, separadas 1 cm.<br><a class="ir no-print" href="#sim-papel">Sembrar en el simulador →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar en la cámara 0,5 cm de solución de NaCl al 1 % (el eluyente no debe tocar las manchas). Introducir la tira, tapar y dejar desarrollar.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar en la cámara 0,5 cm de solución de NaCl al 1 % (el eluyente no debe tocar las manchas). Tapar y esperar 5 minutos para que el aire se sature de vapor. Introducir la tira, volver a tapar y dejar desarrollar.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Cuando el frente esté a 1 cm del borde superior, retirar la tira, marcar el frente con lápiz y dejar secar.</div></li>
   </ol>
   <div class="nota extra">
     <p><b>Cómo sembrar una mancha pequeña.</b> Se toca el papel con la punta del capilar o del escarbadientes apenas mojada y se retira enseguida: la gota se expande por capilaridad, así que cuanto más tiempo se apoya, más grande queda la mancha. Con los marcadores alcanza con un toque breve de la punta. Para una mancha más intensa sin agrandarla, se repite el toque en el mismo lugar después de que se seque, como indica el paso 4 para la capa fina.</p>
-    <p><b>Saturar la cámara.</b> La sección 8.7 menciona la “cámara no saturada de vapor” como fuente de error. Para evitarla, se pone el eluyente en el vaso, se tapa con el vidrio de reloj y se espera unos minutos antes de introducir la tira; a veces se apoya un papel de filtro mojado con eluyente contra la pared del vaso. Si el aire de la cámara no está saturado, el eluyente se evapora desde la superficie de la tira mientras sube: el frente avanza más despacio, se curva y los <i>R</i><sub>f</sub> cambian.</p>
+    <p><b>Saturar la cámara.</b> La sección 8.7 menciona la “cámara no saturada de vapor” como fuente de error. Por eso se espera antes de introducir la tira, y lo mismo vale para la placa del paso 5; a veces se apoya un papel de filtro mojado con eluyente contra la pared del vaso. Si el aire de la cámara no está saturado, el eluyente se evapora desde la superficie de la tira mientras sube: el frente avanza más despacio, se curva y los <i>R</i><sub>f</sub> cambian.</p>
     <p><b>Que la tira no toque las paredes.</b> Donde el papel toca el vidrio, el eluyente sube por la pared y deforma el frente. La tira se cuelga recta, sujeta arriba (con un broche, un clip o cinta en una varilla apoyada sobre el vaso) y con el borde inferior sumergido unos milímetros.</p>
   </div>
 
   <h3 class="parte"><span class="num">Parte 2</span>Cromatografía en capa fina</h3>
   <ol class="pasos" start="4">
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Sembrar el extracto de pigmentos varias veces sobre el mismo punto de la placa, dejando secar entre aplicaciones, hasta obtener una mancha intensa y pequeña.<br><a class="ir no-print" href="#sim-capa">Sembrar la placa en el simulador →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Sembrar el extracto de pigmentos varias veces sobre el mismo punto de la placa, a 1 cm del borde inferior, dejando secar entre aplicaciones, hasta obtener una mancha intensa y pequeña.<br><a class="ir no-print" href="#sim-capa">Sembrar la placa en el simulador →</a></div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Desarrollar <b>bajo campana</b> en una cámara con hexano y acetona (7:3). Marcar el frente y observar las bandas de distintos colores (carotenos, clorofilas, xantofilas).</div></li>
   </ol>
   <div class="nota extra">
@@ -677,14 +691,12 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="8.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 8</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El hexano y la acetona son muy inflamables: usarlos bajo campana, sin llamas, y mantener tapadas las cámaras. Evitar inhalar el polvo de sílica gel. Usar guantes y anteojos de seguridad. Residuos: los eluyentes orgánicos se recogen en el frasco de solventes no halogenados; las placas, papeles y la sílica usada van a residuos sólidos; las soluciones acuosas de colorantes se descartan con agua.</p>
+  <p class="lead">El hexano y la acetona son muy inflamables: usarlos bajo campana, sin llamas, y mantener tapadas las cámaras. Evitar inhalar el polvo de sílica gel. Usar guantes y anteojos de seguridad. Residuos: los eluyentes orgánicos se recogen en el frasco de solventes no halogenados; las placas y la sílica usada se dejan secar bajo campana y van a “Sólidos orgánicos”; los papeles de la parte 1, a la basura común; las fracciones de la columna y el etanol al 50 % se recogen con los solventes no halogenados; las soluciones acuosas de colorantes sin etanol se descartan con agua.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior y de la franja inferior de la figura 8.1.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Las categorías de residuos.</b> El cuadro A.4 del anexo A.3.2 tiene la categoría “Solventes no halogenados” (recipiente de solventes, recuperar por destilación si es posible, entregar a gestor), que nombra el hexano y el etanol; la acetona no está entre los ejemplos, pero corresponde a la misma categoría. En cambio, el cuadro no tiene una categoría “residuos sólidos”: las placas y la sílica usadas en la capa fina están impregnadas de hexano y acetona y llevan pigmentos, de modo que lo más cercano es “Sólidos orgánicos” (bolsa o frasco rotulado, entregar a gestor), después de dejarlas secar bajo campana. Los papeles de la parte 1 solo tienen colorantes alimentarios y sal. Tampoco se indica qué hacer con las fracciones de la columna y con el etanol al 50 % sobrante: son soluciones acuosas con etanol y colorantes alimentarios; conviene que el docente indique si se descartan con agua, como las soluciones de colorantes, o se juntan con los solventes.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
@@ -721,7 +733,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
   <div class="bloque-extra" id="columna-datos">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Fracciones de la columna</h3>
-    <p class="note">El cuadro 8.1 es para el papel y la capa fina: en la columna no se mide un <i>R</i><sub>f</sub>, porque los componentes salen del tubo. La sección 8.6 no pide registrar la parte 3; este cuadro sirve para hacerlo.</p>
+    <p class="note">El cuadro 8.1 es para el papel y la capa fina: en la columna no se mide un <i>R</i><sub>f</sub>, porque los componentes salen del tubo. Este cuadro registra la parte 3.</p>
     <div data-informe="Fracciones de la columna (parte 3)" data-orden="2">
       <div class="tabla-wrap">
         <table class="reg" id="cuadro-col" style="min-width:560px">
@@ -772,7 +784,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
   <div class="pregunta" data-informe="Análisis de las fuentes de error (8.7)" data-orden="6">
     <label for="disc-errores" style="font-weight:600">¿Qué fuentes de error de la lista afectaron tus cromatogramas? ¿Cómo se notaron?</label>
     <textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea>
-    <details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-papel">simulador 1</a> podés sembrar manchas grandes, poner 2 cm de eluyente, dejar la cámara destapada, dejar subir el frente hasta el borde o marcarlo tarde. Medí los <i>R</i><sub>f</sub> en cada caso y compará con una tira hecha como dice el manual: ¿cuáles errores cambian el <i>R</i><sub>f</sub> y cuáles arruinan la separación?</p></details>
+    <details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-papel">simulador 1</a> podés sembrar manchas grandes, poner 2 cm de eluyente, dejar la cámara destapada, dejar subir el frente hasta el borde o marcarlo tarde. Medí los <i>R</i><sub>f</sub> en cada caso y compará con una tira hecha como dice la práctica: ¿cuáles errores cambian el <i>R</i><sub>f</sub> y cuáles arruinan la separación?</p></details>
   </div>
 </section>
 
@@ -837,7 +849,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 8, pp. 31–34; capítulo 6 (extracto de pigmentos) y anexos A.3.2 y A.5. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -845,7 +857,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -935,7 +947,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1378,8 +1390,8 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
 /* =========================================================
    TGL-008 · Cromatografía en papel, capa fina y columna
    (Tomo I, capítulo 8) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1415,7 +1427,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
   };
 
   /* =======================================================
-     Sustancias de los modelos (valores ilustrativos, no del manual)
+     Sustancias de los modelos (valores ilustrativos)
      ======================================================= */
   // Parte 1: colorantes alimentarios y componentes de los marcadores, en papel con NaCl al 1 %
   const COMP = {
@@ -1600,17 +1612,17 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
       <path d="M29 118 L106 118" stroke="#4A5A63" stroke-width="5"/><rect x="${cx - 18}" y="110" width="12" height="18" rx="2" fill="#5B6A72"/><rect x="${cx + 6}" y="110" width="12" height="18" rx="2" fill="#5B6A72"/>
       <rect x="${cx - 10}" y="58" width="20" height="16" fill="#FFF1B5" opacity=".85"/>
       <rect x="${cx - 10}" y="74" width="20" height="76" fill="#F4F4EE"/>
-      <rect x="${cx - 10}" y="84" width="20" height="8" fill="#EFD21F" opacity=".9"/><rect x="${cx - 10}" y="106" width="20" height="9" fill="#2E9A4C" opacity=".85"/><rect x="${cx - 10}" y="128" width="20" height="9" fill="#F08A1C" opacity=".9"/>
+      <rect x="${cx - 10}" y="84" width="20" height="9" fill="#EFD21F" opacity=".9"/><rect x="${cx - 10}" y="126" width="20" height="10" fill="#3F6FD8" opacity=".85"/>
       <path d="M${cx - 10} 150 L${cx + 10} 150 L${cx + 10} 162 L${cx + 3} 178 L${cx - 3} 178 L${cx - 10} 162 Z" fill="#fff" stroke="#C9CFC9"/>
       ${pasteur(cx, 50, { escala: 1.12 }).replace('fill="#EAF3F8"', 'fill="none"')}
       <path d="M${cx} 246 q-2.6 4 0 6 q2.6 -2 0 -6" fill="#9CD3E8"/>
       <g transform="translate(${cx + 30} 20) rotate(-28)"><path d="M-3 0 L3 0 L3 44 L1 52 L-1 52 L-3 44 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="1.2"/><ellipse cx="0" cy="-6" rx="6" ry="8" fill="#E3A33A" stroke="#8A6A1F"/></g>
       <path d="M${cx + 8} 50 q-1.6 3 0 4.4 q1.6 -1.4 0 -4.4" fill="#E3A33A"/>
       <rect x="120" y="262" width="118" height="8" rx="2" fill="#C9D1D6" stroke="#4A5A63"/>
-      ${[0, 1, 2, 3, 4].map(i => { const x = 128 + i * 22, f = ['', '#F2B600', '#EFD21F', '#4CAF50', '#9BC85A'][i]; return `<path d="M${x} 246 L${x} 286 Q${x} 292 ${x + 6} 292 Q${x + 12} 292 ${x + 12} 286 L${x + 12} 246" fill="#EAF3F8" fill-opacity=".5" stroke="#5F7F93" stroke-width="1.4"/>${f ? `<path d="M${x + 1} 272 L${x + 11} 272 L${x + 11} 286 Q${x + 11} 291 ${x + 6} 291 Q${x + 1} 291 ${x + 1} 286 Z" fill="${f}" opacity=".8"/>` : ''}`; }).join('')}`
+      ${[0, 1, 2, 3, 4].map(i => { const x = 128 + i * 22, f = ['', '#3F6FD8', '#8FB0EC', '', '#EFD21F'][i]; return `<path d="M${x} 246 L${x} 286 Q${x} 292 ${x + 6} 292 Q${x + 12} 292 ${x + 12} 286 L${x + 12} 246" fill="#EAF3F8" fill-opacity=".5" stroke="#5F7F93" stroke-width="1.4"/>${f ? `<path d="M${x + 1} 272 L${x + 11} 272 L${x + 11} 286 Q${x + 11} 291 ${x + 6} 291 Q${x + 1} 291 ${x + 1} 286 Z" fill="${f}" opacity=".8"/>` : ''}`; }).join('')}`
       + T(170, 18, ['Pipeta', 'Pasteur']) + T(170, 56, ['Eluyente']) + T(170, 70, ['(fase móvil)'], 'start', 'f81-n') + L(168, 62, 134, 66)
       + T(170, 96, ['Sílica']) + T(170, 110, ['(fase', 'estacionaria)'], 'start', 'f81-n') + L(168, 102, 134, 98)
-      + T(170, 150, ['Xantofilas']) + L(168, 146, 134, 88) + T(170, 170, ['Clorofilas']) + L(168, 166, 134, 110) + T(170, 190, ['Carotenos']) + L(168, 186, 134, 132)
+      + T(170, 150, ['Componente', 'amarillo']) + L(168, 146, 134, 90) + T(170, 184, ['Componente', 'azul']) + L(168, 180, 134, 134)
       + T(170, 214, ['Algodón']) + T(170, 228, ['(retención)'], 'start', 'f81-n') + L(168, 216, 128, 160)
       + T(40, 240, ['Fracciones']) + T(40, 254, ['(separadas)'], 'start', 'f81-n') + L(96, 248, 124, 268);
     $('#fig81').innerHTML = `<div class="f81-paneles">${panel('Cromatografía en papel', p1)}${panel('Cromatografía en capa fina (TLC)', p2)}${panel('Cromatografía en columna', p3)}</div>
@@ -1629,8 +1641,9 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
     ['Polvo de sílica', 'no inhalarlo', ICO.polvo],
     ['Guantes y anteojos', 'de seguridad', ICO.epp],
     ['Eluyentes orgánicos', 'frasco de solventes no halogenados', ICO.frasco('no halog.')],
-    ['Placas, papeles, sílica', 'a residuos sólidos', ICO.bolsa],
-    ['Soluciones de colorantes', 'acuosas: se descartan con agua', ICO.pileta]
+    ['Placas y sílica', 'secas bajo campana, a “Sólidos orgánicos”', ICO.bolsa],
+    ['Etanol al 50 %', 'y fracciones de la columna: solventes', ICO.frasco('no halog.')],
+    ['Soluciones de colorantes', 'acuosas, sin etanol: se descartan con agua', ICO.pileta]
   ];
   $('#seg-cards').innerHTML = SEG.map(([t, d, s]) => `<div class="seg-card">${s}<b>${t}</b>${d}</div>`).join('');
 
@@ -1799,8 +1812,8 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
     let R = D.R, vel = 1, corriendo = false, ultimo = 0;
 
     raiz.innerHTML = `
-      <h3>1 · Cromatografía en papel <span class="ref manual">Parte 1 · pasos 1 a 3</span></h3>
-      <p class="note">Elegí qué sembrar y cómo, poné la tira en la cámara y retirala cuando el frente esté a 1 cm del borde. Después medí con la regla: las lecturas quedan en el registro y pasan al cuadro 8.1. Probá también lo que el manual dice que no hay que hacer.</p>
+      <h3>1 · Cromatografía en papel <span class="ref sec">Parte 1 · pasos 1 a 3</span></h3>
+      <p class="note">Elegí qué sembrar y cómo, poné la tira en la cámara y retirala cuando el frente esté a 1 cm del borde. Después medí con la regla: las lecturas quedan en el registro y pasan al cuadro 8.1. Probá también lo que no hay que hacer.</p>
       <div class="sim-grid cr-grid">
         <div class="pila">
           <div class="escena cr-escena" id="pa-escena"></div>
@@ -1836,7 +1849,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
       <h4>Registro</h4>
       <div class="bitacora"><table><thead><tr><th>N.º</th><th>Tira</th><th>Evento</th></tr></thead><tbody id="pa-bit"></tbody></table></div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="pa-borrar">Borrar lecturas y registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Tira de 15 cm de alto (el manual no da la medida) y 1 cm de ancho por muestra más 1 cm; línea de base a 1,5 cm, como en el paso 1. El eluyente sube por capilaridad según la ley de Lucas-Washburn, <i>h</i><sup>2</sup> = <i>D t</i>, con <i>D</i> = 5 cm<sup>2</sup>/min con la cámara tapada; destapada, el eluyente se evapora de la tira: <i>D</i> baja a 3,8 cm<sup>2</sup>/min, el frente se curva y los <i>R</i><sub>f</sub> aumentan un 8 %. Cada componente recorre <i>R</i><sub>f</sub> veces la distancia del frente. La mancha se alarga 0,07 cm y se ensancha 0,025 cm por cada centímetro recorrido; las manchas grandes y concentradas parten de 0,8 cm en lugar de 0,3 cm y dejan una cola. Si el eluyente cubre la línea de base, el 85 % de cada colorante se disuelve en el eluyente de la cámara. Si el frente llega al borde superior, el eluyente sigue subiendo y evaporándose por arriba, y las manchas siguen avanzando. Marcado después de secar, el frente queda entre 0,3 y 0,6 cm por debajo del real. La tinta de birome casi no se mueve con un eluyente acuoso. La regla lee el centro de cada mancha con una incertidumbre de lectura de ±0,05 cm y redondea a 0,1 cm; dos manchas del mismo carril que se superponen se leen como una sola. <i>Composición de las muestras</i> (inventada para el simulador, con colorantes alimentarios habituales; <i>R</i><sub>f</sub> en la cámara tapada): rojo allura 0,40; tartrazina 0,70; azul brillante 0,86; amarillo ocaso 0,55; componente magenta de los marcadores 0,30; componente rojo del marcador rojo 0,32; componente azul del marcador verde 0,62. Colorante rojo: rojo allura. Amarillo: tartrazina. Azul: azul brillante. Verde: tartrazina y azul brillante. Marcador negro: magenta, tartrazina y azul brillante. Marrón: rojo allura, amarillo ocaso y azul brillante. Violeta: magenta y azul brillante. Naranja: amarillo ocaso y rojo allura. Rojo: magenta y rojo (dos componentes). Verde: tartrazina y el azul propio del marcador. Todos estos valores son ilustrativos: <b>no son datos del manual</b>, salvo la línea de base, la altura del eluyente, la separación de las manchas y el momento de retirar la tira.</p>`;
+      <p class="modelo"><b>Modelo.</b> Tira de 15 cm de alto y 1 cm de ancho por muestra más 1 cm; línea de base a 1,5 cm, como en el paso 1. El eluyente sube por capilaridad según la ley de Lucas-Washburn, <i>h</i><sup>2</sup> = <i>D t</i>, con <i>D</i> = 5 cm<sup>2</sup>/min con la cámara tapada; destapada, el eluyente se evapora de la tira: <i>D</i> baja a 3,8 cm<sup>2</sup>/min, el frente se curva y los <i>R</i><sub>f</sub> aumentan un 8 %. Cada componente recorre <i>R</i><sub>f</sub> veces la distancia del frente. La mancha se alarga 0,07 cm y se ensancha 0,025 cm por cada centímetro recorrido; las manchas grandes y concentradas parten de 0,8 cm en lugar de 0,3 cm y dejan una cola. Si el eluyente cubre la línea de base, el 85 % de cada colorante se disuelve en el eluyente de la cámara. Si el frente llega al borde superior, el eluyente sigue subiendo y evaporándose por arriba, y las manchas siguen avanzando. Marcado después de secar, el frente queda entre 0,3 y 0,6 cm por debajo del real. La tinta de birome casi no se mueve con un eluyente acuoso. La regla lee el centro de cada mancha con una incertidumbre de lectura de ±0,05 cm y redondea a 0,1 cm; dos manchas del mismo carril que se superponen se leen como una sola. <i>Composición de las muestras</i> (inventada para el simulador, con colorantes alimentarios habituales; <i>R</i><sub>f</sub> en la cámara tapada): rojo allura 0,40; tartrazina 0,70; azul brillante 0,86; amarillo ocaso 0,55; componente magenta de los marcadores 0,30; componente rojo del marcador rojo 0,32; componente azul del marcador verde 0,62. Colorante rojo: rojo allura. Amarillo: tartrazina. Azul: azul brillante. Verde: tartrazina y azul brillante. Marcador negro: magenta, tartrazina y azul brillante. Marrón: rojo allura, amarillo ocaso y azul brillante. Violeta: magenta y azul brillante. Naranja: amarillo ocaso y rojo allura. Rojo: magenta y rojo (dos componentes). Verde: tartrazina y el azul propio del marcador. Todos estos valores son ilustrativos: <b>son valores del modelo</b>, salvo la línea de base, la altura del eluyente, la separación de las manchas y el momento de retirar la tira.</p>`;
 
     const escena = $('#pa-escena', raiz), msg = $('#pa-msg', raiz);
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
@@ -1996,7 +2009,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
     let R = D.R, vel = 1, corriendo = false, ultimo = 0;
 
     raiz.innerHTML = `
-      <h3>2 · Capa fina de pigmentos <span class="ref manual">Parte 2 · pasos 4 y 5</span></h3>
+      <h3>2 · Capa fina de pigmentos <span class="ref sec">Parte 2 · pasos 4 y 5</span></h3>
       <p class="note">Sembrá el extracto de hojas de TGL-006 sobre una placa de sílica gel (un portaobjetos de 7,5 cm) y desarrollala. Podés cambiar la proporción de acetona del eluyente para ver cómo cambian los R<sub>f</sub> (pregunta 5), y trazar la línea con birome (pregunta 1).</p>
       <div class="sim-grid cr-grid">
         <div class="pila">
@@ -2037,7 +2050,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
       <h4>Registro</h4>
       <div class="bitacora"><table><thead><tr><th>N.º</th><th>Placa</th><th>Evento</th></tr></thead><tbody id="ca-bit"></tbody></table></div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="ca-borrar">Borrar lecturas y registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Placa de 7,5 cm por 2,5 cm (un portaobjetos) con la línea de base a 1 cm; el manual no da estas medidas. El eluyente sube según <i>h</i><sup>2</sup> = <i>D t</i>, con <i>D</i> = 4,5 cm<sup>2</sup>/min (cámara tapada) o 3,4 cm<sup>2</sup>/min (destapada, con el frente curvado y los <i>R</i><sub>f</sub> un 8 % más altos). <i>R</i><sub>f</sub> con hexano y acetona 7:3: carotenos 0,95; feofitina 0,62; clorofila a 0,50; clorofila b 0,40; xantofilas 0,28, en el orden de la figura 8.1. Para otra fracción de acetona φ se usa log <i>k</i> = log <i>k</i><sub>7:3</sub> − <i>S</i> (φ − 0,3), con <i>k</i> = 1/<i>R</i><sub>f</sub> − 1 y <i>S</i> = 0,8 (carotenos), 2,2 (feofitina), 2,6 (clorofila a), 2,8 (clorofila b) y 3,0 (xantofilas): un modelo de “fuerza del solvente” que solo describe la tendencia. Cada aplicación agrega la misma cantidad de pigmento; secando entre aplicaciones la mancha inicial crece de 0,2 cm a unos 0,35 cm, y sin secar, 0,12 cm por aplicación. Una banda se ve si su densidad supera un umbral: con pocas aplicaciones, los carotenos (menos abundantes) no se ven. El extracto guardado a la luz pierde la mitad de la clorofila a y un 30 % de la b, que se transforman en feofitina (gris). La línea de birome se disuelve en hexano y acetona y da dos bandas de tinta a lo ancho de la placa. Marcado un minuto después de retirar la placa, el frente ya se evaporó y se marca entre 0,4 y 0,8 cm por debajo. Lectura con la regla: ±0,05 cm, redondeada a 0,1 cm. Todos estos valores son ilustrativos: <b>no son datos del manual</b>, salvo el eluyente 7:3 y el orden de las bandas de la figura 8.1.</p>`;
+      <p class="modelo"><b>Modelo.</b> Placa de 7,5 cm por 2,5 cm (un portaobjetos) con la línea de base a 1 cm. El eluyente sube según <i>h</i><sup>2</sup> = <i>D t</i>, con <i>D</i> = 4,5 cm<sup>2</sup>/min (cámara tapada) o 3,4 cm<sup>2</sup>/min (destapada, con el frente curvado y los <i>R</i><sub>f</sub> un 8 % más altos). <i>R</i><sub>f</sub> con hexano y acetona 7:3: carotenos 0,95; feofitina 0,62; clorofila a 0,50; clorofila b 0,40; xantofilas 0,28, en el orden de la figura 8.1. Para otra fracción de acetona φ se usa log <i>k</i> = log <i>k</i><sub>7:3</sub> − <i>S</i> (φ − 0,3), con <i>k</i> = 1/<i>R</i><sub>f</sub> − 1 y <i>S</i> = 0,8 (carotenos), 2,2 (feofitina), 2,6 (clorofila a), 2,8 (clorofila b) y 3,0 (xantofilas): un modelo de “fuerza del solvente” que solo describe la tendencia. Cada aplicación agrega la misma cantidad de pigmento; secando entre aplicaciones la mancha inicial crece de 0,2 cm a unos 0,35 cm, y sin secar, 0,12 cm por aplicación. Una banda se ve si su densidad supera un umbral: con pocas aplicaciones, los carotenos (menos abundantes) no se ven. El extracto guardado a la luz pierde la mitad de la clorofila a y un 30 % de la b, que se transforman en feofitina (gris). La línea de birome se disuelve en hexano y acetona y da dos bandas de tinta a lo ancho de la placa. Marcado un minuto después de retirar la placa, el frente ya se evaporó y se marca entre 0,4 y 0,8 cm por debajo. Lectura con la regla: ±0,05 cm, redondeada a 0,1 cm. Todos estos valores son ilustrativos: <b>son valores del modelo</b>, salvo el eluyente 7:3 y el orden de las bandas de la figura 8.1.</p>`;
 
     const escena = $('#ca-escena', raiz), msg = $('#ca-msg', raiz);
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
@@ -2196,7 +2209,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
     };
 
     raiz.innerHTML = `
-      <h3>3 · Columna <span class="ref manual">Parte 3 · pasos 6 y 7</span></h3>
+      <h3>3 · Columna <span class="ref sec">Parte 3 · pasos 6 y 7</span></h3>
       <p class="note">Armá la columna en una pipeta Pasteur, sembrá el colorante verde y eluí de a medio mililitro. Vos decidís cuándo cambiar de tubo y cuándo pasar del etanol al 50 % al agua.</p>
       <div class="sim-grid cr-grid">
         <div class="pila">
@@ -2228,7 +2241,7 @@ table.reg tr.calc th,table.reg tr.calc td,table.reg td.calc-c{background:var(--e
       <h4>Registro</h4>
       <div class="bitacora"><table><thead><tr><th>N.º</th><th>Columna</th><th>Evento</th></tr></thead><tbody id="co-bit"></tbody></table></div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="co-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Columna de 4 cm de sílica gel en una pipeta Pasteur, con 0,5 mL de volumen muerto (eluyente entre los granos). El colorante verde tiene dos componentes, uno azul y uno amarillo; en el modelo, el azul es el que avanza con el etanol al 50 % (factor de retención <i>k</i> = 2,5) y el amarillo queda casi retenido (<i>k</i> = 40); con agua, <i>k</i> = 0,15 y 0,8. Cada banda avanza Δ<i>x</i> = (Δ<i>V</i>/<i>V</i><sub>0</sub>) <i>L</i>/(1 + <i>k</i>) y se ensancha como una gaussiana, σ<sup>2</sup> = σ<sub>0</sub><sup>2</sup> + <i>H x</i>, con <i>H</i> = 0,03 cm en una columna bien armada; lo que sale en cada tubo es la parte de la gaussiana que pasó el extremo de la columna. Siembra: σ<sub>0</sub> = 0,12 cm con unas gotas y 0,45 cm (y el triple de colorante) con 1 mL. Con burbujas o con el relleno agrietado por secarse, <i>H</i> = 0,25 cm y un 30 % de cada componente baja por canales 2,5 veces más rápido. Los colores se calculan con una mezcla sustractiva aproximada. Cuál de los dos componentes queda retenido y todos los valores numéricos son ilustrativos: <b>no son datos del manual</b>; del manual son la pipeta con algodón, la sílica en etanol al 50 %, la siembra de unas gotas y el cambio a agua.</p>`;
+      <p class="modelo"><b>Modelo.</b> Columna de 4 cm de sílica gel en una pipeta Pasteur, con 0,5 mL de volumen muerto (eluyente entre los granos). El colorante verde tiene dos componentes, uno azul y uno amarillo; en el modelo, el azul es el que avanza con el etanol al 50 % (factor de retención <i>k</i> = 2,5) y el amarillo queda casi retenido (<i>k</i> = 40); con agua, <i>k</i> = 0,15 y 0,8. Cada banda avanza Δ<i>x</i> = (Δ<i>V</i>/<i>V</i><sub>0</sub>) <i>L</i>/(1 + <i>k</i>) y se ensancha como una gaussiana, σ<sup>2</sup> = σ<sub>0</sub><sup>2</sup> + <i>H x</i>, con <i>H</i> = 0,03 cm en una columna bien armada; lo que sale en cada tubo es la parte de la gaussiana que pasó el extremo de la columna. Siembra: σ<sub>0</sub> = 0,12 cm con unas gotas y 0,45 cm (y el triple de colorante) con 1 mL. Con burbujas o con el relleno agrietado por secarse, <i>H</i> = 0,25 cm y un 30 % de cada componente baja por canales 2,5 veces más rápido. Los colores se calculan con una mezcla sustractiva aproximada. Cuál de los dos componentes queda retenido y todos los valores numéricos son ilustrativos: <b>son valores del modelo</b>; de la práctica son la pipeta con algodón, la sílica en etanol al 50 %, la siembra de unas gotas y el cambio a agua.</p>`;
 
     const escena = $('#co-escena', raiz), msg = $('#co-msg', raiz);
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };

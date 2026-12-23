@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -495,7 +503,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -514,7 +522,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <div class="in">
     <p class="serie"><b>FQ-021</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 21 · <span style="white-space:nowrap">Código en el manual: FQ-EQU-005</span></p>
+    <p class="cat">Tomo II · Capítulo 21 · <span style="white-space:nowrap">Código del capítulo: FQ-EQU-005</span></p>
     <h1>Presión de vapor del agua y ecuación de Clausius-Clapeyron</h1>
   </div>
   <div class="pie">
@@ -528,10 +536,10 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <p class="lead">En un recipiente cerrado, un líquido se evapora hasta que la velocidad de evaporación iguala a la de condensación. La presión del vapor en ese equilibrio líquido-vapor es la <b>presión de vapor</b>, y aumenta rápidamente con la temperatura. Cuando iguala la presión externa, el líquido hierve.</p>
   <p>La dependencia con la temperatura está dada por la ecuación de Clausius-Clapeyron:</p>
   <div class="formula" aria-label="logaritmo natural de Pv igual a menos delta H de vaporización sobre R por uno sobre T más C. Ecuación 21.1"><span><span class="up">ln</span> P<sub>v</sub></span><span class="up">= −</span><span class="frac"><span>∆H<sub>vap</sub></span><span>R</span></span><span class="up">·</span><span class="frac"><span><span class="up solo">1</span></span><span>T</span></span><span class="up">+</span><span>C</span><span class="up eq-n">(21.1)</span></div>
-  <p>Un gráfico de ln <i>P</i><sub>v</sub> en función de 1/<i>T</i> es una recta cuya pendiente permite calcular la entalpía de vaporización. Para el agua, ∆<i>H</i><sub>vap</sub> ≈ 43 kJ mol<sup>−1</sup> en este intervalo de temperaturas.</p>
-  <p>En esta experiencia se atrapa una burbuja de aire en una probeta invertida sumergida en agua. La burbuja contiene aire y vapor de agua saturado. Por la ley de Dalton, <i>P</i><sub>atm</sub> = <i>P</i><sub>aire</sub> + <i>P</i><sub>v</sub> (si los niveles de agua se igualan, o con una pequeña corrección por la columna de agua). Cerca de 0 °C la presión de vapor es muy pequeña, y la burbuja es prácticamente aire: así se determina la cantidad de aire, <i>n</i><sub>aire</sub> = <i>P</i><sub>atm</sub> <i>V</i><sub>0</sub>/(<i>R</i> <i>T</i><sub>0</sub>), que se mantiene constante. A cada temperatura:</p>
+  <p>Un gráfico de ln <i>P</i><sub>v</sub> en función de 1/<i>T</i> es una recta cuya pendiente permite calcular la entalpía de vaporización. Para el agua, ∆<i>H</i><sub>vap</sub> ≈ 42,3 kJ mol<sup>−1</sup> a 65 °C, el centro del intervalo de esta experiencia.</p>
+  <p>En esta experiencia se atrapa una burbuja de aire en una probeta invertida sumergida en agua. La burbuja contiene aire y vapor de agua saturado. Por la ley de Dalton, <i>P</i><sub>atm</sub> = <i>P</i><sub>aire</sub> + <i>P</i><sub>v</sub> (si los niveles de agua se igualan, o con una pequeña corrección por la columna de agua). Cerca de 0 °C la presión de vapor es muy pequeña, y la burbuja es prácticamente aire: así se determina la cantidad de aire, <i>n</i><sub>aire</sub> = [<i>P</i><sub>atm</sub> − <i>P</i><sub>v</sub>(<i>T</i><sub>0</sub>)] <i>V</i><sub>0</sub>/(<i>R</i> <i>T</i><sub>0</sub>), que se mantiene constante. A cada temperatura:</p>
   <div class="formula" aria-label="P aire igual a n aire R T sobre V; Pv igual a P atmosférica menos P aire. Ecuación 21.2"><span>P<sub>aire</sub></span><span class="up">=</span><span class="frac"><span>n<sub>aire</sub> R T</span><span>V</span></span><span class="sep"></span><span>P<sub>v</sub></span><span class="up">=</span><span>P<sub>atm</sub></span><span class="up">−</span><span>P<sub>aire</sub></span><span class="up eq-n">(21.2)</span></div>
-  <div class="nota extra obs"><p><b>El valor de 43 kJ/mol.</b> Las tablas de vapor dan 42,3 kJ/mol a 65 °C, el centro del intervalo; 44,0 a 25 °C y 40,7 a 100 °C. ∆<i>H</i><sub>vap</sub> baja al subir la temperatura. Con datos de tabla entre 50 °C y 80 °C, la recta de la ecuación 21.1 da 42,5 kJ/mol: ese es el valor que daría esta experiencia sin ningún error.</p></div>
+  <div class="nota extra"><p><b>Cómo cambia con la temperatura.</b> Las tablas dan 44,0 kJ/mol a 25 °C, 42,3 a 65 °C y 40,7 a 100 °C. ∆<i>H</i><sub>vap</sub> baja al subir la temperatura. Con datos de tabla entre 50 °C y 80 °C, la recta de la ecuación 21.1 da 42,5 kJ/mol: ese es el valor que daría esta experiencia sin ningún error.</p></div>
   <div class="bloque-extra" id="burbuja">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Qué hay adentro de la burbuja</h3>
@@ -544,7 +552,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         <div class="explain" id="bu-msg" aria-live="polite"></div>
       </div>
     </div>
-    <p class="modelo-txt"><b>Modelo.</b> 2,40 mL de aire y vapor a 4 °C, como en el ejemplo de 21.7, a 101,3 kPa y sin columna de agua. Gases ideales. La presión de vapor sale de la ecuación de Buck, que no es del manual y coincide con las tablas dentro de 0,1 kPa entre 0 °C y 80 °C. La cantidad de moléculas dibujadas respeta la proporción entre aire y vapor, no el número real.</p>
+    <p class="modelo-txt"><b>Modelo.</b> 2,40 mL de aire y vapor a 4 °C, como en el ejemplo de 21.7, a 101,3 kPa y sin columna de agua. Gases ideales. La presión de vapor sale de la ecuación de Buck, que coincide con las tablas dentro de 0,1 kPa entre 0 °C y 80 °C. La cantidad de moléculas dibujadas respeta la proporción entre aire y vapor, no el número real.</p>
   </div>
 </section>
 
@@ -560,40 +568,40 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="21.3, 21.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 21</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Probeta de 10 mL graduada a 0,1 mL, vaso de precipitados alto de 1 L (la probeta debe quedar totalmente sumergida), placa calefactora, termómetro de 0,1 °C, agitador, hielo y barómetro (o dato del día).</p>
-  <p><b>Reactivos.</b> Agua de canilla y hielo.</p>
+  <p><b>Materiales.</b> Probeta de 10 mL graduada a 0,1 mL, vaso de precipitados alto de 1 L (la probeta debe quedar totalmente sumergida), placa calefactora, termómetro de 0,1 °C, agitador, hielo y barómetro (o dato del día, sin reducir al nivel del mar), jarro y guantes térmicos.</p>
+  <p><b>Reactivos.</b> Agua de canilla, hervida y enfriada, y hielo.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>“Dato del día”: ojo con cuál.</b> Muchos pronósticos informan la presión <b>reducida al nivel del mar</b>, que ronda 101 kPa en cualquier ciudad. La que actúa sobre la burbuja es la del lugar: a 750 m de altura son unos 93 kPa. Con el dato equivocado, todas las <i>P</i><sub>v</sub> salen multiplicadas por el mismo factor (un 9 % de más). La pendiente y ∆<i>H</i><sub>vap</sub> no cambian, pero el punto de ebullición extrapolado sí.</p></div>
-  <div class="nota extra obs"><p><b>Faltan en la lista:</b> un jarro para retirar agua caliente antes de poner el hielo (paso 4) y guantes térmicos.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 21.10</span></h3>
+  <div class="nota extra"><p><b>“Dato del día”: ojo con cuál.</b> Muchos pronósticos informan la presión <b>reducida al nivel del mar</b>, que ronda 101 kPa en cualquier ciudad. La que actúa sobre la burbuja es la del lugar: a 750 m de altura son unos 93 kPa. Con el dato equivocado, todas las <i>P</i><sub>v</sub> salen multiplicadas por el mismo factor (un 9 % de más). La pendiente y ∆<i>H</i><sub>vap</sub> no cambian, pero el punto de ebullición extrapolado sí.</p></div>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 21.10</span></h3>
   <div class="fds-grid"><div class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd class="sin-picto"><i></i>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></div></div>
-  <div class="nota extra obs"><p><b>¿Destilada o de canilla?</b> La lista de 21.3 pide agua de canilla y la ficha es de agua destilada. Para esta experiencia sirven las dos. Lo que conviene es que esté <b>hervida y enfriada</b>, para que suelte menos aire al calentarla.</p></div>
+  <div class="nota extra"><p><b>¿Destilada o de canilla?</b> La lista de 21.3 pide agua de canilla y la ficha es de agua destilada. Para esta experiencia sirven las dos. Se usa hervida y enfriada para que suelte menos aire al calentarla.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="21.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 21</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-21-1"><div class="fig21" id="fig21"></div>
-    <figcaption><b>Figura 21.1:</b> Presión de vapor del agua: burbuja atrapada en una probeta invertida.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El gráfico de la figura está en pascales.</b> Ahí ln <i>P</i><sub>v</sub> va de 9,4 a 10,8, y en el cuadro 21.1, que pide kPa, va de 2,5 a 3,9. La diferencia es ln 1000 = 6,9: la recta se corre, pero la pendiente es la misma. Además, los puntos dibujados son ocho (el cuadro tiene siete filas) y su pendiente da unos 48 kJ/mol, no los 43 de 21.1: tomalos como un esquema.</p><p>En el dibujo del montaje la burbuja casi no se distingue, y el rótulo dice 2–3 mL. Al invertir una probeta real, los números quedan cabeza abajo.</p></div>
+    <figcaption><b>Figura 21.1:</b> Presión de vapor del agua: burbuja atrapada en una probeta invertida. El gráfico tiene los valores de tabla en kPa, a las siete temperaturas del cuadro 21.1.</figcaption></figure>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Llenar la probeta con agua hasta unos 8 o 9 mL, tapar con el dedo, invertirla y sumergirla en el vaso lleno de agua, de modo que quede una burbuja de aire de unos 2 o 3 mL y la probeta quede totalmente cubierta.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Llenar la probeta con agua hasta unos 8 o 9 mL, tapar con el dedo, invertirla y sumergirla en el vaso lleno de agua, de modo que quede una burbuja de aire de unos 2 o 3 mL y la probeta quede totalmente cubierta. Controlar el volumen en la escala: conviene 3 mL y no más de 4 mL.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Calentar el agua del vaso hasta unos 80 °C, agitando. La burbuja crece; no debe salir de la probeta (si sale aire, recomenzar con menos aire).<br><a class="ir no-print" href="#sim-ens">Practicarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Apagar la placa y dejar enfriar agitando. Registrar el volumen de la burbuja y la temperatura cada 5 °C, desde 80 °C hasta 50 °C.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Enfriar rápidamente agregando hielo hasta unos 3 °C a 5 °C. Esperar el equilibrio y registrar el volumen (<i>V</i><sub>0</sub>) y la temperatura (<i>T</i><sub>0</sub>).</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Registrar la presión atmosférica.<br><a class="ir no-print" href="#datos">Pasar las lecturas al cuadro 21.1 →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Apagar la placa y dejar enfriar agitando. Registrar el volumen de la burbuja y la temperatura cada 5 °C, desde 80 °C hasta 50 °C: agitar hasta último momento, dejar quieta el agua unos segundos y leer.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Con un jarro y guantes térmicos, retirar cerca de la mitad del agua, sin volcar el vaso y sin que entre ni salga aire de la probeta. Enfriar rápidamente agregando hielo (unos 250 g) y agua fría, hasta cubrir otra vez la probeta y llegar a unos 3 °C a 5 °C. Esperar el equilibrio y registrar el volumen (<i>V</i><sub>0</sub>) y la temperatura (<i>T</i><sub>0</sub>).</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Registrar la presión atmosférica del lugar, sin reducir al nivel del mar.<br><a class="ir no-print" href="#datos">Pasar las lecturas al cuadro 21.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Observación principal: el menisco invertido no es un detalle de lectura.</b> La probeta está calibrada para leer el fondo del menisco con el líquido abajo y derecha. Invertida, el agua que trepa por el vidrio ocupa parte de lo que la escala cuenta como aire: la lectura da unos 0,2 mL de más, siempre. Sobre 2,40 mL es un 8 %, y lleva ∆<i>H</i><sub>vap</sub> de 42,5 a cerca de 45 kJ/mol. Hay que <b>restar 0,2 mL a todas las lecturas</b>, también a <i>V</i><sub>0</sub>. El capítulo lo nombra en 21.7 y no dice cómo corregirlo.</p></div>
-  <div class="nota extra obs"><p><b>Paso 1: el volumen se controla leyendo la escala.</b> La burbuja se lleva también el espacio que hay entre la marca de 10 mL y la boca, que cambia de una probeta a otra. Llenar hasta 8 o 9 mL puede dejar más de 3 mL de aire. Una burbuja de 3 mL se lee mejor que una de 2 mL y llega a unos 6,5 mL a 80 °C; con más de 4 mL se acerca al final de la escala.</p></div>
-  <div class="nota extra obs"><p><b>Paso 3: agitar, frenar y leer.</b> El texto pide agitar y la figura, leer con el agua quieta. Las dos cosas van juntas: se agita hasta último momento para que toda el agua tenga la misma temperatura, se deja quieta unos segundos y se lee. Bajar de 80 °C a 50 °C con casi un litro de agua lleva unos 40 minutos (estimación del modelo del simulador).</p></div>
-  <div class="nota extra obs"><p><b>Paso 4: el hielo no entra.</b> Para llevar 850 g de agua de 50 °C a 4 °C hacen falta unos 470 g de hielo, y el vaso ya está lleno: rebalsa agua caliente. Hay que retirar antes cerca de la mitad del agua con un jarro, sin que entre ni salga aire de la probeta, y recién entonces agregar unos 250 g de hielo. La probeta puede quedar destapada un momento, pero al leer tiene que estar otra vez cubierta.</p></div>
+  <div class="nota extra"><p><b>Por qué se restan 0,2 mL.</b> La probeta está calibrada para leer el fondo del menisco con el líquido abajo y derecha. Invertida, el agua que trepa por el vidrio ocupa parte de lo que la escala cuenta como aire: la lectura da unos 0,2 mL de más, siempre. Sobre 2,40 mL es un 8 %, y lleva ∆<i>H</i><sub>vap</sub> de 42,5 a cerca de 45 kJ/mol. Hay que <b>restar 0,2 mL a todas las lecturas</b>, también a <i>V</i><sub>0</sub>. El valor depende del diámetro: conviene comprobarlo con la probeta que se use.</p></div>
+  <div class="nota extra"><p><b>Paso 1: el volumen se controla leyendo la escala.</b> La burbuja se lleva también el espacio que hay entre la marca de 10 mL y la boca, que cambia de una probeta a otra. Llenar hasta 8 o 9 mL puede dejar más de 3 mL de aire. Una burbuja de 3 mL se lee mejor que una de 2 mL y llega a unos 6,5 mL a 80 °C; con más de 4 mL se acerca al final de la escala.</p></div>
+  <div class="nota extra"><p><b>Cuánto lleva el paso 3.</b> Bajar de 80 °C a 50 °C con casi un litro de agua lleva unos 40 minutos (estimación del modelo del simulador).</p></div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="21.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 21</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El agua caliente produce quemaduras: manipular el vaso solo frío y agitar con cuidado. La práctica no genera residuos.</p>
+  <p class="lead">El agua caliente produce quemaduras: manipular el vaso solo frío y agitar con cuidado. En el paso 4 el agua está a 50 °C: retirarla con un jarro y guantes térmicos, con el vaso apoyado en una superficie firme. La práctica no genera residuos.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El paso 4 se hace con el agua a 50 °C.</b> “Manipular el vaso solo frío” no alcanza ahí: hay que retirar agua y agregar hielo con el vaso todavía caliente. Conviene apoyarlo antes sobre una superficie firme, usar guantes térmicos y sacar el agua con un jarro, sin volcar el vaso.</p></div>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -609,7 +617,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 21</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 21.1: Volumen de la burbuja y presión de vapor" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-21-1"><thead><tr><th><i>t</i> (°C)</th><th><i>V</i> (mL)</th><th><i>T</i> (K)</th><th><i>P</i><sub>aire</sub> (kPa)</th><th><i>P</i><sub>v</sub> (kPa)</th><th>ln <i>P</i><sub>v</sub></th></tr></thead><tbody id="c21"></tbody></table></div>
-    <div class="cap-datos"><b>Cuadro 21.1:</b> Volumen de la burbuja y presión de vapor. <label><i>V</i><sub>0</sub> = <input id="d-v0" data-guardar inputmode="decimal" aria-label="V0 en mL"> mL</label> <label>a <i>T</i><sub>0</sub> = <input id="d-t0" data-guardar inputmode="decimal" aria-label="T0 en grados Celsius"> °C;</label> <label><i>P</i><sub>atm</sub> = <input id="d-pa" data-guardar inputmode="decimal" aria-label="Presión atmosférica en kPa"> kPa.</label></div>
+    <div class="cap-datos"><b>Cuadro 21.1:</b> Volumen de la burbuja y presión de vapor. Anotar los volúmenes como se leen; los 0,2 mL se restan en el cálculo. <label><i>V</i><sub>0</sub> = <input id="d-v0" data-guardar inputmode="decimal" aria-label="V0 en mL"> mL</label> <label>a <i>T</i><sub>0</sub> = <input id="d-t0" data-guardar inputmode="decimal" aria-label="T0 en grados Celsius"> °C;</label> <label><i>P</i><sub>atm</sub> = <input id="d-pa" data-guardar inputmode="decimal" aria-label="Presión atmosférica en kPa"> kPa.</label></div>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c21-traer">Traer lo medido en el laboratorio virtual</button>
@@ -618,29 +626,29 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <button class="btn ghost sm" type="button" id="c21-csv">Descargar CSV</button>
     <button class="btn ghost sm" type="button" id="c21-vaciar">Vaciar el cuadro</button>
   </div>
-  <div class="note no-print" id="c21-msg" aria-live="polite">Las temperaturas vienen impresas en el cuadro del manual. Si leíste, por ejemplo, 74,6 °C, escribí ese valor.</div>
+  <div class="note no-print" id="c21-msg" aria-live="polite">Las temperaturas ya están en el cuadro. Si leíste, por ejemplo, 74,6 °C, escribí ese valor.</div>
   <div class="pregunta" data-informe="Observaciones" data-orden="3" style="margin-top:16px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Burbujas pegadas al vidrio, agua hervida o de canilla, profundidad de la burbuja, tiempo de espera con el hielo…"></textarea></div>
 </section>
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="21.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 21</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Como <i>n</i><sub>aire</sub> es constante:</p>
-  <div class="formula" aria-label="P aire igual a P atmosférica por V cero T sobre V T cero"><span>P<sub>aire</sub></span><span class="up">=</span><span>P<sub>atm</sub></span><span class="frac"><span>V<sub>0</sub> T</span><span>V T<sub>0</sub></span></span></div>
-  <p>(despreciando la presión de vapor a <i>T</i><sub>0</sub>; a 4 °C es solo 0,8 kPa). Luego <i>P</i><sub>v</sub> = <i>P</i><sub>atm</sub> − <i>P</i><sub>aire</sub>.</p>
-  <div class="ejemplo"><p><b>Ejemplo.</b> Con <i>V</i><sub>0</sub> = 2,40 mL a 277 K y <i>P</i><sub>atm</sub> = 101,3 kPa: si a 70 °C (343 K) el volumen es 4,06 mL, entonces <i>P</i><sub>aire</sub> = 101,3 × (2,40/4,06) × (343/277) = 74,1 kPa y <i>P</i><sub>v</sub> = 27,2 kPa (valor de tabla: 31,2 kPa).</p></div>
+  <p>Antes de calcular, restar 0,2 mL a todos los volúmenes leídos, también a <i>V</i><sub>0</sub>, por el menisco invertido. Como <i>n</i><sub>aire</sub> es constante:</p>
+  <div class="formula" aria-label="P aire igual a P atmosférica menos Pv a T cero, por V cero T sobre V T cero"><span>P<sub>aire</sub></span><span class="up">=</span><span class="up">[</span><span>P<sub>atm</sub></span><span class="up">−</span><span>P<sub>v</sub>(T<sub>0</sub>)</span><span class="up">]</span><span class="frac"><span>V<sub>0</sub> T</span><span>V T<sub>0</sub></span></span></div>
+  <p>(<i>P</i><sub>v</sub>(<i>T</i><sub>0</sub>) es la presión de vapor a <i>T</i><sub>0</sub>; a 4 °C vale 0,8 kPa). Luego <i>P</i><sub>v</sub> = <i>P</i><sub>atm</sub> − <i>P</i><sub>aire</sub>.</p>
+  <div class="ejemplo"><p><b>Ejemplo.</b> Con <i>V</i><sub>0</sub> = 2,40 mL a 277 K y <i>P</i><sub>atm</sub> = 101,3 kPa: si a 70 °C (343 K) el volumen es 4,06 mL, entonces <i>P</i><sub>aire</sub> = (101,3 − 0,8) × (2,40/4,06) × (343/277) = 73,6 kPa y <i>P</i><sub>v</sub> = 27,7 kPa (valor de tabla: 31,2 kPa; la diferencia equivale a leer 0,2 mL de menos).</p></div>
   <p><b>Entalpía de vaporización:</b> con la pendiente <i>a</i> de la recta ln <i>P</i><sub>v</sub> en función de 1/<i>T</i>, ∆<i>H</i><sub>vap</sub> = −<i>a R</i>.</p>
   <p><b>Fuentes de error:</b> lectura del volumen (el menisco invertido y la escala de 0,1 mL), temperatura del agua no uniforme, presión de la columna de agua sobre la burbuja (unos 1 kPa cada 10 cm), aire disuelto que se libera al calentar y burbuja que no alcanza el equilibrio. Los errores son mayores a baja temperatura, donde <i>P</i><sub>v</sub> es una diferencia pequeña entre dos números grandes.</p>
-  <div class="nota extra obs"><p><b>“Solo 0,8 kPa” sí se nota.</b> A 80 °C despreciarla baja <i>P</i><sub>v</sub> en 0,4 kPa de 47 (1 %). A 50 °C la baja en 0,7 de 12,3 (casi 6 %). Como el error es mayor en una punta que en la otra, la recta se inclina: ∆<i>H</i><sub>vap</sub> pasa de 42,5 a 44,1 kJ/mol. Corregirlo es fácil: en la fórmula, reemplazar el primer <i>P</i><sub>atm</sub> por <i>P</i><sub>atm</sub> − <i>P</i><sub>v</sub>(<i>T</i><sub>0</sub>).</p></div>
-  <div class="nota extra obs"><p><b>El ejemplo: 4 kPa por 0,2 mL.</b> La cuenta está bien, y la diferencia con la tabla (−13 %) queda sin explicar. Para que diera 31,2 kPa el volumen tendría que haber sido de unos 4,29 mL (4,26 mL si se corrige además la presión de vapor a <i>T</i><sub>0</sub>): alcanza con leer 0,2 mL de menos. Es una buena muestra de cuánto pesa la lectura.</p></div>
-  <div class="nota extra obs"><p><b>La columna de agua casi se cancela.</b> Está presente tanto al medir <i>V</i><sub>0</sub> como al medir <i>V</i>. Si la profundidad no cambia, 10 cm de agua bajan <i>P</i><sub>v</sub> entre 0,1 y 0,5 kPa, y ∆<i>H</i><sub>vap</sub> queda igual. Pesan mucho más el menisco y la presión de vapor a <i>T</i><sub>0</sub>.</p></div>
-  <div class="nota extra obs"><p><b>El aire disuelto y el orden de los pasos.</b> Medir <i>V</i><sub>0</sub> al final, como pide el procedimiento, es una ventaja: el aire que se desprendió durante el calentamiento ya está contado en <i>V</i><sub>0</sub>. Si <i>V</i><sub>0</sub> se midiera antes de calentar, todo ese aire se sumaría como si fuera vapor.</p></div>
+  <div class="nota extra"><p><b>“Solo 0,8 kPa” sí se nota.</b> A 80 °C despreciarla baja <i>P</i><sub>v</sub> en 0,4 kPa de 47 (1 %). A 50 °C la baja en 0,7 de 12,3 (casi 6 %). Como el error es mayor en una punta que en la otra, la recta se inclina: ∆<i>H</i><sub>vap</sub> pasa de 42,5 a 44,1 kJ/mol. Por eso la fórmula la resta.</p></div>
+  <div class="nota extra"><p><b>Cuánto pesa la lectura.</b> En el ejemplo, un volumen a 70 °C de 4,26 mL en lugar de 4,06 mL llevaría la presión a 31,2 kPa.</p></div>
+  <div class="nota extra"><p><b>La columna de agua casi se cancela.</b> Está presente tanto al medir <i>V</i><sub>0</sub> como al medir <i>V</i>. Si la profundidad no cambia, 10 cm de agua bajan <i>P</i><sub>v</sub> entre 0,1 y 0,5 kPa, y ∆<i>H</i><sub>vap</sub> queda igual. Pesan mucho más el menisco y la presión de vapor a <i>T</i><sub>0</sub>.</p></div>
+  <div class="nota extra"><p><b>El aire disuelto y el orden de los pasos.</b> Medir <i>V</i><sub>0</sub> al final, como pide el procedimiento, es una ventaja: el aire que se desprendió durante el calentamiento ya está contado en <i>V</i><sub>0</sub>. Si <i>V</i><sub>0</sub> se midiera antes de calentar, todo ese aire se sumaría como si fuera vapor.</p></div>
   <div class="bloque-extra" id="calc">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tu recta y tu entalpía de vaporización</h3>
-    <p class="note no-print">Sin correcciones, el cálculo es el del manual. Probá cada una y mirá cuánto cambia el resultado.</p>
+    <p class="note no-print">En el cuadro van las lecturas sin corregir: las correcciones se aplican acá. Con 0 mL y “Despreciarla” se obtiene el resultado sin corregir. Mirá cuánto cambia.</p>
     <div data-informe="Ajuste de la recta y entalpía de vaporización (21.7)" data-orden="4">
-      <div class="cond"><label class="campo">Restar por el menisco (mL)<input id="k-men" data-guardar inputmode="decimal" placeholder="0"></label><label class="campo">Agua sobre la burbuja (cm)<input id="k-col" data-guardar inputmode="decimal" placeholder="0"></label><label class="campo"><span>Presión de vapor a <i>T</i><sub>0</sub></span><select id="k-pv" data-guardar><option value="no">Despreciarla (manual)</option><option value="si">Tenerla en cuenta</option></select></label></div>
+      <div class="cond"><label class="campo">Restar por el menisco (mL)<input id="k-men" data-guardar inputmode="decimal" value="0,2"></label><label class="campo">Agua sobre la burbuja (cm)<input id="k-col" data-guardar inputmode="decimal" placeholder="0"></label><label class="campo"><span>Presión de vapor a <i>T</i><sub>0</sub></span><select id="k-pv" data-guardar><option value="si">Tenerla en cuenta</option><option value="no">Despreciarla</option></select></label></div>
       <div class="readouts" id="calc-ro"></div><div class="note" id="calc-pasos" aria-live="polite"></div></div>
   </div>
   <div class="bloque-extra">
@@ -656,7 +664,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="21.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 21</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar <i>P</i><sub>v</sub> en función de <i>t</i> y ln <i>P</i><sub>v</sub> en función de 1/<i>T</i>. Ajustar la recta, calcular ∆<i>H</i><sub>vap</sub> y compararla con el valor de tabla. Extrapolar la recta a <i>P</i><sub>v</sub> = 101,3 kPa para estimar el punto de ebullición normal.</p>
+  <p>Graficar <i>P</i><sub>v</sub> en función de <i>t</i> y ln <i>P</i><sub>v</sub> en función de 1/<i>T</i>. Ajustar la recta, calcular ∆<i>H</i><sub>vap</sub> y compararla con el valor de tabla a 65 °C (42,3 kJ mol<sup>−1</sup>). Extrapolar la recta a <i>P</i><sub>v</sub> = 101,3 kPa para estimar el punto de ebullición normal.</p>
   <div class="bloque-extra" id="graficos">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus gráficos</h3>
@@ -664,8 +672,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <div data-informe="Presión de vapor en función de la temperatura (21.8)" data-orden="5"><figure class="grafico" id="graf-p" style="margin:0 0 14px"></figure></div>
     <div data-informe="ln Pv en función de 1/T (21.8)" data-orden="6"><figure class="grafico" id="graf-l" style="margin:0"></figure><div class="note" id="graf-l-msg" aria-live="polite"></div></div>
   </div>
-  <div class="nota extra obs"><p><b>Con qué valor de tabla comparar.</b> El capítulo no da la tabla. El valor más difundido, 40,7 kJ/mol, corresponde a 100 °C y no a este intervalo. Conviene comparar con 42,3 kJ/mol (65 °C).</p></div>
-  <div class="nota extra obs"><p><b>La extrapolación no da justo 100 °C.</b> Con datos perfectos entre 50 °C y 80 °C la recta da 99,5 °C, porque la entalpía de vaporización no es del todo constante. Un resultado entre 98 °C y 101 °C es muy bueno.</p></div>
+  
+  <div class="nota extra"><p><b>La extrapolación no da justo 100 °C.</b> Con datos perfectos entre 50 °C y 80 °C la recta da 99,5 °C, porque la entalpía de vaporización no es del todo constante. Un resultado entre 98 °C y 101 °C es muy bueno.</p></div>
   <div class="pregunta" data-informe="Resultado (21.8)" data-orden="9"><label for="disc-res" style="font-weight:600">¿Los puntos de ln <i>P</i><sub>v</sub> se ven alineados? ¿Cuáles se apartan más y por qué? ¿Tu ∆<i>H</i><sub>vap</sub> es compatible con el valor de tabla? <span class="tag">Complementario</span></label><textarea id="disc-res" data-guardar></textarea></div>
 </section>
 
@@ -675,7 +683,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <li class="pregunta"><label for="q1">¿Por qué el volumen de la burbuja aumenta tanto al calentar, más de lo que predice la ley de Charles?</label><textarea id="q1" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Calculá cuánto crecerían 2,40 mL de 4 °C a 80 °C solo por la ley de Charles y comparalo con la <a href="#burbuja">burbuja del fundamento</a>. ¿Qué entró a la burbuja que antes no estaba?</p></details></li>
     <li class="pregunta"><label for="q2">¿Por qué se puede despreciar la presión de vapor cerca de 0 °C?</label><textarea id="q2" data-guardar></textarea>
-      <details><summary>Pista (complementaria)</summary><p>Compará 0,8 kPa con la presión total. Después leé la observación de <a href="#calculos">21.7</a>: ¿despreciable frente a qué?</p></details></li>
+      <details><summary>Pista (complementaria)</summary><p>Compará 0,8 kPa con la presión total. Después leé la nota de <a href="#calculos">21.7</a>: ¿despreciable frente a qué?</p></details></li>
     <li class="pregunta"><label for="q3">¿Qué representa la pendiente del gráfico de ln <i>P</i><sub>v</sub> en función de 1/<i>T</i>?</label><textarea id="q3" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Mirá la ecuación 21.1 como si fuera <i>y</i> = <i>a x</i> + <i>b</i>. ¿Qué signo tiene la pendiente y qué dice eso sobre la energía que hace falta para evaporar?</p></details></li>
     <li class="pregunta"><label for="q4">¿Por qué el agua hierve a menos de 100 °C en la montaña?</label><textarea id="q4" data-guardar></textarea>
@@ -708,7 +716,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 21, pp. 83–86, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -716,7 +724,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -806,7 +814,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1378,8 +1386,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* =========================================================
    FQ-021 · Presión de vapor del agua y ecuación de Clausius-Clapeyron
    (Tomo II, capítulo 21) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1414,7 +1422,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     return { n, p, a, b, r2: st > 0 ? 1 - sr / st : NaN, H: -a * R, uH: ua * R, te: 1000 / xe - K0 };      // a en 10³ K; H en kJ/mol
   }
 
-  /** Cálculo del manual (21.7), con correcciones opcionales. c: men (mL), col (cm), pv (sí/no) */
+  /** Cálculo de la práctica (21.7), con correcciones opcionales. c: men (mL), col (cm), pv (sí/no) */
   function presiones(t, V, V0, t0, Pa, c) {
     c = c || {}; const P = Pa + .0981 * (c.col || 0), m = c.men || 0;
     const aire = (P - (c.pv ? psat(t0) : 0)) * (V0 - m) / (V - m) * (t + K0) / (t0 + K0);
@@ -1468,12 +1476,12 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     const L = (x, y, t, x2, y2, a) => `<path class="f-lin" d="M${x} ${y - 4} L${x2} ${y2}"/><text class="f-lab" text-anchor="${a || 'start'}">${t.split('|').map((q, i) => `<tspan x="${x + (a === 'end' ? -4 : a === 'middle' ? 0 : 4)}" y="${y + i * 15}">${q}</tspan>`).join('')}</text>`;
     const montaje = `<svg viewBox="0 0 430 470" role="img" aria-label="Montaje: probeta de 10 mL invertida y sumergida en un vaso de 1 litro con agua, con agitador y termómetro, sobre una placa calefactora que marca 50,0 °C">
       ${placa(215, 404, true, 230).replace('<circle cx="0" cy="25" r="10"', '<rect x="-96" y="15" width="78" height="20" rx="3" fill="#CDEFC4" stroke="#4A5A63"/><text x="-57" y="29" text-anchor="middle" class="svg-n" style="font-weight:600;fill:#16222A"><tspan font-style="italic">T</tspan> = 50,0 °C</text><circle cx="0" cy="25" r="10"')}
-      ${vasoTras(215, 402, 200, 270, 168)}${probeta({ x: 215, y0: 192, e: 17, V: .3, w: 46, m: 2 })}
+      ${vasoTras(215, 402, 200, 270, 168)}${probeta({ x: 215, y0: 192, e: 17, V: 2.5, w: 46, m: 2 })}
       <g transform="rotate(-7 160 250)">${agitador(152, 96, 356)}</g>${termo(284, 92, 330, 50)}${vasoFr(215, 402, 200, 272)}
       ${L(78, 60, 'Agitador', 134, 104, 'end')}${L(215, 30, 'Probeta de 10 mL|(invertida)', 215, 176, 'middle').replace(/M215 26 L/, 'M215 52 L')}${L(330, 66, 'Termómetro (<tspan font-style="italic">T</tspan>)', 292, 100)}${L(334, 170, 'Aire atrapado|(2–3 mL)', 236, 194)}${L(82, 236, 'Vaso de 1 L|(con agua)', 116, 240, 'end')}${L(82, 330, 'Agua', 128, 346, 'end')}</svg>`;
-    const PF = [[740, 36], [795, 73], [852, 108], [917, 145], [982, 184], [1051, 223], [1118, 259], [1169, 288]].map(([a, b]) => [2.8 + (a - 699) / 68.7 * .04, 9 + (351 - b) / 174.4]);
-    const W = 450, H = 290, g = ejes({ W, H, x0: 2.8, x1: 3.121, y0: 9, y1: 11, px: .08, py: .4, dx: 2, dy: 1, tx: '1/<tspan font-style="italic">T</tspan> (10⁻³ K⁻¹)', ty: EJE_LN });
-    const graf = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de ln Pv en función de 1/T: ocho puntos alineados, de 10,8 a 9,4, con pendiente negativa">${g.s}<path d="M${PF.map(p => `${g.X(p[0])} ${g.Y(p[1])}`).join(' L')}" fill="none" stroke="#D0021B" stroke-width="2"/>${PF.map(p => `<circle cx="${g.X(p[0])}" cy="${g.Y(p[1])}" r="4.4" fill="#fff" stroke="#D0021B" stroke-width="2"/>`).join('')}</svg>`;
+    const PF = [80, 75, 70, 65, 60, 55, 50].map(t => [1000 / (t + K0), Math.log(psat(t))]);
+    const W = 450, H = 290, g = ejes({ W, H, x0: 2.8, x1: 3.121, y0: 2.2, y1: 4.2, px: .08, py: .4, dx: 2, dy: 1, tx: '1/<tspan font-style="italic">T</tspan> (10⁻³ K⁻¹)', ty: EJE_LN });
+    const graf = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de ln Pv en función de 1/T: siete puntos alineados, de 3,9 a 2,5, con pendiente negativa">${g.s}<path d="M${PF.map(p => `${g.X(p[0])} ${g.Y(p[1])}`).join(' L')}" fill="none" stroke="#D0021B" stroke-width="2"/>${PF.map(p => `<circle cx="${g.X(p[0])}" cy="${g.Y(p[1])}" r="4.4" fill="#fff" stroke="#D0021B" stroke-width="2"/>`).join('')}</svg>`;
     const fr = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
     const form = `<div class="f-form"><div class="fila"><span><span>ln P<sub>v</sub> = −</span> ${fr('∆H<sub>v</sub>', 'R · T')} + C</span></div><div class="fila"><span><span>P<sub>v</sub> = P<sub>atm</sub> − P<sub>aire</sub></span></span><span><span>P<sub>aire</sub> =</span> ${fr('n R T', 'V')}</span></div><small><i>n</i> se calcula a 3–5 °C, donde ${PV} es casi nula.</small></div>`;
     const mini = (x, y0) => `${vasoTras(x, 78, 44, 60, 36)}${probeta({ x, y0, e: 2, V: 1, w: 11 })}${vasoFr(x, 78, 44, 54)}`;
@@ -1589,7 +1597,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   const SIM = Object.assign({ est: null, lec: [], v0: null, notas: [] }, LD.obtener('sim', {}));
   (function simEnsayo() {
     const raiz = $('#sim-ens');
-    raiz.innerHTML = `<h3>1 · La burbuja en la probeta <span class="ref manual">Pasos 1 a 5</span></h3>
+    raiz.innerHTML = `<h3>1 · La burbuja en la probeta <span class="ref sec">Pasos 1 a 5</span></h3>
       <p class="note">Atrapá la burbuja, calentá y después leé vos las dos escalas mientras el agua se enfría. Se termina con hielo, para contar el aire.</p>
       <div class="cond" id="se1-prep">
         <label class="campo"><span>Burbuja a ${TAMB} °C (lectura): <b id="s1-viv"></b></span><input type="range" id="s1-vi" min="1.5" max="6" step="0.1" value="3"></label>
@@ -1610,7 +1618,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       <div id="s1-tab" style="margin-top:12px"></div>
       <div class="botones" style="margin-top:12px"><a class="btn ghost sm" href="#datos">Ir al cuadro 21.1</a><button class="btn ghost sm" type="button" id="b1-ej">Completar con un ensayo bien hecho</button><button class="btn warn sm" type="button" id="b1-cero">Empezar de nuevo</button></div>
       <p class="modelo"><b>Modelo.</b> Aire y vapor saturado como gases ideales; la burbuja está ${COL} cm bajo la superficie. El vaso tiene 850 g de agua sobre una placa de ${POT} W. La escala marca ${num(MEN, 1)} mL de más por el menisco invertido.
-        <b>Valores que no son del manual:</b> la presión de vapor (ecuación de Buck, cotejada con tablas) y los ${num(MEN, 1)} mL del menisco, que es la corrección que usan otras guías de esta experiencia y coincide con la forma calculada del menisco en un tubo de 1,1 cm. <b>Estimados:</b> las pérdidas de calor, el tiempo de respuesta de la burbuja (20 s agitando, 2 min sin agitar), los ${num(CAP, 1)} mL hasta la boca y el 3 % de aire que suelta el agua de canilla.</p>`;
+        <b>Valores del modelo:</b> la presión de vapor (ecuación de Buck, cotejada con tablas) y los ${num(MEN, 1)} mL del menisco, que es la corrección que usan otras guías de esta experiencia y coincide con la forma calculada del menisco en un tubo de 1,1 cm. <b>Estimados:</b> las pérdidas de calor, el tiempo de respuesta de la burbuja (20 s agitando, 2 min sin agitar), los ${num(CAP, 1)} mL hasta la boca y el 3 % de aire que suelta el agua de canilla.</p>`;
     let E = new Ensayo(SIM.est || {}), ocupado = false;
     const msg = (h, mal) => { const m = $('#s1-msg'); m.innerHTML = h; m.classList.toggle('mal', !!mal); };
     const guardar = () => { SIM.est = Object.assign({}, E); LD.poner('sim', SIM); };
@@ -1711,12 +1719,12 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     const raiz = $('#sim-err'), D = [['v', 'Aire a <i>T</i><sub>0</sub>', 1, 4, .1, 2.4, 1, ' mL'], ['u', 'Error de lectura al azar', .01, .1, .01, .05, 2, ' mL'], ['men', 'Menisco sin corregir', 0, .3, .05, .2, 2, ' mL'], ['t0', 'Temperatura <i>T</i><sub>0</sub>', 1, 25, 1, 4, 0, ' °C'], ['col', 'Agua sobre la burbuja', 0, 20, 1, 0, 0, ' cm'], ['dt', 'Burbuja menos termómetro', -2, 2, .1, 0, 1, ' °C'], ['air', 'Aire que entra entre 80 °C y 50 °C', 0, 5, .5, 0, 1, ' %']];
     raiz.innerHTML = `<h3><span>2 · ¿Cuánto pesa cada error en ${DH}?</span></h3>
       <p class="note">Mové un control por vez. Los puntos son un ensayo sin errores al azar. Las barras muestran qué ${DH} obtendrían 400 grupos con el mismo equipo y el error de lectura elegido.</p>
-      <div class="botones" id="s2-pre"><button class="btn ghost sm" type="button" data-p="0">Sin errores sistemáticos</button><button class="btn ghost sm" type="button" data-p="1">Como en el manual, sin corregir</button><button class="btn ghost sm" type="button" data-p="2">Corrigiendo solo el menisco</button></div>
+      <div class="botones" id="s2-pre"><button class="btn ghost sm" type="button" data-p="0">Sin errores sistemáticos</button><button class="btn ghost sm" type="button" data-p="1">Sin corregir ninguno</button><button class="btn ghost sm" type="button" data-p="2">Corrigiendo solo el menisco</button></div>
       <div class="cond">${D.map(d => `<label class="campo"><span>${d[1]}: <b id="s2-${d[0]}v"></b></span><input type="range" id="s2-${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}" value="${d[5]}"></label>`).join('')}</div>
-      <label class="check"><input type="checkbox" id="s2-desp" checked> <span>Despreciar la presión de vapor a <i>T</i><sub>0</sub>, como en 21.7</span></label>
+      <label class="check"><input type="checkbox" id="s2-desp" checked> <span>Despreciar la presión de vapor a <i>T</i><sub>0</sub></span></label>
       <div class="cols c-11 dos" style="gap:14px;margin:12px 0"><figure class="grafico" id="s2-g" style="margin:0"></figure><figure class="grafico" id="s2-h" style="margin:0"></figure></div>
       <div class="readouts" id="s2-ro"></div><div class="explain" id="s2-msg" style="margin-top:12px" aria-live="polite"></div>
-      <p class="modelo"><b>Modelo.</b> Siete lecturas, de 80 °C a 50 °C, y el cálculo del manual a 101,3 kPa. El error al azar se reparte por igual dentro de ± el valor elegido, en todas las lecturas y en <i>V</i><sub>0</sub>. La presión de vapor verdadera es la de la ecuación de Buck, que no figura en el capítulo.</p>`;
+      <p class="modelo"><b>Modelo.</b> Siete lecturas, de 80 °C a 50 °C, y el cálculo de la práctica a 101,3 kPa. El error al azar se reparte por igual dentro de ± el valor elegido, en todas las lecturas y en <i>V</i><sub>0</sub>. La presión de vapor verdadera es la de la ecuación de Buck, que no figura en el capítulo.</p>`;
     function pintar() {
       const o = { desp: $('#s2-desp').checked }; D.forEach(d => { o[d[0]] = +$('#s2-' + d[0]).value; $(`#s2-${d[0]}v`).textContent = sig(o[d[0]], d[6]) + d[7]; });
       const p = ensayoCon(o), f = recta(p), g = ejes({ W: 420, H: 320, x0: 2.8, x1: 3.12, y0: 1, y1: 4.2, px: .1, py: .5, dx: 1, dy: 1, tx: EJE_X, ty: EJE_LN });
@@ -1741,12 +1749,12 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
      ======================================================= */
   (function simEbull() {
     const raiz = $('#sim-eb'), LUG = [['Nivel del mar', pAlt(0)], ['Mendoza (750 m)', pAlt(750)], ['Salta (1190 m)', pAlt(1190)], ['La Quiaca (3440 m)', pAlt(3440)], ['Olla a presión', 200]];
-    raiz.innerHTML = `<h3>3 · ¿A qué temperatura hierve el agua? <span class="ref manual">Preguntas 4 y 5</span></h3>
+    raiz.innerHTML = `<h3>3 · ¿A qué temperatura hierve el agua? <span class="ref sec">Preguntas 4 y 5</span></h3>
       <p class="note">El agua hierve cuando su presión de vapor iguala la presión externa.</p>
       <div class="botones" id="s3-pre">${LUG.map((l, i) => `<button class="btn ghost sm" type="button" data-i="${i}">${l[0]}</button>`).join('')}</div>
       <label class="campo" style="margin-top:12px"><span>Presión externa: <b id="s3-pv"></b></span><input type="range" id="s3-p" min="40" max="210" step="0.5" value="101.5"></label>
       <figure class="grafico" id="s3-g" style="margin:12px 0"></figure><div class="readouts" id="s3-ro"></div><div class="explain" id="s3-msg" style="margin-top:12px" aria-live="polite"></div>
-      <p class="modelo"><b>Modelo.</b> Presión de vapor por la ecuación de Buck y presión según la altura por la atmósfera estándar (el valor de cada día cambia alrededor de ese promedio). <b>Valores que no son del manual:</b> las alturas de las ciudades y los 200 kPa de la olla, que es un valor típico: 101 kPa de la atmósfera más unos 100 de la válvula.</p>`;
+      <p class="modelo"><b>Modelo.</b> Presión de vapor por la ecuación de Buck y presión según la altura por la atmósfera estándar (el valor de cada día cambia alrededor de ese promedio). <b>Valores del modelo:</b> las alturas de las ciudades y los 200 kPa de la olla, que es un valor típico: 101 kPa de la atmósfera más unos 100 de la válvula.</p>`;
     let P = 101.325;
     function pintar() {
       const t = tEb(P), g = ejes({ W: 760, H: 340, x0: 40, x1: 130, y0: 0, y1: 220, px: 10, py: 20, tx: 'Temperatura (°C)', ty: 'Presión (kPa)' });
@@ -1821,7 +1829,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     const dif = Math.abs(f.H - 42.5), sin = d.men || d.col || d.pv;
     const man = sin ? recta(S.map(q => [q.t, presiones(q.t, q.V, d.V0, d.t0, d.Pa).pv])) : null;
     $('#calc-pasos').innerHTML = `<p><i>a</i> = <b>${sig(f.a * 1000, 0)} K</b> (ecuación A.2 del anexo A.5.7, con ${f.n} puntos). ${DH} = ${num(-f.a * 1000, 0)} × 8,314 = <b>${num(f.H * 1000, 0)} J mol<sup>−1</sup> = ${num(f.H, 1)} ${UN}</b>.</p>
-      ${man ? `<p>Sin las correcciones, con el cálculo del manual, daba ${num(man.H, 1)} ${UN}.</p>` : `<p>Es el cálculo del manual. ${f.H > 44 ? 'Dio alto: el menisco invertido y la presión de vapor a <i>T</i><sub>0</sub> llevan los dos hacia arriba. Probá corregirlos.' : ''}</p>`}
+      ${man ? `<p>Sin las correcciones daba ${num(man.H, 1)} ${UN}.</p>` : `<p>Es el cálculo sin correcciones. ${f.H > 44 ? 'Dio alto: el menisco invertido y la presión de vapor a <i>T</i><sub>0</sub> llevan los dos hacia arriba. Probá corregirlos.' : ''}</p>`}
       <p>${f.n < 5 ? 'Con tan pocos puntos el resultado es poco confiable.' : dif <= 2 * U.tot ? '<span class="bien">El resultado es compatible con 42,5, que es lo que da la recta con valores de tabla entre 50 °C y 80 °C (diferencia menor que dos incertidumbres).</span>' : '<span class="err">La diferencia con 42,5, el valor de la recta con datos de tabla, supera dos incertidumbres: hay que buscar un error sistemático.</span>'}${neg ? ` Quedaron afuera ${neg} filas con ${PV} negativa.` : ''}</p>
       <p>El ± propaga (anexo A.5.6) una lectura de ±0,05 mL en cada volumen. La de <i>V</i><sub>0</sub> sola aporta ${num(U.v0, 1)} ${UN} y las de <i>V</i>, ${num(U.v, 1)}. Un error en <i>V</i><sub>0</sub> mueve todos los puntos a la vez: la recta puede salir muy prolija (la dispersión de los puntos daría apenas ± ${num(f.uH, 1)}) y estar corrida. No incluye el menisco ni otros errores sistemáticos.</p>`;
   }

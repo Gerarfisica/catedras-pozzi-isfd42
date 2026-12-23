@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -574,7 +582,7 @@ table.reg.cuad{table-layout:fixed}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -615,7 +623,7 @@ table.reg.cuad{table-layout:fixed}
   <p><b>Materia grasa (Gerber modificado).</b> Se aplica a la carne el método de Gerber de la leche (QAl-021). El ácido sulfúrico disuelve las proteínas y libera la grasa, que se separa por centrifugación en el butirómetro. Como la escala está calibrada para 11 g de leche y se usan 2,75 g de carne (la cuarta parte), la lectura se multiplica por 4.</p>
   <figure>
     <div class="grafico" id="comp-graf"></div>
-    <figcaption><span class="tag">Complementario</span> Composición de las tres muestras conocidas del laboratorio virtual, la misma de QAl-035. La hamburguesa reúne los ejemplos del manual en los capítulos 64, 65 y 67. La humedad de la salchicha es la del ejemplo del capítulo 30. El resto es supuesto, con valores típicos.</figcaption>
+    <figcaption><span class="tag">Complementario</span> Composición de las tres muestras conocidas del laboratorio virtual, la misma de QAl-035. La hamburguesa reúne los ejemplos de la práctica en los capítulos 64, 65 y 67. La humedad de la salchicha es la del ejemplo del capítulo 30. El resto es supuesto, con valores típicos.</figcaption>
   </figure>
   <div class="nota extra"><p><b>El factor depende del alimento.</b> El cuadro A.24 da 6,25 para carnes, 6,38 para leche, 5,70 para trigo y 5,71 para soja. En un producto cárnico con soja agregada, 6,25 es una convención.</p></div>
 </section>
@@ -632,17 +640,16 @@ table.reg.cuad{table-layout:fixed}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="67.3, 67.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 67</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza analítica, balones de Kjeldahl, digestor o calentador eléctrico bajo campana (o con sistema de extracción de humos), equipo de destilación con trampa antiarrastre y ampolla de decantación, refrigerante, erlenmeyers de 500 mL, bureta de 50 mL, butirómetros para leche con tapones, centrífuga Gerber, baño María a 65 °C, varilla y vasos de precipitados.</p>
+  <p><b>Materiales.</b> Balanza analítica, balones de Kjeldahl, digestor o calentador eléctrico bajo campana (o con sistema de extracción de humos), equipo de destilación con trampa antiarrastre y ampolla de decantación, refrigerante, erlenmeyers de 500 mL, bureta de 50 mL, butirómetros para leche con tapones, centrífuga Gerber, baño María a 65 °C, varilla y vasos de precipitados, pipeta aforada de 50 mL, embudo pequeño, balón de destilación de 1 L, dosificadores para los ácidos y el alcohol, paño, guantes resistentes y protector facial.</p>
   <p><b>Reactivos.</b> Muestras de carne picada; sulfato de potasio; sulfato de cobre(II); ácido sulfúrico concentrado (densidad 1,82); NaOH al 40 %; H<sub>2</sub>SO<sub>4</sub> 0,5 N y NaOH 0,5 N valorados; rojo de metilo; piedra pómez; alcohol amílico Gerber; H<sub>2</sub>SO<sub>4</sub> al 20 %; y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>También hacen falta</b> una pipeta aforada de 50 mL (el paso 5 pide 50,00 mL), un embudo pequeño, dosificadores para los ácidos y el alcohol, un paño, guantes resistentes y protector facial.</p>
+  <div class="nota extra">
     <p><b>La bureta de 50 mL queda justa para el blanco.</b> Con las dos soluciones a 0,5 N, el blanco gasta casi 50 mL (49,90 en el ejemplo). Si el NaOH es apenas más diluido que el ácido, no alcanza y hay que recargarla. Conviene preparar el NaOH un poco más concentrado, o usar 40,00 mL de ácido en la muestra y en el blanco.</p>
   </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 67.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 67.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd>
@@ -653,8 +660,8 @@ table.reg.cuad{table-layout:fixed}
       <dt>Indicaciones de peligro</dt><dd>Ninguna (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl>
-      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd>
+      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H302, H318, H410</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd>
@@ -677,13 +684,12 @@ table.reg.cuad{table-layout:fixed}
       <dt>Indicaciones de peligro</dt><dd>H225 por el etanol; el sólido no suele clasificarse (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Alcohol isoamílico (alcohol amílico para Gerber) (C<sub>5</sub>H<sub>11</sub>OH)</h4><dl>
-      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H226, H332, H335 (preliminar)</dd>
+      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS05 GHS07 GHS09"></span>GHS02 (llama), GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H226, H315, H318, H332, H335, H411 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs">
-    <p><b>Sulfato de cobre: falta el daño ocular grave.</b> La clasificación armonizada europea del pentahidratado (Reglamento 2016/1179) es H302, H318 y H410, con GHS05 además de GHS07 y GHS09. H318 es más grave que el H319 de la ficha.</p>
-    <p><b>Ácido de densidad 1,82.</b> Tiene cerca de 91 % de H<sub>2</sub>SO<sub>4</sub>, no 95 % a 98 % como dice la ficha. Los peligros son los mismos.</p>
+  <div class="nota extra">
+    <p><b>Ácido de densidad 1,82.</b> Tiene cerca de 91 % de H<sub>2</sub>SO<sub>4</sub>. Los peligros son los mismos que los del concentrado de 95 % a 98 %.</p>
   </div>
   <div class="nota extra"><p><b>Qué dicen los códigos.</b> H225 y H226: líquido y vapores muy inflamables, e inflamables. H290: puede ser corrosivo para los metales. H302: nocivo en caso de ingestión. H314: provoca quemaduras graves en la piel y lesiones oculares graves. H315: provoca irritación cutánea. H318: provoca lesiones oculares graves. H319: provoca irritación ocular grave. H332: nocivo si se inhala. H335: puede irritar las vías respiratorias. H410: muy tóxico para los organismos acuáticos, con efectos duraderos.</p></div>
 </section>
@@ -693,54 +699,42 @@ table.reg.cuad{table-layout:fixed}
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <figure>
     <div class="fig671" id="fig671"></div>
-    <figcaption><b>Figura 67.1:</b> Proteínas por el método de Kjeldahl y grasa por el método de Gerber.</figcaption>
+    <figcaption><b>Figura 67.1:</b> Proteínas por el método de Kjeldahl y grasa por el método de Gerber. El tubo del refrigerante termina dentro del ácido y la trampa está en el camino del vapor. El balón se digiere inclinado. El tapón del butirómetro va en la boca ancha.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>En la figura, el refrigerante no llega al ácido.</b> El texto pide el extremo sumergido (paso 5), y es lo que evita que se escape amoníaco. Además, la trampa antiarrastre aparece a un costado: tiene que estar en el camino del vapor, entre el balón y el refrigerante.</p>
-    <p><b>El rótulo “0,5 g de CuSO<sub>4</sub> y K<sub>2</sub>SO<sub>4</sub>” puede confundir.</b> Son 0,5 g de sulfato de cobre y 10 g de sulfato de potasio (paso 1). El balón se dibuja derecho y el paso 3 lo pide inclinado.</p>
-    <p><b>El tapón del butirómetro está del lado equivocado.</b> Va en la boca del cuerpo ancho, no en el cuello graduado, que es cerrado. Es lo mismo que pasa en la figura 50.1 (QAl-021).</p>
-  </div>
-  <h3 class="parte"><span class="num">Parte 1</span>Proteínas (Kjeldahl)</h3>
+    <h3 class="parte"><span class="num">Parte 1</span>Proteínas (Kjeldahl)</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar exactamente unos 2 g de muestra (con precisión de 1 mg), 10 g de sulfato de potasio y 0,5 g de sulfato de cobre(II), y transferirlos al balón de Kjeldahl.<br><a class="ir no-print" href="#sim-kj">Practicarlo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar 25 mL de ácido sulfúrico concentrado, arrastrando las partículas del cuello. Colocar un embudo pequeño en la boca del balón y mezclar.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Bajo campana, colocar el balón inclinado en el calentador y calentar muy suavemente hasta que cese la espuma. Luego aumentar el calor hasta ebullición suave. Continuar 30 minutos después de que el líquido quede límpido y celeste (en total, de 90 a 120 minutos).</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Dejar enfriar. Diluir con cuidado con 200 mL de agua, agregando el agua de a poco y enfriando, y trasvasar al balón de destilación con piedra pómez.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Colocar en el erlenmeyer colector 50,00 mL de H<sub>2</sub>SO<sub>4</sub> 0,5 N y gotas de rojo de metilo, con el extremo del refrigerante sumergido.</div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Agregar desde la ampolla NaOH al 40 % hasta alcalinidad (aparece un precipitado pardo oscuro de óxido de cobre). Cerrar la llave de inmediato.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Agregar desde la ampolla (cargada con 100 mL) NaOH al 40 % hasta alcalinidad (aparece un precipitado pardo oscuro de óxido de cobre). Cerrar la llave de inmediato.</div></li>
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Destilar a fuego moderado hasta recoger 150 a 200 mL. Retirar el colector antes de apagar el calentamiento, para evitar que el líquido retroceda.</div></li>
-    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Titular el exceso de ácido con NaOH 0,5 N hasta el viraje de rojo a amarillo. Hacer un blanco con todos los reactivos y sin muestra.</div></li>
+    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Titular el exceso de ácido con NaOH 0,5 N hasta el viraje de rojo a amarillo. Hacer un blanco con todos los reactivos, también el sulfato de cobre, y sin muestra.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Cuánto NaOH preparar.</b> El paso 6 no da una cantidad. Después de digerir 2 g de hamburguesa quedan unos 0,34 mol de H<sub>2</sub>SO<sub>4</sub>, que piden cerca de 50 mL de NaOH al 40 % en masa. El blanco no gasta ácido en la digestión y pide unos 60 mL. Si el 40 % es masa en volumen, son 70 y 85 mL. Conviene tener 100 mL en la ampolla y un balón de destilación de 1 L.</p>
-    <p><b>El color guía solo si hay cobre.</b> En el blanco también hay que ponerlo: sin él no aparece el precipitado que avisa que el medio es alcalino.</p>
+  <div class="nota extra">
+    <p><b>Cuánto NaOH hace falta.</b> Depende de la muestra: 2 g de hamburguesa piden cerca de 50 mL de NaOH al 40 % en masa, o 70 mL si el 40 % es masa en volumen. El blanco no gasta ácido en la digestión y pide más: unos 60 u 85 mL. Se agrega hasta que aparece el precipitado, no una cantidad fija.</p>
   </div>
   <h3 class="parte"><span class="num">Parte 2</span>Materia grasa (Gerber modificado)</h3>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Pesar 2,75 g de muestra en un vaso, agregar 5 mL de agua a 60 °C a 70 °C y mezclar.<br><a class="ir no-print" href="#sim-gb">Practicarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Agregar 10 mL de ácido sulfúrico (densidad 1,82) y desleír la carne con la varilla.</div></li>
-    <li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Trasvasar al butirómetro, lavando el vaso con 2 o 3 porciones de 1 a 2 mL de agua caliente. Agregar 1 mL de alcohol amílico (y agua caliente si hace falta).</div></li>
+    <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Bajo campana y con protector facial, agregar de a poco, revolviendo, 10 mL de ácido sulfúrico (densidad 1,82) y desleír la carne con la varilla.</div></li>
+    <li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Trasvasar al butirómetro, lavando el vaso con 2 o 3 porciones de 1 mL de agua caliente. Agregar 1 mL de alcohol amílico (y agua caliente si hace falta).</div></li>
     <li class="paso"><input type="checkbox" id="p12" data-guardar aria-label="Paso 12 realizado"><span class="n">12</span><div>Tapar, envolver en un paño, invertir varias veces y centrifugar 10 min.</div></li>
     <li class="paso"><input type="checkbox" id="p13" data-guardar aria-label="Paso 13 realizado"><span class="n">13</span><div>Colocar 10 min en baño a 65 °C. Completar el volumen con H<sub>2</sub>SO<sub>4</sub> al 20 % y centrifugar de 5 a 10 minutos más, hasta que la grasa quede clara y bien separada.</div></li>
-    <li class="paso"><input type="checkbox" id="p14" data-guardar aria-label="Paso 14 realizado"><span class="n">14</span><div>Llevar la base de la columna de grasa al cero con el tapón, leer y multiplicar por 4.</div></li>
+    <li class="paso"><input type="checkbox" id="p14" data-guardar aria-label="Paso 14 realizado"><span class="n">14</span><div>Volver a colocar 5 min en el baño a 65 °C. Llevar la base de la columna de grasa al cero con el tapón, leer y multiplicar por 4.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>El ácido va de a poco (paso 10).</b> Volcar 10 mL de ácido concentrado sobre agua a 65 °C libera unos 5 kJ (estimación): alcanza para pasar los 100 °C, hervir y salpicar. Hay que agregarlo lento, revolviendo, bajo campana y con protector facial.</p>
-    <p><b>Tres lavados de 2 mL no entran (paso 11).</b> La carne, el agua, el ácido y el alcohol ya suman unos 18 mL. En la leche, el butirómetro recibe unos 22 mL (10 + 11 + 1). Quedan unos 4 mL para lavar: por ejemplo, tres porciones de 1 mL.</p>
-    <p><b>Falta un baño antes de leer (paso 14).</b> El baño a 65 °C se hace antes del segundo centrifugado, y en esa vuelta el tubo se enfría. En QAl-021 se vuelve al baño y recién después se lee. Conviene hacer lo mismo.</p>
-  </div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="67.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 67</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p>La digestión de Kjeldahl libera vapores de SO<sub>2</sub> y SO<sub>3</sub>, muy tóxicos y corrosivos: solo bajo campana o con extractor de humos, nunca sin vigilancia. El ácido sulfúrico concentrado y el NaOH al 40 % producen quemaduras graves: usar guantes resistentes, protector facial y guardapolvo. Al diluir el digerido, agregar el agua lentamente y en frío. En la destilación, evitar el retroceso del líquido. Para el Gerber, ver QAl-021.</p>
-  <p><b>Residuos:</b> el contenido del balón de destilación (alcalino, con cobre) se neutraliza y se recoge en el frasco de metales pesados; los butirómetros se vacían sobre agua y se neutralizan (anexo A.3).</p>
+  <p><b>Residuos:</b> el contenido del balón de destilación (alcalino, con cobre) se deja enfriar, se lleva de a poco a pH 9 a 10 y se separa el sólido, que se recoge en el frasco de metales pesados; el líquido se neutraliza; los butirómetros se vacían sobre agua y se neutralizan (anexo A.3).</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Diluir es la excepción a la regla.</b> Lo habitual es agregar el ácido sobre el agua. En el paso 4 se hace al revés, porque el ácido ya está en el balón: por eso importa que esté frío, que el agua vaya de a poco y que se enfríe por fuera. Otra opción es volcar el digerido frío, en porciones, sobre los 200 mL de agua, y enjuagar el balón.</p>
-  <p><b>Lo que queda en el balón es muy corrosivo.</b> Tiene NaOH sobrante y está caliente. Hay que dejarlo enfriar antes de neutralizar. Al llegar a pH 9 a 10, el cobre queda como sólido y se separa (A.3.3).</p></div>
+  <div class="nota extra"><p><b>Diluir es la excepción a la regla.</b> Lo habitual es agregar el ácido sobre el agua. En el paso 4 se hace al revés, porque el ácido ya está en el balón: por eso importa que esté frío, que el agua vaya de a poco y que se enfríe por fuera. Otra opción es volcar el digerido frío, en porciones, sobre los 200 mL de agua, y enjuagar el balón.</p></div>
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -782,12 +776,10 @@ table.reg.cuad{table-layout:fixed}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 67</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula ec"><span><span class="up">% proteínas =</span> <span class="frac"><span>(<i>V</i><sub>b</sub> − <i>V</i><sub>m</sub>) <i>N</i> × 14,007 × <i>F</i></span><span><i>m</i> (g) × 10</span></span></span><span>(<i>F</i> = 6,25)</span><span class="up eq-n">(67.1)</span></div>
   <p><b>Ejemplo.</b> Con 2,000 g de carne, <i>V</i><sub>b</sub> = 49,90 mL, <i>V</i><sub>m</sub> = 40,76 mL y <i>N</i> = 0,5000 N: % proteínas = 9,14 × 0,5000 × 14,007 × 6,25/20,00 = 20,0 %.</p>
-  <p><b>Grasa:</b> % grasa = lectura × 4. Por ejemplo, una lectura de 3,1 corresponde a 12,4 %.</p>
-  <p><b>Fuentes de error:</b> digestión incompleta (nitrógeno no convertido), pérdida de amoníaco por fugas o por alcalinización lenta, arrastre de NaOH al destilado (resultados altos), retroceso del líquido, nitrógeno no proteico (el factor 6,25 sobreestima las proteínas si hay otros compuestos nitrogenados) y muestra no homogénea.</p>
-  <div class="nota extra obs">
-    <p><b>El 4 vale solo para 2,75 g justos.</b> En general, % grasa = lectura × 11/<i>m</i>. Con 2,80 g el factor es 3,93. El cuadro 67.1 no pide esa masa: la agregamos.</p>
+  <p><b>Grasa:</b> % grasa = lectura × 11/<i>m</i>, con la masa de carne en gramos; si se pesan 2,75 g justos, lectura × 4. Por ejemplo, una lectura de 3,1 corresponde a 12,4 %.</p>
+  <p><b>Fuentes de error:</b> digestión incompleta (nitrógeno no convertido) y pérdida de amoníaco por fugas o por alcalinización lenta (resultados bajos), arrastre de NaOH al destilado (resultados altos), retroceso del líquido (hay que repetir), nitrógeno no proteico (el factor 6,25 sobreestima las proteínas si hay otros compuestos nitrogenados) y muestra no homogénea.</p>
+  <div class="nota extra">
     <p><b>Una división chica del butirómetro son 0,4 % de grasa.</b> La escala tiene divisiones de 0,1, y el error de lectura también se multiplica por 4. El ejemplo queda en (12,4 ± 0,3) %.</p>
-    <p><b>El sentido de los otros errores.</b> La digestión incompleta y la pérdida de amoníaco dan resultados bajos. El retroceso no desvía el resultado: arruina la determinación.</p>
   </div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
@@ -797,7 +789,7 @@ table.reg.cuad{table-layout:fixed}
       <div id="u-tab"></div>
     </div>
     <div class="botones no-print" style="margin-top:12px"><button class="btn sm" type="button" id="c-ver">Comprobar mis cálculos</button></div>
-    <p class="explain no-print" id="c-msg" aria-live="polite" style="margin-top:12px">Calculá con la ecuación 67.1 y con el factor 4, y escribí los resultados.</p>
+    <p class="explain no-print" id="c-msg" aria-live="polite" style="margin-top:12px">Calculá con la ecuación 67.1 y con el factor 11/<i>m</i>, y escribí los resultados.</p>
     <p class="note">Incertidumbres: ± 0,05 mL en cada lectura de la bureta y ± 0,05 en cada posición de la columna de grasa, combinadas en cuadratura. No incluyen la valoración del NaOH, la falta de homogeneidad ni las pérdidas: eso lo muestra, en parte, el duplicado.</p>
   </div>
   <div class="pregunta" data-informe="Análisis de errores (67.7)" data-orden="7">
@@ -810,8 +802,8 @@ table.reg.cuad{table-layout:fixed}
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="67.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 67</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
   <p>Comparar las proteínas y la grasa con los valores promedio de la carne (19 % a 22 % de proteínas en carne magra) y con los límites del Código Alimentario Argentino para el producto analizado (por ejemplo, el contenido máximo de grasa en hamburguesas o en carne picada). Indicar el artículo consultado.</p>
-  <div class="nota extra obs">
-    <p><b>Para la carne picada no encontramos un máximo de grasa en el Código.</b> El artículo 255 la define, y en el texto que consultamos no fija un porcentaje. El de la hamburguesa sí existe: 20 %, como promedio del lote. Está en el artículo 354 bis, que en 2023 ocupó el lugar del 330.</p>
+  <div class="nota extra">
+    <p><b>El límite de grasa es el de la hamburguesa.</b> Es 20 %, como promedio del lote (artículo 354 bis). El artículo 255 define la carne picada sin fijar un porcentaje.</p>
     <p><b>Un resultado no es un lote.</b> El 20 % se refiere al promedio del lote. Una sola hamburguesa por encima no alcanza para decir que no cumple.</p>
   </div>
   <div class="bloque-extra">
@@ -827,8 +819,8 @@ table.reg.cuad{table-layout:fixed}
       <figure class="grafico" id="r-graf" style="margin:14px 0 0"></figure>
       <p class="note" id="r-nota" aria-live="polite" style="margin-top:10px"></p>
     </div>
-    <p class="note">La humedad y las cenizas son optativas. Con ellas se ve si los cuatro análisis suman 100 y si puede haber agua agregada. Si no hiciste QAl-035, para la hamburguesa del manual son 64,6 % y 3,0 %.</p>
-    <details class="abre no-print"><summary>Valores que encontramos en el Código</summary>
+    <p class="note">La humedad y las cenizas son optativas. Con ellas se ve si los cuatro análisis suman 100 y si puede haber agua agregada. Si no hiciste QAl-035, para la hamburguesa del ejemplo son 64,6 % y 3,0 %.</p>
+    <details class="abre no-print"><summary>Valores del Código</summary>
       <div class="tabla-wrap"><table class="reg fina"><thead><tr><th>Producto</th><th>Qué se limita</th><th>Máximo</th><th>Artículo</th></tr></thead><tbody>
         <tr><th scope="row">Hamburguesa</th><td>grasa, promedio del lote</td><td>20 %</td><td>354 bis</td></tr>
         <tr><th scope="row">Chacinados en general</th><td>materias grasas en el producto terminado</td><td>50 %</td><td>319</td></tr>
@@ -884,7 +876,7 @@ table.reg.cuad{table-layout:fixed}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 67, pp. 285–289, y anexos A.3, A.5 y A.8; ejemplos de los capítulos 64 y 65. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -892,7 +884,7 @@ table.reg.cuad{table-layout:fixed}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -982,7 +974,7 @@ table.reg.cuad{table-layout:fixed}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1425,7 +1417,7 @@ table.reg.cuad{table-layout:fixed}
 /* =========================================================
    QAl-038 · Proteínas y materia grasa en carnes (Tomo IV, capítulo 67)
    Recursos propios. Todo lo que se arma aquí es material
-   complementario; el texto del manual está en index.html.
+   complementario; el texto de la práctica está en index.html.
    Dibujos adaptados de QAl-021 (butirómetro), QAl-027 (bureta) y
    QAl-035 (muestras de carne, balanza).
    ========================================================= */
@@ -1576,22 +1568,19 @@ table.reg.cuad{table-layout:fixed}
   (function figura() {
     const az = (x, y) => `<path d="M${x} ${y - 5} h14 v-8 l15 13 l-15 13 v-8 h-14 z" fill="#1F5FD0"/>`;
     const R = (x, y, w, ls, a, b, c, d) => (a !== undefined ? `<path class="f-l" d="M${a} ${b} L${c} ${d}"/><circle cx="${c}" cy="${d}" r="2.6" fill="#16222A"/>` : '') + rotulo(x, y, w, ls);
-    /* tubo como en la figura: tapón arriba, del lado del cuello graduado, y punta abajo */
-    const tubo = (o) => { const id = 'fg' + (++nid), p = 'M-12 14 V118 L-8 140 V236 L0 258 L8 236 V140 L12 118 V14 Z'; let m = ''; for (let i = 0; i <= 20; i++) m += `<path d="M${i < 9 ? 12 : 8} ${26 + i * 10} h${i % 5 ? -5 : -9}" stroke="#16222A"/>`;
-      return `<clipPath id="${id}"><path d="${p}"/></clipPath><path d="${p}" fill="#F7FBFD"/><rect x="-14" y="${o.a}" width="28" height="${o.b - o.a}" fill="#F6CE36" clip-path="url(#${id})"/><path d="${p}" fill="none" stroke="#5F7F93" stroke-width="2"/>${m}<rect x="-16" y="-4" width="32" height="20" rx="3" fill="#D83A24" stroke="#7E2415"/>${o.num ? [0, 1, 2, 3, 4].map(i => `<text x="18" y="${40 + i * 45}" class="f-n">${i}</text>`).join('') : ''}`; };
     const pan = (cl, t, vb, lab, c) => `<div class="p67 ${cl}">${t ? `<h5>${t}</h5>` : ''}<svg viewBox="${vb}" role="img" aria-label="${lab}">${c}</svg></div>`;
-    const dig = `<path d="M70 20 H266 L286 40 V262 H50 V40 Z" fill="#DDE6EA" stroke="#4A5A63" stroke-width="2"/><rect x="66" y="50" width="204" height="180" fill="#EDF4F7" stroke="#8A9AA3"/><path d="M130 30 h76 M130 37 h76" stroke="#4A5A63" stroke-width="2"/><rect x="60" y="246" width="216" height="58" rx="5" class="met"/>${[92, 132, 172, 212, 250].map(x => `<ellipse cx="${x}" cy="252" rx="15" ry="5" fill="#5B6A72"/>`).join('')}<circle cx="82" cy="282" r="6" fill="#E3261B"/><circle cx="252" cy="282" r="9" class="met oscuro"/>${kjeldahl(168, 202, 44, 0, .45, CELESTE)}<text class="f-n" x="168" y="322" text-anchor="middle">Bajo campana</text>` +
-      R(4, 62, 118, ['2 g de muestra', 'cárnica'], 122, 82, 160, 150) + R(4, 124, 118, ['25 mL de H₂SO₄', '(concentrado)'], 122, 144, 146, 206) + R(4, 188, 112, ['0,5 g de CuSO₄', 'y K₂SO₄'], 116, 210, 150, 220) + R(228, 142, 72, ['Líquido', 'límpido', 'celeste'], 234, 180, 186, 214);
+    const dig = `<path d="M70 20 H266 L286 40 V262 H50 V40 Z" fill="#DDE6EA" stroke="#4A5A63" stroke-width="2"/><rect x="66" y="50" width="204" height="180" fill="#EDF4F7" stroke="#8A9AA3"/><path d="M130 30 h76 M130 37 h76" stroke="#4A5A63" stroke-width="2"/><rect x="60" y="246" width="216" height="58" rx="5" class="met"/>${[92, 132, 172, 212, 250].map(x => `<ellipse cx="${x}" cy="252" rx="15" ry="5" fill="#5B6A72"/>`).join('')}<circle cx="82" cy="282" r="6" fill="#E3261B"/><circle cx="252" cy="282" r="9" class="met oscuro"/>${kjeldahl(168, 202, 44, 20, .45, CELESTE)}<text class="f-n" x="168" y="322" text-anchor="middle">Bajo campana</text>` +
+      R(4, 62, 118, ['2 g de muestra', 'cárnica'], 122, 82, 184, 156) + R(4, 124, 118, ['25 mL de H₂SO₄', '(concentrado)'], 122, 144, 146, 206) + R(4, 188, 112, ['0,5 g de CuSO₄,', '10 g de K₂SO₄'], 116, 210, 150, 220) + R(228, 142, 72, ['Líquido', 'límpido', 'celeste'], 234, 180, 186, 214);
     const des = `<rect x="150" y="60" width="7" height="244" class="met"/><rect x="60" y="296" width="150" height="12" rx="3" class="met"/><rect x="84" y="258" width="92" height="40" rx="6" fill="#4C8DD6" stroke="#1F4E86" stroke-width="2"/><circle cx="112" cy="282" r="6" fill="#E3261B"/>${kjeldahl(130, 214, 42, 0, .42, '#9A7A5A', { hierve: 1 })}
-      <path d="M124 78 V56 Q124 40 106 40 Q90 40 90 56 V84" fill="none" stroke="#5F7F93" stroke-width="8"/><path d="M124 78 V56 Q124 40 106 40 Q90 40 90 56 V84" fill="none" stroke="#EEF7FB" stroke-width="4"/><rect x="74" y="78" width="32" height="58" rx="7" class="vid"/><rect x="76" y="100" width="28" height="34" rx="5" fill="#8CCBEA"/>${ampolla(146, 100, .8)}${refri(140, 92, 176, 20, 1)}<path d="M306 150 Q326 156 326 176 V212" fill="none" stroke="#5F7F93" stroke-width="7"/>${erlen(326, 308, 84, 112, { id: 'f1', nivel: .55, color: ROSA })}` +
-      R(4, 58, 66, ['Trampa', 'anti-', 'arrastre'], 70, 90, 82, 114) + R(176, 6, 98, ['NaOH', '(al 40 %, hasta', 'alcalinidad)'], 178, 34, 154, 34) + R(286, 62, 86, ['Refrigerante'], 292, 82, 262, 132) + R(4, 178, 76, ['Digesto', 'diluido y', 'alcalinizado', '(con NH₃)'], 80, 210, 114, 224) + R(376, 176, 66, ['50 mL de', 'H₂SO₄', '0,5 N', '+ rojo de', 'metilo'], 378, 240, 344, 270);
+      <path d="M138 82 V58 Q138 46 150 46 H172 M188 30 V24 Q188 18 196 18 H206 Q214 18 214 26 V66" fill="none" stroke="#5F7F93" stroke-width="8"/><path d="M138 82 V58 Q138 46 150 46 H172 M188 30 V24 Q188 18 196 18 H206 Q214 18 214 26 V66" fill="none" stroke="#EEF7FB" stroke-width="4"/><circle cx="188" cy="48" r="18" class="vid"/>${ampolla(116, 100, .8)}${refri(214, 64, 110, 28, 1)}${erlen(326, 308, 84, 112, { id: 'f1', nivel: .55, color: ROSA })}<path d="M310 116 Q326 122 326 142 V292" fill="none" stroke="#5F7F93" stroke-width="7"/><path d="M310 116 Q326 122 326 142 V292" fill="none" stroke="#EEF7FB" stroke-width="3"/>` +
+      R(236, 4, 84, ['Trampa', 'antiarrastre'], 236, 24, 194, 46) + R(2, 6, 94, ['NaOH', '(al 40 %, hasta', 'alcalinidad)'], 96, 34, 108, 34) + R(288, 58, 86, ['Refrigerante'], 292, 78, 262, 90) + R(4, 178, 76, ['Digesto', 'diluido y', 'alcalinizado', '(con NH₃)'], 80, 210, 114, 224) + R(376, 176, 66, ['50 mL de', 'H₂SO₄', '0,5 N', '+ rojo de', 'metilo'], 378, 240, 344, 270);
     const tit = `${soporte(26, 300, 270, 150)}<path d="M30 92 H112" stroke="#4A5A63" stroke-width="8"/>${bureta(112, 30, 132, 4, false)}${erlen(112, 296, 96, 104, { id: 'f2', nivel: .5, color: '#F59BAF' })}` + R(150, 56, 66, ['NaOH', '0,5 N'], 150, 74, 116, 90) + R(158, 184, 78, ['Ácido', 'sobrante', '(con rojo', 'de metilo)'], 160, 222, 130, 262) + `<rect x="30" y="316" width="170" height="28" rx="6" fill="#D9CCF2" stroke="#6A4C9C"/><text class="f-t" x="115" y="335" text-anchor="middle">Factor 6,25</text>`;
-    const gra = `<g transform="translate(142 12)">${tubo({ a: 52, b: 78 })}</g>` + R(4, 10, 88, ['2,75 g de', 'carne'], 92, 30, 132, 48) + R(4, 66, 96, ['5 mL de agua', 'a 60–70 °C'], 100, 86, 134, 92) + R(4, 122, 88, ['10 mL de', 'H₂SO₄', '(d = 1,82)'], 92, 148, 136, 166) + R(4, 196, 88, ['1 mL de', 'alcohol', 'amílico'], 92, 222, 138, 232) + `<text class="f-n" x="142" y="292" text-anchor="middle">Butirómetro</text>${az(172, 160)}
+    const gra = `<g transform="translate(142 268) rotate(180) scale(.66)">${butiro([[0, nivelDe(20), '#A9705F']], { inv: 1 })}</g><path d="M131 2 h22 l-3 16 h-16 z" fill="#C2452D" stroke="#7E2415"/>` + R(4, 10, 88, ['2,75 g de', 'carne'], 92, 30, 132, 48) + R(4, 66, 96, ['5 mL de agua', 'a 60–70 °C'], 100, 86, 134, 92) + R(4, 122, 88, ['10 mL de', 'H₂SO₄', '(d = 1,82)'], 92, 148, 136, 166) + R(4, 196, 88, ['1 mL de', 'alcohol', 'amílico'], 92, 222, 138, 232) + `<text class="f-n" x="142" y="292" text-anchor="middle">Butirómetro</text>${az(172, 160)}
       <ellipse cx="272" cy="70" rx="50" ry="24" fill="#CFE3EE" stroke="#4A5A63" stroke-width="2"/><path d="M212 128 V210 Q212 222 224 222 H320 Q332 222 332 210 V128 Z" class="met"/><ellipse cx="272" cy="128" rx="60" ry="24" fill="#5B6A72" stroke="#4A5A63" stroke-width="2"/>${[-26, 0, 26].map(d => `<g transform="translate(${272 + d} ${112}) rotate(${d * .7})"><rect x="-6" y="0" width="12" height="30" class="vid"/><rect x="-8" y="-5" width="16" height="8" rx="2" fill="#D83A24"/></g>`).join('')}<rect x="256" y="190" width="32" height="12" rx="2" fill="#5B6A72"/><text class="f-n" x="272" y="246" text-anchor="middle">Centrifugación</text>${az(340, 160)}
-      <path d="M382 104 H488 V150 H382 Z" fill="#A9D8EE" stroke="#5F7F93" stroke-width="2"/>${[414, 456].map(x => `<rect x="${x - 8}" y="82" width="16" height="58" class="vid"/><rect x="${x - 6}" y="110" width="12" height="28" fill="#F6CE36"/><rect x="${x - 10}" y="76" width="20" height="11" rx="2" fill="#D83A24" stroke="#7E2415"/>`).join('')}<rect x="376" y="150" width="118" height="72" rx="6" class="met"/><rect x="408" y="174" width="56" height="26" rx="3" fill="#1F5FD0"/><text x="436" y="192" text-anchor="middle" class="f-t" style="fill:#fff">65 °C</text><text class="f-n" x="436" y="246" text-anchor="middle">Baño a 65 °C</text>${az(500, 160)}
-      <g transform="translate(558 12)">${tubo({ a: 62, b: 112, num: 1 })}</g><rect x="508" y="282" width="100" height="26" rx="6" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-n" x="558" y="299" text-anchor="middle">Lectura × 4</text>`;
+      <path d="M382 104 H488 V150 H382 Z" fill="#A9D8EE" stroke="#5F7F93" stroke-width="2"/>${[414, 456].map(x => `<rect x="${x - 8}" y="107" width="16" height="33" class="vid"/><rect x="${x - 6}" y="111" width="12" height="9" fill="#F6CE36"/><rect x="${x - 10}" y="137" width="20" height="11" rx="2" fill="#D83A24" stroke="#7E2415"/>`).join('')}<rect x="376" y="150" width="118" height="72" rx="6" class="met"/><rect x="408" y="174" width="56" height="26" rx="3" fill="#1F5FD0"/><text x="436" y="192" text-anchor="middle" class="f-t" style="fill:#fff">65 °C</text><text class="f-n" x="436" y="246" text-anchor="middle">Baño a 65 °C</text>${az(500, 160)}
+      <g transform="translate(558 8) scale(.66)">${butiro([[YS(3.1), YS(0), '#F6CE36'], [YS(0), 372, '#8A5A4A']], { tapon: 1 })}</g><rect x="508" y="282" width="100" height="26" rx="6" fill="#FAF3DF" stroke="#8A7B4D"/><text class="f-n" x="558" y="299" text-anchor="middle">Lectura × 4</text>`;
     const av = '<svg viewBox="0 0 44 40" class="tri" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.4" fill="#E3261B"/></svg>';
-    $('#fig671').innerHTML = `<h4>Proteínas: método de Kjeldahl (determinación de nitrógeno)</h4>` + pan('q1', '1. Digestión', '0 14 304 316', 'Balón con 2 g de muestra, ácido sulfúrico, sulfato de cobre y sulfato de potasio sobre un calentador, bajo campana', dig) + pan('q2', '2. Dilución, alcalinización y destilación', '0 0 446 322', 'Balón con el digesto, ampolla con NaOH, trampa antiarrastre, refrigerante y erlenmeyer con ácido y rojo de metilo', des) + pan('q3', '3. Retitulación', '0 4 240 344', 'Bureta con NaOH 0,5 N y erlenmeyer con el ácido sobrante. Factor 6,25', tit) +
+    $('#fig671').innerHTML = `<h4>Proteínas: método de Kjeldahl (determinación de nitrógeno)</h4>` + pan('q1', '1. Digestión', '0 14 304 316', 'Balón inclinado con 2 g de muestra, ácido sulfúrico, sulfato de cobre y sulfato de potasio sobre un calentador, bajo campana', dig) + pan('q2', '2. Dilución, alcalinización y destilación', '0 0 446 322', 'Balón con el digesto, ampolla con NaOH, trampa antiarrastre en el camino del vapor y refrigerante con el tubo sumergido en el erlenmeyer con ácido y rojo de metilo', des) + pan('q3', '3. Retitulación', '0 4 240 344', 'Bureta con NaOH 0,5 N y erlenmeyer con el ácido sobrante. Factor 6,25', tit) +
       pan('q4', 'Materia grasa: método de Gerber modificado', '0 0 612 312', 'Butirómetro con 2,75 g de carne, 5 mL de agua, 10 mL de ácido y 1 mL de alcohol; centrifugación; baño a 65 °C; lectura por 4', gra) +
       `<div class="avs"><div class="av">${av}<span>La digestión con ácido sulfúrico concentrado desprende humos tóxicos: solo bajo campana o con extracción de humos, con guantes y anteojos.</span><svg viewBox="0 0 120 88" class="gr" aria-hidden="true">${campana(erlen(60, 80, 34, 42, { id: 'f3', nivel: .5, color: '#F6CE36' }))}</svg></div><div class="av">${av}<span>Agregar el NaOH con cuidado.</span><svg viewBox="0 0 90 112" class="gr" aria-hidden="true">${frascoT(45, 108, 70, 96, { rot: ['NaOH', '(al 40 %)'], fs: 11, nivel: .8, tapa: '#2F64A3' })}</svg></div></div>`;
   })();
@@ -1604,7 +1593,8 @@ table.reg.cuad{table-layout:fixed}
     ['Ampolla de decantación', mini(`<g transform="translate(0 14)">${ampolla(50, 108, .7)}</g>`)], ['Refrigerante', mini(refri(6, 42, 106, 32, 0))], ['Erlenmeyer de 500 mL', LD.svg.pieza('erlenmeyer')], ['Bureta de 50 mL', LD.svg.pieza('bureta')],
     ['Butirómetro para leche, con tapón', mini(`<g transform="translate(50 4) scale(.335)">${butiro([], { tapon: 1 })}</g>`)], ['Centrífuga Gerber', LD.svg.pieza('centrifuga')], ['Baño María a 65 °C', LD.svg.pieza('banoTermostatico')], ['Varilla', LD.svg.pieza('varilla')], ['Vaso de precipitados', LD.svg.pieza('vaso')],
     ['Carne picada', mini(capsula(50, 90, .9, carne(0, 6, 82, 'mag', 3)))], ['Sulfato de potasio', frasco(['K₂SO₄'], '#F4F4F0')], ['Sulfato de cobre(II)', frasco(['CuSO₄'], '#4C9AD8')], ['Ácido sulfúrico, d 1,82', frasco(['H₂SO₄', 'd = 1,82'], ACIDO_C, '#C2452D')], ['NaOH al 40 %', frasco(['NaOH', '40 %'], '#E9F2F6', '#2F64A3')],
-    ['H₂SO₄ y NaOH 0,5 N', frasco(['0,5 N'], AGUA, '#2F64A3')], ['Rojo de metilo', frasco(['Rojo de', 'metilo'], '#D8432E')], ['Alcohol amílico Gerber', frasco(['Alcohol', 'amílico'], '#EAF4F2')], ['H₂SO₄ al 20 %', frasco(['H₂SO₄', '20 %'], '#E6F1F4', '#C2452D')], ['Piedra pómez', mini('<path d="M20 96 L34 66 L62 60 L82 84 L74 112 L36 116 Z" fill="#D5D2CA" stroke="#7D7A72" stroke-width="2"/>' + Array.from({ length: 14 }, (_, i) => `<circle cx="${32 + rnd(i) * 38}" cy="${72 + rnd(i + 20) * 34}" r="${1.5 + rnd(i + 40) * 2.5}" fill="#8F8B82"/>`).join(''))]
+    ['H₂SO₄ y NaOH 0,5 N', frasco(['0,5 N'], AGUA, '#2F64A3')], ['Rojo de metilo', frasco(['Rojo de', 'metilo'], '#D8432E')], ['Alcohol amílico Gerber', frasco(['Alcohol', 'amílico'], '#EAF4F2')], ['H₂SO₄ al 20 %', frasco(['H₂SO₄', '20 %'], '#E6F1F4', '#C2452D')], ['Piedra pómez', mini('<path d="M20 96 L34 66 L62 60 L82 84 L74 112 L36 116 Z" fill="#D5D2CA" stroke="#7D7A72" stroke-width="2"/>' + Array.from({ length: 14 }, (_, i) => `<circle cx="${32 + rnd(i) * 38}" cy="${72 + rnd(i + 20) * 34}" r="${1.5 + rnd(i + 40) * 2.5}" fill="#8F8B82"/>`).join(''))],
+    ['Pipeta aforada de 50 mL', LD.svg.pieza('pipetaAforada')], ['Balón de 1 L', LD.svg.pieza('balon')], ['Embudo pequeño', LD.svg.pieza('embudo')]
   ].map(([n, s]) => `<div>${s}${n}</div>`).join('');
   $('#seg-cards').innerHTML = [
     ['Bajo campana', 'La digestión libera SO₂ y SO₃. Nunca se deja sin vigilancia.', campana(kjeldahl(56, 62, 14, 30, .5, NEGRO) + humo(84, 34, .3))],
@@ -1648,7 +1638,7 @@ table.reg.cuad{table-layout:fixed}
   }
   /** mL de NaOH al 40 % (m/m) para neutralizar el ácido que quedó. La materia orgánica consume ácido (mL de H2SO4 al 98 % por gramo: grasa 9,7; proteína 4,9; hidratos 4,0). */
   const pideNa = s => 2 * (AC0 - (1 - s.C) * s.m * (s.por.F * 9.7 + s.por.P * 4.9 + s.por.H * 4) / 100 * 1.84 * .98 / 98.08) / NAOH40;
-  const nTot = s => s.m * s.por.P / 6.25 / PM_N * 10;                 // mmol de N en la muestra
+  const nTot = s => !s.por ? 0 : s.m * s.por.P / 6.25 / PM_N * 10;                 // mmol de N en la muestra
   const captado = s => nTot(s) * s.q * (1 - s.n) * s.nh * (s.alc ? 1 - Math.exp(-s.vd / 24) : 0) * (s.sum === '1' ? 1 : .95) + REACT + s.car;
   /** meq de ácido libre en el colector con V mL agregados; <= 0: viró. */
   const libre = (s, q, V) => 50 * N_A - (q === 'm' ? captado(s) : REACT) - V * N_B;
@@ -1656,7 +1646,7 @@ table.reg.cuad{table-layout:fixed}
 
   (function kjeldahlVirtual() {
     const raiz = $('#sim-kj'), EST = ['Pesar', 'Digerir', 'Destilar', 'Titular', 'Resultado'];
-    raiz.innerHTML = `<h3>1 · Proteínas por Kjeldahl <span class="ref manual">Pasos 1 a 8</span></h3>
+    raiz.innerHTML = `<h3>1 · Proteínas por Kjeldahl <span class="ref sec">Pasos 1 a 8</span></h3>
       <div class="ms-est" id="k-est" role="group" aria-label="Etapas"></div>
       <div class="sim-grid ms-grid"><div class="escena" id="k-esc"></div><div class="pila ms-ctl" id="k-ctl"></div></div>
       <div class="explain" id="k-msg" aria-live="polite" style="margin-top:14px"></div>
@@ -1665,7 +1655,7 @@ table.reg.cuad{table-layout:fixed}
       <div data-informe="Registro del Kjeldahl virtual" data-orden="10"><div class="tabla-wrap"><table class="reg" style="min-width:760px"><thead><tr><th>N.º</th><th>Muestra</th><th>Masa (g)</th><th>Digestión (min)</th><th>Destilado (mL)</th><th><i>V</i><sub>b</sub> (mL)</th><th><i>V</i><sub>m</sub> (mL)</th><th>Condiciones</th></tr></thead><tbody id="k-reg"></tbody></table></div><p class="note">NaOH valorado: ${num(N_B, 4)} N.</p></div>
       <div class="botones no-print"><button class="btn ghost sm" type="button" id="k-borrar">Borrar el registro</button></div>
       <div class="modelo"><p><b>Modelo.</b> Balance del nitrógeno desde la muestra hasta el colector, y neutralización ácido-base en la titulación. El NaOH al 40 % que hace falta sale de restarle al ácido inicial lo que consume la materia orgánica (9,7 mL por gramo de grasa y 4,9 mL por gramo de proteína, de una guía de Büchi). Se toma 40 % en masa y ácido de densidad 1,82 como solución al 91 %.</p>
-      <p><b>Son ilustrativos:</b> la velocidad de la digestión, ajustada para que tarde los 90 a 120 minutos del manual; cuánto la frena la falta de sulfato de potasio o de cobre; lo que se pierde por espuma, por no sumergir el tubo o por alcalinizar sin colector; el NaOH que arrastra el vapor sin trampa; y la velocidad con que destila el amoníaco.</p></div>`;
+      <p><b>Son ilustrativos:</b> la velocidad de la digestión, ajustada para que tarde los 90 a 120 minutos del procedimiento; cuánto la frena la falta de sulfato de potasio o de cobre; lo que se pierde por espuma, por no sumergir el tubo o por alcalinizar sin colector; el NaOH que arrastra el vapor sin trampa; y la velocidad con que destila el amoníaco.</p></div>`;
     const ctl = $('#k-ctl'), msg = $('#k-msg'), S = () => KJ.s; let ocupado = false, fase = 0, gota = false, suaveAhora = false;
     const decir = (t, mal) => { msg.innerHTML = t; msg.classList.toggle('mal', !!mal); };
     const B = (a, t, x) => btnC(a, t, Object.assign({}, x, { d: (x && x.d) || ocupado }));
@@ -1785,7 +1775,7 @@ table.reg.cuad{table-layout:fixed}
   const GB = LD.obtener('gb', { reg: [] });
   (function gerber() {
     const raiz = $('#sim-gb'), PASOS = ['Pesar', 'Ácido', 'Desleír', 'Trasvasar', 'Mezclar', 'Centrífuga', 'Completar', 'Centrífuga', 'Lectura'];
-    raiz.innerHTML = `<h3>2 · Materia grasa por Gerber modificado <span class="ref manual">Pasos 9 a 14</span></h3><ol class="tira" id="g-tira"></ol>
+    raiz.innerHTML = `<h3>2 · Materia grasa por Gerber modificado <span class="ref sec">Pasos 9 a 14</span></h3><ol class="tira" id="g-tira"></ol>
       <div class="sim-grid"><div class="escena" id="g-esc"></div><div class="pila"><div class="grupo" id="g-ctl"></div><p class="explain" id="g-msg" aria-live="polite"></p><div class="botones"><button class="btn ghost sm" type="button" id="g-otra">Empezar otra</button></div></div></div>
       <div data-informe="Lecturas del butirómetro (laboratorio virtual)" data-orden="11" style="margin-top:14px"><div class="bitacora" id="g-bit"></div></div>
       <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="g-borrar">Borrar el registro</button></div>
@@ -1859,8 +1849,8 @@ table.reg.cuad{table-layout:fixed}
         if (Math.abs(vb - Math.round(vb)) > .035) return msg('La base todavía no está sobre una división entera. Ajustá el tapón un poco más.', true);
         if (![a, b, r].every(isFinite)) return msg('Escribí las dos posiciones y la lectura.', true);
         if (Math.abs(a - vb) > .06) return msg('Revisá la posición de la base en la lupa de abajo.', true); if (b - vt > .06 && b - vt < .16) return msg('Leíste el borde del menisco. Se lee la parte más baja de la curva.', true); if (Math.abs(b - vt) > .06) return msg('Revisá la posición de arriba. Cada división chica es 0,1.', true);
-        if (Math.abs(r - (b - a)) > .011) return msg(Math.abs(r - 4 * (b - a)) < .05 ? 'Acá va la lectura directa. La multiplicación por 4 se hace en los cálculos.' : 'Revisá la resta entre las dos posiciones.', true);
-        e.hecho = true; GB.reg.push({ k: e.k, m: e.m, a, b, r, lav: e.lavT, cond: e.cond.slice() }); LD.poner('gb', GB); pinta(); pintar(); msg(`Anotado: lectura ${num(r, 2)}. ${e.cond.length ? 'Hubo cambios respecto de 67.4: ' + e.cond.join(', ') + '. ' : ''}Falta multiplicar por 4. Hacelo en <a href="#calculos">Cálculos</a>.`, e.cond.length > 0);
+        if (Math.abs(r - (b - a)) > .011) return msg(Math.abs(r - 4 * (b - a)) < .05 ? 'Acá va la lectura directa. La multiplicación por 11/<i>m</i> se hace en los cálculos.' : 'Revisá la resta entre las dos posiciones.', true);
+        e.hecho = true; GB.reg.push({ k: e.k, m: e.m, a, b, r, lav: e.lavT, cond: e.cond.slice() }); LD.poner('gb', GB); pinta(); pintar(); msg(`Anotado: lectura ${num(r, 2)}. ${e.cond.length ? 'Hubo cambios respecto de 67.4: ' + e.cond.join(', ') + '. ' : ''}Falta multiplicar por 11/<i>m</i>. Hacelo en <a href="#calculos">Cálculos</a>.`, e.cond.length > 0);
       }
     };
     function pinta() { $('#g-bit').innerHTML = `<table><thead><tr><th>Muestra</th><th>Masa (g)</th><th>Lavados</th><th>Base</th><th>Arriba</th><th>Lectura (%)</th><th>Condiciones</th></tr></thead><tbody>${GB.reg.length ? GB.reg.map(b => `<tr><td>${esc(MU[b.k].n)}</td><td>${num(b.m, 3)}</td><td>${b.lav}</td><td>${num(b.a, 2)}</td><td>${num(b.b, 2)}</td><td><b>${num(b.r, 2)}</b></td><td>${lista(b.cond)}</td></tr>`).join('') : '<tr><td colspan="7">Todavía no hay lecturas.</td></tr>'}</tbody></table>`; }
@@ -1900,13 +1890,13 @@ table.reg.cuad{table-layout:fixed}
      ======================================================= */
   const COL = ['a', 'b'], NC = ['valor', 'duplicado'];
   const inp = (c, f, t, i) => `<input id="d-${c}-${f}" data-guardar inputmode="decimal" autocomplete="off" aria-label="${t}, ${NC[i]}">`;
-  $('#c-cuad').innerHTML = [['mk', 'Masa de muestra para Kjeldahl (g)'], ['V', '<i>V</i><sub>m</sub> y <i>V</i><sub>b</sub> de NaOH 0,5 N (mL)'], ['N', 'Normalidad real del NaOH'], ['g', 'Lectura del butirómetro (%)'], ['mg', 'Masa de muestra para el butirómetro (g) <span class="tag">Complementario</span>']]
+  $('#c-cuad').innerHTML = [['mk', 'Masa de muestra para Kjeldahl (g)'], ['V', '<i>V</i><sub>m</sub> y <i>V</i><sub>b</sub> de NaOH 0,5 N (mL)'], ['N', 'Normalidad real del NaOH'], ['g', 'Lectura del butirómetro (%)'], ['mg', 'Masa de muestra para el butirómetro (g) (fila agregada)']]
     .map(([f, t]) => `<tr><th scope="row">${t}</th>${COL.map((c, i) => `<td class="num">${f === 'V' ? `<div class="dos-v"><span><i>V</i><sub>m</sub></span>${inp(c, 'vm', 'Volumen de la muestra', i)}<span><i>V</i><sub>b</sub></span>${inp(c, 'vb', 'Volumen del blanco', i)}</div>` : inp(c, f, t.replace(/<[^>]+>/g, ''), i)}</td>`).join('')}</tr>`).join('');
   const RES = [['p', 'Proteínas (%)'], ['f', 'Materia grasa (%)']];
   $('#c-res').innerHTML = RES.map(r => `<tr><th scope="row">${r[1]}</th>${COL.map((c, i) => `<td class="num"><input id="r-${c}-${r[0]}" data-guardar inputmode="decimal" autocomplete="off" aria-label="${r[1]}, ${NC[i]}"></td>`).join('')}</tr>`).join('');
   LD.vincular(document);
   const val = id => leer($('#' + id).value), Dt = (c, f) => val(`d-${c}-${f}`), R = (c, f) => val(`r-${c}-${f}`);
-  const calc = c => { const m = Dt(c, 'mk'), dv = Dt(c, 'vb') - Dt(c, 'vm'), N = Dt(c, 'N'), g = Dt(c, 'g'), K = N * PM_N * 6.25 / (10 * m); return { m, dv, N, g, p: m > 0 ? dv * K : NaN, up: Math.SQRT2 * .05 * K, f: g * 4, uf: 4 * Math.SQRT2 * .05, f2: Dt(c, 'mg') > 0 ? g * 11 / Dt(c, 'mg') : NaN }; };
+  const calc = c => { const m = Dt(c, 'mk'), dv = Dt(c, 'vb') - Dt(c, 'vm'), N = Dt(c, 'N'), g = Dt(c, 'g'), K = N * PM_N * 6.25 / (10 * m); return { m, dv, N, g, p: m > 0 ? dv * K : NaN, up: Math.SQRT2 * .05 * K, f: g * (Dt(c, 'mg') > 0 ? 11 / Dt(c, 'mg') : 4), uf: (Dt(c, 'mg') > 0 ? 11 / Dt(c, 'mg') : 4) * Math.SQRT2 * .05, f2: Dt(c, 'mg') > 0 ? g * 11 / Dt(c, 'mg') : NaN }; };
   const prom = f => { const q = COL.map(c => R(c, f)).filter(isFinite); return q.length ? q.reduce((x, y) => x + y, 0) / q.length : NaN; };
   function comprobar() {
     const av = [], bien = []; $$('#c-res input').forEach(x => x.classList.remove('bien', 'mal'));
@@ -1916,7 +1906,7 @@ table.reg.cuad{table-layout:fixed}
       RES.forEach(([f, n]) => {
         const el = $(`#r-${c}-${f}`), k = leer(el.value), v = q[f]; if (!isFinite(v) || !el.value.trim() || (f === 'p' && q.dv < 0)) return;
         const ok = Math.abs(k - v) <= .06 || (f === 'f' && Math.abs(k - q.f2) <= .06); el.classList.add(ok ? 'bien' : 'mal'); if (ok) return bien.push(1);
-        const cerca = w => isFinite(w) && w && Math.abs(k / w - 1) < .015, p = f === 'p' ? [[v / 6.25, 'eso es el nitrógeno. Falta multiplicar por <i>F</i> = 6,25.'], [v * 10, 'falta el 10 del denominador.'], [v / 100, 'falta pasar a porcentaje: usá <i>m</i> × 10 en el denominador.'], [Dt(c, 'vm') * v / q.dv, 'usaste <i>V</i><sub>m</sub> solo: va la diferencia con el blanco.'], [(50 - Dt(c, 'vm')) * v / q.dv, 'restaste desde 50 mL: hay que restar desde el blanco.'], [v * .5 / q.N, 'usá la normalidad real del NaOH, no 0,5.']] : [[q.g, 'eso es la lectura. Falta multiplicar por 4.'], [q.g / 4, 'dividiste: hay que multiplicar por 4.'], [q.g * 2.75, 'multiplicaste por la masa. El factor es 11/2,75 = 4.']], g = p.find(x => cerca(x[0]));
+        const cerca = w => isFinite(w) && w && Math.abs(k / w - 1) < .015, p = f === 'p' ? [[v / 6.25, 'eso es el nitrógeno. Falta multiplicar por <i>F</i> = 6,25.'], [v * 10, 'falta el 10 del denominador.'], [v / 100, 'falta pasar a porcentaje: usá <i>m</i> × 10 en el denominador.'], [Dt(c, 'vm') * v / q.dv, 'usaste <i>V</i><sub>m</sub> solo: va la diferencia con el blanco.'], [(50 - Dt(c, 'vm')) * v / q.dv, 'restaste desde 50 mL: hay que restar desde el blanco.'], [v * .5 / q.N, 'usá la normalidad real del NaOH, no 0,5.']] : [[q.g * 4, 'con esa masa de carne el factor no es 4 sino 11/<i>m</i>.'], [q.g, 'eso es la lectura. Falta multiplicar por 11/<i>m</i>.'], [q.g / 4, 'dividiste: hay que multiplicar por 11/<i>m</i>.'], [q.g * 2.75, 'multiplicaste por la masa. El factor es 11/<i>m</i>: 4 si son 2,75 g.']], g = p.find(x => cerca(x[0]));
         av.push(`${d}${n.replace(' (%)', '').toLowerCase()}: ${g ? g[1] : 'revisá la cuenta con el ejemplo de 67.7.'}`);
       });
     });

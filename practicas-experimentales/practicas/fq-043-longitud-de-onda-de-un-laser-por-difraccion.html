@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -390,7 +398,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .f-ley{font-family:var(--sans);font-size:14px;line-height:1.55;margin:12px 4px 0;list-style:none;padding:0}
 .f-lab{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--ink)}
 .f-lin{stroke:var(--ink);stroke-width:1.4;fill:none}
-.f-avisos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.3}
+.f-avisos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.3}
 .f-avisos div{display:flex;gap:10px;align-items:center;border:2px solid #D0021B;border-radius:12px;padding:10px 12px;background:#FFFBF2}
 .f-avisos svg{width:34px;height:34px;flex:none}
 .f-avisos svg.g{width:64px;height:64px;margin-left:auto}
@@ -496,7 +504,7 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -513,7 +521,7 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
 <section class="portada" id="portada" data-titulo="Portada">
   <canvas id="portada-canvas" aria-hidden="true"></canvas>
   <div class="in">
-    <p class="serie"><b>FQ-043</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span><span>·</span><span>En el manual: FQ-CUA-004</span></p>
+    <p class="serie"><b>FQ-043</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span><span>·</span><span>Código del capítulo: FQ-CUA-004</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
     <p class="cat">Tomo II · Capítulo 43</p>
     <h1>Longitud de onda de un láser por difracción</h1>
@@ -557,35 +565,35 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
 <!-- ============ MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="43.3, 43.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 43</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Puntero láser rojo y, si se dispone, verde, de clase 2 (potencia menor que 1 mW), red de difracción de 300 o 600 líneas por milímetro, soportes, pantalla (pared o papel blanco), cinta métrica, regla, CD y DVD sin la capa de etiqueta (o trozos de ellos).</p>
+  <p><b>Materiales.</b> Puntero láser rojo y, si se dispone, verde, de clase 2 (potencia menor que 1 mW), red de difracción de 300 o 600 líneas por milímetro, soportes, pantalla (pared o papel blanco), cinta métrica, regla, CD y DVD enteros, que se usan por la cara brillante.</p>
   <p><b>Reactivos.</b> No se usan.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Observación principal: para el paso 5 el disco tiene que conservar la capa metálica.</b> En un CD, el metal que refleja está del lado de la etiqueta, protegido apenas por una película de laca. Al despegar la etiqueta suele salir también el metal, y queda un disco transparente: difracta, pero la luz <b>lo atraviesa</b> en lugar de reflejarse, que es lo que pide el paso 5.</p><p>Hay dos salidas. Usar el disco <b>entero, por su cara brillante</b>, como red de reflexión (paso 5 tal como está escrito). O despegar la etiqueta y montarlo como la red de la parte 1, con la pantalla <b>detrás</b>. En el DVD la capa metálica está en el medio, entre dos discos pegados. Se puede probar en el <a href="#sim-disco">simulador</a>.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 43.10</span></h3><p>No se usan reactivos químicos.</p>
+  <div class="nota extra"><p><b>Si el disco ya no tiene la etiqueta.</b> Sin el metal queda transparente: se lo puede montar como la red de la parte 1, con la pantalla <b>detrás</b>. En el DVD la capa metálica está en el medio, entre dos discos pegados. Se puede probar en el <a href="#sim-disco">simulador</a>.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 43.10</span></h3><p>No se usan reactivos químicos.</p>
 </section>
 
 <!-- ============ PROCEDIMIENTO ============ -->
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="43.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 43</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-43-1"><div class="fig43" id="fig43"></div><figcaption><b>Figura 43.1:</b> Difracción de un láser con una red.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Las líneas de la red y los puntos de la figura no se corresponden.</b> Los máximos se separan en la dirección <b>perpendicular</b> a las líneas de la red. Con las líneas verticales, como están dibujadas, los puntos quedan en una fila <b>horizontal</b>. Para verlos uno arriba del otro hay que girar la red 90°. El redibujo conserva el original.</p><p><b>Los puntos tampoco están a distancias proporcionales.</b> En la figura, 2<i>x</i><sub>2</sub> es algo menor que el doble de 2<i>x</i><sub>1</sub>. En la pantalla siempre es mayor que el doble: con luz roja de 650 nm, 2,1 veces con la red de 300 y 2,9 veces con la de 600.</p></div>
+  <div class="nota extra"><p><b>Hacia dónde se abren los puntos.</b> Los máximos se separan en la dirección perpendicular a las líneas de la red. Con las líneas horizontales, como en la figura, quedan uno arriba del otro; si se gira la red 90°, quedan en una fila horizontal, que suele ser más cómoda para medir.</p></div>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span> Longitud de onda del láser</h3>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Fijar el láser y la red en los soportes, con la red perpendicular al haz, y colocar la pantalla a una distancia <i>L</i> de alrededor de 1 m. Medir <i>L</i> con precisión.</div></li><li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Encender el láser y marcar en la pantalla el máximo central y los máximos de primer y segundo orden a ambos lados.<br><a class="ir no-print" href="#sim-banco">Hacerlo en el laboratorio virtual →</a></div></li><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir la distancia entre los dos máximos de primer orden (2<i>x</i><sub>1</sub>) y entre los de segundo orden (2<i>x</i><sub>2</sub>).</div></li><li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir para otras dos distancias <i>L</i> y, si se dispone, con el láser verde.</div></li></ol>
-  <div class="nota extra obs"><p><b>Pasos 1 a 3: cuánta pantalla hace falta.</b> A 1 m, con luz roja de 650 nm y la red de 600 líneas por milímetro, los máximos de segundo orden están separados <b>2,5 m</b>. Con la de 300, 85 cm. Si no hay una pared despejada de ese ancho, conviene la red de 300 o acercar la pantalla a unos 40 cm. Un máximo que cae fuera de la pantalla es un haz láser que sigue de largo: hay que taparlo.</p></div>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Fijar el láser y la red en los soportes, con la red perpendicular al haz, y colocar la pantalla a una distancia <i>L</i> de alrededor de 1 m con la red de 300 líneas por milímetro, o de unos 40 cm con la de 600. Medir <i>L</i> con precisión.</div></li><li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Encender el láser y marcar en la pantalla el máximo central y los máximos de primer y segundo orden a ambos lados.<br><a class="ir no-print" href="#sim-banco">Hacerlo en el laboratorio virtual →</a></div></li><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir la distancia entre los dos máximos de primer orden (2<i>x</i><sub>1</sub>) y entre los de segundo orden (2<i>x</i><sub>2</sub>).</div></li><li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir para otras dos distancias <i>L</i> y, si se dispone, con el láser verde.</div></li></ol>
+  <div class="nota extra"><p><b>Cuánta pantalla hace falta.</b> Con luz roja de 650 nm, los máximos de segundo orden quedan separados 85 cm a 1 m con la red de 300, y 1,0 m a 40 cm con la de 600.</p></div>
   <div class="nota extra"><p><b>Cómo saber si la red está perpendicular.</b> Medir por separado del central al +1 y del central al −1. Si no son iguales, girar apenas la red hasta igualarlos.</p></div>
   <h3 class="parte"><span class="num">Parte 2</span> Pistas de un CD y un DVD</h3>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Hacer incidir el láser perpendicularmente sobre el CD, que refleja la luz hacia una pantalla con un orificio por el que pasa el haz. Medir la distancia del CD a la pantalla y la separación de los máximos reflejados de primer orden. Repetir con el DVD.<br><a class="ir no-print" href="#sim-disco">Probarlo en el laboratorio virtual →</a></div></li></ol>
-  <div class="nota extra obs"><p><b>Paso 5: a qué distancia poner la pantalla.</b> El texto no lo dice, y repetir el metro de la parte 1 no sirve: con luz roja, los máximos del DVD salen a unos 61° y a 1 m quedarían separados 3,7 m. A <b>10 cm</b> están a unos 37 cm entre sí; los del CD, a 9 cm. Para el CD conviene alejar la pantalla a 30 o 40 cm.</p></div>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Hacer incidir el láser perpendicularmente sobre el CD, que refleja la luz hacia una pantalla con un orificio por el que pasa el haz. Poner la pantalla a unos 30 cm del CD, y a unos 10 cm si es un DVD. Medir la distancia del CD a la pantalla y la separación de los máximos reflejados de primer orden. Repetir con el DVD.<br><a class="ir no-print" href="#sim-disco">Probarlo en el laboratorio virtual →</a></div></li></ol>
+  
   <div class="nota extra"><p><b>Hacia dónde mirar.</b> Las pistas son casi circunferencias, así que los máximos se abren en la dirección del radio. Conviene apuntar lejos del centro del disco. Que el haz es perpendicular se reconoce porque el reflejo directo vuelve al orificio.</p></div>
 </section>
 
 <!-- ============ SEGURIDAD Y RESIDUOS ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="43.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 43</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">Usar solo punteros de clase 2 (menos de 1 mW), con la etiqueta del fabricante. Nunca mirar el haz directamente ni dirigirlo a los ojos de otra persona; cuidar los reflejos en superficies brillantes (relojes, anillos, el propio CD). Trabajar con el haz a una altura distinta de la de los ojos de las personas sentadas. No genera residuos.</p>
+  <p class="lead">Usar solo punteros de clase 2 (menos de 1 mW), con la etiqueta del fabricante. La etiqueta sola no alcanza: comprarlos a un proveedor de material didáctico y, ante la duda, usar solo el rojo. Nunca mirar el haz directamente ni dirigirlo a los ojos de otra persona; cuidar los reflejos en superficies brillantes (relojes, anillos, el propio CD). Trabajar con el haz a una altura distinta de la de los ojos de las personas sentadas. Tapar con un cartón los haces difractados que no caigan en la pantalla. No genera residuos.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption></figure>
-  <div class="nota extra obs"><p><b>La etiqueta sola no alcanza, sobre todo en los verdes.</b> El instituto de metrología de Estados Unidos (NIST) midió en 2013 una muestra de 122 punteros comerciales rotulados clase IIIa o 3R: cerca del 90 % de los verdes y del 44 % de los rojos no cumplían la norma. Muchos verdes emitían además luz infrarroja, que no se ve y no provoca el parpadeo. Conviene comprar a un proveedor de material didáctico y, ante la duda, trabajar solo con el rojo.</p></div>
+  <div class="nota extra"><p><b>Los datos detrás de la advertencia.</b> El instituto de metrología de Estados Unidos (NIST) midió en 2013 una muestra de 122 punteros comerciales rotulados clase IIIa o 3R: cerca del 90 % de los verdes y del 44 % de los rojos no cumplían la norma. Muchos verdes emitían además luz infrarroja, que no se ve y no provoca el parpadeo.</p></div>
 </section>
 
 <!-- ============ LABORATORIO VIRTUAL ============ -->
@@ -603,11 +611,11 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
   <div data-informe="Cuadro 43.1: Difracción del láser" data-orden="1">
     <div class="cond datos-cab"><label class="campo">Red de (líneas por milímetro)<input id="d-n" data-guardar inputmode="numeric"></label></div>
     <div class="tabla-wrap"><table class="reg" id="cuadro-43-1"><thead><tr><th class="agr">Láser</th><th><i>L</i> (m)</th><th><i>n</i></th><th>2<i>x<sub>n</sub></i> (m)</th><th><i>x<sub>n</sub></i> (m)</th><th><i>θ<sub>n</sub></i></th><th>sin <i>θ<sub>n</sub></i></th><th><i>λ</i> (nm)</th></tr></thead><tbody id="c43"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 43.1:</b> Difracción del láser. Red de <span id="cap-n">—</span> líneas por milímetro.</p>
+    <p class="cuadro-cap"><b>Cuadro 43.1:</b> Difracción del láser. Red de <span id="cap-n">—</span> líneas por milímetro. Con columna para el láser y filas para más distancias.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-traer">Traer lo medido en el banco óptico</button><button class="btn ghost sm" type="button" id="c-mas">Agregar otra distancia</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button><button class="btn ghost sm" type="button" id="c-vaciar">Vaciar el cuadro</button></div>
   <p class="note no-print" id="c-msg" aria-live="polite">Las últimas cuatro columnas se calculan solas. Si en la fila <i>n</i> = 2 dejás <i>L</i> en blanco, se usa la de arriba.</p>
-  <div class="nota extra obs"><p><b>Al cuadro le faltan lugares.</b> El paso 4 pide tres distancias y, si se puede, otro láser, y el cuadro tiene filas para dos distancias y ninguna columna para el láser. Tampoco hay un cuadro para la parte 2. Se agregaron la columna “Láser” (en violeta), el botón para sumar distancias y la tabla que sigue.</p></div><div class="bloque-extra" id="datos-disco"><span class="tag">Complementario</span><h3 style="margin-top:4px">CD y DVD (paso 5)</h3>
+  <div class="bloque-extra" id="datos-disco"><span class="tag">Complementario</span><h3 style="margin-top:4px">CD y DVD (paso 5)</h3>
     <div data-informe="Parte 2: separación entre las pistas" data-orden="3"><div class="tabla-wrap"><table class="reg" id="cuadro-d"><thead><tr><th>Disco</th><th>Láser</th><th>Distancia a la pantalla (m)</th><th>2<i>x</i><sub>1</sub> (m)</th><th><i>θ</i><sub>1</sub></th><th><i>λ</i> usada (nm)</th><th><i>d</i> (µm)</th></tr></thead><tbody id="cd"></tbody></table></div><div class="note" id="d-res" aria-live="polite"></div></div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn ghost sm" type="button" id="d-traer">Traer lo medido con los discos</button></div><p class="note no-print" id="d-msg" aria-live="polite">La <i>λ</i> usada es el promedio que obtuviste en el cuadro 43.1 para ese láser.</p></div>
   <div class="pregunta" data-informe="Observaciones" data-orden="4" style="margin-top:16px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Cuántos órdenes se vieron, forma y tamaño de los puntos, si los dos lados quedaron iguales…"></textarea></div>
@@ -658,7 +666,7 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 43, pp. 171–173, y anexos A.5 y A.10. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -666,7 +674,7 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -756,7 +764,7 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1199,8 +1207,8 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
 /* =========================================================
    FQ-043 · Longitud de onda de un láser por difracción
    (Tomo II, capítulo 43) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1248,19 +1256,19 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
   /* ---------- Figura 43.1 ---------- */
   (function figura() {
     const rot = (x, y, w, h, t, x2, y2) => `<path class="f-lin" d="M${x + w / 2} ${y + h} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="2.6"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#FBF1CE" stroke="#33424A" stroke-width="1.4"/>${t.map((q, i) => `<text class="f-lab" x="${x + w / 2}" y="${y + 20 + i * 18}" text-anchor="middle"${/^\(/.test(q) ? ' style="font-weight:400"' : ''}>${q}</text>`).join('')}`;
-    const P = [['+2', 121], ['+1', 153], ['0', 184], ['−1', 215], ['−2', 246]];
+    const P = [['+2', 120], ['+1', 154], ['0', 184], ['−1', 214], ['−2', 248]];
     let s = `<path d="M4 262 L14 246 H500 L520 262 V270 H4 Z" fill="#DCE1E4" stroke="#33424A" stroke-width="1.5"/>
       <rect x="55" y="198" width="12" height="46" fill="#C9D1D6" stroke="#33424A" stroke-width="1.5"/><rect x="26" y="240" width="72" height="24" rx="4" fill="#7E929C" stroke="#33424A" stroke-width="1.6"/><rect x="14" y="174" width="82" height="20" rx="5" fill="#7E929C" stroke="#33424A" stroke-width="1.8"/><rect x="46" y="169" width="19" height="7" rx="2.5" fill="#D0021B" stroke="#33424A"/><rect x="46" y="194" width="30" height="8" rx="2" fill="#5B6A72"/>
       <path d="M96 184 H186" stroke="#E0202A" stroke-width="3.4"/>
       <rect x="180" y="206" width="8" height="42" fill="#C9D1D6" stroke="#33424A" stroke-width="1.4"/><rect x="159" y="246" width="50" height="17" rx="3" fill="#9BA7AD" stroke="#33424A" stroke-width="1.5"/>
-      <path d="M174 164 L197 155 V203 L174 211 Z" fill="#EAF3F8" stroke="#33424A" stroke-width="1.6"/>${[179, 183, 187, 191].map(x => `<path d="M${x} ${164 - (x - 174) * .35} V${208 - (x - 174) * .35}" stroke="#2F64A3" stroke-width="1.6"/>`).join('')}
+      <path d="M174 164 L197 155 V203 L174 211 Z" fill="#EAF3F8" stroke="#33424A" stroke-width="1.6"/>${[170, 177, 184, 191, 198].map(y => `<path d="M174 ${y} L197 ${y - 9 + (y - 170) * .035}" stroke="#2F64A3" stroke-width="1.6"/>`).join('')}
       <path d="M368 108 L456 84 V276 L368 256 Z" fill="#EEF1F3" stroke="#33424A" stroke-width="1.8"/>`;
     P.forEach(([t, y]) => { s += `<path d="M197 184 L388 ${y}" stroke="#E0202A" stroke-width="${t === '0' ? 3 : 1.7}"/><circle cx="388" cy="${y}" r="7" fill="#E0202A" opacity=".25"/><circle cx="388" cy="${y}" r="4" fill="#fff" stroke="#E0202A" stroke-width="2.4"/><text class="f-lab" x="401" y="${y + 1}">${t}</text>`; });
     const fl = (x, y1, y2, t, tx) => `<path class="f-lin" d="M${x} ${y1} V${y2}"/><path d="M${x} ${y1} l-4 8 h8 Z M${x} ${y2} l-4 -8 h8 Z"/><text class="f-lab" x="${tx}" y="188">2${sub('x', t)}</text>`;
-    s += `<path class="f-lin" d="M422 151 H434 M422 214 H434 M426 117 H486 M426 246 H486"/>${fl(428, 151, 214, '1', 431)}${fl(478, 117, 246, '2', 483)}
+    s += `<path class="f-lin" d="M422 154 H434 M422 214 H434 M426 120 H486 M426 248 H486"/>${fl(428, 154, 214, '1', 431)}${fl(478, 120, 248, '2', 483)}
       <path d="M189 268 V300 M412 270 V300" stroke="#33424A" stroke-width="1.4" stroke-dasharray="4 3"/><path class="f-lin" d="M189 293 H412"/><path d="M189 293 l9 -4 v8 Z M412 293 l-9 -4 v8 Z"/><text class="f-lab" x="300" y="287" text-anchor="middle" font-style="italic">L</text>
       ${rot(22, 82, 90, 46, ['Puntero', 'láser'], 57, 164)}${rot(148, 48, 114, 64, ['Red de', 'difracción', '(periodo d)'], 188, 153)}${rot(362, 46, 84, 28, ['Pantalla'], 410, 94)}`;
-    const m = `<svg viewBox="0 36 526 272" role="img" aria-label="Puntero láser, red de difracción con líneas verticales y pantalla con cinco puntos en columna: +2, +1, 0, −1 y −2. Se indican 2x1, 2x2 y la distancia L entre la red y la pantalla">${s}</svg>`;
+    const m = `<svg viewBox="0 36 526 272" role="img" aria-label="Puntero láser, red de difracción con líneas horizontales y pantalla con cinco puntos en columna: +2, +1, 0, −1 y −2. Se indican 2x1, 2x2 y la distancia L entre la red y la pantalla">${s}</svg>`;
     const fr = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
     const tri = `<svg viewBox="0 0 210 110" style="max-width:240px;flex:1 1 150px" role="img" aria-label="Triángulo rectángulo de catetos L y x, con el ángulo θ"><path d="M14 80 H170 V18 Z" fill="#FBD9DB" stroke="#E0202A" stroke-width="2.4"/><path d="M50 80 A36 36 0 0 0 47 67" fill="none" stroke="#16222A" stroke-width="1.6"/><g font-family="Literata,serif" font-style="italic" font-size="18" font-weight="600"><text x="56" y="76">θ</text><text x="194" y="55">x</text><text x="88" y="107">L</text></g><path class="f-lin" d="M184 18 V80 M178 18 H190 M178 80 H190 M14 92 H170 M14 87 V97 M170 87 V97"/></svg>`;
     $('#fig43').innerHTML = `<div class="f-p">${m}</div><div class="f-p"><div class="f-ec">d · <span class="up">sen</span> θ = n · λ</div><ul class="f-ley"><li><i>d</i> : periodo de la red (m)</li><li><i>θ</i> : ángulo de difracción</li><li><i>n</i> : orden de difracción (<i>n</i> = <span style="white-space:nowrap">1, 2, …</span>)</li><li><i>λ</i> : longitud de onda (m)</li></ul></div>
@@ -1281,7 +1289,7 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
   $('#galeria-materiales').innerHTML = [['las', 'Puntero láser de clase 2'], ['red', 'Red de difracción'], ['soporte', 'Soporte'], ['pan', 'Pantalla'], ['cin', 'Cinta métrica'], ['reg', 'Regla'], ['cd', 'CD (cara brillante)'], ['dvd', 'DVD (cara brillante)']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${t}</div>`).join('');
   $('#seg-cards').innerHTML = [
-    ['Solo clase 2', 'menos de 1 mW, con etiqueta del fabricante', `<g transform="translate(16 4) scale(1.4)">${SENAL}</g>`],
+    ['Solo clase 2', 'menos de 1 mW, de un proveedor de material didáctico', `<g transform="translate(16 4) scale(1.4)">${SENAL}</g>`],
     ['Nunca a los ojos', 'ni propios ni ajenos', `<g transform="translate(16 4) scale(1.4)">${OJO}${NO}</g>`],
     ['Cuidar los reflejos', 'relojes, anillos, el propio CD', `<g transform="translate(16 4) scale(1.4)">${ESPEJO}</g>`],
     ['Haz a otra altura', 'distinta de los ojos de quien está sentado', '<circle cx="34" cy="36" r="11" fill="#E8C9A8" stroke="#33424A" stroke-width="2"/><path d="M22 92 V60 Q22 50 34 50 Q46 50 46 60 V72 H66 V92" fill="#A9C6DD" stroke="#33424A" stroke-width="2"/><path d="M38 35 H112" stroke="#6B7B83" stroke-width="1.6" stroke-dasharray="4 4"/><rect x="50" y="76" width="66" height="6" fill="#D9B98C" stroke="#8A6A3F"/><rect x="68" y="60" width="22" height="9" rx="3" fill="#5B6A72"/><path d="M79 69 V76" stroke="#4A5A63" stroke-width="3"/><path d="M90 64.500 H118" stroke="#E0202A" stroke-width="2.6"/>']
@@ -1389,7 +1397,7 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
         <div class="readouts chico" id="b-ro"></div><div class="explain" id="b-msg" aria-live="polite"></div>
         <div class="botones"><button class="btn sm" type="button" id="b-reg">Guardar este ensayo</button><button class="btn ghost sm" type="button" id="b-rev">Ver la λ de los punteros</button></div></div></div>
       <div class="bitacora" id="b-tab" style="margin-top:14px"></div>
-      <p class="modelo"><b>Modelo.</b> Los máximos salen de la ecuación 43.1, con la corrección por incidencia oblicua si la red está girada. Al marcar cada punto hay un error al azar de alrededor de 0,7 mm. <b>No son valores del manual:</b> la longitud de onda del rojo, que se sortea entre 645 y 660 nm (en su etiqueta diría 650 ± 10 nm), los 532 nm del verde, los 10 cm entre el láser y la red, el giro inicial de la red y el tamaño de los puntos. La red se supone exacta y no se representa que los órdenes altos son más débiles. Los haces se dibujan para que se vean: en el aire limpio son invisibles.</p>`;
+      <p class="modelo"><b>Modelo.</b> Los máximos salen de la ecuación 43.1, con la corrección por incidencia oblicua si la red está girada. Al marcar cada punto hay un error al azar de alrededor de 0,7 mm. <b>No son valores de la práctica:</b> la longitud de onda del rojo, que se sortea entre 645 y 660 nm (en su etiqueta diría 650 ± 10 nm), los 532 nm del verde, los 10 cm entre el láser y la red, el giro inicial de la red y el tamaño de los puntos. La red se supone exacta y no se representa que los órdenes altos son más débiles. Los haces se dibujan para que se vean: en el aire limpio son invisibles.</p>`;
     const msg = (t, mal) => { const m = $('#b-msg'); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
     const phi = () => (E.g - real.giro) / G, L = () => E.Lc / 100 + E.e.L;
     const x = n => L() * Math.tan(angulo(n, real[E.las], 1e6 / E.N, phi())) + (n ? E.e[n] : 0);
@@ -1477,7 +1485,7 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
         <div class="escena lupa" id="s-lupa"></div><div class="fila" style="margin-top:10px"><label class="campo">Lectura (cm)<input id="s-v" inputmode="decimal" autocomplete="off"></label><button class="btn" type="button" id="s-ok">Anotar lectura</button></div></div>
         <div class="readouts chico" id="s-ro"></div><div class="explain" id="s-msg" aria-live="polite"></div></div></div>
       <div class="bitacora" id="s-tab" style="margin-top:14px"></div>
-      <p class="modelo"><b>Modelo.</b> Red de reflexión con incidencia perpendicular (ecuación 43.1) y pantalla de 1 m con un orificio en el centro. Las separaciones entre pistas son las que da el manual: 1,6 µm y 0,74 µm. <b>No son valores del manual:</b> las longitudes de onda (las mismas del banco óptico) y el error al marcar, de alrededor de 0,7 mm. Se supone que al quitar el metal toda la luz atraviesa el disco; en la realidad queda un reflejo débil. Tampoco se representa el alabeo del disco.</p>`;
+      <p class="modelo"><b>Modelo.</b> Red de reflexión con incidencia perpendicular (ecuación 43.1) y pantalla de 1 m con un orificio en el centro. Las separaciones entre pistas son las de la práctica: 1,6 µm y 0,74 µm. <b>Valores del modelo:</b> las longitudes de onda (las mismas del banco óptico) y el error al marcar, de alrededor de 0,7 mm. Se supone que al quitar el metal toda la luz atraviesa el disco; en la realidad queda un reflejo débil. Tampoco se representa el alabeo del disco.</p>`;
     const msg = (t, mal) => { const m = $('#s-msg'); m.innerHTML = t; m.classList.toggle('mal', !!mal); };
     const D = () => E.D / 100 + E.e.D, x = n => D() * Math.tan(angulo(n, real[E.las], PISTA[E.k])) + (n ? E.e[n] : 0), dos = () => x(1) - x(-1);
     const nuevo = () => { E.e = { D: Math.round(-4 + 8 * Math.random()) / 1000 }; for (let n = -3; n <= 3; n++) E.e[n] = .0007 * gauss(); E.lec = {}; $('#s-v').value = ''; };
@@ -1567,7 +1575,7 @@ table.reg thead th.agr{background:var(--extra-soft);color:var(--extra)}
       const las = $('#dl' + i).value, D = val('dD' + i), x2 = val('dx' + i), t = Math.atan(x2 / 2 / D), r = R[las]; const g = (c, v) => { document.getElementById(c + i).textContent = v; };
       const hay = D > 0 && x2 > 0; g('dt', hay ? num(t * G, 1) + '°' : '—'); g('dw', las && r ? num(r.m, 0) : '—'); if (!hay || !las || !r) { g('dd', '—'); if (hay) ds += `<p>${k}: ${las ? 'falta la <i>λ</i> de ese láser en el cuadro 43.1' : 'elegí el láser'}.</p>`; return; }
       const v = r.m / Math.sin(t) / 1000, u = v * Math.hypot(uRel(t, x2, D), r.U / r.m), es = k === 'CD' ? 1.6 : .74; g('dd', num(v, 3));
-      ds += `<p><b>${k}:</b> <i>d</i> = (${num(v, 2)} ± ${num(Math.max(.01, Math.ceil(u * 100) / 100), 2)}) µm. El manual espera unos ${num(es, k === 'CD' ? 1 : 2)} µm (${Math.abs(v - es) / es < .0005 ? 'coincide' : num(100 * (v - es) / es, 1).replace('-', '−') + ' %'}).${Math.abs(v - es) / es > .1 ? ' <span class="err">Se aparta más del 10 %:</span> revisá las unidades y que sean los máximos de primer orden.' : ''}</p>`;
+      ds += `<p><b>${k}:</b> <i>d</i> = (${num(v, 2)} ± ${num(Math.max(.01, Math.ceil(u * 100) / 100), 2)}) µm. Se esperan unos ${num(es, k === 'CD' ? 1 : 2)} µm (${Math.abs(v - es) / es < .0005 ? 'coincide' : num(100 * (v - es) / es, 1).replace('-', '−') + ' %'}).${Math.abs(v - es) / es > .1 ? ' <span class="err">Se aparta más del 10 %:</span> revisá las unidades y que sean los máximos de primer orden.' : ''}</p>`;
     });
     $('#d-res').innerHTML = ds;
   }

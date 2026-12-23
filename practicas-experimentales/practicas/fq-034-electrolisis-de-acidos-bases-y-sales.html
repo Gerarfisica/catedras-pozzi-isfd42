@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -492,7 +500,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -512,7 +520,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
     <p class="serie"><b>FQ-034</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Prácticas de Laboratorio para Química Experimental</p>
     <p class="cat">Tomo II · Capítulo 34</p>
-    <p class="cat">En el manual: FQ-ELE-001</p>
+    <p class="cat">Código del capítulo: FQ-ELE-001</p>
     <h1>Electrólisis de ácidos, bases y sales</h1>
   </div>
   <div class="pie">
@@ -541,12 +549,10 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
   </div>
   <p>El hidrógeno se reconoce porque arde con una pequeña detonación al acercarle una llama. El oxígeno, porque reaviva una astilla en punto de ignición. El cloro, porque es amarillo verdoso y decolora el papel indicador húmedo. El yodo, porque da color pardo a la solución y azul con el almidón. El OH<sup>−</sup> formado en el cátodo se reconoce con fenolftaleína.</p>
   <div class="nota extra">
-    <p><b>Los potenciales están en el anexo A.7.7</b> (cuadro A.18, p. 252). Ahí figuran Cl<sub>2</sub>/Cl<sup>−</sup> +1,36 V, O<sub>2</sub>/H<sub>2</sub>O +1,23 V, I<sub>2</sub>/I<sup>−</sup> +0,54 V, H<sup>+</sup>/H<sub>2</sub> 0,00 V, Na<sup>+</sup>/Na −2,71 V y K<sup>+</sup>/K −2,93 V. El cuadro no trae las dos semirreacciones en medio básico: H<sub>2</sub>O/H<sub>2</sub>, OH<sup>−</sup> (−0,83 V) y O<sub>2</sub>/OH<sup>−</sup> (+0,40 V). Salen de las anteriores llevadas a pH 14: cada unidad de pH las corre 0,059 V.</p>
+    <p><b>Los potenciales están en el anexo A.7.7</b> (cuadro A.18, p. 252). Ahí figuran Cl<sub>2</sub>/Cl<sup>−</sup> +1,36 V, O<sub>2</sub>/H<sub>2</sub>O +1,23 V, I<sub>2</sub>/I<sup>−</sup> +0,54 V, H<sup>+</sup>/H<sub>2</sub> 0,00 V, Na<sup>+</sup>/Na −2,71 V y K<sup>+</sup>/K −2,93 V. Las dos semirreacciones en medio básico son H<sub>2</sub>O/H<sub>2</sub>, OH<sup>−</sup> (−0,83 V) y O<sub>2</sub>/OH<sup>−</sup> (+0,40 V). Salen de las anteriores llevadas a pH 14: cada unidad de pH las corre 0,059 V.</p>
     <p>Podés compararlos en el simulador <a href="#sim-potenciales">¿Quién gana en cada electrodo?</a>.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Mirando solo los potenciales, en HCl 1 N se formaría oxígeno.</b> 1,23 V es menor que 1,36 V: al agua le alcanza menos potencial para oxidarse que al cloruro. Que se desprenda cloro se debe a la sobretensión del oxígeno. Por eso la frase del manual sobre la sobretensión no es un detalle: en ese electrodo decide el resultado.</p>
-  </div>
+  <div class="nota extra"><p><b>Mirando solo los potenciales, en HCl 1 N se formaría oxígeno.</b> 1,23 V es menor que 1,36 V: al agua le alcanza menos potencial para oxidarse que al cloruro. Que se desprenda cloro se debe a la sobretensión del oxígeno.</p></div>
 </section>
 
 <!-- ============ 3 · OBJETIVOS ============ -->
@@ -562,25 +568,23 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="34.3, 34.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 34</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Fuente de corriente continua de 6 a 12 V (o batería), cables con pinzas cocodrilo, dos electrodos de grafito (pueden ser minas de lápiz gruesas), vaso de precipitados de 150 mL, dos tubos de ensayo, gradilla, astillas de madera, encendedor, papel indicador y gotero.</p>
-  <p><b>Reactivos.</b> HCl 1 N, NaOH 1 N, yoduro de potasio al 6 % m/v, fenolftaleína y almidón al 1 %.</p>
+  <p><b>Materiales.</b> Fuente de corriente continua de 6 a 12 V (o batería), cables con pinzas cocodrilo, dos electrodos de grafito (pueden ser minas de lápiz gruesas), vaso de precipitados de 150 mL, dos tubos de ensayo iguales, gradilla, astillas de madera, encendedor, papel indicador, gotero, soporte con pinzas para los tubos, cable aislado y termocontraíble, amperímetro (o fuente que indique la corriente), guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> HCl 1 N, NaOH 1 N, yoduro de potasio al 6 % m/v, fenolftaleína, almidón al 1 %, tiosulfato de sodio 0,1 N y bicarbonato de sodio.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que falta en la lista.</b> Soporte con dos pinzas para sostener los tubos: 100 mL en un vaso de 150 mL tienen unos 4 cm de altura, y un tubo de 15 cm lleno de líquido no queda parado solo. Un amperímetro (o una fuente que indique la corriente), porque 34.7 usa <i>I</i>. También guantes y anteojos, el tiosulfato que pide 34.5 y algo para neutralizar.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 34.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 34.10</span></h3>
   <div class="fds-grid">
-    <article class="fds"><h4>Ácido clorhídrico y ácido sulfúrico diluidos (0,1 N a 1 N) (HCl, H<sub>2</sub>SO<sub>4</sub>)</h4><dl>
-      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd>
-      <dt>Indicaciones de peligro</dt><dd>H290; H314 o H315/H319 según concentración (preliminar)</dd>
+    <article class="fds"><h4>Ácido clorhídrico 1 N (HCl)</h4><dl>
+      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo para los metales)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H290 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H290, H314 (1 N es 4 %) (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Yoduro de potasio (KI)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS08"></span>Sin pictograma o GHS08 según proveedor</dd>
@@ -594,15 +598,14 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna</dd>
       <dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
-  </div>
+  <article class="fds"><h4>Cloro (Cl<sub>2</sub>), se forma en la parte 2</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS06 GHS09"></span>GHS03 (comburente), GHS06 (tóxico), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H270, H330, H315, H319, H335, H400 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Hidrógeno (H<sub>2</sub>) y oxígeno (O<sub>2</sub>), se forman en los electrodos</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS03"></span>GHS02 (llama) el hidrógeno; GHS03 (comburente) el oxígeno</dd><dt>Indicaciones de peligro</dt><dd>H220 (hidrógeno); H270 (oxígeno) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Yodo (I<sub>2</sub>), se forma en la parte 3</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS08 GHS09"></span>GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H312, H332, H315, H319, H335, H372, H400 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+</div>
   <div class="nota extra">
-    <p><b>Qué dicen esos códigos.</b> H225: líquido y vapores muy inflamables. H290: puede ser corrosivo para los metales. H314: provoca quemaduras graves en la piel y lesiones oculares graves. H315: irrita la piel. H319: provoca irritación ocular grave. H341: se sospecha que provoca defectos genéticos. H350: puede provocar cáncer. H361f: se sospecha que perjudica la fertilidad. H372: provoca daños en los órganos tras exposiciones prolongadas o repetidas.</p>
+    <p><b>Qué dicen esos códigos.</b> H220: gas extremadamente inflamable. H225: líquido y vapores muy inflamables. H270: puede provocar o agravar un incendio. H330: mortal si se inhala. H290: puede ser corrosivo para los metales. H314: provoca quemaduras graves en la piel y lesiones oculares graves. H315: irrita la piel. H319: provoca irritación ocular grave. H341: se sospecha que provoca defectos genéticos. H350: puede provocar cáncer. H361f: se sospecha que perjudica la fertilidad. H372: provoca daños en los órganos tras exposiciones prolongadas o repetidas.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Falta la ficha del cloro, el más peligroso de la práctica.</b> El cloro lleva H270, H330 (mortal si se inhala), H315, H319, H335 y H400, y el límite de exposición de corta duración es 0,5 ppm (<a href="https://www.uni-muenster.de/imperia/md/content/mnf/cl2_en.pdf" target="_blank" rel="noopener">ficha de un proveedor</a>). Tampoco están el hidrógeno, el oxígeno, el yodo ni el tiosulfato.</p>
-    <p><b>Las concentraciones reales.</b> El NaOH 1 N tiene cerca de 4 %: está por encima del 2 % y le corresponde H314 (<a href="https://echa.europa.eu/information-on-chemicals/cl-inventory-database/-/discli/notification-details/134413/789644" target="_blank" rel="noopener">límites notificados en la ECHA</a>). El HCl 1 N tiene 3,6 %: con los <a href="https://echa.europa.eu/de/information-on-chemicals/cl-inventory-database/-/discli/notification-details/105223/667517" target="_blank" rel="noopener">límites para el HCl</a> (25 % para H314 y 10 % para irritante) queda solo H290. De las dos soluciones, la más agresiva para la piel y los ojos es la base. Los anteojos y los guantes van con las dos.</p>
-    <p><b>Yoduro de potasio.</b> Los proveedores no coinciden: <a href="https://sigmaaldrich.com/FR/en/sds/SIAL/60422" target="_blank" rel="noopener">una ficha</a> da H372 (tiroides) y <a href="https://www.sigmaaldrich.com/sds/sigald/30315" target="_blank" rel="noopener">otra del mismo fabricante</a> da H319, H360 y H373. Confirmar contra la del frasco que se use.</p>
-  </div>
+  <div class="nota extra"><p><b>Yoduro de potasio.</b> Los proveedores no coinciden: <a href="https://sigmaaldrich.com/FR/en/sds/SIAL/60422" target="_blank" rel="noopener">una ficha</a> da H372 (tiroides) y <a href="https://www.sigmaaldrich.com/sds/sigald/30315" target="_blank" rel="noopener">otra del mismo fabricante</a> da H319, H360 y H373. Confirmar contra la del frasco que se use.</p></div>
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -612,51 +615,38 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
     <div class="fig341" id="fig341"></div>
     <figcaption><b>Figura 34.1:</b> Electrólisis con recolección de los gases.</figcaption>
   </figure>
-  <div class="nota extra obs" id="obs-figura">
-    <p><b>Las pinzas de la figura no se pueden conectar así (observación principal).</b> En el dibujo muerden el electrodo a través de la pared del tubo. Con el tubo invertido encima, el electrodo queda encerrado: el cable tiene que entrar por abajo, por la boca del tubo, y la unión con el grafito queda sumergida.</p>
-    <p>Eso trae un segundo problema: si la pinza metálica del ánodo toca la solución, se oxida ella en lugar del electrolito. Aparecen colores e iones que no son de la práctica, y se junta menos gas.</p>
-    <p><b>Cómo resolverlo.</b> Usar cable aislado que baje por la pared del vaso, suba por dentro de la boca del tubo y quede unido a la mina. La unión se cubre con termocontraíble o con adhesivo termofusible, de modo que solo el grafito toque el líquido. La otra opción es hacer entrar los electrodos por el fondo, con un tapón perforado en un recipiente cortado, como en un voltámetro de Hofmann.</p>
-    <p><b>Otros dos detalles.</b> El hidrógeno dibujado no llega al doble del oxígeno, y los tubos tienen alturas distintas. Para comparar volúmenes conviene usar dos tubos iguales y medirlos con regla. La figura se redibujó sin cambiar esos datos.</p>
-  </div>
+  <div class="nota extra"><p><b>Otra forma de armarlo.</b> Hacer entrar los electrodos por el fondo, con un tapón perforado en un recipiente cortado, como en un voltámetro de Hofmann.</p></div>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <p class="parte"><span class="num">Parte 1</span>Electrólisis de una base</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 100 mL de NaOH 1 N en el vaso e introducir los dos electrodos sin que se toquen.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar 100 mL de NaOH 1 N en el vaso e introducir los dos electrodos sin que se toquen. Cada uno va unido a un cable aislado que baja por la pared del vaso y sube por la boca del tubo, con la unión cubierta con termocontraíble o adhesivo termofusible.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Llenar dos tubos con la misma solución, taparlos con el dedo enguantado e invertirlos sobre cada electrodo, sin que entre aire.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Conectar la fuente y observar los dos electrodos. Comparar los volúmenes de gas recogidos.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Desconectar cuando el tubo del cátodo esté casi lleno. Retirarlo tapado, boca abajo, y acercarlo a la llama. Retirar el tubo del ánodo e introducir una astilla en punto de ignición.<br><a class="ir no-print" href="#sim-celda">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Desconectar cuando el tubo del cátodo esté casi lleno. Retirarlo tapado, boca abajo, y acercarlo a la llama. Retirar el tubo del ánodo tapado, darlo vuelta y destaparlo boca arriba e introducir una astilla en punto de ignición.<br><a class="ir no-print" href="#sim-celda">Ensayarlo en el laboratorio virtual →</a></div></li>
   </ol>
   <p class="parte"><span class="num">Parte 2</span>Electrólisis de un ácido (bajo campana)</p>
   <ol class="pasos" start="5">
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir el montaje con 100 mL de HCl 1 N, <b>bajo campana</b>.</div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Conectar la fuente solo unos minutos. Observar el color del gas del ánodo y acercar un papel indicador húmedo a la boca de ese tubo. Ensayar el gas del cátodo con la llama.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Conectar la fuente solo unos minutos. Observar el color del gas y del líquido del ánodo (puede verse poco gas, porque el cloro es bastante soluble) y acercar un papel indicador húmedo a la boca de ese tubo. Ensayar el gas del cátodo con la llama.</div></li>
   </ol>
   <p class="parte"><span class="num">Parte 3</span>Electrólisis de una sal</p>
   <ol class="pasos" start="7">
     <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Colocar 100 mL de KI al 6 % en el vaso, con los electrodos.</div></li>
     <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Conectar la fuente 5 min. Observar el color alrededor de cada electrodo.</div></li>
-    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Desconectar y retirar los electrodos. Agregar gotas de fenolftaleína a la zona del cátodo. Tomar una gota de líquido de la zona del ánodo y agregarle almidón.</div></li>
+    <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Desconectar y retirar los electrodos despacio, sin agitar. Tomar primero una gota de líquido de la zona del ánodo y agregarle almidón. Después, agregar gotas de fenolftaleína a la zona del cátodo.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Paso 4: boca arriba o boca abajo.</b> El manual lo aclara para el hidrógeno, que es mucho más liviano que el aire. El oxígeno y el cloro son más densos: esos tubos se destapan boca <i>arriba</i>. Al dar vuelta el tubo del ánodo, la solución que quedó adentro cae al fondo. Es NaOH 1 N: mantener el dedo enguantado hasta el final.</p>
-    <p><b>Paso 6: puede que casi no se vea gas amarillo.</b> El cloro es bastante soluble. Con las <a href="https://henrys-law.org/henry/casrn/7782-50-5" target="_blank" rel="noopener">constantes de Henry publicadas</a>, a 20 °C y 1 atm se disuelven unos 0,07 mol por litro, sin contar el que reacciona con el agua. En los 20 mL de un tubo caben cerca de 1,5 mmol, y en 5 minutos a 0,5 A se forman 0,8 mmol. Buena parte del cloro queda en el líquido, que toma un color amarillo verdoso. No hay que alargar la electrólisis para “ver más”: el papel indicador lo detecta igual.</p>
-    <p><b>Paso 9: no agitar.</b> El OH<sup>−</sup> y el yodo se forman en cantidades equivalentes. Si se mezclan reaccionan entre sí (3 I<sub>2</sub> + 6 OH<sup>−</sup> ⟶ 5 I<sup>−</sup> + IO<sub>3</sub><sup>−</sup> + 3 H<sub>2</sub>O) y los dos ensayos se debilitan. Sacar los electrodos despacio y tomar la gota del ánodo antes de mover el vaso.</p>
-  </div>
+  <div class="nota extra"><p><b>Al dar vuelta el tubo del ánodo,</b> mantener el dedo enguantado hasta el final: la solución que quedó adentro es NaOH 1 N.</p><p><b>Por qué no hay que agitar en el paso 9.</b> 3 I<sub>2</sub> + 6 OH<sup>−</sup> ⟶ 5 I<sup>−</sup> + IO<sub>3</sub><sup>−</sup> + 3 H<sub>2</sub>O.</p></div>
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="34.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 34</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El cloro que se forma en la parte 2 es un gas <b>tóxico</b>: hacer esa parte solo bajo campana y por pocos minutos. El hidrógeno es <b>inflamable</b>: ensayar solo el pequeño volumen del tubo, lejos de otros tubos con gas. El NaOH 1 N y el HCl 1 N son <b>corrosivos</b>: usar anteojos de seguridad y guantes. No tocar los electrodos con la fuente encendida. Residuos: neutralizar las soluciones ácidas y básicas y descartarlas con abundante agua; la solución de yoduro con yodo se reduce con unas gotas de tiosulfato antes de descartarla.</p>
+  <p>El cloro que se forma en la parte 2 es un gas <b>tóxico</b>: hacer esa parte solo bajo campana y por pocos minutos. El hidrógeno es <b>inflamable</b>: ensayar solo el pequeño volumen del tubo, lejos de otros tubos con gas. El NaOH 1 N y el HCl 1 N son <b>corrosivos</b>: usar anteojos de seguridad y guantes. No tocar los electrodos con la fuente encendida. Residuos: agregar primero tiosulfato al HCl usado, bajo campana, hasta que no decolore el papel indicador; neutralizar las soluciones ácidas y básicas y descartarlas con abundante agua; la solución de yoduro con yodo se reduce con tiosulfato hasta decoloración antes de descartarla.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>El ácido usado tiene cloro disuelto.</b> Al neutralizarlo con una base, el cloro pasa a hipoclorito, y si después se le agrega ácido vuelve a salir como gas (cuadro A.3 del anexo). Conviene agregar primero tiosulfato, bajo campana, hasta que no decolore el papel indicador, y recién entonces neutralizar.</p>
-    <p><b>“Unas gotas” de tiosulfato pueden no alcanzar.</b> En 5 minutos a 0,2 A se forman unos 0,3 mmol de I<sub>2</sub>, que consumen 0,6 mmol de tiosulfato: 6 mL de solución 0,1 N. El criterio es el del anexo A.3.3: agregar hasta decoloración.</p>
-    <p><b>La fenolftaleína está en etanol.</b> El frasco (H225) se guarda antes de encender la llama de las partes 1 y 2.</p>
-  </div>
+  <div class="nota extra"><p><b>La fenolftaleína está en etanol.</b> El frasco (H225) se guarda antes de encender la llama de las partes 1 y 2.</p></div>
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
@@ -684,7 +674,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
   <div class="bloque-extra" id="volumenes">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Corriente, tiempo y volúmenes</h3>
-    <p class="note">El paso 3 pide comparar volúmenes y 34.7 usa la corriente, pero el cuadro 34.1 no tiene lugar para esos datos. Las dos últimas filas se calculan solas.</p>
+    <p class="note">Datos que piden el paso 3 y 34.7. Las dos últimas filas se calculan solas.</p>
     <div data-informe="Corriente, tiempo y volúmenes de gas" data-orden="2">
       <div class="tabla-wrap"><table class="reg tres"><thead><tr><th></th><th>NaOH 1 N</th><th>HCl 1 N</th></tr></thead><tbody id="vol-cuerpo"></tbody></table></div>
       <p class="explain" id="vol-lect"></p>
@@ -700,19 +690,14 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
 <!-- ============ 9 · CÁLCULOS Y ANÁLISIS DE ERRORES ============ -->
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="34.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 34</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p><b>Relación de volúmenes en la electrólisis del agua.</b> Según la reacción global 2 H<sub>2</sub>O ⟶ 2 H<sub>2</sub> + O<sub>2</sub>, el volumen de hidrógeno debería ser el doble que el de oxígeno. Comparar con lo observado. Si se mide la corriente <i>I</i> y el tiempo <i>t</i>, la cantidad de electrones es <i>n</i><sub>e<sup>−</sup></sub> = <i>I t</i>/<i>F</i> (<i>F</i> = 96 485 C mol<sup>−1</sup>). Por ejemplo, con 0,50 A durante 10 min circulan 3,1 × 10<sup>−3</sup> mol de electrones, que producen 1,55 × 10<sup>−3</sup> mol de H<sub>2</sub>, es decir, unos 37 mL a 20 °C.</p>
+  <p><b>Relación de volúmenes en la electrólisis del agua.</b> Según la reacción global 2 H<sub>2</sub>O ⟶ 2 H<sub>2</sub> + O<sub>2</sub>, el volumen de hidrógeno debería ser el doble que el de oxígeno. Comparar con lo observado. Con ánodo de grafito la relación puede pasar de 4, porque menos de la mitad de la carga forma oxígeno. Si se mide la corriente <i>I</i> y el tiempo <i>t</i>, la cantidad de electrones es <i>n</i><sub>e<sup>−</sup></sub> = <i>I t</i>/<i>F</i> (<i>F</i> = 96 485 C mol<sup>−1</sup>). Por ejemplo, con 0,50 A durante 10 min circulan 3,1 × 10<sup>−3</sup> mol de electrones, que producen 1,55 × 10<sup>−3</sup> mol de H<sub>2</sub>, es decir, unos 37 mL a 20 °C (casi dos tubos de 20 mL: con esa corriente, el del cátodo se llena en unos 5 minutos).</p>
   <p><b>Fuentes de discrepancia:</b> el oxígeno es algo más soluble que el hidrógeno; parte del oxígeno oxida el grafito del ánodo; en HCl se forma una mezcla de cloro y oxígeno; y hay pérdidas de gas al retirar los tubos.</p>
-  <div class="nota extra obs">
-    <p><b>Con grafito, el 2 a 1 puede quedar lejos.</b> Un <a href="https://perso.crans.org/flotatin/documents/LC/LC11%20oxydo%20r%c3%a9duction%20(T%20STL%20SPCL)/JChemEd_WaterSplitting_sideReactions.pdf" target="_blank" rel="noopener">trabajo del <i>Journal of Chemical Education</i> (2021)</a> comparó ánodos con 0,11 A en varias soluciones 1 M, entre ellas NaOH. Con grafito, menos de la mitad de la carga terminó como oxígeno: el resto oxidó el carbono. Con esa eficiencia, la relación H<sub>2</sub>/O<sub>2</sub> pasa de 2 a más de 4. No es un descuido del que mide, y no se corrige repitiendo. Para ver el 2 a 1 en NaOH hace falta un ánodo que no se consuma, como el platino.</p>
-    <p><b>La disolución pesa mucho menos.</b> En 20 mL de agua caben menos de 1 mL de oxígeno.</p>
-    <p><b>El ejemplo no entra en un tubo.</b> 37 mL son casi dos tubos de 16 × 150 mm (unos 20 mL). A 0,50 A, el del cátodo se llena en algo más de 5 minutos.</p>
-    <p><b>Gas seco y gas húmedo.</b> Los 37 mL son de hidrógeno seco a 1 atm. Recogido sobre agua a 20 °C lleva vapor y ocupa unos 38 mL.</p>
-  </div>
+  <div class="nota extra"><p><b>Para ver el 2 a 1</b> hace falta un ánodo que no se consuma, como el platino. La disolución pesa mucho menos: en 20 mL de agua caben menos de 1 mL de oxígeno.</p><p><b>Gas seco y gas húmedo.</b> Los 37 mL son de hidrógeno seco a 1 atm. Recogido sobre agua a 20 °C lleva vapor y ocupa unos 38 mL.</p></div>
 
   <div class="bloque-extra" id="faraday">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Calculadora de carga y volumen</h3>
-    <p class="note">Arranca con el ejemplo del manual. Cambiá la corriente y el tiempo por los tuyos.</p>
+    <p class="note">Arranca con el ejemplo de la práctica. Cambiá la corriente y el tiempo por los tuyos.</p>
     <div class="calc-z">
       <label class="campo">Corriente (A)<input id="f-i" inputmode="decimal" value="0,50" data-guardar></label>
       <label class="campo">Tiempo (min)<input id="f-t" inputmode="decimal" value="10" data-guardar></label>
@@ -763,7 +748,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
     <li class="pregunta"><label for="q1">Para cada electrólisis, escribir las posibles reacciones en el ánodo y en el cátodo, indicar cuál ocurre y justificar.</label><textarea id="q1" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Hacé una lista de todo lo que hay en la solución: los dos iones del soluto y el agua. ¿Cuáles se pueden reducir y cuáles oxidar? Después compará los potenciales, sin olvidar la sobretensión.</p></details></li>
     <li class="pregunta"><label for="q2">Sumar las semirreacciones y escribir la reacción global.</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Los electrones cedidos y ganados tienen que ser los mismos. Podés comprobarlo en <a href="#globales">Armá la reacción global</a>.</p></details></li>
     <li class="pregunta"><label for="q3">¿Por qué en la electrólisis de NaOH no se deposita sodio en el cátodo?</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Compará −2,71 V con el potencial de reducción del agua a pH 14. ¿Y qué haría un trozo de sodio en contacto con el agua?</p></details></li>
-    <li class="pregunta"><label for="q4">¿Por qué en la electrólisis de KI la astilla no se enciende en el ánodo?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>¿Qué gas haría falta para que se encendiera? Buscá qué especie se oxida antes que el agua. La parte 3 del procedimiento no recoge gases: en el laboratorio virtual podés poner los tubos y probar.</p></details></li>
+    <li class="pregunta"><label for="q4">Si en la electrólisis de KI se acercara una astilla al ánodo, ¿por qué no se encendería?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>¿Qué gas haría falta para que se encendiera? Buscá qué especie se oxida antes que el agua. La parte 3 del procedimiento no recoge gases: en el laboratorio virtual podés poner los tubos y probar.</p></details></li>
     <li class="pregunta"><label for="q5">¿Por qué la zona del cátodo se colorea con fenolftaleína?</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Mirá qué queda en la solución cuando el agua gana electrones y se va el hidrógeno.</p></details></li>
     <li class="pregunta"><label for="q6">Nombrar dos aplicaciones industriales de la electrólisis.</label><textarea id="q6" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Pensá de dónde salen el cloro y la soda cáustica, el aluminio o el cobre de alta pureza. El capítulo 37 muestra otro uso.</p></details></li>
   </ol>
@@ -792,7 +777,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, Prácticas de Laboratorio para Fisicoquímica, capítulo 34, pp. 135–138; anexos A.3 y A.7. Gerardo Adrián Pozzi. Primera edición, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -800,7 +785,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -890,7 +875,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1462,7 +1447,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
 /* =========================================================
    FQ-034 · Electrólisis de ácidos, bases y sales (Tomo II, capítulo 34).
    Recursos propios. Todo lo que se arma aquí es material
-   complementario; el texto del manual está en index.html.
+   complementario; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1510,12 +1495,13 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
   const pieza = (k, t) => PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${esc(t)}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t });
   $('#galeria-materiales').innerHTML = [['fuente', 'Fuente de corriente continua, 6 a 12 V'], ['cables', 'Cables con pinzas cocodrilo'], ['minas', 'Dos electrodos de grafito'], ['vaso', 'Vaso de precipitados de 150 mL'], ['dosTubos', 'Dos tubos de ensayo'], ['gradilla', 'Gradilla'], ['astillas', 'Astillas de madera'], ['encendedor', 'Encendedor'], ['papel', 'Papel indicador'], ['gotero', 'Gotero'], ['hcl', 'HCl 1 N'], ['naoh', 'NaOH 1 N'], ['ki', 'Yoduro de potasio 6 % m/v'], ['feno', 'Fenolftaleína'], ['almi', 'Almidón 1 %']]
     .map(([k, t]) => `<div>${pieza(k, t)}${esc(t)}</div>`).join('');
+  $('#galeria-materiales').insertAdjacentHTML('beforeend', `<div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M14 128 H76 V120 H14 Z" fill="#8FA0A8" stroke="#4A5A63" stroke-width="2"/><path d="M26 120 V10" stroke="#4A5A63" stroke-width="5"/><path d="M22 46 H62 M22 84 H62" stroke="#8FA0A8" stroke-width="5"/><path d="M62 36 q14 10 0 20 M62 74 q14 10 0 20" fill="none" stroke="#4A5A63" stroke-width="4"/></svg>Soporte con pinzas</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><rect x="24" y="16" width="52" height="108" rx="8" fill="#F2C230" stroke="#16222A" stroke-width="2"/><rect x="31" y="26" width="38" height="24" rx="3" fill="#0F1A22"/><text x="50" y="43" text-anchor="middle" class="visor" style="font-size:11px">0,50 A</text><circle cx="50" cy="78" r="15" fill="#3A4348"/><path d="M50 78 L59 69" stroke="#fff" stroke-width="3"/><circle cx="38" cy="110" r="5" fill="#16222A"/><circle cx="62" cy="110" r="5" fill="#C2452D"/></svg>Amperímetro</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><g fill="#8DB6EA" stroke="#2F64A3" stroke-width="2.4" stroke-linejoin="round"><path d="M30 128 V84 L20 62 Q18 55 24 54 Q29 54 32 61 L36 70 V30 Q36 24 41 24 Q46 24 46 30 V22 Q46 16 51 16 Q56 16 56 22 V28 Q57 23 62 24 Q66 25 66 31 V40 Q67 36 71 37 Q75 38 75 44 V88 Q75 96 70 102 V128 Z"/><path d="M46 30 V60 M56 28 V60 M66 40 V64" fill="none"/><path d="M28 116 H72 V130 H28 Z" fill="#6F9BD6"/></g></svg>Guantes</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M10 58 H90 V68 Q88 92 70 92 Q55 92 53 75 H47 Q45 92 30 92 Q12 92 10 68 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/></svg>Anteojos de seguridad</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M30 48 Q30 40 40 38 V24 H60 V38 Q70 40 70 48 V126 Q70 132 64 132 H36 Q30 132 30 126 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.2"/><rect x="37" y="12" width="26" height="14" rx="2" fill="#1E6B57"/><rect x="31.5" y="74" width="37" height="34" fill="#fff" stroke="#5F7F93"/><text x="50" y="89" text-anchor="middle" style="font:600 8.5px IBM Plex Sans,sans-serif">Tiosulf.</text><text x="50" y="102" text-anchor="middle" style="font:600 7.6px IBM Plex Sans,sans-serif">0,1 N</text></svg>Tiosulfato de sodio</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M30 48 Q30 40 40 38 V24 H60 V38 Q70 40 70 48 V126 Q70 132 64 132 H36 Q30 132 30 126 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.2"/><rect x="37" y="12" width="26" height="14" rx="2" fill="#6B7B83"/><rect x="31.5" y="74" width="37" height="34" fill="#fff" stroke="#5F7F93"/><text x="50" y="89" text-anchor="middle" style="font:600 8.5px IBM Plex Sans,sans-serif">NaHCO₃</text><text x="50" y="102" text-anchor="middle" style="font:600 7.6px IBM Plex Sans,sans-serif">sólido</text></svg>Bicarbonato de sodio</div>`);
 
   /* ---------- Pictogramas ---------- */
   (function pictos() {
     const rombo = (c, t) => `<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="${t}"><title>${t}</title><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/>${c}</svg>`;
     const G = {
-      GHS02: ['Llama', '<path d="M20 30 C13 30 12 23 16 19 C16 22 18 23 19 22 C17 17 20 12 23 10 C22 15 27 17 27 23 C27 27 24 30 20 30 Z" fill="#16222A"/><rect x="12" y="30" width="16" height="2" fill="#16222A"/>'],
+      GHS03: ['Comburente', '<circle cx="20" cy="26" r="4.6" fill="none" stroke="#16222A" stroke-width="2"/><path d="M20 20.5 C16.5 20.5 15.5 17 17.5 14 C17.8 16 19 16.6 19.6 16 C18.6 13 20.6 10 22.6 9 C22.2 12 25 13.6 25 16.6 C25 19 23 20.5 20 20.5 Z" fill="#16222A"/><rect x="13" y="31.5" width="14" height="1.8" fill="#16222A"/>'], GHS06: ['Toxicidad aguda', '<path d="M20 9.5 C14.8 9.5 12.6 12.8 12.8 16 C12.9 18.2 14.2 19.4 15.6 20 V22.6 H24.4 V20 C25.8 19.4 27.1 18.2 27.2 16 C27.4 12.8 25.2 9.5 20 9.5 Z" fill="#16222A"/><circle cx="17" cy="16" r="1.8" fill="#fff"/><circle cx="23" cy="16" r="1.8" fill="#fff"/><path d="M20 17.8 l-1 2 h2 Z" fill="#fff"/><path d="M12.5 24.5 L27.5 31 M27.5 24.5 L12.5 31" stroke="#16222A" stroke-width="2.2" stroke-linecap="round"/>'], GHS09: ['Peligro para el medio ambiente acuático', '<path d="M14 29 V16 M14 20 L10 16 M14 22 L18 18 M14 25 L10 22" stroke="#16222A" stroke-width="1.6" fill="none"/><path d="M19 27 Q24 22.5 29 27 Q24 31.5 19 27 Z M29 27 L32.5 24.5 V29.5 Z" fill="#16222A"/><rect x="9" y="30" width="24" height="1.6" fill="#16222A"/>'], GHS02: ['Llama', '<path d="M20 30 C13 30 12 23 16 19 C16 22 18 23 19 22 C17 17 20 12 23 10 C22 15 27 17 27 23 C27 27 24 30 20 30 Z" fill="#16222A"/><rect x="12" y="30" width="16" height="2" fill="#16222A"/>'],
       GHS05: ['Corrosivo', '<path d="M12 11 l5 2 l-2 5 l-5 -2 Z M23 11 l5 2 l-2 5 l-5 -2 Z" fill="#16222A"/><path d="M14 19 v3 M25 19 v3" stroke="#16222A" stroke-width="1.4" stroke-dasharray="1.5 1.5"/><path d="M10 25 H17 L18 27 H10 Z" fill="#16222A"/><path d="M21 25 H31 V28 H24 L22.5 26.5 Z" fill="#16222A"/>'],
       GHS07: ['Exclamación', '<rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/>'],
       GHS08: ['Peligro para la salud', '<circle cx="20" cy="11.5" r="2.6" fill="#16222A"/><path d="M14 31 L14.5 17 Q20 14 25.5 17 L26 31 Z" fill="#16222A"/><path d="M20 19.5 l1.1 2.4 2.6 .3 -1.9 1.8 .5 2.6 -2.3 -1.3 -2.3 1.3 .5 -2.6 -1.9 -1.8 2.6 -.3 Z" fill="#fff"/>']
@@ -1532,7 +1518,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
     ['Cloro: solo bajo campana', 'Parte 2, y por pocos minutos.', CAMPANA], ['Hidrógeno inflamable', 'Ensayar solo el volumen del tubo, lejos de otros tubos con gas.', LLAMA(55, 72, 1.5)],
     ['Anteojos de seguridad', 'NaOH y HCl 1 N son corrosivos.', ANTEOJOS], ['Guantes', 'También para tapar los tubos con el dedo.', GUANTE],
     ['Fuente encendida', 'No tocar los electrodos.', '<rect x="48" y="8" width="14" height="66" rx="2" fill="#4B5358" stroke="#16222A"/><path d="M74 12 l-7 16 h8 l-6 16" fill="none" stroke="#C9801B" stroke-width="4"/>' + PROHIB],
-    ['Residuos', 'Neutralizar ácidos y bases; reducir el yodo con tiosulfato.', '<path d="M22 20 L28 68 Q29 74 35 74 H63 Q69 74 70 68 L76 20" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M26 44 H72 L69 68 Q68 73 63 73 H35 Q30 73 29 68 Z" fill="#C98B3C"/><path d="M88 6 v14 M88 26 q6 9 0 13 q-6 -4 0 -13" stroke="#2F64A3" stroke-width="3" fill="#9CD3CE"/>']
+    ['Residuos', 'Tiosulfato al HCl usado y al yodo, hasta decolorar; después, neutralizar.', '<path d="M22 20 L28 68 Q29 74 35 74 H63 Q69 74 70 68 L76 20" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M26 44 H72 L69 68 Q68 73 63 73 H35 Q30 73 29 68 Z" fill="#C98B3C"/><path d="M88 6 v14 M88 26 q6 9 0 13 q-6 -4 0 -13" stroke="#2F64A3" stroke-width="3" fill="#9CD3CE"/>']
   ].map(([t, d, g]) => `<div class="seg-card"><svg viewBox="0 0 110 80" aria-hidden="true">${g}</svg><b>${t}</b>${d}</div>`).join('');
 
   /* ---------- Figura 34.1 ---------- */
@@ -1543,12 +1529,12 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
     const fuente = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="0" y="0" width="132" height="98" rx="8" class="met"/><rect x="14" y="16" width="72" height="34" rx="5" fill="#BFE9F5" stroke="#16222A" stroke-width="1.6"/><text x="50" y="38" text-anchor="middle" class="f-t f-g">6 – 12 V</text><circle cx="110" cy="33" r="13" fill="#fff" stroke="#16222A" stroke-width="2"/><circle cx="34" cy="75" r="9" fill="#C2452D" stroke="#16222A" stroke-width="1.6"/><circle cx="72" cy="75" r="9" fill="#16222A"/></g>`;
     const tubo = (x, y0, y1, nivel) => `<path d="M${x - 15} ${y1} V${y0 + 15} Q${x - 15} ${y0} ${x} ${y0} Q${x + 15} ${y0} ${x + 15} ${y0 + 15} V${y1} Z" fill="#EAF6FB" stroke="#5F7F93" stroke-width="2.2"/><path d="M${x - 14} ${nivel} H${x + 14} V${y1} H${x - 14} Z" fill="#A9DBEE" opacity=".75"/><ellipse cx="${x}" cy="${nivel}" rx="14" ry="3.5" fill="#CDEBF6" stroke="#2F7FA0"/>` + burbujas(x, 20, y1 - 6, nivel + 8, 12, .2);
     let g = `<path d="M262 208 L270 208 V348 Q270 364 286 364 H426 Q442 364 442 348 V208 L450 208" fill="none" stroke="#5F7F93" stroke-width="2.6"/><path d="M271 258 H441 V348 Q441 363 426 363 H286 Q271 363 271 348 Z" fill="#8FD0EA" opacity=".75"/>`;
-    g += tubo(312, 122, 322, 148) + tubo(394, 82, 322, 122);
-    g += `<rect x="308" y="214" width="9" height="106" rx="2" fill="#4B5358" stroke="#16222A"/><rect x="390" y="214" width="9" height="106" rx="2" fill="#4B5358" stroke="#16222A"/>`;
-    g += `<path d="M48 285 V330 Q50 342 90 342 H190 Q232 340 236 290 Q238 246 268 246" fill="none" stroke="#C2452D" stroke-width="5"/><path d="M86 285 V312 Q88 324 110 324 H268 M444 334 H470 Q486 330 486 290 Q486 246 438 246" fill="none" stroke="#16222A" stroke-width="5"/>` + PINZA(310, 246, '#C2452D').replace('width="31"', 'width="33"') + PINZA(396, 246, '#3A4348', 1);
+    g += tubo(312, 82, 322, 118) + tubo(394, 82, 322, 150);
+    g += `<rect x="308" y="196" width="9" height="104" rx="2" fill="#4B5358" stroke="#16222A"/><rect x="390" y="196" width="9" height="104" rx="2" fill="#4B5358" stroke="#16222A"/>`;
+    g += `<path d="M48 285 V330 Q50 342 90 342 H190 Q232 340 236 290 V226 Q236 203 258 203 Q282 203 282 224 V330 Q282 346 297 346 Q312.5 346 312.5 330 V312" fill="none" stroke="#C2452D" stroke-width="5"/><path d="M86 285 V312 Q88 324 110 324 H262 M450 324 H466 Q484 322 484 290 V226 Q484 203 456 203 Q425 203 425 224 V330 Q425 346 410 346 Q394.5 346 394.5 330 V312" fill="none" stroke="#16222A" stroke-width="5"/><rect x="306" y="292" width="13" height="24" rx="4" fill="#E9A23B" stroke="#16222A"/><rect x="388" y="292" width="13" height="24" rx="4" fill="#E9A23B" stroke="#16222A"/>`;
     g += fuente(14, 210, 1) + rot(82, 134, 130, ['Fuente de', 'corriente continua', '(6–12 V)']) + fl(80, 175, 74, 206);
-    g += rot(250, 100, 58, ['O₂ (g)']) + fl(268, 108, 304, 134) + rot(460, 80, 58, ['H₂ (g)']) + fl(431, 82, 402, 96) + rot(222, 174, 84, ['Ánodo (+)', 'Oxidación'], '#F8D9D4') + fl(262, 184, 304, 226) + rot(468, 174, 90, ['Cátodo (−)', 'Reducción'], '#D3E8F8') + fl(428, 188, 402, 226) + rot(200, 374, 90, ['NaOH 1 M', '(100 mL)']) + fl(246, 374, 288, 342) + rot(356, 386, 84, ['Electrodos', 'de grafito']) + fl(338, 369, 314, 324) + fl(374, 369, 393, 324);
-    const montaje = `<svg viewBox="0 58 520 358" role="img" aria-label="Montaje: fuente de 6 a 12 V conectada con pinzas a dos electrodos de grafito en NaOH 1 M, 100 mL. Sobre el ánodo, tubo con oxígeno; sobre el cátodo, tubo más alto con hidrógeno.">${DEF}${g}</svg>`;
+    g += rot(250, 100, 58, ['O₂ (g)']) + fl(280, 100, 300, 102) + rot(460, 80, 58, ['H₂ (g)']) + fl(431, 82, 408, 104) + rot(222, 174, 84, ['Ánodo (+)', 'Oxidación'], '#F8D9D4') + fl(262, 184, 304, 226) + rot(468, 174, 90, ['Cátodo (−)', 'Reducción'], '#D3E8F8') + fl(428, 188, 402, 226) + rot(200, 374, 90, ['NaOH 1 M', '(100 mL)']) + fl(246, 374, 288, 342) + rot(356, 386, 84, ['Electrodos', 'de grafito']) + fl(338, 369, 314, 284) + fl(374, 369, 393, 284);
+    const montaje = `<svg viewBox="0 58 520 358" role="img" aria-label="Montaje: fuente de 6 a 12 V conectada con cables aislados, que entran por la boca de los tubos, a dos electrodos de grafito en NaOH 1 M, 100 mL. Sobre el ánodo, tubo con oxígeno; sobre el cátodo, tubo igual con el doble de hidrógeno.">${DEF}${g}</svg>`;
     const fle = '<path d="M150 64 h16 v-7 l14 12 l-14 12 v-7 h-16 Z" fill="#2F64A3"/>';
     const h2 = `<svg viewBox="0 0 270 172" role="img" aria-label="Prueba del hidrógeno: tubo boca abajo frente a una llama; explota con un pequeño ruido"><g transform="translate(0 20)"><g transform="rotate(-24 90 70)"><path d="M72 34 V112 H102 V34" fill="#CDEBF6" stroke="#5F7F93" stroke-width="2.2"/>${burbujas(87, 20, 104, 42, 8, .1)}</g><path d="M116 134 L166 142" stroke="#8A6A3F" stroke-width="6"/>${LLAMA(116, 134, .8)}${fle}${rot(226, 54, 82, ['Explota con', 'un pequeño', 'ruido.'])}</g>${rot(72, 20, 134, ['Prueba del hidrógeno', '(H₂)'], '#D3E8F8')}</svg>`;
     const o2 = `<svg viewBox="0 0 270 172" role="img" aria-label="Prueba del oxígeno: tubo boca arriba con una astilla en brasa; la reaviva"><g transform="translate(0 20)"><path d="M70 60 V146 M104 60 V146" stroke="#5F7F93" stroke-width="2.2"/><rect x="71" y="60" width="32" height="88" fill="#CDEBF6"/><ellipse cx="87" cy="60" rx="17" ry="5" fill="#EAF6FB" stroke="#5F7F93" stroke-width="2"/>${burbujas(87, 22, 142, 76, 7, .1)}<path d="M90 68 L148 38" stroke="#8A6A3F" stroke-width="6.5"/><path d="M90 68 L148 38" stroke="#D9B98C" stroke-width="4.5"/><circle cx="91" cy="67" r="5" fill="#E2571E"/><path d="M80 60 l-6 -5 M88 56 l-1 -8 M80 72 l-7 3" stroke="#E2571E" stroke-width="2"/>${fle}${rot(226, 62, 82, ['Reaviva', 'la astilla.'])}</g>${rot(72, 20, 134, ['Prueba del oxígeno', '(O₂)'], '#D3E8F8')}</svg>`;
@@ -1621,7 +1607,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
   (function mesada() {
     $('#sim-celda').innerHTML = `<h3>La mesada: tres electrólisis</h3>
       <div class="m-prep"><div><p class="rot">Electrolito</p>${seg('m-sol', KS.map(k => [k, SOL[k].t]), S.sol)}</div><div><p class="rot">Tensión de la fuente</p>${seg('m-v', [[6, '6 V'], [9, '9 V'], [12, '12 V']], S.V)}</div>
-        <label class="campo">Ánodo<select id="m-an"><option value="grafito">Grafito (el del manual)</option><option value="platino">Platino, no se consume</option></select></label></div>
+        <label class="campo">Ánodo<select id="m-an"><option value="grafito">Grafito (el del procedimiento)</option><option value="platino">Platino, no se consume</option></select></label></div>
       <div class="m-checks"><label class="check"><input type="checkbox" id="m-tub">Tubos invertidos sobre los electrodos</label><label class="check"><input type="checkbox" id="m-lle">Tubos llenos, sin aire</label><label class="check"><input type="checkbox" id="m-cam">Trabajar bajo campana</label></div>
       <div class="g-dos" style="margin-top:12px"><div class="escena" id="m-esc"></div>
         <div class="pila"><div class="readouts m-ro" id="m-ro"></div>
@@ -1637,7 +1623,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
       <div class="botones" style="margin-top:12px"><button class="btn ghost sm" type="button" id="m-otra">Preparar el vaso de nuevo</button><button class="btn warn sm" type="button" id="m-borrar">Borrar el registro</button></div>
       <div data-informe="Registro del laboratorio virtual" data-orden="7"><div class="bitacora" style="margin-top:12px"><table><thead><tr><th>Electrolito</th><th>Ánodo</th><th><i>I</i> (A)</th><th><i>t</i> (min)</th><th>Gas en el cátodo (mL)</th><th>Gas en el ánodo (mL)</th></tr></thead><tbody id="m-reg"></tbody></table></div>
       <div class="bitacora" style="margin-top:8px"><table><thead><tr><th>Electrolito</th><th>Electrodo</th><th>Ensayo y resultado</th></tr></thead><tbody id="m-regens"></tbody></table></div></div>
-      <p class="modelo"><b>Modelo.</b> Productos por las leyes de Faraday, con gas ideal húmedo a 20 °C y 101,3 kPa; no se descuenta la columna de líquido de los tubos (menos de 2 %) ni el calentamiento de la solución. <b>Valores que no son del manual:</b> tubos de 20 mL; con grafito, 48 % de la carga del ánodo termina en oxígeno en NaOH (el <a href="https://perso.crans.org/flotatin/documents/LC/LC11%20oxydo%20r%c3%a9duction%20(T%20STL%20SPCL)/JChemEd_WaterSplitting_sideReactions.pdf" target="_blank" rel="noopener">trabajo citado en 34.7</a> informa menos de la mitad). La resistencia de cada celda (7,5 a 38 Ω), la tensión que consumen los electrodos (1,6 a 2,1 V) y el reparto en HCl (90 % cloro, 5 % oxígeno) son estimaciones sin fuente: en tu montaje van a ser otras. Cada gas se disuelve hasta su solubilidad a 20 °C y 1 atm.</p>`;
+      <p class="modelo"><b>Modelo.</b> Productos por las leyes de Faraday, con gas ideal húmedo a 20 °C y 101,3 kPa; no se descuenta la columna de líquido de los tubos (menos de 2 %) ni el calentamiento de la solución. <b>Valores del modelo:</b> tubos de 20 mL; con grafito, 48 % de la carga del ánodo termina en oxígeno en NaOH (el <a href="https://perso.crans.org/flotatin/documents/LC/LC11%20oxydo%20r%c3%a9duction%20(T%20STL%20SPCL)/JChemEd_WaterSplitting_sideReactions.pdf" target="_blank" rel="noopener">trabajo citado en 34.7</a> informa menos de la mitad). La resistencia de cada celda (7,5 a 38 Ω), la tensión que consumen los electrodos (1,6 a 2,1 V) y el reparto en HCl (90 % cloro, 5 % oxígeno) son estimaciones sin fuente: en tu montaje van a ser otras. Cada gas se disuelve hasta su solubilidad a 20 °C y 1 atm.</p>`;
     let vel = 30, fase = 0, ult = 0, corriendo = false;
     const msj = (t, mal) => { const e = $('#m-msj'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
 
@@ -1699,7 +1685,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
       $('#m-regens').innerHTML = ENS.length ? ENS.map(r => `<tr><td>${SOL[r.sol].t}</td><td>${r.l === 'c' ? 'Cátodo' : 'Ánodo'}</td><td>${r.txt}</td></tr>`).join('') : '<tr><td colspan="3">Todavía no hay ensayos.</td></tr>';
     }
     const todo = () => { escena(); controles(); registro(); };
-    const INI = { NaOH: 'Parte 1: 100 mL de NaOH 1 N. Conectá la fuente y compará los dos electrodos.', HCl: 'Parte 2: 100 mL de HCl 1 N. Antes de conectar, pensá qué gas se va a formar en el ánodo.', KI: 'Parte 3: 100 mL de KI al 6 %. El manual no recoge los gases en esta parte. Conectá 5 minutos y mirá los colores.' };
+    const INI = { NaOH: 'Parte 1: 100 mL de NaOH 1 N. Conectá la fuente y compará los dos electrodos.', HCl: 'Parte 2: 100 mL de HCl 1 N. Antes de conectar, pensá qué gas se va a formar en el ánodo.', KI: 'Parte 3: 100 mL de KI al 6 %. En esta parte no se recogen los gases. Conectá 5 minutos y mirá los colores.' };
     function preparar(c) { S = nueva(Object.assign({ V: S.V, anodo: S.anodo, campana: S.campana, llenos: S.llenos }, c)); $('#m-dib').hidden = true; msj(INI[S.sol]); todo(); guardar(); }
 
     function cerrar() {
@@ -1725,7 +1711,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
       escena();
       if (S.tubos && !S.avis && vol(S.c) > .85 * VT) { S.avis = true; msj('El tubo del cátodo está casi lleno: es el momento de desconectar.'); }
       if (S.sol === 'KI' && !S.avis && S.t > 300) { S.avis = true; msj('Ya pasaron los 5 minutos que pide el paso 8. Desconectá la fuente.'); }
-      if (S.sol === 'HCl' && !S.avis5 && S.t > 360) { S.avis5 = true; msj('El manual pide conectar <b>solo unos minutos</b>: el cloro se sigue formando. Desconectá.', true); }
+      if (S.sol === 'HCl' && !S.avis5 && S.t > 360) { S.avis5 = true; msj('La práctica pide conectar <b>solo unos minutos</b>: el cloro se sigue formando. Desconectá.', true); }
       if (S.t > 1800) { cerrar(); todo(); return; }
       requestAnimationFrame(bucle);
     }
@@ -1770,7 +1756,7 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
       }
       g.ido = true;
       if (l === 'c') {
-        if (pos === 'arriba') return { txt: (q === 'llama' ? 'Llama' : 'Astilla') + ': no pasó nada, con el tubo boca arriba.', fx: q === 'llama' ? 'llama' : 'brasa', gas: v, pos, mal: 1, mas: 'El hidrógeno es mucho más liviano que el aire y escapó antes. El manual pide sostener el tubo <b>boca abajo</b>. Hay que juntar gas otra vez.' };
+        if (pos === 'arriba') return { txt: (q === 'llama' ? 'Llama' : 'Astilla') + ': no pasó nada, con el tubo boca arriba.', fx: q === 'llama' ? 'llama' : 'brasa', gas: v, pos, mal: 1, mas: 'El hidrógeno es mucho más liviano que el aire y escapó antes. La práctica pide sostener el tubo <b>boca abajo</b>. Hay que juntar gas otra vez.' };
         return { txt: (q === 'llama' ? 'Llama' : 'Astilla') + (aire > .12 ? ': detonación más fuerte de lo esperado.' : ': pequeña detonación.'), fx: 'pum', gas: v, pos, mas: (aire > .12 ? 'El hidrógeno ya estaba mezclado con el aire que quedó en el tubo. Así es más peligroso: por eso se llena sin burbujas. ' : 'El gas arde en la boca del tubo, donde se mezcla con el aire. ') + (q === 'astilla' ? 'La brasa también puede encenderlo, pero el ensayo de 34.1 es con llama.' : '') };
       }
       if (p('Cl2') > .15) return { txt: (q === 'llama' ? 'Llama: no hay detonación.' : 'Astilla: no se reaviva.'), fx: q === 'llama' ? 'llama' : 'apagada', gas: v, pos, mal: 1, mas: 'No es el ensayo para este gas, y destapar el tubo cerca de la cara es peligroso. Al cloro se lo reconoce con papel indicador húmedo.' };
@@ -1821,12 +1807,12 @@ table.reg.tres th[scope=row]{background:var(--extra-soft);font-weight:500;font-s
       CuSO4: { t: 'CuSO₄ 1 M', x: 1, pH: 4, c: [['Cu²⁺ → Cu', .34, 'Cu'], ['H⁺ → H₂', HH(4), 'H₂']], a: [['H₂O → O₂', O(4), 'O₂', 1], ['SO₄²⁻ → S₂O₈²⁻', 2.01, 'S₂O₈²⁻']] }
     };
     $('#sim-potenciales').innerHTML = `<h3>¿Quién gana en cada electrodo?</h3>
-      <div class="m-prep"><label class="campo">Solución<select id="p-sol">${Object.keys(P).map(k => `<option value="${k}">${P[k].t}${P[k].x ? ' (no es del manual)' : ''}</option>`).join('')}</select></label>
+      <div class="m-prep"><label class="campo">Solución<select id="p-sol">${Object.keys(P).map(k => `<option value="${k}">${P[k].t}${P[k].x ? '' : ''}</option>`).join('')}</select></label>
       <label class="campo" style="flex:2 1 260px"><span>Sobretensión del oxígeno: <b id="p-et"></b></span><input type="range" id="p-eta" min="0" max="1" step="0.05" value="0"></label></div>
       <div class="g-dos" style="margin-top:12px"><div class="escena" id="p-graf"></div><div class="pila">
         <div class="grupo"><p>En el cátodo, ¿qué se reduce?</p><div class="botones" id="p-c"></div></div><div class="grupo"><p>En el ánodo, ¿qué se oxida?</p><div class="botones" id="p-a"></div></div>
         <div class="explain" id="p-msj" aria-live="polite"></div></div></div>
-      <p class="modelo"><b>Modelo.</b> Potenciales de reducción del cuadro A.18 del manual, corregidos con la ecuación de Nernst a 25 °C según el pH y la concentración inicial (sin coeficientes de actividad). <b>Valores que no son del manual:</b> S<sub>2</sub>O<sub>8</sub><sup>2−</sup>/SO<sub>4</sub><sup>2−</sup> = +2,01 V, y el pH 4 supuesto para CuSO<sub>4</sub>. La sobretensión se aplica solo al oxígeno, como dice 34.1. Es un valor que elegís vos: depende del material del electrodo y de la corriente. En la práctica todas las reacciones tienen alguna.</p>`;
+      <p class="modelo"><b>Modelo.</b> Potenciales de reducción del cuadro A.18, corregidos con la ecuación de Nernst a 25 °C según el pH y la concentración inicial (sin coeficientes de actividad). <b>Valores del modelo:</b> S<sub>2</sub>O<sub>8</sub><sup>2−</sup>/SO<sub>4</sub><sup>2−</sup> = +2,01 V, y el pH 4 supuesto para CuSO<sub>4</sub>. La sobretensión se aplica solo al oxígeno, como dice 34.1. Es un valor que elegís vos: depende del material del electrodo y de la corriente. En la práctica todas las reacciones tienen alguna.</p>`;
     let sol = 'NaOH', eta = 0, el = { c: null, a: null };
     const E = x => x[1] + (x[3] ? eta : 0);
     const gana = l => P[sol][l].slice().sort((x, y) => l === 'c' ? E(y) - E(x) : E(x) - E(y))[0];

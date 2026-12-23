@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -508,7 +516,7 @@ table.reg.pvap{min-width:0;font-size:14px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -548,10 +556,7 @@ table.reg.pvap{min-width:0;font-size:14px}
     <li>la <span class="term">constante de los gases</span>, <i>R</i> = <i>PV</i>/(<i>nT</i>), cuyo valor aceptado es 8,314 J mol<sup>−1</sup> K<sup>−1</sup> (0,082 06 L atm mol<sup>−1</sup> K<sup>−1</sup>).</li>
   </ul>
   <p>El volumen molar de un gas ideal en condiciones normales es 22,41 L mol<sup>−1</sup>.</p>
-  <div class="nota extra">
-    <p><b>FQ-GAS-003</b> es el código que usa el manual para el capítulo 3, sobre el gas de un encendedor. En esta colección es la práctica FQ-003.</p>
-    <p><b>Otro valor que vas a encontrar.</b> Con 100 kPa en lugar de 101,325 kPa, que es la presión estándar de la IUPAC <a href="https://en.wikipedia.org/wiki/Standard_pressure" target="_blank" rel="noopener">desde 1982</a>, el volumen molar a 0 °C es 22,71 L/mol. No es otro gas ni un error: cambia la presión de referencia. Acá se usa siempre la del manual.</p>
-  </div>
+  <div class="nota extra"><p><b>Otro valor que vas a encontrar.</b> Con 100 kPa en lugar de 101,325 kPa, que es la presión estándar de la IUPAC <a href="https://en.wikipedia.org/wiki/Standard_pressure" target="_blank" rel="noopener">desde 1982</a>, el volumen molar a 0 °C es 22,71 L/mol. No es otro gas ni un error: cambia la presión de referencia. Acá se usa siempre 1 atm. (FQ-GAS-003 es la práctica FQ-003.)</p></div>
 </section>
 
 <!-- ============ 3 · OBJETIVOS ============ -->
@@ -568,27 +573,28 @@ table.reg.pvap{min-width:0;font-size:14px}
 <!-- ============ 4 · MATERIALES Y REACTIVOS ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="4.3, 4.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 4</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Bureta de 50 mL (o tubo eudiométrico), soporte con pinza, vaso de precipitados de 600 mL, embudo pequeño, hilo de cobre fino, balanza analítica, termómetro, barómetro (o dato del día), regla y probeta de 10 mL.</p>
-  <p><b>Reactivos.</b> Cinta de magnesio lijada, ácido clorhídrico 6 M y agua.</p>
+  <p><b>Materiales.</b> Bureta de 50 mL (o tubo eudiométrico), soporte con pinza, vaso de precipitados de 600 mL, embudo pequeño, hilo de cobre fino, balanza analítica, termómetro, barómetro (o dato del día “de estación”, no reducido al nivel del mar), regla, probeta de 10 mL, papel de lija, tapón perforado que deje pasar el líquido, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Cinta de magnesio lijada, ácido clorhídrico 6 M (bajo campana, volcar de a poco 50 mL de HCl concentrado sobre unos 40 mL de agua, dejar enfriar y llevar a 100 mL), bicarbonato de sodio, papel indicador y agua.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que falta en la lista.</b> El procedimiento y la seguridad nombran además papel de lija, un tapón perforado que sujete el hilo (paso 3), guantes, anteojos y bicarbonato para neutralizar. El tapón tiene que dejar pasar el líquido: si cierra la boca, el gas no puede desplazar el agua hacia el vaso y la presión sube.</p>
-    <p><b>El ácido 6 M hay que prepararlo.</b> Con el concentrado del cuadro A.15 (12,1 M), 100 mL de ácido 6 M llevan unos 50 mL. Se vuelca el ácido sobre el agua, bajo campana.</p>
-  </div>
+  
   <div class="nota extra"><p><b>Por qué el hilo es de cobre.</b> El cobre no desplaza al hidrógeno de los ácidos: sostiene el magnesio sin agregar gas. Es normal que salgan burbujas también del hilo. Los electrones del magnesio pasan al cobre y ahí se forma parte del hidrógeno, pero la cantidad total sigue siendo la de la ecuación 4.1.</p></div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 4.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 4.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Magnesio en cinta (Mg)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 (llama)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H228; H261 para polvo o virutas finas (preliminar)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H228, H252, H261 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Ácido clorhídrico concentrado (36 % a 37 %) (HCl)</h4><dl>
+    <article class="fds"><h4>Ácido clorhídrico concentrado (36 % a 37 %) y 6 M (HCl)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H290, H314, H335 (preliminar)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H290, H314, H318, H335 (preliminar)</dd>
+      <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Hidrógeno (H<sub>2</sub>), producto</h4><dl>
+      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 (llama)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H220 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
@@ -596,13 +602,9 @@ table.reg.pvap{min-width:0;font-size:14px}
       <dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
   <div class="nota extra">
-    <p><b>Qué dicen esos códigos.</b> H228: sólido inflamable. H261: en contacto con el agua desprende gases inflamables. H290: puede ser corrosivo para los metales. H314: provoca quemaduras graves en la piel y lesiones oculares graves. H335: puede irritar las vías respiratorias.</p>
+    <p><b>Qué dicen esos códigos.</b> H220: gas extremadamente inflamable. H228: sólido inflamable. H252: se calienta espontáneamente en grandes cantidades; puede inflamarse. H261: en contacto con el agua desprende gases inflamables. H290: puede ser corrosivo para los metales. H314: provoca quemaduras graves en la piel y lesiones oculares graves. H318: provoca lesiones oculares graves. H335: puede irritar las vías respiratorias.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>La ficha es del ácido concentrado y en la práctica se usa 6 M.</b> El 6 M tiene cerca de 20 % de HCl. La <a href="https://www.physics.purdue.edu/primelab/safety/MSDS/SDS/hydrochloric%20acid%206M%20-%20LabChem.pdf" target="_blank" rel="noopener">ficha de un proveedor</a> para el ácido 6 M mantiene H314 y H335 y agrega H318 (lesiones oculares graves): diluirlo a la mitad no lo vuelve un irritante suave.</p>
-    <p><b>Magnesio en cinta.</b> La <a href="https://betterequipped.co.uk/uploads/5709.pdf" target="_blank" rel="noopener">ficha de un proveedor</a> de cinta le asigna H228, H252 (se calienta espontáneamente) y H261, este último también para la cinta y no solo para el polvo. Confirmar contra la ficha del producto que se use.</p>
-    <p><b>Falta el producto.</b> El hidrógeno (H220, gas extremadamente inflamable) no tiene ficha, aunque 4.5 advierte sobre él.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -610,35 +612,29 @@ table.reg.pvap{min-width:0;font-size:14px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 4</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-4-1">
     <div class="fig41" id="fig41"></div>
-    <figcaption><b>Figura 4.1:</b> Volumen molar del hidrógeno recogido en una bureta invertida.</figcaption>
+    <figcaption><b>Figura 4.1:</b> Volumen molar del hidrógeno recogido en una bureta invertida. Lectura de 24,8 mL: el gas ocupa 25,2 mL más la zona sin graduar. Los números quedan cabeza abajo y el hilo sale hacia la boca.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Tres cosas de la figura.</b> (1) El recuadro llama “lectura del volumen de H<sub>2</sub>” a 24,8 mL, pero ese es el número de la escala en el menisco. Con la bureta invertida el gas está del lado del 50, así que ocupa 50 − 24,8 = 25,2 mL <i>más</i> la zona sin graduar. Es lo que pide calcular el paso 5. Tampoco coincide con los 41,2 mL del ejemplo de 4.7. (2) Los números se dibujan derechos; en la bureta real quedan cabeza abajo, y crecen hacia arriba. (3) El hilo aparece por encima de la jaula, suelto. Según el paso 3 sale hacia abajo, hasta la boca, donde se lo sujeta. La figura se redibujó sin cambiar esos datos.</p>
-  </div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Lijar un trozo de cinta de magnesio de unos 4 cm y pesarlo en la balanza analítica (unos 0,04 g). Enrollarlo y atarlo al extremo de un hilo de cobre, formando una pequeña jaula.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar en la bureta (bajo campana), con la llave cerrada, 10 mL de HCl 6 M. Completar con agua con cuidado, inclinando la bureta, para no mezclar demasiado: el agua queda arriba.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Introducir la jaula con el magnesio unos 5 cm dentro de la bureta, sujetando el hilo con el tapón o con la boca de la bureta. Tapar con el dedo, invertir la bureta y sumergir su boca en el vaso con agua. Sujetarla al soporte.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Lijar un trozo de cinta de magnesio de unos 4 cm (si se va a hacer el gráfico de 4.8, un largo distinto por grupo, entre 2 y 4,5 cm) y pesarlo en la balanza analítica (unos 0,04 g; no más de 0,045 g). Enrollarlo y atarlo al extremo de un hilo de cobre, formando una pequeña jaula.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Una sola vez por bureta, medir la zona sin graduar: llenar con agua hasta la marca de 50 mL, vaciar por la llave en la probeta de 10 mL lo que queda por debajo y anotar cuánto salió (<i>V</i><sub>zona</sub>). Colocar en la bureta (bajo campana), con la llave cerrada, 10 mL de HCl 6 M. Completar con agua hasta el borde, con cuidado, inclinando la bureta, para no mezclar demasiado: el agua queda arriba.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Introducir la jaula con el magnesio unos 5 cm dentro de la bureta, sujetando el hilo con el tapón o con la boca de la bureta. Tapar con el dedo enguantado, invertir la bureta y sumergir su boca en el vaso con agua que haya estado un buen rato en el laboratorio. Sujetarla al soporte.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>El ácido, más denso, desciende hasta el magnesio y comienza la reacción. Esperar a que termine (no quedan restos de metal) y 5 minutos más para que el gas alcance la temperatura del agua.</div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Golpear suavemente la bureta para desprender las burbujas. Leer el volumen de gas (la escala está invertida: calcular el volumen a partir de la lectura). Medir con la regla la altura de la columna de agua dentro de la bureta por encima del nivel del vaso.</div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Golpear suavemente la bureta para desprender las burbujas. Leer el volumen de gas (la escala está invertida: calcular el volumen a partir de la lectura: <i>V</i> = (50 − lectura) + <i>V</i><sub>zona</sub>). Medir con la regla la altura de la columna de agua dentro de la bureta por encima del nivel del vaso.</div></li>
     <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Registrar la temperatura del agua y la presión atmosférica.<br><a class="ir no-print" href="#sim-bureta">Ensayarlo en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs" id="obs-zona">
-    <p><b>Falta contar la zona sin graduar (observación principal).</b> Entre la marca de 50 mL y la llave hay un tramo de bureta sin divisiones. Al invertirla, ese tramo queda arriba y es lo primero que se llena de gas. El volumen no es 50 − lectura, sino:</p>
-    <div class="formula chica" aria-label="V igual a 50 menos lectura más volumen de la zona sin graduar"><span class="up"><i>V</i> = (50 − lectura) + <i>V</i><sub>zona</sub></span></div>
-    <p>El tramo suele tener unos pocos mL (acá se suponen 4). Si en el ejemplo de 4.7 se olvidaran 4 mL, el volumen molar daría 20,2 L/mol en lugar de 22,4: un 10 % menos.</p>
-    <p><b>Cómo resolverlo.</b> Antes de cargar el ácido, llenar la bureta con agua hasta la marca de 50 mL, vaciar por la llave lo que queda por debajo en la probeta de 10 mL y anotar cuánto salió. Se mide una sola vez por bureta. La <a href="https://edu.rsc.org/download?ac=523278" target="_blank" rel="noopener">guía de la Royal Society of Chemistry</a> propone otra salida: abrir la llave un instante antes de empezar, para que el nivel arranque dentro de la escala. Así el volumen sale de restar dos lecturas. Con un tubo eudiométrico el problema no existe.</p>
+  <div class="nota extra" id="obs-zona">
+    <p><b>Cuánto pesa la zona sin graduar.</b> El tramo suele tener unos pocos mL (acá se suponen 4). Si en el ejemplo de 4.7 se olvidaran 4 mL, el volumen molar daría 20,2 L/mol en lugar de 22,4: un 10 % menos.</p>
+    <p><b>Otra salida.</b> La <a href="https://edu.rsc.org/download?ac=523278" target="_blank" rel="noopener">guía de la Royal Society of Chemistry</a> propone abrir la llave un instante antes de empezar, para que el nivel arranque dentro de la escala. Así el volumen sale de restar dos lecturas. Con un tubo eudiométrico el problema no existe.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Detalles prácticos.</b> En el paso 2 conviene aclarar que la bureta se llena <i>hasta el borde</i>: el aire que quede se suma al hidrógeno. En el paso 3 el dedo toca un líquido que puede tener ácido, así que va con guante. En el paso 4, el gas queda en la parte de la bureta que está en el aire y toma la temperatura del laboratorio, no la del vaso. Las dos coinciden solo si el agua estuvo un rato en el ambiente: hay que dejarla reposar antes, o medir la temperatura junto a la bureta.</p>
-  </div>
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD Y RESIDUOS ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="4.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 4</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El ácido clorhídrico 6 M es <b>corrosivo</b>: usar guantes, anteojos de seguridad y cargar la bureta bajo campana. El hidrógeno es <b>inflamable</b>: no acercar llamas. El magnesio es inflamable en contacto con una llama. Residuos: la solución de la bureta y del vaso contiene MgCl<sub>2</sub> y ácido diluido; neutralizar con bicarbonato y descartar con abundante agua.</p>
+  <p>El ácido clorhídrico 6 M es <b>corrosivo</b>: usar guantes, anteojos de seguridad y cargar la bureta bajo campana. El hidrógeno es <b>inflamable</b>: no acercar llamas. El magnesio es inflamable en contacto con una llama. Residuos: la solución de la bureta y del vaso contiene MgCl<sub>2</sub> y ácido diluido; neutralizar con bicarbonato (unos 5 g por ensayo, de a poco porque hace espuma, hasta pH 6 a 9) y descartar con abundante agua.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones del párrafo anterior.</figcaption>
@@ -652,7 +648,7 @@ table.reg.pvap{min-width:0;font-size:14px}
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
-  <p>En el primer simulador hacés la práctica completa, desde lijar la cinta hasta leer la escala invertida. En el segundo partís del ejemplo del manual y ves cuánto corre el resultado cada error. Lo que midas se puede traer al cuadro 4.1.</p>
+  <p>En el primer simulador hacés la práctica completa, desde lijar la cinta hasta leer la escala invertida. En el segundo partís del ejemplo de la práctica y ves cuánto corre el resultado cada error. Lo que midas se puede traer al cuadro 4.1.</p>
   <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Cargar una bureta con ácido 6 M, invertirla sin perder líquido y trabajar con hidrógeno se aprenden en el laboratorio, bajo la supervisión del docente.</p></div>
   <div class="sim" id="sim-bureta"></div>
   <div class="sim" id="sim-errores"></div>
@@ -665,7 +661,7 @@ table.reg.pvap{min-width:0;font-size:14px}
     <div class="tabla-wrap"><table class="reg tres" id="cuadro-4-1">
       <thead><tr><th></th><th>Ensayo 1</th><th class="cx">Ensayo 2</th><th class="cx">Ensayo 3</th></tr></thead>
       <tbody id="c41-cuerpo"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 4.1:</b> Datos de la recolección de hidrógeno. <span class="tag">Complementario</span> Las filas y columnas violetas son agregadas.</p>
+    <p class="cuadro-cap"><b>Cuadro 4.1:</b> Datos de la recolección de hidrógeno. Se agrega la fila de la zona sin graduar. <span class="tag">Complementario</span> Las filas y columnas violetas son agregadas.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c41-traer">Traer lo medido en el laboratorio virtual</button>
@@ -684,24 +680,22 @@ table.reg.pvap{min-width:0;font-size:14px}
 <!-- ============ 9 · CÁLCULOS Y ANÁLISIS DE ERRORES ============ -->
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="4.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 4</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p><b>Presión del hidrógeno.</b> <i>P</i><sub>H₂</sub> = <i>P</i><sub>atm</sub> − <i>P</i><sub>H₂O</sub>(<i>T</i>) − <i>P</i><sub>columna</sub>, con <i>P</i><sub>columna</sub> = <i>h</i> (en mm) × 0,0098 kPa (una columna de agua de 1 mm ejerce unos 9,8 Pa).</p>
+  <p><b>Presión del hidrógeno.</b> <i>P</i><sub>H₂</sub> = <i>P</i><sub>atm</sub> − <i>P</i><sub>H₂O</sub>(<i>T</i>) − <i>P</i><sub>columna</sub>, con <i>P</i><sub>H₂O</sub> del cuadro 3.2 (capítulo 3) y <i>P</i><sub>columna</sub> = <i>h</i> (en mm) × 0,0098 kPa (una columna de agua de 1 mm ejerce unos 9,8 Pa).</p>
   <div class="ejemplo">
     <p><b>Ejemplo.</b> Con 0,0400 g de magnesio, <i>n</i>(H<sub>2</sub>) = 0,0400/24,305 = 1,646 × 10<sup>−3</sup> mol. Si se recogen 41,2 mL a 22 °C, con <i>P</i><sub>atm</sub> = 101,3 kPa y una columna de 80 mm: <i>P</i><sub>H₂</sub> = 101,3 − 2,64 − 0,78 = 97,9 kPa. Entonces</p>
     <div class="ej-f"><span><i>V</i><sub>0</sub> = 41,2 ×</span><span class="frac"><span>97,9</span><span>101,325</span></span><span>×</span><span class="frac"><span>273,15</span><span>295,15</span></span><span>= 36,8 mL</span></div>
     <div class="ej-f"><span><i>V</i><sub>m</sub> =</span><span class="frac"><span>36,8</span><span>1,646 × 10<sup>−3</sup></span></span><span>= 22,4 L mol<sup>−1</sup></span></div>
     <div class="ej-f"><span>y <i>R</i> =</span><span class="frac"><span>97 900 × 41,2 × 10<sup>−6</sup></span><span>1,646 × 10<sup>−3</sup> × 295,15</span></span><span>= 8,30 J mol<sup>−1</sup> K<sup>−1</sup>.</span></div>
   </div>
-  <p><b>Fuentes de error:</b> óxido sobre el magnesio (menos hidrógeno que el calculado), burbujas retenidas, gas que escapa por la boca de la bureta, temperatura del gas distinta de la del agua y lectura de la escala invertida.</p>
+  <p><b>Fuentes de error:</b> óxido sobre el magnesio (menos hidrógeno que el calculado), burbujas retenidas, gas que escapa por la boca de la bureta, temperatura del gas distinta de la del agua, zona sin graduar no contada, hidrógeno disuelto (hasta 1 %) y lectura de la escala invertida.</p>
   <div class="nota extra">
-    <p><b>Presión de vapor del agua.</b> El capítulo 4 no trae la tabla: está en el capítulo 3 (cuadro 3.2, p. 13). Entre dos valores se interpola.</p>
+    <p><b>Presión de vapor del agua.</b> Es la del cuadro 3.2. Entre dos valores se interpola.</p>
     <div class="tabla-wrap"><table class="reg pvap"><tbody>
       <tr><th><i>T</i> (°C)</th><td>16</td><td>18</td><td>20</td><td>22</td><td>24</td><td>26</td><td>28</td></tr>
       <tr><th><i>P</i><sub>H₂O</sub> (kPa)</th><td>1,82</td><td>2,06</td><td>2,34</td><td>2,64</td><td>2,98</td><td>3,36</td><td>3,78</td></tr></tbody></table></div>
     <p><b>Unidades de <i>V</i><sub>m</sub>.</b> 36,8 mL dividido 1,646 × 10<sup>−3</sup> mol da 22 400 mL/mol, que son 22,4 L/mol. Si dividís mL por mmol, sale directamente en L/mol.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Dos errores que no figuran.</b> Falta la zona sin graduar, que es la más importante (<a href="#obs-zona">observación del paso 5</a>), y el hidrógeno que queda disuelto. Con la <a href="https://henrys-law.org/henry/casrn/1333-74-0" target="_blank" rel="noopener">solubilidad del H<sub>2</sub> a 25 °C</a> (0,78 mmol por litro a 1 atm), los 15 a 20 mL de líquido que quedan en la bureta pueden retener hasta un 1 % del gas. Resta volumen, igual que el óxido y las burbujas.</p>
-  </div>
+  
 
   <div class="bloque-extra" id="mis-calculos">
     <span class="tag">Complementario</span>
@@ -720,7 +714,7 @@ table.reg.pvap{min-width:0;font-size:14px}
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Incertidumbre del resultado</h3>
-    <p class="note">Propagación del anexo A.5.6, aplicada al ejemplo del manual. Cambiá las incertidumbres por las de tus instrumentos (cuadro A.8).</p>
+    <p class="note">Propagación del anexo A.5.6, aplicada al ejemplo de la práctica. Cambiá las incertidumbres por las de tus instrumentos (cuadro A.8).</p>
     <div class="calc-z">
       <label class="campo">Masa: ± (g)<input id="u-m" inputmode="decimal" value="0,0001" data-guardar></label>
       <label class="campo">Volumen: ± (mL)<input id="u-v" inputmode="decimal" value="0,1" data-guardar></label>
@@ -740,10 +734,8 @@ table.reg.pvap{min-width:0;font-size:14px}
 <!-- ============ 10 · GRÁFICOS Y RESULTADOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="4.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 4</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Reunir los resultados de todos los grupos y representar el volumen de hidrógeno (en condiciones normales) en función de la masa de magnesio. La pendiente de la recta, multiplicada por <i>M</i>(Mg), da el volumen molar.</p>
-  <div class="nota extra obs">
-    <p><b>Las masas tienen que ser distintas.</b> Si todos los grupos siguen el paso 1 y usan unos 0,04 g, los puntos quedan amontonados y la pendiente no se puede determinar. Conviene repartir los largos: por ejemplo, 2; 2,5; 3; 3,5; 4 y 4,5 cm de cinta, unos 0,020 a 0,045 g. Probalo abajo con los cursos simulados.</p>
-  </div>
+  <p>Reunir los resultados de todos los grupos, con masas de magnesio distintas, y representar el volumen de hidrógeno (en condiciones normales) en función de la masa de magnesio. La pendiente de la recta, multiplicada por <i>M</i>(Mg), da el volumen molar.</p>
+  <div class="nota extra"><p><b>Por qué masas distintas.</b> Con los puntos amontonados la pendiente no se puede determinar. Probalo abajo con los cursos simulados.</p></div>
   <div class="bloque-extra" id="mi-grafico">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">El gráfico del curso</h3>
@@ -808,7 +800,7 @@ table.reg.pvap{min-width:0;font-size:14px}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, Prácticas de Laboratorio para Fisicoquímica, capítulo 4, pp. 15–18; cuadro 3.2 y anexos A.3, A.5 y A.7. Gerardo Adrián Pozzi. Primera edición, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -816,7 +808,7 @@ table.reg.pvap{min-width:0;font-size:14px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -906,7 +898,7 @@ table.reg.pvap{min-width:0;font-size:14px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1479,7 +1471,7 @@ table.reg.pvap{min-width:0;font-size:14px}
    FQ-004 · Volumen molar y constante de los gases a partir del
    hidrógeno producido por magnesio (Tomo II, capítulo 4).
    Recursos propios. Todo lo que se arma aquí es material
-   complementario; el texto del manual está en index.html.
+   complementario; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1499,7 +1491,7 @@ table.reg.pvap{min-width:0;font-size:14px}
   LD.iniciar({ codigo: 'FQ-004', titulo: 'Volumen molar y constante de los gases a partir del hidrógeno producido por magnesio' });
 
   /* =======================================================
-     Datos del manual y relaciones básicas
+     Datos de la práctica y relaciones básicas
      ======================================================= */
   const MMG = 24.305, R = 8.314, VM0 = 22.41, P0 = 101.325, T0 = 273.15, KH = 0.0098; // g/mol · J/(mol K) · L/mol · kPa · K · kPa/mm
   const TABLA = [[16, 1.82], [18, 2.06], [20, 2.34], [22, 2.64], [24, 2.98], [26, 3.36], [28, 3.78]]; // cuadro 3.2
@@ -1584,7 +1576,7 @@ table.reg.pvap{min-width:0;font-size:14px}
   const CAMPANA = '<path d="M46 4 H64 V16 L88 32 H22 L46 16 Z" class="met"/><rect x="22" y="32" width="66" height="40" fill="#EAF3F8" stroke="#4A5A63" stroke-width="2.4"/><path d="M38 64 V46 m-6 7 l6 -7 l6 7 M55 64 V46 m-6 7 l6 -7 l6 7 M72 64 V46 m-6 7 l6 -7 l6 7" fill="none" stroke="#2F64A3" stroke-width="3"/>';
   $('#seg-cards').innerHTML = [
     ['Guantes', 'El HCl 6 M es corrosivo.', GUANTE], ['Anteojos de seguridad', 'Durante toda la práctica.', ANTEOJOS], ['Bajo campana', 'La carga de la bureta.', CAMPANA], ['Sin llamas', 'El hidrógeno y el magnesio son inflamables.', LLAMA + PROHIB],
-    ['Residuos', 'Neutralizar con bicarbonato y descartar con abundante agua.', '<path d="M22 20 L28 68 Q29 74 35 74 H63 Q69 74 70 68 L76 20" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M26 44 H72 L69 68 Q68 73 63 73 H35 Q30 73 29 68 Z" class="liq"/><path d="M84 8 L96 20 L78 32 L70 24 Z" class="por"/><path d="M68 28 l-3 6 M62 26 l-3 8 M66 36 l-3 5" stroke="#8A8577" stroke-width="2.4"/><circle cx="42" cy="38" r="4" fill="#fff" stroke="#5F9DB8"/><circle cx="54" cy="36" r="5" fill="#fff" stroke="#5F9DB8"/>']
+    ['Residuos', 'Neutralizar con unos 5 g de bicarbonato por ensayo, hasta pH 6 a 9, y descartar con abundante agua.', '<path d="M22 20 L28 68 Q29 74 35 74 H63 Q69 74 70 68 L76 20" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M26 44 H72 L69 68 Q68 73 63 73 H35 Q30 73 29 68 Z" class="liq"/><path d="M84 8 L96 20 L78 32 L70 24 Z" class="por"/><path d="M68 28 l-3 6 M62 26 l-3 8 M66 36 l-3 5" stroke="#8A8577" stroke-width="2.4"/><circle cx="42" cy="38" r="4" fill="#fff" stroke="#5F9DB8"/><circle cx="54" cy="36" r="5" fill="#fff" stroke="#5F9DB8"/>']
   ].map(([t, d, g]) => `<div class="seg-card"><svg viewBox="0 0 110 80" aria-hidden="true">${g}</svg><b>${t}</b>${d}</div>`).join('');
 
   /* ---------- Figura 4.1 ---------- */
@@ -1593,26 +1585,26 @@ table.reg.pvap{min-width:0;font-size:14px}
     const fl = (a, b, c, d) => `<path d="M${a} ${b} L${c} ${d}" stroke="#16222A" stroke-width="1.5" marker-end="url(#f41n)"/>`;
     const tx = (x, y, ls) => ls.map((l, i) => `<text x="${x}" y="${y + i * 15}" text-anchor="middle" class="f-t">${l}</text>`).join('');
     const llave = (x, y) => `<rect x="${x - 6}" y="${y - 26}" width="12" height="28" rx="3" class="vid"/><rect x="${x - 14}" y="${y - 18}" width="28" height="11" rx="4" fill="#E9EEF0" stroke="#4A5A63" stroke-width="1.8"/><rect x="${x + 14}" y="${y - 21}" width="8" height="17" rx="3" fill="#D0021B"/>`;
-    const jaula = (x, y, l) => `<path d="M${x} ${y - l} V${y}" stroke="#B5651D" stroke-width="3.4"/>` + [0, 1, 2, 3].map(i => `<ellipse cx="${x}" cy="${y + i * 7}" rx="${11 - (i === 3 ? 3 : 0)}" ry="4.6" fill="#C9D1D6" stroke="#4A5A63" stroke-width="1.6"/>`).join('');
+    const jaula = (x, y, l) => `<path d="M${x} ${y + 20} V${y + 20 + l}" stroke="#B5651D" stroke-width="3.4"/>` + [0, 1, 2, 3].map(i => `<ellipse cx="${x}" cy="${y + i * 7}" rx="${11 - (i === 3 ? 3 : 0)}" ry="4.6" fill="#C9D1D6" stroke="#4A5A63" stroke-width="1.6"/>`).join('');
     const b = (ps) => ps.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r || 3}" fill="#fff" stroke="#5F9DB8" stroke-width="1.2"/>`).join('');
     // Montaje general
     let g = `<rect x="22" y="424" width="246" height="14" rx="4" class="met oscuro"/>` + soporte(58, 30, 426);
     g += `<path d="M112 332 H254 V414 Q254 422 246 422 H120 Q112 422 112 414 Z" fill="#A9DBEE" opacity=".8"/>`;
     g += `<path d="M152 392 V84 Q152 68 180 66 Q208 68 208 84 V392" fill="#EAF6FB" stroke="#5F7F93" stroke-width="2.2"/><path d="M153 392 V212 H207 V392 Z" fill="#A9DBEE" opacity=".55"/><path d="M153 112 H207 V212 H153 Z" fill="#F5D768" opacity=".9"/>` + llave(180, 66);
-    for (let r = 0; r <= 50; r += 2) { const y = 318 - r * 4.2; g += `<path d="M152 ${y} h${r % 10 ? 7 : 12}" stroke="#16222A" stroke-width="${r % 10 ? .9 : 1.5}"/>`; if (r % 10 === 0) g += `<text x="204" y="${y + 4}" text-anchor="end" class="f-t">${r}</text>`; }
-    g += `<path d="M175 150 V194" stroke="#D0021B" stroke-width="5" marker-end="url(#f41r)"/>` + pinza(58, 180, 222, 32) + jaula(180, 352, 26) + b([[168, 338], [192, 345], [170, 372], [190, 380], [174, 398], [186, 406, 2.4], [166, 412, 2.4], [193, 326, 2.4]]);
+    for (let r = 0; r <= 50; r += 2) { const y = 318 - r * 4.2; g += `<path d="M152 ${y} h${r % 10 ? 7 : 12}" stroke="#16222A" stroke-width="${r % 10 ? .9 : 1.5}"/>`; if (r % 10 === 0) g += `<text x="204" y="${y + 4}" text-anchor="end" class="f-t" transform="rotate(180 196 ${y})">${r}</text>`; }
+    g += `<path d="M175 150 V194" stroke="#D0021B" stroke-width="5" marker-end="url(#f41r)"/>` + pinza(58, 180, 222, 32) + jaula(180, 352, 34) + b([[168, 338], [192, 345], [170, 372], [190, 380], [174, 398], [186, 406, 2.4], [166, 412, 2.4], [193, 326, 2.4]]);
     g += `<path d="M106 296 H260 M112 298 V414 Q112 422 120 422 H246 Q254 422 254 414 V298" fill="none" stroke="#5F7F93" stroke-width="2.4"/>`;
     g += tx(28, 92, ['Soporte']) + fl(36, 97, 52, 122) + tx(26, 196, ['Pinza']) + fl(34, 201, 50, 216) + tx(268, 60, ['Bureta', '(50 mL)', 'invertida', '(llave cerrada)']) + fl(234, 70, 212, 86) + tx(268, 152, ['HCl 6 M', '(desciende)']) + fl(234, 158, 210, 166) + tx(276, 226, ['Mg (cinta', 'enrollado', 'en hilo', 'de cobre)']) + fl(250, 268, 194, 352) + tx(38, 300, ['Vaso', '(600 mL)']) + fl(62, 322, 109, 344) + tx(34, 384, ['Agua']) + fl(52, 382, 122, 392);
-    const montaje = `<svg viewBox="-6 24 326 420" role="img" aria-label="Montaje: bureta de 50 mL invertida, con la llave cerrada arriba, sujeta a un soporte con pinza y sumergida en un vaso de 600 mL con agua. El HCl 6 M desciende hacia la cinta de magnesio enrollada en hilo de cobre.">${DEF}${g}</svg>`;
+    const montaje = `<svg viewBox="-6 24 326 420" role="img" aria-label="Montaje: bureta de 50 mL invertida, con la llave cerrada arriba, sujeta a un soporte con pinza y sumergida en un vaso de 600 mL con agua. El HCl 6 M desciende hacia la cinta de magnesio enrollada en hilo de cobre, que sale por la boca.">${DEF}${g}</svg>`;
     // Tres etapas
-    const etapa = (x, sup, inf, est, burb, rot) => `<path d="M${x - 19} 58 Q${x - 19} 42 ${x} 40 Q${x + 19} 42 ${x + 19} 58 V196 Q${x + 19} 216 ${x} 216 Q${x - 19} 216 ${x - 19} 196 Z" fill="#EAF6FB" stroke="#5F7F93" stroke-width="2.2"/>${sup ? `<rect x="${x - 18}" y="${sup}" width="36" height="${inf - sup}" fill="#F5D768"/>` : ''}<path d="M${x - 18} ${inf} H${x + 18} V196 Q${x + 18} 215 ${x} 215 Q${x - 18} 215 ${x - 18} 196 Z" fill="#A9DBEE" opacity=".75"/>${llave(x, 40)}${jaula(x, 176, 48)}${b(burb)}<rect x="${x - 47}" y="226" width="94" height="${est.length * 15 + 9}" rx="6" fill="#FBF0CF" stroke="#CDBB86"/>${tx(x, 241, est)}`;
+    const etapa = (x, sup, inf, est, burb, rot) => `<path d="M${x - 19} 58 Q${x - 19} 42 ${x} 40 Q${x + 19} 42 ${x + 19} 58 V196 Q${x + 19} 216 ${x} 216 Q${x - 19} 216 ${x - 19} 196 Z" fill="#EAF6FB" stroke="#5F7F93" stroke-width="2.2"/>${sup ? `<rect x="${x - 18}" y="${sup}" width="36" height="${inf - sup}" fill="#F5D768"/>` : ''}<path d="M${x - 18} ${inf} H${x + 18} V196 Q${x + 18} 215 ${x} 215 Q${x - 18} 215 ${x - 18} 196 Z" fill="#A9DBEE" opacity=".75"/>${llave(x, 40)}${jaula(x, 176, 18)}${b(burb)}<rect x="${x - 47}" y="226" width="94" height="${est.length * 15 + 9}" rx="6" fill="#FBF0CF" stroke="#CDBB86"/>${tx(x, 241, est)}`;
     const etapas = `<svg viewBox="0 0 330 288" role="img" aria-label="Tres etapas: ingreso del HCl 6 M, reacción y formación de hidrógeno, acumulación de hidrógeno y medición">${etapa(55, 74, 118, ['Ingreso del', 'HCl 6 M'], [])}${etapa(165, 92, 132, ['Reacción y', 'formación', 'de H₂'], [[152, 146], [176, 150], [156, 166, 2.4], [178, 172], [153, 186], [177, 196], [160, 204, 2.4]])}${etapa(275, 0, 122, ['Acumulación', 'de H₂', '(medición)'], [[264, 62], [284, 72], [268, 84], [286, 96], [262, 104], [280, 112, 2.4], [262, 140], [287, 134, 2.4]])}<path d="M94 126 h20 v-7 l13 13 l-13 13 v-7 h-20 Z M204 126 h20 v-7 l13 13 l-13 13 v-7 h-20 Z" fill="#1F6FE0"/></svg>`;
     // Lectura
-    const Y = v => 34 + (31.5 - v) * 13; let z = `<rect x="160" y="12" width="118" height="182" fill="#EAF6FB"/><rect x="160" y="${Y(24.8)}" width="118" height="${194 - Y(24.8)}" fill="#A9DBEE" opacity=".75"/><path d="M160 12 V194 M278 12 V194" stroke="#5F7F93" stroke-width="3"/><text x="196" y="30" text-anchor="middle" class="f-t f-g">mL</text>`;
-    for (let v = 20; v <= 31; v++) z += `<path d="M${v % 5 ? 222 : 212} ${Y(v)} H238" stroke="#16222A" stroke-width="${v % 5 ? 1.4 : 2.2}"/>` + (v % 5 ? '' : `<text x="204" y="${Y(v) + 5}" text-anchor="end" class="f-t f-g">${v}</text>`);
+    const Y = v => 34 + (31.5 - v) * 13; let z = `<rect x="160" y="12" width="118" height="182" fill="#EAF6FB"/><rect x="160" y="${Y(24.8)}" width="118" height="${194 - Y(24.8)}" fill="#A9DBEE" opacity=".75"/><path d="M160 12 V194 M278 12 V194" stroke="#5F7F93" stroke-width="3"/><text x="196" y="30" text-anchor="middle" class="f-t f-g" transform="rotate(180 196 25)">mL</text>`;
+    for (let v = 20; v <= 31; v++) z += `<path d="M${v % 5 ? 222 : 212} ${Y(v)} H238" stroke="#16222A" stroke-width="${v % 5 ? 1.4 : 2.2}"/>` + (v % 5 ? '' : `<text x="204" y="${Y(v) + 5}" text-anchor="end" class="f-t f-g" transform="rotate(180 195 ${Y(v)})">${v}</text>`);
     z += `<path d="M161 ${Y(24.8) - 4} Q219 ${Y(24.8) + 5} 277 ${Y(24.8) - 4}" fill="none" stroke="#2F7FA0" stroke-width="2.4"/>` + b([[258, 44, 4], [266, 70, 4], [256, 96, 4], [264, 118, 3], [258, 148, 4], [267, 172, 4]]);
-    z += `<rect x="12" y="62" width="112" height="88" rx="7" fill="#FBF0CF" stroke="#CDBB86" stroke-width="1.6"/>${tx(68, 81, ['Lectura', 'del volumen', 'de H₂', '(ejemplo:', '24,8 mL)'])}${fl(124, 118, 164, Y(24.8) - 2)}`;
-    const lectura = `<svg viewBox="0 0 330 204" role="img" aria-label="Ampliación de la escala, que crece hacia arriba: lectura del volumen de hidrógeno, ejemplo 24,8 mL">${DEF}${z}</svg>`;
+    z += `<rect x="8" y="46" width="120" height="104" rx="7" fill="#FBF0CF" stroke="#CDBB86" stroke-width="1.6"/>${tx(68, 64, ['Lectura: 24,8 mL', 'Gas:', '50 − 24,8 =', '25,2 mL, más la', 'zona sin', 'graduar'])}${fl(124, 118, 164, Y(24.8) - 2)}`;
+    const lectura = `<svg viewBox="0 0 330 204" role="img" aria-label="Ampliación de la escala, que crece hacia arriba: los números quedan cabeza abajo. Lectura 24,8 mL: el gas ocupa 25,2 mL más la zona sin graduar">${DEF}${z}</svg>`;
     const av = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L37 34 H3 Z" fill="#fff" stroke="#D0021B" stroke-width="3" stroke-linejoin="round"/><path d="M20 15 V25" stroke="#D0021B" stroke-width="3.4"/><circle cx="20" cy="30" r="2" fill="#D0021B"/></svg>';
     const REGLA = '<path d="M24 6 V64 Q24 74 33 74 Q42 74 42 64 V6" fill="#EAF6FB" stroke="#5F7F93" stroke-width="2.4"/><path d="M25 30 H41 V64 Q41 73 33 73 Q25 73 25 64 Z" fill="#A9DBEE"/><rect x="78" y="4" width="18" height="70" fill="#F3E3BE" stroke="#8A6A3F" stroke-width="1.8"/>' + Array.from({ length: 13 }, (_, i) => `<path d="M78 ${9 + i * 5} h${i % 4 ? 5 : 9}" stroke="#8A6A3F"/>`).join('') + '<path d="M42 30 H78 M42 66 H78" stroke="#D0021B" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M60 33 V63 M56 38 L60 32 L64 38 M56 58 L60 64 L64 58" fill="none" stroke="#16222A" stroke-width="1.8"/>';
     const GOTAS = '<path d="M56 6 q15 21 0 28 q-15 -7 0 -28 Z M34 34 q15 21 0 28 q-15 -7 0 -28 Z M76 42 q15 21 0 28 q-15 -7 0 -28 Z" fill="#8CC9EE" stroke="#2F64A3" stroke-width="2.4"/>';
@@ -1709,7 +1701,7 @@ table.reg.pvap{min-width:0;font-size:14px}
       <div data-informe="Registro del laboratorio virtual" data-orden="6"><div class="bitacora" style="margin-top:12px"><table><thead><tr><th>Ensayo</th><th><i>m</i> (g)</th><th>Lectura (mL)</th><th><i>h</i> (mm)</th><th><i>T</i> agua (°C)</th><th><i>P</i> (kPa)</th></tr></thead><tbody id="b-reg"></tbody></table></div><p class="note" id="b-zona" style="margin:6px 0 0"></p></div>
       <details class="oculto"><summary>Ver qué pasó de verdad en este ensayo</summary><div id="b-verdad"></div></details>
       <div class="botones" style="margin-top:12px"><button class="btn ghost sm" type="button" id="b-otro">Otro ensayo con la misma bureta</button><button class="btn warn sm" type="button" id="b-nuevo">Empezar todo con otra bureta</button></div>
-      <p class="modelo"><b>Modelo.</b> Reacción completa según 4.1; hidrógeno y vapor de agua como gases ideales, a la presión atmosférica menos la de la columna de agua. Vapor: cuadro 3.2 del manual, y ecuación de Antoine fuera de 16 a 28 °C. Cinta: 0,010 g/cm, del paso 1. <b>Valores que no son del manual:</b> 1 mL ocupa 1 cm de bureta; la marca de 0 está a 5 cm de la boca; la zona sin graduar tiene entre 3,6 y 4,6 mL; óxido, 5 % de la masa sin lijar y 0,5 % lijada; hidrógeno disuelto, 0,5 %; burbujas pegadas, 3,5 %; calor de reacción, 467 kJ/mol; enfriamiento con una constante de tiempo de 4 min; velocidad de la reacción, pérdidas por cargar de golpe (3 a 7 %) y por una jaula muy cerca de la boca, supuestas. <b>Límites:</b> el ancho de la bureta está exagerado y no se simulan trozos de metal que se suelten de la jaula.</p>`;
+      <p class="modelo"><b>Modelo.</b> Reacción completa según 4.1; hidrógeno y vapor de agua como gases ideales, a la presión atmosférica menos la de la columna de agua. Vapor: cuadro 3.2, y ecuación de Antoine fuera de 16 a 28 °C. Cinta: 0,010 g/cm, del paso 1. <b>Valores del modelo:</b> 1 mL ocupa 1 cm de bureta; la marca de 0 está a 5 cm de la boca; la zona sin graduar tiene entre 3,6 y 4,6 mL; óxido, 5 % de la masa sin lijar y 0,5 % lijada; hidrógeno disuelto, 0,5 %; burbujas pegadas, 3,5 %; calor de reacción, 467 kJ/mol; enfriamiento con una constante de tiempo de 4 min; velocidad de la reacción, pérdidas por cargar de golpe (3 a 7 %) y por una jaula muy cerca de la boca, supuestas. <b>Límites:</b> el ancho de la bureta está exagerado y no se simulan trozos de metal que se suelten de la jaula.</p>`;
     let corr = false, ult = 0, faseB = 0, tg = 0, vista = 'menisco', bal = null, tBal = 0;
     const msj = (t, mal) => { const e = $('#b-msj'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
     const espera = () => S.e && S.e.fin ? S.t - S.e.tfin : 0;
@@ -1883,7 +1875,7 @@ table.reg.pvap{min-width:0;font-size:14px}
     $('#b-otro').addEventListener('click', () => { corr = false; S.fase = 'cinta'; S.e = null; S.anotado = false; S.cm = Math.round(10 * U(2, 4.5)) / 10; bal = null; msj('Bureta lavada y otro trozo de cinta. Con masas distintas vas a poder trazar la recta de 4.8.'); todo(); });
     LD.confirmar($('#b-nuevo'), () => { corr = false; bal = null; S = nuevaBureta(S); msj('Otra bureta: su zona sin graduar puede ser distinta. Se borró el registro.'); todo(); });
     todo();
-    msj(S.fase === 'cinta' ? 'El manual pide unos 4 cm de cinta. La lectura solo se estabiliza con la puerta de la balanza cerrada.' : 'Retomás donde habías quedado.');
+    msj(S.fase === 'cinta' ? 'La práctica pide unos 4 cm de cinta. La lectura solo se estabiliza con la puerta de la balanza cerrada.' : 'Retomás donde habías quedado.');
   })();
 
   /* =======================================================
@@ -1901,7 +1893,7 @@ table.reg.pvap{min-width:0;font-size:14px}
         <button class="btn ghost sm" type="button" id="e-cero">Volver al ejemplo</button></div>
         <div class="pila"><div class="grafico" id="e-graf"></div><div class="readouts" id="e-ro"></div></div></div>
       <div class="explain" id="e-lect" style="margin-top:12px"></div>
-      <p class="modelo"><b>Modelo.</b> Se modifica el ejemplo del manual con las ecuaciones de 4.1 y 4.7: el gas producido, el volumen que se lee y la presión que se usa. Cada barra muestra el efecto de ese error solo; el resultado de arriba los combina todos. <b>Valores que no son del manual:</b> los tamaños de los errores los elegís vos; 4 mL de zona sin graduar es un valor supuesto.</p>`;
+      <p class="modelo"><b>Modelo.</b> Se modifica el ejemplo de la práctica con las ecuaciones de 4.1 y 4.7: el gas producido, el volumen que se lee y la presión que se usa. Cada barra muestra el efecto de ese error solo; el resultado de arriba los combina todos. <b>Valores del modelo:</b> los tamaños de los errores los elegís vos; 4 mL de zona sin graduar es un valor supuesto.</p>`;
     const val = () => { const o = {}; F.forEach(f => { const e = $('#e-' + f.k); o[f.k] = f.chk ? (e.checked ? 1 : 0) : +e.value; }); return o; };
     function resultado(o) {
       const b = calcular(EJ), T = EJ.T + o.dT, pReal = EJ.P - pv(T) - b.pc;
@@ -1935,7 +1927,7 @@ table.reg.pvap{min-width:0;font-size:14px}
   /* =======================================================
      Cuadro 4.1 y cálculos
      ======================================================= */
-  const FILAS = [['m', 'Masa de magnesio (g)'], ['l', 'Lectura de la bureta (mL)', 1], ['z', 'Zona sin graduar (mL)', 1], ['v', 'Volumen de H<sub>2</sub> (mL)'], ['h', 'Altura de la columna de agua (mm)'], ['t', 'Temperatura del agua (°C)'], ['p', 'Presión atmosférica (kPa)']];
+  const FILAS = [['m', 'Masa de magnesio (g)'], ['l', 'Lectura de la bureta (mL)', 1], ['z', 'Zona sin graduar (mL)'], ['v', 'Volumen de H<sub>2</sub> (mL)'], ['h', 'Altura de la columna de agua (mm)'], ['t', 'Temperatura del agua (°C)'], ['p', 'Presión atmosférica (kPa)']];
   const limpio = t => t.replace(/<[^>]+>/g, '');
   $('#c41-cuerpo').innerHTML = FILAS.map(([k, t, x]) => `<tr><th scope="row"${x ? ' class="cx"' : ''}>${t}</th>${[0, 1, 2].map(j => `<td class="num${x || j ? ' cx' : ''}"><input id="d-${k}-${j}" data-guardar inputmode="decimal" aria-label="${limpio(t)}, ensayo ${j + 1}"></td>`).join('')}</tr>`).join('');
   const CALC = [['n', '<i>n</i>(H<sub>2</sub>) (mmol)'], ['pw', '<i>P</i><sub>H₂O</sub> (kPa)'], ['pc', '<i>P</i><sub>columna</sub> (kPa)'], ['ph', '<i>P</i><sub>H₂</sub> (kPa)'], ['V0', '<i>V</i><sub>0</sub> (mL)'], ['vm', '<i>V</i><sub>m</sub> (L/mol)'], ['r', '<i>R</i> (J mol<sup>−1</sup> K<sup>−1</sup>)']];

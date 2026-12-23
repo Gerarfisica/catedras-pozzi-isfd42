@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -472,7 +480,7 @@ table.reg.angosta{min-width:0}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -504,10 +512,10 @@ table.reg.angosta{min-width:0}
   <p>Las membranas celulares se comportan como membranas semipermeables:</p>
   <ul class="orig">
     <li>En un medio <b>hipotónico</b> (más diluido que el interior celular), la célula gana agua y se hincha.</li>
-    <li>En un medio <b>hipertónico</b> (más concentrado), pierde agua y se contrae (plasmólisis).</li>
+    <li>En un medio <b>hipertónico</b> (más concentrado), pierde agua y se contrae (plasmólisis en la célula vegetal, crenación en la animal).</li>
     <li>En un medio <b>isotónico</b>, no hay flujo neto de agua.</li>
   </ul>
-  <p>Si se mide la variación de masa de trozos de tejido vegetal en soluciones de distinta concentración, la concentración a la que la masa no cambia es la del jugo celular, y con ella se estima su presión osmótica.</p>
+  <p>Si se mide la variación de masa de trozos de tejido vegetal en soluciones de distinta concentración, la concentración a la que la masa no cambia es, aproximadamente, la del jugo celular, y con ella se estima su presión osmótica.</p>
   <div class="bloque-extra" id="celula">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Una célula en soluciones de distinta concentración</h3>
@@ -520,10 +528,10 @@ table.reg.angosta{min-width:0}
         <div class="explain" id="cel-ex" aria-live="polite"></div>
       </div>
     </div>
-    <p class="note"><b>Modelo.</b> Se dibuja el estado final. Las dos células tienen un jugo equivalente a NaCl 0,15 M, el valor del ejemplo de 12.7. El tamaño y la resistencia de la pared son supuestos nuestros, no datos del manual.</p>
+    <p class="note"><b>Modelo.</b> Se dibuja el estado final. Las dos células tienen un jugo equivalente a NaCl 0,15 M, el valor del ejemplo de 12.7. El tamaño y la resistencia de la pared son supuestos nuestros, no datos de la práctica.</p>
   </div>
-  <div class="nota extra obs"><p><b>“Plasmólisis” no es cualquier contracción.</b> El término se usa para la célula vegetal: la membrana se despega de la pared, que casi no cambia de tamaño. Una célula animal no tiene pared y se contrae entera (crenación). El huevo de la parte 1 pierde agua, pero no se plasmoliza.</p></div>
-  <div class="nota extra obs"><p><b>Qué mide la concentración en la que la masa no cambia.</b> En una papa firme, el jugo celular empuja contra la pared (presión de turgencia). El agua deja de entrar cuando la solución compensa la presión osmótica <b>menos</b> la de turgencia. Por eso el punto isotónico da el <i>potencial hídrico</i> del tejido y subestima un poco la presión osmótica del jugo. Para el nivel de esta práctica la aproximación del manual es razonable; conviene informarla como estimación.</p></div>
+  <div class="nota extra"><p><b>“Plasmólisis” no es cualquier contracción.</b> En la célula vegetal la membrana se despega de la pared, que casi no cambia de tamaño. Una célula animal no tiene pared y se contrae entera (crenación). El huevo de la parte 1 pierde agua, pero no se plasmoliza.</p></div>
+  <div class="nota extra"><p><b>Qué mide la concentración en la que la masa no cambia.</b> En una papa firme, el jugo celular empuja contra la pared (presión de turgencia). El agua deja de entrar cuando la solución compensa la presión osmótica <b>menos</b> la de turgencia. Por eso el punto isotónico da el <i>potencial hídrico</i> del tejido y subestima un poco la presión osmótica del jugo. Para el nivel de esta práctica la aproximación es razonable, y el resultado se informa como estimación.</p></div>
 
 </section>
 
@@ -541,10 +549,10 @@ table.reg.angosta{min-width:0}
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="12.3, 12.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 12</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
   <p><b>Materiales.</b> Frascos o vasos con tapa, sacabocados o tubo de metal de 8 mm a 10 mm de diámetro, cuchillo, regla, balanza (0,01 g), papel absorbente, matraces y probetas.</p>
-  <p><b>Reactivos.</b> Huevos, vinagre, jarabe de glucosa o solución de sacarosa al 60 %, papas, cloruro de sodio y agua destilada.</p>
+  <p><b>Reactivos.</b> Huevos, vinagre, jarabe de glucosa o solución de sacarosa al 60 % m/m (60 g de azúcar con 40 g de agua), papas, cloruro de sodio y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>¿60 % de qué?</b> No se aclara si la sacarosa va en masa/masa o en masa/volumen. Al 60 % m/m (densidad 1,286 g mL<sup>−1</sup>) la solución es 2,25 M; al 60 % m/V, 1,75 M. Para esta experiencia las dos sirven, porque son mucho más concentradas que el huevo, pero conviene anotar cuál se preparó.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 12.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 12.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
 <article class="fds"><h4>Vinagre comercial (CH<sub>3</sub>COOH 4 % a 6 %)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS</dd></dl></article>
@@ -557,18 +565,18 @@ table.reg.angosta{min-width:0}
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="12.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 12</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-12-1"><div class="fig121" id="fig121"></div>
-    <figcaption><b>Figura 12.1:</b> Ósmosis en membranas biológicas: huevo y cilindros de papa.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Observación principal: la figura y el ejemplo no coinciden.</b> En la figura, los cilindros en NaCl 0,20 M <b>ganan</b> masa y los de 0,30 M la pierden: el punto isotónico estaría entre 0,20 y 0,30 M. En el ejemplo de 12.7 la recta corta en 0,15 M, y con ese valor los de 0,20 M tendrían que <b>perder</b> masa. Las dos situaciones son posibles, porque el valor cambia de una papa a otra, pero no a la vez. Con la figura, π estaría entre 9,6 y 14,4 atm, y no en 7,2 atm. La figura se redibujó sin cambios. No la uses para anticipar tu resultado.</p></div>
-  <div class="nota extra obs"><p><b>El huevo flota en la sacarosa.</b> La figura lo muestra sumergido, pero un huevo fresco tiene una densidad cercana a 1,08 g mL<sup>−1</sup> y la solución al 60 % supera 1,2 g mL<sup>−1</sup>. La parte que queda afuera no pierde agua. Sugerencia: mantenerlo sumergido con un vasito o una bolsita con agua, o girarlo varias veces.</p></div>
+    <figcaption><b>Figura 12.1:</b> Ósmosis en membranas biológicas: huevo y cilindros de papa. Los cilindros en NaCl 0,20 M pierden masa, como corresponde al punto isotónico de 0,15 M del ejemplo de 12.7.</figcaption></figure>
+  <div class="nota extra"><p><b>Tu papa puede dar otro valor.</b> El punto isotónico cambia de una papa a otra: en algunas, los cilindros en NaCl 0,20 M todavía ganan masa. No uses la figura para anticipar tu resultado.</p></div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
-  <h3 class="parte"><span class="num">Parte 1</span>Huevo sin cáscara (dos días antes)</h3>
+  <h3 class="parte"><span class="num">Parte 1</span>Huevo sin cáscara (tres días antes)</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Sumergir dos huevos en vinagre durante 48 horas, cambiando el vinagre a las 24 horas, hasta que la cáscara se disuelva y quede solo la membrana.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Enjuagar, secar y pesar los huevos. Colocar uno en agua destilada y otro en la solución de sacarosa.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Sumergir dos huevos en vinagre durante 48 horas, cambiando el vinagre a las 24 horas, hasta que la cáscara se disuelva y quede solo la membrana. Dejar la tapa apoyada, sin cerrar: se desprende dióxido de carbono.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Enjuagar, secar y pesar los huevos. Colocar uno en agua destilada y otro en la solución de sacarosa. En la sacarosa el huevo flota: mantenerlo sumergido con un vasito o una bolsita con agua. Dejar los dos en la heladera.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Pesarlos después de 24 horas y observar su aspecto.<br><a class="ir no-print" href="#sim-huevo">Hacer la parte 1 en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Son tres días, no dos.</b> Entre las 48 horas en vinagre y las 24 horas en agua o en sacarosa pasan 72 horas. Si la clase es un jueves, hay que empezar el lunes. O bien, empezar dos días antes y pesar por última vez al día siguiente de la clase.</p></div>
-  <div class="nota extra obs"><p><b>El vinagre, con la tapa floja.</b> 12.3 pide frascos con tapa, pero la cáscara libera dióxido de carbono: alrededor de 1,2 L por huevo, si tiene unos 5 g de CaCO<sub>3</sub>. En un frasco cerrado herméticamente se junta presión. La tapa puede ir apoyada.</p></div>
+  <div class="nota extra"><p><b>Cómo organizarlo.</b> Si la clase es un jueves, hay que empezar el lunes. Otra opción es empezar dos días antes y pesar por última vez al día siguiente de la clase.</p></div>
+  
   <h3 class="parte"><span class="num">Parte 2</span>Tejido de papa</h3>
   <ol class="pasos" start="4">
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Preparar 50 mL de soluciones de NaCl de 0; 0,10; 0,20; 0,30; 0,40 y 0,50 M.<br><a class="ir no-print" href="#soluciones">Calcular las soluciones →</a></div></li>
@@ -591,10 +599,10 @@ table.reg.angosta{min-width:0}
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="12.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 12</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">La práctica es de bajo riesgo. Usar el cuchillo y el sacabocados con cuidado. No consumir los materiales. Las soluciones se descartan con agua y los restos orgánicos, como residuo orgánico.</p>
+  <p class="lead">La práctica es de bajo riesgo. Usar el cuchillo y el sacabocados con cuidado. No consumir los materiales. Lavarse las manos y limpiar la mesada después de tocar el huevo crudo, que puede tener <i>Salmonella</i>. No usar lavandina donde haya vinagre: la mezcla libera cloro. Las soluciones se descartan con agua (el vinagre, neutralizado antes con bicarbonato de sodio, de a poco, hasta que deje de burbujear) y los restos orgánicos, como residuo orgánico.</p>
   <div class="nota extra"><p><b>Al usar el sacabocados,</b> apoyá la papa sobre una tabla y empujá hacia la tabla, nunca hacia la palma de la mano.</p></div>
-  <div class="nota extra obs"><p><b>Huevo crudo: lavarse las manos.</b> El texto no lo menciona. El huevo crudo puede tener <i>Salmonella</i>, y acá pasa tres días sin cáscara. Conviene lavarse las manos y limpiar la mesada después de tocarlo, y dejarlo en la heladera durante las 24 horas finales. Con frío la ósmosis es algo más lenta. Si se rompe, limpiar con lavandina diluida, pero <b>nunca sobre el vinagre</b>: la mezcla libera cloro (cuadro A.3).</p></div>
-  <div class="nota extra obs"><p><b>Vinagre usado.</b> Tiene pH menor que 6. Según el anexo A.3 los ácidos se neutralizan (pH 6 a 9) antes de ir a la pileta: alcanza con agregar bicarbonato de sodio de a poco, hasta que deje de burbujear.</p></div>
+  
+  
 
 </section>
 
@@ -626,7 +634,7 @@ table.reg.angosta{min-width:0}
     <div class="tabla-wrap"><table class="reg angosta" id="cuadro-huevos"><thead><tr><th>Huevo en…</th><th><i>m</i><sub>inicial</sub> (g)</th><th><i>m</i><sub>final</sub> (g)</th><th>Variación (%)</th><th>Aspecto</th></tr></thead><tbody id="ch"></tbody></table></div>
     <p class="cuadro-cap">Masa de los huevos sin cáscara, antes y después de 24 horas.</p>
   </div>
-  <div class="nota extra obs"><p><b>Falta el cuadro de los huevos.</b> Los pasos 2 y 3 piden pesarlos dos veces, pero 12.6 solo tiene lugar para la papa. Se agregó arriba.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones" data-orden="3"><label for="obs-practica">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Aspecto de cada huevo, consistencia de los cilindros en cada solución, tiempo real de inmersión, temperatura…"></textarea></div>
 
 </section>
@@ -646,7 +654,7 @@ table.reg.angosta{min-width:0}
     </div>
     <div data-informe="Presión osmótica del jugo celular (12.7)" data-orden="5"><div class="readouts" id="calc-ro"></div><div class="note" id="calc-p" aria-live="polite"></div></div>
   </div>
-  <div class="nota extra"><p><b>¿Y si <i>i</i> no es exactamente 2?</b> En NaCl 0,15 M los iones se atraen un poco y la solución se comporta como si <i>i</i> fuera 1,85 (coeficiente osmótico 0,93). El ejemplo daría 6,7 atm en vez de 7,2: un 7 % menos. El manual avisa que <i>i</i> ≈ 2, y la dispersión entre papas es mayor que esa diferencia. Podés medir <i>i</i> en la práctica del factor de van ’t Hoff, más adelante en este tomo.</p></div>
+  <div class="nota extra"><p><b>¿Y si <i>i</i> no es exactamente 2?</b> En NaCl 0,15 M los iones se atraen un poco y la solución se comporta como si <i>i</i> fuera 1,85 (coeficiente osmótico 0,93). El ejemplo daría 6,7 atm en vez de 7,2: un 7 % menos. Por eso se toma <i>i</i> ≈ 2 como aproximación: la dispersión entre papas es mayor que esa diferencia. Podés medir <i>i</i> en la práctica del factor de van ’t Hoff, más adelante en este tomo.</p></div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Hacia dónde corre cada error el punto isotónico?</h3>
@@ -660,7 +668,7 @@ table.reg.angosta{min-width:0}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="12.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 12</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar la variación porcentual de masa en función de la concentración de NaCl. Trazar la recta de ajuste y leer la concentración en la que corta el eje horizontal (punto isotónico). Informar la presión osmótica estimada.</p>
+  <p>Graficar la variación porcentual de masa en función de la concentración de NaCl. Trazar la recta de ajuste con los tres o cuatro puntos más cercanos al cambio de signo y leer la concentración en la que corta el eje horizontal (punto isotónico). Informar la presión osmótica estimada.</p>
   <div class="bloque-extra" id="ajuste">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Recta de ajuste y punto isotónico</h3>
@@ -669,7 +677,7 @@ table.reg.angosta{min-width:0}
     <div data-informe="Variación de masa en función de la concentración (12.8)" data-orden="4"><figure class="grafico" id="graf" style="margin:0"></figure><div class="note" id="aj-msg" aria-live="polite"></div></div>
     <div class="botones no-print"><button class="btn sm" type="button" id="aj-usar">Usar este punto isotónico en 12.7</button></div>
   </div>
-  <div class="nota extra obs"><p><b>Los puntos no forman una recta en todo el intervalo.</b> En las soluciones diluidas la pared frena la entrada de agua, y en las más concentradas la célula ya perdió casi toda la que podía perder. La curva se aplana en los extremos, y una recta trazada con los seis puntos puede cortar el cero lejos de donde lo hacen los datos. Sugerencia: ajustar solo los tres o cuatro puntos más cercanos al cambio de signo y comparar las dos lecturas.</p></div>
+  <div class="nota extra"><p><b>Los puntos no forman una recta en todo el intervalo.</b> En las soluciones diluidas la pared frena la entrada de agua, y en las más concentradas la célula ya perdió casi toda la que podía perder. La curva se aplana en los extremos, y una recta trazada con los seis puntos puede cortar el cero lejos de donde lo hacen los datos. Podés comparar las dos lecturas en el gráfico de arriba.</p></div>
 
 </section>
 
@@ -708,7 +716,7 @@ table.reg.angosta{min-width:0}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 12, pp. 47–50, y anexos A.3, A.5 y A.7 (en el anexo A.10 figura como FQ-SOL-002). Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -716,7 +724,7 @@ table.reg.angosta{min-width:0}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -806,7 +814,7 @@ table.reg.angosta{min-width:0}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1378,8 +1386,8 @@ table.reg.angosta{min-width:0}
 /* =========================================================
    FQ-012 · Ósmosis a través de membranas biológicas
    (Tomo II, capítulo 12) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1397,7 +1405,7 @@ table.reg.angosta{min-width:0}
 
   LD.iniciar({ codigo: 'FQ-012', titulo: 'Ósmosis a través de membranas biológicas' });
 
-  /* Datos del manual */
+  /* Datos de la práctica */
   const CN = [0, .1, .2, .3, .4, .5], R = .08206;   // L atm mol⁻¹ K⁻¹
   const PAPA = '#EFD67A', PAPAB = '#B8902B', AGUA = '#BFE3EE', SAL = '#D9CDEE', AZUL = '#2F64A3', ROJO = '#C2452D';
   const piso = (c, T) => 2 * c * R * T;
@@ -1467,13 +1475,13 @@ table.reg.angosta{min-width:0}
       <path d="M224 150 L262 116 L262 132 Z" fill="#fff" stroke="#16222A"/>${lupa(252, 20, 166, sube, ['Membrana', 'del huevo', '(semipermeable)'])}
       <text x="58" y="228" text-anchor="middle" class="f-lab">Inicial</text><text x="194" y="228" text-anchor="middle" class="f-lab">${fin[0]}</text><text x="194" y="243" text-anchor="middle" class="f-ch">${fin[1]}</text>
       ${caja(262, 142, 152, 82, fl)}</svg>`;
-    const p2 = `<svg viewBox="0 0 640 300" role="img" aria-label="Cilindros de papa en soluciones de cloruro de sodio de 0 a 0,50 M. De 0 a 0,20 M ganan masa y quedan firmes; de 0,30 a 0,50 M pierden masa y quedan blandos.">
+    const p2 = `<svg viewBox="0 0 640 300" role="img" aria-label="Cilindros de papa en soluciones de cloruro de sodio de 0 a 0,50 M. De 0 a 0,10 M ganan masa y quedan firmes; de 0,20 a 0,50 M pierden masa y quedan blandos.">
       ${caja(4, 6, 196, 54, ['Cilindros de papa', 'en soluciones de cloruro', 'de sodio (NaCl)'], '#DDF1DD')}
       ${trio(110, 150, 18, 62)}<path d="M66 90 V148 M60 90 h12 M60 148 h12" stroke="#16222A" stroke-width="1.6"/><text x="58" y="124" text-anchor="end" class="f-ch">≈ 4 cm</text>${caja(58, 160, 104, 34, ['Cilindros', 'iniciales'])}
       ${trio(52, 238, 12, 26)}${mini(52, 238, 'm inicial')}${flechaH(96, 116, 250, '#1463D8', 7)}${trio(160, 238, 12, 26)}${mini(160, 238, 'm final')}
-      ${CN.map((c, i) => { const x = 212 + i * 71; return caja(x, 34, 62, 36, ['NaCl', num(c, c ? 2 : 0) + ' M']) + vasoF(x + 1, 88, 60, 92, 66, i < 3 ? '#A9DBEC' : '#CDB6EA') + trio(x + 31, 172, 12, i < 3 ? 46 : 42); }).join('')}
-      <path d="M214 190 q0 9 12 9 h70 q12 0 12 9 q0 -9 12 -9 h70 q12 0 12 -9 M428 190 q0 9 12 9 h70 q12 0 12 9 q0 -9 12 -9 h70 q12 0 12 -9" fill="none" stroke="#16222A" stroke-width="1.4"/>
-      ${caja(246, 214, 124, 42, ['Ganan masa y', 'quedan firmes'])}${caja(458, 214, 126, 42, ['Pierden masa y', 'quedan blandos'])}</svg>`;
+      ${CN.map((c, i) => { const x = 212 + i * 71; return caja(x, 34, 62, 36, ['NaCl', num(c, c ? 2 : 0) + ' M']) + vasoF(x + 1, 88, 60, 92, 66, i < 2 ? '#A9DBEC' : '#CDB6EA') + trio(x + 31, 172, 12, i < 2 ? 46 : 42); }).join('')}
+      <path d="M214 190 q0 9 12 9 h41 q12 0 12 9 q0 -9 12 -9 h41 q12 0 12 -9 M356 190 q0 9 12 9 h113 q12 0 12 9 q0 -9 12 -9 h113 q12 0 12 -9" fill="none" stroke="#16222A" stroke-width="1.4"/>
+      ${caja(217, 214, 124, 42, ['Ganan masa y', 'quedan firmes'])}${caja(430, 214, 126, 42, ['Pierden masa y', 'quedan blandos'])}</svg>`;
     const lat = `<svg viewBox="0 0 210 262" role="img" aria-label="Flujo de agua a través de la membrana celular: del medio diluido, de menor concentración de NaCl, al más concentrado, de mayor concentración.">${lupa(14, 6, 182, false, ['Membrana', 'celular'])}${caja(8, 134, 194, 116, ['Flujo de agua:', 'del medio diluido', '(menor concentración de NaCl)', 'al más concentrado', '(mayor concentración)'])}</svg>`;
     $('#fig121').innerHTML = `<div>${hv(['Huevo en agua', '(medio diluido)'], '#CBE4F7', '#A9DBEC', 0, ['Se hincha', '(ganancia de agua)'], ['Flujo de agua:', 'del medio diluido', 'al más concentrado', '(interior del huevo)'], false)}</div>
       <div>${hv(['Huevo en solución', 'de sacarosa al 60 %', '(medio concentrado)'], '#E0D4F3', '#F5DC86', 1, ['Se arruga', '(pérdida de agua)'], ['Flujo de agua:', 'del medio diluido', '(interior del huevo)', 'al más concentrado'], true)}</div>
@@ -1600,7 +1608,7 @@ table.reg.angosta{min-width:0}
       <label class="campo">Huevo en sacarosa<select id="hu-f"><option value="0">Dejar que flote</option><option value="1">Mantenerlo sumergido</option></select></label></div>
       <div class="fases" id="hu-fa"></div>
       <div class="sim-grid sc-grid"><div class="pila"><div class="escena" id="hu-e"></div><figure class="grafico" id="hu-g" style="margin:0"></figure></div><div class="pila"><div class="readouts chico" id="hu-ro"></div><div class="explain" id="hu-ex" aria-live="polite"></div><div class="botones"><button class="btn" type="button" id="hu-b"></button><button class="btn ghost" type="button" id="hu-x">Empezar de nuevo</button></div></div></div>
-      <p class="modelo"><b>Modelo.</b> Cada huevo tiene unos 5 g de CaCO<sub>3</sub> en la cáscara y se disuelve según CaCO<sub>3</sub> + 2 CH<sub>3</sub>COOH → Ca<sup>2+</sup> + 2 CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O + CO<sub>2</sub>, con vinagre al 5 % (0,83 M) del que se aprovecha el 75 %. La masa cambia cada vez más despacio hasta un valor final. <b>No son del manual:</b> las masas de los huevos, las velocidades ni los cambios finales (cerca de +15 % en agua y −40 % en sacarosa), que son estimaciones para que el efecto se vea con claridad. Un huevo real puede apartarse bastante. No se simulan roturas.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada huevo tiene unos 5 g de CaCO<sub>3</sub> en la cáscara y se disuelve según CaCO<sub>3</sub> + 2 CH<sub>3</sub>COOH → Ca<sup>2+</sup> + 2 CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O + CO<sub>2</sub>, con vinagre al 5 % (0,83 M) del que se aprovecha el 75 %. La masa cambia cada vez más despacio hasta un valor final. <b>Valores del modelo:</b> las masas de los huevos, las velocidades ni los cambios finales (cerca de +15 % en agua y −40 % en sacarosa), que son estimaciones para que el efecto se vea con claridad. Un huevo real puede apartarse bastante. No se simulan roturas.</p>`;
     let ocupado = false, h = 0;
     const L = ['48 h en vinagre', 'Enjuagar, secar y pesar', '24 h en agua y en sacarosa', 'Pesar'];
     const guardar = () => LD.poner('simhuevo', HU);
@@ -1655,7 +1663,7 @@ table.reg.angosta{min-width:0}
         leeHuevo(); HU.c = [62 + azar(3), 61 + azar(3)]; ocupado = true; HU.txt = 'La cáscara burbujea: el ácido acético disuelve el carbonato de calcio y se desprende dióxido de carbono.'; todo(0);
         animar(6000, u => escena(48 * u), () => {
           ocupado = false; HU.resto = cascara(48, HU.V, HU.cam, .052) / .052; HU.fase = 1;
-          HU.txt = HU.resto > .02 ? `<b>Queda cerca de ${num(Math.max(1, HU.resto * 100), 0)} % de la cáscara.</b> El vinagre se agotó: 5 g de CaCO<sub>3</sub> necesitan al menos 125 mL de vinagre al 5 %, y no se aprovecha todo. Por eso el manual pide cambiarlo. Podés seguir, pero la cáscara que queda también pesa, o empezar de nuevo con más vinagre.` : '<b>Queda solo la membrana.</b> El huevo es blando y algo más grande: ya ganó agua del vinagre. Por eso la masa inicial se toma ahora y no antes de sacar la cáscara.';
+          HU.txt = HU.resto > .02 ? `<b>Queda cerca de ${num(Math.max(1, HU.resto * 100), 0)} % de la cáscara.</b> El vinagre se agotó: 5 g de CaCO<sub>3</sub> necesitan al menos 125 mL de vinagre al 5 %, y no se aprovecha todo. Por eso la práctica pide cambiarlo. Podés seguir, pero la cáscara que queda también pesa, o empezar de nuevo con más vinagre.` : '<b>Queda solo la membrana.</b> El huevo es blando y algo más grande: ya ganó agua del vinagre. Por eso la masa inicial se toma ahora y no antes de sacar la cáscara.';
           guardar(); todo();
         });
       } else if (HU.fase === 1 && !HU.mi) {
@@ -1706,7 +1714,7 @@ table.reg.angosta{min-width:0}
       <div class="botones" style="margin:12px 0"><button class="btn" type="button" id="pa-b"></button><button class="btn ghost" type="button" id="pa-x">Empezar de nuevo</button></div>
       <div class="explain" id="pa-ex" aria-live="polite"></div>
       <div class="sim-grid sc-grid"><div class="pila"><div class="escena" id="pa-cel"></div><p class="note" id="pa-celt"></p></div><div class="pila"><div class="escena" id="pa-dob"></div><div class="tabla-wrap"><table class="reg angosta" id="pa-tab"></table></div></div></div>
-      <p class="modelo"><b>Modelo.</b> El agua se mueve hasta que se igualan la presión osmótica del medio (ec. 12.1) y la de la célula, menos la presión contra la pared. El avance en el tiempo es el de la difusión en un cilindro (radio 4 a 5 mm, <i>D</i> = 4 × 10<sup>−10</sup> m² s<sup>−1</sup> a 20 °C y la mitad en la heladera), y los tres cilindros de cada frasco se pesan juntos. <b>No son del manual:</b> el punto isotónico de cada papa, la rigidez de la pared, <i>D</i>, la película de agua que queda sin secar ni la evaporación de los frascos destapados (10 % por día). No se simulan la entrada de sal a las células ni la dilución de la solución por el agua que sale de la papa.</p>`;
+      <p class="modelo"><b>Modelo.</b> El agua se mueve hasta que se igualan la presión osmótica del medio (ec. 12.1) y la de la célula, menos la presión contra la pared. El avance en el tiempo es el de la difusión en un cilindro (radio 4 a 5 mm, <i>D</i> = 4 × 10<sup>−10</sup> m² s<sup>−1</sup> a 20 °C y la mitad en la heladera), y los tres cilindros de cada frasco se pesan juntos. <b>Valores del modelo:</b> el punto isotónico de cada papa, la rigidez de la pared, <i>D</i>, la película de agua que queda sin secar ni la evaporación de los frascos destapados (10 % por día). No se simulan la entrada de sal a las células ni la dilución de la solución por el agua que sale de la papa.</p>`;
     let ocupado = false, B = new LD.Balanza({ nombre: 'Balanza (0,01 g)', apreciacion: .01, capacidad: 500, estabilizacion: 350 }), min = 0; B.encendida = true;
     const L = ['Cortar', 'Secar y pesar de a tres', 'Sumergir', 'Retirar, secar y pesar', 'Probar la consistencia'];
     const guardar = () => LD.poner('simpapa', PA);

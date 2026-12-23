@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -463,7 +473,7 @@ sub,sup{line-height:0;font-size:.72em}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -542,26 +552,26 @@ sub,sup{line-height:0;font-size:.72em}
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="35.3, 35.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
 
-  <p><b>Materiales.</b> Tubos de ensayo, gradilla, soporte universal con agarradera, pinza de madera, goteros y pipetas con propipeta, baño María.</p>
-  <p><b>Reactivos.</b> Ácido nítrico concentrado, alambre de cobre, permanganato de potasio 0,02 M, ácido sulfúrico concentrado y 1 M, sulfato de hierro(II) 0,1 M recién preparado, peróxido de hidrógeno al 3 %, yoduro de potasio 0,1 M, almidón al 1 % y sulfito de sodio 0,1 M.</p>
+  <p><b>Materiales.</b> Tubos de ensayo, gradilla, soporte universal con agarradera, pinza de madera, goteros y pipetas con propipeta, baño María, campana de extracción, guantes resistentes, anteojos de seguridad y agua destilada.</p>
+  <p><b>Reactivos.</b> Ácido nítrico concentrado, alambre de cobre, permanganato de potasio 0,02 M, ácido sulfúrico 1 M, sulfato de hierro(II) 0,1 M recién preparado, peróxido de hidrógeno al 3 %, yoduro de potasio 0,1 M, almidón al 1 % y sulfito de sodio 0,1 M.</p>
   <figure><div class="galeria" id="galeria-materiales"></div>
   <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-<div class="nota extra obs"><p><b>Faltan en la lista</b> la campana de extracción, los guantes y los anteojos, que el procedimiento y 35.5 exigen, y el agua destilada, de la que se usan 3 mL en la experiencia 2.</p></div>
-<h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 35.10</span></h3>
+
+<h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 35.10</span></h3>
   <div class="fds-grid">
-<article class="fds"><h4>Ácido nítrico concentrado (65 % a 70 %) (HNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico) a partir del 70 %</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314; H331 a partir del 70 % (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Ácido nítrico concentrado (65 % a 70 %) (HNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico)</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314, H331, EUH071 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Metales en limaduras, cinta, granallas o láminas (Zn, Cu, Fe, Mg) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 para el magnesio y el cinc en polvo fino</dd><dt>Indicaciones de peligro</dt><dd>H228 (Mg); el resto no suele clasificarse en estas presentaciones (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Permanganato de potasio (KMnO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS07 GHS08 GHS09"></span>GHS03 (comburente), GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H272, H302, H361d, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Ácido sulfúrico 1 M (cerca de 9 %) (H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H315, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Sulfato de hierro(II) heptahidratado (FeSO<sub>4</sub> · 7 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302, H315, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Peróxido de hidrógeno (3 % a 6 %) (H<sub>2</sub>O<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd><dt>Indicaciones de peligro</dt><dd>H302, H318 a partir de 5 %; H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Peróxido de hidrógeno (3 % a 6 %) (H<sub>2</sub>O<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS05"></span>Al 3 %, sin pictograma. De 5 % a menos de 8 %, GHS07; desde 8 %, GHS05</dd><dt>Indicaciones de peligro</dt><dd>Al 3 %, ninguna. De 5 % a menos de 8 %, H319; desde 8 %, H318 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Yoduro de potasio (KI)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma o GHS08 según proveedor</span></dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones o H372 (tiroides) según proveedor (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Almidón soluble (solución indicadora al 1 %) ((C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
 <article class="fds"><h4>Sulfito de sodio (Na<sub>2</sub>SO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma o GHS07 según proveedor</span></dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones o H302; libera SO<sub>2</sub> con ácidos (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 </div>
-<div class="nota extra obs"><p><b>Ficha del ácido nítrico.</b> En la clasificación europea vigente, H331 (tóxico por inhalación) se aplica a las soluciones de <i>hasta</i> 70 %, junto con EUH071 (corrosivo para las vías respiratorias). O sea que el ácido de 65 % a 70 % de esta práctica ya lleva GHS06, no solo “a partir del 70 %”.</p></div>
-<div class="nota extra obs"><p><b>Ficha del agua oxigenada.</b> Los límites europeos son H318 desde 8 % y H319 entre 5 % y 8 %. La solución al 3 % que se usa acá queda por debajo de los dos. Los anteojos se usan igual.</p></div>
-<div class="nota extra obs"><p><b>Falta la ficha del ácido sulfúrico 1 M,</b> que está en la lista de reactivos y se usa en la experiencia 3. Tiene alrededor de 9 % en masa: es irritante para la piel y los ojos, no corrosivo como el concentrado.</p></div>
+
+
+
 
 </section>
 
@@ -571,35 +581,35 @@ sub,sup{line-height:0;font-size:.72em}
   <figure id="figura-35-1"><div class="fig351" id="fig351"></div>
   <figcaption><b>Figura 35.1:</b> Las cuatro reacciones redox de la práctica y sus cambios de color.</figcaption></figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
-  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Cobre con ácido nítrico</b> (<b>bajo campana</b>, a cargo del docente o con su supervisión directa). Colocar 3 mL de ácido nítrico concentrado en un tubo sujeto al soporte y calentar suavemente en baño María. Introducir un trozo pequeño de alambre de cobre. Observar el gas y el color de la solución. Retirar el alambre en cuanto se vea la reacción.<br><a class="ir no-print" href="#sim-tubos" data-exp="1">Hacer la experiencia 1 en el laboratorio virtual →</a></div></li>
-<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Permanganato con sulfato de hierro(II).</b> Colocar 3 mL de agua, 0,5 mL de permanganato y 3 gotas de ácido sulfúrico concentrado (agregado sobre el agua). Agregar gota a gota 0,5 mL de sulfato de hierro(II). Observar.<br><a class="ir no-print" href="#sim-tubos" data-exp="2">Hacer la experiencia 2 en el laboratorio virtual →</a></div></li>
-<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Peróxido de hidrógeno con yoduro</b> (reemplaza a la experiencia 3 del original). Colocar 2 mL de KI, 5 gotas de H<sub>2</sub>SO<sub>4</sub> 1 M y 1 mL de agua oxigenada. Observar y agregar luego 2 gotas de almidón.<br><a class="ir no-print" href="#sim-tubos" data-exp="3">Hacer la experiencia 3 en el laboratorio virtual →</a></div></li>
-<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Permanganato en medio neutro</b> (reemplaza a la experiencia 4 del original). Colocar 2 mL de permanganato y agregar gota a gota sulfito de sodio, sin acidificar. Observar el precipitado marrón y comparar con la experiencia 2.<br><a class="ir no-print" href="#sim-tubos" data-exp="4">Hacer la experiencia 4 en el laboratorio virtual →</a></div></li>
+  <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Cobre con ácido nítrico</b> (<b>bajo campana</b>, a cargo del docente o con su supervisión directa). Colocar 3 mL de ácido nítrico concentrado en un tubo sujeto al soporte. Introducir la punta enrollada de un alambre de cobre de unos 20 cm, sostenido desde afuera del tubo. Calentar suavemente en baño María solo si la reacción no empieza. Observar el gas y el color de la solución. Retirar el alambre en cuanto se vea la reacción.<br><a class="ir no-print" href="#sim-tubos" data-exp="1">Hacer la experiencia 1 en el laboratorio virtual →</a></div></li>
+<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Permanganato con sulfato de hierro(II).</b> Colocar 3 mL de agua, 0,5 mL de permanganato y 10 gotas (0,5 mL) de ácido sulfúrico 1 M. Agregar sulfato de hierro(II) gota a gota hasta decoloración (unas 10 a 14 gotas). Observar.<br><a class="ir no-print" href="#sim-tubos" data-exp="2">Hacer la experiencia 2 en el laboratorio virtual →</a></div></li>
+<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Peróxido de hidrógeno con yoduro</b> (reemplaza a la experiencia 3 del original). Colocar 2 mL de KI, 5 gotas de H<sub>2</sub>SO<sub>4</sub> 1 M y 1 mL de agua oxigenada. Observar y, apenas se ponga amarillo, agregar 2 gotas de almidón.<br><a class="ir no-print" href="#sim-tubos" data-exp="3">Hacer la experiencia 3 en el laboratorio virtual →</a></div></li>
+<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Permanganato en medio neutro</b> (reemplaza a la experiencia 4 del original). Colocar 2 mL de permanganato y agregar gota a gota sulfito de sodio, sin acidificar, hasta que no quede violeta (unas 12 gotas). Dejar reposar. Observar el precipitado marrón y comparar con la experiencia 2.<br><a class="ir no-print" href="#sim-tubos" data-exp="4">Hacer la experiencia 4 en el laboratorio virtual →</a></div></li>
 </ol>
-<div class="nota extra obs"><p><b>Observación principal: en la experiencia 2 las cantidades son exactamente las justas.</b> 0,5 mL de permanganato 0,02 M son 10 µmol, que necesitan 50 µmol de Fe<sup>2+</sup>; 0,5 mL de sulfato de hierro(II) 0,1 M aportan esos 50 µmol, ni uno más. Alcanza con que el aire haya oxidado un 5 % del hierro, o con una gota de menos, para que el tubo quede rosado y parezca que la reacción “no salió”. Sugerencia: “agregar gota a gota <i>hasta decoloración</i> (unas 10 a 14 gotas)”. Se puede ver en la <a href="#cantidades">cuenta de cantidades</a>.</p></div>
-<div class="nota extra obs"><p><b>El sulfúrico concentrado no hace falta.</b> La experiencia 2 consume 80 µmol de H<sup>+</sup>. Con 10 gotas (0,5 mL) del H<sub>2</sub>SO<sub>4</sub> 1 M, que ya está en la lista, hay unas seis veces más, y se evita gotear ácido concentrado sobre una solución con permanganato, dos reactivos que concentrados no deben juntarse.</p></div>
-<div class="nota extra obs"><p><b>Experiencia 1: conviene decir cómo se retira el alambre y no calentar de entrada.</b> Un “trozo pequeño” suelto en el fondo no se puede sacar a tiempo. Sirve un alambre de unos 20 cm con la punta enrollada, que se levanta desde afuera del tubo. Además, el ácido concentrado ataca al cobre a temperatura ambiente y la reacción libera calor: el baño caliente solo acelera la salida de NO<sub>2</sub>.</p></div>
-<div class="nota extra obs"><p><b>Experiencia 3: el color ámbar de la figura dura poco.</b> Con 200 µmol de yoduro se forman hasta 100 µmol de I<sub>2</sub> en unos 3 mL, más de 20 veces lo que se disuelve en agua pura. En un par de minutos el líquido pasa a pardo oscuro y puede aparecer yodo sólido. Conviene agregar el almidón apenas se ponga amarillo.</p></div>
-<div class="nota extra obs"><p><b>Experiencia 4: falta decir cuánto sulfito.</b> 2 mL de permanganato (40 µmol) necesitan 60 µmol de sulfito: 0,6 mL, unas 12 gotas. En la figura el líquido sigue violeta sobre el precipitado, señal de que falta sulfito. El MnO<sub>2</sub> recién formado queda en suspensión: hay que dejarlo reposar para ver el sólido.</p></div>
+<div class="nota extra"><p><b>Por qué “hasta decoloración”.</b> Las 10 gotas justas alcanzan solo si el hierro(II) está recién preparado. Se ve en la <a href="#cantidades">cuenta de cantidades</a>.</p></div>
+
+
+
+
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="35.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
 
-  <p>La reacción del cobre con ácido nítrico concentrado desprende NO<sub>2</sub>, un gas pardo muy tóxico: solo bajo campana, con cantidades mínimas y retirando el cobre apenas se observa la reacción. El ácido nítrico y el ácido sulfúrico concentrados son muy corrosivos: usar guantes resistentes y protección ocular. Las experiencias 3 y 4 del protocolo original (clorato con azúcar y ácido sulfúrico; etanol, ácido sulfúrico y permanganato) no deben realizarse: producen deflagraciones o explosiones. <b>Residuos:</b> las soluciones con cobre y manganeso se neutralizan y se recogen en el frasco de metales pesados (anexo A.3).</p>
+  <p>La reacción del cobre con ácido nítrico concentrado desprende NO<sub>2</sub>, un gas pardo muy tóxico: solo bajo campana, con cantidades mínimas y retirando el cobre apenas se observa la reacción. El ácido nítrico concentrado es muy corrosivo: usar guantes resistentes y protección ocular. Las experiencias 3 y 4 del protocolo original (clorato con azúcar y ácido sulfúrico; etanol, ácido sulfúrico y permanganato) no deben realizarse: producen deflagraciones o explosiones. <b>Residuos:</b> las soluciones con cobre y manganeso se neutralizan y se recogen en el frasco de metales pesados (anexo A.3). Neutralizar los tubos 1 y 2 por separado y recién después reunirlos con el 4, que puede tener sulfito: con los ácidos desprende SO<sub>2</sub>. El yodo del tubo 3 se reduce con bisulfito o tiosulfato de sodio hasta que el color no reaparezca, y después se neutraliza.</p>
 <div class="nota extra"><p><b>¿Cuánto es “cantidades mínimas”?</b> 0,1 g de cobre disuelto da unos 145 mg de NO<sub>2</sub>. El límite de exposición breve que recomienda NIOSH es 1 ppm (1,8 mg/m<sup>3</sup>): repartidos en el aire, esos 145 mg alcanzan para llevar a ese límite unos 80 m<sup>3</sup>, un aula entera. Los efectos en el pulmón pueden aparecer horas después de respirarlo.</p></div>
 <figure><div class="residuos" id="residuos"></div>
   <figcaption><span class="tag">Complementario</span> Destino de cada tubo según 35.5 y el anexo A.3.</figcaption></figure>
-<div class="nota extra obs"><p><b>Neutralizar cada tubo antes de juntarlos.</b> El tubo 4 puede tener sulfito sobrante y los tubos 1 y 2 son muy ácidos. Si se vuelcan juntos se desprende SO<sub>2</sub>: es la primera fila del cuadro A.3 (ácidos con sulfitos). Conviene que el texto indique el orden: neutralizar 1 y 2 por separado y recién después reunir.</p></div>
-<div class="nota extra obs"><p><b>Falta el destino del tubo 3.</b> Contiene yodo, y el párrafo solo habla de cobre y manganeso. El anexo A.3.3 lo resuelve: reducir con bisulfito o tiosulfato hasta decoloración. Como sobra agua oxigenada, el color puede volver; hay que agregar hasta que no reaparezca.</p></div>
+
+
 
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
 
-  <p>Las cuatro experiencias del procedimiento, con las cantidades del manual. Agregá los reactivos, observá y registrá: lo registrado se puede llevar al cuadro 35.1.</p>
+  <p>Las cuatro experiencias del procedimiento, con las cantidades de la práctica. Agregá los reactivos, observá y registrá: lo registrado se puede llevar al cuadro 35.1.</p>
   <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real,</b> y tampoco habilita a hacer la experiencia 1 sin docente y sin campana.</p></div>
   <div class="sim" id="sim-tubos"></div>
 
@@ -633,10 +643,10 @@ sub,sup{line-height:0;font-size:.72em}
     <div><b>3:</b> H<sub>2</sub>O<sub>2</sub> + 2 KI + H<sub>2</sub>SO<sub>4</sub> → I<sub>2</sub> + K<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O</div>
     <div><b>4:</b> 2 KMnO<sub>4</sub> + 3 Na<sub>2</sub>SO<sub>3</sub> + H<sub>2</sub>O → 2 MnO<sub>2</sub> + 3 Na<sub>2</sub>SO<sub>4</sub> + 2 KOH</div>
   </div>
-  <p>Verificar en cada caso la conservación de la masa (átomos) y de la carga.</p>
+  <p>Verificar en cada caso la conservación de la masa (átomos) y de la carga. <b>Fuentes de error:</b> gotas de distinto tamaño, hierro(II) ya oxidado por el aire y sulfito viejo, que el aire pasa a sulfato.</p>
   <div class="sim" id="taller"></div>
   <div data-informe="Balanceo por el método del ion-electrón (35.7)" data-orden="2"><div id="taller-res"></div></div>
-<div class="nota extra obs"><p><b>El título anuncia análisis de errores, pero la sección no lo desarrolla.</b> En ensayos cualitativos el error está en las cantidades: gotas de distinto tamaño, hierro(II) ya oxidado, sulfito viejo (el aire lo pasa a sulfato). La cuenta que sigue muestra cuánto pesa cada uno.</p></div>
+
 <div class="bloque-extra" id="cantidades">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Alcanzan las gotas?</h3>
@@ -648,7 +658,7 @@ sub,sup{line-height:0;font-size:.72em}
     </div>
     <figure class="grafico" id="cant-graf" style="margin:0"></figure>
     <div class="explain" id="cant-msg" aria-live="polite" style="margin-top:12px"></div>
-    <p class="note" style="margin-top:8px"><b>Modelo.</b> Reacción completa e instantánea; gotas de 0,05 mL (20 gotas por mL); reductor 0,1 M. El tamaño de la gota y el porcentaje oxidado <b>no son del manual</b>.</p>
+    <p class="note" style="margin-top:8px"><b>Modelo.</b> Reacción completa e instantánea; gotas de 0,05 mL (20 gotas por mL); reductor 0,1 M. El tamaño de la gota y el porcentaje oxidado <b>Valores del modelo:</b>.</p>
   </div>
   <div class="pregunta" data-informe="Conservación y fuentes de error (35.7)" data-orden="3"><label for="disc-errores" style="font-weight:600">¿Cómo verificaste la conservación de los átomos y de la carga? ¿Alguna observación no coincidió con lo esperado?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
 
@@ -657,17 +667,17 @@ sub,sup{line-height:0;font-size:.72em}
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="35.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 35</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
 
-  <p>Construir un cuadro con las semirreacciones de reducción del permanganato en medio ácido (Mn<sup>2+</sup>, incoloro) y en medio neutro o básico (MnO<sub>2</sub>, sólido marrón), con el número de electrones intercambiados en cada caso, y relacionarlo con lo observado en las experiencias 2 y 4.</p>
+  <p>Construir un cuadro con las semirreacciones de reducción del permanganato en medio ácido (Mn<sup>2+</sup>, incoloro) y en medio neutro o débilmente básico (MnO<sub>2</sub>, sólido marrón), con el número de electrones intercambiados en cada caso, y relacionarlo con lo observado en las experiencias 2 y 4.</p>
   <div data-informe="Reducción del permanganato según el medio (35.8)" data-orden="4">
     <div class="tabla-wrap"><table class="reg con-area" id="cuadro-mn">
       <thead><tr><th>Medio</th><th>Semirreacción de reducción</th><th>Electrones</th><th>Producto y color observado</th></tr></thead><tbody>
 <tr><th scope="row">Ácido</th><td><textarea id="mn-sa" data-guardar rows="2" aria-label="Semirreacción, medio a"></textarea></td><td class="num"><input id="mn-ea" data-guardar inputmode="numeric" aria-label="Electrones, medio a"></td><td><textarea id="mn-ca" data-guardar rows="2" aria-label="Producto y color, medio a"></textarea></td></tr>
-<tr><th scope="row">Neutro o básico</th><td><textarea id="mn-sn" data-guardar rows="2" aria-label="Semirreacción, medio n"></textarea></td><td class="num"><input id="mn-en" data-guardar inputmode="numeric" aria-label="Electrones, medio n"></td><td><textarea id="mn-cn" data-guardar rows="2" aria-label="Producto y color, medio n"></textarea></td></tr>
+<tr><th scope="row">Neutro o débilmente básico</th><td><textarea id="mn-sn" data-guardar rows="2" aria-label="Semirreacción, medio n"></textarea></td><td class="num"><input id="mn-en" data-guardar inputmode="numeric" aria-label="Electrones, medio n"></td><td><textarea id="mn-cn" data-guardar rows="2" aria-label="Producto y color, medio n"></textarea></td></tr>
 <tr><th scope="row">Fuertemente básico <span class="tag">Complementario</span></th><td><textarea id="mn-sb" data-guardar rows="2" aria-label="Semirreacción, medio b"></textarea></td><td class="num"><input id="mn-eb" data-guardar inputmode="numeric" aria-label="Electrones, medio b"></td><td><textarea id="mn-cb" data-guardar rows="2" aria-label="Producto y color, medio b"></textarea></td></tr>
 </tbody></table></div></div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="mn-traer">Traer las semirreacciones resueltas en el taller</button><button class="btn ghost sm" type="button" id="mn-ver">Comprobar los electrones</button></div>
   <p class="note no-print" id="mn-msg" aria-live="polite"></p>
-<div class="nota extra obs"><p><b>“Neutro o básico” no es siempre MnO<sub>2</sub>.</b> En medio <i>fuertemente</i> básico el permanganato gana un solo electrón y da manganato, MnO<sub>4</sub><sup>2−</sup>, de color verde. Con más reductor el manganato sigue hasta MnO<sub>2</sub>. Sugerencia: “neutro o débilmente básico”. La experiencia 4 empieza casi neutra y se vuelve básica sola, por los OH<sup>−</sup> que produce, pero no lo bastante para dar manganato.</p></div>
+<div class="nota extra"><p><b>¿La experiencia 4 puede dar manganato?</b> Empieza casi neutra y se vuelve básica sola, por los OH<sup>−</sup> que produce, pero no lo bastante. Con más reductor, además, el manganato sigue hasta MnO<sub>2</sub>.</p></div>
 <div class="pregunta" data-informe="Relación con las experiencias 2 y 4 (35.8)" data-orden="5"><label for="disc-mn" style="font-weight:600">Relacionar el cuadro con lo observado en las experiencias 2 y 4.</label><textarea id="disc-mn" data-guardar placeholder="Escribí tu comparación…"></textarea></div>
 
 </section>
@@ -704,7 +714,7 @@ sub,sup{line-height:0;font-size:.72em}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 35, pp. 151–154, y anexo A.3. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -712,7 +722,7 @@ sub,sup{line-height:0;font-size:.72em}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -802,7 +812,7 @@ sub,sup{line-height:0;font-size:.72em}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1196,8 +1206,8 @@ sub,sup{line-height:0;font-size:.72em}
 /* =========================================================
    QGI-024 · Reacciones redox y balanceo por el método del ion-electrón
    (Tomo I, capítulo 35) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1329,14 +1339,14 @@ sub,sup{line-height:0;font-size:.72em}
       <path d="M104 100 q-14 -14 0 -26 M116 98 q-12 -18 4 -32 M126 100 q14 -12 2 -28" stroke="#C9742B" stroke-width="8" stroke-opacity=".6" fill="none" stroke-linecap="round"/>
       <rect x="40" y="96" width="7" height="174" fill="#8D989E"/><rect x="44" y="148" width="58" height="6" fill="#8D989E"/>
       <path d="M74 194 V262 Q74 269 82 269 H150 Q158 269 158 262 V194" fill="#BFE4F4" stroke="#5F7F93" stroke-width="2"/>
-      ${tubo(116, 104, 30, 138, { nivel: 92, c: '#3FBFB4', burb: true, dentro: '<path d="M112 176 q10 6 2 18 q-8 14 4 26 q8 4 6 -8" fill="none" stroke="#C06A2B" stroke-width="4"/>' })}<rect x="98" y="145" width="36" height="12" rx="2" fill="#8D989E" stroke="#4A5A63"/>
-      ${caja(56, 60, 90, ['Vapores pardos', 'de NO₂ (g)'])}${li(98, 86, 108, 96)}${caja(188, 112, 80, ['Solución', 'verde azulada', '(Cu²⁺)'])}${li(156, 150, 130, 168)}${caja(188, 176, 82, ['Alambre', 'de cobre (Cu)'])}${li(160, 196, 124, 206)}${caja(54, 218, 88, ['Baño María', '(agua caliente)'])}${li(94, 240, 100, 244)}<text x="120" y="47" text-anchor="middle" class="f-n">Campana de extracción</text>`;
+      ${tubo(116, 104, 30, 138, { nivel: 92, c: '#3FBFB4', burb: true, dentro: '<path d="M116 104 V190 q9 4 2 11 q-9 6 0 12 q8 5 -1 11" fill="none" stroke="#C06A2B" stroke-width="4"/>' })}<path d="M116 106 V84 q0 -6 7 -6 h24" fill="none" stroke="#C06A2B" stroke-width="4"/><rect x="98" y="145" width="36" height="12" rx="2" fill="#8D989E" stroke="#4A5A63"/>
+      ${caja(56, 60, 90, ['Vapores pardos', 'de NO₂ (g)'])}${li(98, 86, 108, 96)}${caja(188, 112, 80, ['Solución', 'verde azulada', '(Cu²⁺)'])}${li(156, 150, 130, 168)}${caja(188, 176, 82, ['Alambre', 'de cobre (Cu)'])}${li(160, 196, 124, 206)}${caja(54, 218, 88, ['Baño María', '(si hace falta)'])}${li(94, 240, 100, 244)}<text x="120" y="47" text-anchor="middle" class="f-n">Campana de extracción</text>`;
     const p2 = tubo(52, 92, 38, 130, { nivel: 86, c: V }) + gotero(52, 80, '#D0302A', '#fff') + `<text x="70" y="28" class="f-n">Sulfato de</text><text x="70" y="42" class="f-n">hierro(II) (FeSO₄)</text>` + fl(82, 170) + tubo(142, 92, 38, 130, { nivel: 86, c: '#F6F2B0' }) + tx(52, 242, ['Permanganato', 'de potasio', '(KMnO₄)', '(violeta)']) + tx(142, 242, ['Solución', 'decolorada', '(Fe³⁺)']);
     const p3 = [[38, '#EDF3F6'], [122, '#EFB21A'], [206, '#15246E']].map(([x, c]) => tubo(x, 92, 36, 130, { nivel: 86, c })).join('') + fl(66, 170) + fl(150, 170) + gotero(206, 80, '#2F8FE0', '#15246E') + tx(146, 28, ['Almidón', '(dos gotas)']) + tx(38, 242, ['Mezcla', 'inicial', '(incolora)']) + tx(122, 242, ['Con yodo', 'formado', '(amarilla', 'a parda)']) + tx(206, 242, ['Con almidón', '(azul oscuro', 'casi negro)']);
-    const p4 = tubo(50, 92, 38, 130, { nivel: 86, c: V }) + fl(80, 170) + tubo(142, 92, 38, 130, { nivel: 86, c: '#C9A0E6', sed: { h: 24, c: '#6E3D16' } }) + tx(50, 242, ['Permanganato', 'de potasio', '(KMnO₄)', '(violeta)']) + tx(142, 242, ['Precipitado', 'pardo', '(MnO₂)']);
+    const p4 = tubo(50, 92, 38, 130, { nivel: 86, c: V }) + fl(80, 170) + tubo(142, 92, 38, 130, { nivel: 86, c: '#EDF1EC', sed: { h: 24, c: '#6E3D16' } }) + tx(50, 242, ['Permanganato', 'de potasio', '(KMnO₄)', '(violeta)']) + tx(142, 242, ['Precipitado', 'pardo (MnO₂);', 'líquido casi', 'incoloro']);
     const al = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L37 35 H3 Z" fill="#fff" stroke="#D0021B" stroke-width="3" stroke-linejoin="round"/><rect x="18.4" y="14" width="3.2" height="11" rx="1.5" fill="#D0021B"/><circle cx="20" cy="29.5" r="2" fill="#D0021B"/></svg>';
-    $('#fig351').innerHTML = panel(1, 'Cobre + ácido nítrico concentrado (bajo campana)', 240, p1, 'Tubo con ácido y cobre en baño María dentro de la campana; vapores pardos y solución verde azulada') + panel(2, 'Permanganato + sulfato de hierro(II), medio ácido', 192, p2, 'El violeta del permanganato se decolora') + panel(3, 'Agua oxigenada + yoduro de potasio, medio ácido', 246, p3, 'Mezcla incolora, luego amarilla a parda y con almidón azul oscuro') + panel(4, 'Permanganato + sulfito de sodio, sin ácido', 192, p4, 'El violeta da un precipitado pardo') +
-      `<div class="f-banner"><div>${al}El ensayo 1 se hace solo bajo campana, a cargo del docente o con su supervisión (el NO₂ es muy tóxico).</div><div>${al}Ácidos concentrados: guantes y anteojos; el ácido sulfúrico se agrega sobre el agua.</div></div>`;
+    $('#fig351').innerHTML = panel(1, 'Cobre + ácido nítrico concentrado (bajo campana)', 240, p1, 'Tubo con ácido en baño María dentro de la campana; el alambre de cobre sale por la boca del tubo; vapores pardos y solución verde azulada') + panel(2, 'Permanganato + sulfato de hierro(II), medio ácido', 192, p2, 'El violeta del permanganato se decolora') + panel(3, 'Agua oxigenada + yoduro de potasio, medio ácido', 246, p3, 'Mezcla incolora, luego amarilla a parda y con almidón azul oscuro') + panel(4, 'Permanganato + sulfito de sodio, sin ácido', 192, p4, 'El violeta da un precipitado pardo') +
+      `<div class="f-banner"><div>${al}El ensayo 1 se hace solo bajo campana, a cargo del docente o con su supervisión (el NO₂ es muy tóxico).</div><div>${al}Ácido nítrico concentrado: guantes resistentes y anteojos.</div></div>`;
   })();
 
   /* ---------- Galería (35.3) y residuos ---------- */
@@ -1349,7 +1359,7 @@ sub,sup{line-height:0;font-size:.72em}
     const cu = '<path d="M20 110 q10 -60 30 -50 q18 10 4 24 q-16 10 -20 -8 q-2 -34 40 -52" fill="none" stroke="#B8652B" stroke-width="5" stroke-linecap="round"/>';
     const inc = '#E3F1F6';
     $('#galeria-materiales').innerHTML = [['tubo', 'Tubos de ensayo'], ['gradilla', 'Gradilla'], ['soporte', 'Soporte universal'], ['pinza', 'Agarradera'], ['pinzaMadera', 'Pinza de madera'], [got, 'Goteros'], ['pipetaGraduada', 'Pipetas'], [prop, 'Propipeta'], [bano, 'Baño María'], [cu, 'Alambre de cobre'],
-      [frasco(inc, 'HNO₃', 1), 'Ácido nítrico concentrado'], [frasco('#7A1B99', 'KMnO₄', 1), 'Permanganato de potasio 0,02 M'], [frasco(inc, 'H₂SO₄'), 'Ácido sulfúrico concentrado y 1 M'], [frasco('#DDEFE0', 'FeSO₄'), 'Sulfato de hierro(II) 0,1 M'], [frasco(inc, 'H₂O₂', 1), 'Peróxido de hidrógeno al 3 %'], [frasco(inc, 'KI', 1), 'Yoduro de potasio 0,1 M'], [frasco('#F3F4F1', 'almidón'), 'Almidón al 1 %'], [frasco(inc, 'Na₂SO₃'), 'Sulfito de sodio 0,1 M']
+      [frasco(inc, 'HNO₃', 1), 'Ácido nítrico concentrado'], [frasco('#7A1B99', 'KMnO₄', 1), 'Permanganato de potasio 0,02 M'], [frasco(inc, 'H₂SO₄'), 'Ácido sulfúrico 1 M'], [frasco('#DDEFE0', 'FeSO₄'), 'Sulfato de hierro(II) 0,1 M'], [frasco(inc, 'H₂O₂', 1), 'Peróxido de hidrógeno al 3 %'], [frasco(inc, 'KI', 1), 'Yoduro de potasio 0,1 M'], [frasco('#F3F4F1', 'almidón'), 'Almidón al 1 %'], [frasco(inc, 'Na₂SO₃'), 'Sulfito de sodio 0,1 M']
     ].map(([k, t]) => `<div>${LD.svg.piezas[k] ? LD.svg.pieza(k, { titulo: t }) : svg(k, t)}${esc(t)}</div>`).join('');
   })();
   $('#residuos').innerHTML = [
@@ -1426,7 +1436,7 @@ sub,sup{line-height:0;font-size:.72em}
 
   const EXP = {
     1: {
-      op: { acido: 'conc', bano: '50' },
+      op: { acido: 'conc', bano: '20' },
       nuevo: o => ({ V: 3, campana: false, Cu: 0.135 / 63.55 * 1e6, m0: 0.135 / 63.55 * 1e6, dentro: false, t: 0, gas: 0 }),
       esperar(s, o, seg) {
         if (!s.dentro) return;
@@ -1441,7 +1451,7 @@ sub,sup{line-height:0;font-size:.72em}
     },
     2: {
       op: { medio: 'acido', fe: '1' },
-      nuevo: o => ({ V: 3.5 + (o.medio === 'acido' ? .15 : 0), mn: U(9.8, 10.2), mn4: 0, fe2: 0, fe3: 0, g: 0 }),
+      nuevo: o => ({ V: 3.5 + (o.medio === 'acido' ? .5 : 0), mn: U(9.8, 10.2), mn4: 0, fe2: 0, fe3: 0, g: 0 }),
       gota(s, o) {
         const v = GOTA * U(.96, 1.04), k = o.medio === 'acido' ? 5 : 3, n = 100 * v; s.V += v; s.g++;
         s.fe2 += n * +o.fe; s.fe3 += n * (1 - o.fe);
@@ -1521,7 +1531,7 @@ sub,sup{line-height:0;font-size:.72em}
     let n = 2, op = {}, st = {}, ini = {};
     [1, 2, 3, 4].forEach(k => { op[k] = Object.assign({}, EXP[k].op); });
     const reiniciar = k => { st[k] = EXP[k].nuevo(op[k]); ini[k] = colorDe(k, st[k], op[k]); };
-    raiz.innerHTML = `<h3>Las cuatro experiencias <span class="ref manual">Pasos 1 a 4 · cuadro 35.1</span></h3>
+    raiz.innerHTML = `<h3>Las cuatro experiencias <span class="ref sec">Pasos 1 a 4 · cuadro 35.1</span></h3>
       <div class="seg" id="s-exp" role="group" aria-label="Experiencia"></div>
       <h4 id="s-tit"></h4>
       <div class="sim-grid"><div class="escena" id="s-esc"></div>
@@ -1531,18 +1541,18 @@ sub,sup{line-height:0;font-size:.72em}
       <h4>Registro</h4>
       <div data-informe="Registro del laboratorio virtual" data-orden="20"><div class="bitacora"><table><thead><tr><th>Exp.</th><th>Condiciones</th><th>Lo observado</th></tr></thead><tbody id="s-bit"></tbody></table></div></div>
       <div class="botones" style="margin-top:8px"><button class="btn ghost sm" type="button" id="s-bor">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Gotas de 0,05 mL con una variación al azar de ±4 %. Las reacciones 2 y 4 son instantáneas y siguen la estequiometría. En la 3, la velocidad es [H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>](0,012 + 0,18 [H<sup>+</sup>]) mol L<sup>−1</sup> s<sup>−1</sup>, con constantes aproximadas a 25 °C; el yodo se reparte entre I<sub>2</sub>, I<sub>3</sub><sup>−</sup> y sólido. En la 1, un alambre de 0,135 g se disuelve a una velocidad ilustrativa, y los 50 °C del baño son una elección nuestra. Los colores se calculan con absorbancias aproximadas. Nada de esto <b>es del manual</b>, y tampoco lo son el ácido diluido, los medios alternativos ni el hierro(II) del día anterior (15 % oxidado). No se modelan las reacciones lentas entre permanganato y Mn<sup>2+</sup> ni la descomposición del agua oxigenada.</p>`;
+      <p class="modelo"><b>Modelo.</b> Gotas de 0,05 mL con una variación al azar de ±4 %. Las reacciones 2 y 4 son instantáneas y siguen la estequiometría. En la 3, la velocidad es [H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>](0,012 + 0,18 [H<sup>+</sup>]) mol L<sup>−1</sup> s<sup>−1</sup>, con constantes aproximadas a 25 °C; el yodo se reparte entre I<sub>2</sub>, I<sub>3</sub><sup>−</sup> y sólido. En la 1, un alambre de 0,135 g se disuelve a una velocidad ilustrativa, y los 50 °C del baño son una elección nuestra. Los colores se calculan con absorbancias aproximadas. Son <b>valores del modelo</b>, igual que el ácido diluido, los medios alternativos y el hierro(II) del día anterior (15 % oxidado). No se modelan las reacciones lentas entre permanganato y Mn<sup>2+</sup> ni la descomposición del agua oxigenada.</p>`;
     const msg = (t, mal) => { const m = $('#s-msg'); m.innerHTML = t || ''; m.classList.toggle('mal', !!mal); };
     const OPC = {
-      1: [['acido', 'Ácido nítrico', [['conc', 'Concentrado (manual)'], ['dil', 'Diluido, para comparar']]], ['bano', 'Baño María', [['50', 'Tibio, 50 °C (manual: calentar suavemente)'], ['20', 'Sin calentar, 20 °C']]]],
-      2: [['medio', 'Medio', [['acido', '3 gotas de H₂SO₄ concentrado (manual)'], ['sin', 'Sin ácido, para comparar']]], ['fe', 'Sulfato de hierro(II)', [['1', 'Recién preparado (manual)'], ['0.85', 'Del día anterior']]]],
-      3: [['medio', 'Medio', [['acido', '5 gotas de H₂SO₄ 1 M (manual)'], ['sin', 'Sin ácido, para comparar']]]],
-      4: [['medio', 'Medio', [['neutro', 'Sin acidificar (manual)'], ['acido', 'Con 10 gotas de H₂SO₄ 1 M, para comparar'], ['base', 'Con 1 mL de NaOH 6 M, para comparar']]]]
+      1: [['acido', 'Ácido nítrico', [['conc', 'Concentrado'], ['dil', 'Diluido, para comparar']]], ['bano', 'Baño María', [['20', 'Sin calentar, 20 °C'], ['50', 'Tibio, 50 °C']]]],
+      2: [['medio', 'Medio', [['acido', '10 gotas de H₂SO₄ 1 M'], ['sin', 'Sin ácido, para comparar']]], ['fe', 'Sulfato de hierro(II)', [['1', 'Recién preparado'], ['0.85', 'Del día anterior']]]],
+      3: [['medio', 'Medio', [['acido', '5 gotas de H₂SO₄ 1 M'], ['sin', 'Sin ácido, para comparar']]]],
+      4: [['medio', 'Medio', [['neutro', 'Sin acidificar'], ['acido', 'Con 10 gotas de H₂SO₄ 1 M, para comparar'], ['base', 'Con 1 mL de NaOH 6 M, para comparar']]]]
     };
     const BOT = {
       1: [['Encender la campana', s => { s.campana = true; msg('Campana en marcha. Ahora sí, el docente introduce el alambre.'); }, s => !s.campana],
         ['Introducir el alambre', s => { if (!s.campana) { msg('Primero la campana: el NO<sub>2</sub> es muy tóxico y esta experiencia no se hace fuera de ella.', 1); return; } s.dentro = true; EXP[1].esperar(s, op[1], 3); msg(''); }, s => !s.dentro && s.Cu > 1],
-        ['Esperar 5 s', s => { EXP[1].esperar(s, op[1], 5); const mg = s.gas * .046; msg(op[1].acido === 'conc' ? `Van unos ${num(s.gas * .0245, 0)} mL de NO<sub>2</sub> (${num(mg, 0)} mg).${s.t > 20 ? ' La reacción ya se vio: el paso 1 pide retirar el alambre.' : ''}` : ''); }, s => s.dentro && s.Cu > 1],
+        ['Esperar 5 s', s => { EXP[1].esperar(s, op[1], 5); const mg = s.gas * .046; msg(op[1].acido === 'conc' ? `Van unos ${num(s.gas * .0245, 0)} mL de NO<sub>2</sub> (${num(mg, 0)} mg).${s.t > 20 ? ' La reacción ya se vio: hay que retirar el alambre.' : ''}` : ''); }, s => s.dentro && s.Cu > 1],
         ['Retirar el alambre', s => { s.dentro = false; msg(`Retirado a los ${s.t} s: la reacción se detiene.`); }, s => s.dentro]],
       2: [['1 gota de FeSO₄', s => EXP[2].gota(s, op[2]), s => s.g < 30], ['5 gotas', s => { for (let i = 0; i < 5; i++) EXP[2].gota(s, op[2]); }, s => s.g < 26]],
       3: [['1 mL de agua oxigenada', s => { s.hay = true; s.V += 1; s.h2o2 = 880; }, s => !s.hay], ['Esperar 5 s', s => EXP[3].esperar(s, op[3], 5), s => s.hay], ['Esperar 1 min', s => EXP[3].esperar(s, op[3], 60), s => s.hay], ['2 gotas de almidón', s => { s.alm = true; s.V += .1; }, s => !s.alm]],
@@ -1582,7 +1592,7 @@ sub,sup{line-height:0;font-size:.72em}
       $('#s-bot').innerHTML = BOT[n].map(b => `<button class="btn sm${b[0] === '5 gotas' || /^(Esperar|Dejar)/.test(b[0]) ? ' ghost' : ''}" type="button">${b[0]}</button>`).join('');
       $$('#s-bot button').forEach((b, i) => b.addEventListener('click', () => {
         const s = st[n]; if (n !== 1) msg(''); BOT[n][i][1](s);
-        if (n === 2 && s.g === 10) msg(op[2].medio !== 'acido' ? 'Van los 0,5 mL del procedimiento. Sin ácido el producto no es el mismo.' : s.mn / s.V > .003 ? 'Van los 0,5 mL del procedimiento y todavía hay color. ¿Falló la reacción o faltó hierro(II)?' : 'Van los 0,5 mL del procedimiento.');
+        if (n === 2 && s.g === 10) msg(op[2].medio !== 'acido' ? 'Van 10 gotas. Sin ácido el producto no es el mismo.' : s.mn / s.V > .003 ? 'Van 10 gotas y todavía hay color: seguí hasta la decoloración. ¿Falló la reacción o falta hierro(II)?' : 'Van 10 gotas y ya se decoloró.');
         if (n === 4 && s.mn < 1e-6 && s.mn6 < 1e-6 && op[4].medio !== 'acido' && !s.sed) msg('Ya no queda permanganato. Dejalo en reposo para ver el sólido.');
         pintar();
       }));
@@ -1613,7 +1623,7 @@ sub,sup{line-height:0;font-size:.72em}
     raiz.innerHTML = `<h3>Taller del ion-electrón <span class="tag">Complementario</span></h3>
       <p class="note">Los seis pasos de 35.1, uno por uno. El recuento de átomos y cargas se actualiza mientras escribís.</p>
       <div class="seg" id="t-rx" role="group" aria-label="Reacción"></div><div id="t-cuerpo"></div>
-      <p class="modelo"><b>Cómo funciona.</b> El programa cuenta átomos y cargas a cada lado; no tiene respuestas aproximadas. Las reacciones marcadas con ◆ <b>no son del manual</b>: sirven para las preguntas 2 y 3.</p>`;
+      <p class="modelo"><b>Cómo funciona.</b> El programa cuenta átomos y cargas a cada lado; no tiene respuestas aproximadas. Las reacciones marcadas con ◆ <b>Valores del modelo:</b> sirven para las preguntas 2 y 3.</p>`;
     const paso = (k, t, c) => `<section class="t-paso${E().et > k ? ' listo' : ''}" data-p="${k}"><h4><span>${k === 2 ? '2 a 4' : k === 3 ? '5' : k === 4 ? '6' : '1'}</span>${t}</h4>${c}<p class="t-msg" aria-live="polite"></p>${E().et === k ? `<div class="botones"><button class="btn sm" type="button" data-ok="${k}">Comprobar</button><button class="btn ghost sm" type="button" data-ver="${k}">Mostrar este paso resuelto</button></div>` : ''}</section>`;
     const ent = (v, a, d) => `<input type="number" min="0" max="99" inputmode="numeric" value="${v}" aria-label="${a}" ${d}>`;
     function filaAux(h, i, k, e, dis) {
@@ -1721,7 +1731,7 @@ sub,sup{line-height:0;font-size:.72em}
   const poner = (id, v) => { const el = $('#' + id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
   $('#c351-traer').addEventListener('click', () => {
     let k = 0; [1, 2, 3, 4].forEach(n => { const r = REG.l.filter(x => x.n === n && x.man).pop(); if (r && !$('#c-o' + n).value) { poner('c-o' + n, r.a + ' (' + r.c + ')'); k++; } });
-    $('#c351-aviso').textContent = k ? `Se completaron ${k} filas con el último registro de cada experiencia hecho en las condiciones del manual.` : 'No hay registros nuevos en las condiciones del manual para las filas vacías.';
+    $('#c351-aviso').textContent = k ? `Se completaron ${k} filas con el último registro de cada experiencia hecho en las condiciones del procedimiento.` : 'No hay registros nuevos en las condiciones del procedimiento para las filas vacías.';
   });
   $('#c351-csv').addEventListener('click', () => {
     const f = [['Experiencia', 'Observaciones', 'Oxidante, reductor y productos']].concat($$('#cuadro-35-1 tbody tr').map(tr => [$('th', tr).textContent].concat($$('textarea', tr).map(t => t.value))));

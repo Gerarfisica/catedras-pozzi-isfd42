@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -491,6 +499,8 @@ table.reg.c511{min-width:0;table-layout:fixed}
 @media (max-width:640px){#r-tab .nw{white-space:normal}#r-tab td,#r-tab th{padding:6px 4px;font-size:12px}#r-tab thead th{font-size:11.5px}#r-graf .gr-eje,#r-graf .gr-tit{font-size:21px}}
 @media print{.fig511.fig511{grid-template-columns:repeat(4,minmax(0,1fr))}.fig511>.pf{grid-column:auto!important}}
 
+.fig511.fig511 .pf .cal .f{font-size:10.5px}
+
 </style>
 </head>
 <body>
@@ -511,7 +521,7 @@ table.reg.c511{min-width:0;table-layout:fixed}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -548,11 +558,11 @@ table.reg.c511{min-width:0;table-layout:fixed}
     <li><b>Índice de refracción</b> (a 25 °C para aceites y a 40 °C para grasas): aumenta con la longitud de cadena y con el número de dobles enlaces. Disminuye unas 3,8 × 10<sup>−4</sup> unidades por cada grado de aumento de temperatura.</li>
     <li><b>Índice de yodo</b>: gramos de yodo que se adicionan a 100 g de grasa. Mide el <i>grado de insaturación</i>. Un exceso conocido de un halogenuro de yodo (IBr, reactivo de Hanus) se adiciona a los dobles enlaces, y el exceso no consumido se determina por yodometría:
       <div class="formula ec quim"><span class="up">−CH=CH− + IBr ⟶ −CHI−CHBr−</span><span class="up">IBr + I<sup>−</sup> ⟶ I<sub>2</sub> + Br<sup>−</sup></span></div>
-      Los aceites de girasol, soja y maíz (poliinsaturados) tienen índices de yodo altos (120 a 140); el de oliva, rico en monoinsaturados, alrededor de 80; las grasas animales, valores menores. A mayor insaturación, más rápido el enranciamiento.</li>
+      Los aceites de girasol, soja y maíz (poliinsaturados) tienen índices de yodo altos (110 a 140); el de oliva, rico en monoinsaturados, alrededor de 80; las grasas animales, valores menores. A mayor insaturación, más rápido el enranciamiento.</li>
     <li><b>Índice de saponificación</b>: miligramos de KOH necesarios para saponificar 1 g de grasa. Es inversamente proporcional a la masa molar media de los triglicéridos. Incluye también la neutralización de los ácidos libres.
       <div class="formula ec quim"><span class="up">triglicérido + 3 KOH ⟶ glicerina + 3 jabones (sales de potasio)</span></div></li>
   </ul>
-  <div class="nota extra obs"><p><b>“120 a 140” no alcanza para todos.</b> El Código da de 111 a 121 para el maíz y de 110 a 140 para el girasol. Además existe un girasol <b>alto oleico</b>, con 91 como máximo: por el índice de yodo se parece al de oliva.</p><p><b>El método importa al comparar.</b> El Código indica el índice de yodo por el método de <b>Wijs</b> (ICl). Esta práctica usa el de <b>Hanus</b> (IBr). Conviene aclararlo en el informe.</p></div>
+  <div class="nota extra"><p><b>No todos los girasoles son iguales.</b> Existe un girasol <b>alto oleico</b>, con 91 como máximo: por el índice de yodo se parece al de oliva.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="51.2">
@@ -567,11 +577,11 @@ table.reg.c511{min-width:0;table-layout:fixed}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="51.3, 51.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 51</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza analítica, picnómetro de 25 mL o 50 mL, baño termostático a 25 °C, refractómetro de Abbe con circulación de agua termostatizada, erlenmeyers de 250 mL con tapa y de 125 mL con boca esmerilada, refrigerantes a reflujo, manta o placa calefactora, pipetas aforadas de 25 mL con propipeta, buretas de 25 mL, probetas y agitador magnético.</p>
+  <p><b>Materiales.</b> Balanza analítica, picnómetro de 25 mL o 50 mL, baño termostático a 25 °C, refractómetro de Abbe con circulación de agua termostatizada, erlenmeyers de 250 mL con tapa y de 125 mL con boca esmerilada, refrigerantes a reflujo, manta o placa calefactora, pipetas aforadas de 25 mL con propipeta, buretas de 50 mL (o de 25 mL, recargando), probetas y agitador magnético.</p>
   <p><b>Reactivos.</b> Muestra de aceite, agua destilada, etanol, reactivo de Hanus, ciclohexano, ácido acético glacial, yoduro de potasio al 15 %, tiosulfato de sodio 0,1 N valorado (QA-YOD-002), almidón al 1 %, solución alcohólica de KOH 0,7 N (40 g de KOH en un poco de agua, llevados a 1 L con etanol y decantados después de 24 h), HCl 0,5 N valorado y fenolftaleína.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>La bureta de 25 mL no alcanza de una sola vez.</b> En los ejemplos de 51.7 los blancos gastan 44,80 mL y 35,20 mL. Hay que recargarla, o usar una de 50 mL. Cada recarga suma dos lecturas y su incertidumbre.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 51.10</span></h3>
+  <div class="nota extra"><p><b>Con una bureta de 25 mL</b> hay que recargar. En el laboratorio virtual se usa esa, para practicarlo: el volumen gastado es la suma de las cargas.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 51.10</span></h3>
   <div class="fds-grid"><article class="fds"><h4>Aceite vegetal comestible (mezcla de triglicéridos)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
 <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Reactivo de Hanus (monobromuro de yodo en ácido acético glacial) (IBr/CH<sub>3</sub>COOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS05"></span>GHS02, GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H226, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
@@ -589,23 +599,23 @@ table.reg.c511{min-width:0;table-layout:fixed}
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="51.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 51</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure><div class="fig511" id="fig511"></div><figcaption><b>Figura 51.1:</b> Determinaciones para caracterizar aceites.</figcaption></figure>
-  <div class="nota extra obs"><p><b>La figura y el texto no coinciden en cuatro cosas.</b> El frasco de la campana dice “Reactivo de Wijs” y el método es el de Hanus. La fórmula de <i>I</i><sub>S</sub> usa <i>V</i><sub>KOH</sub>, pero lo que se mide es HCl: vale la ecuación 51.4, con <i>V</i><sub>b</sub> − <i>V</i><sub>m</sub>. El reflujo se dibuja en un balón y el paso 9 pide un erlenmeyer. La densidad se calcula con el volumen del picnómetro, y en 51.7 con la masa de agua.</p></div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
 <p class="parte"><span class="num">Parte 1</span>Densidad relativa</p>
 <ol class="pasos"><li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar el picnómetro limpio y seco (enjuagado con alcohol y secado con aire). Llenarlo con agua destilada, colocarlo 30 min en el baño a 25 °C, enrasar, secar el exterior y pesar.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
 <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Vaciar, enjuagar con alcohol, secar y llenar con aceite. Repetir el termostatizado, enrasar, secar y pesar.</div></li>
 </ol>
 <p class="parte"><span class="num">Parte 2</span>Índice de refracción</p>
-<ol class="pasos"><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Calibrar el refractómetro con agua destilada (<i>n</i><sub>D</sub><sup>20</sup> = 1,3330). Colocar dos gotas de aceite entre los prismas, ajustar la línea de separación al cruce de la retícula y leer el índice y la temperatura.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
+<ol class="pasos"><li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Calibrar el refractómetro con agua destilada (<i>n</i><sub>D</sub><sup>20</sup> = 1,3330; con el agua circulando a 25 °C tiene que marcar 1,3325). Colocar dos gotas de aceite entre los prismas, ajustar la línea de separación al cruce de la retícula y leer el índice y la temperatura.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
 </ol>
-<div class="nota extra obs"><p><b>Con agua a 25 °C, el refractómetro tiene que marcar 1,3325.</b> El valor 1,3330 es a 20 °C. Si el agua circula a 25 °C y se ajusta a 1,3330, todas las lecturas quedan 0,0005 más altas. Eso alcanza para que un aceite de oliva normal pase el máximo del Código (1,4683).</p></div><p class="parte"><span class="num">Parte 3</span>Índice de yodo (Hanus)</p>
-<ol class="pasos"><li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pesar exactamente unos 0,3 g de aceite en un erlenmeyer con tapa. Bajo campana, disolver en 15 mL de ciclohexano y ácido acético (1:1).<br><a class="ir no-print" href="#sim-masa">Ver cuánto conviene pesar →</a></div></li>
+<p class="parte"><span class="num">Parte 3</span>Índice de yodo (Hanus)</p>
+<ol class="pasos"><li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pesar exactamente unos 0,2 g de aceite si se espera un índice de yodo de 51 a 100 (oliva), o unos 0,13 g si se espera de 101 a 150 (girasol, maíz, soja), en un erlenmeyer con tapa. Bajo campana, disolver en 15 mL de ciclohexano y ácido acético (1:1).<br><a class="ir no-print" href="#sim-masa">Ver cuánto conviene pesar →</a></div></li>
 <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Agregar con pipeta 25,00 mL de reactivo de Hanus, tapar y dejar 30 min en la oscuridad, agitando de vez en cuando. Preparar al mismo tiempo un blanco sin muestra.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
 <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Agregar 5 mL de KI al 15 %, agitar y agregar 50 mL de agua recién hervida y fría.</div></li>
 <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Titular con tiosulfato 0,1 N, agitando vigorosamente. Cuando el color sea apenas amarillo, agregar 1 mL de almidón y continuar hasta que desaparezca el azul. Agitar fuerte al final para extraer el yodo de la fase orgánica.</div></li>
 <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Si el volumen consumido por la muestra es menor que el 60 % del consumido por el blanco, repetir con menos muestra.</div></li>
 </ol>
-<div class="nota extra obs"><p><b>Con 0,3 g no se cumple la condición del paso 8.</b> Con los datos del ejemplo de 51.7, el máximo es 0,28 g para un oliva de índice 80 y 0,17 g para un girasol de 133. La farmacopea de Estados Unidos (USP 401, método Hanus) pide 0,2 g para índices de 51 a 100 y 0,13 g de 101 a 150. Se puede probar en <a href="#sim-masa">¿Cuánto aceite conviene pesar?</a></p></div><p class="parte"><span class="num">Parte 4</span>Índice de saponificación</p>
+<div class="nota extra"><p><b>Cómo se elige la masa.</b> Tiene que cumplirse la condición del paso 8. Se puede probar en <a href="#sim-masa">¿Cuánto aceite conviene pesar?</a></p></div><p class="parte"><span class="num">Parte 4</span>Índice de saponificación</p>
 <ol class="pasos"><li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Pesar exactamente unos 2 g de aceite en un erlenmeyer de 125 mL. Agregar con pipeta 25,00 mL de KOH alcohólica. Preparar un blanco con la misma pipeta.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
 <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Conectar ambos erlenmeyers a refrigerantes y calentar a reflujo suave unos 45 min, hasta que la solución de la muestra quede límpida.</div></li>
 <li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Enfriar, agregar fenolftaleína y titular el exceso de KOH con HCl 0,5 N hasta la desaparición del rosa. Titular el blanco.</div></li>
@@ -617,9 +627,9 @@ table.reg.c511{min-width:0;table-layout:fixed}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 51</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El reactivo de Hanus y el ácido acético glacial son corrosivos; el ciclohexano es inflamable: trabajar bajo campana, con guantes y anteojos de seguridad.</p>
   <p>La KOH alcohólica es corrosiva e inflamable: calentar solo con manta o placa, nunca con llama, y verificar la circulación de agua en los refrigerantes.</p>
-  <p><b>Residuos:</b> las mezclas con ciclohexano se recogen en el frasco de solventes no halogenados; las de la saponificación (jabón, etanol) se neutralizan y se descartan diluidas; los restos con halógenos se reducen con tiosulfato (anexo A.3).</p>
+  <p><b>Residuos:</b> las mezclas del índice de yodo se decoloran con tiosulfato y se recogen en un recipiente aparte, rotulado “ciclohexano con aceite halogenado”, para el gestor; las de la saponificación (jabón, etanol) se neutralizan y se descartan diluidas; los restos con halógenos se reducen con tiosulfato (anexo A.3).</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El aceite que reaccionó con Hanus ya es un compuesto halogenado.</b> El yodo y el bromo quedan unidos a las cadenas, y el tiosulfato no los saca. Antes de usar el frasco de no halogenados conviene consultar a quien gestiona los residuos.</p></div>
+  <div class="nota extra"><p><b>El aceite que reaccionó con Hanus ya es un compuesto halogenado.</b> El yodo y el bromo quedan unidos a las cadenas, y el tiosulfato no los saca. Por eso no va al frasco de no halogenados.</p></div>
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -647,7 +657,7 @@ table.reg.c511{min-width:0;table-layout:fixed}
           <div class="grupo"><label class="campo">Índice leído<input id="n-l" inputmode="decimal" autocomplete="off"></label><div class="botones" style="margin-top:8px"><button class="btn sm" type="button" id="n-anotar">Anotar lectura</button></div></div>
         </div>
         <div class="det" id="t-y" hidden>
-          <div class="grupo" id="y-g1"><p>1 · Preparar</p><div class="lecturas"><label class="campo">Erlenmeyer<select id="y-que"><option value="b" selected>Blanco, sin muestra</option><option value="m">Con muestra</option></select></label><label class="campo">Masa de aceite<select id="y-m"><option value="0.13">cerca de 0,13 g</option><option value="0.2">cerca de 0,20 g</option><option value="0.3" selected>cerca de 0,30 g</option><option value="0.5">cerca de 0,50 g</option></select></label><label class="campo">Tiempo con Hanus<select id="y-t"><option value="10">10 min</option><option value="30" selected>30 min</option><option value="60">60 min</option></select></label><label class="campo">Lugar<select id="y-luz"><option value="0" selected>en la oscuridad</option><option value="1">a la luz</option></select></label></div>
+          <div class="grupo" id="y-g1"><p>1 · Preparar</p><div class="lecturas"><label class="campo">Erlenmeyer<select id="y-que"><option value="b" selected>Blanco, sin muestra</option><option value="m">Con muestra</option></select></label><label class="campo">Masa de aceite<select id="y-m"><option value="0.13">cerca de 0,13 g</option><option value="0.2" selected>cerca de 0,20 g</option><option value="0.3">cerca de 0,30 g</option><option value="0.5">cerca de 0,50 g</option></select></label><label class="campo">Tiempo con Hanus<select id="y-t"><option value="10">10 min</option><option value="30" selected>30 min</option><option value="60">60 min</option></select></label><label class="campo">Lugar<select id="y-luz"><option value="0" selected>en la oscuridad</option><option value="1">a la luz</option></select></label></div>
           <div class="botones" style="margin-top:10px"><button class="btn sm" type="button" id="y-prep">Reaccionar y agregar KI y agua</button><button class="btn ghost sm" type="button" id="y-otro">Empezar otra</button></div></div>
           <div class="grupo" id="y-g2"><p>2 · Titular con Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> 0,0992 N</p>
             <div class="botones"><button class="btn ghost sm" type="button" id="y-chorro" aria-pressed="false">Chorro</button><button class="btn ghost sm" type="button" id="y-goteo" aria-pressed="false">Goteo</button><button class="btn ghost sm" type="button" id="y-gota">Una gota</button><button class="btn ghost sm" type="button" id="y-rec">Recargar la bureta</button></div>
@@ -670,9 +680,9 @@ table.reg.c511{min-width:0;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Densidad.</b> Masa = picnómetro vacío + densidad × 25,03 mL. El aceite pierde 0,0007 g/mL por cada grado. Entra a 18 °C y se acerca a la temperatura del baño en unos minutos. No se corrige el empuje del aire.</p>
-      <p><b>Refracción.</b> La línea se ve en el cruce cuando la escala marca el índice del líquido más el error de calibración. Se usa el coeficiente del manual, 0,00038 por grado.</p>
+      <p><b>Refracción.</b> La línea se ve en el cruce cuando la escala marca el índice del líquido más el error de calibración. Se usa el coeficiente del 0,00038 por grado.</p>
       <p><b>Yodo y saponificación.</b> Cuentas de las ecuaciones 51.3 y 51.4. La reacción avanza más despacio cuanto menos reactivo sobra. Una parte del yodo queda en la fase orgánica hasta que se agita fuerte. No se simula el CO<sub>2</sub> que absorbe la KOH ni la pérdida de etanol.</p>
-      <p><b>No son del manual:</b> las constantes de las muestras, que son supuestas y, en los aceites genuinos, caen dentro del Código. <b>Son ilustrativos:</b> las velocidades de reacción, el efecto de la luz y del tiempo de más, el yodo retenido, el error inicial del refractómetro y el agua que queda sin secar.</p>
+      <p><b>Valores del modelo:</b> las constantes de las muestras, que son supuestas y, en los aceites genuinos, caen dentro del Código. <b>Son ilustrativos:</b> las velocidades de reacción, el efecto de la luz y del tiempo de más, el yodo retenido, el error inicial del refractómetro y el agua que queda sin secar.</p>
     </div>
   </div>
   <div class="sim" id="sim-masa">
@@ -681,13 +691,13 @@ table.reg.c511{min-width:0;table-layout:fixed}
       <div class="pila"><div class="grupo"><label class="campo"><span>Índice de yodo esperado: <b id="m-i-v"></b></span><input type="range" id="m-i" min="40" max="200" step="1" value="82"></label><div class="botones" id="m-pre"></div>
       <label class="campo" style="margin-top:8px"><span>Masa: <b id="m-m-v"></b></span><input type="range" id="m-m" min="5" max="50" step="1" value="30"></label></div>
       <div class="readouts" id="m-ro"></div><p class="explain" id="m-msg" aria-live="polite"></p></div></div>
-    <div class="modelo"><p><b>Modelo.</b> Ecuación 51.3 despejada, con el blanco del ejemplo del manual (44,80 mL de tiosulfato 0,1000 N). La incertidumbre combina, en cada titulación, la bureta de 25 mL (± 0,03 mL por lectura completa, cuadro A.8, sumando las recargas) y una gota de punto final (0,05 mL, supuesto). Supone que la reacción se completa.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Ecuación 51.3 despejada, con el blanco del ejemplo de la práctica (44,80 mL de tiosulfato 0,1000 N). La incertidumbre combina, en cada titulación, la bureta de 25 mL (± 0,03 mL por lectura completa, cuadro A.8, sumando las recargas) y una gota de punto final (0,05 mL, supuesto). Supone que la reacción se completa.</p></div>
   </div>
   <div class="sim" id="sim-comp">
     <h3>De la composición a las constantes</h3>
     <div class="sim-grid"><div class="pila"><div class="escena" id="c-esc"></div><div class="readouts" id="c-ro"></div></div>
       <div class="pila"><div class="grupo"><p>Partir de un aceite típico</p><div class="botones" id="c-pre"></div></div><div class="grupo" id="c-sl"><p>Ácidos grasos (se ajustan solos para sumar 100 %)</p></div><p class="explain" id="c-msg" aria-live="polite"></p></div></div>
-    <div class="modelo"><p><b>Modelo.</b> Los índices de yodo y de saponificación se calculan con la masa molar media y los dobles enlaces de un triglicérido con esa composición, sin insaponificable ni ácidos libres. El índice de refracción sale de una recta ajustada a los puntos medios de los intervalos del Código para oliva, maní, maíz, girasol y soja: vale solo para aceites parecidos, por eso no se muestra si hay mucho láurico o linolénico. Las composiciones típicas son <b>aproximadas</b>; no son del manual.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Los índices de yodo y de saponificación se calculan con la masa molar media y los dobles enlaces de un triglicérido con esa composición, sin insaponificable ni ácidos libres. El índice de refracción sale de una recta ajustada a los puntos medios de los intervalos del Código para oliva, maní, maíz, girasol y soja: vale solo para aceites parecidos, por eso no se muestra si hay mucho láurico o linolénico. Las composiciones típicas son <b>aproximadas</b>.</p></div>
   </div>
   <div class="sim" id="sim-mez">
     <h3>¿Se detecta la mezcla?</h3>
@@ -705,7 +715,7 @@ table.reg.c511{min-width:0;table-layout:fixed}
     <p class="cuadro-cap"><b>Cuadro 51.1:</b> Datos de la caracterización del aceite.</p>
     <p class="note"><span class="tag">Complementario</span> Normalidad real del tiosulfato: <input id="k-Ny" class="t-in" data-guardar inputmode="decimal" aria-label="Normalidad del tiosulfato"> Normalidad real del HCl: <input id="k-Ns" class="t-in" data-guardar inputmode="decimal" aria-label="Normalidad del HCl"></p>
   </div>
-  <p class="note">El cuadro del manual tiene una sola columna. La segunda es para un duplicado, si se hace. Las filas en violeta tampoco están: son para anotar los cálculos de 51.7.</p>
+  <p class="note">El cuadro de la práctica tiene una sola columna. La segunda es para un duplicado, si se hace. Las filas en violeta tampoco están: son para anotar los cálculos de 51.7.</p>
   <div class="botones no-print" style="margin-top:14px"><button class="btn sm" type="button" id="k-ver">Comprobar mis cálculos</button><button class="btn ghost sm" type="button" id="k-traer">Traer los datos del laboratorio virtual</button><button class="btn ghost sm" type="button" id="k-csv">Descargar CSV</button></div>
   <p class="explain no-print" id="k-msg" aria-live="polite" style="margin-top:12px">Completá los datos y las normalidades, y calculá como en 51.7. No hace falta tener las cuatro constantes para empezar.</p>
   <div class="pregunta" style="margin-top:16px" data-informe="Observaciones durante la práctica" data-orden="2"><label for="obs-prac">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-prac" data-guardar placeholder="Color y olor del aceite, temperatura del baño, nitidez de la línea del refractómetro, aspecto de la solución después del reflujo…"></textarea></div>
@@ -717,10 +727,11 @@ table.reg.c511{min-width:0;table-layout:fixed}
   <div class="formula ec"><span><i>n</i><sub class="up">25</sub> <span class="up">=</span> <i>n</i><sub><i>T</i>′</sub> <span class="up">+ 0,00038 (</span><i>T</i>′ <span class="up">− 25)</span></span><span class="up eq-n">(51.2)</span></div>
   <div class="formula ec"><span class="up">Índice de yodo (g I<sub>2</sub>/100 g) = </span><span class="frac"><span>(<i>V</i><sub>b</sub> − <i>V</i><sub>m</sub>) <i>N</i> <span class="up">× 12,69</span></span><span><i>m</i></span></span><span class="up eq-n">(51.3)</span></div>
   <div class="formula ec"><span class="up">Índice de saponificación (mg KOH/g) = </span><span class="frac"><span>(<i>V</i><sub>b</sub> − <i>V</i><sub>m</sub>) <i>N</i> <span class="up">× 56,11</span></span><span><i>m</i></span></span><span class="up eq-n">(51.4)</span></div>
-  <p><b>Ejemplo (índice de yodo).</b> Con 0,1500 g de aceite de girasol, <i>V</i><sub>b</sub> = 44,80 mL, <i>V</i><sub>m</sub> = 29,05 mL y <i>N</i> = 0,1000 N: índice de yodo = 15,75 × 0,1000 × 12,69/0,1500 = 133. La muestra consumió el 65 % del blanco, de modo que se cumple la condición. Con 0,3 g de este aceite, en cambio, el consumo habría quedado por debajo del 60 %: para aceites muy insaturados conviene pesar entre 0,13 g y 0,15 g.</p>
+  <p>Con el Código se compara <i>ρ</i><sub>25</sub>, no <i>d</i><sub>25/25</sub>: la densidad que fija es la relativa a 25/4 °C, que coincide en número con <i>ρ</i><sub>25</sub>.</p>
+  <p><b>Ejemplo (índice de yodo).</b> Con 0,1500 g de aceite de girasol, <i>V</i><sub>b</sub> = 44,80 mL, <i>V</i><sub>m</sub> = 29,05 mL y <i>N</i> = 0,1000 N: índice de yodo = 15,75 × 0,1000 × 12,69/0,1500 = 133. La muestra consumió el 65 % del blanco, de modo que se cumple la condición. Con 0,3 g de este aceite, en cambio, el consumo habría quedado por debajo del 60 %, y por eso el paso 4 pide menos: para aceites muy insaturados conviene pesar entre 0,13 g y 0,15 g.</p>
   <p><b>Ejemplo (índice de saponificación).</b> Con 2,005 g, <i>V</i><sub>b</sub> = 35,20 mL, <i>V</i><sub>m</sub> = 21,85 mL y <i>N</i> = 0,5000 N: índice = 13,35 × 0,5000 × 56,11/2,005 = 187.</p>
   <p><b>Fuentes de error:</b> temperatura distinta de la de referencia en la densidad y la refracción; tiempo de reacción del reactivo de Hanus distinto de 30 minutos o exposición a la luz; saponificación incompleta; pérdida de etanol por reflujo deficiente; y absorción de CO<sub>2</sub> por la KOH alcohólica.</p>
-  <div class="nota extra obs"><p><b>Para comparar con el Código hay que usar <i>ρ</i><sub>25</sub>, no <i>d</i><sub>25/25</sub>.</b> El Código da casi siempre la densidad relativa a 25/4 °C, que coincide en número con <i>ρ</i><sub>25</sub> en g/mL. <i>d</i><sub>25/25</sub> es un 0,3 % mayor. Un oliva con <i>ρ</i><sub>25</sub> = 0,9110 tiene <i>d</i><sub>25/25</sub> = 0,9137 y parecería pasar el máximo (0,9130).</p></div>
+  <div class="nota extra"><p><b>Cuánto cambia.</b> <i>d</i><sub>25/25</sub> es un 0,3 % mayor que <i>ρ</i><sub>25</sub>. Un oliva con <i>ρ</i><sub>25</sub> = 0,9110 tiene <i>d</i><sub>25/25</sub> = 0,9137 y parecería pasar el máximo (0,9130).</p></div>
   <div class="bloque-extra" id="incertidumbre"><span class="tag">Complementario</span><h3 style="margin-top:4px">Incertidumbre de tus resultados</h3>
     <div data-informe="Resultados con su incertidumbre" data-orden="4"><div id="u-tab"></div></div>
     <p class="note">Bureta de 25 mL: ± 0,03 mL por carga (cuadro A.8). Punto final: una gota, 0,05 mL (supuesto). Se combinan como en A.5.6, para la muestra y para el blanco. Densidad: ± 0,0003 g/mL, y refracción: ± 0,0002 (supuestos, por el enrase y la apreciación de un Abbe). No se incluyó la incertidumbre de las normalidades.</p></div>
@@ -730,7 +741,7 @@ table.reg.c511{min-width:0;table-layout:fixed}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="51.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 51</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Presentar las cuatro constantes en una tabla junto con los intervalos del Código Alimentario Argentino para el aceite declarado y concluir si los valores son compatibles. Ubicar el índice de yodo en una escala comparativa de aceites (oliva, maní, maíz, soja, girasol, lino).</p>
+  <p>Presentar las cuatro constantes en una tabla junto con los intervalos del Código Alimentario Argentino para el aceite declarado y concluir si los valores son compatibles. El Código da el índice de yodo por el método de Wijs (ICl): aclarar en el informe que se usó el de Hanus (IBr). Ubicar el índice de yodo en una escala comparativa de aceites (oliva, maní, maíz, soja, girasol, lino).</p>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus constantes frente al Código</h3>
     <div data-informe="Comparación con el Código (51.8)" data-orden="5"><div id="r-tab"></div></div>
     <h3>Escala de índice de yodo</h3>
@@ -774,7 +785,7 @@ table.reg.c511{min-width:0;table-layout:fixed}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 51, pp. 213–217, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -782,7 +793,7 @@ table.reg.c511{min-width:0;table-layout:fixed}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -872,7 +883,7 @@ table.reg.c511{min-width:0;table-layout:fixed}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1315,8 +1326,8 @@ table.reg.c511{min-width:0;table-layout:fixed}
 /* =========================================================
    QAl-022 · Caracterización de aceites
    (Tomo IV, capítulo 51) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1400,7 +1411,7 @@ table.reg.c511{min-width:0;table-layout:fixed}
   /* =======================================================
      Datos y cuentas
      ======================================================= */
-  const RHO_W = .99707;                                             // manual, ec. 51.1
+  const RHO_W = .99707;                                             // ec. 51.1
   const fD = (pv, pa, po) => (po - pv) / (pa - pv), fRho = d => d * RHO_W, fN = (n, T) => n + .00038 * (T - 25);
   const fY = (Vb, Vm, N, m) => (Vb - Vm) * N * 12.69 / m, fS = (Vb, Vm, N, m) => (Vb - Vm) * N * 56.11 / m;
   const GOTA = .05, U_BUR = .03, U_RHO = .0003, U_N = .0002;        // cuadro A.8; gota, enrase y Abbe supuestos
@@ -1422,7 +1433,7 @@ table.reg.c511{min-width:0;table-layout:fixed}
   const veredicto = (v, u, r) => (r[0] !== null && v + u < r[0]) || v - u > r[1] ? 'no' : (r[0] === null || v - u >= r[0]) && v + u <= r[1] ? 'si' : 'du';
   const TXT = { si: 'dentro', no: 'fuera', du: 'en el límite: no se puede decidir' };
 
-  /* ---------- Figura 51.1 (se transcribe como está) ---------- */
+  /* ---------- Figura 51.1 ---------- */
   const rot = (x, y, w, ls, fx, fy) => rotulo(x, y, w, ls, fx, fy);
   const balon = (x, y, r, col) => `<path d="M${x - r + 3} ${y} A${r - 3} ${r - 3} 0 0 0 ${x + r - 3} ${y} Z" fill="${col}"/><path d="M${x - 9} ${y - r - 34} V${y - r + 3} A${r} ${r} 0 1 0 ${x + 9} ${y - r + 3} V${y - r - 34} Z" class="vid" style="fill-opacity:.2"/>`;
   const refri = (x, y, h) => { let s = ''; for (let i = 0; i < 7; i++) s += `${i ? 'L' : 'M'}${x + (i % 2 ? 7 : -7)} ${y + 12 + i * (h - 24) / 6}`; return `<rect x="${x - 15}" y="${y}" width="30" height="${h}" rx="8" fill="#CFE9F5" stroke="#5F7F93" stroke-width="2"/><path d="${s}" fill="none" stroke="#2F7FB0" stroke-width="3" stroke-linejoin="round"/><path d="M${x - 6} ${y - 16} h12 v16 h-12 z M${x - 6} ${y + h} h12 v18 h-12 z" class="vid"/><path d="M${x + 15} ${y + 16} q18 -4 34 6 M${x + 15} ${y + h - 16} q18 -4 34 6" fill="none" stroke="#3F8FD0" stroke-width="7" stroke-linecap="round"/>`; };
@@ -1433,15 +1444,15 @@ table.reg.c511{min-width:0;table-layout:fixed}
     const V = '0 0 240 340';
     const f1 = `<path d="M22 128 H218 V250 Q218 260 208 260 H32 Q22 260 22 250 Z" fill="#CFE9F5" stroke="#5F7F93" stroke-width="2.5"/><path d="M22 154 H218" stroke="#2F7FB0"/>${balon(112, 212, 32, '#F0D25A')}<rect x="108" y="122" width="8" height="26" rx="4" fill="#EAF3F8" stroke="#5F7F93"/><rect x="176" y="120" width="9" height="120" rx="4" fill="#fff" stroke="#5F7F93"/><path d="M180.500 160 V232" stroke="#C2452D" stroke-width="3"/><circle cx="180.500" cy="234" r="6" fill="#C2452D"/><rect x="12" y="262" width="216" height="58" rx="8" class="met"/><circle cx="40" cy="291" r="8" fill="#3F9A4A"/><rect x="72" y="274" width="92" height="34" rx="5" fill="#16222A"/><text x="118" y="297" text-anchor="middle" class="svg-visor" style="fill:#FF6B5C;font-size:17px">25,0 °C</text><circle cx="196" cy="291" r="14" fill="#fff" stroke="#4A5A63"/>${rot(4, 40, 112, ['Baño', 'termostatizado', '(25 °C)'], 50, 170)}${rot(130, 50, 106, ['Picnómetro', 'con aceite'], 126, 190)}`;
     const f2 = `<path d="M44 180 L64 70 Q70 54 88 56 L112 66 L136 180 Z" class="met"/><rect x="60" y="20" width="28" height="44" rx="6" transform="rotate(-18 74 42)" class="met oscuro"/><circle cx="118" cy="92" r="17" class="met"/><rect x="58" y="112" width="22" height="34" rx="3" fill="#CFE9F5" stroke="#4A5A63"/><circle cx="50" cy="160" r="12" class="met oscuro"/><rect x="30" y="180" width="126" height="16" rx="4" class="met oscuro"/><path d="M134 140 q40 0 100 26 M136 164 q40 0 98 26" fill="none" stroke="#3F8FD0" stroke-width="8"/>${rot(132, 8, 104, ['Refractómetro', 'de Abbe'], 134, 84)}${rot(140, 66, 98, ['Agua', 'termostatizada', '(25 °C)'], 176, 146)}<circle cx="112" cy="268" r="62" fill="#DCEBF7" stroke="#4A5A63" stroke-width="7"/><rect x="58" y="248" width="108" height="34" fill="#fff"/><text x="112" y="236" text-anchor="middle" class="f-t"><tspan font-style="italic">n</tspan><tspan dy="4" font-size="10">D</tspan></text>${Array.from({ length: 21 }, (_, i) => `<path d="M${62 + i * 5} 248 v${i % 10 ? 7 : 12}" stroke="#16222A"/>`).join('')}<path d="M112 240 V262" stroke="#D0021B" stroke-width="2"/>${['1,467', '1,468', '1,469'].map((t, i) => `<text x="${[74, 112, 150][i]}" y="276" text-anchor="middle" class="svg-n">${t}</text>`).join('')}<rect x="84" y="288" width="56" height="22" rx="4" fill="#fff" stroke="#4A5A63"/><text x="112" y="304" text-anchor="middle" class="f-n">1,4680</text>`;
-    const f3 = `<rect x="22" y="20" width="8" height="296" rx="3" class="met"/><rect x="10" y="312" width="190" height="14" rx="4" class="met oscuro"/><path d="M30 92 H72" stroke="#4F86C6" stroke-width="8"/>${refri(86, 28, 124)}${balon(86, 222, 32, '#F0D25A')}${manta(86, 234, 88)}<path d="M86 294 v18" stroke="#4A5A63" stroke-width="60"/>${rot(134, 2, 104, ['Refrigerante', '(de reflujo)'], 98, 60)}${rot(140, 50, 98, ['Salida de agua'], 138, 54)}${rot(134, 142, 104, ['Entrada', 'de agua'], 134, 142)}${rot(126, 186, 112, ['Aceite + KOH', 'alcohólica', '(a reflujo)'], 98, 236)}${rot(144, 246, 94, ['Manta', 'calefactora', '(sin llama)'], 126, 262)}`;
+    const f3 = `<rect x="22" y="20" width="8" height="296" rx="3" class="met"/><rect x="10" y="312" width="190" height="14" rx="4" class="met oscuro"/><path d="M30 92 H72" stroke="#4F86C6" stroke-width="8"/>${refri(86, 28, 124)}${erlen(86, 248, 72, 92, { id: 'fx3', nivel: .4, color: '#F0D25A' })}${manta(86, 234, 88)}<path d="M86 294 v18" stroke="#4A5A63" stroke-width="60"/>${rot(134, 2, 104, ['Refrigerante', '(de reflujo)'], 98, 60)}${rot(140, 50, 98, ['Salida de agua'], 138, 54)}${rot(134, 142, 104, ['Entrada', 'de agua'], 134, 142)}${rot(126, 186, 112, ['Aceite + KOH', 'alcohólica', '(a reflujo)'], 98, 236)}${rot(144, 246, 94, ['Manta', 'calefactora', '(sin llama)'], 126, 262)}`;
     const f4 = `<rect x="8" y="70" width="170" height="212" rx="6" class="met"/><rect x="20" y="82" width="146" height="188" fill="#39444B"/><path d="M178 74 L206 90 V288 L178 280 Z" class="met"/>${erlen(92, 258, 104, 116, { id: 'fx4', nivel: .62, color: '#F0C52E' })}<circle cx="92" cy="130" r="14" fill="#CFE9F5" stroke="#5F7F93" stroke-width="2"/>${rot(128, 20, 104, ['Tapón', 'esmerilado'], 100, 122)}${rot(140, 150, 98, ['Aceite +', 'reactivo', 'de Hanus', '(en oscuridad)'], 116, 236)}${rot(26, 292, 150, ['En oscuridad', '(tiempo de reacción)'])}`;
-    const mini1 = `${refri(60, 20, 66)}${balon(60, 138, 22, '#F0D25A')}${manta(60, 146, 60)}`, fr1 = (x, w, h, c, t) => frascoT(x, 128, w, h, { color: c, rot: t, fs: 9, nivel: .7 });
-    const mini2 = `<path d="M10 34 L24 14 H196 L210 34 V136 H10 Z" fill="#DCEBF7" stroke="#4A5A63" stroke-width="3"/><path d="M50 24 H170" stroke="#FFF3C4" stroke-width="7"/>${fr1(62, 64, 84, '#8A4A17', ['Reactivo', 'de Wijs'])}${fr1(124, 40, 72, '#C9801B', ['I₂'])}${erlen(178, 128, 48, 62, { id: 'fx6', nivel: .4, color: '#F0D25A' })}`;
-    $('#fig511').innerHTML = p('Densidad<br>(picnómetro)', V, 'Picnómetro con aceite y termómetro en un baño termostatizado a 25 °C', f1, `Densidad:<div class="f"><span><i>ρ</i> =</span> ${fr('<i>m</i><sub>aceite</sub> − <i>m</i><sub>vacío</sub>', '<i>V</i>')}</div>`) +
+    const mini1 = `${refri(60, 20, 66)}${erlen(60, 156, 50, 66, { id: 'fx7', nivel: .4, color: '#F0D25A' })}${manta(60, 146, 60)}`, fr1 = (x, w, h, c, t) => frascoT(x, 128, w, h, { color: c, rot: t, fs: 9, nivel: .7 });
+    const mini2 = `<path d="M10 34 L24 14 H196 L210 34 V136 H10 Z" fill="#DCEBF7" stroke="#4A5A63" stroke-width="3"/><path d="M50 24 H170" stroke="#FFF3C4" stroke-width="7"/>${fr1(62, 64, 84, '#8A4A17', ['Reactivo', 'de Hanus'])}${fr1(124, 40, 72, '#C9801B', ['I₂'])}${erlen(178, 128, 48, 62, { id: 'fx6', nivel: .4, color: '#F0D25A' })}`;
+    $('#fig511').innerHTML = p('Densidad<br>(picnómetro)', V, 'Picnómetro con aceite y termómetro en un baño termostatizado a 25 °C', f1, `Densidad relativa:<div class="f"><span><i>d</i> =</span> ${fr('<i>m</i><sub>aceite</sub>', '<i>m</i><sub>agua</sub>')}</div>`) +
       p('Índice de refracción<br>(refractómetro de Abbe)', V, 'Refractómetro de Abbe con agua termostatizada a 25 °C; en la escala se lee 1,4680', f2, '<span>Índice de refracción (<i>n</i><sub>D</sub>): lectura a 25 °C.</span>') +
-      p('Índice de<br>saponificación', V, 'Balón con aceite y KOH alcohólica a reflujo sobre una manta calefactora; el agua entra al refrigerante por abajo y sale por arriba', f3, `Índice de saponificación:<div class="f"><span class="nw"><i>I</i><sub>S</sub> =</span> ${fr('<i>V</i><sub>KOH</sub> · <i>N</i> · 56,1', '<i>m</i><sub>aceite</sub>')}</div>`) +
-      p('Índice de yodo<br>(método de Hanus)', V, 'Erlenmeyer con tapón esmerilado, con aceite y reactivo de Hanus, dentro de un armario oscuro', f4, `Índice de yodo:<div class="f"><span class="nw"><i>I</i><sub>Y</sub> =</span> ${fr('(<i>V</i><sub>b</sub> − <i>V</i><sub>m</sub>) · <i>N</i> · 12,69', '<i>m</i><sub>aceite</sub>')}</div>`) +
-      `<div class="av">${av}<span>KOH alcohólica a reflujo: refrigerante y manta, sin llama.</span><svg viewBox="0 0 124 212" class="gr ch" aria-hidden="true" style="max-height:150px">${mini1}</svg></div><div class="av">${av}<span>Reactivos del índice de yodo bajo campana.</span><svg viewBox="0 0 220 142" class="gr" role="img" aria-label="Campana con frascos rotulados Reactivo de Wijs e I2 y un erlenmeyer">${mini2}</svg></div>`;
+      p('Índice de<br>saponificación', V, 'Erlenmeyer con aceite y KOH alcohólica a reflujo sobre una manta calefactora; el agua entra al refrigerante por abajo y sale por arriba', f3, `Índice de saponificación:<div class="f"><span class="nw"><i>I</i><sub>S</sub> =</span> ${fr('(<i>V</i><sub>b</sub> − <i>V</i><sub>m</sub>) · <i>N</i> · 56,11', '<i>m</i>')}</div>`) +
+      p('Índice de yodo<br>(método de Hanus)', V, 'Erlenmeyer con tapón esmerilado, con aceite y reactivo de Hanus, dentro de un armario oscuro', f4, `Índice de yodo:<div class="f"><span class="nw"><i>I</i><sub>Y</sub> =</span> ${fr('(<i>V</i><sub>b</sub> − <i>V</i><sub>m</sub>) · <i>N</i> · 12,69', '<i>m</i>')}</div>`) +
+      `<div class="av">${av}<span>KOH alcohólica a reflujo: refrigerante y manta, sin llama.</span><svg viewBox="0 0 124 212" class="gr ch" aria-hidden="true" style="max-height:150px">${mini1}</svg></div><div class="av">${av}<span>Reactivos del índice de yodo bajo campana.</span><svg viewBox="0 0 220 142" class="gr" role="img" aria-label="Campana con frascos rotulados Reactivo de Hanus e I2 y un erlenmeyer">${mini2}</svg></div>`;
   })();
 
   /* ---------- Galería y seguridad ---------- */

@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -478,7 +488,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -531,83 +541,65 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
     <li>Seguir la reacción entre hidróxido de bario y ácido sulfúrico por la variación de la conductividad.</li>
   </ul>
 <div class="nota extra">
-<p>Cada objetivo tiene su actividad: <a href="#sim-vasos">los cinco vasos</a>, <a href="#sim-iones">los iones en solución</a> y <a href="#sim-titulacion">la titulación</a>.</p>
+<p>Cada objetivo tiene su actividad: <a href="#sim-vasos">los seis vasos</a>, <a href="#sim-iones">los iones en solución</a> y <a href="#sim-titulacion">la titulación</a>.</p>
 </div>
 </section>
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="26.3, 26.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 26</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Dos pilas de 4,5 V o 9 V, LED con resistencia de 470 Ω en serie (o lámpara de linterna), cables de cobre con extremos pelados, cinta aisladora, multímetro (opcional), cinco vasos de precipitados de 50 mL, un vaso de 100 mL, balanza, pipeta graduada de 1 mL con propipeta, bureta de 50 mL o probeta, placa calefactora, embudo y papel de filtro.</p>
-  <p><b>Reactivos.</b> Agua destilada, sacarosa, urea, ácido nítrico concentrado, hidróxido de sodio, ácido sulfúrico 0,4 M e hidróxido de bario octahidratado.</p>
+  <p><b>Materiales.</b> Dos pilas de 4,5 V, LED con resistencia de 470 Ω en serie y lámpara de linterna de 4,5 V, cables de cobre con extremos pelados, cinta aisladora, multímetro (opcional), conductímetro (opcional), seis vasos de precipitados de 50 mL, un vaso de 250 mL, balanza, pipeta graduada de 1 mL con propipeta, bureta de 50 mL o probeta, placa calefactora, embudo, papel de filtro, varilla de vidrio, espátula, vidrio de reloj, piseta, soporte para la bureta, papel indicador, guantes de nitrilo y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Agua destilada, sacarosa, urea, cloruro de sodio, ácido nítrico concentrado, hidróxido de sodio, ácido sulfúrico 0,4 M e hidróxido de bario octahidratado.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-<div class="nota extra obs">
-<p><b>Lo que falta en la lista.</b> (1) El papel indicador que pide 26.5, los guantes y los anteojos. (2) Varilla o agitador para el paso 9, espátula, vidrio de reloj, piseta para enjuagar los electrodos y soporte para la bureta. (3) El vaso de 100 mL queda justo: al final contiene 50 + 40 = 90 mL, con los electrodos adentro y agitando. Conviene uno de 250 mL.</p>
-<p><b>Dos pilas de 9 V son demasiado para este circuito.</b> En serie dan 18 V: con 470 Ω pasan unos 31 mA, más que los 20 mA habituales de un LED común, y la resistencia disipa cerca de 0,45 W, casi el doble de lo que soporta una de ¼ W. Con dos pilas de 4,5 V (9 V) son unos 12 mA y no hay problema.</p>
-</div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 26.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 26.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Sacarosa (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
 <article class="fds"><h4>Urea (CO(NH<sub>2</sub>)<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span>Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Ácido nítrico concentrado (65 % a 70 %) (HNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico) a partir del 70 %</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314; H331 a partir del 70 % (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Ácido nítrico concentrado (65 % a 70 %) (HNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS06"></span>GHS03 (comburente), GHS05 (corrosivo), GHS06 (tóxico)</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314, H331, EUH071 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span>Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Hidróxido de sodio (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>)</h4><p class="note" style="margin:0 0 6px">Solo para quien prepara la solución. En la práctica se usa 0,4 M (cerca de 3,8 % en masa).</p><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Hidróxido de bario octahidratado (Ba(OH)<sub>2</sub> · 8 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302, H332, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
 <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
 <div class="nota extra">
 <p><b>Qué dicen esos códigos.</b> H272: puede agravar un incendio, comburente. H290: puede ser corrosiva para los metales. H302: nocivo en caso de ingestión. H314: provoca quemaduras graves en la piel y lesiones oculares graves. H331: tóxico en caso de inhalación. H332: nocivo en caso de inhalación.</p>
 </div>
-<div class="nota extra obs">
-<p><b>La ficha del ácido sulfúrico es la del concentrado, y en la práctica se usa 0,4 M.</b> Esa solución tiene cerca de 3,8 % en masa. La ficha del concentrado le sirve a quien la prepara; conviene agregar la de la solución diluida, que es la que manejan los estudiantes.</p>
-</div>
+  <div class="nota extra"><p>La ficha de la solución de ácido sulfúrico 0,4 M hay que pedirla al proveedor: no se cotejó acá. Hasta tenerla, tratarla como irritante.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="26.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 26</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure id="figura-26-1"><div class="fig261" id="fig261"></div><figcaption><b>Figura 26.1:</b> Dispositivo para comprobar la conductividad de las soluciones.</figcaption></figure>
-<div class="nota extra obs">
-<p><b>El circuito de la figura original no cierra bien.</b> (1) Hay un cable rojo de más, que sale de la pila y termina en la base del vaso, sin función. (2) Las dos pilas están dibujadas con el polo + del mismo lado, sin la conexión que las pondría en serie. En esta versión hay un solo camino: pila, resistencia, LED, electrodo, solución, electrodo, pila.</p>
-<p><b>La figura y el procedimiento muestran ensayos distintos.</b> La figura prueba cloruro de sodio disuelto y sólido, que no están entre los reactivos ni en los pasos. Vale la pena sumarlos: la sal sólida es la que muestra que un compuesto iónico <i>solo</i> conduce si sus iones pueden moverse. Además dibuja dos pilas de 1,5 V, y la lista pide de 4,5 V o 9 V: con 3 V el LED rojo casi no enciende, porque él solo necesita cerca de 1,9 V y los electrodos consumen parte del resto. Acá se rotularon de 4,5 V.</p>
-</div>
+  <figure id="figura-26-1"><div class="fig261" id="fig261"></div><figcaption><b>Figura 26.1:</b> Dispositivo para comprobar la conductividad de las soluciones. Las pruebas con sal corresponden al vaso 5 y a la sal sólida del paso 3.</figcaption></figure>
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span>Electrolitos y no electrolitos</h3>
   <ol class="pasos">
 <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Raspar los extremos de los cables para asegurar buen contacto y armar el circuito de la <a href="#figura-26-1">figura 26.1</a>: pila, LED con su resistencia y dos electrodos separados unos 2 cm.</div></li>
-<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar 40 mL de agua destilada en cada uno de cinco vasos y agregar:<ul class="orig sub"><li>vaso 0: nada (control);</li><li>vaso 1: un terrón de sacarosa;</li><li>vaso 2: 0,5 mL de ácido nítrico concentrado (medido bajo campana y agregado sobre el agua);</li><li>vaso 3: 2 g de urea;</li><li>vaso 4: 1 g de hidróxido de sodio.</li></ul></div></li>
-<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Una vez disueltos, sumergir los electrodos en cada vaso, empezando por el control. Enjuagar los electrodos con agua destilada y secarlos entre un vaso y otro. Registrar el brillo del LED y, si se dispone de multímetro, la intensidad de corriente.<br><a class="ir no-print" href="#sim-vasos">Ensayarlo en el laboratorio virtual →</a></div></li>
-<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>En el vaso 2, agregar 0,5 mL más de ácido nítrico y luego 0,5 mL más, registrando el brillo o la corriente después de cada agregado.</div></li>
+<li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar 40 mL de agua destilada en cada uno de seis vasos y agregar:<ul class="orig sub"><li>vaso 0: nada (control);</li><li>vaso 1: un terrón de sacarosa;</li><li>vaso 2: 0,5 mL de ácido nítrico concentrado (medido bajo campana y agregado sobre el agua);</li><li>vaso 3: 2 g de urea;</li><li>vaso 4: 1 g de hidróxido de sodio;</li><li>vaso 5: 1 g de cloruro de sodio.</li></ul></div></li>
+<li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Una vez disueltos, sumergir los electrodos en cada vaso, empezando por el control. Enjuagar los electrodos con agua destilada y secarlos entre un vaso y otro. Registrar el brillo del LED y, si se dispone de multímetro, la intensidad de corriente. Apoyar también los electrodos, secos, sobre cloruro de sodio sólido.<br><a class="ir no-print" href="#sim-vasos">Ensayarlo en el laboratorio virtual →</a></div></li>
+<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>En el vaso 2, con la lámpara de linterna en lugar del LED (o con un conductímetro), agregar 0,5 mL más de ácido nítrico y luego 0,5 mL más, registrando el brillo o la corriente después de cada agregado.</div></li>
 <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Conectar dos pilas en serie y repetir la medición en el vaso 4.</div></li>
-<li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>En el vaso 4, variar la distancia entre los electrodos y registrar el efecto.</div></li>
+<li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>En el vaso 4, también con la lámpara, variar la distancia entre los electrodos y registrar el efecto.</div></li>
   </ol>
-<div class="nota extra obs">
-<p><b>Con el LED y su resistencia, los pasos 4 y 6 casi no muestran ningún cambio (observación principal).</b> La solución del vaso 2 opone apenas unos 8 Ω, y la resistencia de protección, 470 Ω: la que manda es la resistencia. Al pasar de 0,5 a 1,5 mL de ácido, la conductividad casi se triplica pero la corriente sube cerca del 1 %. Lo mismo pasa al acercar o alejar los electrodos en el vaso 4. Quien confíe en el LED va a responder en la pregunta 3 que la concentración y la distancia no influyen.</p>
-<p><b>Cómo se arregla.</b> Con la <b>lámpara de linterna</b> que el manual da como alternativa: su resistencia (unos 15 Ω) es parecida a la de la solución y el brillo sí cambia. O con un conductímetro. El LED sigue siendo lo mejor para decidir si una solución conduce o no (paso 3). Las cifras son estimaciones del <a href="#sim-vasos">modelo</a>; la <a href="#comparar">comparación</a> está en Cálculos.</p>
-</div>
+  <div class="nota extra"><p><b>Cada indicador sirve para algo.</b> El LED es el mejor para decidir si una solución conduce o no (paso 3). Para comparar cuánto conduce hace falta la lámpara o el conductímetro. La <a href="#comparar">comparación</a> está en Cálculos.</p></div>
 <div class="nota extra">
-<p><b>Conectar solo mientras se mide.</b> Con corriente continua hay electrólisis: aparecen burbujas y el cobre del polo positivo se oxida y puede pasar a la solución. Por eso conviene desconectar entre lecturas y volver a raspar los extremos. Dos minas de grafito como electrodos evitan el problema (no figuran en el manual).</p>
+<p><b>Conectar solo mientras se mide.</b> Con corriente continua hay electrólisis: aparecen burbujas y el cobre del polo positivo se oxida y puede pasar a la solución. Por eso conviene desconectar entre lecturas y volver a raspar los extremos. Dos minas de grafito como electrodos evitan el problema.</p>
 </div>
   <h3 class="parte"><span class="num">Parte 2</span>Neutralización con precipitación</h3>
   <ol class="pasos">
-<li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Calentar 50 mL de agua destilada en la placa hasta que hierva, retirar y disolver en ella 3,15 g de hidróxido de bario octahidratado. Filtrar si queda turbia y recoger el filtrado en el vaso de 100 mL. Dejar entibiar.</div></li>
+<li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Calentar 50 mL de agua destilada en la placa hasta que hierva, retirar y disolver en ella 3,15 g de hidróxido de bario octahidratado. Filtrar si queda turbia y recoger el filtrado en el vaso de 250 mL. Dejar entibiar.</div></li>
 <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Comprobar que la solución conduce.</div></li>
-<li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Con los electrodos sumergidos, agregar el ácido sulfúrico 0,4 M de a 2 mL, agitando, y registrar el brillo o la corriente después de cada agregado. Cerca de los 20 mL, agregar de a 1 mL. Continuar hasta unos 40 mL.<br><a class="ir no-print" href="#sim-titulacion">Ensayarlo en el laboratorio virtual →</a></div></li>
+<li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Con los electrodos sumergidos, agregar el ácido sulfúrico 0,4 M de a 2 mL, agitando, y registrar el brillo o la corriente después de cada agregado. Cerca de los 20 mL, agregar de a 1 mL y, entre 24 mL y 26 mL, por gotas. Continuar hasta unos 40 mL.<br><a class="ir no-print" href="#sim-titulacion">Ensayarlo en el laboratorio virtual →</a></div></li>
   </ol>
-<div class="nota extra obs">
-<p><b>De a 1 mL es fácil saltear el punto de equivalencia.</b> A 1 mL de la equivalencia, de un lado o del otro, quedan iones de sobra para que el LED siga encendido: baja un poco y no se apaga. Para verlo apagarse hay que agregar por gotas entre los 24 y los 26 mL. La Universidad de Colorado, que hace esta misma <a href="https://www.colorado.edu/lab/lecture-demo-manual/e790-acidbase-conductimetric-titration-baoh2-h2so4" target="_blank" rel="noopener">demostración</a>, también indica agregar gota a gota cerca del punto final, porque es fácil pasarse.</p>
-<p><b>Entibiar, no enfriar.</b> La solución queda cerca del límite de solubilidad del hidróxido de bario: a 20 °C todavía está disuelto, pero cerca de los 15 °C puede empezar a cristalizar (estimado con la <a href="https://wikiwand.com/en/Barium_hydroxide" target="_blank" rel="noopener">tabla de solubilidad</a>). Taparla mientras se entibia, además, reduce la entrada de CO<sub>2</sub>.</p>
-</div>
+  <div class="nota extra"><p><b>Entibiar, no enfriar.</b> La solución queda cerca del límite de solubilidad del hidróxido de bario: cerca de los 15 °C podría empezar a cristalizar (estimado con la <a href="https://wikiwand.com/en/Barium_hydroxide" target="_blank" rel="noopener">tabla de solubilidad</a>). Taparla mientras se entibia reduce la entrada de CO<sub>2</sub>.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="26.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 26</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El ácido nítrico concentrado es corrosivo y comburente, y desprende vapores tóxicos: medirlo solo bajo campana.</p>
   <p>El hidróxido de sodio y el hidróxido de bario son corrosivos; el hidróxido de bario es además nocivo por ingestión e inhalación. Usar guantes de nitrilo, anteojos de seguridad y guardapolvo. Las pilas no implican riesgo eléctrico, pero no deben ponerse en cortocircuito.</p>
-  <p>Residuos: neutralizar entre sí las soluciones ácidas y básicas, controlando con papel indicador. El sulfato de bario es insoluble y no tóxico: filtrarlo y desecharlo como residuo sólido. Las soluciones de sacarosa y urea se descartan con abundante agua.</p>
+  <p>Residuos: neutralizar entre sí las soluciones ácidas y básicas, controlando con papel indicador. El sulfato de bario es insoluble y no tóxico: filtrarlo y desecharlo como residuo sólido. El bario disuelto sí es tóxico: completar siempre el agregado de ácido, hasta pasar los 25 mL, antes de filtrar y descartar. Tratar igual los restos del paso 7. Las soluciones de sacarosa y urea se descartan con abundante agua.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de los párrafos anteriores y de la figura 26.1.</figcaption></figure>
-<div class="nota extra obs">
-<p><b>No descartar la solución de bario antes de pasar la equivalencia.</b> El bario <i>disuelto</i> sí es tóxico: solo deja de serlo cuando precipitó todo como BaSO<sub>4</sub>. Si la titulación se interrumpe antes de los 25 mL, hay que terminar de agregar el ácido antes de filtrar y descartar. Lo mismo vale para los restos del paso 7 y el papel de filtro.</p>
-</div>
 <div class="nota extra">
 <p><b>Las soluciones de los vasos 2 y 4 casi se compensan.</b> Con los 1,5 mL de ácido nítrico del paso 4 hay unos 22 mmol de ácido, y en 1 g de NaOH, 25 mmol de base. Mezclarlas de a poco: el calor es moderado, pero el control con papel indicador sigue siendo necesario.</p>
 </div>
@@ -615,7 +607,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
-  <p>Hay tres simuladores: los cinco vasos con el circuito, la titulación del hidróxido de bario y una vista de los iones que quedan en la solución. Lo que registres se puede traer a los cuadros.</p>
+  <p>Hay tres simuladores: los seis vasos con el circuito, la titulación del hidróxido de bario y una vista de los iones que quedan en la solución. Lo que registres se puede traer a los cuadros.</p>
   <div class="nota aviso"><p><b>La simulación no reemplaza la práctica real.</b> Medir ácido nítrico bajo campana, armar el circuito y apreciar el brillo del LED se aprenden en el laboratorio, bajo la supervisión del docente.</p></div>
   <div class="sim" id="sim-vasos"></div>
   <div class="sim" id="sim-titulacion"></div>
@@ -630,7 +622,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
   </div>
   <div data-informe="Pasos 4 a 6: concentración, pilas y distancia" data-orden="2">
     <div class="tabla-wrap"><table class="reg" id="cuadro-pasos"><thead><tr><th>Paso</th><th>Condición</th><th>Indicador</th><th>Brillo</th><th>Corriente (mA)</th></tr></thead><tbody id="cpasos"></tbody></table></div>
-    <p class="cuadro-cap"><span class="tag">Complementario</span> Los pasos 4, 5 y 6 piden registrar, pero el manual no da un cuadro para hacerlo.</p>
+    <p class="cuadro-cap">Registro de los pasos 4, 5 y 6.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c261-traer">Traer lo medido en el laboratorio virtual</button><button class="btn ghost sm" type="button" id="c261-csv">Descargar CSV</button></div>
   <p class="note no-print" id="c261-msg">El brillo se anota de 0 (apagado) a 5 (máximo), como propone 26.8. “Traer” completa solo las celdas vacías.</p>
@@ -638,14 +630,11 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
   <div data-informe="Cuadro 26.2: Titulación conductimétrica" data-orden="3" style="margin-top:26px">
     <label class="campo" style="max-width:320px">Qué se registra<select id="c262-mag" data-guardar><option value="I">Corriente (mA)</option><option value="b">Brillo (0 a 5)</option><option value="k">Conductividad (mS/cm), con conductímetro</option></select></label>
     <div id="c262"></div>
-    <p class="cuadro-cap"><b>Cuadro 26.2:</b> Titulación conductimétrica (agregar las columnas necesarias).</p>
+    <p class="cuadro-cap"><b>Cuadro 26.2:</b> Titulación conductimétrica (agregar las columnas necesarias; la de 25 mL y la de 26 mL ya están).</p>
   </div>
-  <div class="c262-add no-print"><label class="campo"><span>Agregar columna, <i>V</i> (mL)</span><input id="c262-v" inputmode="decimal" autocomplete="off" placeholder="25"></label><button class="btn ghost sm" type="button" id="c262-add">Agregar</button>
+  <div class="c262-add no-print"><label class="campo"><span>Agregar columna, <i>V</i> (mL)</span><input id="c262-v" inputmode="decimal" autocomplete="off" placeholder="24,5"></label><button class="btn ghost sm" type="button" id="c262-add">Agregar</button>
     <button class="btn ghost sm" type="button" id="c262-traer">Traer la titulación virtual</button><button class="btn warn sm" type="button" id="c262-borrar">Vaciar el cuadro</button></div>
   <p class="note no-print" id="c262-msg" aria-live="polite">Las columnas se ordenan solas. Dejar vacías las que no se usen.</p>
-<div class="nota extra obs">
-<p><b>Falta la columna de 25 mL.</b> Las columnas del cuadro pasan de 24 a 30 mL y el punto de equivalencia calculado en 26.7 está en el medio. El manual avisa que hay que agregar columnas: esa es la primera.</p>
-</div>
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="4" style="margin-top:24px">
     <label for="obs-practica">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Burbujas en los electrodos, color del cable, aspecto del precipitado, brillo del control…"></textarea>
@@ -669,7 +658,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
   </div>
   <div class="bloque-extra" id="comparar"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Qué ve cada instrumento</h3>
-    <p>Los mismos cambios, medidos de tres maneras. Son valores del modelo de los simuladores, no del manual.</p>
+    <p>Los mismos cambios, medidos de tres maneras. Son valores del modelo de los simuladores.</p>
     <div class="tabla-wrap"><table class="reg" id="tabla-instr" style="min-width:600px"><thead><tr><th>Solución</th><th>Resistencia entre electrodos</th><th>LED + 470 Ω, 4,5 V</th><th>Lámpara, 4,5 V</th><th>Conductímetro</th></tr></thead><tbody></tbody></table></div>
     <figure class="grafico" id="graf-instr"></figure>
     <p class="note">Titulación del paso 9, cada curva relativa a su propio valor inicial. La del LED es una meseta con un pozo angosto; la del conductímetro muestra las dos ramas.</p>
@@ -683,11 +672,8 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="26.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 26</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar la corriente (o una escala de brillo del 0 al 5) en función del volumen de ácido sulfúrico agregado. Trazar las dos ramas rectas y ubicar el punto de equivalencia en su intersección. Comparar con el volumen calculado.</p>
-<div class="nota extra obs">
-<p><b>Con el LED no salen dos ramas rectas.</b> Por la misma razón que en los pasos 4 y 6, la corriente se mantiene casi constante hasta muy cerca de la equivalencia, cae y vuelve a subir. No hay rectas para cruzar: el punto se ubica en el mínimo. Las dos ramas aparecen si se grafica la <b>conductividad</b>, medida con un conductímetro.</p>
-<p><b>Además hay que corregir la dilución.</b> Cada agregado aumenta el volumen total y baja la conductividad aunque no reaccione nada: a los 40 mL la solución está diluida 1,8 veces. Multiplicar cada lectura por (<i>V</i><sub>0</sub> + <i>V</i>)/<i>V</i><sub>0</sub>, con <i>V</i><sub>0</sub> = 50 mL, endereza las ramas.</p>
-</div>
+  <p>Graficar la lectura en función del volumen de ácido sulfúrico agregado. Si se midió con conductímetro, usar la conductividad multiplicada por (50 + <i>V</i>)/50, trazar las dos ramas rectas y ubicar el punto de equivalencia en su intersección. Si se usó el LED o la lámpara, graficar la corriente (o una escala de brillo del 0 al 5) y ubicarlo en el mínimo. Comparar con el volumen calculado.</p>
+  <div class="nota extra"><p><b>Por qué se corrige la dilución.</b> Cada agregado aumenta el volumen total y baja la conductividad aunque no reaccione nada: a los 40 mL la solución está diluida 1,8 veces.</p></div>
   <div class="bloque-extra" id="mi-grafico"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tu titulación</h3>
     <div class="calc-z no-print">
@@ -709,13 +695,10 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
   <ol class="preguntas" data-informe="Preguntas de discusión (26.9)" data-orden="8">
 <li class="pregunta"><label for="q1">¿Qué sustancias son electrolitos y cuáles no? Relacionar con su tipo de enlace.</label><textarea id="q1" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Hacé una tabla de doble entrada: conduce o no, iónica o covalente. ¿Queda alguna combinación que no se explica solo por el enlace?</p></details></li>
 <li class="pregunta"><label for="q2">El ácido nítrico es un compuesto covalente. ¿Por qué su solución conduce la corriente?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Mirá la segunda viñeta de la <a href="#fig-tres">figura del fundamento</a>. ¿Los iones estaban antes de agregar el agua?</p></details></li>
-<li class="pregunta"><label for="q3">¿Cómo cambió la conductividad al aumentar la concentración del ácido, el número de pilas y la distancia entre los electrodos? Explicar cada efecto.</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Distinguí lo que cambia en la solución (conductividad) de lo que cambia en el circuito (corriente). ¿Cuál de los tres cambios modifica de verdad la conductividad? Repetí los pasos con la lámpara en el <a href="#sim-vasos">simulador</a>.</p></details></li>
+<li class="pregunta"><label for="q3">¿Cómo cambió la corriente al aumentar la concentración del ácido, el número de pilas y la distancia entre los electrodos? Explicar cada efecto.</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Distinguí lo que cambia en la solución (conductividad) de lo que cambia en el circuito (corriente). ¿Cuál de los tres cambios modifica de verdad la conductividad? Repetí los pasos con la lámpara en el <a href="#sim-vasos">simulador</a>.</p></details></li>
 <li class="pregunta"><label for="q4">¿Por qué el LED se apaga en el punto de equivalencia y vuelve a encenderse con exceso de ácido?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>En la <a href="#sim-iones">vista de iones</a>, llevá el volumen a 25 mL y contá qué queda disuelto.</p></details></li>
 <li class="pregunta"><label for="q5">¿Se observaría lo mismo si se titulara hidróxido de sodio con ácido clorhídrico? Justificar.</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Escribí la ecuación iónica. ¿Qué iones no participan? Después comprobalo cambiando la reacción en la <a href="#sim-iones">vista de iones</a>.</p></details></li>
   </ol>
-<div class="nota extra obs">
-<p><b>Sobre la pregunta 3.</b> Dice “conductividad”, pero lo que se registra es la corriente. La conductividad es una propiedad de la solución: cambia con la concentración del ácido, y no con el número de pilas ni con la distancia entre los electrodos. Esos dos cambian la corriente. Más preciso sería preguntar cómo cambió “la corriente”.</p>
-</div>
 </section>
 
 <!-- ============ 12 · INFORME ============ -->
@@ -741,7 +724,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 26, pp. 109–113. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -749,7 +732,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -839,7 +822,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1411,8 +1394,8 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
 /* =========================================================
    QGI-015 · Comparación experimental de sustancias iónicas y covalentes
    (Tomo I, capítulo 26) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1577,7 +1560,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
     prop: '<path d="M47 52 V122 L49.4 136 H50.6 L53 122 V52 Z" class="vid"/><path d="M47 60 h4 M47 70 h4 M47 80 h4 M47 90 h4 M47 100 h4 M47 110 h4" class="marca"/><path d="M50 4 Q68 6 66 24 Q64 38 54 42 V54 H46 V42 Q36 38 34 24 Q32 6 50 4 Z" fill="#E07A5F" stroke="#8E3A24" stroke-width="1.8"/>',
     papel: '<circle cx="50" cy="80" r="42" fill="#FBFAF6" stroke="#8A8577" stroke-width="2"/><path d="M50 38 V122 M8 80 H92" stroke="#C9C3B2" stroke-width="1.5" stroke-dasharray="4 4"/>'
   };
-  $('#galeria-materiales').innerHTML = [['pila', 'Pila de 4,5 V o 9 V (dos)'], ['led', 'LED con resistencia de 470 Ω'], ['lamp', 'Lámpara de linterna (alternativa)'], ['cables', 'Cables de cobre con extremos pelados'], ['cinta', 'Cinta aisladora'], ['mult', 'Multímetro (opcional)'], ['vaso', 'Vasos: cinco de 50 mL y uno de 100 mL'], ['balanzaDigital', 'Balanza'], ['prop', 'Pipeta de 1 mL con propipeta'], ['bureta', 'Bureta de 50 mL'], ['probeta', 'o probeta'], ['placaCalefactora', 'Placa calefactora'], ['embudo', 'Embudo'], ['papel', 'Papel de filtro']]
+  $('#galeria-materiales').innerHTML = [['pila', 'Pila de 4,5 V (dos)'], ['led', 'LED con resistencia de 470 Ω'], ['lamp', 'Lámpara de linterna de 4,5 V'], ['cables', 'Cables de cobre con extremos pelados'], ['cinta', 'Cinta aisladora'], ['mult', 'Multímetro (opcional)'], ['vaso', 'Vasos: seis de 50 mL y uno de 250 mL'], ['balanzaDigital', 'Balanza'], ['prop', 'Pipeta de 1 mL con propipeta'], ['bureta', 'Bureta de 50 mL'], ['probeta', 'o probeta'], ['placaCalefactora', 'Placa calefactora'], ['embudo', 'Embudo'], ['papel', 'Papel de filtro']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${esc(t)}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${esc(t)}</div>`).join('');
 
   /* ---------- Pictogramas (26.10) ---------- */
@@ -1599,7 +1582,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
     ['Sin cortocircuitos', 'No unir los polos de la pila con un cable.', `<g transform="translate(26 22) scale(.9)">${pila(0, 0, '9 V')}</g><path d="M38 16 Q58 -4 72 16" fill="none" stroke="${ROJO}" stroke-width="4"/><path d="M22 76 L90 6" stroke="#C2452D" stroke-width="4"/>`],
     ['Solo pilas', 'Nunca la red eléctrica (figura 26.1).', '<rect x="32" y="12" width="46" height="56" rx="8" fill="#fff" stroke="#4A5A63" stroke-width="2.4"/><path d="M46 30 L42 40 M64 30 L68 40 M55 46 V56" stroke="#16222A" stroke-width="4" stroke-linecap="round"/><path d="M22 74 L88 6" stroke="#C2452D" stroke-width="4"/>'],
     ['Neutralizar y controlar', 'Ácidos con bases, con papel indicador.', '<rect x="46" y="8" width="16" height="64" rx="2" fill="#F3E3A2" stroke="#8A6A3F" stroke-width="1.6"/><rect x="46" y="46" width="16" height="26" fill="#7DB36A"/><path d="M20 30 h16 M28 22 v16 M76 30 h16" stroke="#4A5A63" stroke-width="3"/>'],
-    ['Filtrar el BaSO₄', 'Se desecha como residuo sólido.', '<path d="M26 16 H84 L60 46 V72 H50 V46 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M36 22 H74 L55 44 Z" fill="#fff" stroke="#9AA5AB" stroke-width="1.6"/>']
+    ['Filtrar el BaSO₄', 'Residuo sólido, solo después de pasar los 25 mL.', '<path d="M26 16 H84 L60 46 V72 H50 V46 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M36 22 H74 L55 44 Z" fill="#fff" stroke="#9AA5AB" stroke-width="1.6"/>']
   ].map(([t, d, g]) => `<div class="seg-card"><svg viewBox="0 0 110 80" aria-hidden="true">${g}</svg><b>${t}</b>${d}</div>`).join('');
 
   /* ---------- Portada: iones que se cruzan entre dos electrodos ---------- */
@@ -1660,7 +1643,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
   const ACIDO = 15;                       // mol/L, ácido nítrico concentrado (65–70 %)
   const VASOS = {
     v0: ['Vaso 0', 'Agua destilada'], v1: ['Vaso 1', 'Sacarosa (un terrón)'], v2: ['Vaso 2', 'Ácido nítrico'], v3: ['Vaso 3', 'Urea (2 g)'], v4: ['Vaso 4', 'Hidróxido de sodio (1 g)'],
-    f1: ['Figura 26.1', 'NaCl disuelto (1 g)'], f2: ['Figura 26.1', 'NaCl sólido, seco']
+    f1: ['Vaso 5', 'Cloruro de sodio (1 g)'], f2: ['Paso 3', 'Cloruro de sodio sólido, seco']
   };
   const FUENTES = { a1: [4.5, 1], a2: [9, 2], b1: [9, 1], b2: [18, 2] };
   const FTXT = { a1: 'una pila de 4,5 V', a2: 'dos de 4,5 V en serie', b1: 'una pila de 9 V', b2: 'dos de 9 V en serie' };
@@ -1676,7 +1659,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
   (function sim1() {
     const R = $('#sim-vasos');
     const st = { v: 'v0', ac: 0.5, f: 'a1', ind: 'led', d: 2, h: 2, mult: true, inv: false, toca: false, sucio: 0, cont: {}, quem: false, ru: 1 };
-    R.innerHTML = `<h3>Los cinco vasos <span class="tag">Simulador</span></h3>
+    R.innerHTML = `<h3>Los seis vasos <span class="tag">Simulador</span></h3>
       <p class="note">Elegí un vaso: los electrodos pasan de uno a otro. Compará el brillo con la escala y tocá el número que le corresponda para registrarlo.</p>
       <div class="elegir" id="s1-v" role="group" aria-label="Vaso">${Object.entries(VASOS).map(([k, [a, b]]) => `<button type="button" data-v="${k}"><small>${a}</small>${b}</button>`).join('')}</div>
       <div class="sim-grid"><div class="pila fijo"><div class="escena" id="s1-esc"></div>
@@ -1693,9 +1676,9 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
           <label class="check"><input type="checkbox" id="s1-mult" checked> Multímetro en serie</label>
           <label class="check"><input type="checkbox" id="s1-inv"> LED conectado al revés (error)</label></div>
         <p class="explain" id="s1-msg" aria-live="polite"></p></div></div>
-      <div data-informe="Laboratorio virtual: los cinco vasos" data-orden="9" style="margin-top:16px"><div class="tabla-wrap"><table class="reg" id="s1-tabla" style="min-width:680px"><thead><tr><th>Vaso</th><th>Contenido</th><th>Circuito</th><th>Distancia (cm)</th><th>Brillo</th><th>Corriente (mA)</th><th>Observación</th></tr></thead><tbody></tbody></table></div></div>
+      <div data-informe="Laboratorio virtual: los seis vasos" data-orden="9" style="margin-top:16px"><div class="tabla-wrap"><table class="reg" id="s1-tabla" style="min-width:680px"><thead><tr><th>Vaso</th><th>Contenido</th><th>Circuito</th><th>Distancia (cm)</th><th>Brillo</th><th>Corriente (mA)</th><th>Observación</th></tr></thead><tbody></tbody></table></div></div>
       <div class="botones"><button class="btn warn sm" type="button" id="s1-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> Corriente = (pila − LED − electrodos)/(resistencia del indicador + resistencia de la solución). El LED rojo necesita ${num(U_LED, 1)} V; los electrodos consumen ${num(U_ELEC, 1)} V en la electrólisis, valor estimado que en la realidad cambia con la solución y la corriente. La lámpara es de 4,5 V y 0,3 A (${R_LAMP} Ω fijos). La solución se trata como la que hay entre dos alambres paralelos de 1,4 mm de diámetro: <i>R</i> = <i>K</i>/<i>κ</i>, sin contar las paredes del vaso. Conductividades a 25 °C calculadas con conductividades molares aproximadas de bibliografía; la del NaCl es la misma de TGL-010. Ácido nítrico concentrado: 15 M. Electrodos sin enjuagar arrastran 0,05 mL al vaso siguiente. El brillo es logarítmico con la corriente en el LED, y no se ve por debajo de 0,1 mA (luz de aula). La lectura varía ±0,5 % por las burbujas. <b>No son datos del manual</b>, salvo las cantidades de cada vaso.</p>`;
+      <p class="modelo"><b>Modelo.</b> Corriente = (pila − LED − electrodos)/(resistencia del indicador + resistencia de la solución). El LED rojo necesita ${num(U_LED, 1)} V; los electrodos consumen ${num(U_ELEC, 1)} V en la electrólisis, valor estimado que en la realidad cambia con la solución y la corriente. La lámpara es de 4,5 V y 0,3 A (${R_LAMP} Ω fijos). La solución se trata como la que hay entre dos alambres paralelos de 1,4 mm de diámetro: <i>R</i> = <i>K</i>/<i>κ</i>, sin contar las paredes del vaso. Conductividades a 25 °C calculadas con conductividades molares aproximadas de bibliografía; la del NaCl es la misma de TGL-010. Ácido nítrico concentrado: 15 M. Electrodos sin enjuagar arrastran 0,05 mL al vaso siguiente. El brillo es logarítmico con la corriente en el LED, y no se ve por debajo de 0,1 mA (luz de aula). La lectura varía ±0,5 % por las burbujas. <b>Son valores del modelo</b>, salvo las cantidades de cada vaso.</p>`;
     const kAct = () => kVaso(st.v, st.ac) + (st.v === 'f2' ? 0 : (st.cont[st.v] || 0));
     const I = () => st.quem ? 0 : st.ru * corriente({ E: FUENTES[st.f][0], ind: st.ind, k: kAct(), d: st.d, h: st.h, toca: st.toca, inv: st.inv });
     const nuevoRuido = () => { st.ru = U(.995, 1.005); };
@@ -1769,12 +1752,12 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
           <label class="campo">Indicador<select id="s2-ind"><option value="led">LED + 470 Ω</option><option value="lamp">Lámpara de linterna</option></select></label>
           <label class="campo">Pilas<select id="s2-f"><option value="a1">Una de 4,5 V</option><option value="a2">Dos de 4,5 V en serie</option></select></label>
           <label class="campo">Hidróxido de bario<select id="s2-co2"><option value="no">Frasco recién abierto</option><option value="si">Expuesto al aire</option></select></label></div>
-          <p class="note" style="text-transform:none;font-weight:400;letter-spacing:0;margin:8px 0 0">Cambiar cualquiera de estas opciones empieza una titulación nueva. El conductímetro no está en la lista del manual.</p></div>
+          <p class="note" style="text-transform:none;font-weight:400;letter-spacing:0;margin:8px 0 0">Cambiar cualquiera de estas opciones empieza una titulación nueva. El conductímetro no está en la lista de la práctica.</p></div>
         <div class="readouts" id="s2-ro"></div>
         <figure class="grafico" id="s2-graf" style="margin:0"></figure>
         <p class="explain" id="s2-msg" aria-live="polite"></p>
         <div class="botones"><button class="btn ghost sm" type="button" id="s2-auto">Hacer sola la serie del paso 9</button><button class="btn warn sm" type="button" id="s2-reset">Empezar de nuevo</button></div></div></div>
-      <p class="modelo"><b>Modelo.</b> Mismo circuito y mismas conductividades aproximadas que en los cinco vasos, a 25 °C, con electrodos a 2 cm y 2 cm sumergidos. Reacción completa e instantánea; queda disuelto un resto de BaSO₄ (unos 10⁻⁵ M). El ácido sulfúrico en exceso ioniza su segundo hidrógeno solo en parte, y eso está incluido en su conductividad molar. Masa pesada: 3,15 ± 0,01 g. “Expuesto al aire” significa que entre el 5 y el 9 % de la base ya era BaCO₃, separado al filtrar (valores inventados); en el frasco nuevo, menos del 1 %. Las lecturas varían ±0,5 %. En la realidad, además, los electrodos se ensucian con el precipitado y conviene esperar unos segundos después de cada agregado. <b>No son datos del manual</b>, salvo las cantidades, la concentración del ácido y los agregados.</p>`;
+      <p class="modelo"><b>Modelo.</b> Mismo circuito y mismas conductividades aproximadas que en los seis vasos, a 25 °C, con electrodos a 2 cm y 2 cm sumergidos. Reacción completa e instantánea; queda disuelto un resto de BaSO₄ (unos 10⁻⁵ M). El ácido sulfúrico en exceso ioniza su segundo hidrógeno solo en parte, y eso está incluido en su conductividad molar. Masa pesada: 3,15 ± 0,01 g. “Expuesto al aire” significa que entre el 5 y el 9 % de la base ya era BaCO₃, separado al filtrar (valores inventados); en el frasco nuevo, menos del 1 %. Las lecturas varían ±0,5 %. En la realidad, además, los electrodos se ensucian con el precipitado y conviene esperar unos segundos después de cada agregado. <b>Son valores del modelo</b>, salvo las cantidades, la concentración del ácido y los agregados.</p>`;
     const k = () => kTit(st.V, st.n, .4);
     const I = () => st.ru * corriente({ E: FUENTES[st.f][0], ind: st.ind, k: k(), d: 2, h: 2 });
     const mag = () => st.modo === 'cond' ? 'k' : st.modo === 'mult' ? 'I' : 'b';
@@ -1826,7 +1809,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
       <div class="seg" id="s3-r" role="group" aria-label="Reacción"><button type="button" data-r="ba">Ba(OH)₂ con H₂SO₄</button><button type="button" data-r="na">NaOH con HCl (pregunta 5)</button></div>
       <label class="campo" style="margin:12px 0"><span>Ácido agregado: <b id="s3-vt"></b></span><input type="range" id="s3-v" min="0" max="40" step="1" value="0"></label>
       <div class="sim-grid"><div class="pila"><div class="escena" id="s3-esc"></div><p class="explain" id="s3-msg" aria-live="polite"></p></div><div class="pila"><figure class="grafico" id="s3-g" style="margin:0"></figure><div class="readouts" id="s3-ro"></div></div></div>
-      <p class="modelo"><b>Modelo.</b> Cada símbolo representa 1 mmol; el agua no se dibuja. Primera reacción: 10 mmol de Ba(OH)₂ en 50 mL con H₂SO₄ 0,4 M. Segunda, elegida para que se compare con la anterior (no figura en el manual): 20 mmol de NaOH en 50 mL con HCl 0,8 M, también con equivalencia a los 25 mL. Se dibuja todo el ácido sulfúrico en exceso como H₃O⁺ y SO₄²⁻; en realidad buena parte queda como HSO₄⁻. Conductividades calculadas como en los otros simuladores.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada símbolo representa 1 mmol; el agua no se dibuja. Primera reacción: 10 mmol de Ba(OH)₂ en 50 mL con H₂SO₄ 0,4 M. Segunda, elegida para que se compare con la anterior: 20 mmol de NaOH en 50 mL con HCl 0,8 M, también con equivalencia a los 25 mL. Se dibuja todo el ácido sulfúrico en exceso como H₃O⁺ y SO₄²⁻; en realidad buena parte queda como HSO₄⁻. Conductividades calculadas como en los otros simuladores.</p>`;
     // posiciones fijas repartidas en una grilla con desorden
     const pos = (() => { const g = semilla(41), a = []; for (let j = 0; j < 6; j++) for (let i = 0; i < 10; i++) a.push([28 + i * 45.5 + (g() - .5) * 13, 28 + j * 38 + (g() - .5) * 9, g()]); return a.sort((p, q) => p[2] - q[2]); })();
     function pintar() {
@@ -1857,7 +1840,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
      ======================================================= */
   const inp = (id, et, modo) => `<input id="${id}" data-guardar aria-label="${et}" ${modo ? 'inputmode="decimal"' : ''} autocomplete="off">`;
   const CLASIF = '<option value=""></option><option>Electrolito</option><option>No electrolito</option>';
-  $('#c261').innerHTML = ['Agua destilada', 'Sacarosa', 'Ácido nítrico', 'Urea', 'Hidróxido de sodio'].map((s, i) => `<tr><td>${i}</td><td>${s}</td><td>${inp('c1-b' + i, 'Brillo, vaso ' + i)}</td><td class="num">${inp('c1-i' + i, 'Corriente, vaso ' + i, 1)}</td><td><select id="c1-c${i}" data-guardar aria-label="Clasificación, vaso ${i}">${CLASIF}</select></td></tr>`).join('');
+  $('#c261').innerHTML = ['Agua destilada', 'Sacarosa', 'Ácido nítrico', 'Urea', 'Hidróxido de sodio', 'Cloruro de sodio', 'Cloruro de sodio sólido'].map((s, i) => `<tr><td>${i < 6 ? i : '—'}</td><td>${s}</td><td>${inp('c1-b' + i, 'Brillo, vaso ' + i)}</td><td class="num">${inp('c1-i' + i, 'Corriente, vaso ' + i, 1)}</td><td><select id="c1-c${i}" data-guardar aria-label="Clasificación, vaso ${i}">${CLASIF}</select></td></tr>`).join('');
   const PASOS = [
     ['4', 'Vaso 2, 0,5 mL de HNO₃', r => r.v === 'v2' && r.ac === .5 && una(r) && r.d === 2], ['4', 'Vaso 2, 1,0 mL de HNO₃', r => r.v === 'v2' && r.ac === 1 && una(r) && r.d === 2], ['4', 'Vaso 2, 1,5 mL de HNO₃', r => r.v === 'v2' && r.ac === 1.5 && una(r) && r.d === 2],
     ['5', 'Vaso 4, una pila', r => r.v === 'v4' && una(r) && r.d === 2], ['5', 'Vaso 4, dos pilas en serie', r => r.v === 'v4' && !una(r) && r.d === 2],
@@ -1869,7 +1852,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
   $('#c261-traer').addEventListener('click', () => {
     const ok = S1.rec.filter(r => !r.o && r.h === 2), ult = f => { const a = ok.filter(f); return a[a.length - 1]; };
     let n = 0; const falta = [], tI = r => r.I === null ? '' : num(r.I, r.ind === 'led' ? 2 : 0);
-    ['v0', 'v1', 'v2', 'v3', 'v4'].forEach((v, i) => { const r = ult(x => x.v === v && x.ind === 'led' && una(x) && x.d === 2 && (v !== 'v2' || x.ac === .5)); if (r) { n += setV('c1-b' + i, String(r.b)); n += setV('c1-i' + i, tI(r)); } else falta.push(i); });
+    ['v0', 'v1', 'v2', 'v3', 'v4', 'f1', 'f2'].forEach((v, i) => { const r = ult(x => x.v === v && x.ind === 'led' && una(x) && x.d === 2 && (v !== 'v2' || x.ac === .5)); if (r) { n += setV('c1-b' + i, String(r.b)); n += setV('c1-i' + i, tI(r)); } else falta.push(i < 6 ? i : 'sal sólida'); });
     PASOS.forEach(([, , f], i) => { const ya = $('#cp-n' + i).value, r = ult(x => f(x) && (!ya || x.ind === ya)); if (r && !$('#cp-b' + i).value && !$('#cp-i' + i).value) { n += setV('cp-n' + i, r.ind); n += setV('cp-b' + i, String(r.b)); n += setV('cp-i' + i, tI(r)); } });
     $('#c261-msg').textContent = `${n ? 'Se completaron ' + n + ' celdas vacías.' : 'No había nada nuevo para traer.'}${falta.length ? ' En el cuadro 26.1 falta medir con LED, una pila, 2 cm de distancia y 2 cm sumergidos: vaso ' + falta.join(', ') + '.' : ''} La clasificación la decidís vos.`;
   });
@@ -1878,7 +1861,7 @@ ul.sub{margin:8px 0 0}ul.sub li{margin-bottom:3px}
   /* =======================================================
      Cuadro 26.2 (columnas dinámicas)
      ======================================================= */
-  const VMAN = [0, 4, 8, 12, 16, 20, 24, 30, 40];
+  const VMAN = [0, 4, 8, 12, 16, 20, 24, 25, 26, 30, 40];
   let T2 = LD.obtener('c262', VMAN.map(v => [v, '']));
   const MAG = { I: ['Corriente (mA)', 2], b: ['Brillo (0 a 5)', 0], k: ['Conductividad (mS/cm)', 2] };
   const mag2 = () => $('#c262-mag').value;

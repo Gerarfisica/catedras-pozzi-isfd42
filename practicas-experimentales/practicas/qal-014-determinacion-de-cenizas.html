@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -510,7 +518,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -566,24 +574,22 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="43.3, 43.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 43</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Crisoles de porcelana, mufla, desecador, pinza larga, placa calefactora, papel de filtro sin cenizas, embudos, vasos, bureta, balanza analítica.</p>
-  <p><b>Reactivos.</b> HCl al 10 %, HCl 0,100 M valorado, heliantina; muestras: yerba mate, pimentón, jugo de naranja exprimido y bebida de naranja en polvo reconstituida.</p>
+  <p><b>Materiales.</b> Crisoles de porcelana, mufla, desecador, pinza larga, placa calefactora, papel de filtro sin cenizas, embudos, vasos, bureta, balanza analítica, baño María, pipeta aforada de 25 mL, probeta, varilla, vidrios de reloj, guantes térmicos y campana. La yerba y el pimentón necesitan dos crisoles cada uno.</p>
+  <p><b>Reactivos.</b> HCl al 10 %, HCl 0,100 M valorado, heliantina, nitrato de plata al 1 % acidificado con ácido nítrico; muestras: yerba mate, pimentón, jugo de naranja exprimido y bebida de naranja en polvo reconstituida.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Para comprobar la “ausencia de cloruros” falta un reactivo.</b> El paso 4 lo pide, pero la lista no trae nitrato de plata. Se usan unas gotas de AgNO<sub>3</sub> diluido, acidificado con ácido nítrico, sobre una porción del último lavado: si se enturbia, hay que seguir lavando. Los restos con plata van al frasco de recuperación (anexo A.3).</p>
-    <p><b>También hacen falta</b> un baño María para evaporar el jugo, una pipeta aforada de 25 mL, una probeta, una varilla, guantes térmicos y campana.</p>
-    <p><b>Cuántos crisoles.</b> El paso 4 parte de “otras cenizas totales”: la yerba y el pimentón necesitan dos crisoles cada uno, y el doble si se trabaja por duplicado.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 43.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 43.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Ácido clorhídrico y ácido sulfúrico diluidos (0,1 N a 1 N) (HCl, H<sub>2</sub>SO<sub>4</sub>)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd>
       <dt>Indicaciones de peligro</dt><dd>H290; H314 o H315/H319 según concentración (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Heliantina (naranja de metilo, solución indicadora) (C<sub>14</sub>H<sub>14</sub>N<sub>3</sub>NaO<sub>3</sub>S)</h4><dl>
+    <article class="fds"><h4>Ácido clorhídrico al 10 % (casi 3 N)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H315, H319, H335 (preliminar)</dd><dt>Estado de verificación</dt><dd>algunos proveedores agregan H314; confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Nitrato de plata (solución al 1 % con ácido nítrico)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS08 GHS09"></span>GHS05 (corrosivo), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>Solución: H315, H319, H360D, H410. Sólido: H272, H290, H314, H360D, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Heliantina (naranja de metilo, solución indicadora) (C<sub>14</sub>H<sub>14</sub>N<sub>3</sub>NaO<sub>3</sub>S)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS06"></span>GHS06 (tóxico) para el sólido</dd>
       <dt>Indicaciones de peligro</dt><dd>H301 para el sólido; la solución diluida suele no clasificarse (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
@@ -592,16 +598,14 @@ table.reg.plan{min-width:640px;table-layout:fixed}
       <dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd>
       <dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
   </div>
-  <div class="nota extra obs">
-    <p><b>El HCl al 10 % queda fuera de la primera ficha.</b> Esa ficha cubre de 0,1 N a 1 N, y el ácido al 10 % es casi 3 N. En la clasificación europea, desde el 10 % en masa el HCl irrita la piel y los ojos (H315, H319) y puede irritar las vías respiratorias (H335); desde el 25 % es corrosivo (H314). Algunos fabricantes ya ponen H314 en su producto al 10 %. Trabajar con anteojos y guantes, y mirar la ficha del frasco que se use.</p>
-  </div>
+  
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="43.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 43</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Cenizas totales.</b> Calcinar 5 g de yerba o pimentón (o 25 mL de jugo, evaporado previamente a sequedad en baño María) a 550 °C hasta cenizas blancas o grises (QA-IND-002). Pesar.<br><a class="ir no-print" href="#sim-mufla">Practicarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Cenizas totales.</b> Calcinar el crisol vacío 30 minutos a 550 °C, enfriarlo en desecador y pesarlo. Agregar 5 g de yerba o pimentón (o 25 mL de jugo, evaporado previamente a sequedad en baño María), carbonizar sobre la placa, bajo campana, hasta que no salgan humos, y calcinar a 550 °C hasta cenizas blancas o grises (QA-IND-002). Pesar.<br><a class="ir no-print" href="#sim-mufla">Practicarlo en el laboratorio virtual →</a></div></li>
   </ol>
   <figure>
     <div class="fig431" id="fig431"></div>
@@ -610,27 +614,24 @@ table.reg.plan{min-width:640px;table-layout:fixed}
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Solubles e insolubles en agua.</b> Agregar a las cenizas 20 mL de agua caliente, filtrar por papel sin cenizas y lavar con agua caliente. Guardar el filtrado. Calcinar el papel con el residuo en el mismo crisol y pesar: son las cenizas insolubles en agua.<br><a class="ir no-print" href="#sim-frac">Ver qué queda en el papel →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Alcalinidad</b> (jugos). Valorar el filtrado del paso anterior con HCl 0,100 M y heliantina.<br><a class="ir no-print" href="#sim-alc">Practicar la valoración →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Insolubles en ácido</b> (yerba, pimentón). A otras cenizas totales agregar 25 mL de HCl al 10 %, hervir 10 minutos tapado, filtrar por papel sin cenizas, lavar con agua caliente hasta ausencia de cloruros, calcinar y pesar.<br><a class="ir no-print" href="#sim-frac">Ver cuánto hay que lavar →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Insolubles en ácido</b> (yerba, pimentón). A otras cenizas totales agregar 25 mL de HCl al 10 %, hervir 10 minutos tapado, filtrar por papel sin cenizas, lavar con agua caliente hasta ausencia de cloruros (unas gotas de nitrato de plata sobre una porción del último lavado: si se enturbia, seguir lavando), calcinar y pesar.<br><a class="ir no-print" href="#sim-frac">Ver cuánto hay que lavar →</a></div></li>
   </ol>
   <div class="nota extra">
     <p><b>Lo que remite a QA-IND-002</b> (Tomo III, capítulo 2). El crisol vacío se calcina 30 minutos a 550 °C, se enfría en desecador y se pesa. La muestra se carboniza sobre la placa, bajo campana, hasta que no salgan humos. Después va a la mufla de 3 a 4 horas. Si quedan puntos negros, se humedecen con unas gotas de agua, se seca y se vuelve a calcinar.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>La carbonización no está en el paso 1.</b> Aparece solo en la figura 43.1 y en QA-IND-002, y es la que evita que la muestra se inflame en la mufla. Conviene leerla antes de empezar.</p>
-    <p><b>Pesar el crisol vacío.</b> El paso 1 tampoco lo dice, y sin ese dato no hay resultado.</p>
-  </div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="43.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 43</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">La mufla y los crisoles calientes producen quemaduras graves: usar pinza larga y guantes térmicos.</p>
   <p>El HCl al 10 % caliente emite vapores: hervir bajo campana.</p>
-  <p><b>Residuos:</b> los filtrados ácidos se neutralizan y se descartan; las cenizas, como residuo sólido inerte (anexo A.3).</p>
+  <p><b>Residuos:</b> los filtrados ácidos se neutralizan y se descartan; las cenizas, ya frías, van a la basura común; las porciones con nitrato de plata, al frasco de recuperación de plata (anexo A.3).</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>El anexo A.3 no nombra esa categoría.</b> El cuadro A.4 no tiene una fila para residuos sólidos inertes. Conviene acordar con el docente dónde se descartan las cenizas, ya frías.</p></div>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -667,7 +668,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="a-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> El carbón que queda se quema a una velocidad que crece con la temperatura. A la vez, los cloruros se volatilizan y el carbonato de calcio pierde CO<sub>2</sub>; las dos pérdidas son muy lentas a 550 °C y rápidas a 700 °C. Las cenizas frías toman humedad del aire. La balanza lee con ± 0,1 mg.</p>
-      <p><b>No son del manual:</b> la composición de las muestras. El total de la yerba (5,7 %) es el promedio de un interlaboratorio del INTI, y la alcalinidad del jugo es la del ejemplo de 43.7. El resto del reparto entre sales es supuesto. <b>Son ilustrativos:</b> las velocidades, lo que se pierde si no se carboniza, la humedad que toman las cenizas y el error de pesar en caliente.</p>
+      <p><b>Valores del modelo:</b> la composición de las muestras. El total de la yerba (5,7 %) es el promedio de un interlaboratorio del INTI, y la alcalinidad del jugo es la del ejemplo de 43.7. El resto del reparto entre sales es supuesto. <b>Son ilustrativos:</b> las velocidades, lo que se pierde si no se carboniza, la humedad que toman las cenizas y el error de pesar en caliente.</p>
     </div>
   </div>
 
@@ -722,7 +723,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="t-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> El filtrado, de 60 mL, tiene carbonato de potasio. El pH sale del equilibrio del ácido carbónico (p<i>K</i> 6,35 y 10,33) sin pérdida de CO<sub>2</sub>. La heliantina pasa de amarillo a rojo entre pH 4,4 y 3,1. Una gota son 0,05 mL.</p>
-      <p><b>No son del manual:</b> la alcalinidad de la bebida en polvo, que es supuesta. El gráfico no se ve en el laboratorio: está para entender por qué se usa heliantina.</p>
+      <p><b>Valores del modelo:</b> la alcalinidad de la bebida en polvo, que es supuesta. El gráfico no se ve en el laboratorio: está para entender por qué se usa heliantina.</p>
     </div>
   </div>
 </section>
@@ -731,12 +732,9 @@ table.reg.plan{min-width:640px;table-layout:fixed}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 43</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 43.1: Fracciones de cenizas" data-orden="1">
     <div class="tabla-wrap"><table class="reg cuad" id="cuadro-43-1"><thead><tr><th>Muestra</th><th>Totales (%)</th><th>Insol. en agua (%)</th><th>Insol. en HCl (%)</th><th>Alcalinidad</th></tr></thead><tbody id="c-cuad"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 43.1:</b> Fracciones de cenizas. La alcalinidad se expresa en mL de ácido 0,1 M por 100 mL de jugo.</p>
+    <p class="cuadro-cap"><b>Cuadro 43.1:</b> Fracciones de cenizas. La alcalinidad se expresa en mL de ácido 0,1 M por 100 mL de jugo. En los jugos, % es g por 100 mL. Solubles = totales − insolubles en agua.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>En los jugos el porcentaje es masa en volumen.</b> El jugo se mide (25 mL) y no se pesa, así que el resultado queda en g por 100 mL. Hay que aclararlo al compararlo con la yerba o el pimentón.</p>
-    <p><b>Las cenizas solubles no tienen columna,</b> aunque están en los objetivos. Se calculan restando: totales menos insolubles en agua. Acá se muestran en <a href="#resultados">Gráficos y resultados</a>.</p>
-  </div>
+  
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Planilla de pesadas</h3>
@@ -759,13 +757,10 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="43.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 43</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p><b>Ejemplo.</b> 5,000 g de yerba mate dan 0,380 g de cenizas totales (7,6 %) y 0,045 g de cenizas insolubles en ácido (0,90 %). Comparar con los límites del Código Alimentario Argentino para la yerba mate (verificar los valores vigentes).</p>
-  <p><b>Alcalinidad.</b> Si las cenizas solubles de 25 mL de jugo gastan 8,5 mL de HCl 0,100 M, la alcalinidad es 8,5 × 100/25 = 34 mL por 100 mL de jugo. Una bebida en polvo, sin sales de la fruta, da valores muy bajos.</p>
+  <p><b>Ejemplo.</b> 5,000 g de yerba mate dan 0,380 g de cenizas totales (7,6 %) y 0,045 g de cenizas insolubles en ácido (0,90 %). Comparar con los límites del Código Alimentario Argentino para la yerba mate (verificar los valores vigentes). Los máximos de cenizas totales están sobre producto seco: cenizas en base seca = cenizas/(1 − humedad/100), con la humedad de QAl-002. Con 8 % de humedad, 7,6 % pasa a 8,3 %.</p>
+  <p><b>Alcalinidad.</b> Si las cenizas solubles de 25 mL de jugo gastan 8,5 mL de HCl 0,100 M, la alcalinidad es 8,5 × 100/25 = 34 mL por 100 mL de jugo. Una bebida en polvo sin citratos agregados da valores muy bajos. Si lleva citrato de sodio, no: leer los ingredientes.</p>
   <p><b>Fuentes de error:</b> calcinación incompleta o a temperatura excesiva (pérdida de cloruros y de carbonatos), proyecciones al evaporar el jugo, lavado insuficiente del residuo insoluble, papel con cenizas.</p>
-  <div class="nota extra obs">
-    <p><b>El límite de cenizas totales está en base seca.</b> El Código fija los máximos de la yerba y del pimentón sobre producto seco, y acá se pesa la muestra con su humedad. Antes de comparar hay que dividir: cenizas en base seca = cenizas / (1 − humedad/100). El 7,6 % del ejemplo pasa a 8,3 % con 8 % de humedad: sigue por debajo del 9,0 %, pero bastante más cerca. La humedad se mide en QAl-002.</p>
-    <p><b>Una bebida en polvo no siempre da casi cero.</b> Muchas llevan citrato de sodio como regulador de acidez, y ese citrato deja carbonato igual que el de la fruta. Conviene leer los ingredientes antes de interpretar la alcalinidad.</p>
-  </div>
+  
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Incertidumbre de tus resultados</h3>
@@ -836,7 +831,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 43, pp. 181–184, y anexos A.3 y A.5; QA-IND-002 en Tomo III, capítulo 2. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -844,7 +839,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -934,7 +929,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1377,7 +1372,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
 /* =========================================================
    QAl-014 · Determinación de cenizas (Tomo IV, capítulo 43)
    Recursos propios. Todo lo que se arma aquí es material
-   complementario; el texto del manual está en index.html.
+   complementario; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1543,7 +1538,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
     ['Pinza y guantes', 'La mufla y los crisoles queman aunque no estén rojos.', pinzaLarga(36, 42, .7) + guante(84, 44, .75)],
     ['Bajo campana', 'El HCl al 10 % caliente emite vapores.', `<path d="M14 6 H106 V84 H14 Z" fill="#E4F2F9" stroke="#4A5A63" stroke-width="3"/><path d="M14 6 H106 V18 H14 Z" class="met"/><rect x="34" y="70" width="52" height="8" rx="3" class="met oscuro"/><path d="M42 46 V66 Q42 69 45 69 H75 Q78 69 78 66 V46" fill="#DCEFF7" stroke="#5F7F93" stroke-width="2"/>${humo(60, 42, .5)}`],
     ['Filtrados ácidos', 'Neutralizar (pH 6 a 9, anexo A.3) y descartar.', `<path d="M36 22 V76 Q36 82 42 82 H78 Q84 82 84 76 V22" class="vid"/><path d="M38 48 H82 V74 Q82 80 76 80 H44 Q38 80 38 74 Z" fill="#CFE9F5"/><rect x="66" y="10" width="9" height="62" fill="#F7E08A" stroke="#8A7B4D"/><rect x="66" y="52" width="9" height="20" fill="#7DB36A"/>`],
-    ['Cenizas', 'Residuo sólido inerte, ya frías.', crisol(60, 82, 66, { nivel: .7, color: '#D9DAD6', monton: 1, borde: '#8A8577' })]
+    ['Cenizas', 'Basura común, ya frías.', crisol(60, 82, 66, { nivel: .7, color: '#D9DAD6', monton: 1, borde: '#8A8577' })]
   ].map(([t, d, s]) => `<div class="seg-card"><svg viewBox="0 0 120 88" aria-hidden="true">${s}</svg><b>${t}</b>${d}</div>`).join('');
 
   const leyenda = ks => `<p class="barra-l">${ks.map(q => `<span><i style="background:${COMP[q][1]}"></i>${COMP[q][0]}</span>`).join('')}</p>`;
@@ -1633,7 +1628,7 @@ table.reg.plan{min-width:640px;table-layout:fixed}
       if (ac) { g += `<path d="M322 150 V262 a17 17 0 0 0 34 0 V150" class="vid" fill-opacity=".2"/><path d="M324 190 H354 V262 a15 15 0 0 1 -30 0 Z" fill="${turbio ? mezcla('#DCEFF7', '#F7F7F4', .5 + .5 * inten) : '#DCEFF7'}"/>`; if (turbio) for (let i = 0; i < 10 + 40 * inten; i++) g += `<circle cx="${(327 + rnd(i) * 24).toFixed(1)}" cy="${(198 + rnd(i + 70) * 66).toFixed(1)}" r="1.8" fill="#fff" stroke="#A9B4B9" stroke-width=".6"/>`; g += `<text class="svg-t" x="339" y="134" text-anchor="middle" style="font-size:14px">último lavado + AgNO₃</text><text class="svg-tb" x="366" y="232" style="font-size:14px">${turbio ? 'turbio' : 'límpido'}</text>`; }
       $('#f-esc').innerHTML = `<svg viewBox="0 0 440 320" role="img" aria-label="Embudo con papel de filtro y el residuo.${ac ? ' Ensayo de cloruros: ' + (turbio ? 'turbio' : 'límpido') : ''}">${g}</svg>`;
       const m = $('#f-msg'), jugoAc = ac && MUE[s.k].liq; m.classList.toggle('mal', ac && turbio);
-      m.innerHTML = jugoAc ? 'El cuadro 43.1 no pide esta fracción en los jugos: casi no tienen sílice.' + (turbio ? ' El lavado todavía tiene cloruros.' : '') : ac ? (turbio ? 'El último lavado se enturbia con nitrato de plata: todavía hay cloruros. Seguí lavando.' : 'Sin turbidez: el papel ya no tiene cloruros en cantidad visible.') + (s.min < 10 ? ' El manual pide hervir 10 minutos.' : '') : 'El líquido que moja el papel también tiene sales disueltas. Si no se lava, esas sales quedan en el crisol y se pesan.';
+      m.innerHTML = jugoAc ? 'El cuadro 43.1 no pide esta fracción en los jugos: casi no tienen sílice.' + (turbio ? ' El lavado todavía tiene cloruros.' : '') : ac ? (turbio ? 'El último lavado se enturbia con nitrato de plata: todavía hay cloruros. Seguí lavando.' : 'Sin turbidez: el papel ya no tiene cloruros en cantidad visible.') + (s.min < 10 ? ' La práctica pide hervir 10 minutos.' : '') : 'El líquido que moja el papel también tiene sales disueltas. Si no se lava, esas sales quedan en el crisol y se pesan.';
     }
     function resultado() {
       const c = $('#f-res'); if (!ult) { c.innerHTML = ''; return; } const s = ult.s, M = MUE[s.k], i = s.via === 'ag' ? 0 : 1, o = comp(s.k, i), q = queda(s), T = suma(o), prob = s.k === 'X' || s.k === 'Y';

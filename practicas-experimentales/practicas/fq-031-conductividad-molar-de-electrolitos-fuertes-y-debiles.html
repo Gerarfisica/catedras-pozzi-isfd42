@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -467,7 +475,7 @@ sub,sup{line-height:0}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -486,7 +494,7 @@ sub,sup{line-height:0}
   <div class="in">
     <p class="serie"><b>FQ-031</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 31 · En el manual: FQ-TRA-004</p>
+    <p class="cat">Tomo II · Capítulo 31 · Código del capítulo: FQ-TRA-004</p>
     <h1>Conductividad molar de electrolitos fuertes y débiles</h1>
   </div>
   <div class="pie">
@@ -529,18 +537,18 @@ sub,sup{line-height:0}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="31.3, 31.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 31</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Conductímetro con celda y compensación de temperatura, matraces aforados de 100 mL, pipetas aforadas de 10 mL con propipeta, vasos de 50 mL y termómetro.</p>
-  <p><b>Reactivos.</b> Cloruro de sodio 0,100 M, ácido acético 0,100 M valorado y agua destilada de baja conductividad.</p>
+  <p><b>Materiales.</b> Conductímetro con celda y compensación de temperatura, matraces aforados de 100 mL, pipetas aforadas de 10 mL con propipeta, vasos de 50 mL, termómetro, baño a 25 °C, piseta y papel tissue.</p>
+  <p><b>Reactivos.</b> Cloruro de sodio 0,100 M, ácido acético 0,100 M valorado (unos 250 mL de cada una), patrón de KCl 0,01 M (1413 µS cm<sup>−1</sup> a 25 °C) y agua destilada de baja conductividad.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Faltan en la lista:</b> la solución patrón del conductímetro (paso 1), que suele ser KCl 0,01 M, 1413 µS cm<sup>−1</sup> a 25 °C; la piseta y el papel tissue. Tampoco se dice cuánta solución 0,100 M preparar. Las diluciones piden entre 80 y 100 mL de cada una y hay que sumar los enjuagues y la medida: conviene partir de 250 mL.</p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 31.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 31.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma según clasificación habitual</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
-    <article class="fds"><h4>Ácido acético 0,1 M y soluciones reguladoras de acetato (CH<sub>3</sub>COOH/CH<sub>3</sub>COO<sup>−</sup>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma a esta concentración</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna o H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Ácido acético 0,1 M y soluciones reguladoras de acetato (CH<sub>3</sub>COOH/CH<sub>3</sub>COO<sup>−</sup>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma a esta concentración</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>“Ninguna o H319”.</b> Una ficha comercial de ácido acético (Lovibond) asigna H319, irritación ocular grave, a las soluciones de 10 % a 25 %. La 0,1 M tiene 0,6 %, así que por concentración le corresponde “ninguna”. Lo que sí es peligroso es el ácido glacial si se usa para preparar la 0,100 M: es corrosivo e inflamable, y su hoja no está en este capítulo.</p></div>
+  <div class="nota extra"><p><b>Cuidado con el ácido acético glacial,</b> si se usa para preparar la solución 0,100 M: es corrosivo e inflamable, y su hoja no está en este capítulo.</p></div>
 
 </section>
 
@@ -548,22 +556,22 @@ sub,sup{line-height:0}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 31</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-31-1"><div class="escena" id="fig311"></div>
     <figcaption><b>Figura 31.1:</b> Conductividad molar de un electrolito fuerte y de uno débil.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Sobre la figura 31.1.</b> Se redibujó con los datos del original. La curva del ácido acético está bien ubicada. La del NaCl tiene dos detalles: sus puntos están a distancias iguales y no caen en las concentraciones de la práctica (<span class="raiz">√<i>c</i></span> = 0,032; 0,045; 0,071; 0,10; 0,14; 0,22 y 0,32), y la línea de puntos corta el eje cerca de 129, cuando el valor de tabla que da 31.8 es 126,4 S cm<sup>2</sup> mol<sup>−1</sup>.</p></div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Calibrar el conductímetro con su patrón. Medir la conductividad del agua destilada (<i>κ</i><sub>agua</sub>).<br><a class="ir no-print" href="#sim-mesa">Calibrar en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Preparar por diluciones sucesivas soluciones de 0,1; 0,05; 0,02; 0,01; 0,005; 0,002 y 0,001 M de cada electrolito.<br><a class="ir no-print" href="#sim-mesa">Planear las diluciones →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir la conductividad de cada solución, de la más diluida a la más concentrada, enjuagando la celda dos veces con la solución que se va a medir. Registrar la temperatura.<br><a class="ir no-print" href="#sim-mesa">Medirlas →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Preparar por diluciones sucesivas soluciones de 0,1; 0,05; 0,02; 0,01; 0,005; 0,002 y 0,001 M de cada electrolito. Llevar a 100 mL con agua: 50, 20 y 10 mL de la 0,1 M (dan 0,05; 0,02 y 0,01 M) y, después, 10 mL de cada una de esas tres (dan 0,005; 0,002 y 0,001 M).<br><a class="ir no-print" href="#sim-mesa">Planear las diluciones →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir la conductividad de cada solución, de la más diluida a la más concentrada, enjuagando la celda dos veces con la solución que se va a medir. Medir primero la serie del ácido acético y después la del NaCl. Medir a 25 °C, en un baño, y registrar la temperatura.<br><a class="ir no-print" href="#sim-mesa">Medirlas →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>¿Alcanza la solución 0,01 M?</b> El paso 2 no da los volúmenes. Con pipetas de 10 mL y matraces de 100 mL, lo más directo es sacar 0,005; 0,002 y 0,001 M de la 0,01 M: se van 50 + 20 + 10 = 80 mL y quedan 20 mL, muy poco para dos enjuagues y una medida en un vaso de 50 mL. Hay otra forma: diluir diez veces cada una de las anteriores (10 mL de la 0,05 M dan 0,005 M; 10 mL de la 0,02 M, 0,002 M; 10 mL de la 0,01 M, 0,001 M). Se pipetea menos y sobran 90 mL de cada una.</p></div>
-  <div class="nota extra obs"><p><b>Al pasar de un electrolito al otro.</b> El orden de menor a mayor protege dentro de cada serie, pero no en el cambio: la última de NaCl (0,1 M, unos 10 700 µS cm<sup>−1</sup>) queda justo antes del ácido acético 0,001 M (unos 49 µS cm<sup>−1</sup>). Basta que quede una parte en mil de la primera para sumar 11 µS cm<sup>−1</sup>, más de un 20 %. Conviene medir primero todo el ácido acético, o enjuagar varias veces con agua destilada hasta volver a leer <i>κ</i><sub>agua</sub>.</p></div>
-  <div class="nota extra obs"><p><b>La compensación de temperatura no sirve igual para los dos.</b> Lo habitual es que el aparato corrija cerca de 2 % por grado, un valor típico de las sales. En los ácidos el cambio es menor (de 1,0 a 1,6 % por grado). Si se mide a 20 °C, la corrección se pasa: se estima que <i>K</i><sub>a</sub> sale cerca de un 6 % alta. Como 390,7 y 126,4 valen a 25 °C, lo mejor es medir a 25 °C en un baño. Probalo en <a href="#sim-err">¿Qué error se nota?</a></p></div>
+  
+  <div class="nota extra"><p><b>Si hay que medir en el otro orden,</b> enjuagar la celda varias veces con agua destilada hasta volver a leer <i>κ</i><sub>agua</sub>.</p></div>
+  <div class="nota extra"><p><b>Qué pasa si no se llega a 25 °C.</b> A 20 °C, la compensación de 2 % por grado se pasa con el ácido acético, y se estima que <i>K</i><sub>a</sub> sale cerca de un 6 % alta. Probalo en <a href="#sim-err">¿Qué error se nota?</a></p></div>
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="31.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 31</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>Las soluciones son diluidas y de bajo riesgo. Enjuagar la celda con agua destilada al terminar y guardarla según las indicaciones del fabricante. Las soluciones se descartan con abundante agua.</p>
+  <p>Las soluciones son diluidas y de bajo riesgo. Enjuagar la celda con agua destilada al terminar y guardarla según las indicaciones del fabricante. Las soluciones de NaCl se descartan con abundante agua. Las de ácido acético se neutralizan antes con bicarbonato (pH 6 a 9).</p>
 
 </section>
 
@@ -587,10 +595,10 @@ sub,sup{line-height:0}
       <tbody><tr><th scope="row">0,001</th><td class="num"><input id="rc0" data-guardar inputmode="decimal" aria-label="raíz de c para 0,001 M"></td><td class="num"><input id="kn0" data-guardar inputmode="decimal" aria-label="kappa del NaCl 0,001 M"></td><td class="num"><input id="ln0" data-guardar inputmode="decimal" aria-label="conductividad molar del NaCl 0,001 M"></td><td class="num"><input id="ka0" data-guardar inputmode="decimal" aria-label="kappa del ácido acético 0,001 M"></td><td class="num"><input id="la0" data-guardar inputmode="decimal" aria-label="conductividad molar del ácido acético 0,001 M"></td></tr><tr><th scope="row">0,002</th><td class="num"><input id="rc1" data-guardar inputmode="decimal" aria-label="raíz de c para 0,002 M"></td><td class="num"><input id="kn1" data-guardar inputmode="decimal" aria-label="kappa del NaCl 0,002 M"></td><td class="num"><input id="ln1" data-guardar inputmode="decimal" aria-label="conductividad molar del NaCl 0,002 M"></td><td class="num"><input id="ka1" data-guardar inputmode="decimal" aria-label="kappa del ácido acético 0,002 M"></td><td class="num"><input id="la1" data-guardar inputmode="decimal" aria-label="conductividad molar del ácido acético 0,002 M"></td></tr><tr><th scope="row">0,005</th><td class="num"><input id="rc2" data-guardar inputmode="decimal" aria-label="raíz de c para 0,005 M"></td><td class="num"><input id="kn2" data-guardar inputmode="decimal" aria-label="kappa del NaCl 0,005 M"></td><td class="num"><input id="ln2" data-guardar inputmode="decimal" aria-label="conductividad molar del NaCl 0,005 M"></td><td class="num"><input id="ka2" data-guardar inputmode="decimal" aria-label="kappa del ácido acético 0,005 M"></td><td class="num"><input id="la2" data-guardar inputmode="decimal" aria-label="conductividad molar del ácido acético 0,005 M"></td></tr><tr><th scope="row">0,010</th><td class="num"><input id="rc3" data-guardar inputmode="decimal" aria-label="raíz de c para 0,010 M"></td><td class="num"><input id="kn3" data-guardar inputmode="decimal" aria-label="kappa del NaCl 0,010 M"></td><td class="num"><input id="ln3" data-guardar inputmode="decimal" aria-label="conductividad molar del NaCl 0,010 M"></td><td class="num"><input id="ka3" data-guardar inputmode="decimal" aria-label="kappa del ácido acético 0,010 M"></td><td class="num"><input id="la3" data-guardar inputmode="decimal" aria-label="conductividad molar del ácido acético 0,010 M"></td></tr><tr><th scope="row">0,020</th><td class="num"><input id="rc4" data-guardar inputmode="decimal" aria-label="raíz de c para 0,020 M"></td><td class="num"><input id="kn4" data-guardar inputmode="decimal" aria-label="kappa del NaCl 0,020 M"></td><td class="num"><input id="ln4" data-guardar inputmode="decimal" aria-label="conductividad molar del NaCl 0,020 M"></td><td class="num"><input id="ka4" data-guardar inputmode="decimal" aria-label="kappa del ácido acético 0,020 M"></td><td class="num"><input id="la4" data-guardar inputmode="decimal" aria-label="conductividad molar del ácido acético 0,020 M"></td></tr><tr><th scope="row">0,050</th><td class="num"><input id="rc5" data-guardar inputmode="decimal" aria-label="raíz de c para 0,050 M"></td><td class="num"><input id="kn5" data-guardar inputmode="decimal" aria-label="kappa del NaCl 0,050 M"></td><td class="num"><input id="ln5" data-guardar inputmode="decimal" aria-label="conductividad molar del NaCl 0,050 M"></td><td class="num"><input id="ka5" data-guardar inputmode="decimal" aria-label="kappa del ácido acético 0,050 M"></td><td class="num"><input id="la5" data-guardar inputmode="decimal" aria-label="conductividad molar del ácido acético 0,050 M"></td></tr><tr><th scope="row">0,100</th><td class="num"><input id="rc6" data-guardar inputmode="decimal" aria-label="raíz de c para 0,100 M"></td><td class="num"><input id="kn6" data-guardar inputmode="decimal" aria-label="kappa del NaCl 0,100 M"></td><td class="num"><input id="ln6" data-guardar inputmode="decimal" aria-label="conductividad molar del NaCl 0,100 M"></td><td class="num"><input id="ka6" data-guardar inputmode="decimal" aria-label="kappa del ácido acético 0,100 M"></td><td class="num"><input id="la6" data-guardar inputmode="decimal" aria-label="conductividad molar del ácido acético 0,100 M"></td></tr></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 31.1:</b> Conductividades y conductividades molares (S cm<sup>2</sup> mol<sup>−1</sup>). <i>κ</i><sub>agua</sub> = <input class="en-linea" id="kw" data-guardar inputmode="decimal" aria-label="Conductividad del agua"> µS cm<sup>−1</sup>.</p>
   </div>
-  <div data-informe="Dato agregado al cuadro 31.1 (complementario)" data-orden="2"><div class="tabla-wrap"><table class="reg" style="min-width:0"><tbody><tr><th scope="row"><span class="tag">Complementario</span> Temperatura (°C)</th><td class="num"><input id="temp" data-guardar inputmode="decimal" aria-label="Temperatura"></td></tr></tbody></table></div></div>
+  <div data-informe="Temperatura de las soluciones" data-orden="2"><div class="tabla-wrap"><table class="reg" style="min-width:0"><tbody><tr><th scope="row">Temperatura (°C)</th><td class="num"><input id="temp" data-guardar inputmode="decimal" aria-label="Temperatura"></td></tr></tbody></table></div></div>
   <div class="botones no-print"><button class="btn sm" type="button" id="c-ver"><span>Verificar <i>Λ</i><sub>m</sub> y <span class="raiz">√<i>c</i></span></span></button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button><button class="btn warn sm" type="button" id="c-borrar">Vaciar los cuadros</button></div>
   <div class="explain no-print" id="c-fb" aria-live="polite" style="margin-top:10px">Anotá <i>κ</i> tal como la leés, sin restar el agua. La resta se hace al calcular <i>Λ</i><sub>m</sub>.</div>
-  <div class="nota extra obs"><p><b>Atención a las unidades y a la temperatura.</b> El cuadro pide µS cm<sup>−1</sup>, pero con las soluciones concentradas de NaCl muchos aparatos pasan solos a mS cm<sup>−1</sup>: 10,67 mS cm<sup>−1</sup> se anota 10 670. Además, el paso 3 pide registrar la temperatura y el cuadro no tiene dónde: se agregó un renglón.</p></div>
+  <div class="nota extra"><p><b>Atención a las unidades.</b> El cuadro pide µS cm<sup>−1</sup>, pero con las soluciones concentradas de NaCl muchos aparatos pasan solos a mS cm<sup>−1</sup>: 10,67 mS cm<sup>−1</sup> se anota 10 670.</p></div>
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="3" style="margin-top:24px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Patrón usado, orden de medida, tiempo hasta que la lectura se estabiliza, burbujas en la celda, compensación encendida o apagada…"></textarea></div>
 
 </section>
@@ -599,8 +607,8 @@ sub,sup{line-height:0}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 31</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Restar a cada medición la conductividad del agua. Con <i>κ</i> en µS cm<sup>−1</sup> y <i>c</i> en mol L<sup>−1</sup>: <i>Λ</i><sub>m</sub> = <i>κ</i> × 10<sup>−3</sup>/<i>c</i> (en S cm<sup>2</sup> mol<sup>−1</sup>).</p>
   <p><b>Ejemplo.</b> Si el ácido acético 0,010 M tiene <i>κ</i> = 160 µS cm<sup>−1</sup>: <i>Λ</i><sub>m</sub> = 160 × 10<sup>−3</sup>/0,010 = 16,0; <i>α</i> = 16,0/390,7 = 0,041 y <i>K</i><sub>a</sub> = 0,010 × 0,041<sup>2</sup>/(1 − 0,041) = 1,75 × 10<sup>−5</sup>.</p>
-  <p><b>Fuentes de error:</b> conductividad del agua y CO<sub>2</sub> disuelto (importantes en las soluciones más diluidas), errores acumulados en las diluciones, temperatura y celda mal enjuagada.</p>
-  <div class="nota extra obs"><p><b>Restar toda la <i>κ</i><sub>agua</sub> es correcto para el NaCl, pero no del todo para el ácido acético.</b> El agua destilada conduce por dos motivos: restos de sales y CO<sub>2</sub> del aire, que forma algo de H<sup>+</sup> y HCO<sub>3</sub><sup>−</sup> (cerca de 1 µS cm<sup>−1</sup>). En la solución de ácido acético hay mucho más H<sup>+</sup>, y ese equilibrio retrocede: el aporte del CO<sub>2</sub> casi desaparece. Al restarlo igual, se descuenta algo que no está. Con <i>κ</i><sub>agua</sub> = 1,8 µS cm<sup>−1</sup>, a 0,001 M <i>K</i><sub>a</sub> sale un 4 % baja; sin restar nada saldría un 4 % alta. A partir de 0,01 M el efecto es de un 1 % o menos. Es una estimación hecha con las constantes del equilibrio. El cuadro sigue el criterio del manual.</p></div>
+  <p><b>Fuentes de error:</b> conductividad del agua y CO<sub>2</sub> disuelto (importantes en las soluciones más diluidas), errores acumulados en las diluciones, temperatura y celda mal enjuagada. En el ácido acético 0,001 M, restar toda la conductividad del agua descuenta de más y puede dejar <i>K</i><sub>a</sub> un 4 % baja.</p>
+  <div class="nota extra"><p><b>Por qué en el ácido se descuenta de más.</b> El agua destilada conduce por restos de sales y por el CO<sub>2</sub> del aire, que forma algo de H<sup>+</sup> y HCO<sub>3</sub><sup>−</sup> (cerca de 1 µS cm<sup>−1</sup>). En la solución de ácido acético hay mucho más H<sup>+</sup>, y ese equilibrio retrocede. A partir de 0,01 M el efecto es de un 1 % o menos. En el NaCl la resta es correcta.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">La cuenta, paso a paso</h3>
     <div class="se-ctl" style="margin-top:0"><label class="campo"><span><i>κ</i> medida (µS cm<sup>−1</sup>)</span><input id="pp-k" inputmode="decimal" value="160"></label><label class="campo"><span><i>κ</i><sub>agua</sub> (µS cm<sup>−1</sup>)</span><input id="pp-w" inputmode="decimal" value="0"></label><label class="campo"><span><i>c</i> (mol L<sup>−1</sup>)</span><input id="pp-c" inputmode="decimal" value="0,010"></label></div>
@@ -623,13 +631,13 @@ sub,sup{line-height:0}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="31.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 31</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar <i>Λ</i><sub>m</sub> en función de <span class="raiz">√<i>c</i></span> para ambos electrolitos. Para el NaCl, ajustar la recta y obtener <i>Λ</i><sup>0</sup><sub>m</sub> por extrapolación (valor de tabla: 126,4 S cm<sup>2</sup> mol<sup>−1</sup>). Para el ácido acético, mostrar que no puede extrapolarse y calcular <i>K</i><sub>a</sub> a cada concentración.</p>
-  <div class="botones no-print"><span class="note">Puntos de NaCl para la recta:</span><div class="seg" id="g-seg"><button type="button" data-n="7">los siete</button><button type="button" data-n="5">hasta 0,02 M</button><button type="button" data-n="4">hasta 0,01 M</button></div></div>
+  <p>Graficar <i>Λ</i><sub>m</sub> en función de <span class="raiz">√<i>c</i></span> para ambos electrolitos. Para el NaCl, ajustar la recta con las soluciones de hasta 0,01 M y obtener <i>Λ</i><sup>0</sup><sub>m</sub> por extrapolación (valor de tabla: 126,4 S cm<sup>2</sup> mol<sup>−1</sup>). Para el ácido acético, mostrar que no puede extrapolarse y calcular <i>K</i><sub>a</sub> a cada concentración.</p>
+  <div class="botones no-print"><span class="note">Puntos de NaCl para la recta:</span><div class="seg" id="g-seg"><button type="button" data-n="4">hasta 0,01 M</button><button type="button" data-n="5">hasta 0,02 M</button><button type="button" data-n="7">los siete</button></div></div>
   <div data-informe="Conductividad molar en función de la raíz de c (31.8)" data-orden="5">
     <figure class="grafico ancho" id="graf-l" style="margin:12px 0 0"></figure>
     <p class="note" id="l-txt" style="margin-top:10px"></p>
   </div>
-  <div class="nota extra obs"><p><b>¿Con qué puntos se ajusta la recta?</b> El fundamento aclara que la ley de Kohlrausch vale para soluciones diluidas, pero acá se pide una sola recta sin decir con qué puntos. Hasta 0,1 M los datos se curvan: con valores de bibliografía, la recta de los siete puntos corta el eje en 125,1 S cm<sup>2</sup> mol<sup>−1</sup> (1 % baja) y la de los cuatro más diluidos, en 126,1. Conviene ajustar solo hasta 0,01 M y mostrar los demás.</p></div>
+  
   <div data-informe="Ka a cada concentración (31.8)" data-orden="6">
     <figure class="grafico ancho" id="graf-k" style="margin:18px 0 0"></figure>
     <p class="note" id="k-txt" style="margin-top:10px"></p>
@@ -673,7 +681,7 @@ sub,sup{line-height:0}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 31, pp. 123–126, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -681,7 +689,7 @@ sub,sup{line-height:0}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -771,7 +779,7 @@ sub,sup{line-height:0}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1343,8 +1351,8 @@ sub,sup{line-height:0}
 /* =========================================================
    FQ-031 · Conductividad molar de electrolitos fuertes y débiles
    (Tomo II, capítulo 31) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1367,10 +1375,10 @@ sub,sup{line-height:0}
   /* =======================================================
      Modelo
      ======================================================= */
-  // Del manual
+  // De la práctica
   const C = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1], CT = ['0,001', '0,002', '0,005', '0,01', '0,02', '0,05', '0,1'];
   const L_H = 349.8, L_AC = 40.9, L0HAC = 390.7, L0NACL = 126.4, KA_EJ = 1.75e-5;
-  // No son del manual
+  // No son de la práctica
   const KA0 = 1.75e-5;
   /** Λm del NaCl a 25 °C (ajuste de TGL-010 a datos de bibliografía). */
   const lamNaCl = c => 126.45 - 88.5 * Math.sqrt(c) / (1 + 1.3 * Math.sqrt(c));
@@ -1419,6 +1427,7 @@ sub,sup{line-height:0}
   }
   $('#galeria-materiales').innerHTML = [[null, 'Conductímetro con compensación de temperatura', `<g transform="translate(2 40) scale(.6)">${aparato(0, 0, 'κ (µS/cm)', '1413')}</g>`], [null, 'Celda de conductividad', `<g transform="translate(50 14) scale(1.1)">${celda(0, 0)}</g>`], ['matrazAforado', 'Matraces aforados de 100 mL'], ['pipetaAforada', 'Pipetas aforadas de 10 mL'], [null, 'Propipeta', '<ellipse cx="50" cy="46" rx="24" ry="26" fill="#C2452D" stroke="#8F2F1E" stroke-width="1.5"/><rect x="45" y="70" width="10" height="50" rx="3" fill="#C2452D" stroke="#8F2F1E" stroke-width="1.3"/><circle cx="50" cy="34" r="4" fill="#8F2F1E"/><circle cx="38" cy="54" r="4" fill="#8F2F1E"/><circle cx="50" cy="92" r="4" fill="#8F2F1E"/>'], ['vaso', 'Vasos de 50 mL'], [null, 'Termómetro', termo(50, 8, 124, .55)]]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t}</div>`).join('');
+  $('#galeria-materiales').insertAdjacentHTML('beforeend', `<div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M30 48 Q30 40 40 38 V24 H60 V38 Q70 40 70 48 V126 Q70 132 64 132 H36 Q30 132 30 126 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.2"/><rect x="37" y="12" width="26" height="14" rx="2" fill="#1E6B57"/><rect x="31.5" y="74" width="37" height="34" fill="#fff" stroke="#5F7F93"/><text x="50" y="89" text-anchor="middle" style="font:600 8.5px IBM Plex Sans,sans-serif">KCl</text><text x="50" y="102" text-anchor="middle" style="font:600 7.6px IBM Plex Sans,sans-serif">0,01 M</text></svg>Patrón de KCl 0,01 M</div><div>${LD.svg.pieza('banoTermostatico')}Baño a 25 °C</div><div>${LD.svg.pieza('piseta')}Piseta</div>`);
 
   /* ---------- Figura 31.1 (redibujo; datos y textos del original) ---------- */
   (function figura() {
@@ -1435,15 +1444,15 @@ sub,sup{line-height:0}
     for (let v = 0; v <= 140; v += 10) s += `<path d="M451 ${Y(v)} h5" stroke="#16222A" stroke-width="1.5"/>` + T(447, Y(v) + 5, v, 'end', 13.5);
     ['0,00', '0,05', '0,10', '0,15', '0,20', '0,25', '0,30', '0,35'].forEach((t, i) => { s += `<path d="M${X(i * .05)} 436 v6" stroke="#16222A" stroke-width="1.5"/>` + T(X(i * .05), 458, t, 0, 13.5); });
     s += `<text class="f-t" transform="translate(402 296) rotate(-90)" text-anchor="middle" style="font-size:16px"><tspan font-style="italic">Λ</tspan><tspan font-size="11" dy="4">m</tspan><tspan dy="-4"> (S·cm²·mol⁻¹)</tspan></text>` + `<text class="f-t" x="650" y="484" text-anchor="middle" style="font-size:16px"><tspan font-style="italic">√c</tspan> (mol/L)<tspan font-size="11" dy="-6">1/2</tspan></text>`;
-    const N = [[.037, 124], [.074, 120], [.113, 116.5], [.153, 113], [.2, 109], [.25, 106], [.31, 103]], A = [[.031, 47], [.045, 34], [.073, 22], [.107, 15], [.15, 11], [.225, 8], [.32, 6]];
-    s += `<path d="M${X(0)} ${Y(129)} L${X(.037)} ${Y(124)}" stroke="${AZ}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    const N = [.001, .002, .005, .01, .02, .05, .1].map(c => [Math.sqrt(c), lamNaCl(c)]), A = [[.031, 47], [.045, 34], [.073, 22], [.107, 15], [.15, 11], [.225, 8], [.32, 6]];
+    s += `<path d="M${X(0)} ${Y(126.4)} L${X(N[0][0])} ${Y(N[0][1])}" stroke="${AZ}" stroke-width="2" stroke-dasharray="4 3"/>`;
     [[N, AZ], [A, RJ]].forEach(([P, c]) => { s += `<path d="${P.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/>` + P.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#fff" stroke="${c}" stroke-width="2.2"/>`).join(''); });
     s += caja(692, 130, 192, 84) + [['NaCl', '(electrolito fuerte)', AZ], ['Ácido acético', '(electrolito débil)', RJ]].map((q, i) => `<path d="M702 ${149 + i * 38} h38" stroke="${q[2]}" stroke-width="2.2"/><circle cx="721" cy="${149 + i * 38}" r="4.5" fill="#fff" stroke="${q[2]}" stroke-width="2.2"/>` + T(748, 153 + i * 38, q[0], 'start', 14) + T(748, 169 + i * 38, q[1], 'start', 12.5)).join('');
     const av = (x, y) => `<path d="M${x} ${y} L${x + 36} ${y + 62} H${x - 36} Z" fill="#fff" stroke="#D0021B" stroke-width="7" stroke-linejoin="round"/><text x="${x}" y="${y + 55}" text-anchor="middle" style="font:700 42px var(--sans)" fill="#D0021B">!</text>`;
     s += marco(4, 514, 388, 146, '#D0021B') + av(52, 552) + ['Enjuagar la celda', 'con la solución', 'que se va a medir.'].map((t, i) => T(98, 566 + i * 25, t, 'start', 18)).join('') + vaso(276, 552, 100, 94, 70) + `<g transform="translate(326 524) scale(.98)">${celda(0, 0)}</g>` + fl('M306 636 Q284 638 286 616', AZ) + fl('M346 636 Q368 638 366 616', AZ);
     const er = (x, c) => `<path d="M${x - 11} 534 V568 L${x - 42} 634 Q${x - 46} 648 ${x - 32} 648 H${x + 32} Q${x + 46} 648 ${x + 42} 634 L${x + 11} 568 V534" fill="#F4F9FB" stroke="#5F7F93" stroke-width="2"/><path d="M${x - 25} 598 H${x + 25} L${x + 41} 634 Q${x + 45} 647 ${x + 32} 647 H${x - 32} Q${x - 45} 647 ${x - 41} 634 Z" fill="${c}"/><path d="M${x - 14} 532 H${x + 14}" stroke="#5F7F93" stroke-width="4" stroke-linecap="round"/>`;
     s += marco(400, 514, 496, 146, '#D0021B') + av(448, 552) + ['Medir de la solución', 'más diluida a la más', 'concentrada.'].map((t, i) => T(494, 566 + i * 25, t, 'start', 18)).join('') + er(724, '#D9EEF8') + er(842, '#8CC8EA') + fl('M768 580 H794', AZ) + T(724, 617, 'c₁', 0, 15, 'font-style:italic') + T(724, 636, '(más diluida)', 0, 12.5) + T(842, 614, 'c₂', 0, 15, 'font-style:italic') + T(842, 628, '(más', 0, 12) + T(842, 641, 'concentrada)', 0, 12);
-    $('#fig311').innerHTML = `<svg viewBox="0 0 900 664" role="img" aria-label="Conductímetro que marca 160 µS/cm, con la celda de conductividad y el termómetro en la solución electrolítica. Conductividad molar igual a κ sobre c. Gráfico de la conductividad molar en función de la raíz de c: la del NaCl baja poco, de 124 a 103, y se extrapola con línea de puntos; la del ácido acético cae de 47 a 6. Avisos: enjuagar la celda con la solución que se va a medir y medir de la más diluida a la más concentrada.">${s}</svg>`;
+    $('#fig311').innerHTML = `<svg viewBox="0 0 900 664" role="img" aria-label="Conductímetro que marca 160 µS/cm, con la celda de conductividad y el termómetro en la solución electrolítica. Conductividad molar igual a κ sobre c. Gráfico de la conductividad molar en función de la raíz de c: la del NaCl baja poco, de 124 a 107, y se extrapola con línea de puntos hasta 126,4; la del ácido acético cae de 47 a 6. Avisos: enjuagar la celda con la solución que se va a medir y medir de la más diluida a la más concentrada.">${s}</svg>`;
   })();
 
   /* ---------- Portada: iones que van y vienen en un campo alterno; algunos se unen ---------- */
@@ -1490,7 +1499,7 @@ sub,sup{line-height:0}
      Simulador 1: mesada
      ======================================================= */
   const V_MIN = 30, V_ENJ = 10;     // mL para cubrir la celda y para cada enjuague (supuestos)
-  const INI = () => ({ v: 1, ses: { pip: +U(-.012, .012).toFixed(4), cel: +(1 + (Math.random() < .5 ? -1 : 1) * U(.03, .07)).toFixed(3), st: { n: 1 + U(-.002, .002), a: 1 + U(-.002, .002) } }, el: 'n', plan: C.slice(0, 6).map(() => ['', '']), S: { n: null, a: null }, agua: 'dest', T: 25, atc: true, G: null, enj: 'sol2', sel: 'w', prev: null, lect: [], ult: null });
+  const INI = () => ({ v: 1, ses: { pip: +U(-.012, .012).toFixed(4), cel: +(1 + (Math.random() < .5 ? -1 : 1) * U(.03, .07)).toFixed(3), st: { n: 1 + U(-.002, .002), a: 1 + U(-.002, .002) } }, el: 'a', plan: C.slice(0, 6).map(() => ['', '']), S: { n: null, a: null }, agua: 'dest', T: 25, atc: true, G: null, enj: 'sol2', sel: 'w', prev: null, lect: [], ult: null });
   const D = Object.assign(INI(), LD.obtener('mesa', {}));
   const guardar = () => LD.poner('mesa', D);
   $('#sim-mesa').innerHTML = `<h3>Mesada: diluir y medir <span class="tag">Complementario</span></h3>
@@ -1508,12 +1517,12 @@ sub,sup{line-height:0}
         <div class="botones"><button class="btn sm" type="button" data-a="cal">Calibrar con KCl 0,01 M (1413 µS/cm)</button></div>
         <label class="campo">Electrolito<select id="me-el"><option value="n">NaCl</option><option value="a">ácido acético</option></select></label>
         <label class="campo">En el vaso<select id="me-sel"></select></label>
-        <label class="campo">Antes de medir, la celda se enjuaga<select id="me-enj"><option value="sol2">dos veces con la solución (manual)</option><option value="sol1">una vez con la solución</option><option value="agua">con agua, sin secar</option><option value="agua5">varias veces con agua y dos con la solución</option><option value="nada">no se enjuaga</option></select></label>
+        <label class="campo">Antes de medir, la celda se enjuaga<select id="me-enj"><option value="sol2">dos veces con la solución (procedimiento)</option><option value="sol1">una vez con la solución</option><option value="agua">con agua, sin secar</option><option value="agua5">varias veces con agua y dos con la solución</option><option value="nada">no se enjuaga</option></select></label>
         <div class="botones"><button class="btn sm" type="button" data-a="medir">Medir</button><button class="btn ghost sm" type="button" data-a="sube">Serie, de diluida a concentrada</button><button class="btn ghost sm" type="button" data-a="baja">Serie, al revés</button></div></div></div>
     <h4>Lecturas</h4>
     <div class="bitacora" id="me-bit" data-informe="Registro del laboratorio virtual" data-orden="10"></div>
     <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" data-a="pasar">Pasar las lecturas al cuadro 31.1</button><button class="btn warn sm" type="button" id="me-nuevo">Empezar de nuevo</button></div>
-    <p class="modelo"><b>Modelo.</b> ${KP} = <i>c</i> ${LM} más el aporte del agua. <b>Del manual:</b> concentraciones, material, 390,7 y 126,4 S cm<sup>2</sup> mol<sup>−1</sup>. <b>No son del manual:</b> la ${LM} del NaCl (126,45 − 88,5 √<i>c</i>/(1 + 1,3 √<i>c</i>), la misma de TGL-010); la del ácido acético, calculada con ${KA} = 1,75 × 10<sup>−5</sup> termodinámica, actividades de Debye-Hückel y ecuación de Onsager, que da 48,1 a 0,00103 M contra 48,15 publicado; y el agua común, con 0,8 ${US} de sales y 1,0 de CO<sub>2</sub>. Este último casi desaparece en el ácido. Variación por grado: 2,15 % (NaCl), 1,46 % (ácido acético, a partir de sus iones) y 1,93 % (KCl). <b>Supuestos ilustrativos:</b> ${V_MIN} mL para cubrir la celda y ${V_ENJ} mL por enjuague, frasco de 250 mL de cada solución 0,1 M, constante de celda corrida entre 3 y 7 % antes de calibrar, y lo que queda en la celda de la medida anterior (3 % sin enjuagar; 0,1 % con un enjuague; 0,003 % con dos). La solución medida se descarta y no se descuenta del dibujo. No está a escala.</p>`;
+    <p class="modelo"><b>Modelo.</b> ${KP} = <i>c</i> ${LM} más el aporte del agua. <b>Datos de la práctica:</b> concentraciones, material, 390,7 y 126,4 S cm<sup>2</sup> mol<sup>−1</sup>. <b>Valores del modelo:</b> la ${LM} del NaCl (126,45 − 88,5 √<i>c</i>/(1 + 1,3 √<i>c</i>), la misma de TGL-010); la del ácido acético, calculada con ${KA} = 1,75 × 10<sup>−5</sup> termodinámica, actividades de Debye-Hückel y ecuación de Onsager, que da 48,1 a 0,00103 M contra 48,15 publicado; y el agua común, con 0,8 ${US} de sales y 1,0 de CO<sub>2</sub>. Este último casi desaparece en el ácido. Variación por grado: 2,15 % (NaCl), 1,46 % (ácido acético, a partir de sus iones) y 1,93 % (KCl). <b>Supuestos ilustrativos:</b> ${V_MIN} mL para cubrir la celda y ${V_ENJ} mL por enjuague, frasco de 250 mL de cada solución 0,1 M, constante de celda corrida entre 3 y 7 % antes de calibrar, y lo que queda en la celda de la medida anterior (3 % sin enjuagar; 0,1 % con un enjuague; 0,003 % con dos). La solución medida se descarta y no se descuenta del dibujo. No está a escala.</p>`;
   const fbM = (t, mal) => { const e = $('#me-fb'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
   const nomS = k => (k === 'w' ? 'Agua destilada' : `${k[0] === 'n' ? 'NaCl' : 'Ácido acético'} ${CT[+k[1]]} M`);
   const sol = k => { const S = D.S[k[0]]; return S ? S[+k[1]] : null; };
@@ -1535,7 +1544,7 @@ sub,sup{line-height:0}
       for (let i = 5; i >= 0; i--) { const j = +D.plan[i][0], n = Math.round(leer(D.plan[i][1]) / 10); let v = 0; for (let k = 0; k < n; k++) v += 10 + D.ses.pip + .006 * gauss(); S[i] = { c: S[j].c * v / (100 + U(-.06, .06)), q: 100, V0: 100 }; S[j].q -= 10 * n; }
       D.S[el] = S;
     });
-    D.aguaS = D.agua; D.lect = D.lect.filter(r => r.k === 'w'); D.sel = 'n0'; D.el = 'n';
+    D.aguaS = D.agua; D.lect = D.lect.filter(r => r.k === 'w'); D.sel = 'a0'; D.el = 'a';
     const q = C.map((_, i) => i).filter(i => D.S.n[i].q < V_MIN + 2 * V_ENJ);
     fbM(q.length ? `Soluciones listas, pero quedan solo ${q.map(i => `${D.S.n[i].q} mL de ${CT[i]} M`).join(' y ')}: hacen falta unos ${V_MIN + 2 * V_ENJ} para enjuagar dos veces y cubrir la celda. ¿Se puede sacar alguna dilución de otra solución?` : `Soluciones listas: alcanza el volumen de todas para enjuagar y medir. ${D.G ? 'Empezá por la más diluida.' : 'Falta calibrar el conductímetro.'}`, q.length > 0);
   }
@@ -1676,7 +1685,7 @@ sub,sup{line-height:0}
     <div class="sim-grid"><div class="grupo">${Object.keys(SAL).map(k => `<div class="sal"><span><b>${SAL[k][0]}</b>: ${num(valS(k), 1)}</span><div class="seg" role="group" aria-label="${k}" data-s="${k}"><button type="button" data-v="-1">restar</button><button type="button" data-v="0">no usar</button><button type="button" data-v="1">sumar</button></div></div>`).join('')}</div>
       <div class="escena" id="io-f"></div></div>
     <div class="explain" id="io-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Ley de la migración independiente (31.1): cada ion aporta siempre lo mismo a dilución infinita. H<sup>+</sup> y CH<sub>3</sub>COO<sup>−</sup> son los valores del manual. <b>No son del manual:</b> Na<sup>+</sup> 50,1; K<sup>+</sup> 73,5; Cl<sup>−</sup> 76,3 y OH<sup>−</sup> 198 S cm<sup>2</sup> mol<sup>−1</sup>, de tablas a 25 °C. Na<sup>+</sup> + Cl<sup>−</sup> da los 126,4 de 31.8.</p>`;
+    <p class="modelo"><b>Modelo.</b> Ley de la migración independiente (31.1): cada ion aporta siempre lo mismo a dilución infinita. H<sup>+</sup> y CH<sub>3</sub>COO<sup>−</sup> son los valores de la práctica. <b>Valores del modelo:</b> Na<sup>+</sup> 50,1; K<sup>+</sup> 73,5; Cl<sup>−</sup> 76,3 y OH<sup>−</sup> 198 S cm<sup>2</sup> mol<sup>−1</sup>, de tablas a 25 °C. Na<sup>+</sup> + Cl<sup>−</sup> da los 126,4 de 31.8.</p>`;
   function pintarIo() {
     $$('#sim-iones [data-s]').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === SG[g.dataset.s]))));
     const n = { H: 0, Na: 0, K: 0, Cl: 0, Ac: 0 }; let tot = 0; Object.keys(SG).forEach(k => { const v = SG[k]; if (v) { n[SAL[k][1]] += v; n[SAL[k][2]] += v; tot += v * valS(k); } });
@@ -1696,7 +1705,7 @@ sub,sup{line-height:0}
     <div class="escena desliza" id="h-f"></div>
     <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" id="h-ir">Largar</button><label class="campo" style="flex:1;min-width:200px"><span>Mover a mano</span><input type="range" id="h-p" min="0" max="700" step="1" value="0"></label></div>
     <div class="explain" id="h-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Esquema del mecanismo de Grotthuss, muy simplificado: en el agua real la red cambia todo el tiempo y el H<sup>+</sup> se reparte entre varias moléculas. La relación de velocidades es la de las conductividades: 349,8/50,1 = 7,0 (el valor del Na<sup>+</sup> no es del manual).</p>`;
+    <p class="modelo"><b>Modelo.</b> Esquema del mecanismo de Grotthuss, muy simplificado: en el agua real la red cambia todo el tiempo y el H<sup>+</sup> se reparte entre varias moléculas. La relación de velocidades es la de las conductividades: 349,8/50,1 = 7,0.</p>`;
   let raf = 0;
   function pintarH() {
     const p = +$('#h-p').value / 100, N = 8, xa = 60, dx = 84, h = Math.min(p, 7) /* saltos */, na = Math.min(p, 7) / 7;
@@ -1725,7 +1734,7 @@ sub,sup{line-height:0}
      ======================================================= */
   $('#sim-err').innerHTML = `<h3>¿Qué error se nota? <span class="tag">Complementario</span></h3>
     <p>Las dos series sin errores al azar. Introducí un error por vez y mirá cómo cambian ${KA} y la ${L0} del NaCl.</p>
-    <div class="botones" style="margin-bottom:12px" id="er-p"><button class="btn ghost sm" type="button" data-p="0">Como pide el manual</button><button class="btn ghost sm" type="button" data-p="1">Sin restar el agua</button><button class="btn ghost sm" type="button" data-p="2">Agua con sales, sin restar</button><button class="btn ghost sm" type="button" data-p="3">20 °C, con compensación</button><button class="btn ghost sm" type="button" data-p="4">20 °C, sin compensación</button><button class="btn ghost sm" type="button" data-p="5">Restos de NaCl en la celda</button><button class="btn ghost sm" type="button" data-p="6">Mal calibrado (+3 %)</button></div>
+    <div class="botones" style="margin-bottom:12px" id="er-p"><button class="btn ghost sm" type="button" data-p="0">Como pide la práctica</button><button class="btn ghost sm" type="button" data-p="1">Sin restar el agua</button><button class="btn ghost sm" type="button" data-p="2">Agua con sales, sin restar</button><button class="btn ghost sm" type="button" data-p="3">20 °C, con compensación</button><button class="btn ghost sm" type="button" data-p="4">20 °C, sin compensación</button><button class="btn ghost sm" type="button" data-p="5">Restos de NaCl en la celda</button><button class="btn ghost sm" type="button" data-p="6">Mal calibrado (+3 %)</button></div>
     <div class="sim-grid"><figure class="grafico ancho" id="er-g" style="margin:0"></figure><div class="pila">
       <label class="campo">Agua<select id="er-w"><option value="dest">común (1,8 µS/cm)</option><option value="herv">recién hervida (0,9)</option><option value="mala">con sales (9,0)</option></select></label>
       <label class="chk"><input type="checkbox" id="er-r" checked>Restar la conductividad del agua</label>
@@ -1734,7 +1743,7 @@ sub,sup{line-height:0}
       <label class="campo"><span>Error de calibración: <b id="er-cl"></b></span><input type="range" id="er-c" min="-5" max="5" step="1" value="0"></label>
       <label class="campo"><span>Restos de NaCl 0,1 M en la celda al empezar el ácido acético: <b id="er-ml"></b></span><input type="range" id="er-m" min="0" max="20" step="1" value="0"></label></div></div>
     <div class="readouts" id="er-ro" style="margin-top:12px"></div><div class="explain" id="er-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> El de la mesada, sin errores al azar. ${KA} se calcula como en 31.7, con ${L0} = 390,7, y la ${L0} del NaCl, con la recta hasta 0,01 M. Los restos de NaCl afectan solo la primera medida del ácido acético, la de 0,001 M: se supone que los enjuagues siguientes terminan de limpiar la celda. La calibración se supone hecha a 25 °C. <b>No son del manual</b> los tamaños de los errores.</p>`;
+    <p class="modelo"><b>Modelo.</b> El de la mesada, sin errores al azar. ${KA} se calcula como en 31.7, con ${L0} = 390,7, y la ${L0} del NaCl, con la recta hasta 0,01 M. Los restos de NaCl afectan solo la primera medida del ácido acético, la de 0,001 M: se supone que los enjuagues siguientes terminan de limpiar la celda. La calibración se supone hecha a 25 °C. <b>Valores del modelo:</b> los tamaños de los errores.</p>`;
   function calcE(o) {
     const w = AGUA[o.w][0] + AGUA[o.w][1], g = 1 + o.c / 100, v = (k, tc) => k * (1 + tc * (o.T - 25)) / (o.a ? 1 + .02 * (o.T - 25) : 1) * g, vw = o.r ? v(w, TC.w) : 0;
     const La = C.map((c, i) => (v(kSol('a', c, o.w), TC.a) + (i ? 0 : v(o.m / 1e4 * 1000 * .1 * lamNaCl(.1), TC.n)) - vw) / 1000 / c), Ln = C.map(c => (v(kSol('n', c, o.w), TC.n) - vw) / 1000 / c);
@@ -1803,7 +1812,7 @@ sub,sup{line-height:0}
   });
 
   function resultados() {
-    const nf = LD.obtener('ajuste', 7); $$('#g-seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === nf)));
+    const nf = LD.obtener('ajuste', 4); $$('#g-seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === nf)));
     const N = C.map((c, i) => [Math.sqrt(c), campo('ln' + i), i]).filter(p => p[1] > 0), A = C.map((c, i) => [Math.sqrt(c), campo('la' + i), i]).filter(p => p[1] > 0), g = $('#graf-l'), tx = $('#l-txt');
     if (N.length + A.length < 2) { g.innerHTML = '<div class="graf-vacio">Completá al menos dos valores de Λm en el cuadro 31.1 para ver el gráfico.</div>'; tx.textContent = ''; }
     else {

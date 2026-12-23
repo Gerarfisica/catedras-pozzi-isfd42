@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -480,7 +488,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -528,45 +536,46 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="23.3, 23.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 23</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Erlenmeyers de 100 mL, probetas de 10 mL y 50 mL (una para cada solución), papel blanco con una cruz negra marcada, cronómetro y termómetro.</p>
-  <p><b>Reactivos.</b> Tiosulfato de sodio 0,15 M, HCl 2,0 M y agua destilada.</p>
+  <p><b>Materiales.</b> Erlenmeyers de 100 mL iguales entre sí, probetas de 10 mL y 50 mL (una para cada solución), papel blanco con una cruz negra marcada, cronómetro y termómetro, papel indicador y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Tiosulfato de sodio 0,15 M, HCl 2,0 M, 1,0 M y 0,5 M (por dilución del primero), bicarbonato de sodio y agua destilada.</p>
   <figure><div class="galeria" id="galeria"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Lo que falta en la lista.</b> (1) HCl 1,0 M y 0,5 M, que se usan en la parte 2; se preparan diluyendo el de 2,0 M. (2) Los anteojos y el bicarbonato que pide 23.5, y papel indicador para controlar la neutralización. (3) Los erlenmeyers tienen que ser iguales entre sí: con otro diámetro cambia la profundidad del líquido y, con ella, el tiempo.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 23.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 23.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Tiosulfato de sodio pentahidratado (Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Ácido clorhídrico y ácido sulfúrico diluidos (0,1 N a 1 N) (HCl, H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd><dt>Indicaciones de peligro</dt><dd>H290; H314 o H315/H319 según concentración (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Ácido clorhídrico y ácido sulfúrico diluidos (0,1 N a 2 N) (HCl, H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd><dt>Indicaciones de peligro</dt><dd>H290; H314 o H315/H319 según concentración (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Dióxido de azufre (SO<sub>2</sub>), el gas que se forma</h4><dl><dt>Pictogramas</dt><dd>GHS05 (corrosivo), GHS06 (toxicidad aguda)</dd><dt>Indicaciones de peligro</dt><dd>H331, H314</dd><dt>Estado de verificación</dt><dd>según el INRS; confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Dos ausencias en las fichas.</b> (1) La del ácido cubre de 0,1 N a 1 N y acá se usa 2,0 M (cerca de 7 % de HCl). Sigue por debajo del 10 % desde el que rigen H315, H319 y H335 (<a href="https://isolab.ess.washington.edu//laboratory/safety/sds/hydrochloric-acid.pdf" target="_blank" rel="noopener">ficha con los límites</a>); los anteojos se usan igual. (2) No hay ficha del dióxido de azufre, que es el producto más peligroso: H331 (tóxico si se inhala) y H314 (quemaduras graves), según el <a href="https://inrs.fr/dam/jcr:f327b56e-08a2-4b8b-828f-bdbab34a45c9/FicheTox_41.pdf" target="_blank" rel="noopener">INRS</a>.</p></div>
+  <div class="nota extra"><p><b>El HCl 2,0 M</b> tiene cerca de 7 %: está por debajo del 10 % desde el que rigen H315, H319 y H335. Los anteojos se usan igual.</p></div>
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="23.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 23</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure id="figura-23-1"><div class="fig231" id="fig231"></div><figcaption><b>Figura 23.1:</b> Reacción del tiosulfato con ácido: tiempo hasta que desaparece la cruz.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Los números de la figura son un caso ideal, no una medición.</b> Los cinco tiempos cumplen exactamente <i>t</i> = 2,00/[S<sub>2</sub>O<sub>3</sub><sup>2−</sup>]. Además, sus concentraciones (0,020 a 0,100 M) no son las del cuadro 23.1, que van de 0,027 a 0,136 M. No uses esa tabla para controlar tus tiempos.</p></div>
+  <figure id="figura-23-1"><div class="fig231" id="fig231"></div><figcaption><b>Figura 23.1:</b> Reacción del tiosulfato con ácido: tiempo hasta que desaparece la cruz. Los tiempos son datos de muestra de una guía de Flinn Scientific con los mismos volúmenes; los tuyos pueden ser distintos.</figcaption></figure>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <p class="parte"><span class="num">Parte 1</span>Efecto de la concentración de tiosulfato</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar en el erlenmeyer el volumen de tiosulfato y de agua indicado en la tabla 23.1 (volumen total, 50 mL) y apoyarlo sobre la cruz.</div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar de una vez 5 mL de HCl 2,0 M, poner en marcha el cronómetro y agitar suavemente.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Mirando desde arriba, detener el cronómetro cuando la cruz deje de verse. Registrar el tiempo.<br><a class="ir no-print" href="#sim-cruz">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir con las demás mezclas, a la misma temperatura.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar en el erlenmeyer el volumen de tiosulfato y de agua indicado en la tabla 23.1 (volumen total, 50 mL sin el ácido; 55 mL con él) y apoyarlo sobre la cruz.</div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar de una vez 5 mL de HCl 2,0 M, sin tocar el líquido con la probeta, poner en marcha el cronómetro y agitar suavemente.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Mirando desde arriba, detener el cronómetro cuando la cruz deje de verse. Registrar el tiempo y neutralizar enseguida, como indica 23.5.<br><a class="ir no-print" href="#sim-cruz">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir con las demás mezclas, a la misma temperatura. Hacer cada una por duplicado, medir la temperatura de cada mezcla y enjuagar el erlenmeyer entre ensayos.</div></li>
   </ol>
   <p class="parte"><span class="num">Parte 2</span>Efecto de la concentración de ácido</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir con 50 mL de tiosulfato 0,15 M sin diluir y 5 mL de HCl de distintas concentraciones (2,0; 1,0 y 0,5 M).</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Dos volúmenes totales.</b> El paso 1 habla de 50 mL, antes de agregar el ácido. Las concentraciones se calculan sobre 55 mL, con el ácido incluido, como aclara el cuadro 23.1.</p></div>
-  <div class="nota extra obs"><p><b>Detalles que cambian el resultado.</b> (1) El manual no pide repetir cada mezcla: conviene hacerlas por duplicado, porque el final depende del ojo. (2) La primera mezcla tarda unos 20 s: un segundo de demora entre volcar el ácido y arrancar el cronómetro ya es un 5 %. (3) La probeta del ácido no puede tocar el tiosulfato, porque la reacción empezaría antes. (4) Hay que enjuagar el erlenmeyer apenas termina cada ensayo: el azufre deja una película que enturbia el siguiente.</p></div>
+  
+  <div class="nota extra"><p><b>El primer segundo pesa.</b> La primera mezcla tarda unos 20 s: un segundo de demora entre volcar el ácido y arrancar el cronómetro ya es un 5 %.</p></div>
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="23.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 23</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">La reacción libera dióxido de azufre, de olor picante e irritante: <b>trabajar con buena ventilación y no oler los erlenmeyers</b>.</p>
-  <p>El HCl 2 M es irritante: usar anteojos de seguridad. Residuos: neutralizar el contenido con bicarbonato, dejar decantar el azufre, descartar el líquido con abundante agua y el azufre como residuo sólido.</p>
+  <p class="lead">La reacción libera dióxido de azufre, de olor picante e irritante: <b>trabajar con buena ventilación y no oler los erlenmeyers</b>. Si se siente el olor, ya se superó el límite recomendado. Las personas con asma son más sensibles: para ellas, trabajar en campana o a menor escala, o no participar del ensayo.</p>
+  <p>El HCl 2 M es irritante: usar anteojos de seguridad. Residuos: apenas se registra cada tiempo, neutralizar el contenido con bicarbonato (0,84 g por mezcla con HCl 2,0 M), de a poco porque burbujea; controlar con papel indicador, dejar decantar el azufre, descartar el líquido con abundante agua y el azufre como residuo sólido.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de los párrafos anteriores.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Falta decir cuándo neutralizar: apenas se registra el tiempo.</b> Cuando la cruz desaparece reaccionó muy poco tiosulfato, pero la reacción sigue. Un erlenmeyer olvidado sobre la mesa puede formar decenas de veces más dióxido de azufre que durante la medición (estimado). Para neutralizar los 10 mmol de ácido de cada mezcla con HCl 2,0 M hacen falta 0,84 g de bicarbonato; hay que agregarlo de a poco, porque burbujea, y con ventilación.</p><p><b>Sentir el olor ya es tarde.</b> Se percibe desde 1,1 ppm (<a href="https://inrs.fr/dam/jcr:f327b56e-08a2-4b8b-828f-bdbab34a45c9/FicheTox_41.pdf" target="_blank" rel="noopener">INRS</a>) y el límite para exposiciones cortas de la ACGIH es 0,25 ppm (<a href="https://www.osha.gov/chemicaldata/549" target="_blank" rel="noopener">OSHA</a>). Las personas con asma son más sensibles: la <a href="https://edu.rsc.org/experiments/the-effect-of-concentration-on-reaction-rate/743.article" target="_blank" rel="noopener">Royal Society of Chemistry</a> pide tenerlas en cuenta al evaluar el riesgo y propone campana o menor escala.</p></div>
+  <div class="nota extra"><p><b>Por qué neutralizar enseguida.</b> Cuando la cruz desaparece reaccionó muy poco tiosulfato, pero la reacción sigue. Un erlenmeyer olvidado sobre la mesa puede formar decenas de veces más dióxido de azufre que durante la medición (estimado). Para neutralizar los 10 mmol de ácido de cada mezcla con HCl 2,0 M hacen falta 0,84 g de bicarbonato.</p><p><b>Sentir el olor ya es tarde.</b> Se percibe desde 1,1 ppm (<a href="https://inrs.fr/dam/jcr:f327b56e-08a2-4b8b-828f-bdbab34a45c9/FicheTox_41.pdf" target="_blank" rel="noopener">INRS</a>) y el límite para exposiciones cortas de la ACGIH es 0,25 ppm (<a href="https://www.osha.gov/chemicaldata/549" target="_blank" rel="noopener">OSHA</a>). Las personas con asma son más sensibles: la <a href="https://edu.rsc.org/experiments/the-effect-of-concentration-on-reaction-rate/743.article" target="_blank" rel="noopener">Royal Society of Chemistry</a> pide tenerlas en cuenta al evaluar el riesgo y propone campana o menor escala.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">¿Cuánto dióxido de azufre se podría formar?</h3>
     <div class="calc-z"><label class="campo">Grupos que hacen la práctica<input id="so-g" inputmode="numeric" value="6" data-guardar></label><label class="campo">Volumen del aula (m³)<input id="so-v" inputmode="decimal" value="150" data-guardar></label></div>
     <div class="readouts" id="so-ro" style="margin-top:12px"></div>
@@ -591,7 +600,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
   <div data-informe="Parte 2: efecto de la concentración de ácido (tabla complementaria)" data-orden="2">
     <h3 class="no-print">Parte 2 <span class="tag">Complementario</span></h3>
     <div class="tabla-wrap"><table class="reg" id="cuadro-2"><thead><tr><th class="cx">HCl agregado (M)</th><th class="cx">[H<sup>+</sup>] (M)</th><th class="cx"><i>t</i> (s)</th><th class="cx">1/<i>t</i> (s<sup>−1</sup>)</th><th class="cx">log(1/<i>t</i>)</th></tr></thead><tbody id="c2"></tbody></table></div>
-    <p class="cuadro-cap">50 mL de tiosulfato 0,15 M y 5 mL de HCl. El manual no trae un cuadro para la parte 2; este sigue el formato del 23.1.</p>
+    <p class="cuadro-cap">50 mL de tiosulfato 0,15 M y 5 mL de HCl. Cuadro agregado, con el formato del 23.1. [H<sup>+</sup>] se calcula sobre los 55 mL.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="traer">Traer lo medido en el laboratorio virtual</button><button class="btn ghost sm" type="button" id="revisar">Revisar mis cálculos</button><button class="btn ghost sm" type="button" id="csv">Descargar CSV</button></div>
   <div id="dev" class="dev" aria-live="polite"></div>
@@ -601,22 +610,22 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="23.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 23</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Calcular la concentración de tiosulfato en cada mezcla (<i>c</i> = 0,15 × <i>V</i>/55), la velocidad relativa (1/<i>t</i>) y los logaritmos. Ajustar la recta log(1/<i>t</i>) en función de log <i>c</i>: su pendiente es el orden <i>m</i>. Hacer lo mismo con los datos de la parte 2 para obtener <i>n</i>.</p>
-  <div class="ejemplo"><p><b>Ejemplo.</b> Si al reducir la concentración de tiosulfato a la mitad el tiempo pasa de 22 s a 45 s, la velocidad se reduce a la mitad: <i>m</i> = log(45/22)/log 2 ≈ 1. Si al cambiar la concentración de ácido el tiempo casi no varía, <i>n</i> ≈ 0 en ese intervalo.</p></div>
+  <p>Calcular la concentración de tiosulfato en cada mezcla (<i>c</i> = 0,15 × <i>V</i>/55), la velocidad relativa (1/<i>t</i>) y los logaritmos. Ajustar la recta log(1/<i>t</i>) en función de log <i>c</i>: su pendiente es el orden <i>m</i>. Hacer lo mismo con los datos de la parte 2, con [H<sup>+</sup>] = <i>c</i><sub>HCl</sub> × 5/55, para obtener <i>n</i>.</p>
+  <div class="ejemplo"><p><b>Ejemplo.</b> Si al reducir la concentración de tiosulfato a la mitad el tiempo pasa de 22 s a 45 s, la velocidad se reduce a la mitad: <i>m</i> = log(45/22)/log 2 ≈ 1 entre esas dos mezclas. Si al cambiar la concentración de ácido el tiempo casi no varía, <i>n</i> ≈ 0 en ese intervalo.</p></div>
   <p><b>Fuentes de error:</b> criterio subjetivo para decidir cuándo desaparece la cruz (conviene que observe siempre la misma persona), temperatura variable, agitación desigual y error de la probeta en volúmenes pequeños.</p>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">El orden a partir de dos mezclas</h3>
     <div class="calc-z"><label class="campo">Tiempo de la más concentrada (s)<input id="d-a" inputmode="decimal" value="22" data-guardar></label><label class="campo">Tiempo de la más diluida (s)<input id="d-b" inputmode="decimal" value="45" data-guardar></label><label class="campo">Cociente de concentraciones<input id="d-q" inputmode="decimal" value="2" data-guardar></label><label class="campo">Incertidumbre de cada tiempo (s)<input id="d-d" inputmode="decimal" value="1" data-guardar></label></div>
     <div class="readouts" id="d-ro" style="margin-top:12px"></div>
     <p class="note" style="margin-top:10px">Incertidumbre: se combinan las relativas de los dos tiempos (A.5.6) y se divide por ln(cociente).</p>
   </div>
-  <div class="nota extra obs"><p><b>Cuánto pesa la temperatura.</b> Con la regla del capítulo 25 (la velocidad se duplica cada 10 °C), 1 °C de diferencia cambia el tiempo un 7 %. Pesa tanto como el criterio para decidir el final. Hay que medir la temperatura de cada mezcla, no solo la del aula.</p></div>
-  <div class="nota extra obs"><p><b>En la parte 2 no todo el ácido queda como H<sup>+</sup>.</b> El tiosulfato capta parte: S<sub>2</sub>O<sub>3</sub><sup>2−</sup> + H<sup>+</sup> ⇌ HS<sub>2</sub>O<sub>3</sub><sup>−</sup> (p<i>K</i><sub>a</sub> 1,74). Si se calcula ese equilibrio en forma ideal, al bajar el HCl de 2,0 a 0,5 M la concentración agregada cae 4 veces, pero la de H<sup>+</sup> libre cae cerca de 10 (de 0,073 a 0,007 M). El orden <i>n</i> que se obtiene acá está referido al ácido agregado. Por lo mismo, en la parte 1 el H<sup>+</sup> libre tampoco se mantiene del todo constante.</p></div>
+  <div class="nota extra"><p><b>Cuánto pesa la temperatura.</b> Con la regla del capítulo 25 (la velocidad se duplica cada 10 °C), 1 °C de diferencia cambia el tiempo un 7 %. Pesa tanto como el criterio para decidir el final.</p></div>
+  <div class="nota extra"><p><b>En la parte 2 no todo el ácido queda como H<sup>+</sup>.</b> El tiosulfato capta parte: S<sub>2</sub>O<sub>3</sub><sup>2−</sup> + H<sup>+</sup> ⇌ HS<sub>2</sub>O<sub>3</sub><sup>−</sup> (p<i>K</i><sub>a</sub> 1,74). Si se calcula ese equilibrio en forma ideal, al bajar el HCl de 2,0 a 0,5 M la concentración agregada cae 4 veces, pero la de H<sup>+</sup> libre cae cerca de 10 (de 0,073 a 0,007 M). El orden <i>n</i> que se obtiene acá está referido al ácido agregado. Por lo mismo, en la parte 1 el H<sup>+</sup> libre tampoco se mantiene del todo constante.</p></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (23.7)" data-orden="6"><label for="disc-errores" style="font-weight:600">¿Qué fuente de error pudo afectar más tus órdenes? ¿Los agranda o los achica?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea><details><summary>Pista (complementaria)</summary><p>Un error igual en todos los tiempos, en porcentaje, no cambia la pendiente. Uno que crece hacia las mezclas diluidas, sí. Probalo en el <a href="#sim-cruz">simulador</a> cambiando la temperatura a mitad de la serie.</p></details></div>
 </section>
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="23.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 23</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Graficar 1/<i>t</i> en función de [S<sub>2</sub>O<sub>3</sub><sup>2−</sup>] y log(1/<i>t</i>) en función de log[S<sub>2</sub>O<sub>3</sub><sup>2−</sup>]. Escribir la ley de velocidad experimental con los órdenes obtenidos.</p>
+  <p>Graficar 1/<i>t</i> en función de [S<sub>2</sub>O<sub>3</sub><sup>2−</sup>] y log(1/<i>t</i>) en función de log[S<sub>2</sub>O<sub>3</sub><sup>2−</sup>]. Escribir la ley de velocidad experimental con los órdenes obtenidos, indicando el intervalo de concentraciones. Con las cinco mezclas, <i>m</i> puede dar entre 1 y 1,4: no hay que forzarlo a 1.</p>
   <div class="bloque-extra" id="mi-grafico"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus gráficos y el orden respecto del tiosulfato</h3>
     <div class="gr-op no-print"><div class="seg" id="g-sel" role="group" aria-label="Puntos del ajuste"><button type="button" data-n="0">Los cinco puntos</button><button type="button" data-n="1">Los tres más concentrados</button><button type="button" data-n="2">Los tres más diluidos</button></div>
     <label class="check"><input type="checkbox" id="g-pub" data-guardar>Mostrar datos publicados</label></div>
@@ -626,7 +635,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
   <div class="bloque-extra" id="mi-ley"><span class="tag">Complementario</span><h3 style="margin-top:4px">El orden respecto del ácido y la ley completa</h3>
     <div data-informe="Efecto del ácido y ley de velocidad (23.8)" data-orden="5"><div class="dos"><figure class="grafico" id="g-ac"></figure><div class="pila"><div class="readouts" id="l-ro"></div><div class="formula ec ley" id="l-ley"></div><p class="explain" id="l-lect"></p></div></div></div>
   </div>
-  <div class="nota extra obs"><p><b>El orden puede no dar 1 en todo el intervalo (observación principal).</b> Una <a href="https://www.flinnsci.com/globalassets/flinn-scientific/all-free-pdfs/dc91860.pdf" target="_blank" rel="noopener">guía de Flinn Scientific</a> usa los mismos volúmenes del cuadro 23.1 (con 5 mL de HCl 2 M, en vasos de 100 mL) y publica estos tiempos de muestra: 22,5; 27,3; 35,1; 60,0 y 159,1 s. La pendiente de log(1/<i>t</i>) con los cinco puntos es <b>1,23 ± 0,07</b>. Con los tres más concentrados da 0,87 y con los tres más diluidos, 1,38. La misma guía aclara que a bajas concentraciones el orden se acerca a 3/2 para el tiosulfato y 1/2 para el ácido, que son los valores del estudio de <a href="https://www.docbrown.info/page03/ASA2rates27.htm" target="_blank" rel="noopener">Davis (1958), citado por Doc Brown</a>.</p><p>Si tu pendiente da entre 1,1 y 1,4, no la fuerces a 1: puede ser un buen resultado. El “orden ≈ 1” de la figura 23.1 y el <i>n</i> ≈ 0 del ejemplo describen mejor las mezclas concentradas.</p></div>
+  <div class="nota extra"><p><b>El orden puede no dar 1 en todo el intervalo.</b> Una <a href="https://www.flinnsci.com/globalassets/flinn-scientific/all-free-pdfs/dc91860.pdf" target="_blank" rel="noopener">guía de Flinn Scientific</a> usa los mismos volúmenes del cuadro 23.1 (con 5 mL de HCl 2 M, en vasos de 100 mL) y publica estos tiempos de muestra: 22,5; 27,3; 35,1; 60,0 y 159,1 s. La pendiente de log(1/<i>t</i>) con los cinco puntos es <b>1,23 ± 0,07</b>. Con los tres más concentrados da 0,87 y con los tres más diluidos, 1,38. La misma guía aclara que a bajas concentraciones el orden se acerca a 3/2 para el tiosulfato y 1/2 para el ácido, que son los valores del estudio de <a href="https://www.docbrown.info/page03/ASA2rates27.htm" target="_blank" rel="noopener">Davis (1958), citado por Doc Brown</a>.</p><p>Si tu pendiente da entre 1,1 y 1,4, no la fuerces a 1: puede ser un buen resultado. El <i>m</i> ≈ 1 y el <i>n</i> ≈ 0 del ejemplo de 23.7 describen mejor las mezclas concentradas.</p></div>
   <div class="nota extra"><p><b>Un gráfico que engaña.</b> Con esos mismos datos, 1/<i>t</i> en función de [S<sub>2</sub>O<sub>3</sub><sup>2−</sup>] parece una buena recta (<i>R</i><sup>2</sup> = 0,993), pero corta el eje vertical en un valor negativo. Una ley de primer orden tiene que pasar por el origen. El gráfico logarítmico muestra la curvatura que el otro esconde.</p></div>
 </section>
 
@@ -652,7 +661,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 23, pp. 91–94, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -660,7 +669,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -750,7 +759,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1193,8 +1202,8 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
 /* =========================================================
    FQ-023 · Orden de reacción: tiosulfato con ácido clorhídrico
    (Tomo II, capítulo 23) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1214,7 +1223,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
   LD.iniciar({ codigo: 'FQ-023', titulo: 'Orden de reacción: tiosulfato con ácido clorhídrico' });
 
   /* =======================================================
-     Datos del manual y modelo
+     Datos de la práctica y modelo
      ======================================================= */
   const VT = [50, 40, 30, 20, 10], HC = [2, 1, 0.5], CT = 0.15;          // mL · M · M
   const conc = V => CT * V / 55, acido = h => h * 5 / 55;
@@ -1260,7 +1269,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
     termo: '<rect x="44" y="10" width="12" height="112" rx="6" fill="#fff" stroke="#5F7F93" stroke-width="2"/><path d="M50 118 V60" stroke="#C2452D" stroke-width="3.6"/><circle cx="50" cy="122" r="9" fill="#C2452D" stroke="#5F7F93" stroke-width="1.6"/>' + [24, 36, 48, 60, 72, 84, 96].map(y => `<path d="M45 ${y} h6" stroke="#4A5A63" stroke-width="1.2"/>`).join(''),
     tio: frasco('Na₂S₂O₃', '0,15 M', '#D6ECF4'), hcl: frasco('HCl', '2,0 M', '#D6ECF4')
   };
-  $('#galeria').innerHTML = [['erlenmeyer', 'Erlenmeyers de 100 mL'], ['probeta', 'Probetas de 10 mL y 50 mL'], ['cruz', 'Papel blanco con una cruz negra'], ['crono', 'Cronómetro'], ['termo', 'Termómetro'], ['tio', 'Tiosulfato de sodio 0,15 M'], ['hcl', 'HCl 2,0 M'], ['piseta', 'Agua destilada']]
+  $('#galeria').innerHTML = [['erlenmeyer', 'Erlenmeyers de 100 mL'], ['probeta', 'Probetas de 10 mL y 50 mL'], ['cruz', 'Papel blanco con una cruz negra'], ['crono', 'Cronómetro'], ['termo', 'Termómetro'], ['tio', 'Tiosulfato de sodio 0,15 M'], ['hcl', 'HCl 2,0; 1,0 y 0,5 M'], ['piseta', 'Agua destilada']]
     .map(([k, t]) => `<div>${PRO[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${esc(t)}">${PRO[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${esc(t)}</div>`).join('');
 
   /* ---------- Pictogramas (23.10) ---------- */
@@ -1279,7 +1288,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
     ['Buena ventilación', 'La reacción libera dióxido de azufre.', VENT],
     ['No oler los erlenmeyers', 'El gas es picante e irritante.', '<path d="M46 14 Q34 34 28 46 Q26 54 40 54 M46 14 Q58 6 72 10" fill="none" stroke="#4A5A63" stroke-width="3.4"/><path d="M28 74 q-6 -8 0 -14 M42 76 q-6 -8 0 -14" fill="none" stroke="#C9801B" stroke-width="3"/><circle cx="55" cy="41" r="33" fill="none" stroke="#C2452D" stroke-width="5"/><path d="M32 65 L78 17" stroke="#C2452D" stroke-width="5"/>'],
     ['Anteojos', 'El HCl 2 M es irritante.', '<path d="M16 30 H94 V38 Q92 56 74 56 Q60 56 58 42 H52 Q50 56 36 56 Q18 56 16 38 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/>'],
-    ['Neutralizar', 'Con bicarbonato, y dejar decantar el azufre.', '<path d="M22 20 L28 68 Q29 74 35 74 H63 Q69 74 70 68 L76 20" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M26 44 H72 L69 68 Q68 73 63 73 H35 Q30 73 29 68 Z" class="liq"/><path d="M29 66 H69 L68 70 Q67 73 63 73 H35 Q31 73 30 70 Z" fill="#E8D66B"/><path d="M80 10 l20 6 l-6 16 l-20 -8 Z" fill="#fff" stroke="#4A5A63" stroke-width="2"/><circle cx="64" cy="30" r="2" fill="#4A5A63"/><circle cx="58" cy="37" r="2" fill="#4A5A63"/>'],
+    ['Neutralizar', 'Enseguida, con bicarbonato, y dejar decantar el azufre.', '<path d="M22 20 L28 68 Q29 74 35 74 H63 Q69 74 70 68 L76 20" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><path d="M26 44 H72 L69 68 Q68 73 63 73 H35 Q30 73 29 68 Z" class="liq"/><path d="M29 66 H69 L68 70 Q67 73 63 73 H35 Q31 73 30 70 Z" fill="#E8D66B"/><path d="M80 10 l20 6 l-6 16 l-20 -8 Z" fill="#fff" stroke="#4A5A63" stroke-width="2"/><circle cx="64" cy="30" r="2" fill="#4A5A63"/><circle cx="58" cy="37" r="2" fill="#4A5A63"/>'],
     ['Descartar', 'El líquido con abundante agua; el azufre, como residuo sólido.', '<path d="M12 40 H60 V46 Q58 68 36 68 Q14 68 12 46 Z" fill="#DCE5E9" stroke="#4A5A63" stroke-width="2.4"/><path d="M36 10 V36" stroke="#6FA9C2" stroke-width="5"/><path d="M74 28 H102 L99 72 H77 Z" fill="#F3E3A0" stroke="#4A5A63" stroke-width="2.4"/><text x="88" y="56" text-anchor="middle" class="svg-tb">S</text>']
   ].map(([t, d, g]) => `<div class="seg-card"><svg viewBox="0 0 110 80" aria-hidden="true">${g}</svg><b>${t}</b>${d}</div>`).join('');
 
@@ -1323,9 +1332,9 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
     const Bq = `<svg viewBox="0 0 270 300" role="img" aria-label="Observar siempre desde la misma altura; cronómetro para el tiempo t">
       ${OJO(88, 24)}${erl(88, 162, {})}<path d="M76 36 L58 146 M100 36 L122 146" stroke="#16222A" stroke-width="1.3" stroke-dasharray="4 4"/><path d="M112 24 H164 M140 162 H164" stroke="#16222A" stroke-dasharray="4 4"/>${FLE(156, 90, 156, 26)}${FLE(156, 90, 156, 160)}
       ${CAJA(216, 66, 92, ['Misma', 'altura', '(siempre)'])}${CRONO(84, 246, '0:25,3', 1.05)}${CAJA(204, 224, 108, ['Cronómetro', '(tiempo t)'])}<path d="M150 244 H124" stroke="#16222A" stroke-width="1.4"/></svg>`;
-    const D = [[.02, '100,0', '0,0100'], [.04, '50,0', '0,0200'], [.06, '33,3', '0,0300'], [.08, '25,0', '0,0400'], [.1, '20,0', '0,0500']];
+    const D = [[.0273, '159,1', '0,0063'], [.0545, '60,0', '0,0167'], [.0818, '35,1', '0,0285'], [.1091, '27,3', '0,0366'], [.1364, '22,5', '0,0444']], vD = d => 1 / parseFloat(d[1].replace(',', '.'));
     const C = `<p class="f-ec">Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> (aq) + 2 HCl (aq) ⟶<br>2 NaCl (aq) + S (s) + SO<sub>2</sub> (g) + H<sub>2</sub>O (l)</p><table class="f-tab"><thead><tr><th>[S<sub>2</sub>O<sub>3</sub><sup>2−</sup>] (mol L<sup>−1</sup>)</th><th>t (s)</th><th>1/t (s<sup>−1</sup>)</th></tr></thead><tbody>${D.map(d => `<tr><td>${num(d[0], 3)}</td><td>${d[1]}</td><td>${d[2]}</td></tr>`).join('')}</tbody></table>`;
-    const G = graf({ W: 430, ny: 6, x: [0, .11], y: [0, .06], xl: '[S₂O₃²⁻] (mol L⁻¹)', yl: '1/t (s⁻¹)', aria: 'Recta de 1/t en función de la concentración de tiosulfato, de 0,02 a 0,10 mol por litro; orden aproximadamente 1', draw: (X, Y) => `<path d="M${X(.02)} ${Y(.01)} L${X(.1)} ${Y(.05)}" stroke="#D0021B" stroke-width="2"/>` + D.map(d => pto(X(d[0]), Y(d[0] / 2), '#D0021B', 1)).join('') + CAJA(X(.03), Y(.057), 116, ['1/t ∝ [S₂O₃²⁻]', '(orden ≈ 1)']) });
+    const G = graf({ W: 430, ny: 6, x: [0, .15], y: [0, .06], xl: '[S₂O₃²⁻] (mol L⁻¹)', yl: '1/t (s⁻¹)', aria: '1/t en función de la concentración de tiosulfato, de 0,027 a 0,136 mol por litro; orden entre 1 y 1,4', draw: (X, Y) => `<path d="M${D.map(d => X(d[0]) + ' ' + Y(vD(d))).join(' L')}" fill="none" stroke="#D0021B" stroke-width="2"/>` + D.map(d => pto(X(d[0]), Y(vD(d)), '#D0021B', 1)).join('') + CAJA(X(.04), Y(.057), 116, ['1/t ∝ [S₂O₃²⁻]ᵐ', '(m entre 1 y 1,4)']) });
     $('#fig231').innerHTML = `<div class="fa">${A}</div><div class="fb">${Bq}</div><div class="fc">${C}</div><div class="fd">${G}</div><div class="fe">${ALERTA}<span>Ventilación: se desprende un poco de SO<sub>2</sub>.</span><svg viewBox="0 0 110 84" aria-hidden="true">${VENT}</svg></div><div class="fe">${ALERTA}<span>Mirar siempre desde la misma altura.</span><svg viewBox="0 0 150 90" aria-hidden="true"><g transform="scale(.72)">${erl(64, 108, {})}</g>${OJO(118, 10, .7)}<path d="M62 10 H98" stroke="#16222A" stroke-dasharray="4 3"/>${FLE(104, 48, 104, 22)}${FLE(104, 48, 104, 78)}</svg></div>`;
   })();
 
@@ -1387,7 +1396,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
         <div class="botones"><button class="btn ghost sm" type="button" id="x-auto">Que mida el programa</button><button class="btn ghost sm" type="button" id="x-cancel" hidden>Descartar este ensayo</button></div>
       </div></div>
       <div class="reg-t" id="x-reg"></div>
-      <p class="modelo"><b>Modelo.</b> 1/<i>t</i> = <i>K c</i><sup>3/2</sup><i>h</i><sup>1/2</sup>/(1 + <i>B c h</i>)<sup>1/2</sup>, con <i>c</i> de tiosulfato y <i>h</i> de ácido. Los órdenes tienden a 3/2 y 1/2 en soluciones diluidas (Davis) y a 1 y 0 en las concentradas. <i>K</i> y <i>B</i> se ajustaron a los cinco tiempos de muestra de Flinn Scientific, que reproduce con hasta un 9 % de diferencia. <b>No son del manual ni están medidos:</b> los tiempos de la parte 2 (los predice el modelo), los 20 °C asignados a esos datos (la fuente no da la temperatura), la forma en que se apaga la cruz y el efecto de la profundidad. La temperatura sigue la regla del capítulo 25: el doble de velocidad cada 10 °C. Cada ensayo tiene una variación al azar de 2 %.</p>`;
+      <p class="modelo"><b>Modelo.</b> 1/<i>t</i> = <i>K c</i><sup>3/2</sup><i>h</i><sup>1/2</sup>/(1 + <i>B c h</i>)<sup>1/2</sup>, con <i>c</i> de tiosulfato y <i>h</i> de ácido. Los órdenes tienden a 3/2 y 1/2 en soluciones diluidas (Davis) y a 1 y 0 en las concentradas. <i>K</i> y <i>B</i> se ajustaron a los cinco tiempos de muestra de Flinn Scientific, que reproduce con hasta un 9 % de diferencia. <b>Son estimaciones:</b> los tiempos de la parte 2 (los predice el modelo), los 20 °C asignados a esos datos (la fuente no da la temperatura), la forma en que se apaga la cruz y el efecto de la profundidad. La temperatura sigue la regla del capítulo 25: el doble de velocidad cada 10 °C. Cada ensayo tiene una variación al azar de 2 %.</p>`;
     const T = () => +$('#x-temp').value, rec = () => +$('#x-rec').value, agua = () => !$('#x-ag').checked;
     const cond = () => ensayo(z, T(), rec(), agua());
     function pintar() {
@@ -1435,7 +1444,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
     $('#x-v').addEventListener('change', e => { vx = +e.target.value; });
     $('#x-auto').addEventListener('click', () => { const t = cond().t * (1 + .035 * gauss()) + .3 * gauss(); est = 'fin'; ts = t; f = 1; guardar(t, true); pintar(); msj(`Medición simulada: ${num(t, 1)} s. Incluye un error de observación al azar de alrededor de 3 %.`); });
     $$('#x-a button,#x-b button').forEach(b => b.addEventListener('click', () => { z = MZ[+b.dataset.z]; limpiar(); msj(z.id === 'b0' ? 'Es la misma mezcla que la primera de la parte 1: podés usar ese tiempo o medirla otra vez.' : `Mezcla lista: ${z.V} mL de tiosulfato${agua() && z.V < 50 ? ` y ${50 - z.V} mL de agua` : ''}. Falta agregar 5 mL de HCl ${num(z.h, 1)} M.`); }));
-    ['#x-temp', '#x-rec', '#x-ag'].forEach(s => $(s).addEventListener('input', () => { limpiar(); if (s === '#x-ag' && !agua()) msj('Sin agua, el ácido queda más concentrado en las mezclas chicas y el líquido es menos profundo. Cambian tres cosas a la vez.', true); else if (s === '#x-rec') msj(rec() === 250 ? 'En un erlenmeyer más ancho la capa de líquido es más fina: hace falta más azufre para tapar la cruz.' : 'Erlenmeyer de 100 mL, como pide el manual.'); }));
+    ['#x-temp', '#x-rec', '#x-ag'].forEach(s => $(s).addEventListener('input', () => { limpiar(); if (s === '#x-ag' && !agua()) msj('Sin agua, el ácido queda más concentrado en las mezclas chicas y el líquido es menos profundo. Cambian tres cosas a la vez.', true); else if (s === '#x-rec') msj(rec() === 250 ? 'En un erlenmeyer más ancho la capa de líquido es más fina: hace falta más azufre para tapar la cruz.' : 'Erlenmeyer de 100 mL, como pide la práctica.'); }));
     $('#x-reg').addEventListener('click', e => { const b = e.target.closest('.quitar'); if (!b) return; reg.splice(+b.dataset.i, 1); LD.poner('reg', reg); tabla(); });
     msj('Elegí una mezcla. Después agregá el ácido y mirá la cruz.'); tabla(); pintar();
   })();
@@ -1539,7 +1548,7 @@ table.reg td .mal{border-color:var(--heat);background:var(--heat-soft)}
       t = `Al duplicar el tiosulfato, la velocidad se multiplica por ${num(Math.pow(2, rg.a), 1)}. `;
       if (P.length === 5 && dil.a - con.a > .25) t += `La pendiente cambia dentro de la serie: ${num(con.a, 2)} con las tres mezclas más concentradas y ${num(dil.a, 2)} con las tres más diluidas. Un único valor de m es un promedio; aclará en qué intervalo lo obtuviste.`;
       else if (Math.abs(rg.a - 1) <= Math.max(.1, 2 * (rg.s || 0))) t += 'Es compatible con orden 1.';
-      else t += `No coincide con 1 dentro de la incertidumbre. Antes de redondear, revisá la temperatura y el criterio de observación; después leé la observación principal de esta sección.`;
+      else t += `No coincide con 1 dentro de la incertidumbre. Antes de redondear, revisá la temperatura y el criterio de observación; después leé la corrección que está al pie de esta sección.`;
     }
     $('#g-lect').textContent = t;
     acido2(P, rg);

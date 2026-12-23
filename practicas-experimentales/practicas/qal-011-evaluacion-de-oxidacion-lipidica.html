@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -500,7 +508,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -543,10 +551,10 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
   <div class="formula ec quim"><span>ROOH + 2 I<sup>−</sup> + 2 H<sup>+</sup> ⟶ ROH + I<sub>2</sub> + H<sub>2</sub>O</span><span class="eq-n">(40.1)</span></div>
   <div class="formula ec quim"><span>I<sub>2</sub> + 2 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> ⟶ 2 I<sup>−</sup> + S<sub>4</sub>O<sub>6</sub><sup>2−</sup></span><span class="eq-n">(40.2)</span></div>
   <p>Se expresa en miliequivalentes de oxígeno activo por kilogramo de grasa.</p>
-  <p><b>Reacción de Kreis.</b> Detecta productos secundarios. En medio ácido, los derivados del aldehído malónico (epihidrinaldehído) reaccionan con la floroglucina y dan un color rojo. Como un aceite fresco puede dar un color débil, la intensidad se interpreta con diluciones en vaselina: si la reacción sigue siendo positiva en dilución, la rancidez es marcada.</p>
+  <p><b>Reacción de Kreis.</b> Detecta productos secundarios. En medio ácido, el epihidrinaldehído (isómero del aldehído malónico) y otros aldehídos reaccionan con la floroglucina y dan un color rojo. Como un aceite fresco puede dar un color débil, la intensidad se interpreta con diluciones en vaselina: si la reacción sigue siendo positiva en dilución, la rancidez es marcada.</p>
   <p>El índice de peróxidos aumenta en las primeras etapas de la oxidación y luego puede disminuir, cuando los hidroperóxidos se descomponen más rápido de lo que se forman. Por eso conviene combinarlo con un ensayo de productos secundarios.</p>
   <div class="nota extra"><p><b>Cuántos equivalentes son.</b> Cada ROOH libera un I<sub>2</sub>, que gasta dos tiosulfatos. Un mmol de hidroperóxido son 2 meq de oxígeno activo: un aceite con 10 meq O<sub>2</sub>/kg tiene 5 mmol de hidroperóxidos por kilogramo.</p></div>
-  <div class="nota extra obs"><p><b>El epihidrinaldehído no es un derivado del aldehído malónico, sino un isómero.</b> Los dos tienen la fórmula C<sub>3</sub>H<sub>4</sub>O<sub>2</sub>. Un trabajo clásico sobre el ensayo advierte además que la floroglucina reacciona con varios aldehídos y que no está claro cuál de ellos se detecta. Por eso Kreis da una idea de la rancidez, no una concentración.</p></div>
+  
 
 </section>
 
@@ -563,14 +571,14 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="40.3, 40.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza analítica, erlenmeyers de 250 mL con tapón esmerilado, probetas, pipetas con propipeta, bureta de 25 mL (o microbureta), agitador magnético, tubos de ensayo grandes con tapa y cronómetro.</p>
+  <p><b>Materiales.</b> Balanza analítica, erlenmeyers de 250 mL con tapón esmerilado, probetas, pipetas con propipeta, bureta de 25 mL y microbureta para los aceites nuevos, agitador magnético, tubos de ensayo grandes con tapa y cronómetro, campana, soporte con pinza, papel de aluminio para proteger de la luz, gradilla, ampolla de decantación, guantes y anteojos.</p>
   <p><b>Reactivos.</b> Muestras de aceite (nuevo y usado o expuesto a la luz), ácido acético glacial, isooctano, solución saturada de yoduro de potasio recién preparada, tiosulfato de sodio 0,01 N (por dilución exacta del 0,1 N valorado en QA-YOD-002), almidón al 1 %, ácido clorhídrico concentrado, floroglucina al 1 % en éter, vaselina líquida y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Para un aceite nuevo, la microbureta no debería ser opcional.</b> Un aceite con 2 meq/kg gasta solo 0,2 mL si se pesa 1 g, y 0,8 mL si se pesan 4 g. Con la bureta de 25 mL eso son entre 4 y 16 gotas. Las cuentas están en <a href="#incertidumbre">Cálculos y análisis de errores</a>.</p><p><b>No figuran en la lista</b> la campana, que el procedimiento pide dos veces, el soporte con pinza para la bureta, el lugar oscuro del paso 4 ni la gradilla.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 40.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 40.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Aceite vegetal comestible (mezcla de triglicéridos)</h4><dl>
       <dt>Pictogramas</dt><dd>Sin pictograma</dd>
@@ -609,7 +617,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
       <dt>Indicaciones de peligro</dt><dd>H304 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra"><p>Las indicaciones del isooctano coinciden con dos fichas actuales de Sigma-Aldrich. Para el floroglucinol sólido, una ficha de ChemicalBook agrega H315, H317 y H335 a la H319 del manual: conviene pesarlo con guantes y sin levantar polvo. En la solución, el peligro mayor sigue siendo el éter.</p></div>
+  <div class="nota extra"><p>Las indicaciones del isooctano coinciden con dos fichas actuales de Sigma-Aldrich. Para el floroglucinol sólido, una ficha de ChemicalBook agrega H315, H317 y H335 a la H319: conviene pesarlo con guantes y sin levantar polvo. En la solución, el peligro mayor sigue siendo el éter.</p></div>
 
 </section>
 
@@ -617,41 +625,41 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure>
     <div class="fig401" id="fig401"></div>
-    <figcaption><b>Figura 40.1:</b> Determinación del índice de peróxido.</figcaption>
+    <figcaption><b>Figura 40.1:</b> Determinación del índice de peróxido. El color de un aceite no indica cuánto se oxidó: el de fritura se oscurece por otras reacciones y el expuesto a la luz puede aclararse.</figcaption>
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span> Índice de peróxidos</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar exactamente entre 1 g y 4 g de muestra en el erlenmeyer con tapón.<br><a class="ir no-print" href="#sim-ip">Practicarlo en la titulación virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar exactamente unos 4 g de muestra (1 g si el aceite está muy oxidado) en el erlenmeyer con tapón.<br><a class="ir no-print" href="#sim-ip">Practicarlo en la titulación virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Bajo campana, agregar 10 mL de isooctano y disolver el aceite.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar 15 mL de ácido acético glacial y 1 mL de solución saturada de KI.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Tapar, agitar durante un minuto y dejar exactamente un minuto más en la oscuridad.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Tapar y agitar durante exactamente un minuto desde que se agrega el KI, protegido de la luz. Usar el mismo tiempo en el blanco.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Agregar 75 mL de agua destilada, mezclar y titular el yodo liberado con tiosulfato 0,01 N, agitando vigorosamente. Cuando el color amarillo sea pálido, agregar 1 mL de almidón y continuar hasta la desaparición del azul.</div></li>
     <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Hacer un ensayo en blanco con todos los reactivos y sin muestra.<br><a class="ir no-print" href="#cuadro-40-1">Ir al cuadro 40.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>¿Uno o dos minutos?</b> El paso 4 suma dos: uno agitando y otro en la oscuridad. En cambio, 40.7 menciona como error un «tiempo de reacción distinto de un minuto» y la figura dice «Guardar 1 min». La norma ISO 3960 cuenta 60 segundos en total desde que se agrega el KI, agitando. Cualquiera de los dos sirve si se usa siempre el mismo, <b>también en el blanco</b>, y se anota.</p></div>
-  <div class="nota extra obs"><p><b>La figura y el texto no coinciden en el almidón:</b> la figura dice «≈ 2–3 gotas» y el paso 5, 1 mL. Vale el texto: el Consejo Oleícola Internacional, que sigue la norma ISO, usa 0,5 mL.</p><p><b>En la figura el aceite flota sobre el solvente.</b> En la práctica no se ven dos capas en ese momento: el aceite se disuelve en el isooctano, que se mezcla con el ácido acético. Las dos capas aparecen al agregar el agua, y la de isooctano queda <i>arriba</i>. Por eso hay que agitar con fuerza al titular.</p><p><b>El color del aceite no indica cuán oxidado está.</b> La figura compara un aceite fresco claro y uno rancio oscuro. Un aceite de fritura se oscurece por otras reacciones, y uno expuesto a la luz puede aclararse porque se destruyen sus pigmentos.</p></div>
+  
+  
   <h3 class="parte"><span class="num">Parte 2</span> Reacción de Kreis</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Bajo campana y sin llamas en el laboratorio, colocar 2,5 mL de aceite en un tubo grande con tapa.<br><a class="ir no-print" href="#sim-kreis">Practicarlo con los tubos virtuales →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Bajo campana y sin llamas en el laboratorio, colocar 2,5 mL de aceite en un tubo grande con tapa. Preparar otro tubo con 2,5 mL de vaselina en lugar de aceite: si da color, el problema está en los reactivos.<br><a class="ir no-print" href="#sim-kreis">Practicarlo con los tubos virtuales →</a></div></li>
     <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Agregar 2,5 mL de HCl concentrado, tapar y agitar vigorosamente 30 s.</div></li>
     <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Agregar 2,5 mL de floroglucina etérea, tapar y agitar 30 s. Dejar reposar 10 min y observar el color de la capa inferior.</div></li>
     <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Si el ensayo es positivo, repetirlo con el aceite diluido 1:9 y luego 1:19 en vaselina líquida.</div></li>
   </ol>
   <div class="nota extra"><p><b>Cómo preparar las diluciones.</b> 1:9 es un volumen de aceite más nueve de vaselina (0,5 mL + 4,5 mL). 1:19 es uno más diecinueve (0,5 mL + 9,5 mL). Otros textos las llaman 1:10 y 1:20, contando el volumen total. De cada una se toman 2,5 mL para el tubo.</p></div>
-  <div class="nota extra obs"><p><b>Falta un tubo de control.</b> Conviene hacer otro con 2,5 mL de vaselina en lugar de aceite. Si da color, el problema está en los reactivos. El propio manual señala en QAl-039 que el éter con peróxidos puede dar falsos positivos en un ensayo parecido (Fiehe).</p></div>
+  
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="40.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El isooctano y el éter son muy inflamables: trabajar bajo campana y sin ninguna llama encendida en el laboratorio. El ácido acético glacial y el HCl concentrado son corrosivos. Al agitar tubos con éter, liberar la presión con cuidado. Usar guantes de nitrilo y anteojos de seguridad.</p>
-  <p><b>Residuos:</b> las mezclas con isooctano, éter y aceite se recogen en el frasco de solventes orgánicos no halogenados; las fases acuosas ácidas se neutralizan antes de descartarlas (anexo A.3).</p>
+  <p><b>Residuos:</b> las mezclas con isooctano, éter y aceite se recogen en el frasco de solventes orgánicos no halogenados; las fases acuosas ácidas se neutralizan antes de descartarlas (anexo A.3). Separar antes las dos capas con una ampolla de decantación, bajo campana. La capa ácida de Kreis se vuelca despacio sobre bastante agua y recién después se neutraliza con bicarbonato. El aceite sin reactivos va al recipiente de aceites.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Falta el paso intermedio: separar las capas.</b> El contenido del erlenmeyer titulado y el de los tubos de Kreis tienen una capa orgánica y una acuosa ácida. Hay que separarlas, por ejemplo con ampolla de decantación y bajo campana, antes de mandar cada una a su destino. La capa ácida de Kreis es HCl concentrado: primero se vuelca despacio sobre bastante agua y recién después se neutraliza con bicarbonato (A.3.3).</p></div>
+  
   <div class="nota extra"><p>Si el agitador magnético tiene placa calefactora, tiene que estar apagada y fría. Los restos de aceite sin reactivos van al recipiente de aceite usado (cuadro A.4), no a la pileta.</p></div>
 
 </section>
@@ -673,13 +681,13 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
         <div class="grupo" id="k-g1">
           <p>Paso 1 · Muestra y bureta</p>
           <label class="campo"><span>Muestra</span><select id="k-mu"></select></label>
-          <label class="campo"><span>Masa que querés pesar: <b id="k-m-v"></b></span><input type="range" id="k-m" min="0.5" max="5" step="0.5" value="2"></label>
+          <label class="campo"><span>Masa que querés pesar: <b id="k-m-v"></b></span><input type="range" id="k-m" min="0.5" max="5" step="0.5" value="4"></label>
           <div class="seg" id="k-bu" role="group" aria-label="Bureta" style="margin-top:8px"><button type="button" data-v="25" aria-pressed="true">Bureta de 25 mL</button><button type="button" data-v="5" aria-pressed="false">Microbureta de 5 mL</button></div>
           <div class="botones" style="margin-top:10px"><button class="btn sm" type="button" id="k-pesar">Pesar la muestra</button></div>
         </div>
         <div class="grupo" id="k-g2">
           <p>Pasos 2 a 4 · Reacción con el yoduro</p>
-          <label class="campo"><span>Tiempo total desde el agregado de KI</span><select id="k-t"><option value="0.25">15 segundos</option><option value="1">1 minuto (ISO 3960)</option><option value="2" selected>2 minutos (paso 4)</option><option value="10">10 minutos</option></select></label>
+          <label class="campo"><span>Tiempo total desde el agregado de KI</span><select id="k-t"><option value="0.25">15 segundos</option><option value="1" selected>1 minuto (paso 4)</option><option value="2">2 minutos</option><option value="10">10 minutos</option></select></label>
           <div class="chks">
             <label class="chk"><input type="checkbox" id="k-luz"> Dejar el erlenmeyer a la luz</label>
             <label class="chk"><input type="checkbox" id="k-ki"> Usar KI preparado la semana pasada</label>
@@ -710,7 +718,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="k-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> El yodo liberado sale de la ecuación 40.3 al revés: masa × índice de peróxidos / (1000 <i>N</i>), más el consumo de los reactivos. La normalidad es 0,0098 N a propósito, para que haya que usarla en la cuenta. Una gota son 0,05 mL en la bureta y 0,02 mL en la microbureta. El reloj de la titulación corre más rápido que el real.</p>
-      <p><b>No son del manual y son ilustrativos:</b> los índices de peróxidos de las cuatro muestras, la velocidad de la reacción (casi completa en un minuto), el yodo que forma el aire (0,01 mL de tiosulfato por minuto en la oscuridad y 0,1 mL por minuto a la luz), el que aporta el KI viejo (0,30 mL), la velocidad con que el yodo pasa del isooctano al agua y el que retiene el almidón agregado demasiado pronto.</p>
+      <p><b>Son ilustrativos:</b> los índices de peróxidos de las cuatro muestras, la velocidad de la reacción (casi completa en un minuto), el yodo que forma el aire (0,01 mL de tiosulfato por minuto en la oscuridad y 0,1 mL por minuto a la luz), el que aporta el KI viejo (0,30 mL), la velocidad con que el yodo pasa del isooctano al agua y el que retiene el almidón agregado demasiado pronto.</p>
     </div>
   </div>
 
@@ -737,7 +745,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
       </div>
     </div>
     <div data-informe="Ensayos de Kreis virtuales" data-orden="8" style="margin-top:14px"><div class="bitacora" id="q-bit"></div></div>
-    <div class="modelo"><p><b>Modelo.</b> El color es proporcional a los productos secundarios que hay en el tubo: con 1:9 queda la décima parte y con 1:19, la vigésima. Aparece durante el reposo y a los 10 minutos está casi completo. La capa ácida queda abajo porque el HCl concentrado (1,18 g/mL) es más denso que el aceite con éter. <b>No son del manual:</b> la cantidad de productos secundarios de cada muestra, la velocidad y el umbral desde el que se ve el color. Los cuatro tubos se hacen a la vez para ahorrar tiempo; el paso 10 pide hacer las diluciones solo si el tubo sin diluir da positivo.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> El color es proporcional a los productos secundarios que hay en el tubo: con 1:9 queda la décima parte y con 1:19, la vigésima. Aparece durante el reposo y a los 10 minutos está casi completo. La capa ácida queda abajo porque el HCl concentrado (1,18 g/mL) es más denso que el aceite con éter. <b>Valores del modelo:</b> la cantidad de productos secundarios de cada muestra, la velocidad y el umbral desde el que se ve el color. Los cuatro tubos se hacen a la vez para ahorrar tiempo; el paso 10 pide hacer las diluciones solo si el tubo sin diluir da positivo.</p></div>
   </div>
 
   <div class="sim" id="sim-tiempo">
@@ -764,7 +772,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
         <div class="readouts" id="v-ro"></div>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> Dos reacciones en cadena: el aceite se oxida a hidroperóxidos, cada vez más rápido a medida que se acumulan, y estos se descomponen en productos secundarios. Sirve para ver tendencias, no para predecir la vida útil de un aceite real. <b>Ningún valor es del manual.</b> La velocidad y su cambio con la temperatura se ajustaron a un dato de una guía universitaria: un aceite de estabilidad media llega a 20 o 24 meq/kg en 48 h a 60 °C, lo que equivale a 3 o 4 meses a temperatura ambiente. Los factores de la luz (4), los metales (4), el antioxidante (0,3) y el aire (0,15), y la velocidad de cada grasa son ilustrativos. Los productos secundarios se dan en unidades arbitrarias.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Dos reacciones en cadena: el aceite se oxida a hidroperóxidos, cada vez más rápido a medida que se acumulan, y estos se descomponen en productos secundarios. Sirve para ver tendencias, no para predecir la vida útil de un aceite real. <b>Son valores del modelo.</b> La velocidad y su cambio con la temperatura se ajustaron a un dato de una guía universitaria: un aceite de estabilidad media llega a 20 o 24 meq/kg en 48 h a 60 °C, lo que equivale a 3 o 4 meses a temperatura ambiente. Los factores de la luz (4), los metales (4), el antioxidante (0,3) y el aire (0,15), y la velocidad de cada grasa son ilustrativos. Los productos secundarios se dan en unidades arbitrarias.</p></div>
   </div>
 
 </section>
@@ -773,7 +781,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 40.1: Datos de oxidación" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-40-1"><thead><tr><th>Muestra</th><th>Masa (g)</th><th><i>V</i><sub>tio</sub> (mL)</th><th>Kreis: puro / 1:9 / 1:19</th></tr></thead><tbody id="c401"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 40.1:</b> Datos de oxidación. Normalidad del tiosulfato: <input id="g-N" class="t-in" data-guardar inputmode="decimal" autocomplete="off" aria-label="Normalidad del tiosulfato"> N.</p>
+    <p class="cuadro-cap"><b>Cuadro 40.1:</b> Datos de oxidación. Titular cada muestra por duplicado; el tipo de aceite y el índice van en la tabla de abajo. Normalidad del tiosulfato: <input id="g-N" class="t-in" data-guardar inputmode="decimal" autocomplete="off" aria-label="Normalidad del tiosulfato"> N.</p>
     <h4 class="sub">Tu índice de peróxidos <span class="tag">Complementario</span></h4>
     <div class="tabla-wrap"><table class="reg fina" id="t-ip"><thead><tr><th>Muestra</th><th>Qué aceite es y cómo estuvo guardado</th><th>I.P. (meq O<sub>2</sub>/kg)</th></tr></thead><tbody id="cip"></tbody></table></div>
   </div>
@@ -784,7 +792,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
     <button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button>
   </div>
   <p class="explain no-print" id="c-msg" aria-live="polite" style="margin-top:12px">Completá las masas y los volúmenes, y calculá el índice de peróxidos con la ecuación 40.3.</p>
-  <div class="nota extra obs"><p><b>El cuadro no tiene lugar para el resultado ni para los datos de la muestra.</b> Sin el tipo de aceite no se sabe con qué límite del Código compararlo, y sin la historia (abierto, al sol, usado para freír) no se puede discutir el resultado. Por eso se agregó la segunda tabla. Tampoco hay lugar para repeticiones: conviene titular cada muestra por duplicado.</p></div>
+  
   <div class="pregunta" style="margin-top:16px" data-informe="Observaciones de la experiencia" data-orden="2">
     <label for="obs-exp">Observaciones de la experiencia <span class="tag">Complementario</span></label>
     <textarea id="obs-exp" data-guardar placeholder="Color y olor de cada aceite, color al agregar el KI, tiempo que esperaste, tono de la capa inferior en Kreis…"></textarea>
@@ -797,8 +805,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
   <div class="formula ec"><span class="ec-b">I.P. (meq O<sub>2</sub>/kg) = <span class="frac"><span>(V<sub>m</sub> − V<sub>b</sub>) N × 1000</span><span>m (g)</span></span></span><span class="eq-n">(40.3)</span></div>
   <p>Con <i>N</i> = 0,01 la expresión se reduce a la del protocolo original: I.P. = (<i>V</i><sub>m</sub> − <i>V</i><sub>b</sub>) × 10/<i>m</i>.</p>
   <p><b>Ejemplo.</b> Si 2,000 g de aceite consumen 1,25 mL de tiosulfato 0,0100 N y el blanco es 0,05 mL: I.P. = 1,20 × 0,0100 × 1000/2,000 = 6,0 meq/kg.</p>
-  <p><b>Fuentes de error:</b> tiempo de reacción distinto de un minuto, exposición a la luz (el yoduro se oxida con el aire y da resultados altos), KI no recién preparado, agitación insuficiente al final (el yodo queda en la fase orgánica) y muestras con más de 30 meq/kg, que requieren menos masa.</p>
-  <div class="nota extra"><p><b>Controlá el blanco antes de seguir.</b> La norma ISO 3960 no acepta más de 0,1 mL de tiosulfato 0,01 N. Si gasta más, hay que cambiar los reactivos, empezando por el KI: restar un blanco grande no arregla el problema.</p></div>
+  <p><b>Fuentes de error:</b> tiempo de reacción distinto de un minuto, exposición a la luz (el yoduro se oxida con el aire y da resultados altos), KI no recién preparado, agitación insuficiente al final (el yodo queda en la fase orgánica) y muestras con más de 30 meq/kg, que requieren menos masa. El blanco no tiene que gastar más de 0,1 mL de tiosulfato 0,01 N. Si gasta más, cambiar los reactivos, empezando por el KI.</p>
   <div class="bloque-extra" id="incertidumbre">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Cuánta muestra conviene pesar?</h3>
@@ -808,7 +815,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
     <div data-informe="Incertidumbre del índice de peróxidos" data-orden="5"><div id="u-tab"></div></div>
     <p class="note">Se toma ± 0,05 mL para cada volumen con la bureta de 25 mL (una gota) y ± 0,02 mL con la microbureta, ± 1 % para la normalidad y ± 0,001 g para la masa. Se combinan como en A.5.6. Son valores orientativos.</p>
   </div>
-  <div class="nota extra obs"><p><b>El intervalo de 1 a 4 g es angosto para un aceite nuevo.</b> La norma ISO 3960 pide 5 g para índices de 1 a 30 y 10 g por debajo de 1, con el doble de solvente. Con los volúmenes del manual, lo mejor es pesar cerca de 4 g del aceite nuevo y reservar 1 g para los muy oxidados.</p></div>
+  
   <div class="pregunta" style="margin-top:16px" data-informe="Análisis de errores (40.7)" data-orden="6">
     <label for="disc-err">¿Cuáles de esas fuentes de error pudieron afectar tus resultados? ¿Los hacen más altos o más bajos? <span class="tag">Complementario</span></label>
     <textarea id="disc-err" data-guardar placeholder="Escribí tu análisis…"></textarea>
@@ -818,7 +825,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="40.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 40</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Comparar el índice de peróxidos con el máximo del Código Alimentario Argentino para aceites comestibles (del orden de 10 meq O<sub>2</sub>/kg; verificar el artículo y el valor vigentes). Presentar en una tabla el índice de peróxidos y el resultado de Kreis para cada muestra y discutir si son coherentes.</p>
+  <p>Comparar el índice de peróxidos con el máximo del Código Alimentario Argentino para aceites comestibles (del orden de 10 meq O<sub>2</sub>/kg para los más comunes; 15 para girasol virgen, 20 para oliva virgen y 5 para oliva refinado y arroz; verificar el artículo y el valor vigentes). Presentar en una tabla el índice de peróxidos y el resultado de Kreis para cada muestra y discutir si son coherentes. El aceite de fritura no se juzga con este índice: el artículo 552 bis usa el olor, el sabor y los compuestos polares totales (no apto con 25 % o más).</p>
   <div class="bloque-extra" id="coherencia">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus muestras frente al Código</h3>
@@ -838,7 +845,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
     <div id="kr-tab"></div>
     <p class="note">Criterio de una guía de la Facultad de Ingeniería de la UNICEN. El Código no menciona este ensayo.</p>
   </div>
-  <div class="nota extra obs" id="obs-fritura"><p><b>Observación principal: el límite de 10 meq/kg no sirve para juzgar un aceite de fritura.</b> El manual propone como muestra un aceite «usado» y lo compara con ese máximo. A la temperatura de fritura los hidroperóxidos se descomponen, así que un aceite muy deteriorado puede cumplirlo con holgura. En un trabajo publicado, un aceite usado 40 horas para freír tenía apenas 1,63 meq/kg, menos que antes de usarlo (4,38), y a las 48 horas tenía 29 % de compuestos polares.</p><p>Para esos aceites el Código usa otro criterio (artículo 552 bis): no son aptos si tienen alterados el olor o el sabor, o 25 % o más de compuestos polares totales. El índice de peróxidos sirve para seguir un aceite <i>almacenado</i>. Para comparar con los 10 meq/kg conviene elegir la muestra expuesta a la luz.</p></div>
+  <div class="nota extra" id="obs-fritura"><p><b>El límite de 10 meq/kg no sirve para juzgar un aceite de fritura.</b> A la temperatura de fritura los hidroperóxidos se descomponen, así que un aceite muy deteriorado puede cumplirlo con holgura. En un trabajo publicado, un aceite usado 40 horas para freír tenía apenas 1,63 meq/kg, menos que antes de usarlo (4,38), y a las 48 horas tenía 29 % de compuestos polares.</p><p>Para esos aceites el Código usa otro criterio (artículo 552 bis): no son aptos si tienen alterados el olor o el sabor, o 25 % o más de compuestos polares totales. El índice de peróxidos sirve para seguir un aceite <i>almacenado</i>. Para comparar con los 10 meq/kg conviene elegir la muestra expuesta a la luz.</p></div>
   <div class="pregunta" style="margin-top:16px" data-informe="Resultados (40.8)" data-orden="4">
     <label for="disc-res">¿Son coherentes el índice de peróxidos y la reacción de Kreis en cada muestra? ¿Qué aceite usarías y cuál no? <span class="tag">Complementario</span></label>
     <textarea id="disc-res" data-guardar placeholder=""></textarea>
@@ -888,7 +895,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 40, pp. 169–172, y anexos A.3, A.5 y A.8. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -896,7 +903,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -986,7 +993,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1429,8 +1436,8 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
 /* =========================================================
    QAl-011 · Evaluación de oxidación lipídica
    (Tomo IV, capítulo 40) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1569,14 +1576,14 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
     const placa = (x, y, w) => `<path d="M${x} ${y} H${x + w} L${x + w - 10} ${y - 16} H${x + 10} Z" fill="#8D989E" stroke="#3C484F" stroke-width="1.6"/><rect x="${x}" y="${y}" width="${w}" height="38" rx="6" class="met"/><circle cx="${x + 26}" cy="${y + 19}" r="8" fill="#58C848" stroke="#3C484F"/><circle cx="${x + w - 26}" cy="${y + 19}" r="11" fill="#5B7FA8" stroke="#3C484F" stroke-width="1.6"/><path d="M${x + w - 32} ${y + 25} l12 -12" stroke="#fff" stroke-width="2"/>`;
     const p1 = tit(28, 8, 194, ['Comparación', '(aspecto inicial)']) + tuboG(72, 292, 44, 170, [[.72, '#F7E95A']]) + tuboG(178, 292, 44, 170, [[.72, '#D98A1B']]) + rotulo(32, 66, 80, ['Aceite', 'fresco']) + rotulo(138, 66, 80, ['Aceite', 'rancio']) + rotulo(18, 304, 106, ['Color claro', '(amarillo', 'pálido)']) + rotulo(128, 304, 108, ['Color más', 'oscuro', '(amarillo ámbar)']);
     const E = (x, y, w, h, id, o) => erlen(x, y, w, h, { id, ...o });
-    const p2 = tit(12, 8, 226, ['1) Preparación de la muestra', '(reacción con yoduro)']) + placa(52, 272, 146) + E(125, 256, 120, 172, 'f1', { nivel: .62, color: '#BFE4F5', tapon: 1 }) + '<path d="M91 181 L159 181 L171 211 L79 211 Z" fill="#F4C531" fill-opacity=".9"/><ellipse cx="125" cy="181" rx="34" ry="5" fill="#F9DE7C"/>' + [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${105 + rnd(i) * 40}" cy="${222 + rnd(i + 9) * 24}" r="3" fill="#fff"/>`).join('') + rotulo(4, 70, 74, ['Aceite', '(muestra,', 'm g)'], 100, 192) + rotulo(170, 84, 78, ['Yoduro de', 'potasio (KI)', '(1 mL)'], 142, 228) + rotulo(2, 172, 74, ['Mezcla:', 'ác. acético', 'glacial:', 'solvente', '(3:2, v/v)'], 96, 236) + rotulo(182, 206, 66, ['Agitador', 'magnético'], 190, 290) + tit(22, 320, 206, ['Guardar 1 min', 'en la oscuridad.']);
-    const p3 = soporte(24, 304, 250, 190) + '<path d="M30 92 H104" stroke="#4F86C6" stroke-width="7"/>' + bureta(112, 34, 128, 3) + E(112, 300, 100, 104, 'f2', { nivel: .5, color: '#F5E7A8' }) + tit(142, 6, 106, ['2) Adición de', 'agua y', 'valoración']) + rotulo(146, 76, 100, ['Bureta con', 'tiosulfato', '(Na₂S₂O₃)'], 120, 100) + rotulo(4, 176, 74, ['Agregar', 'agua', '(≈ 75 mL)'], 96, 262) + rotulo(166, 178, 82, ['Almidón', '(≈ 2–3 gotas,', 'cerca del', 'final)'], 128, 276) + tit(4, 320, 242, ['Punto final: desaparición', 'del color azul (o violeta)', 'del complejo yodo-almidón.']);
+    const p2 = tit(12, 8, 226, ['1) Preparación de la muestra', '(reacción con yoduro)']) + placa(52, 272, 146) + E(125, 256, 120, 172, 'f1', { nivel: .62, color: '#F3E08A', tapon: 1 }) + [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${105 + rnd(i) * 40}" cy="${222 + rnd(i + 9) * 24}" r="3" fill="#fff"/>`).join('') + rotulo(4, 70, 74, ['Aceite', '(muestra,', 'm g)'], 100, 192) + rotulo(170, 84, 78, ['Yoduro de', 'potasio (KI)', '(1 mL)'], 142, 228) + rotulo(2, 172, 74, ['Mezcla:', 'ác. acético', 'glacial:', 'solvente', '(3:2, v/v)'], 96, 236) + rotulo(182, 206, 66, ['Agitador', 'magnético'], 190, 290) + tit(22, 320, 206, ['Agitar 1 min,', 'protegido de la luz.']);
+    const p3 = soporte(24, 304, 250, 190) + '<path d="M30 92 H104" stroke="#4F86C6" stroke-width="7"/>' + bureta(112, 34, 128, 3) + E(112, 300, 100, 104, 'f2', { nivel: .5, color: '#F5E7A8' }) + tit(142, 6, 106, ['2) Adición de', 'agua y', 'valoración']) + rotulo(146, 76, 100, ['Bureta con', 'tiosulfato', '(Na₂S₂O₃)'], 120, 100) + rotulo(4, 176, 74, ['Agregar', 'agua', '(≈ 75 mL)'], 96, 262) + rotulo(166, 178, 82, ['Almidón', '(1 mL,', 'cerca del', 'final)'], 128, 276) + tit(4, 320, 242, ['Punto final: desaparición', 'del color azul (o violeta)', 'del complejo yodo-almidón.']);
     const av = '<svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.400" fill="#E3261B"/></svg>';
     const pan = (t, c) => `<svg viewBox="0 0 250 390" role="img" aria-label="${t}">${c}</svg>`;
     const g1 = `<svg class="gr" viewBox="0 0 90 90" aria-hidden="true"><path d="M6 14 L18 4 H72 L84 14 V86 H6 Z" fill="#DCEBF4" stroke="#5F7F93" stroke-width="2.5"/><rect x="14" y="20" width="62" height="58" fill="#fff" stroke="#5F7F93"/>${E(45, 76, 34, 44, 'f3', { nivel: .45, color: '#F4D65A' })}</svg>`;
     const g2 = '<svg class="gr" viewBox="0 0 90 90" aria-hidden="true"><path d="M12 28 Q12 22 20 20 V8 H40 V20 Q48 22 48 28 V84 H12 Z" fill="#5A351B" stroke="#16222A" stroke-width="2"/><rect x="17" y="3" width="26" height="10" fill="#23292D"/><rect x="12" y="40" width="36" height="24" fill="#fff"/><circle cx="64" cy="50" r="13" fill="#F7D13A" stroke="#16222A"/><rect x="58" y="62" width="12" height="9" fill="#8D989E"/><circle cx="64" cy="53" r="22" fill="none" stroke="#E3261B" stroke-width="5"/><path d="M48 37 L80 69" stroke="#E3261B" stroke-width="5"/></svg>';
     const g3 = '<svg class="gr" viewBox="0 0 90 90" aria-hidden="true"><path d="M20 40 L24 86 H66 L70 40" fill="#fff" stroke="#5F7F93" stroke-width="2.500"/><path d="M23 60 H67 L65.500 84 H24.500 Z" fill="#9CD0EC"/><g transform="rotate(35 60 16)"><rect x="54" y="0" width="12" height="14" rx="5" fill="#2F64A3"/><path d="M56 14 h8 v14 l-3 8 h-2 l-3 -8 z" fill="#DCEFF7" stroke="#5F7F93"/></g><path d="M45 42 q-5 8 0 11 q5 -3 0 -11" fill="#5AA9D6"/></svg>';
-    $('#fig401').innerHTML = pan('Comparación del aspecto inicial: aceite fresco amarillo pálido y aceite rancio amarillo ámbar', p1) + pan('Erlenmeyer tapado sobre un agitador magnético, con aceite, mezcla de ácido acético y solvente 3 a 2 y yoduro de potasio; guardar 1 minuto en la oscuridad', p2) + pan('Titulación con tiosulfato después de agregar unos 75 mL de agua; almidón cerca del final; el punto final es la desaparición del color azul', p3) +
+    $('#fig401').innerHTML = pan('Comparación del aspecto inicial: aceite fresco amarillo pálido y aceite rancio amarillo ámbar', p1) + pan('Erlenmeyer tapado sobre un agitador magnético, con aceite, mezcla de ácido acético y solvente 3 a 2 y yoduro de potasio; agitar 1 minuto, protegido de la luz', p2) + pan('Titulación con tiosulfato después de agregar unos 75 mL de agua; almidón cerca del final; el punto final es la desaparición del color azul', p3) +
       `<div class="av">${av}<span>Mezcla de ácido acético y solvente bajo campana.</span>${g1}</div><div class="av">${av}<span>Proteger de la luz.</span>${g2}</div><div class="av">${av}<span>Almidón cerca del final.</span>${g3}</div>`;
   })();
 
@@ -1588,7 +1595,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
     ['Erlenmeyers de 250 mL con tapón esmerilado', mini(erlen(50, 130, 78, 104, { id: 'g1', nivel: 0, tapon: 1 }))],
     ['Probetas', LD.svg.pieza('probeta')], ['Pipetas', LD.svg.pieza('pipetaGraduada')],
     ['Propipeta', mini('<circle cx="50" cy="48" r="24" fill="#C2452D" stroke="#7E2415" stroke-width="2"/><rect x="46" y="12" width="8" height="14" rx="2" fill="#C2452D" stroke="#7E2415"/><rect x="45" y="70" width="10" height="46" rx="3" fill="#C2452D" stroke="#7E2415"/><path d="M55 90 h16 v8 h-16" fill="#C2452D" stroke="#7E2415"/><path d="M38 40 q4 -9 13 -10" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>')],
-    ['Bureta de 25 mL (o microbureta)', LD.svg.pieza('bureta')],
+    ['Bureta de 25 mL y microbureta', LD.svg.pieza('bureta')],
     ['Agitador magnético', mini('<path d="M10 92 H90 L82 78 H18 Z" fill="#8D989E" stroke="#3C484F" stroke-width="1.6"/><rect x="10" y="92" width="80" height="34" rx="6" class="met"/><circle cx="28" cy="109" r="5" fill="#58C848" stroke="#3C484F"/><circle cx="70" cy="109" r="9" fill="#fff" stroke="#3C484F" stroke-width="1.6"/><path d="M70 109 l5 -6" stroke="#3C484F" stroke-width="2"/><rect x="36" y="66" width="28" height="8" rx="4" fill="#fff" stroke="#3C484F" stroke-width="1.6"/>')],
     ['Tubos grandes con tapa', mini(tuboG(50, 130, 30, 96, []) + '<rect x="31" y="18" width="38" height="18" rx="3" fill="#2F64A3" stroke="#16222A"/>')],
     ['Cronómetro', mini('<rect x="45" y="24" width="10" height="12" class="met"/><circle cx="50" cy="78" r="38" fill="#fff" stroke="#3C484F" stroke-width="5"/><path d="M50 78 V50 M50 78 L64 86" stroke="#C2452D" stroke-width="3"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M50 46 v6" stroke="#3C484F" stroke-width="2" transform="rotate(${i * 45} 50 78)"/>`).join(''))],
@@ -1745,7 +1752,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
       $('#q-t-v').textContent = $('#q-t').value + ' min'; $('#q-paso').textContent = BT[paso]; $('#q-paso').disabled = paso === 3; $('#q-t').disabled = paso < 3; $('#q-anotar').disabled = paso < 3; $('#q-mu').disabled = paso > 0;
     }
     const otra = () => { paso = 0; $('#q-t').value = 0; T.forEach((_, i) => { $('#q-s' + i).value = '0'; }); dibujar(); msg('Bajo campana y sin llamas en el laboratorio. Elegí la muestra y cargá los tubos.'); };
-    $('#q-paso').addEventListener('click', () => { paso++; dibujar(); msg(['', 'El control lleva vaselina en lugar de aceite. Ahora va el HCl concentrado, con guantes y anteojos.', 'El HCl quedó abajo. Falta la floroglucina en éter: al agitar, aflojá la tapa para liberar la presión.', 'Dejá los tubos en reposo y mirá la capa de abajo. El manual pide 10 minutos.'][paso]); });
+    $('#q-paso').addEventListener('click', () => { paso++; dibujar(); msg(['', 'El control lleva vaselina en lugar de aceite. Ahora va el HCl concentrado, con guantes y anteojos.', 'El HCl quedó abajo. Falta la floroglucina en éter: al agitar, aflojá la tapa para liberar la presión.', 'Dejá los tubos en reposo y mirá la capa de abajo. La práctica pide 10 minutos.'][paso]); });
     $('#q-t').addEventListener('input', dibujar); $('#q-otra').addEventListener('click', otra);
     $('#q-anotar').addEventListener('click', () => {
       const v = T.map((_, i) => +$('#q-s' + i).value), t = +$('#q-t').value; if (v.some(x => !x)) return msg('Falta elegir el color de algún tubo.', true);
@@ -1837,7 +1844,7 @@ table.reg .kr select{border-color:var(--rule);padding:6px 4px}
   /* ---------- Código Alimentario ---------- */
   const CAA = [['Girasol refinado', 10, '528'], ['Girasol virgen', 15, '528'], ['Soja', 10, '533'], ['Maíz', 10, '530'], ['Maní', 10, '531'], ['Uva', 10, '532'], ['Colza', 10, '534'], ['Arroz', 5, '534 bis'], ['Oliva virgen (todas las categorías comestibles)', 20, '535'], ['Oliva refinado', 5, '535'], ['Oliva (mezcla de refinado y virgen)', 15, '535']];
   $('#caa-tab').innerHTML = tab(['Aceite', 'Máximo (meq ' + OX + ')', 'Artículo'], CAA.map(a => [a[0], a[1], a[2]]));
-  $('#r-tipo').innerHTML = '<option value="">No lo sé (usar 10, el valor del manual)</option>' + CAA.map((a, i) => `<option value="${i}">${a[0]}</option>`).join('');
+  $('#r-tipo').innerHTML = '<option value="">No lo sé (usar 10, el valor de la práctica)</option>' + CAA.map((a, i) => `<option value="${i}">${a[0]}</option>`).join('');
   { const v = LD.obtener('campo:r-tipo'); if (v) $('#r-tipo').value = v; }
   $('#kr-tab').innerHTML = tab(['Puro', '1:9', '1:19', 'Lectura'], [[1, 1, 1], [3, 1, 1], [3, 3, 1], [3, 3, 3]].map(v => v.map(x => x === 3 ? '+' : '−').concat(lectura(v))));
 

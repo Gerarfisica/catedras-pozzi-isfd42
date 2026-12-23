@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -505,7 +513,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -545,11 +553,8 @@ table.reg.c421{table-layout:auto;min-width:620px}
     <tr><td>Uvas y vinos</td><td>Tartárico (diprótico)</td><td>150,09</td><td>75,04</td></tr>
     <tr><td>Manzanas</td><td>Málico (diprótico)</td><td>134,09</td><td>67,05</td></tr></tbody></table></div>
   <div class="formula ec"><span class="up">acidez (g/100 mL) = </span><span class="frac"><span><i>c</i><sub>NaOH</sub> <i>V</i><sub>NaOH</sub> <i>M</i><sub>eq</sub></span><span><i>V</i><sub>muestra</sub></span></span><span class="up">×</span><span class="frac"><span class="up">100</span><span class="up">1000</span></span><span class="up eq-n">(42.1)</span></div>
-  <p>(con <i>V</i> en mL y <i>c</i> en M).</p>
-  <div class="nota extra obs">
-    <p><b>En el vinagre, <i>V</i><sub>muestra</sub> es 1,00 mL.</b> El paso 3 de 42.4 valora 10,00 mL de una dilución 1:10, que contienen 1,00 mL de vinagre. Con 10 en la ecuación, un vinagre de 5 % da 0,5 %.</p>
-    <p><b>El yogur se pesa.</b> En ese caso va la masa en gramos en lugar de <i>V</i><sub>muestra</sub>, y el resultado queda en g/100 g.</p>
-  </div>
+  <p>(con <i>V</i> en mL y <i>c</i> en M). Para el vinagre, <i>V</i><sub>muestra</sub> es 1,00 mL, el que hay en 10,00 mL de la dilución. Para el yogur va la masa en gramos, y el resultado queda en g/100 g.</p>
+  
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="42.2">
@@ -564,16 +569,14 @@ table.reg.c421{table-layout:auto;min-width:620px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="42.3, 42.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 42</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Bureta de 25 mL, pipetas aforadas de 10 y 25 mL, erlenmeyers, pH-metro, agitador magnético, balanza.</p>
+  <p><b>Materiales.</b> Bureta de 25 mL, pipeta aforada de 10 mL, matraz aforado de 100 mL, probeta de 50 mL, propipeta, erlenmeyers, pH-metro, agitador magnético, balanza, soluciones reguladoras de pH 4, 7 y 10, anteojos.</p>
   <p><b>Reactivos.</b> NaOH 0,100 M valorado (QA-VOL-001), fenolftaleína, agua destilada hervida; muestras: jugo de naranja (exprimido y envasado), yogur, vinagre, vino blanco y tinto.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> Un matraz aforado de 100 mL para diluir el vinagre, una probeta para el agua, propipeta, soluciones reguladoras para calibrar el pH-metro y los anteojos que pide 42.5. La pipeta de 25 mL no se usa en ningún paso.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 42.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 42.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd>
@@ -609,16 +612,12 @@ table.reg.c421{table-layout:auto;min-width:620px}
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Jugo.</b> Colocar 10,0 mL en un erlenmeyer con 50 mL de agua y 3 gotas de fenolftaleína. Valorar hasta rosa persistente 30 segundos.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Yogur.</b> Pesar 10,0 g, dispersar en 20 mL de agua y valorar igual.<br><a class="ir no-print" href="#sim-banco">Practicarlo en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Vinagre.</b> Diluir 10,00 mL a 100 mL y valorar 10,00 mL de la dilución.<br><a class="ir no-print" href="#sim-expresion">Ver qué volumen va en la ecuación →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Vino tinto.</b> Desgasificar, tomar 10,0 mL, diluir con 50 mL de agua y valorar siguiendo el pH con el pH-metro hasta 8,2. Repetir el vino blanco con fenolftaleína y con pH-metro para comparar.<br><a class="ir no-print" href="#sim-banco">Probar los dos puntos finales →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Vinos.</b> Desgasificar los dos. Tomar 10,0 mL del tinto, diluir con 50 mL de agua y valorar siguiendo el pH con el pH-metro hasta 8,2. Repetir el vino blanco con fenolftaleína y con pH-metro para comparar.<br><a class="ir no-print" href="#sim-banco">Probar los dos puntos finales →</a></div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Por duplicado. Medir también el pH de cada muestra sin diluir.<br><a class="ir no-print" href="#cuadro-42-1">Ir al cuadro 42.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>El vino blanco también se desgasifica.</b> El paso 4 lo dice solo para el tinto. Con 0,7 g/L de CO<sub>2</sub> disuelto, 10 mL de vino gastan 1,6 mL de NaOH de más hasta pH 8,2, según el modelo de esta práctica.</p>
-    <p><b>Para comparar vinos hay que saber hasta qué pH se valoró.</b> El método de la OIV llega hasta pH 7, no hasta 8,2, y excluye el CO<sub>2</sub>. Da un resultado algo menor, así que no se puede comparar directamente con el de esta práctica.</p>
-  </div>
-  <div class="nota extra obs">
+  
+  <div class="nota extra">
     <p><b>El agua hervida.</b> Hervirla es una buena costumbre, pero 50 mL de agua en equilibrio con el aire tienen tan poco CO<sub>2</sub> que gastan 0,01 mL de NaOH, menos que una gota. Pesa mucho más el CO<sub>2</sub> de una bebida con gas. Un blanco con agua e indicador, como el que pide QAl-020, permite comprobarlo.</p>
-    <p><b>Gotas de indicador.</b> El paso 1 pide 3 gotas y la figura 42.1 dice 2–3. Conviene usar siempre la misma cantidad.</p>
   </div>
 </section>
 
@@ -626,7 +625,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 42</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El NaOH 0,1 M irrita los ojos: usar anteojos.</p>
   <p>Los alimentos usados no se consumen.</p>
-  <p><b>Residuos:</b> las soluciones valoradas se descartan con abundante agua.</p>
+  <p><b>Residuos:</b> las soluciones valoradas se descartan con abundante agua. Los restos de vinagre sin valorar y las soluciones muy pasadas de NaOH se neutralizan antes.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección. El anexo A.3 pide que lo que va a la pileta tenga pH entre 6 y 9: una solución que terminó en 8,2 cumple; una muy pasada de NaOH o un resto de vinagre se neutralizan antes.</figcaption>
@@ -671,7 +670,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="b-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> El pH sale de un balance de cargas con los ácidos de cada muestra, el NaOH agregado y la dilución, con un coeficiente de actividad fijo. Una gota son 0,05 mL. El rosa se ve desde pH 8,2 a 8,25. La concentración, 0,0985 M, es un ejemplo de solución valorada. El pH-metro ya está calibrado.</p>
-      <p><b>No son del manual:</b> la composición y el pH de las muestras, que son supuestos dentro de intervalos habituales, y los p<i>K</i><sub>a</sub> de los ácidos cítrico, tartárico, málico y succínico. <b>Son ilustrativos:</b> la fracción de ácido que retienen la pulpa (6 %) y los grumos del yogur (7 %), la rapidez con que sale, los fenoles del vino y su color según el pH. No se simula el escape del CO<sub>2</sub> mientras se agita.</p>
+      <p><b>Valores del modelo:</b> la composición y el pH de las muestras, que son supuestos dentro de intervalos habituales, y los p<i>K</i><sub>a</sub> de los ácidos cítrico, tartárico, málico y succínico. <b>Son ilustrativos:</b> la fracción de ácido que retienen la pulpa (6 %) y los grumos del yogur (7 %), la rapidez con que sale, los fenoles del vino y su color según el pH. No se simula el escape del CO<sub>2</sub> mientras se agita.</p>
     </div>
   </div>
 
@@ -692,7 +691,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
         <p class="explain" id="k-msg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> 10,0 mL de alimento con 50 mL de agua y NaOH 0,100 M. Cada alimento tiene un solo ácido, en parte ya neutralizado por el potasio y otros iones, en la proporción justa para dar el pH elegido. Por eso la acidez titulable es menor que el ácido total. Los p<i>K</i><sub>a</sub> del láctico (3,86) y del acético (4,74) son del cuadro A.16; los demás no son del manual.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> 10,0 mL de alimento con 50 mL de agua y NaOH 0,100 M. Cada alimento tiene un solo ácido, en parte ya neutralizado por el potasio y otros iones, en la proporción justa para dar el pH elegido. Por eso la acidez titulable es menor que el ácido total. Los p<i>K</i><sub>a</sub> del láctico (3,86) y del acético (4,74) son del cuadro A.16; los demás son de tablas.</p></div>
   </div>
 
   <div class="sim" id="sim-expresion">
@@ -717,9 +716,9 @@ table.reg.c421{table-layout:auto;min-width:620px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 42</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 42.1: Acidez titulable" data-orden="1">
     <div class="tabla-wrap"><table class="reg c421" id="cuadro-42-1"><thead><tr><th>Muestra</th><th>pH</th><th><i>V</i><sub>NaOH</sub> 1 (mL)</th><th><i>V</i><sub>NaOH</sub> 2 (mL)</th><th>Ácido de expresión</th><th>Acidez (g/100 mL o g/100 g)</th></tr></thead><tbody id="c1"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 42.1:</b> Acidez titulable. <span class="tag">Complementario</span> Concentración real del NaOH (M): <input id="c-c" class="t-in" data-guardar inputmode="decimal" aria-label="Concentración real del NaOH en mol por litro"></p>
+    <p class="cuadro-cap"><b>Cuadro 42.1:</b> Acidez titulable. Duplicado y filas separadas para los vinos. <span class="tag">Complementario</span> Concentración real del NaOH (M): <input id="c-c" class="t-in" data-guardar inputmode="decimal" aria-label="Concentración real del NaOH en mol por litro"></p>
   </div>
-  <p class="note">El manual tiene una columna de volumen y una fila «Vino blanco / tinto». Acá se separaron para anotar el duplicado y los dos puntos finales del vino blanco que pide 42.4. Si los duplicados están bien, calculá la acidez con el promedio.</p>
+  <p class="note">Si los duplicados están bien, calculá la acidez con el promedio.</p>
   <div class="botones no-print" style="margin-top:14px">
     <button class="btn sm" type="button" id="c-ver">Comprobar mis cálculos</button>
     <button class="btn ghost sm" type="button" id="c-traer">Traer los datos del laboratorio virtual</button>
@@ -735,10 +734,8 @@ table.reg.c421{table-layout:auto;min-width:620px}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="42.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 42</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p><b>Ejemplo.</b> 10,0 mL de jugo de naranja gastan 12,5 mL de NaOH 0,100 M: 1,25 milimoles de H<sup>+</sup>, que corresponden a 1,25 × 64,04 = 80 mg de ácido cítrico en 10 mL, es decir, 0,80 g por 100 mL.</p>
-  <p><b>Fuentes de error:</b> punto final difícil de ver en muestras coloreadas (usar pH-metro), CO<sub>2</sub> disuelto (gaseosas, vinos espumantes, agua sin hervir), pulpa que retiene ácido, NaOH carbonatado y expresión en un ácido que no es el predominante.</p>
-  <div class="nota extra obs">
-    <p><b>En el yogur no todo lo que se neutraliza es ácido láctico.</b> También gastan NaOH los fosfatos, los citratos y las proteínas de la leche. Expresarlo en láctico es una convención, como en la leche (QAl-020).</p>
-  </div>
+  <p><b>Fuentes de error:</b> punto final difícil de ver en muestras coloreadas (usar pH-metro), CO<sub>2</sub> disuelto (gaseosas, vinos espumantes, agua sin hervir), pulpa que retiene ácido, NaOH carbonatado y expresión en un ácido que no es el predominante. En el yogur también gastan NaOH los fosfatos, los citratos y las proteínas: expresarlo en láctico es una convención.</p>
+  
   <div class="bloque-extra" id="incertidumbre">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Incertidumbre de tus resultados</h3>
@@ -754,7 +751,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
 
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="42.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 42</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Presentar la acidez de cada muestra junto con su pH. Discutir por qué no existe una relación directa entre ambos.</p>
+  <p>Presentar la acidez de cada muestra junto con su pH. Informar hasta qué pH se valoró: el método de la OIV para vinos llega hasta pH 7 y da un resultado algo menor. Discutir por qué no existe una relación directa entre ambos.</p>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tus muestras: pH y acidez</h3>
@@ -780,7 +777,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
       <details><summary>Pista (complementaria)</summary><p>Mové la cantidad de ácido de A y de B en <a href="#sim-curvas">el segundo simulador</a> sin tocar el pH.</p></details></li>
     <li class="pregunta"><label for="q4">¿Cómo cambia la acidez de una naranja durante la maduración? (Ver el índice de madurez, QAl-016).</label><textarea id="q4" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>El índice de madurez es el cociente entre los °Brix y la acidez titulable. ¿Qué pasa con cada uno mientras la fruta madura?</p></details></li>
-    <li class="pregunta"><label for="q5">¿Qué acidez mínima exige el CAA para el vinagre? Verificar el valor vigente.</label><textarea id="q5" data-guardar></textarea>
+    <li class="pregunta"><label for="q5">¿Qué acidez mínima exige el CAA para el vinagre analizado (depende del tipo: de vino, de alcohol, de sidra)? Verificar el valor vigente.</label><textarea id="q5" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Buscá el capítulo XVI. El mínimo no es igual para todos: el art. 1335 da valores distintos para el vinagre de alcohol y para el de sidra, y el de vino va aparte.</p></details></li>
   </ol>
 </section>
@@ -808,7 +805,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 42, pp. 177–180, y anexos A.3, A.5 y A.7. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -816,7 +813,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -906,7 +903,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1349,8 +1346,8 @@ table.reg.c421{table-layout:auto;min-width:620px}
 /* =========================================================
    QAl-013 · Determinación de acidez titulable
    (Tomo IV, capítulo 42) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1367,7 +1364,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
   /* =======================================================
      Datos y cuentas
      ======================================================= */
-  /** Ácidos del cuadro de 42.1: nombre, M, Meq (manual) y pKa a 25 °C (láctico y acético, cuadro A.16; los demás no son del manual) */
+  /** Ácidos del cuadro de 42.1: nombre, M, Meq (procedimiento) y pKa a 25 °C (láctico y acético, cuadro A.16; los demás no son de la práctica) */
   const ACIDO = {
     cit: ['Cítrico', 192.12, 64.04, [3.13, 4.76, 6.40]], lac: ['Láctico', 90.08, 90.08, [3.86]], ace: ['Acético', 60.05, 60.05, [4.74]],
     tar: ['Tartárico', 150.09, 75.04, [2.98, 4.34]], mal: ['Málico', 134.09, 67.05, [3.40, 5.20]]
@@ -1466,12 +1463,12 @@ table.reg.c421{table-layout:auto;min-width:620px}
     const pan = (vb, t, c, cl) => `<svg viewBox="${vb}" class="${cl || ''}" role="img" aria-label="${t}">${c}</svg>`;
     const av = '<svg viewBox="0 0 44 40" class="tri" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.400" fill="#E3261B"/></svg>';
     const flecha = (x, y) => `<path d="M${x} ${y - 5} h14 v-7 l14 12 l-14 12 v-7 h-14 z" fill="#1F5FD0"/>`;
-    const a = `${soporte(30, 336, 320, 170)}<path d="M34 80 H92" stroke="#2F64A3" stroke-width="7"/>${bureta(100, 34, 150, 4)}${erlen(100, 334, 112, 132, { id: 'f1', nivel: .5, color: '#FFC928' })}${rotulo(136, 24, 88, ['Bureta con', 'NaOH', '(0,1 N)'], 109, 60)}${rotulo(152, 206, 82, ['Alícuota', 'del jugo', '(V mL)'], 118, 300)}${rotulo(148, 280, 92, ['Fenolftaleína', '(2–3 gotas)'], 134, 320)}` +
+    const a = `${soporte(30, 336, 320, 170)}<path d="M34 80 H92" stroke="#2F64A3" stroke-width="7"/>${bureta(100, 34, 150, 4)}${erlen(100, 334, 112, 132, { id: 'f1', nivel: .5, color: '#FFC928' })}${rotulo(136, 24, 88, ['Bureta con', 'NaOH', '(0,1 N)'], 109, 60)}${rotulo(152, 206, 82, ['Alícuota', 'del jugo', '(V mL)'], 118, 300)}${rotulo(148, 280, 92, ['Fenolftaleína', '(3 gotas)'], 134, 320)}` +
       `<rect x="244" y="24" width="190" height="236" rx="10" fill="#fff" stroke="#4F86C6" stroke-width="1.6"/><rect x="250" y="30" width="178" height="42" rx="7" fill="#D9CCF2"/>${TX(339, 48, 'Punto final')}${TX(339, 65, 'con fenolftaleína')}${erlen(288, 178, 66, 88, { id: 'f2', nivel: .55, color: '#F6E9AE' })}${flecha(325, 140)}${erlen(392, 178, 66, 88, { id: 'f3', nivel: .55, color: '#F7B7DA' })}${['Inicio', '(incoloro)'].map((t, i) => TX(288, 196 + i * 15, t, { k: 'f-n' })).join('')}${['Punto final:', 'rosado tenue', 'persistente', '(≈ 30 s)'].map((t, i) => TX(388, 196 + i * 15, t, { k: 'f-n' })).join('')}`;
     const b = `<path d="M118 104 C120 20 150 14 220 14 Q296 14 300 70 V84" fill="none" stroke="#16222A" stroke-width="5"/><g transform="translate(14 104)">${PHM('pH = 8,20', 208)}${BOTONES(208)}</g>${erlen(300, 290, 118, 150, { id: 'f4', nivel: .5, color: '#F59A23', cuello: .2 })}${COMUN(300, 80, 196)}${rotulo(338, 40, 92, ['Electrodo', 'de pH'], 309, 96)}${rotulo(344, 166, 88, ['Alícuota', 'del jugo', '(V mL)'], 322, 250)}${rotulo(238, 298, 124, ['Punto final:', 'pH = 8,2'])}`;
     const oscuro = `<path d="M12 12 L20 100 H72 L80 12 Z" fill="#F4FAFD" stroke="#5F7F93" stroke-width="2"/><path d="M15 34 L21 98 H71 L77 34 Z" fill="#7A1F4B"/>${flecha(90, 58)}<g transform="translate(128 6) scale(.62)">${PHM('pH = 8,20', 200)}${BOTONES(200)}</g>`;
     const agua = `<path d="M20 34 H104 V84 Q104 90 98 90 H26 Q20 90 20 84 Z" fill="#BFE4F5" stroke="#5F7F93" stroke-width="2"/>${[[36, 74], [52, 62], [70, 78], [86, 60], [60, 48], [90, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="#5F9DBE"/>`).join('')}<path d="M44 28 q-6 -8 0 -14 M62 28 q-6 -8 0 -14 M80 28 q-6 -8 0 -14" fill="none" stroke="#16222A" stroke-width="2.200"/>${agitador(62, 90, 104)}${flecha(122, 62)}<g>${frascoT(196, 116, 72, 108, { nivel: .85, tapa: '#2F64A3', rot: ['Agua', 'hervida', '(sin CO₂)'], fs: 12 })}</g>`;
-    $('#fig421').innerHTML = `<div class="panel4"><h5>Valoración con fenolftaleína</h5>${pan('0 0 440 350', 'Bureta con NaOH 0,1 N sobre un erlenmeyer con la alícuota del jugo y 2 o 3 gotas de fenolftaleína. El punto final es un rosado tenue que persiste unos 30 segundos', a)}</div><div class="panel4"><h5>Valoración con pH-metro<br>(para jugos coloreados)</h5>${pan('0 0 440 340', 'pH-metro que marca 8,20 con el electrodo en un erlenmeyer con la alícuota del jugo. Punto final: pH 8,2', b)}</div>` +
+    $('#fig421').innerHTML = `<div class="panel4"><h5>Valoración con fenolftaleína</h5>${pan('0 0 440 350', 'Bureta con NaOH 0,1 N sobre un erlenmeyer con la alícuota del jugo y 3 gotas de fenolftaleína. El punto final es un rosado tenue que persiste unos 30 segundos', a)}</div><div class="panel4"><h5>Valoración con pH-metro<br>(para jugos coloreados)</h5>${pan('0 0 440 340', 'pH-metro que marca 8,20 con el electrodo en un erlenmeyer con la alícuota del jugo. Punto final: pH 8,2', b)}</div>` +
       `<div class="calc"><div><h5>Cálculo de la acidez titulable<br>(como ácido cítrico)</h5><div class="f"><span>% de ácido cítrico<br>(g por 100 mL)</span><span>=</span><span class="frac"><span><i>V</i><sub>NaOH</sub> × <i>N</i><sub>NaOH</sub> × 0,064 × 100</span><span><i>V</i><sub>muestra</sub></span></span></div></div><div><i>V</i><sub>NaOH</sub>: volumen de NaOH gastado (mL)<br><i>N</i><sub>NaOH</sub>: normalidad del NaOH (eq/L)<br><i>V</i><sub>muestra</sub>: volumen de la alícuota del jugo (mL)<br>0,064: factor equivalente del ácido cítrico (g por miliequivalente)</div></div>` +
       `<div class="av">${av}<span>En jugos oscuros usar el pH-metro en vez del indicador.</span>${pan('0 0 256 112', 'Vaso con jugo oscuro y pH-metro que marca 8,20', oscuro, 'gr')}</div><div class="av">${av}<span>Agua hervida (sin CO<sub>2</sub>).</span>${pan('0 0 240 122', 'Agua que hierve y frasco cerrado de agua hervida sin CO2', agua, 'gr')}</div>`;
   })();
@@ -1480,7 +1477,7 @@ table.reg.c421{table-layout:auto;min-width:620px}
   const mini = c => `<svg viewBox="0 0 100 140" class="ilus" aria-hidden="true">${c}</svg>`;
   const frasco = (t, c, tapa, fs) => mini(frascoT(50, 132, 66, 112, { rot: t, color: c, tapa, nivel: .75, fs: fs || 11 }));
   $('#galeria-materiales').innerHTML = [
-    ['Bureta de 25 mL', LD.svg.pieza('bureta')], ['Pipetas aforadas de 10 y 25 mL', LD.svg.pieza('pipetaAforada')], ['Erlenmeyers', LD.svg.pieza('erlenmeyer')], ['pH-metro', LD.svg.pieza('phmetro')],
+    ['Bureta de 25 mL', LD.svg.pieza('bureta')], ['Pipeta aforada de 10 mL', LD.svg.pieza('pipetaAforada')], ['Erlenmeyers', LD.svg.pieza('erlenmeyer')], ['pH-metro', LD.svg.pieza('phmetro')],
     ['Agitador magnético', mini(`<g transform="translate(0 20)">${erlen(50, 76, 60, 72, { id: 'g1', nivel: .5 })}${barra(50, 75)}${agitador(50, 76, 84)}</g>`)], ['Balanza', LD.svg.pieza('balanzaDigital')],
     ['NaOH 0,100 M valorado', frasco(['NaOH', '0,100 M'], '#CFE9F5')], ['Fenolftaleína', frasco(['Fenolft.'], '#E9F1EE')], ['Agua destilada hervida', frasco(['Agua', 'hervida'], '#CFE9F5', '#2F64A3')],
     ['Jugo de naranja, exprimido y envasado', frasco(['Jugo'], '#FFB92E', '#C9801B')], ['Yogur', frasco(['Yogur'], '#FFFDF6', '#C2452D')], ['Vinagre', frasco(['Vinagre'], '#F3E3B0')], ['Vino blanco', frasco(['Vino', 'blanco'], '#F0E6A6')], ['Vino tinto', frasco(['Vino', 'tinto'], '#7A1F3D')]

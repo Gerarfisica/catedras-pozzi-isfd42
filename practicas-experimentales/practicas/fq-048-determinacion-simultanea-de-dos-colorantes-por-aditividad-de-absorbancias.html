@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -480,7 +488,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -499,7 +507,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <div class="in">
     <p class="serie"><b>FQ-048</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 48 · En el manual: FQ-ESP-004</p>
+    <p class="cat">Tomo II · Capítulo 48 · Código del capítulo: FQ-ESP-004</p>
     <h1>Determinación simultánea de dos colorantes por aditividad de absorbancias</h1>
   </div>
   <div class="pie">
@@ -535,15 +543,15 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <p><b>Materiales.</b> Espectrofotómetro visible, cubetas de 1 cm, matraces aforados de 50 mL, pipetas graduadas y aforadas, y vasos de precipitados.</p>
   <p><b>Reactivos.</b> Soluciones madre de tartrazina y de azul brillante de 100 mg L<sup>−1</sup> (preparadas con colorante en polvo de pureza conocida), una mezcla problema preparada por el docente, una bebida o gelatina comercial de color verde y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Los patrones diluidos de azul piden volúmenes muy chicos.</b> Para 1 mg L<sup>−1</sup> en un matraz de 50 mL hacen falta 0,50 mL de la solución madre de 100 mg L<sup>−1</sup>. Con la pipeta graduada de 10 mL (± 0,05 mL, cuadro A.8), la incertidumbre es del 10 %. Sugerencia: preparar antes una solución intermedia de 20 mg L<sup>−1</sup> (10,00 mL de la madre a 50 mL). Así ese patrón lleva 2,50 mL y la incertidumbre baja al 2 %.</p></div>
-  <div class="nota extra obs"><p><b>La gelatina necesita un paso que no está.</b> El paso 4 explica cómo tratar una bebida, pero una gelatina hay que disolverla en agua tibia y puede quedar turbia. La turbidez suma absorbancia a las dos longitudes de onda, más a 427 que a 630 nm. Si no se puede filtrar, conviene elegir la bebida.</p></div>
+  
+  <div class="nota extra"><p><b>¿Bebida o gelatina?</b> La gelatina disuelta puede quedar turbia aunque se la filtre. La turbidez suma absorbancia a las dos longitudes de onda, más a 427 que a 630 nm. Si no queda transparente, conviene elegir la bebida.</p></div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 48.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 48.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Colorantes alimentarios comerciales y tintas de marcadores al agua (mezclas)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna en las presentaciones domésticas</dd><dt>Estado de verificación</dt><dd>consultar la etiqueta</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Falta la hoja de los colorantes puros en polvo.</b> La ficha del manual es la de las presentaciones domésticas, y esta práctica usa los colorantes en polvo. Las fuentes no coinciden: para la tartrazina, una base de fichas (ChemicalBook) trae a la vez “no clasificada” y H317 y H334 (puede provocar alergia en la piel y síntomas de alergia o asma si se inhala); para el azul brillante, “no clasificado” y H412 (nocivo para los organismos acuáticos). Hay que confirmarlo contra la FDS del frasco. Mientras tanto, conviene que el polvo lo pese el docente.</p></div>
+  <div class="nota extra"><p><b>Los colorantes puros en polvo piden más cuidado que los de cocina.</b> Las fichas no coinciden: para la tartrazina algunas indican H317 y H334 (puede provocar alergia en la piel y síntomas de alergia o asma si se inhala); para el azul brillante, H412 (nocivo para los organismos acuáticos). Leer la ficha del frasco. Conviene que el polvo lo pese el docente.</p></div>
 
 </section>
 
@@ -551,24 +559,24 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 48</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-48-1"><div class="escena" id="fig481"></div>
     <figcaption><b>Figura 48.1:</b> Determinación simultánea de dos colorantes.</figcaption></figure>
-  <div class="nota extra obs"><p><b>En la figura 48.1 las curvas no suman.</b> Leyendo el gráfico: a 427 nm la tartrazina tiene cerca de 0,89 y el azul 0,03, que suman 0,92, pero la mezcla está en 1,04. A 630 nm suman 0,61 y la mezcla marca 0,68. Entre los dos picos, cerca de 530 nm, la mezcla tiene 0,19 y la suma es 0,11. Justo la aditividad es lo que la figura quiere mostrar. Se redibujó con los valores originales; la curva que sí es la suma está en <a href="#sim-esp">Dos espectros que se suman</a>.</p></div>
-  <div class="nota extra obs"><p><b>Otras diferencias entre la figura y el texto.</b> (1) La figura usa <i>ε</i>, coeficiente de absorción molar, y el subíndice A para el azul; el texto usa <i>a</i>, en L mg<sup>−1</sup> cm<sup>−1</sup>, y el subíndice B. Con los números del texto corresponde <i>a</i>. (2) La figura pide absorbancias entre 0,1 y 1, y el paso 4, diluir recién si superan 1,2. (3) La figura diluye en un matraz de 25 mL y la lista de materiales trae matraces de 50 mL.</p></div>
+  
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Registrar los espectros de ambos colorantes (a unos 10 y 4 mg L<sup>−1</sup>, respectivamente) entre 380 y 700 nm y ubicar sus máximos (FQ-ESP-001).<br><a class="ir no-print" href="#sim-mesa">Registrarlos en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Preparar cuatro patrones de tartrazina (5 a 20 mg L<sup>−1</sup>) y cuatro de azul brillante (1 a 5 mg L<sup>−1</sup>). Medir la absorbancia de todos ellos a las dos longitudes de onda.<br><a class="ir no-print" href="#sim-mesa">Prepararlos y medirlos →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir la mezcla problema a las dos longitudes de onda.<br><a class="ir no-print" href="#sim-mesa">Medir una mezcla problema →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Desgasificar la bebida agitándola en un vaso, diluirla si su absorbancia supera 1,2 y medirla a las dos longitudes de onda.<br><a class="ir no-print" href="#sim-mesa">Tratar la bebida →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Preparar cuatro patrones de tartrazina (5 a 20 mg L<sup>−1</sup>) y cuatro de azul brillante (1 a 5 mg L<sup>−1</sup>, a partir de una solución intermedia de 20 mg L<sup>−1</sup>: 10,00 mL de la madre, a 50 mL). Ajustar el cero con agua destilada en cada longitud de onda. Medir la absorbancia de todos ellos a las dos longitudes de onda.<br><a class="ir no-print" href="#sim-mesa">Prepararlos y medirlos →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Medir la mezcla problema a las dos longitudes de onda y registrar su espectro entre 380 y 700 nm.<br><a class="ir no-print" href="#sim-mesa">Medir una mezcla problema →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Desgasificar la bebida agitándola en un vaso, diluirla si su absorbancia supera 1,2 y medirla a las dos longitudes de onda. Registrar también su espectro. Si la muestra es una gelatina, disolverla en agua tibia y filtrarla.<br><a class="ir no-print" href="#sim-mesa">Tratar la bebida →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Falta el blanco.</b> Ningún paso pide ajustar el cero con agua destilada, que sí está en la lista de reactivos. El capítulo 45 (FQ-ESP-001) aclara que hay que hacerlo en cada longitud de onda: acá, una vez a 427 nm y otra a 630 nm.</p></div>
-  <div class="nota extra obs"><p><b>Dos medidas que después hacen falta.</b> En 48.8 se pide graficar también el espectro de la mezcla, pero el paso 1 registra solo el de los colorantes. Conviene registrar el de la mezcla problema en el paso 3 y el de la bebida en el paso 4: es, además, la única forma de notar un tercer colorante.</p></div>
+  
+  
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="48.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 48</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>Los colorantes alimentarios en polvo pueden irritar las vías respiratorias: pesarlos sin generar polvo. Las soluciones se descartan con abundante agua.</p>
-  <div class="nota extra obs"><p><b>La bebida entró al laboratorio: ya no se toma.</b> Tampoco la gelatina. Conviene separar la muestra en un vaso rotulado antes de empezar y no volver a poner el resto en su envase.</p></div>
+  <p>Los colorantes alimentarios en polvo pueden irritar las vías respiratorias: pesarlos sin generar polvo. Las soluciones se descartan con abundante agua. Separar la muestra de bebida o gelatina en un vaso rotulado: lo que entró al laboratorio no se consume ni vuelve a su envase.</p>
+  
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Qué se hace con cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada uno.</p></div>
@@ -611,7 +619,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   </div>
   <div data-informe="Espectros (48.4, paso 1, y 48.8)" data-orden="3">
     <h3>Tabla de espectros <span class="tag">Complementario</span></h3>
-    <p class="note">El manual pide los espectros, pero no da un cuadro para anotarlos. Los puntos están más juntos cerca de los máximos, como indica el capítulo 45. Los que falten no se dibujan.</p>
+    <p class="note">La práctica pide los espectros, pero no da un cuadro para anotarlos. Los puntos están más juntos cerca de los máximos, como indica el capítulo 45. Los que falten no se dibujan.</p>
     <div class="tab-esp tabla-wrap" tabindex="0" aria-label="Tabla de espectros"><table class="reg" id="cuadro-esp" style="min-width:480px"></table></div>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button><button class="btn warn sm" type="button" id="c-borrar">Vaciar los cuadros</button></div>
@@ -626,7 +634,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <div class="formula ec" aria-label="cB igual a 0,410 sobre 0,164, igual a 2,50 miligramos por litro; cT igual a 0,560 menos 0,0040 por 2,50, sobre 0,0530, igual a 10,4 miligramos por litro" style="font-size:21px"><span class="br"><i>c</i><sub>B</sub> =</span><span class="frac"><span>0,410</span><span>0,164</span></span><span class="br up">= 2,50 mg L<sup>−1</sup></span><span style="width:18px"></span><span class="br"><i>c</i><sub>T</sub> =</span><span class="frac"><span>0,560 − 0,0040 × 2,50</span><span>0,0530</span></span><span class="br up">= 10,4 mg L<sup>−1</sup></span></div>
   <p>Para la bebida, multiplicar por el factor de dilución.</p>
   <p><b>Fuentes de error:</b> pureza del colorante en polvo (los comerciales contienen sales y diluyentes), longitud de onda mal ajustada en zonas de pendiente pronunciada del espectro, presencia de otros colorantes en la bebida y turbidez.</p>
-  <div class="nota extra obs"><p><b>La absortividad más chica es la peor medida, y casi no importa.</b> Los patrones de azul dan a 427 nm entre 0,004 y 0,020 de absorbancia: con lecturas de ± 0,001, esa pendiente queda con un error cercano al 10 %. Pero en el ejemplo el término 0,0040 × 2,50 = 0,010 es solo el 2 % de <i>A</i><sub>427</sub>: un 10 % de error ahí cambia <i>c</i><sub>T</sub> un 0,2 %.</p></div>
+  <div class="nota extra"><p><b>La absortividad más chica es la peor medida, y casi no importa.</b> Los patrones de azul dan a 427 nm entre 0,004 y 0,020 de absorbancia: con lecturas de ± 0,001, esa pendiente queda con un error cercano al 10 %. Pero en el ejemplo el término 0,0040 × 2,50 = 0,010 es solo el 2 % de <i>A</i><sub>427</sub>: un 10 % de error ahí cambia <i>c</i><sub>T</sub> un 0,2 %.</p></div>
   <div class="nota extra"><p><b>De dónde salen los valores del ejemplo.</b> Coinciden con los de referencia de la FDA que reproduce la FAO: 53,0 L g<sup>−1</sup> cm<sup>−1</sup> a 428 nm para la tartrazina y 164 a 630 nm para el azul brillante. Son para el colorante puro. Con un polvo de 85 % de pureza, las pendientes salen un 15 % menores si no se corrige la concentración de los patrones.</p></div>
   <div data-informe="Absortividades y concentraciones (48.7)" data-orden="7">
     <h3>Tus resultados <span class="tag">Complementario</span></h3>
@@ -667,7 +675,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   </div>
   <div class="botones no-print"><button class="btn sm" type="button" id="ad-ver">Comparar esperada y medida</button></div>
   <div class="explain no-print" id="ad-fb" aria-live="polite" style="margin-top:10px">Necesitás tus absortividades y al menos una mezcla de composición conocida.</div>
-  <div class="nota extra obs"><p><b>Resolver el sistema no comprueba la aditividad.</b> Dos ecuaciones con dos incógnitas siempre tienen solución, aunque la muestra tenga otro colorante. Para comprobarla hace falta un dato más: la composición real de la mezcla, como pide 48.8, o una tercera longitud de onda. Probalo en <a href="#sim-ter">¿Y si hay algo más?</a></p></div>
+  <div class="nota extra"><p><b>Resolver el sistema no comprueba la aditividad.</b> Dos ecuaciones con dos incógnitas siempre tienen solución, aunque la muestra tenga otro colorante. Para comprobarla hace falta un dato más: la composición real de la mezcla, como pide 48.8, o una tercera longitud de onda. Probalo en <a href="#sim-ter">¿Y si hay algo más?</a></p></div>
   <div class="pregunta" data-informe="¿Se cumple la aditividad?" data-orden="10" style="margin-top:18px"><label for="disc-ad" style="font-weight:600">Compará las absorbancias esperadas y medidas. ¿La diferencia se explica por la incertidumbre de tus medidas?</label><textarea id="disc-ad" data-guardar></textarea></div>
 </section>
 
@@ -705,7 +713,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 48, pp. 191–194, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -713,7 +721,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -803,7 +811,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1375,8 +1383,8 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* =========================================================
    FQ-048 · Determinación simultánea de dos colorantes por aditividad
    de absorbancias (Tomo II, capítulo 48) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1398,11 +1406,11 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Modelo: absortividades en L mg⁻¹ cm⁻¹
      ======================================================= */
-  const L1 = 427, L2 = 630, V_M = 50, C_M = 100;                 // del manual
+  const L1 = 427, L2 = 630, V_M = 50, C_M = 100;                 // de la práctica
   const A_T = 0.0530, A_B1 = 0.0040, A_B2 = 0.164;               // del ejemplo de 48.7
-  const A_Q = 0.0865;                                            // amarillo de quinoleína a 415 nm (JECFA); no es del manual
+  const A_Q = 0.0865;                                            // amarillo de quinoleína a 415 nm (JECFA); no es de la práctica
   const g = (l, m, a, b) => Math.exp(-0.5 * ((l - m) / (l < m ? a : b)) ** 2);
-  // Formas ilustrativas, las mismas que en FQ-045; las alturas a 427 y 630 nm son las del manual
+  // Formas ilustrativas, las mismas que en FQ-045; las alturas a 427 y 630 nm son las de la práctica
   const aT = l => A_T * g(l, L1, 42, 33);
   const fB = l => .94 * g(l, 630, 24, 13) + .17 * g(l, 590, 24, 24);
   const aB = l => A_B2 * fB(l) / fB(L2) + A_B1 * g(l, 410, 16, 16) / g(L1, 410, 16, 16);
@@ -1449,7 +1457,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const f = `M${L} ${y} L${L} ${bot - r} A${r} ${r} 0 0 0 ${R} ${bot - r} L${R} ${y}`;
     return `<path d="${f} Z" fill="#fff" fill-opacity=".6"/>${hl > 0 ? `<clipPath id="${id}"><path d="${f} Z"/></clipPath><rect x="${L}" y="${bot - hl}" width="${w}" height="${hl}" fill="${col}" clip-path="url(#${id})"/><path d="M${L} ${bot - hl} H${R}" stroke="#8A6A5E" stroke-width="1"/>` : ''}<path d="M${L - 3} ${y - 3} L${L} ${y + 1} L${L} ${bot - r} A${r} ${r} 0 0 0 ${R} ${bot - r} L${R} ${y + 1} L${R + 3} ${y - 3} Z" fill="none" stroke="#5F7F93" stroke-width="1.8" stroke-linejoin="round"/>`;
   }
-  /** Matraz aforado; nivel: 'aforo' o 'medio' (como en la figura del manual). */
+  /** Matraz aforado; nivel: 'aforo' o 'medio' (como en la figura de la práctica). */
   function matraz(x, y, col, nivel, txt) {
     const b = `M${x - 6} ${y + 14} V${y + 58} C${x - 14} ${y + 66} ${x - 34} ${y + 78} ${x - 34} ${y + 104} Q${x - 34} ${y + 126} ${x - 20} ${y + 126} H${x + 20} Q${x + 34} ${y + 126} ${x + 34} ${y + 104} C${x + 34} ${y + 78} ${x + 14} ${y + 66} ${x + 6} ${y + 58} V${y + 14}`, id = 'mz' + (++nClip), yy = nivel === 'medio' ? y + 78 : y + 36;
     return `<path d="${b} Z" fill="#EAF3F8" fill-opacity=".7"/>${col ? `<clipPath id="${id}"><path d="${b} Z"/></clipPath><rect x="${x - 36}" y="${yy}" width="72" height="${y + 128 - yy}" fill="${col}" clip-path="url(#${id})"/>` : ''}<path d="${b}" fill="none" stroke="#16222A" stroke-width="1.7"/><path d="M${x - 8} ${y + 36} H${x + 8}" stroke="#C2452D" stroke-width="1.8"/><path d="M${x - 9} ${y} H${x + 9} L${x + 6} ${y + 15} H${x - 6} Z" fill="#fff" stroke="#16222A" stroke-width="1.5"/>${txt ? `<text class="f-t" x="${x}" y="${y + 108}" text-anchor="middle">${txt}</text>` : ''}`;
@@ -1470,25 +1478,25 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   const suave = P => P.map((p, i) => { if (!i) return `M${p[0].toFixed(1)} ${p[1].toFixed(1)}`; const a = P[Math.max(0, i - 2)], b = P[i - 1], d = P[Math.min(P.length - 1, i + 1)]; return `C${(b[0] + (p[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (p[1] - a[1]) / 6).toFixed(1)} ${(p[0] - (d[0] - b[0]) / 6).toFixed(1)} ${(p[1] - (d[1] - b[1]) / 6).toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`; }).join('');
   const recta2 = P => P.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
 
-  /* ---------- Figura 48.1 (redibujo; curvas leídas del original, sin corregir) ---------- */
+  /* ---------- Figura 48.1 (redibujo; curvas de los colorantes leídas del original; la de la mezcla es su suma) ---------- */
   (function figura() {
     const T = (x, y, t, a, z) => `<text class="f-t" x="${x}" y="${y}" text-anchor="${a || 'middle'}"${z ? ` style="font-size:${z}px"` : ''}>${t}</text>`;
     const caja = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#FBF0D0" stroke="#4A5A63" stroke-width="1.2"/>`;
     const marco = (x, y, w, h, c, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f || '#fff'}" stroke="${c}" stroke-width="2"/>`;
     const sub = (a, b) => `<tspan font-style="italic">${a}</tspan><tspan dy="6" font-size="70%">${b}</tspan><tspan dy="-6">\u200a</tspan>`;
     const X = l => 100 + (l - 350) * 1.5, Y = a => 262 - a * 180, F = '#2F6FE0', R = '#D0021B';
-    const DT = [[350, .06], [365, .09], [380, .22], [400, .57], [415, .83], [427, .89], [440, .8], [455, .56], [475, .27], [490, .13], [500, .085], [515, .045], [530, .033], [600, .03], [700, .03]], DB = [[350, .03], [450, .035], [500, .05], [525, .07], [550, .105], [575, .21], [600, .39], [615, .53], [630, .585], [645, .53], [660, .38], [675, .23], [690, .13], [700, .095]], DM = [[350, .14], [365, .19], [380, .33], [400, .7], [415, .97], [427, 1.04], [440, .95], [455, .73], [475, .45], [500, .25], [515, .205], [530, .19], [550, .22], [575, .34], [600, .52], [615, .64], [630, .68], [645, .63], [660, .47], [675, .31], [690, .18], [700, .14]];
+    const DT = [[350, .06], [365, .09], [380, .22], [400, .57], [415, .83], [427, .89], [440, .8], [455, .56], [475, .27], [490, .13], [500, .085], [515, .045], [530, .033], [600, .03], [700, .03]], DB = [[350, .03], [450, .035], [500, .05], [525, .07], [550, .105], [575, .21], [600, .39], [615, .53], [630, .585], [645, .53], [660, .38], [675, .23], [690, .13], [700, .095]], LI = (D, l) => { const i = Math.max(1, D.findIndex(q => q[0] >= l)), [x, y] = D[i - 1], [u, v] = D[i]; return y + (v - y) * (l - x) / (u - x); }, DM = [350, 365, 380, 400, 415, 427, 440, 455, 475, 490, 500, 515, 530, 550, 575, 600, 615, 630, 645, 660, 675, 690, 700].map(l => [l, LI(DT, l) + LI(DB, l)]);
     let s = '<defs><marker id="f8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker></defs>' + marco(4, 4, 648, 326, F);
     for (let i = 0; i <= 6; i++) s += `<path d="M100 ${Y(i * .2)} H625" stroke="#B9C2CC"/>` + T(92, Y(i * .2) + 5, num(i * .2, 1), 'end');
     for (let l = 350; l <= 700; l += 50) s += `<path d="M${X(l)} 262 V46" stroke="#B9C2CC"/><path d="M${X(l)} 262 v6" stroke="#16222A" stroke-width="1.6"/>` + T(X(l), 284, l);
     const c = (D, col, f) => { const d = suave(D.map(p => [X(p[0]), Y(p[1])])); return `<path d="${d} L625 262 L100 262 Z" fill="${f}" opacity=".5"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.8"/>`; };
     s += c(DM, '#1B9A22', '#C4F2B4') + c(DT, '#FFC800', '#FFF0A0') + c(DB, '#0F5BFF', '#A9D3FA') + `<path d="M100 46 V262 H625" fill="none" stroke="#16222A" stroke-width="2"/><path d="M${X(427)} 262 V52 M${X(630)} 262 V52" stroke="#16222A" stroke-width="1.8" stroke-dasharray="6 4"/>`;
-    s += caja(238, 14, 128, 32) + T(302, 36, 'λ₁ = 427 nm', 0, 16) + caja(484, 14, 128, 32) + T(548, 36, 'λ₂ = 630 nm', 0, 16) + `<path d="M250 46 L${X(427) + 4} ${Y(1.05)}" stroke="#16222A" stroke-width="1.7" marker-end="url(#f8)"/><path d="M548 46 L${X(630) + 3} ${Y(.7)}" stroke="#16222A" stroke-width="1.7" marker-end="url(#f8)"/>` + T(362, 312, 'λ (nm)', 0, 16) + '<text class="f-t" transform="translate(34 154) rotate(-90)" text-anchor="middle" style="font-size:16px">Absorbancia (A)</text>';
+    s += caja(238, 14, 128, 32) + T(302, 36, 'λ₁ = 427 nm', 0, 16) + caja(484, 14, 128, 32) + T(548, 36, 'λ₂ = 630 nm', 0, 16) + `<path d="M250 46 L${X(427) + 4} ${Y(.93)}" stroke="#16222A" stroke-width="1.7" marker-end="url(#f8)"/><path d="M548 46 L${X(630) + 3} ${Y(.63)}" stroke="#16222A" stroke-width="1.7" marker-end="url(#f8)"/>` + T(362, 312, 'λ (nm)', 0, 16) + '<text class="f-t" transform="translate(34 154) rotate(-90)" text-anchor="middle" style="font-size:16px">Absorbancia (A)</text>';
     s += marco(660, 4, 236, 326, F) + '<rect x="670" y="14" width="216" height="154" rx="8" fill="#fff" stroke="#16222A" stroke-width="1.4"/>' + [['#FFC800', 'Tartrazina', '(amarillo)'], ['#0F5BFF', 'Azul brillante', '(azul)'], ['#1B9A22', 'Mezcla', '(bebida verde)']].map((q, i) => `<path d="M680 ${40 + i * 49} H738" stroke="${q[0]}" stroke-width="7" stroke-linecap="round"/>` + T(752, 38 + i * 49, q[1], 'start', 15) + T(752, 56 + i * 49, q[2], 'start')).join('') + cubeta(684, 194, '#5BD31A', 74) + caja(772, 214, 114, 46) + T(829, 233, 'Muestra') + T(829, 251, '(bebida verde)') + '<path d="M772 238 L724 256" stroke="#16222A" stroke-width="1.7" marker-end="url(#f8)"/>';
-    s += marco(4, 338, 440, 150, F) + '<rect x="30" y="352" width="388" height="122" rx="10" fill="#D6EFFC" stroke="#16222A" stroke-width="1.4"/><path d="M60 366 q-10 0 -10 14 v20 q0 13 -9 13 q9 0 9 13 v20 q0 14 10 14" fill="none" stroke="#16222A" stroke-width="2"/>' + [[1, 398], [2, 446]].map(([n, y]) => { const l = n === 1 ? 427 : 630; return `<text x="72" y="${y}" style="font:600 23px var(--serif)">${sub('A', l)} = ${sub('ε', 'T,' + l)} · ${sub('C', 'T')} + ${sub('ε', 'A,' + l)} · ${sub('C', 'A')}</text>`; }).join('');
-    s += marco(452, 338, 444, 150, F) + [['A', 'λ', 'absorbancia de la mezcla a la longitud de onda λ'], ['ε', 'T,λ', 'coeficiente de absorción molar de la tartrazina'], ['ε', 'A,λ', 'coeficiente de absorción molar del azul brillante'], ['C', 'T', 'concentración de tartrazina'], ['C', 'A', 'concentración de azul brillante']].map((q, i) => `<text x="466" y="${367 + i * 26}" style="font:600 17px var(--serif)">${sub(q[0], q[1])}</text>` + T(506, 366 + i * 26, ': ' + q[2], 'start')).join('');
-    s += marco(4, 496, 892, 160, R, '#FFFDFC') + `<path d="M66 532 L108 606 H24 Z" fill="#fff" stroke="${R}" stroke-width="8" stroke-linejoin="round"/><text x="66" y="598" text-anchor="middle" style="font:700 48px var(--sans)" fill="${R}">!</text>` + ['Diluir la muestra', 'para que las', 'absorbancias', 'queden entre 0,1 y 1.'].map((t, i) => T(128, 536 + i * 30, t, 'start', 21)).join('') + cubeta(404, 522, '#5BD31A', 74) + caja(488, 530, 104, 46) + T(540, 549, 'Muestra') + T(540, 567, '(original)') + `<path d="M488 556 L446 586" stroke="#16222A" stroke-width="1.7" marker-end="url(#f8)"/><path d="M604 584 h28 v-12 l24 22 l-24 22 v-12 h-28 Z" fill="#0F5BFF"/>` + matraz(710, 512, '#CDF3B8', 'medio', '25 mL') + caja(780, 524, 100, 46) + T(830, 543, 'Muestra') + T(830, 561, 'diluida') + '<path d="M784 570 L736 598" stroke="#16222A" stroke-width="1.7" marker-end="url(#f8)"/>';
-    $('#fig481').innerHTML = `<svg viewBox="0 0 900 660" role="img" aria-label="Espectros de tartrazina, azul brillante y mezcla entre 350 y 700 nm, con λ1 = 427 nm y λ2 = 630 nm. Sistema de ecuaciones: A427 y A630 como suma de los aportes de cada colorante. Aviso: diluir la muestra para que las absorbancias queden entre 0,1 y 1; dibujo de la muestra original y de la muestra diluida en un matraz de 25 mL.">${s}</svg>`;
+    s += marco(4, 338, 440, 150, F) + '<rect x="30" y="352" width="388" height="122" rx="10" fill="#D6EFFC" stroke="#16222A" stroke-width="1.4"/><path d="M60 366 q-10 0 -10 14 v20 q0 13 -9 13 q9 0 9 13 v20 q0 14 10 14" fill="none" stroke="#16222A" stroke-width="2"/>' + [[1, 398], [2, 446]].map(([n, y]) => { const l = n === 1 ? 427 : 630; return `<text x="72" y="${y}" style="font:600 23px var(--serif)">${sub('A', l)} = ${sub('a', 'T,' + l)} · ${sub('c', 'T')} + ${sub('a', 'B,' + l)} · ${sub('c', 'B')}</text>`; }).join('');
+    s += marco(452, 338, 444, 150, F) + [['A', 'λ', 'absorbancia de la mezcla a la longitud de onda λ'], ['a', 'T,λ', 'absortividad de la tartrazina (L mg⁻¹ cm⁻¹)'], ['a', 'B,λ', 'absortividad del azul brillante (L mg⁻¹ cm⁻¹)'], ['c', 'T', 'concentración de tartrazina (mg L⁻¹)'], ['c', 'B', 'concentración de azul brillante (mg L⁻¹)']].map((q, i) => `<text x="466" y="${367 + i * 26}" style="font:600 17px var(--serif)">${sub(q[0], q[1])}</text>` + T(506, 366 + i * 26, ': ' + q[2], 'start')).join('');
+    s += marco(4, 496, 892, 160, R, '#FFFDFC') + `<path d="M66 532 L108 606 H24 Z" fill="#fff" stroke="${R}" stroke-width="8" stroke-linejoin="round"/><text x="66" y="598" text-anchor="middle" style="font:700 48px var(--sans)" fill="${R}">!</text>` + ['Diluir la muestra', 'para que las', 'absorbancias', 'queden entre 0,1 y 1,2.'].map((t, i) => T(128, 536 + i * 30, t, 'start', 21)).join('') + cubeta(404, 522, '#5BD31A', 74) + caja(488, 530, 104, 46) + T(540, 549, 'Muestra') + T(540, 567, '(original)') + `<path d="M488 556 L446 586" stroke="#16222A" stroke-width="1.7" marker-end="url(#f8)"/><path d="M604 584 h28 v-12 l24 22 l-24 22 v-12 h-28 Z" fill="#0F5BFF"/>` + matraz(710, 512, '#CDF3B8', 'medio', '50 mL') + caja(780, 524, 100, 46) + T(830, 543, 'Muestra') + T(830, 561, 'diluida') + '<path d="M784 570 L736 598" stroke="#16222A" stroke-width="1.7" marker-end="url(#f8)"/>';
+    $('#fig481').innerHTML = `<svg viewBox="0 0 900 660" role="img" aria-label="Espectros de tartrazina, azul brillante y mezcla (la suma de las dos) entre 350 y 700 nm, con λ1 = 427 nm y λ2 = 630 nm. Sistema de ecuaciones: A427 y A630 como suma de los aportes de cada colorante. Aviso: diluir la muestra para que las absorbancias queden entre 0,1 y 1,2; dibujo de la muestra original y de la muestra diluida en un matraz de 50 mL.">${s}</svg>`;
   })();
 
   (function residuos() {
@@ -1553,7 +1561,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
      ======================================================= */
   const PROB = { A: { T: 8, B: 3 }, B: { T: 12.5, B: 1.6 }, C: { T: 5.5, B: 4.2 } }, BEB = { 1: { T: 26, B: 6.4 }, 2: { T: 14, B: 5.5, Q: 6 } };
   const CL = ['T1', 'T2', 'T3', 'T4', 'B1', 'B2', 'B3', 'B4'];
-  const INI = () => ({ ses: { pip: +U(-.025, .025).toFixed(3), bur: +U(-.01, .01).toFixed(3) }, ins: 'pip', mad: '100', c: ['5', '10', '15', '20', '1', '2', '4', '5'], v: ['', '', '', '', '', '', '', ''], pr: 'A', be: '1', desg: false, dil: '1', ot: '', ob: '', S: {}, sel: '', l: 550, cero: null, enj: true, prev: null, lect: [], ult: null });
+  const INI = () => ({ ses: { pip: +U(-.025, .025).toFixed(3), bur: +U(-.01, .01).toFixed(3) }, ins: 'pip', mad: '20', c: ['5', '10', '15', '20', '1', '2', '4', '5'], v: ['', '', '', '', '', '', '', ''], pr: 'A', be: '1', desg: false, dil: '1', ot: '', ob: '', S: {}, sel: '', l: 550, cero: null, enj: true, prev: null, lect: [], ult: null });
   const D = Object.assign(INI(), LD.obtener('mesa', {}));
   const guardar = () => LD.poner('mesa', D);
   const nomS = k => (k === 'MP' ? 'Mezcla problema ' + D.S.MP.id : k === 'MO' ? 'Mezcla propia' : k === 'BE' ? `Bebida ${D.S.BE.id}${D.S.BE.f > 1 ? ` (1 en ${D.S.BE.f})` : ''}` : `${k[0] === 'T' ? 'Tartrazina' : 'Azul'} ${num(D.S[k] ? D.S[k].cn : leer(D.c[CL.indexOf(k)]), 1)} mg/L`);
@@ -1564,7 +1572,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="se-ctl">
       <div class="grupo"><p class="g-t">1 · Patrones (50 mL)</p>
         <label class="campo">Medir los volúmenes con<select id="me-ins"><option value="pip">pipeta graduada (± 0,05 mL)</option><option value="bur">bureta (± 0,03 mL)</option></select></label>
-        <label class="campo">Para el azul, partir de<select id="me-mad"><option value="100">la solución madre, 100 mg/L</option><option value="20">una intermedia de 20 mg/L</option></select></label>
+        <label class="campo">Para el azul, partir de<select id="me-mad"><option value="20">la intermedia de 20 mg/L</option><option value="100">la solución madre, 100 mg/L</option></select></label>
         <table class="vol"><thead><tr><th>Quiero (mg/L)</th><th>Tomo (mL)</th></tr></thead><tbody>${CL.map((_, i) => fila(i)).join('')}</tbody></table>
         <p class="note" style="margin:6px 0 0">Amarillo: tartrazina, siempre desde la madre de 100 mg/L. Azul: azul brillante.</p>
         <div class="botones"><button class="btn sm" type="button" data-a="pat">Preparar los patrones</button></div></div>
@@ -1589,7 +1597,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <h4>Lecturas</h4>
     <div class="bitacora" id="me-bit" data-informe="Registro del laboratorio virtual" data-orden="12"></div>
     <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" data-a="pasar">Pasar las lecturas al cuadro 48.1</button><button class="btn warn sm" type="button" id="me-nuevo">Empezar de nuevo</button></div>
-    <p class="modelo"><b>Modelo.</b> Cada absorbancia es la suma de los aportes de los colorantes (ec. 48.1). <b>Del manual:</b> 427 y 630 nm, cubeta de 1 cm, matraces de 50 mL, soluciones madre de 100 ${MG} y las cuatro absortividades del ejemplo de 48.7. <b>No son del manual:</b> la forma de los espectros entre esos puntos, que es ilustrativa; las muestras y las bebidas, inventadas; el ruido de lectura (± 0,001), la luz parásita (0,1 %), el sesgo de las pipetas, el 4 % de resto en la cubeta sin enjuagar y las burbujas de la bebida sin desgasificar, que suman entre 0,02 y 0,10. Los matraces y las soluciones madre se suponen exactos. El dibujo no está a escala.</p>`;
+    <p class="modelo"><b>Modelo.</b> Cada absorbancia es la suma de los aportes de los colorantes (ec. 48.1). <b>Datos de la práctica:</b> 427 y 630 nm, cubeta de 1 cm, matraces de 50 mL, soluciones madre de 100 ${MG} y las cuatro absortividades del ejemplo de 48.7. <b>Valores del modelo:</b> la forma de los espectros entre esos puntos, que es ilustrativa; las muestras y las bebidas, inventadas; el ruido de lectura (± 0,001), la luz parásita (0,1 %), el sesgo de las pipetas, el 4 % de resto en la cubeta sin enjuagar y las burbujas de la bebida sin desgasificar, que suman entre 0,02 y 0,10. Los matraces y las soluciones madre se suponen exactos. El dibujo no está a escala.</p>`;
   const fbM = (t, mal) => { const e = $('#me-fb'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
   const errV = () => D.ses[D.ins] + (D.ins === 'pip' ? .015 : .007) * gauss();
   const olvidar = k => { D.lect = D.lect.filter(r => r.k !== k); };
@@ -1706,7 +1714,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <div class="botones"><button class="btn ghost sm" type="button" data-e="427">427 nm</button><button class="btn ghost sm" type="button" data-e="520">520 nm</button><button class="btn ghost sm" type="button" data-e="630">630 nm</button><button class="btn ghost sm" type="button" data-e="ej">Mezcla del ejemplo</button></div>
       <div class="escena" id="es-f"></div></div></div>
     <div class="readouts" id="es-ro" style="margin-top:12px"></div><div class="explain" id="es-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Ecuación 48.1 con <i>b</i> = 1 cm. <b>Del manual:</b> las absortividades a 427 y 630 nm. <b>No es del manual:</b> la forma de las curvas, ilustrativa y común con la práctica FQ-045. El color de la cubeta se calcula con el espectro y es aproximado.</p>`;
+    <p class="modelo"><b>Modelo.</b> Ecuación 48.1 con <i>b</i> = 1 cm. <b>Datos de la práctica:</b> las absortividades a 427 y 630 nm. <b>Valor del modelo:</b> la forma de las curvas, ilustrativa y común con la práctica FQ-045. El color de la cubeta se calcula con el espectro y es aproximado.</p>`;
   function pintarE() {
     const s = { T: +$('#es-t').value, B: +$('#es-b').value }, l = +$('#es-l').value, cv = f => LS.map(f), mx = Math.max(.3, ...cv(x => abs(s, x))), G = ejes(Object.assign({ xa: 380, xb: 700, x1a: 400, px: 50, tx: 'Longitud de onda (nm)', luz: 'es-lz', H: 340 }, escala(mx * 1.05))), P = f => LS.map(x => [G.X(x), G.Y(f(x))]);
     const At = aT(l) * s.T, Ab = aB(l) * s.B, A = At + Ab, x = G.X(l);
@@ -1729,7 +1737,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
      ======================================================= */
   $('#sim-sis').innerHTML = `<h3>Dos ecuaciones, dos rectas <span class="tag">Complementario</span></h3>
     <p>Cada absorbancia medida deja muchas combinaciones posibles de ${CT} y ${CB}: todas las de una recta. La mezcla es el punto donde se cortan. Las franjas son la incertidumbre de cada lectura.</p>
-    <div class="botones" style="margin-bottom:12px"><button class="btn ghost sm" type="button" data-s="427,630">427 y 630 nm (manual)</button><button class="btn ghost sm" type="button" data-s="427,450">427 y 450 nm</button><button class="btn ghost sm" type="button" data-s="600,630">600 y 630 nm</button><button class="btn ghost sm" type="button" data-s="480,560">480 y 560 nm</button></div>
+    <div class="botones" style="margin-bottom:12px"><button class="btn ghost sm" type="button" data-s="427,630">427 y 630 nm (procedimiento)</button><button class="btn ghost sm" type="button" data-s="427,450">427 y 450 nm</button><button class="btn ghost sm" type="button" data-s="600,630">600 y 630 nm</button><button class="btn ghost sm" type="button" data-s="480,560">480 y 560 nm</button></div>
     <div class="sim-grid"><figure class="grafico" id="si-g" style="margin:0"></figure><div class="pila">
       <label class="campo"><span>Primera longitud de onda: <b id="si-l1"></b></span><input type="range" id="si-a" min="380" max="700" step="1" value="427"></label>
       <label class="campo"><span>Segunda longitud de onda: <b id="si-l2"></b></span><input type="range" id="si-b" min="380" max="700" step="1" value="630"></label>
@@ -1770,7 +1778,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <label class="campo"><span>Tercera longitud de onda, de control: <b id="te-ll"></b></span><input type="range" id="te-l" min="380" max="700" step="1" value="500"></label>
       <div class="readouts" id="te-ro"></div></div></div>
     <div class="explain" id="te-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Se resuelve el sistema con las absorbancias a 427 y 630 nm, y con esas dos concentraciones se reconstruye el espectro. Lecturas sin error; se toma como diferencia visible 0,010. <b>No son del manual:</b> el amarillo de quinoleína (absortividad 0,0865 ${'L mg<sup>−1</sup> cm<sup>−1</sup>'} a 415 nm, de la JECFA, con una forma ilustrativa), el caramelo y la turbidez, con curvas supuestas que decrecen hacia el rojo.</p>`;
+    <p class="modelo"><b>Modelo.</b> Se resuelve el sistema con las absorbancias a 427 y 630 nm, y con esas dos concentraciones se reconstruye el espectro. Lecturas sin error; se toma como diferencia visible 0,010. <b>Valores del modelo:</b> el amarillo de quinoleína (absortividad 0,0865 ${'L mg<sup>−1</sup> cm<sup>−1</sup>'} a 415 nm, de la JECFA, con una forma ilustrativa), el caramelo y la turbidez, con curvas supuestas que decrecen hacia el rojo.</p>`;
   function pintarTe() {
     const k = $('#te-q').value, x = +$('#te-x').value, l = +$('#te-l').value, q = { T: 10.4, B: 2.5 }, f = v => abs(q, v) + TER[k][1](v, x), r = resolver(aT(L1), aB(L1), aT(L2), aB(L2), f(L1), f(L2)), h = v => aT(v) * r.T + aB(v) * r.B;
     const G = ejes(Object.assign({ xa: 380, xb: 700, x1a: 400, px: 50, tx: 'Longitud de onda (nm)', luz: 'te-lz', H: 340 }, escala(Math.max(...LS.map(f), ...LS.map(h)) * 1.05))), P = v => recta2(LS.map(w => [G.X(w), G.Y(v(w))]));

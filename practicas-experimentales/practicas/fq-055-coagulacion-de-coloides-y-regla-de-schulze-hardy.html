@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -493,7 +501,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -510,7 +518,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
   <div class="in">
     <p class="serie"><b>FQ-055</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 55 · En el manual: FQ-SUP-005</p>
+    <p class="cat">Tomo II · Capítulo 55 · Código del capítulo: FQ-SUP-005</p>
     <h1>Coagulación de coloides y regla de Schulze-Hardy</h1>
   </div>
   <div class="pie"><a class="btn" href="#fundamento">Comenzar</a><span>Tus respuestas y datos se guardan en este navegador.</span></div>
@@ -539,48 +547,48 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="55.3, 55.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 55</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos de ensayo iguales y gradillas, pipetas graduadas de 1 mL y 10 mL, probetas y cronómetro.</p>
-  <p><b>Reactivos.</b> Sol de hidróxido de hierro(III) recién preparado (FQ-SUP-004), suspensión coloidal de arcilla (sobrenadante de arcilla agitada en agua y decantada 1 hora), soluciones 1,0 M de NaCl, 0,10 M de K<sub>2</sub>SO<sub>4</sub>, 0,010 M de Na<sub>3</sub>PO<sub>4</sub>, 0,10 M de CaCl<sub>2</sub>, 0,010 M de Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> y agua destilada.</p>
+  <p><b>Materiales.</b> Tubos de ensayo iguales y gradillas, pipetas graduadas de 1 mL y 10 mL, probetas, cronómetro, papel indicador, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Sol de hidróxido de hierro(III) recién preparado (FQ-SUP-004; unos 200 mL), suspensión coloidal de arcilla (sobrenadante de arcilla agitada en agua y decantada 1 hora), soluciones 1,0 M de NaCl, 0,10 M de K<sub>2</sub>SO<sub>4</sub>, 0,010 M de Na<sub>3</sub>PO<sub>4</sub>, 0,10 M de CaCl<sub>2</sub>, 0,010 M de Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>, bicarbonato de sodio y agua destilada.</p>
   <figure><div class="galeria" id="galeria"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
   <div class="nota extra"><p><b>Cuánto preparar.</b> FQ-SUP-004 es el capítulo 54. Las tres series llevan 18 tubos con 5,0 mL cada uno: <b>90 mL de sol</b>. La receta del capítulo 54 da unos 100 mL y allí mismo se gasta una parte en otros ensayos, así que alcanza justo. Para la arcilla hacen falta otros 90 mL. De cada electrolito se usan 9,75 mL por serie, y el NaCl se usa en dos.</p></div>
-  <div class="nota extra obs"><p><b>Lo que falta en la lista.</b> (1) Guantes y anteojos, que piden los pasos y 55.5. (2) Un <b>tubo de control</b> con 5,0 mL de agua y 5,0 mL de coloide, sin electrolito: sin él no se sabe si el coloide ya venía inestable. Con la arcilla es indispensable, porque está turbia desde el principio.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 55.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 55.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Cloruro de hierro(III) hexahidratado (FeCl<sub>3</sub> · 6 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H302, H315, H318 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
     <article class="fds"><h4>Sulfato de potasio (K<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Dihidrogenofosfato de potasio e hidrogenofosfato de sodio (KH<sub>2</sub>PO<sub>4</sub>, Na<sub>2</sub>HPO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma o GHS07 según proveedor</dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones o H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Fosfato trisódico (Na<sub>3</sub>PO<sub>4</sub> · 12 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H315, H319, H335 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Cloruro de calcio (CaCl<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Sulfato de aluminio (Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> · <i>n</i> H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H318 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>La ficha del fosfato es de otras sales.</b> La práctica usa fosfato <i>trisódico</i> y 55.10 trae la de los fosfatos ácidos, que son mucho menos agresivos. Para el sólido dodecahidratado, <a href="https://www.sigmaaldrich.com/sds/sigald/222003" target="_blank" rel="noopener">Sigma-Aldrich</a> indica H315 (irrita la piel), H319 (irritación ocular grave) y H335 (puede irritar las vías respiratorias). Importa sobre todo para quien pesa el sólido.</p></div>
+  
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="55.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 55</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure id="figura-55-1"><div class="fig551" id="fig551"></div><figcaption><b>Figura 55.1:</b> Coagulación de un coloide y regla de Schulze-Hardy.</figcaption></figure>
-  <div class="nota extra obs"><p><b>La figura y el ejemplo de 55.7 no dan los mismos valores.</b> En la figura el NaCl coagula hasta 120 mM, el K<sub>2</sub>SO<sub>4</sub> hasta 3 mM y el Na<sub>3</sub>PO<sub>4</sub> hasta 0,3 mM (relaciones 1 : 1/40 : 1/400). En el ejemplo son 60; 1,5 y 0,3 mM (1 : 1/40 : 1/200). Son dos casos ilustrativos: ninguno sirve para controlar tus resultados.</p></div>
+  <figure id="figura-55-1"><div class="fig551" id="fig551"></div><figcaption><b>Figura 55.1:</b> Coagulación de un coloide y regla de Schulze-Hardy. Mismos valores que el ejemplo de 55.7.</figcaption></figure>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <p class="parte"><span class="num">Parte 1</span>Sol positivo de hidróxido de hierro(III)</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Para cada electrolito (NaCl, K<sub>2</sub>SO<sub>4</sub>, Na<sub>3</sub>PO<sub>4</sub>), preparar una serie de seis tubos con 5,0; 2,5; 1,2; 0,6; 0,3 y 0,15 mL del electrolito, completando cada uno a 5,0 mL con agua destilada.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Para cada electrolito (NaCl, K<sub>2</sub>SO<sub>4</sub>, Na<sub>3</sub>PO<sub>4</sub>), preparar una serie de seis tubos con 5,0; 2,5; 1,2; 0,6; 0,3 y 0,15 mL del electrolito, completando cada uno a 5,0 mL con agua destilada. Agregar un tubo de control, con 5,0 mL de agua y sin electrolito.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar a cada tubo 5,0 mL del sol, tapar con el dedo enguantado, invertir dos veces y dejar en reposo.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Al cabo de 15 minutos, registrar en qué tubos hubo coagulación (turbidez, flóculos o depósito con líquido claro arriba). La concentración mínima de coagulación corresponde al tubo más diluido que coaguló.<br><a class="ir no-print" href="#sim-mesa">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Al cabo de 15 minutos, registrar en qué tubos hubo coagulación (turbidez, flóculos o depósito con líquido claro arriba). La concentración mínima de coagulación corresponde al tubo más diluido que coaguló. Si coagularon los seis, diluir 10 veces el electrolito (1 mL en 10 mL) y repetir la serie, hasta que al menos un tubo no coagule.<br><a class="ir no-print" href="#sim-mesa">Ensayarlo en el laboratorio virtual →</a></div></li>
   </ol>
   <p class="parte"><span class="num">Parte 2</span>Suspensión de arcilla (negativa)</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir el procedimiento con la suspensión de arcilla y las soluciones de NaCl, CaCl<sub>2</sub> y Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>. Observar a los 15 y a los 60 minutos.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir el procedimiento con la suspensión de arcilla y las soluciones de NaCl, CaCl<sub>2</sub> y Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>. Observar a los 15 y a los 60 minutos. La turbidez no sirve como señal, porque la arcilla ya es turbia: buscar flóculos, depósito y líquido claro, siempre comparando con el control. Para calcular, usar la observación de los 60 minutos.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Si coagulan los seis tubos, todavía no hay concentración mínima (observación principal).</b> El tubo más diluido da solo una <b>cota superior</b>: el valor real puede ser mucho menor. Y hay motivos para esperarlo:</p><p>• Para un sol de Fe(OH)<sub>3</sub>, los <a href="https://eclass.upatras.gr/modules/document/file.php/CMNG2128/LECT11_06-06-24.pdf" target="_blank" rel="noopener">apuntes de la Universidad de Patras</a> dan 9,25 mM con NaCl y 0,22 mM con MgSO<sub>4</sub>. Los tubos más diluidos del cuadro 55.1 tienen 15 y 1,5 mM.<br>• Para <a href="https://www.ars.usda.gov/ARSUserFiles/20360500/pdf_pubs/P1095.pdf" target="_blank" rel="noopener">arcillas de referencia y de suelos</a>, el calcio coagula con menos de 1 mM. El tubo más diluido de CaCl<sub>2</sub> tiene 1,5 mM.</p><p>Lo peligroso es que el error no se nota: si coagula todo, “las concentraciones mínimas” quedan en 15; 1,5 y 0,15 mM. Eso da 1 : 1/10 : 1/100 y una pendiente de −4,1, que parece confirmar la regla pero solo refleja cómo se diluyeron los frascos.</p><p><b>Qué hacer:</b> diluir 10 veces el electrolito (1 mL en 10 mL) y repetir la serie. Así hay por lo menos un tubo que no coagula y el valor queda encerrado entre dos tubos.</p></div>
-  <div class="nota extra obs"><p><b>“Turbidez” no sirve como señal en la parte 2.</b> La suspensión de arcilla es turbia antes de agregar nada. Ahí hay que buscar flóculos, depósito y líquido claro arriba, siempre comparando con el tubo de control. Además, el paso 4 pide observar dos veces y no dice cuál usar para la concentración mínima: hay que elegir una, informarla y usar la misma con los tres electrolitos.</p></div>
+  <div class="nota extra"><p><b>Si coagulan los seis tubos, todavía no hay concentración mínima.</b> El tubo más diluido da solo una <b>cota superior</b>: el valor real puede ser mucho menor. Y hay motivos para esperarlo:</p><p>• Para un sol de Fe(OH)<sub>3</sub>, los <a href="https://eclass.upatras.gr/modules/document/file.php/CMNG2128/LECT11_06-06-24.pdf" target="_blank" rel="noopener">apuntes de la Universidad de Patras</a> dan 9,25 mM con NaCl y 0,22 mM con MgSO<sub>4</sub>. Los tubos más diluidos del cuadro 55.1 tienen 15 y 1,5 mM.<br>• Para <a href="https://www.ars.usda.gov/ARSUserFiles/20360500/pdf_pubs/P1095.pdf" target="_blank" rel="noopener">arcillas de referencia y de suelos</a>, el calcio coagula con menos de 1 mM. El tubo más diluido de CaCl<sub>2</sub> tiene 1,5 mM.</p><p>Lo peligroso es que el error no se nota: si coagula todo, “las concentraciones mínimas” quedan en 15; 1,5 y 0,15 mM. Eso da 1 : 1/10 : 1/100 y una pendiente de −4,1, que parece confirmar la regla pero solo refleja cómo se diluyeron los frascos.</p><p>Con la serie diluida 10 veces, el valor queda encerrado entre dos tubos.</p></div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="55.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 55</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">Las sales usadas son de bajo riesgo a estas concentraciones; el fosfato trisódico es alcalino e irritante. Usar guantes y anteojos de seguridad.</p>
-  <p>Residuos: los tubos se dejan decantar; los líquidos se descartan con abundante agua y los sedimentos, como residuo sólido.</p>
+  <p>Residuos: los tubos se dejan decantar; los líquidos con sol de hierro, que son ácidos, se neutralizan con bicarbonato de sodio hasta un pH entre 6 y 9 y después se descartan con abundante agua, y los sedimentos, como residuo sólido; el de hierro, en el frasco de metales pesados.</p>
   <figure><div class="seg-cards" id="seg-cards"></div><figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de los párrafos anteriores.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El líquido de los tubos con sol de hierro es ácido.</b> La reacción que forma el sol (ecuación 54.1) libera 3 HCl por cada FeCl<sub>3</sub>. Con la receta del capítulo 54 son hasta 36 mmol/L de ácido, y en cada tubo queda la mitad: un pH cercano a 2. El anexo A.3.1 pide pH entre 6 y 9 para descartar por la pileta. Hay que neutralizar antes: para los 90 mL de sol alcanzan unos 0,3 g de bicarbonato de sodio, agregados de a poco y controlando con papel indicador (estimado para hidrólisis completa). El cuadro A.4 del anexo, además, pone las soluciones de hierro entre los metales que se precipitan y se entregan como sólido.</p></div>
+  <div class="nota extra"><p><b>El líquido de los tubos con sol de hierro es ácido.</b> La reacción que forma el sol (ecuación 54.1) libera 3 HCl por cada FeCl<sub>3</sub>. Con la receta del capítulo 54 son hasta 36 mmol/L de ácido, y en cada tubo queda la mitad: un pH cercano a 2. Para los 90 mL de sol de las tres series alcanzan unos 0,3 g de bicarbonato de sodio, agregados de a poco y controlando con papel indicador (estimado para hidrólisis completa).</p></div>
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -615,10 +623,10 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="55.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 55</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Para cada ion, tomar como concentración mínima de coagulación la del tubo más diluido que coaguló, y calcular su relación con la del ion monovalente.</p>
-  <div class="ejemplo"><p><b>Ejemplo.</b> Si el NaCl coagula hasta 60 mM, el K<sub>2</sub>SO<sub>4</sub> hasta 1,5 mM y el Na<sub>3</sub>PO<sub>4</sub> hasta 0,3 mM, las relaciones son 1 : 1/40 : 1/200. El efecto de la carga es muy grande, aunque menor que el predicho (1 : 1/64 : 1/729).</p></div>
+  <p>Para cada ion, tomar como concentración mínima de coagulación la del tubo más diluido que coaguló, y calcular su relación con la del ion monovalente. Para el Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>, usar la concentración del ion Al<sup>3+</sup>, que es el doble de la de la sal. En estos tubos, que son ácidos, el fosfato está como H<sub>2</sub>PO<sub>4</sub><sup>−</sup> y H<sub>3</sub>PO<sub>4</sub>, y coagula porque se une a la superficie de las partículas: tomar <i>z</i> = 3 es una convención.</p>
+  <div class="ejemplo"><p><b>Ejemplo.</b> Si el NaCl coagula hasta 60 mM, el K<sub>2</sub>SO<sub>4</sub> hasta 1,5 mM (el último tubo: 1,5 mM o menos) y el Na<sub>3</sub>PO<sub>4</sub> hasta 0,3 mM, las relaciones son 1 : 1/40 (o menor) : 1/200. El efecto de la carga es muy grande, aunque para el fosfato es menor que el predicho (1 : 1/64 : 1/729).</p></div>
   <p><b>Fuentes de error:</b> la escala de diluciones es gruesa (cada tubo tiene la mitad de concentración que el anterior), el criterio de coagulación es subjetivo, el sol envejece (prepararlo en el día) y contiene HCl y FeCl<sub>3</sub> residuales, que también afectan la estabilidad.</p>
-  <div class="nota extra obs"><p><b>En el ejemplo, los 1,5 mM del sulfato son el último tubo de la serie.</b> Entonces coagularon los seis y el resultado es “1,5 mM o menos”. La relación con el NaCl es 1/40 <i>o menor</i>: con esos datos no se puede asegurar que el efecto sea más chico que el 1/64 predicho.</p></div>
+  
   <div class="bloque-extra" id="mi-cmc"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus concentraciones mínimas</h3>
     <div class="gr-op no-print"><span class="note">Arcilla, observación a los</span><div class="seg" id="t-sel" role="group" aria-label="Tiempo de observación de la arcilla"><button type="button" data-t="15">15 min</button><button type="button" data-t="60">60 min</button></div></div>
     <div data-informe="Concentraciones mínimas de coagulación (55.7)" data-orden="5"><div class="tabla-wrap"><table class="reg" id="tabla-cmc"><thead><tr><th>Coloide</th><th>Electrolito</th><th>Ion activo</th><th>Está entre (mM)</th><th><i>c</i><sub>mín</sub> del ion (mM)</th><th><i>c</i><sub>mín</sub>(1)/<i>c</i><sub>mín</sub></th></tr></thead><tbody id="cmc"></tbody></table></div></div>
@@ -626,9 +634,9 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
     <div id="dev-cmc" class="dev" aria-live="polite"></div>
     <p class="note">El intervalo sale de tus marcas: va del primer tubo que no coaguló al último que sí. Las dos últimas columnas las completás vos.</p>
   </div>
-  <div class="nota extra obs"><p><b>El Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> aporta dos Al<sup>3+</sup> por fórmula.</b> El cuadro 55.1 trabaja con la concentración de la sal, que en los otros casos coincide con la del ion activo. Acá no: el tubo con 5 mM de sal tiene 10 mM de Al<sup>3+</sup>. Para comparar iones hay que usar la del ion.</p></div>
-  <div class="nota extra obs"><p><b>El Na<sub>3</sub>PO<sub>4</sub> casi no aporta PO<sub>4</sub><sup>3−</sup>.</b> Con el p<i>K</i><sub>a3</sub> = 12,35 del anexo A.7.5, en agua pura el tubo de 5 mM tendría solo un 16 % del fósforo como PO<sub>4</sub><sup>3−</sup>, y el de 0,3 mM, cerca del 1 %. Pero el sol trae HCl: a pH cercano a 2 el fosfato está como H<sub>3</sub>PO<sub>4</sub> y H<sub>2</sub>PO<sub>4</sub><sup>−</sup>, con carga media menor que 1. Entonces no actúa por tener <i>z</i> = 3.</p><p>Actúa porque <b>se une químicamente a la superficie del óxido y le quita la carga</b>. Un <a href="https://experts.arizona.edu/en/publications/comparison-of-hematite-coagulation-by-charge-screening-and-phosph/" target="_blank" rel="noopener">estudio con hematita</a> a pH 6 lo muestra: hicieron falta más de 80 mM de KCl, pero alcanzó con 0,031 mM de fosfato en total. Poner el fosfato en <i>z</i> = 3 es una convención útil, no una verificación de la teoría. <a href="#sim-fos">Calculalo para tu tubo →</a></p></div>
-  <div class="nota extra obs"><p><b>El HCl residual puede cambiar mucho el resultado.</b> Según los <a href="https://eclass.upatras.gr/modules/document/file.php/CMNG2128/LECT11_06-06-24.pdf" target="_blank" rel="noopener">apuntes de la Universidad de Patras</a>, para coagular Fe(OH)<sub>3</sub> hacen falta más de 400 mM de HCl, contra 9,25 mM de NaCl: el H<sup>+</sup> se adsorbe y <i>aumenta</i> la carga positiva. Un sol ácido debería aguantar más sal. Además, el sol ya aporta hasta 18 mM de Cl<sup>−</sup> a cada tubo, que no figuran en el cuadro. Dializarlo antes (FQ-032, capítulo 32) haría comparables los resultados de distintos grupos.</p></div>
+  
+  <div class="nota extra"><p><b>El Na<sub>3</sub>PO<sub>4</sub> casi no aporta PO<sub>4</sub><sup>3−</sup>.</b> Con el p<i>K</i><sub>a3</sub> = 12,35 del anexo A.7.5, en agua pura el tubo de 5 mM tendría solo un 16 % del fósforo como PO<sub>4</sub><sup>3−</sup>, y el de 0,3 mM, cerca del 1 %. Pero el sol trae HCl: a pH cercano a 2 el fosfato está como H<sub>3</sub>PO<sub>4</sub> y H<sub>2</sub>PO<sub>4</sub><sup>−</sup>, con carga media menor que 1. Entonces no actúa por tener <i>z</i> = 3.</p><p>Actúa porque <b>se une químicamente a la superficie del óxido y le quita la carga</b>. Un <a href="https://experts.arizona.edu/en/publications/comparison-of-hematite-coagulation-by-charge-screening-and-phosph/" target="_blank" rel="noopener">estudio con hematita</a> a pH 6 lo muestra: hicieron falta más de 80 mM de KCl, pero alcanzó con 0,031 mM de fosfato en total. Poner el fosfato en <i>z</i> = 3 es una convención útil, no una verificación de la teoría. <a href="#sim-fos">Calculalo para tu tubo →</a></p></div>
+  <div class="nota extra"><p><b>El HCl residual puede cambiar mucho el resultado.</b> Según los <a href="https://eclass.upatras.gr/modules/document/file.php/CMNG2128/LECT11_06-06-24.pdf" target="_blank" rel="noopener">apuntes de la Universidad de Patras</a>, para coagular Fe(OH)<sub>3</sub> hacen falta más de 400 mM de HCl, contra 9,25 mM de NaCl: el H<sup>+</sup> se adsorbe y <i>aumenta</i> la carga positiva. Un sol ácido debería aguantar más sal. Además, el sol ya aporta hasta 18 mM de Cl<sup>−</sup> a cada tubo. Dializarlo antes (FQ-032, capítulo 32) haría comparables los resultados de distintos grupos.</p></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de error (55.7)" data-orden="7"><label for="disc-errores" style="font-weight:600">¿Qué fuente de error pudo afectar más tus concentraciones mínimas? ¿Hacia qué lado?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea><details><summary>Pista (complementaria)</summary><p>Compará el factor 2 entre tubos con el error de medir 0,15 mL en una pipeta de 1 mL. ¿Cuál pesa más? Pensá también qué pasa si un compañero marca “sí” apenas ve turbidez.</p></details></div>
 </section>
 
@@ -665,7 +673,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 55, pp. 219–222, y anexos A.3, A.5 y A.7. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -673,7 +681,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -763,7 +771,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1206,8 +1214,8 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
 /* =========================================================
    FQ-055 · Coagulación de coloides y regla de Schulze-Hardy
    (Tomo II, capítulo 55) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1227,7 +1235,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
   LD.iniciar({ codigo: 'FQ-055', titulo: 'Coagulación de coloides y regla de Schulze-Hardy' });
 
   /* =======================================================
-     Datos del manual y modelo
+     Datos de la práctica y modelo
      ======================================================= */
   const VOL = [5, 2.5, 1.2, 0.6, 0.3, 0.15];                              // mL de electrolito (paso 1)
   /** Electrolitos: M de la solución, z e índice del ion activo, k iones activos por fórmula, c finales impresas en el cuadro 55.1 */
@@ -1296,7 +1304,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
 
   /* ---------- Figura 55.1 ---------- */
   (function () {
-    const F = [['NaCl', '(Cl⁻)', '(z = 1)', 'fna', 3], ['K₂SO₄', '(SO₄²⁻)', '(z = 2)', 'fso', 5], ['Na₃PO₄', '(PO₄³⁻)', '(z = 3)', 'fpo', 5]];
+    const F = [['NaCl', '(Cl⁻)', '(z = 1)', 'fna', 4], ['K₂SO₄', '(SO₄²⁻)', '(z = 2)', 'fso', 6], ['Na₃PO₄', '(PO₄³⁻)', '(z = 3)', 'fpo', 5]];
     let s = '';
     F.forEach(([a, b, c, k, n], j) => {
       const y = 8 + j * 172;
@@ -1304,9 +1312,9 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
       s += VASO(10, y + 4, 92, 138, HIE.sol) + CAJA(66, y + 72, 104, ['Sol de', 'hidróxido', 'de hierro(III)', '(Fe(OH)₃)']) + `<path d="M121 ${y + 82} h12 v-8 l15 14 l-15 14 v-8 h-12 Z" fill="#2F64E0"/>` + CAJA(188, y + 58, 74, [a, b, c]);
       EL[k].c.forEach((v, i) => { const x = 262 + i * 66; s += tubo(x, y + 34, 36, 92, { pal: HIE, p: i < n ? 5 : 0, nivel: .76 }) + CAJA(x, y, 62, [v + ' mM']); });
       const xm = 262 + (n - 1) * 66;
-      s += CAJA(xm - 24, y + 134, 214, ['concentración mínima de coagulación'], 'fill:#F8D9D3') .replace('class="f-lab"', 'class="f-lab" style="font-size:11.5px;font-weight:600"') + `<path d="M${xm} ${y + 134} V${y + 129} M${xm - 4} ${y + 133} L${xm} ${y + 128} L${xm + 4} ${y + 133}" stroke="#16222A" stroke-width="2" fill="none"/>`;
+      s += CAJA(Math.min(xm - 24, 530), y + 134, 214, ['concentración mínima de coagulación'], 'fill:#F8D9D3') .replace('class="f-lab"', 'class="f-lab" style="font-size:11.5px;font-weight:600"') + `<path d="M${xm} ${y + 134} V${y + 129} M${xm - 4} ${y + 133} L${xm} ${y + 128} L${xm + 4} ${y + 133}" stroke="#16222A" stroke-width="2" fill="none"/>`;
     });
-    const A = `<svg viewBox="0 0 640 520" role="img" aria-label="Tres series de seis tubos con sol de hidróxido de hierro(III). Con NaCl coagulan los de 500, 250 y 120 mM; con sulfato de potasio, de 50 a 3 mM; con fosfato de sodio, de 5 a 0,3 mM">${s}</svg>`;
+    const A = `<svg viewBox="0 0 640 520" role="img" aria-label="Tres series de seis tubos con sol de hidróxido de hierro(III). Con NaCl coagulan los de 500 a 60 mM; con sulfato de potasio, los seis, de 50 a 1,5 mM; con fosfato de sodio, de 5 a 0,3 mM">${s}</svg>`;
     const B = `<svg viewBox="0 0 230 520" role="img" aria-label="Suspensión de arcilla, carga negativa: con sodio no coagula, con calcio coagula en parte y con aluminio coagula y queda líquido claro">
       <rect x="6" y="6" width="218" height="34" rx="6" fill="#BFE0F5" stroke="#6FA0C4"/><text class="f-lab" x="115" y="29" text-anchor="middle" style="font-size:16px">Regla de Schulze-Hardy</text>
       ${CAJA(115, 52, 218, ['A mayor carga del anión (z),', 'menor concentración de sal', 'necesaria para coagular', 'el coloide.'])}<path d="M0 140 H230" stroke="#4F86C6" stroke-width="2"/>
@@ -1322,11 +1330,11 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
   const pip = (x, w) => `<path d="M${x - w} 8 V112 L${x - 1.5} 130 V136 H${x + 1.5} V130 L${x + w} 112 V8 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2"/>` + [22, 34, 46, 58, 70, 82, 94, 106].map(y => `<path d="M${x - w} ${y} h${w}" stroke="#4A5A63" stroke-width="1.1"/>`).join('');
   const AZ = '#D6ECF4', PRO = {
     tubos: [22, 41, 60, 79].map(x => tubo(x, 24, 14, 92, { vacio: 1 })).join('') + '<path d="M8 52 H92 V62 H8 Z M8 118 H92 V130 H8 Z" class="mad"/>',
-    pipetas: pip(34, 4) + pip(64, 7), crono: CRONO(50, 82, '15:00'),
+    pipetas: pip(34, 4) + pip(64, 7), crono: CRONO(50, 82, '15:00'), guan: '<path d="M30 122 V78 L20 58 q-3 -8 4 -9 q5 0 8 7 l4 9 V34 q0 -6 5 -6 t5 6 V26 q0 -6 5 -6 t5 6 V32 q0 -5 5 -5 t5 6 V42 q0 -5 4 -5 t5 6 V84 L68 122 Z" fill="#8FC7E8" stroke="#2F64A3" stroke-width="2"/><path d="M30 110 H69" stroke="#2F64A3" stroke-width="2"/>', ant: '<path d="M8 58 H92 V78 Q90 92 74 92 Q58 92 54 78 H46 Q42 92 26 92 Q10 92 8 78 Z" fill="#DCEFF7" stroke="#33424A" stroke-width="3"/><path d="M8 62 L2 52 M92 62 L98 52" stroke="#33424A" stroke-width="3"/>',
     sol: VASO(18, 40, 64, 84, HIE.sol), arcilla: VASO(18, 40, 64, 84, ARC.sol),
     nacl: frasco('NaCl', '1,0 M', AZ), so4: frasco('K₂SO₄', '0,10 M', AZ), po4: frasco('Na₃PO₄', '0,010 M', AZ), cacl: frasco('CaCl₂', '0,10 M', AZ), al: frasco('Al₂(SO₄)₃', '0,010 M', AZ)
   };
-  $('#galeria').innerHTML = [['tubos', 'Tubos de ensayo iguales y gradillas'], ['pipetas', 'Pipetas graduadas de 1 mL y 10 mL'], ['probeta', 'Probetas'], ['crono', 'Cronómetro'], ['sol', 'Sol de hidróxido de hierro(III)'], ['arcilla', 'Suspensión coloidal de arcilla'], ['nacl', 'NaCl 1,0 M'], ['so4', 'K₂SO₄ 0,10 M'], ['po4', 'Na₃PO₄ 0,010 M'], ['cacl', 'CaCl₂ 0,10 M'], ['al', 'Al₂(SO₄)₃ 0,010 M'], ['piseta', 'Agua destilada']]
+  $('#galeria').innerHTML = [['tubos', 'Tubos de ensayo iguales y gradillas'], ['pipetas', 'Pipetas graduadas de 1 mL y 10 mL'], ['probeta', 'Probetas'], ['crono', 'Cronómetro'], ['sol', 'Sol de hidróxido de hierro(III)'], ['arcilla', 'Suspensión coloidal de arcilla'], ['nacl', 'NaCl 1,0 M'], ['so4', 'K₂SO₄ 0,10 M'], ['po4', 'Na₃PO₄ 0,010 M'], ['cacl', 'CaCl₂ 0,10 M'], ['al', 'Al₂(SO₄)₃ 0,010 M'], ['piseta', 'Agua destilada'], ['guan', 'Guantes'], ['ant', 'Anteojos de seguridad']]
     .map(([k, t]) => `<div>${PRO[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${esc(t)}">${PRO[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${esc(t)}</div>`).join('');
 
   /* ---------- Pictogramas (55.10) ---------- */
@@ -1370,7 +1378,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
     ['Guantes', 'El tubo se tapa con el dedo enguantado.', '<path d="M38 76 V46 L30 34 Q28 28 34 28 L42 36 V12 Q46 6 50 12 V32 V8 Q54 2 58 8 V32 V12 Q62 6 66 12 V34 V20 Q70 14 74 20 V50 Q74 60 68 64 V76 Z" fill="#7FA9D6" stroke="#2F64A3" stroke-width="2.6" stroke-linejoin="round"/>'],
     ['Fosfato trisódico', 'Es alcalino e irritante.', '<path d="M40 8 H70 V20 Q80 24 80 34 V70 Q80 76 74 76 H36 Q30 76 30 70 V34 Q30 24 40 20 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.4"/><rect x="33" y="38" width="44" height="22" fill="#fff" stroke="#5F7F93"/><text x="55" y="53" text-anchor="middle" class="et" style="font-size:11px">Na₃PO₄</text>'],
     ['Decantar', 'Dejar los tubos en reposo.', tubo(38, 8, 24, 66, { pal: HIE, p: 5 }) + tubo(74, 8, 24, 66, { pal: ARC, p: 5 })],
-    ['Descartar', 'El líquido con abundante agua; el sedimento, como residuo sólido.', '<path d="M12 40 H60 V46 Q58 68 36 68 Q14 68 12 46 Z" fill="#DCE5E9" stroke="#4A5A63" stroke-width="2.4"/><path d="M36 10 V36" stroke="#6FA9C2" stroke-width="5"/><path d="M74 28 H102 L99 72 H77 Z" fill="#D9A77F" stroke="#4A5A63" stroke-width="2.4"/>']
+    ['Descartar', 'El líquido, neutralizado y con abundante agua; el sedimento, como sólido (el de hierro, con los metales pesados).', '<path d="M12 40 H60 V46 Q58 68 36 68 Q14 68 12 46 Z" fill="#DCE5E9" stroke="#4A5A63" stroke-width="2.4"/><path d="M36 10 V36" stroke="#6FA9C2" stroke-width="5"/><path d="M74 28 H102 L99 72 H77 Z" fill="#D9A77F" stroke="#4A5A63" stroke-width="2.4"/>']
   ].map(([t, d, g]) => `<div class="seg-card"><svg viewBox="0 0 110 80" aria-hidden="true">${g}</svg><b>${t}</b>${d}</div>`).join('');
 
   /* =======================================================
@@ -1434,7 +1442,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
         <button class="btn" type="button" id="m-reg">Registrar mi lectura</button>
         <div id="m-lista"></div>
       </div></div>
-      <p class="modelo"><b>Modelo.</b> El avance de la coagulación es proporcional al tiempo y a (<i>c</i>/<i>c</i><sub>mín</sub>)<sup>4</sup>, con un tope de 8 para las concentraciones altas; los flóculos se ven cuando llega a 1. <i>c</i><sub>mín</sub> está definida a los 15 min. <b>Ningún valor es del manual ni está medido en esta práctica.</b> <b>Sol del día:</b> 45; 1,1 y 0,21 mM, elegidos para dar resultados parecidos a los del ejemplo de 55.7. <b>Sol dializado:</b> valores publicados: 9,25 mM de NaCl y 0,22 mM de sulfato (medido con MgSO<sub>4</sub>; <a href="https://eclass.upatras.gr/modules/document/file.php/CMNG2128/LECT11_06-06-24.pdf" target="_blank" rel="noopener">Univ. de Patras</a>, que no aclara si el sol estaba dializado) y 0,031 mM de fosfato, medido con <a href="https://experts.arizona.edu/en/publications/comparison-of-hematite-coagulation-by-charge-screening-and-phosph/" target="_blank" rel="noopener">hematita a pH 6</a>, que es otro óxido de hierro. <b>Arcilla:</b> caolinita a pH 9, 69 mM de Na<sup>+</sup> y 0,42 mM de Ca<sup>2+</sup> (<a href="https://www.ars.usda.gov/ARSUserFiles/20360500/pdf_pubs/P1095.pdf" target="_blank" rel="noopener">USDA</a>, a 3 horas y no a 15 min); para Al<sup>3+</sup>, una estimación a partir de otro sol negativo (As<sub>2</sub>S<sub>3</sub>). Otras arcillas dan valores muy distintos: un <a href="https://arxiv.org/abs/2203.15545" target="_blank" rel="noopener">caolín en agua pura</a> floculó con 0,6 mM de NaCl. La potencia 4, los aspectos dibujados y la variación de ± 10 % entre lotes son supuestos. No se simula el exceso de fosfato o de aluminio, que puede invertir la carga y volver a estabilizar el coloide.</p>`;
+      <p class="modelo"><b>Modelo.</b> El avance de la coagulación es proporcional al tiempo y a (<i>c</i>/<i>c</i><sub>mín</sub>)<sup>4</sup>, con un tope de 8 para las concentraciones altas; los flóculos se ven cuando llega a 1. <i>c</i><sub>mín</sub> está definida a los 15 min. <b>Son valores del modelo, sin medir en el laboratorio.</b> <b>Sol del día:</b> 45; 1,1 y 0,21 mM, elegidos para dar resultados parecidos a los del ejemplo de 55.7. <b>Sol dializado:</b> valores publicados: 9,25 mM de NaCl y 0,22 mM de sulfato (medido con MgSO<sub>4</sub>; <a href="https://eclass.upatras.gr/modules/document/file.php/CMNG2128/LECT11_06-06-24.pdf" target="_blank" rel="noopener">Univ. de Patras</a>, que no aclara si el sol estaba dializado) y 0,031 mM de fosfato, medido con <a href="https://experts.arizona.edu/en/publications/comparison-of-hematite-coagulation-by-charge-screening-and-phosph/" target="_blank" rel="noopener">hematita a pH 6</a>, que es otro óxido de hierro. <b>Arcilla:</b> caolinita a pH 9, 69 mM de Na<sup>+</sup> y 0,42 mM de Ca<sup>2+</sup> (<a href="https://www.ars.usda.gov/ARSUserFiles/20360500/pdf_pubs/P1095.pdf" target="_blank" rel="noopener">USDA</a>, a 3 horas y no a 15 min); para Al<sup>3+</sup>, una estimación a partir de otro sol negativo (As<sub>2</sub>S<sub>3</sub>). Otras arcillas dan valores muy distintos: un <a href="https://arxiv.org/abs/2203.15545" target="_blank" rel="noopener">caolín en agua pura</a> floculó con 0,6 mM de NaCl. La potencia 4, los aspectos dibujados y la variación de ± 10 % entre lotes son supuestos. No se simula el exceso de fosfato o de aluminio, que puede invertir la carga y volver a estabilizar el coloide.</p>`;
     const w = v => S.agua === 'ok' ? 5 - v : S.agua === 'cinco' ? 5 : 0;
     const c = i => cf(S.e, VOL[i], w(VOL[i]), S.dil), p = i => S.est === 'mezcla' ? avance(c(i), cmin(S.e, S.lote), S.t) : 0;
     const msj = (t, mal) => { const q = $('#m-msj'); q.innerHTML = t; q.classList.toggle('mal', !!mal); };
@@ -1479,7 +1487,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
       const mal = VOL.map((_, i) => i).filter(i => S.v[i] !== (p(i) >= 1)), n = S.v.filter(Boolean).length, unidas = a => a.map(i => cn(c(i)) + ' mM').join(' y ');
       let t = mal.length ? `Registrado. Volvé a mirar: ${mal.length === 1 ? 'el tubo de' : 'los tubos de'} ${unidas(mal)}. ${S.v[mal[0]] ? 'Todavía no se ven flóculos: está igual que el control o apenas más turbio.' : 'Ya hay flóculos, aunque no se haya formado depósito.'}`
         : n === 6 ? `Registrado. Coagularon los seis: el valor es ${cn(c(5))} mM <b>o menos</b>. ${S.dil ? '' : 'Diluí el electrolito 10 veces y repetí la serie.'}`
-        : n === 0 ? `Registrado. No coaguló ninguno: hace falta más de ${cn(c(0))} mM.` : `Registrado. La concentración mínima está entre ${cn(c(n))} y ${cn(c(n - 1))} mM; el manual toma ${cn(c(n - 1))} mM.`;
+        : n === 0 ? `Registrado. No coaguló ninguno: hace falta más de ${cn(c(0))} mM.` : `Registrado. La concentración mínima está entre ${cn(c(n))} y ${cn(c(n - 1))} mM; la práctica toma ${cn(c(n - 1))} mM.`;
       if (S.agua !== 'ok') t += ' Esta serie no se lleva al cuadro, porque sus concentraciones no son las de 55.1.'; else if (S.t !== 15 && !(S.sis === 'ar' && S.t === 60)) t += ` Se lleva al cuadro solo lo observado a los 15 min${S.sis === 'ar' ? ' o a los 60 min' : ''}.`;
       msj(t, mal.length > 0 || S.agua !== 'ok');
     });
@@ -1633,7 +1641,7 @@ table.tubos tr.sal td{background:var(--paper);font-variant-numeric:tabular-nums}
     });
     $('#g-ro').innerHTML = ro([].concat(...res.map(q => [[q.r && q.P.length === 3 ? men(num(q.r.a, 1)) : '—', `pendiente, ${q.nom === 'Arcilla' ? 'arcilla' : 'sol de hierro'}`], [q.rango || '—', 'intervalo posible de esa pendiente']])));
     $('#g-lect').innerHTML = res.map(q => { const n = q.nom.replace('₃', '<sub>3</sub>'); return q.P.length < 3 ? `<b>${n}:</b> faltan resultados de ${3 - q.P.length} ${3 - q.P.length === 1 ? 'electrolito' : 'electrolitos'}.`
-      : `<b>${n}:</b> ` + (q.todas ? 'coagularon todos los tubos con los tres electrolitos. La pendiente solo refleja las diluciones elegidas, no la regla. Hacé la serie ampliada.' : q.cen ? 'hay por lo menos un valor que es solo una cota (flecha): la pendiente todavía no se puede informar como resultado.' : q.r.a < -5.3 ? 'la pendiente se acerca a −6.' : q.r.a < -2 ? 'el efecto de la carga es muy grande, pero menor que el de la ecuación 55.1. Es lo que anticipa el manual.' : 'el efecto de la carga es más chico que lo esperado; revisá las lecturas.')
+      : `<b>${n}:</b> ` + (q.todas ? 'coagularon todos los tubos con los tres electrolitos. La pendiente solo refleja las diluciones elegidas, no la regla. Hacé la serie ampliada.' : q.cen ? 'hay por lo menos un valor que es solo una cota (flecha): la pendiente todavía no se puede informar como resultado.' : q.r.a < -5.3 ? 'la pendiente se acerca a −6.' : q.r.a < -2 ? 'el efecto de la carga es muy grande, pero menor que el de la ecuación 55.1. Es lo que anticipa la sección 55.1.' : 'el efecto de la carga es más chico que lo esperado; revisá las lecturas.')
       + (q.raro.length ? ` Con ${q.raro.map(p => EL[p.e].h).join(' y ')} hay un tubo más concentrado que no coaguló: puede ser un error de lectura o un exceso que invirtió la carga.` : ''); }).join('<br>');
   }
   $$('#t-sel button').forEach(b => b.addEventListener('click', () => { tAr = +b.dataset.t; LD.poner('tAr', tAr); graficos(); }));

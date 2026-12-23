@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -532,7 +540,7 @@ table.reg.interp{min-width:0}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -564,12 +572,9 @@ table.reg.interp{min-width:0}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 49</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p><b>Acidez.</b> La leche fresca tiene una acidez natural, debida a la caseína, los fosfatos, los citratos y el CO<sub>2</sub> disuelto, aunque no contiene ácido láctico. Por acción de las bacterias lácticas, la lactosa se transforma en ácido láctico y aparece una acidez desarrollada. La acidez total se mide por titulación con NaOH y fenolftaleína y se expresa, por convención, como gramos de ácido láctico (90,08 g mol<sup>−1</sup>) cada 100 mL, o en grados Dornic (°D; 1 °D equivale a 0,1 g de ácido láctico por litro). La leche normal tiene entre 14 °D y 18 °D. El pH normal está entre 6,6 y 6,8.</p>
   <p>La <b>prueba del alcohol</b> evalúa la estabilidad de las proteínas. El alcohol deshidrata las micelas de caseína; si la leche es ácida, calostral o tiene un desequilibrio salino, la caseína coagula y se ven grumos. Una leche que no la supera no resiste el tratamiento térmico.</p>
-  <p><b>Densidad.</b> La densidad de la leche es el promedio ponderado de las densidades de sus componentes: agua (1,000 g mL<sup>−1</sup>), grasa (0,930 g mL<sup>−1</sup>), lactosa (1,666 g mL<sup>−1</sup>), proteínas (1,346 g mL<sup>−1</sup>) y minerales. La grasa es el único componente menos denso que el agua. Por eso la leche descremada es más densa (≈1,038 g mL<sup>−1</sup>) que la entera (≈1,032 g mL<sup>−1</sup>), y la crema es más liviana. La densidad de la leche entera está entre 1,028 g mL<sup>−1</sup> y 1,034 g mL<sup>−1</sup> a 15 °C.</p>
+  <p><b>Densidad.</b> La densidad de la leche es el promedio de las densidades de sus componentes, ponderado por volumen: agua (1,000 g mL<sup>−1</sup>), grasa (0,930 g mL<sup>−1</sup>), lactosa (1,666 g mL<sup>−1</sup>), proteínas (1,346 g mL<sup>−1</sup>) y minerales. Con porcentajes en masa, 1/ρ = Σ (<i>w</i>/ρ). La grasa es el único componente menos denso que el agua. Por eso la leche descremada es más densa (≈1,036 g mL<sup>−1</sup>) que la entera (≈1,032 g mL<sup>−1</sup>), y la crema es más liviana. La densidad de la leche entera está entre 1,028 g mL<sup>−1</sup> y 1,034 g mL<sup>−1</sup> a 15 °C.</p>
   <p>Es una prueba presuntiva. El aguado baja la densidad y el desnatado la sube, de modo que ambas adulteraciones combinadas pueden compensarse. Por eso la densidad se interpreta junto con la grasa y los sólidos no grasos (QAl-019 y QAl-021).</p>
-  <div class="nota extra obs">
-    <p><b>El promedio se pondera por volumen, no por masa.</b> Con porcentajes en masa se suman los volúmenes: 1/ρ = Σ (<i>w</i>/ρ). Con la composición de QAl-019 (3,6 % de grasa, 3,3 % de proteínas, 4,8 % de lactosa, 0,7 % de minerales) y 5,5 g/mL para los minerales, que el manual no da, resulta 1,032 g/mL. Si se promediaran las densidades por masa daría 1,072.</p>
-    <p><b>Descremada: más cerca de 1,036 que de 1,038.</b> La misma cuenta da 1,036 g/mL para una leche con 0,2 % de grasa, y las tablas consultadas dan entre 1,034 y 1,036 a 15 °C.</p>
-  </div>
+  <div class="nota extra"><p><b>La cuenta de la densidad.</b> Con la composición de QAl-019 (3,6 % de grasa, 3,3 % de proteínas, 4,8 % de lactosa, 0,7 % de minerales) y 5,5 g/mL para los minerales, resulta 1,032 g/mL. Con 0,2 % de grasa, 1,036 g/mL.</p></div>
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="49.2">
@@ -585,17 +590,14 @@ table.reg.interp{min-width:0}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="49.3, 49.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 49</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos de ensayo con tapa, pipetas aforadas de 10 mL con propipeta, erlenmeyers de 125 mL, probeta de 25 mL, bureta de 25 mL (preferentemente de 0,05 mL), pH-metro calibrado (QA-PH-003), probeta de 250 mL, lactodensímetro y termómetro.</p>
+  <p><b>Materiales.</b> Tubos de ensayo con tapa, pipetas aforadas de 10 mL con propipeta, erlenmeyers de 125 mL, probeta de 25 mL, bureta de 25 mL (preferentemente de 0,05 mL), pH-metro calibrado (QA-PH-003), probeta de 250 mL, lactodensímetro calibrado a 15 °C y termómetro. Pipeta de 2 mL, baño de agua fría y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Muestras de leche, etanol de 76°, NaOH 0,1 N valorado (QA-VOL-001), fenolftaleína y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que la lista no nombra.</b> Una pipeta de 2 mL para la prueba del alcohol, un baño de agua fría para llevar la leche a 15 °C y los anteojos que pide 49.5.</p>
-    <p><b>Mirá la temperatura grabada en el lactodensímetro.</b> La corrección de 49.7 supone que está calibrado a 15 °C. También se venden calibrados a 20 °C.</p>
-  </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 49.10</span></h3>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 49.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Leche (muestra alimentaria)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd>
@@ -620,7 +622,7 @@ table.reg.interp{min-width:0}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 49</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure>
     <div class="fig491" id="fig491"></div>
-    <figcaption><b>Figura 49.1:</b> Densidad y acidez de la leche.</figcaption>
+    <figcaption><b>Figura 49.1:</b> Densidad y acidez de la leche. En la prueba del alcohol, los volúmenes son iguales: 2 mL de cada uno en el paso 1. La fenolftaleína son 3 gotas. El factor 9 vale para 10 mL de leche y NaOH 0,1000 N, con el volumen del blanco ya restado.</figcaption>
   </figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span>Prueba del alcohol</h3>
@@ -634,9 +636,9 @@ table.reg.interp{min-width:0}
   </ol>
   <h3 class="parte"><span class="num">Parte 3</span>Acidez titulable</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Colocar 10 mL de leche, medidos con pipeta aforada, en un erlenmeyer. Agregar unos 25 mL de agua destilada y 3 gotas de fenolftaleína.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Colocar 10 mL de leche, medidos con pipeta aforada, en un erlenmeyer. Agregar 3 gotas de fenolftaleína, sin agua.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Titular con NaOH 0,1 N, agitando continuamente, hasta un color rosa tenue que persista 30 s. Comparar con un erlenmeyer de leche sin indicador para apreciar el viraje.<br><a class="ir no-print" href="#sim-tit">Practicarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Hacer tres determinaciones y un ensayo en blanco.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Hacer tres determinaciones y un ensayo en blanco con 10 mL de agua destilada.</div></li>
   </ol>
   <h3 class="parte"><span class="num">Parte 4</span>Densidad</h3>
   <ol class="pasos">
@@ -645,14 +647,8 @@ table.reg.interp{min-width:0}
     <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Mojar ligeramente la escala del lactodensímetro, sumergirlo con cuidado y dejarlo flotar libremente, sin tocar las paredes.</div></li>
     <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Cuando quede inmóvil, leer la escala en la parte superior del menisco, con los ojos a la altura de la superficie.<br><a class="ir no-print" href="#sim-den">Practicar la lectura →</a> <a class="ir no-print" href="#cuadro-49-1">Ir al cuadro 49.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs" id="obs-agua">
-    <p><b>El agua del paso 4 baja el resultado.</b> En la leche, diluir no deja igual el consumo de NaOH, porque cambia el equilibrio del fosfato de calcio. El INTI comparó 265 leches crudas: tituladas sin agua (IRAM 14005, método Dornic) dieron en promedio 0,150 g cada 100 mL, y con dos volúmenes de agua (AOAC 947.05), 0,118 g. Los métodos también difieren en el NaOH y en el indicador.</p>
-    <p><b>Qué hacer.</b> Con 2,5 volúmenes de agua, una leche fresca puede dar menos de 0,14 g sin estar aguada. Para comparar con el intervalo de 0,14 g a 0,18 g conviene titular también una muestra sin agua, como muestra la figura 49.1, y anotar siempre cómo se hizo.</p>
-  </div>
-  <div class="nota extra obs">
-    <p><b>La figura y el texto no coinciden en tres datos.</b> La figura mezcla 5 mL de leche con 5 mL de alcohol y el paso 1 pide 2 mL de cada uno: lo que importa es que sean iguales. La figura pone 2–3 gotas de fenolftaleína y el paso 4, 3. Y la figura no agrega agua a los 10 mL de leche.</p>
-    <p><b>El factor 9 de la figura</b> es la ecuación 49.1 para 10 mL y NaOH exactamente 0,1 N, sin descontar el blanco. Con otra normalidad hay que usar la ecuación completa.</p>
-  </div>
+  <div class="nota extra"><p id="obs-agua"><b>Por qué se titula sin agua.</b> En la leche, diluir no deja igual el consumo de NaOH, porque cambia el equilibrio del fosfato de calcio. El INTI comparó 265 leches crudas: tituladas sin agua (IRAM 14005, método Dornic) dieron en promedio 0,150 g cada 100 mL, y con dos volúmenes de agua (AOAC 947.05), 0,118 g. Los métodos también difieren en el NaOH y en el indicador. Hay que anotar siempre cómo se hizo.</p></div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="49.5">
@@ -685,7 +681,7 @@ table.reg.interp{min-width:0}
         <p class="explain" id="a-msg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> Cada leche tiene un grado alcohólico a partir del cual coagula; con más alcohol que leche, la mezcla queda más concentrada y coagula antes. <b>No son del manual:</b> el pH y la estabilidad de cada muestra, supuestos dentro de lo habitual. <b>Es ilustrativo:</b> que el pH baje 0,01 por cada °C; el sentido es el real, el valor no se cotejó.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Cada leche tiene un grado alcohólico a partir del cual coagula; con más alcohol que leche, la mezcla queda más concentrada y coagula antes. <b>Valores del modelo:</b> el pH y la estabilidad de cada muestra, supuestos dentro de lo habitual. <b>Es ilustrativo:</b> que el pH baje 0,01 por cada °C; el sentido es el real.</p></div>
   </div>
 
   <div class="sim" id="sim-tit">
@@ -698,7 +694,7 @@ table.reg.interp{min-width:0}
       <div class="pila">
         <div class="grupo"><p>1 · Preparar el erlenmeyer</p>
           <div class="lecturas"><label class="campo dos">Contenido<select id="b-que"><option value="leche">10 mL de leche</option><option value="blanco">blanco, sin leche</option></select></label>
-          <label class="campo dos">Agua destilada<select id="b-agua"><option value="25" selected>25 mL (paso 4)</option><option value="0">sin agua (figura)</option></select></label></div>
+          <label class="campo dos">Agua destilada<select id="b-agua"><option value="0" selected>sin agua (paso 4)</option><option value="25">25 mL</option></select></label></div>
           <label class="chk"><input type="checkbox" id="b-tes" checked> Comparar con leche sin indicador</label>
           <div class="botones"><button class="btn sm" type="button" id="b-nuevo">Empezar una titulación</button></div>
         </div>
@@ -712,7 +708,7 @@ table.reg.interp{min-width:0}
     </div>
     <div class="modelo">
       <p><b>Modelo.</b> Una gota son 0,05 mL. El primer rosa aparece un poco antes del punto final y se va al agitar. Sin el testigo, el ojo lo nota una o dos gotas más tarde. Al agregar agua, la acidez natural baja según 1 − 0,32 (1 − 1/<i>r</i>), donde <i>r</i> es cuántas veces se diluyó la leche; la acidez desarrollada no cambia. La curva se ajustó a los promedios del INTI (tres veces, 21 % menos).</p>
-      <p><b>No son del manual:</b> la acidez de cada muestra y la normalidad 0,1012, que es un ejemplo de solución valorada.</p>
+      <p><b>Valores del modelo:</b> la acidez de cada muestra y la normalidad 0,1012, que es un ejemplo de solución valorada.</p>
     </div>
   </div>
 
@@ -751,7 +747,7 @@ table.reg.interp{min-width:0}
         <p class="explain" id="w-msg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> Parte de una leche con 3,6 % de grasa, 3,3 % de proteínas, 4,8 % de lactosa y 0,7 % de minerales (valores de QAl-019), saca grasa y agrega agua en porcentaje de la masa final. La densidad sale de 1/ρ = Σ (<i>w</i>/ρ) con las densidades de 49.1. <b>No es del manual:</b> la densidad de los minerales, 5,5 g/mL. El punto de congelación es una estimación: −0,530 °C en la leche genuina, proporcional a lo que queda de ella.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Parte de una leche con 3,6 % de grasa, 3,3 % de proteínas, 4,8 % de lactosa y 0,7 % de minerales (valores de QAl-019), saca grasa y agrega agua en porcentaje de la masa final. La densidad sale de 1/ρ = Σ (<i>w</i>/ρ) con las densidades de 49.1. <b>Valor del modelo:</b> la densidad de los minerales, 5,5 g/mL. El punto de congelación es una estimación: −0,530 °C en la leche genuina, proporcional a lo que queda de ella.</p></div>
   </div>
 </section>
 
@@ -761,7 +757,7 @@ table.reg.interp{min-width:0}
     <div class="tabla-wrap"><table class="reg c491" id="cuadro-49-1"><thead><tr><th></th><th>Muestra 1</th><th>Muestra 2 <small>(opcional)</small></th></tr></thead><tbody id="c1"></tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 49.1:</b> Datos de acidez y densidad.</p>
   </div>
-  <p class="note">Las filas en violeta no están en el cuadro del manual: identifican la muestra y guardan los cálculos de 49.7. La lectura se puede anotar en °L (29,5) o como densidad (1,0295).</p>
+  <p class="note">Las filas en violeta no están en el cuadro de la práctica: identifican la muestra y guardan los cálculos de 49.7. La lectura se puede anotar en °L (29,5) o como densidad (1,0295).</p>
   <div class="botones no-print" style="margin-top:14px">
     <button class="btn sm" type="button" id="c-ver">Comprobar mis cálculos</button>
     <button class="btn ghost sm" type="button" id="c-traer">Traer los datos del laboratorio virtual</button>
@@ -779,7 +775,7 @@ table.reg.interp{min-width:0}
   <div class="formula ec"><span class="up">Acidez (g de ácido láctico cada 100 mL) = </span><span class="frac"><span>(<i>V</i> − <i>V</i><sub>b</sub>) <i>N</i> <span class="up">× 90,08</span></span><span><i>V</i><sub class="up">leche</sub></span></span><span class="up">×</span><span class="frac"><span class="up">100</span><span class="up">1000</span></span><span class="up eq-n">(49.1)</span></div>
   <div class="formula ec"><span class="up">Grados Dornic = 10 × (g de ácido láctico por litro)</span><span class="up eq-n">(49.2)</span></div>
   <p><b>Ejemplo.</b> Si 10,00 mL de leche consumen 1,75 mL de NaOH 0,1000 N (blanco, 0,05 mL): acidez = 1,70 × 0,1000 × 90,08/10,00 × 0,1 = 0,153 g cada 100 mL, es decir, 15,3 °D.</p>
-  <p><b>Corrección de la densidad por temperatura</b> (aproximada, entre 10 °C y 20 °C): ρ<sub>15</sub> ≈ ρ<sub>T</sub> + 0,0002 (<i>T</i> − 15). Por ejemplo, una lectura de 1,0295 g mL<sup>−1</sup> a 19 °C corresponde a 1,0303 g mL<sup>−1</sup> a 15 °C.</p>
+  <p><b>Corrección de la densidad por temperatura</b> (aproximada, entre 10 °C y 20 °C): ρ<sub>15</sub> ≈ ρ<sub>T</sub> + 0,0002 (<i>T</i> − 15). Por ejemplo, una lectura de 1,0295 g mL<sup>−1</sup> a 19 °C corresponde a 1,0303 g mL<sup>−1</sup> a 15 °C. Vale para un lactodensímetro calibrado a 15 °C, dato que está grabado en el instrumento.</p>
   <p><b>Fuentes de error:</b> viraje difícil de apreciar en la leche (usar un testigo sin indicador); espuma o burbujas en la probeta; lectura en la parte inferior del menisco (en la leche, opaca, se lee arriba); leche recién ordeñada, cuya densidad aumenta durante las primeras horas; y temperatura cercana a la de fusión de la grasa (29 °C a 34 °C).</p>
   <div class="bloque-extra" id="incertidumbre">
     <span class="tag">Complementario</span>
@@ -806,10 +802,10 @@ table.reg.interp{min-width:0}
     </div>
     <p class="note">La comparación se arma con tus datos. La interpretación la escribís vos.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Artículo y valores.</b> Es el artículo 555, y los dos intervalos coinciden con los del manual. El mismo artículo pide, como mínimo, 3,0 g de grasa cada 100 cm³ y 8,2 g de sólidos no grasos cada 100 g. Se leyó en el texto actualizado a enero de 2023.</p>
+  <div class="nota extra">
+    <p><b>Artículo y valores.</b> Es el artículo 555. El mismo artículo pide, como mínimo, 3,0 g de grasa cada 100 cm³ y 8,2 g de sólidos no grasos cada 100 g. (Texto actualizado a enero de 2023.)</p>
     <p><b>La leche larga vida (UAT) tiene otro intervalo.</b> El artículo 560 bis, cambiado en julio de 2026 por la Resolución Conjunta 7/2026, le fija de 0,10 g a 0,16 g, medidos por AOAC 947.05, que agrega dos volúmenes de agua.</p>
-    <p><b>Alcohol.</b> El artículo 556 considera no apta la leche que precipita con etanol al 70 % en volumen. El de 76° del manual es más exigente: una leche puede dar positivo a 76° y cumplir el Código.</p>
+    <p><b>Alcohol.</b> El artículo 556 considera no apta la leche que precipita con etanol al 70 % en volumen. El de 76° de esta práctica es más exigente: una leche puede dar positivo a 76° y cumplir el Código.</p>
     <p><b>Descremada.</b> El Código no le da una densidad propia: el artículo 562 remite al 555. Como es más densa, puede pasar de 1,034 sin estar adulterada.</p>
   </div>
   <div class="pregunta" data-informe="Comparación con el Código Alimentario Argentino (49.8)" data-orden="8">
@@ -824,8 +820,8 @@ table.reg.interp{min-width:0}
   <ol class="preguntas" data-informe="Preguntas de discusión (49.9)" data-orden="9">
     <li class="pregunta"><label for="q1">¿Qué diferencia hay entre la acidez natural y la acidez desarrollada?</label><textarea id="q1" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>¿Cuál de las dos está en la leche recién ordeñada? ¿Quién produce la otra?</p></details></li>
-    <li class="pregunta"><label for="q2">¿Por qué se agrega agua antes de titular? ¿Cambia el volumen de NaOH consumido?</label><textarea id="q2" data-guardar></textarea>
-      <details><summary>Pista (complementaria)</summary><p>Pensá primero qué pasaría con un ácido común disuelto. Después titulá la misma leche con agua y sin agua en el <a href="#sim-tit">laboratorio virtual</a> y leé la <a href="#obs-agua">observación del paso 4</a>.</p></details></li>
+    <li class="pregunta"><label for="q2">¿Por qué no se agrega agua antes de titular la leche? ¿Cambiaría el volumen de NaOH consumido?</label><textarea id="q2" data-guardar></textarea>
+      <details><summary>Pista (complementaria)</summary><p>Pensá primero qué pasaría con un ácido común disuelto. Después titulá la misma leche con agua y sin agua en el <a href="#sim-tit">laboratorio virtual</a> y leé la <a href="#obs-agua">nota del paso 4</a>.</p></details></li>
     <li class="pregunta"><label for="q3">¿Qué indica una prueba del alcohol positiva? ¿Por qué esa leche no resiste el tratamiento térmico?</label><textarea id="q3" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>¿Qué mantiene separadas a las micelas de caseína? El alcohol y el calor las afectan de maneras parecidas. Fijate también si toda leche que da positivo es ácida.</p></details></li>
     <li class="pregunta"><label for="q4">¿Cómo afectan la densidad el aguado y el desnatado? ¿Por qué combinados pueden no detectarse?</label><textarea id="q4" data-guardar></textarea>
@@ -858,7 +854,7 @@ table.reg.interp{min-width:0}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 49, pp. 205–208, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -866,7 +862,7 @@ table.reg.interp{min-width:0}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -956,7 +952,7 @@ table.reg.interp{min-width:0}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1399,8 +1395,8 @@ table.reg.interp{min-width:0}
 /* =========================================================
    QAl-020 · Acidez y densidad de leche
    (Tomo IV, capítulo 49) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1422,7 +1418,7 @@ table.reg.interp{min-width:0}
      ======================================================= */
   const M_LAC = 90.08, GOTA = 0.05, U_BUR = 0.03, U_V = Math.hypot(U_BUR, GOTA), U_RHO = 0.001; // 49.7; cuadro A.8; gota; fabricante
   const acidez = (dV, N, Vl) => dV * N * M_LAC / Vl * 0.1;       // ec. 49.1, g/100 mL
-  const RHO = { agua: 1.000, G: 0.930, L: 1.666, P: 1.346, M: 5.5 }; // 49.1; minerales: no es del manual
+  const RHO = { agua: 1.000, G: 0.930, L: 1.666, P: 1.346, M: 5.5 }; // 49.1; minerales: no es de la práctica
   const BASE = { G: 3.6, P: 3.3, L: 4.8, M: 0.7 };               // valores de 48.1; común con QAl-021
   const sng = c => c.P + c.L + c.M;
   /** Densidad a 15 °C (g/mL): se suman volúmenes, 1/ρ = Σ w/ρ. */
@@ -1610,7 +1606,7 @@ table.reg.interp{min-width:0}
     $('#a-inv').addEventListener('click', () => {
       const l = leche(), gr = +$('#a-gr').value, v = +$('#a-vol').value, ef = gr * v / (v + 2) * 2, pos = ef > l.alc; r = { pos, fuerza: lim((ef - l.alc) / 16, .3, 1) };
       const cond = []; if (v !== 2) cond.push('volúmenes distintos'); if (gr !== 76) cond.push(`alcohol de ${gr}°`); anotar({ t: 'alc', m: mue, v: pos, gr, cond }); dibujar();
-      msg((pos ? 'Prueba positiva: hay grumos en las paredes. La caseína coaguló.' : 'Prueba negativa: la mezcla corre por el vidrio sin dejar grumos.') + (v !== 2 ? ' Pero los volúmenes no eran iguales, así que no vale como prueba.' : gr === 70 ? ' Con 70° se compara con el artículo 556 del Código.' : gr !== 76 ? ' El manual usa alcohol de 76°.' : pos ? ' Fijate si la acidez y el pH apuntan a lo mismo.' : ''), v !== 2);
+      msg((pos ? 'Prueba positiva: hay grumos en las paredes. La caseína coaguló.' : 'Prueba negativa: la mezcla corre por el vidrio sin dejar grumos.') + (v !== 2 ? ' Pero los volúmenes no eran iguales, así que no vale como prueba.' : gr === 70 ? ' Con 70° se compara con el artículo 556 del Código.' : gr !== 76 ? ' La práctica usa alcohol de 76°.' : pos ? ' Fijate si la acidez y el pH apuntan a lo mismo.' : ''), v !== 2);
     });
     $('#a-ph').addEventListener('click', () => {
       const T = +$('#a-t').value, v = Math.round((leche().pH - .01 * (T - 22) + .008 * gauss()) * 100) / 100; ph = { v }; anotar({ t: 'ph', m: mue, v, T, cond: T === 22 ? [] : ['fuera de 20 a 25 °C'] }); dibujar();
@@ -1630,17 +1626,17 @@ table.reg.interp{min-width:0}
     const nuevo = () => {
       const bl = $('#b-que').value === 'blanco', agua = +$('#b-agua').value, l = leche();
       const D = bl ? 0 : l.nat * fAgua((10 + agua) / 10) + l.des; // °D que mide el método
-      return { m: bl ? null : mue, bl, agua: bl ? 25 : agua, tes: $('#b-tes').checked, V: 0, ok: false, ade: 0, Veq: D / (N_SIM * M_LAC) * (bl ? 1 : 1 + .004 * gauss()) + (bl || agua ? .035 : .015) };
+      return { m: bl ? null : mue, bl, agua: bl ? 0 : agua, tes: $('#b-tes').checked, V: 0, ok: false, ade: 0, Veq: D / (N_SIM * M_LAC) * (bl ? 1 : 1 + .004 * gauss()) + (bl || agua ? .035 : .015) };
     };
     const ex = () => e.V - e.Veq + e.ade, umbral = () => e.bl || e.tes ? 0 : .07;
     const visible = () => e && e.V > 0 && ex() >= umbral(), pasado = () => e.V - e.Veq > (e.tes || e.bl ? .075 : .14);
     function dibujar() {
       const v = visible(), c = v ? lim(.16 + 1.6 * ex(), .16, 1) : 0, base = e.bl ? AGUA : COL, col = mezcla(base, '#EE4A98', c * .8);
-      const niv = e.bl || e.agua ? .56 : .24;
+      const niv = !e.bl && e.agua ? .56 : .24;
       let s = '<rect x="0" y="346" width="440" height="14" fill="#D9CDB8"/>' + soporte(100, 337, 325, 250) + '<path d="M106 96 H212" stroke="#4A5A63" stroke-width="7"/>' + bureta(220, 26, 150, e.V, !!reloj) + (reloj ? '<path d="M220 214 q-4 7 0 10 q4 -3 0 -10" fill="#5AA9D6"/>' : '');
       s += erlen(220, 337, 136, 116, { id: 'b2', nivel: niv, color: col });
       if (e.tes && !e.bl) s += erlen(388, 337, 88, 84, { id: 'b3', nivel: niv, color: COL }) + '<text class="svg-t" x="388" y="244" text-anchor="middle">testigo</text>';
-      const tit = e.bl ? 'Blanco' : LECHES[e.m].n, l2 = e.bl ? '35 mL de agua' : `10 mL de leche${e.agua ? ' + 25 mL de agua' : ', sin agua'}`, est = !v ? 'sin rosa' : c > .5 ? 'rosa intenso' : 'rosa tenue';
+      const tit = e.bl ? 'Blanco' : LECHES[e.m].n, l2 = e.bl ? '10 mL de agua destilada' : `10 mL de leche${e.agua ? ' + 25 mL de agua' : ', sin agua'}`, est = !v ? 'sin rosa' : c > .5 ? 'rosa intenso' : 'rosa tenue';
       s += `<text class="svg-tb" x="262" y="22">${tit}</text><text class="svg-t" x="262" y="40">${l2}</text><text class="svg-t" x="262" y="58">3 gotas de fenolftaleína</text><text class="svg-tb" x="8" y="250" style="font-size:13px">${est}</text>`;
       $('#b-esc').innerHTML = `<svg viewBox="0 0 440 360" role="img" aria-label="${tit}, ${l2}: ${est}">${s}</svg>`; lupa(); $('#b-goteo').setAttribute('aria-pressed', !!reloj);
     }
@@ -1650,14 +1646,14 @@ table.reg.interp{min-width:0}
       $('#b-lupa').innerHTML = `<svg viewBox="0 0 440 190" role="img" aria-label="Lupa sobre la bureta: menisco en ${num(L, 2)} mL"><rect width="440" height="190" fill="#F7FAFB"/><rect x="170" width="120" height="190" fill="#fff"/><path d="M170 86 Q230 104 290 86 V190 H170 Z" fill="#CFE9F5"/><path d="M170 86 Q230 104 290 86" fill="none" stroke="#2F7FB0" stroke-width="2.500"/>${g}<path d="M170 0 V190 M290 0 V190" stroke="#5F7F93" stroke-width="3"/><path d="M296 95 h30" stroke="#6A4C9C" stroke-width="2"/><text class="svg-t" x="332" y="93">leer la parte</text><text class="svg-t" x="332" y="109">baja del menisco</text><text class="svg-t" x="14" y="24">Lupa · mL</text><text class="svg-t" x="14" y="42">divisiones de 0,05</text></svg>`;
     }
     const cerrar = () => { clearInterval(reloj); reloj = null; };
-    function empezar() { cerrar(); e = nuevo(); $('#b-v').value = ''; dibujar(); msg(`La bureta está en 0,00 mL. ${e.bl ? 'El blanco lleva el mismo volumen total y el mismo indicador.' : 'Agregá NaOH, agitando, hasta un rosa tenue.'}`); }
+    function empezar() { cerrar(); e = nuevo(); $('#b-v').value = ''; dibujar(); msg(`La bureta está en 0,00 mL. ${e.bl ? 'El blanco lleva 10 mL de agua en lugar de la leche y el mismo indicador.' : 'Agregá NaOH, agitando, hasta un rosa tenue.'}`); }
     function verter() {
       if (e.V > 6) { cerrar(); dibujar(); return msg('Ya te pasaste por mucho del punto final. Empezá otra.', true); }
       const a = visible(); e.V = +(e.V + GOTA).toFixed(2); e.ade = .06; e.ok = false; const v = visible(); if (v && !a) cerrar(); dibujar();
       if (v && !a) msg('Apareció el rosa. Agitá y comprobá si persiste 30 s.');
     }
     $('#b-nuevo').addEventListener('click', empezar);
-    ['b-que', 'b-agua', 'b-tes'].forEach(i => $('#' + i).addEventListener('change', () => { $('#b-agua').disabled = $('#b-que').value === 'blanco'; if ($('#b-que').value === 'blanco') $('#b-agua').value = '25'; empezar(); }));
+    ['b-que', 'b-agua', 'b-tes'].forEach(i => $('#' + i).addEventListener('change', () => { $('#b-agua').disabled = $('#b-que').value === 'blanco'; if ($('#b-que').value === 'blanco') $('#b-agua').value = '0'; empezar(); }));
     $('#b-gota').addEventListener('click', () => { cerrar(); verter(); dibujar(); });
     $('#b-goteo').addEventListener('click', () => { if (reloj) { cerrar(); dibujar(); return; } reloj = setInterval(verter, 260); dibujar(); });
     $('#b-30').addEventListener('click', () => {
@@ -1669,7 +1665,7 @@ table.reg.interp{min-width:0}
       if (!isFinite(v)) return msg('Falta el volumen. Se lee en la lupa.', true);
       if (!visible()) return msg('Todavía no hay rosa: falta NaOH para llegar al punto final.', true);
       if (Math.abs(v - e.V) > .026) return msg('Ese volumen no coincide con la lupa. Los números de la bureta crecen hacia abajo: revisala.', true);
-      const cond = []; if (!e.bl && !e.agua) cond.push('sin agua'); if (!e.tes && !e.bl) cond.push('sin testigo'); if (!e.ok) cond.push('sin esperar 30 s'); if (pasado()) cond.push('pasada del punto final');
+      const cond = []; if (!e.bl && e.agua) cond.push('con 25 mL de agua'); if (!e.tes && !e.bl) cond.push('sin testigo'); if (!e.ok) cond.push('sin esperar 30 s'); if (pasado()) cond.push('pasada del punto final');
       anotar({ t: e.bl ? 'bl' : 'tit', m: e.m, v: +v.toFixed(2), agua: e.agua, cond }); let s = `Anotado: ${num(v, 2)} mL.`;
       if (e.bl) s += ' Se resta a cada titulación.';
       else { const D = 1000 * acidez(v - .05, N_SIM, 10) / 10, n = bit.filter(b => b.t === 'tit' && b.m === e.m && b.agua === e.agua).length; s += ` Con un blanco de 0,05 mL serían ${num(D, 1)} °D.`; if (pasado()) s += ' Hay NaOH de más: el resultado sale alto.'; if (e.agua && !LECHES[e.m].des) s += ' Sin agua, la misma leche gasta más: probalo antes de compararla con 14 a 18 °D.'; s += n < 3 ? ` Van ${n} de 3.` : ' Ya tenés las tres.'; }
@@ -1709,7 +1705,7 @@ table.reg.interp{min-width:0}
       if (Math.abs(v - o.L) > tol) return msg(Math.abs(v - o.L - MEN) < .36 ? 'Leíste a la altura de la superficie, abajo del menisco. En la leche, opaca, se lee arriba: donde termina la leche sobre el vástago.' : 'No coincide con la lupa. La escala crece hacia abajo: el número que buscás está entre las dos marcas más próximas al borde de la leche.', true);
       const cond = []; if (o.esp) cond.push('con espuma'); if (o.par) cond.push('apoyado en la pared'); if (o.T > 20) cond.push('corrección fuera de 10 a 20 °C');
       anotar({ t: 'den', m: mue, v: +v.toFixed(1), T: o.T, cond }); const c = v + .2 * (o.T - 15);
-      msg(`Anotado: ${num(v, 1)} °L a ${o.T} °C. Corregida a 15 °C: ${num(v, 1)} + 0,2 × (${o.T} − 15) = <b>${num(c, 1)} °L</b>, es decir, ${num(1 + c / 1000, 4)} g/mL.` + (o.esp ? ' La espuma tapa la escala y el aire hace la leche menos densa: hay que esperar y repetir.' : '') + (o.par ? ' Con el roce, el instrumento queda trabado en cualquier altura: hay que soltarlo de la pared y repetir.' : '') + (o.T > 28 ? ' La corrección del manual vale entre 10 °C y 20 °C, así que se queda corta. Además la grasa está cerca de fundirse: hay que enfriar la leche.' : o.T > 20 ? ' La corrección del manual vale entre 10 °C y 20 °C: a esta temperatura se queda corta.' : ''), cond.length > 0);
+      msg(`Anotado: ${num(v, 1)} °L a ${o.T} °C. Corregida a 15 °C: ${num(v, 1)} + 0,2 × (${o.T} − 15) = <b>${num(c, 1)} °L</b>, es decir, ${num(1 + c / 1000, 4)} g/mL.` + (o.esp ? ' La espuma tapa la escala y el aire hace la leche menos densa: hay que esperar y repetir.' : '') + (o.par ? ' Con el roce, el instrumento queda trabado en cualquier altura: hay que soltarlo de la pared y repetir.' : '') + (o.T > 28 ? ' La corrección vale entre 10 °C y 20 °C, así que se queda corta. Además la grasa está cerca de fundirse: hay que enfriar la leche.' : o.T > 20 ? ' La corrección vale entre 10 °C y 20 °C: a esta temperatura se queda corta.' : ''), cond.length > 0);
     });
     $('#d-grasa').addEventListener('click', () => {
       const c = leche().c, L = (rho15(c) - 1) * 1000, S = L / 4 + .2 * c.G;
@@ -1822,7 +1818,7 @@ table.reg.interp{min-width:0}
       ['alc', 'ph', 'v1', 'v2', 'v3', 'vm', 'vb', 'l', 't', 'n', 'ag', 'a', 'd', 'r'].forEach(k => pon(`t-${s}${k}`, '')); const k = ms[s - 1]; pon('n-' + s, k ? LECHES[k].n + ' (virtual)' : ''); if (!k) return;
       const u = t => bit.filter(b => b.m === k && b.t === t), ul = t => u(t).slice(-1)[0], alc = u('alc').filter(b => b.gr === 76 && !b.cond.length).slice(-1)[0], ph = u('ph').filter(b => b.T === 22).slice(-1)[0], den = ul('den'), t0 = ul('tit');
       if (alc) pon(`t-${s}alc`, alc.v ? 'pos' : 'neg'); if (ph) pon(`t-${s}ph`, num(ph.v, 2)); if (den) { pon(`t-${s}l`, num(den.v, 1)); pon(`t-${s}t`, String(den.T)); raro = raro || den.cond.length > 0; }
-      if (t0) { u('tit').filter(b => b.agua === t0.agua).slice(-3).forEach((b, i) => { pon(`t-${s}v${i + 1}`, num(b.v, 2)); raro = raro || b.cond.some(c => c !== 'sin agua'); }); const bl = bit.filter(b => b.t === 'bl').slice(-1)[0]; if (bl) pon(`t-${s}vb`, num(bl.v, 2)); pon(`t-${s}n`, num(N_SIM, 4)); pon(`t-${s}ag`, t0.agua ? 'si' : 'no'); }
+      if (t0) { u('tit').filter(b => b.agua === t0.agua).slice(-3).forEach((b, i) => { pon(`t-${s}v${i + 1}`, num(b.v, 2)); raro = raro || b.cond.some(c => c !== 'con 25 mL de agua'); }); const bl = bit.filter(b => b.t === 'bl').slice(-1)[0]; if (bl) pon(`t-${s}vb`, num(bl.v, 2)); pon(`t-${s}n`, num(N_SIM, 4)); pon(`t-${s}ag`, t0.agua ? 'si' : 'no'); }
     });
     $$('.c491 input').forEach(i => i.classList.remove('bien', 'mal')); m.classList.toggle('mal', !ms.length);
     m.innerHTML = ms.length ? `Se copiaron los últimos ensayos virtuales de ${ms.length > 1 ? 'las dos últimas muestras' : 'la muestra'}.${raro ? ' Alguno se hizo en condiciones distintas de las de 49.4.' : ''} Son datos simulados: aclaralo en el informe. Ahora calculá.` : 'No hay ensayos virtuales registrados. Hacé alguno en el <a href="#laboratorio">laboratorio virtual</a>.'; recalcular();

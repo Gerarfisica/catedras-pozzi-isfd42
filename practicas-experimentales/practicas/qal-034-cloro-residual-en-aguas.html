@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -497,7 +505,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -555,14 +563,13 @@ table.reg.plan{min-width:0;table-layout:fixed}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="63.3, 63.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 63</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Matraz aforado de 250 mL, pipetas aforadas de 10 y 25 mL, bureta de 25 mL, erlenmeyers, comparador de cloro con DPD (o espectrofotómetro y cubetas), vasos.</p>
-  <p><b>Reactivos.</b> Lavandinas comerciales de dos marcas, yoduro de potasio, ácido acético glacial (o al 50 %), tiosulfato de sodio 0,100 M valorado, almidón al 1 %, reactivo DPD (comprimidos o sobres para cloro libre y total), agua de red, agua de laguna o de arroyo.</p>
+  <p><b>Materiales.</b> Matraz aforado de 250 mL, pipetas aforadas de 10 y 25 mL, bureta de 25 mL, erlenmeyers, comparador de cloro con DPD (o espectrofotómetro y cubetas), vasos, otro matraz aforado de 250 mL, pipeta graduada de 5 mL, probeta, balanza, reloj, guantes y anteojos.</p>
+  <p><b>Reactivos.</b> Lavandinas comerciales de dos marcas, yoduro de potasio, ácido acético glacial (o al 50 %), tiosulfato de sodio 0,100 M valorado, almidón al 1 %, reactivo DPD (comprimidos o sobres para cloro libre y total), agua de red, agua de laguna o de arroyo, agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Lo que falta en la lista.</b> El procedimiento usa además agua destilada, un reloj, una balanza para el yoduro y una probeta. Para la parte 3 hace falta también algo que mida bien volúmenes chicos: una pipeta graduada de 1 o 5 mL y otro matraz para una segunda dilución (ver la observación del paso 5).</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 63.10</span></h3>
+    <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 63.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Hipoclorito de sodio (lavandina, unos 55 g Cl/L) (NaClO)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS09"></span>GHS05, GHS09</dd>
@@ -601,15 +608,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
     <div class="fig631" id="fig631"></div>
     <figcaption><b>Figura 63.1:</b> Cloro residual en agua y cloro activo de lavandinas.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>La figura y el texto describen valoraciones distintas.</b> Hay que seguir el texto:</p>
-    <div class="tabla-wrap"><table class="reg fina"><thead><tr><th></th><th>Texto (63.3 y 63.4)</th><th>Figura 63.1</th></tr></thead><tbody>
-      <tr><th scope="row">Dilución de la lavandina</th><td>10,00 mL a 250 mL</td><td>matraz de 100 mL</td></tr>
-      <tr><th scope="row">Tiosulfato</th><td>0,100 M</td><td>≈ 0,01 M</td></tr>
-      <tr><th scope="row">Lavandina</th><td>unos 55 g de cloro activo por litro</td><td>≈ 2,5–5 %</td></tr></tbody></table></div>
-    <p>Con tiosulfato 0,01 M, la lavandina del ejemplo de 63.7 gastaría 156 mL: más de seis buretas de 25 mL. Además, la figura nombra la muestra antes que el yoduro y el ácido. El orden seguro es el del paso 2: primero el yoduro, después el ácido y al final la muestra.</p>
-  </div>
-  <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
+    <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <div class="parte"><span class="num">Parte 1</span> Cloro activo de la lavandina</div>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Diluir 10,00 mL de lavandina a 250 mL con agua destilada.</div></li>
@@ -617,17 +616,14 @@ table.reg.plan{min-width:0;table-layout:fixed}
   </ol>
   <div class="parte"><span class="num">Parte 2</span> Cloro residual en agua de red</div>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Dejar correr el agua 2 minutos y medir enseguida el cloro libre y el total con DPD, según las instrucciones del kit.<br><a class="ir no-print" href="#sim-dpd">Practicar con el DPD →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Dejar correr el agua 2 minutos y medir enseguida el cloro libre y el total con DPD, según las instrucciones del kit. Leer el cloro libre dentro del minuto de agregado el reactivo; después, el total, a los 2 minutos o al tiempo que indique el kit.<br><a class="ir no-print" href="#sim-dpd">Practicar con el DPD →</a></div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Dejar agua de red en un vaso abierto y medir el cloro libre a la hora y a las 24 horas.<br><a class="ir no-print" href="#sim-vaso">Seguir el vaso abierto →</a></div></li>
   </ol>
   <div class="parte"><span class="num">Parte 3</span> Demanda de cloro (opcional)</div>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>A 100 mL de agua de laguna y de agua destilada agregar la misma cantidad de lavandina diluida (para obtener unos 2 mg L<sup>−1</sup> de cloro), esperar 30 minutos y medir el cloro libre residual.<br><a class="ir no-print" href="#sim-dem">Practicar la demanda →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>A 100 mL de agua de laguna y de agua destilada agregar la misma cantidad de lavandina diluida (para obtener unos 2 mg L<sup>−1</sup> de cloro: diluir otra vez 10,00 mL de la dilución del paso 1 a 250 mL, y de esa agregar 2,3 mL), esperar 30 minutos y medir el cloro libre residual. Si no queda cloro libre, repetir con el doble de dosis en las dos aguas.<br><a class="ir no-print" href="#sim-dem">Practicar la demanda →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Paso 5: cuánta “lavandina diluida”.</b> La dilución del paso 1 tiene unos 2,2 g L<sup>−1</sup>. Para llevar 100 mL a 2 mg L<sup>−1</sup> harían falta 0,09 mL, menos de dos gotas. Conviene diluirla otra vez, 10 mL a 250 mL: queda con unos 88 mg L<sup>−1</sup> y se agregan 2,3 mL, que sí se miden bien.</p>
-    <p><b>Paso 5: 2 mg L<sup>−1</sup> pueden no alcanzar.</b> Si el agua de laguna consume todo, el cloro libre da cero y solo se sabe que la demanda es de 2 mg L<sup>−1</sup> o más. En ese caso hay que repetir con más dosis hasta que quede cloro libre.</p>
-    <p><b>Paso 3: el tiempo de lectura importa.</b> En el método de Hach para cloro libre se lee dentro del minuto de agregado el reactivo. Si se espera más, las cloraminas también dan color y el cloro libre sale alto.</p>
+  <div class="nota extra">
     <p><b>Paso 4: ¿lo distingue el comparador?</b> Los patrones de la figura saltan de 0,2 a 0,5 y a 1,0. Lo que se pierde en una hora puede ser menor que ese salto. Para graficar el decaimiento sirve más un colorímetro, y también agregar medidas entre 1 h y 24 h.</p>
   </div>
 </section>
@@ -636,13 +632,12 @@ table.reg.plan{min-width:0;table-layout:fixed}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 63</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">La lavandina es corrosiva y libera cloro en contacto con ácidos: en la parte 1, agregar la muestra diluida después del yoduro y trabajar con ventilación; nunca acidificar la lavandina concentrada.</p>
   <p>Usar guantes y anteojos.</p>
-  <p><b>Residuos:</b> las soluciones valoradas se descartan con abundante agua; las aguas superficiales cloradas, también.</p>
+  <p><b>Residuos:</b> las soluciones valoradas se descartan con abundante agua; las aguas superficiales cloradas, también. Las cubetas con DPD, según indique el fabricante del kit; no volver a poner esa agua en la muestra ni beberla.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>Las cubetas con DPD.</b> El texto no dice dónde se descartan. Hay que seguir la indicación del kit, y no volver a poner esa agua en el recipiente de la muestra ni beberla.</p></div>
-</section>
+  </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
   <header class="s-head"><div class="titles"><p class="kicker">Experimentación virtual</p><h2>Laboratorio virtual</h2></div><div class="meta"></div></header>
@@ -660,7 +655,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
       <div class="pila">
         <div class="grupo" id="y-g1"><p>1 · Diluir 10,00 mL de lavandina</p>
           <label class="campo">Lavandina<select id="y-mue"></select></label>
-          <div class="lecturas"><label class="campo">Llevar a<select id="y-mat"><option value="250" selected>250 mL (paso 1)</option><option value="100">100 mL (figura)</option></select></label><label class="campo">Tiosulfato<select id="y-tio"><option value="0.1" selected>0,100 M (texto)</option><option value="0.01">0,01 M (figura)</option></select></label></div>
+          <div class="lecturas"><label class="campo">Llevar a<select id="y-mat"><option value="250" selected>250 mL (paso 1)</option><option value="100">100 mL</option></select></label><label class="campo">Tiosulfato<select id="y-tio"><option value="0.1" selected>0,100 M (paso 2)</option><option value="0.01">0,01 M</option></select></label></div>
         </div>
         <div class="grupo" id="y-g2"><p>2 · Preparar el erlenmeyer (50 mL de agua)</p>
           <label class="campo">Orden de agregado<select id="y-ord"><option value="ok" selected>KI, ácido, muestra diluida</option><option value="mal">muestra diluida, ácido, KI</option><option value="sin">KI y muestra, sin ácido</option></select></label>
@@ -679,7 +674,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="y-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> El yodo liberado sale del balance de 63.7: un mol de cloro activo da un mol de yodo, que gasta dos de tiosulfato. El color sigue al yodo que queda. Si el almidón se agrega con mucho yodo, retiene una parte y la suelta despacio. Cada medida incluye pequeñas diferencias al azar en los volúmenes.</p>
-      <p><b>No son del manual:</b> el cloro activo de la marca B y del bidón. La marca A reproduce el ejemplo de 63.7. <b>Son ilustrativos:</b> cuánto cloro se escapa si se acidifica antes de poner el yoduro, cuánto yodo reacciona sin ácido, cuánto se volatiliza y cuánto retiene el almidón.</p>
+      <p><b>Valores del modelo:</b> el cloro activo de la marca B y del bidón. La marca A reproduce el ejemplo de 63.7. <b>Son ilustrativos:</b> cuánto cloro se escapa si se acidifica antes de poner el yoduro, cuánto yodo reacciona sin ácido, cuánto se volatiliza y cuánto retiene el almidón.</p>
     </div>
   </div>
 
@@ -706,7 +701,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="d-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> El rosado es proporcional al cloro que reaccionó. El cloro libre lo hace enseguida; las cloraminas, despacio, un 17 % por minuto, un ritmo ajustado a la tabla de interferencias de Hach. Con yoduro reaccionan casi por completo en 2 minutos. Por encima de unos 5 mg L<sup>−1</sup> el exceso de cloro decolora el reactivo y la lectura baja. El colorímetro lee con ± 0,02 mg L<sup>−1</sup>.</p>
-      <p><b>No son del manual:</b> el cloro de cada agua. <b>Son ilustrativos:</b> la intensidad del color, el punto exacto en que se decolora y lo que suman la turbidez y el color del agua de laguna. Los rosados dependen además de tu pantalla.</p>
+      <p><b>Valores del modelo:</b> el cloro de cada agua. <b>Son ilustrativos:</b> la intensidad del color, el punto exacto en que se decolora y lo que suman la turbidez y el color del agua de laguna. Los rosados dependen además de tu pantalla.</p>
     </div>
   </div>
 
@@ -731,7 +726,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="v-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> En cada situación se pierde por hora siempre la misma fracción del cloro que queda (primer orden). La velocidad es mayor con el vaso abierto y mucho mayor al sol, que descompone el cloro libre.</p>
-      <p><b>No es del manual</b> ninguna de las velocidades: son ilustrativas. En la realidad dependen del recipiente, de la altura de agua, del movimiento, de la temperatura y de la materia orgánica. Que el sol destruye el cloro libre en minutos u horas está medido con luz solar simulada.</p>
+      <p><b>Valor del modelo:</b> ninguna de las velocidades: son ilustrativas. En la realidad dependen del recipiente, de la altura de agua, del movimiento, de la temperatura y de la materia orgánica. Que el sol destruye el cloro libre en minutos u horas está medido con luz solar simulada.</p>
     </div>
   </div>
 
@@ -741,8 +736,8 @@ table.reg.plan{min-width:0;table-layout:fixed}
       <div class="pila fija"><figure class="grafico" id="m-graf" style="margin:0"></figure><div class="readouts" id="m-read"></div><p class="explain" id="m-msg" aria-live="polite"></p></div>
       <div class="pila">
         <div class="grupo"><p>1 · La lavandina que se agrega</p>
-          <label class="campo">Dilución (a partir de 55,3 g L⁻¹)<select id="m-dil"><option value="25" selected>la del paso 1: 1 en 25</option><option value="625">segunda dilución: 10 mL otra vez a 250 mL</option></select></label>
-          <label class="campo">Volumen (mL)<input id="m-vol" inputmode="decimal" autocomplete="off" value="0,09"></label>
+          <label class="campo">Dilución (a partir de 55,3 g L⁻¹)<select id="m-dil"><option value="625" selected>segunda dilución (paso 5): 10 mL otra vez a 250 mL</option><option value="25">la del paso 1: 1 en 25</option></select></label>
+          <label class="campo">Volumen (mL)<input id="m-vol" inputmode="decimal" autocomplete="off" value="2,30"></label>
         </div>
         <div class="grupo"><p>2 · El agua, 100 mL</p>
           <label class="campo">Agua<select id="m-mue"></select></label>
@@ -756,7 +751,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="m-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> Primero el cloro oxida la materia orgánica, cada vez más con el tiempo. Lo que queda reacciona con el amonio: hasta 5 mg de cloro por mg de nitrógeno se forma cloramina; entre 5 y 7,6 la cloramina se destruye, y recién después aparece cloro libre. Esos dos cocientes son los de los textos de cloración. Acá esa parte se toma como instantánea y completa.</p>
-      <p><b>No son del manual:</b> la demanda de cada agua, que es ilustrativa. Para la laguna se tomó el amonio del ejemplo de 62.7 (0,20 mg de nitrógeno por litro).</p>
+      <p><b>Valores del modelo:</b> la demanda de cada agua, que es ilustrativa. Para la laguna se tomó el amonio del ejemplo de 62.7 (0,20 mg de nitrógeno por litro).</p>
     </div>
   </div>
 
@@ -788,7 +783,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
         <div class="readouts" id="g-read"></div>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> Cloro agregado = concentración × gotas × volumen de la gota ÷ volumen de agua. Al agregado se le resta la demanda. <b>No son del manual:</b> el Ministerio de Salud recomienda 2 gotas por litro y esperar 30 minutos antes de beber; la Organización Mundial de la Salud fija un máximo de 5 mg L<sup>−1</sup> de cloro libre y, según el curso citado en las fuentes, un mínimo de 0,5 mg L<sup>−1</sup> después de 30 minutos. La recomendación consultada no dice qué concentración supone. La norma argentina de 1991 llama común a la lavandina de 20 a 40 g L<sup>−1</sup> y concentrada a la de 55 a 110. El volumen de la gota y las demandas son supuestos. <b>Nunca se usa este cálculo para beber agua del laboratorio ni de una laguna.</b> En una emergencia se siguen las indicaciones oficiales, con lavandina común, sin perfume y apta para desinfectar agua.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Cloro agregado = concentración × gotas × volumen de la gota ÷ volumen de agua. Al agregado se le resta la demanda. <b>Valores del modelo:</b> el Ministerio de Salud recomienda 2 gotas por litro y esperar 30 minutos antes de beber; la Organización Mundial de la Salud fija un máximo de 5 mg L<sup>−1</sup> de cloro libre y, según el curso citado en las fuentes, un mínimo de 0,5 mg L<sup>−1</sup> después de 30 minutos. La norma argentina de 1991 llama común a la lavandina de 20 a 40 g L<sup>−1</sup> y concentrada a la de 55 a 110. El volumen de la gota y las demandas son supuestos. <b>Nunca se usa este cálculo para beber agua del laboratorio ni de una laguna.</b> En una emergencia se siguen las indicaciones oficiales, con lavandina común, sin perfume y apta para desinfectar agua.</p></div>
   </div>
 
   <div class="sim" id="sim-guarda">
@@ -804,7 +799,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
         <div class="readouts" id="s-read"></div><p class="explain" id="s-msg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> Descomposición de segundo orden del hipoclorito en la oscuridad, con la ecuación de Adam y Gordon (1999) para la temperatura y la fuerza iónica. Se supone un cloruro por cada hipoclorito y no se tienen en cuenta la luz ni los metales, que la aceleran. Con 25 g L<sup>−1</sup> la fuerza iónica queda por debajo del intervalo en que se midió (1 a 6 M): es una extrapolación. No es del manual.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> Descomposición de segundo orden del hipoclorito en la oscuridad, con la ecuación de Adam y Gordon (1999) para la temperatura y la fuerza iónica. Se supone un cloruro por cada hipoclorito y no se tienen en cuenta la luz ni los metales, que la aceleran. Con 25 g L<sup>−1</sup> la fuerza iónica queda por debajo del intervalo en que se midió (1 a 6 M): es una extrapolación.</p></div>
   </div>
 </section>
 
@@ -843,16 +838,15 @@ table.reg.plan{min-width:0;table-layout:fixed}
   <div class="formula"><span class="nw"><i>n</i><sub class="up">Cl₂</sub> =</span> <span class="frac"><span class="nw"><i>c</i><sub class="up">S₂O₃</sub> <i>V</i></span><span class="up">2</span></span></div>
   <p><b>Ejemplo.</b> Si 25,00 mL de la dilución (equivalentes a 1,00 mL de lavandina) gastan 15,6 mL de tiosulfato 0,100 M: <i>n</i><sub>Cl₂</sub> = 1,56/2 = 0,78 mmol, es decir, 0,78 × 70,9 = 55,3 mg de cloro activo por mililitro: 55,3 g L<sup>−1</sup>, en acuerdo con lavandinas rotuladas con 55 g de cloro activo por litro.</p>
   <p><b>Fuentes de error:</b> lavandina vieja o expuesta al calor y a la luz (pierde cloro), pérdida de cloro o de yodo por volatilización, agregado temprano del almidón, medición del cloro residual mucho después de tomar la muestra, y muestras turbias o coloreadas en el DPD.</p>
+  <p><b>Demanda de cloro.</b> demanda = cloro libre en el agua destilada − cloro libre en la laguna, con la misma dosis y a los 30 minutos. Si en la laguna quedó cero, el resultado se escribe “≥” y la dosis.</p>
   <div class="nota extra">
-    <p><b>Demanda de cloro.</b> El cuadro la pide y 63.7 no trae la cuenta. El agua destilada muestra cuánto cloro libre queda cuando casi no hay con qué reaccionar. Entonces:</p>
-    <p>demanda = cloro libre en la destilada − cloro libre en la laguna, con la misma dosis y a los 30 minutos.</p>
-    <p>Si en la laguna quedó cero, el resultado se escribe “≥”. Esta demanda es la de cloro <i>libre</i>: incluye lo que pasó a cloro combinado.</p>
+    <p>El agua destilada muestra cuánto cloro libre queda cuando casi no hay con qué reaccionar. Esta demanda es la de cloro <i>libre</i>: incluye lo que pasó a cloro combinado.</p>
   </div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Incertidumbre del cloro activo</h3>
     <div data-informe="Incertidumbre del cloro activo" data-orden="7"><div id="u-tab"></div></div>
-    <p class="note">Combina en cuadratura las tolerancias usuales de clase A (pipeta de 10 mL, ± 0,02; matraz de 250 mL, ± 0,12; pipeta de 25 mL, ± 0,03 mL), ± 0,05 mL en el volumen gastado y ± 0,0005 mol L<sup>−1</sup> en el tiosulfato. Las tolerancias no se cotejaron con la norma.</p>
+    <p class="note">Combina en cuadratura las tolerancias usuales de clase A (pipeta de 10 mL, ± 0,02; matraz de 250 mL, ± 0,12; pipeta de 25 mL, ± 0,03 mL), ± 0,05 mL en el volumen gastado y ± 0,0005 mol L<sup>−1</sup> en el tiosulfato.</p>
   </div>
   <div class="pregunta" data-informe="Análisis de errores (63.7)" data-orden="12">
     <label for="disc-errores">¿Cuáles de esas fuentes de error pudieron afectar tus resultados? ¿En qué sentido?</label>
@@ -864,7 +858,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="63.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 63</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
   <p>Comparar el cloro activo de las lavandinas con su rótulo, y el cloro residual del agua de red con el mínimo y el máximo del CAA (verificar los valores vigentes). Graficar el decaimiento del cloro libre con el tiempo.</p>
-  <div class="nota extra obs"><p><b>El artículo 982 fija un mínimo, no un máximo.</b> En el texto con actualización de abril de 2024 el cloro activo residual del agua potable tiene un mínimo de 0,2 mg L<sup>−1</sup> y no figura un máximo. También dice que en los reservorios domiciliarios (el tanque) no es obligatorio que haya cloro activo. Como referencia para el exceso se puede usar el valor guía de la Organización Mundial de la Salud, 5 mg L<sup>−1</sup> de cloro libre. Confirmá los valores vigentes antes de citarlos.</p></div>
+  <div class="nota extra"><p><b>El artículo 982 fija un mínimo, no un máximo.</b> En el texto con actualización de abril de 2024 el cloro activo residual del agua potable tiene un mínimo de 0,2 mg L<sup>−1</sup> y no figura un máximo. También dice que en los reservorios domiciliarios (el tanque) no es obligatorio que haya cloro activo. Como referencia para el exceso se puede usar el valor guía de la Organización Mundial de la Salud, 5 mg L<sup>−1</sup> de cloro libre. Confirmá los valores vigentes antes de citarlos.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tus lavandinas frente al rótulo</h3>
     <div data-informe="Cloro activo y rótulo (63.8)" data-orden="4"><figure class="grafico" id="r-lav"></figure><div id="r-lavt"></div></div></div>
   <div class="bloque-extra"><span class="tag">Complementario</span><h3 style="margin-top:4px">Tu agua de red frente al Código</h3>
@@ -916,7 +910,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 63, pp. 265–268. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -924,7 +918,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -1014,7 +1008,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1457,7 +1451,7 @@ table.reg.plan{min-width:0;table-layout:fixed}
 /* =========================================================
    QAl-034 · Cloro residual en aguas (Tomo IV, capítulo 63)
    Recursos propios. Todo lo que se arma aquí es material
-   complementario; el texto del manual está en index.html.
+   complementario; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1578,13 +1572,13 @@ table.reg.plan{min-width:0;table-layout:fixed}
       `<rect x="290" y="48" width="182" height="164" rx="10" fill="#B9C2CC" stroke="#16222A" stroke-width="2"/>` + T(381, 67, 'Comparador', 15) + T(381, 84, 'Cloro residual (mg/L)', 14) + `<rect x="308" y="96" width="40" height="106" rx="3" fill="#F79FD0" stroke="#16222A" stroke-width="2"/><rect x="309" y="97" width="38" height="22" fill="#D9E8F0"/>` + PT.map((p, i) => `<rect x="364" y="${95 + i * 22}" width="42" height="18" rx="3" fill="${C[i]}" stroke="#16222A"/>` + T(434, 109 + i * 22, p, 15)).join('');
     const esc2 = cartel(24, 8, 252, 'Escala de cloro (DPD)', 18) + PT.map((p, i) => cubeta(32 + i * 56, 158, 34, 92, C[i], .56) + T(36 + i * 56, 180, p, 15)).join('') + '<path d="M16 186 q0 7 8 7 H142 q8 0 8 6 q0 -6 8 -6 H276 q8 0 8 -7" class="f-l"/>' + T(150, 214, 'Cloro residual (mg/L)', 15);
     const paso = (x, w, t) => `<rect x="${x}" y="46" width="${w}" height="26" rx="6" fill="#FAE9A8" stroke="#8A7B4D"/>` + T(x + w / 2, 64, t, 14), sep = x => `<path d="M${x} 48 V262" stroke="#6A4C9C" stroke-width="1.6"/>`;
-    const val = cartel(130, 6, 500, 'Cloro activo de lavandinas (valoración yodométrica)', 19) + paso(6, 186, '1. Dilución de la lavandina') + bot(48, 246, 1.18, '#F6EE8E', ['Lavandina', '(hipoclorito', 'de sodio)', '≈ 2,5–5 %']) + fl(88, 168) + matraz(156, 238, 1.08, AGUA, '100 mL') + T(156, 258, 'Dilución') + sep(202) +
-      paso(212, 172, '2. Liberación de yodo') + erlen(248, 206, 80, 112, { id: 'f1', nivel: .5, color: '#FBE34B' }) + fl(284, 158) + erlen(348, 206, 80, 112, { id: 'f2', nivel: .5, color: '#C8701C' }) + T(252, 226, 'Muestra diluida', 13) + T(252, 242, '+ KI (yoduro)', 13) + T(252, 258, '+ ácido acético', 13) + T(350, 226, 'Yodo liberado', 13) + T(350, 242, '(I₂, pardo)', 13) + sep(394) +
-      paso(402, 200, '3. Valoración con tiosulfato') + soporte(420, 234, 156, 100) + '<path d="M424 104 H462" stroke="#4A5A63" stroke-width="6"/>' + `<g transform="translate(466 78) scale(.58)">${bureta(0, 18, 86, 4)}</g>` + erlen(466, 234, 64, 70, { id: 'f3', nivel: .5, color: '#C8701C' }) + rotulo(500, 82, 104, ['Bureta con', 'tiosulfato de', 'sodio (Na₂S₂O₃)', '≈ 0,01 M'], 475, 112) + T(502, 262, 'Valoración del yodo', 13) + sep(610) +
+    const val = cartel(130, 6, 500, 'Cloro activo de lavandinas (valoración yodométrica)', 19) + paso(6, 186, '1. Dilución de la lavandina') + bot(48, 246, 1.18, '#F6EE8E', ['Lavandina', '(hipoclorito', 'de sodio)', '≈ 55 g/L']) + fl(88, 168) + matraz(156, 238, 1.08, AGUA, '250 mL') + T(156, 258, 'Dilución') + sep(202) +
+      paso(212, 172, '2. Liberación de yodo') + erlen(248, 206, 80, 112, { id: 'f1', nivel: .5, color: '#FBE34B' }) + fl(284, 158) + erlen(348, 206, 80, 112, { id: 'f2', nivel: .5, color: '#C8701C' }) + T(252, 226, 'KI + ácido', 13) + T(252, 242, '+ muestra', 13) + T(252, 258, '(al final)', 13) + T(350, 226, 'Yodo liberado', 13) + T(350, 242, '(I₂, pardo)', 13) + sep(394) +
+      paso(402, 200, '3. Valoración con tiosulfato') + soporte(420, 234, 156, 100) + '<path d="M424 104 H462" stroke="#4A5A63" stroke-width="6"/>' + `<g transform="translate(466 78) scale(.58)">${bureta(0, 18, 86, 4)}</g>` + erlen(466, 234, 64, 70, { id: 'f3', nivel: .5, color: '#C8701C' }) + rotulo(500, 82, 104, ['Bureta con', 'tiosulfato de', 'sodio (Na₂S₂O₃)', '0,100 M'], 475, 112) + T(502, 262, 'Valoración del yodo', 13) + sep(610) +
       paso(620, 154, 'Viraje con almidón') + erlen(654, 206, 72, 108, { id: 'f4', nivel: .5, color: '#24479C' }) + fl(684, 158) + erlen(742, 206, 72, 108, { id: 'f5', nivel: .5, color: '#E3F1F8' }) + T(656, 226, 'Con almidón', 13) + T(656, 242, '(azul)', 13) + T(742, 226, 'Punto final', 13) + T(742, 242, '(incoloro)', 13);
     const av = '<svg viewBox="0 0 44 40" class="tri" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.4" fill="#E3261B"/></svg>';
     $('#fig631').innerHTML = pan('p-dpd', 'Cloro residual con DPD: reactivo más 10 mL de muestra, cubeta rosada y comparador con patrones de 0,0 a 2,0 mg por litro', dpd, 480, 222) + pan('p-esc', 'Escala de cloro con DPD: cinco cubetas de 0,0 a 2,0 mg por litro, de incolora a fucsia', esc2, 300, 222) +
-      '<div class="p-val" tabindex="0" role="group" aria-label="Cloro activo de lavandinas">' + pan('', 'Valoración yodométrica: dilución de la lavandina en matraz de 100 mL, liberación de yodo, valoración con tiosulfato aproximadamente 0,01 M y viraje del almidón de azul a incoloro', val, 782, 270) + '</div>' +
+      '<div class="p-val" tabindex="0" role="group" aria-label="Cloro activo de lavandinas">' + pan('', 'Valoración yodométrica: dilución de la lavandina en matraz de 250 mL, liberación de yodo con yoduro, ácido y la muestra al final, valoración con tiosulfato 0,100 M y viraje del almidón de azul a incoloro', val, 782, 270) + '</div>' +
       `<div class="av">${av}<span>Nunca mezclar lavandina con ácido fuera del procedimiento: libera cloro.</span><svg viewBox="0 0 110 100" style="flex:0 0 96px" aria-hidden="true">${bot(36, 82, .5, '#F6EE8E', ['Lavandina'])}<path d="M54 52 h12 M60 46 v12" stroke="#16222A" stroke-width="3"/>${erlen(80, 72, 32, 42, { id: 'f6', nivel: .5 })}${T(80, 86, 'Ácido', 10)}<circle cx="55" cy="50" r="46" fill="none" stroke="#E3261B" stroke-width="6"/><path d="M23 17 L87 83" stroke="#E3261B" stroke-width="6"/></svg></div>` +
       `<div class="av">${av}<span>Trabajar con buena ventilación.</span><svg viewBox="0 0 120 80" style="flex:0 0 110px" aria-hidden="true"><rect x="26" y="6" width="68" height="64" fill="#D8EEF8" stroke="#4A5A63" stroke-width="3"/><path d="M26 6 L6 0 V78 L26 70 M94 6 L114 0 V78 L94 70" fill="#EAF6FB" stroke="#4A5A63" stroke-width="3"/>${[24, 42, 60].map(y => `<path d="M36 ${y} q14 6 26 -4 h8" fill="none" stroke="#1F6FD0" stroke-width="4"/><path d="M68 ${y - 11} l14 7 l-14 7 z" fill="#1F6FD0"/>`).join('')}</svg></div>`;
   })();
@@ -1597,7 +1591,8 @@ table.reg.plan{min-width:0;table-layout:fixed}
     ['Cubetas', mini(cubeta(28, 118, 28, 84, AGUA, .7) + cubeta(68, 118, 28, 84, rosa(1), .7))], ['Vasos', LD.svg.pieza('vaso')],
     ['Lavandinas de dos marcas', mini(bot(29, 130, .72, '#F6EE8E', ['Marca A']) + bot(74, 130, .72, '#EFF3C8', ['Marca B']))],
     ['Yoduro de potasio', bote(['KI'], '#F7F7F2')], ['Ácido acético glacial (o al 50 %)', bote(['Ác. acético', 'glacial'], '#E9F3F8')], ['Tiosulfato de sodio 0,100 M valorado', bote(['Na₂S₂O₃', '0,100 M'], '#DCE8EC')], ['Almidón al 1 %', bote(['Almidón', '1 %'], '#F1F3F2')], ['Reactivo DPD', bote(['DPD'], '#F9B9DC')],
-    ['Agua de red', mini(`<path d="M10 40 H56 Q70 40 70 56 V66 H54 V58 H10 Z" class="met"/><rect x="30" y="20" width="8" height="20" class="met"/><rect x="20" y="14" width="28" height="8" rx="4" fill="#2F64A3" stroke="#16222A"/><path d="M57 68 V104 h10 V68 Z" fill="${AGUA}"/>` + vaso(62, 134, 48, 50, AGUA, .55))], ['Agua de laguna o de arroyo', mini(vaso(50, 126, 64, 90, '#CDBB86', .7))]
+    ['Agua de red', mini(`<path d="M10 40 H56 Q70 40 70 56 V66 H54 V58 H10 Z" class="met"/><rect x="30" y="20" width="8" height="20" class="met"/><rect x="20" y="14" width="28" height="8" rx="4" fill="#2F64A3" stroke="#16222A"/><path d="M57 68 V104 h10 V68 Z" fill="${AGUA}"/>` + vaso(62, 134, 48, 50, AGUA, .55))], ['Agua de laguna o de arroyo', mini(vaso(50, 126, 64, 90, '#CDBB86', .7))],
+    ['Pipeta graduada de 5 mL', LD.svg.pieza('pipetaGraduada')], ['Probeta', LD.svg.pieza('probeta')], ['Balanza', LD.svg.pieza('balanzaDigital')], ['Agua destilada', LD.svg.pieza('piseta')]
   ].map(([n, s]) => `<div>${s}${n}</div>`).join('');
   $('#seg-cards').innerHTML = [
     ['Primero el yoduro', 'La muestra diluida va al final, con ventilación.', erlen(60, 82, 60, 68, { id: 's1', nivel: .5, color: '#D88A12' }) + '<path d="M20 20 h16 M84 20 h16" stroke="#6B7B83" stroke-width="2"/><text class="f-n" x="22" y="16" style="font-size:12px">KI</text><text class="f-n" x="76" y="16" style="font-size:12px">muestra</text>'],

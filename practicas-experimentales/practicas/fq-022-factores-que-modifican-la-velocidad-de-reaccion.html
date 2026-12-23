@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -470,7 +478,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -545,13 +553,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="22.3, 22.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 22</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubos de ensayo, gradilla, vasos de precipitados, termómetro, mechero o placa calefactora (con trípode y tela metálica con centro cerámico), pinza de madera, pipetas y cronómetro.</p>
-  <p><b>Reactivos.</b> HCl concentrado y sus diluciones 1:1, 1:3, 1:10 y 1:20 (en volumen); clavos pequeños de hierro y limaduras de hierro; granallas de cinc; cinta de magnesio; alambre de cobre; permanganato de potasio 0,06 M; ácido sulfúrico 1 M; peróxido de hidrógeno al 3 % (10 volúmenes) y dióxido de manganeso.</p>
+  <p><b>Materiales.</b> Tubos de ensayo, gradilla, vasos de precipitados, termómetro, mechero o placa calefactora (con trípode y tela metálica con centro cerámico), pinza de madera, pipetas y cronómetro, balanza, espátula, gotero, astillas de madera y encendedor, lija, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> HCl concentrado y sus diluciones 1:1, 1:3, 1:10 y 1:20 (en volumen: 1 volumen de ácido más 1, 3, 10 y 20 de agua, siempre el ácido sobre el agua); clavos pequeños de hierro y limaduras de hierro; granallas de cinc; cinta de magnesio; alambre de cobre; permanganato de potasio 0,0005 M (0,08 g/L; se prepara por dilución); ácido sulfúrico 1 M; peróxido de hidrógeno al 3 % (10 volúmenes) y dióxido de manganeso, y bisulfito de sodio para los residuos.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales y reactivos nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>¿Qué quiere decir “1:3 en volumen”?</b> Puede leerse como 1 volumen de ácido más 3 de agua, o como 1 volumen de ácido en 3 de solución. Con la segunda lectura, “1:1” sería el ácido sin diluir, así que acá se toma la primera: 1:<i>n</i> es 1 volumen de ácido más <i>n</i> de agua. Conviene escribirlo como “1+1, 1+3, 1+10 y 1+20”. El ácido se agrega siempre sobre el agua (anexo A.4.1).</p></div>
+  <div class="nota extra"><p><b>Cómo escribirlas sin dudas.</b> 1+1, 1+3, 1+10 y 1+20: el primer número es el ácido y el segundo, el agua. El ácido se agrega siempre sobre el agua (anexo A.4.1).</p></div>
   <div class="bloque-extra" id="calc-dil">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Concentración de cada dilución</h3>
@@ -562,19 +570,19 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <div class="tabla-wrap"><table class="reg" style="min-width:0"><thead><tr><th>Dilución</th><th>HCl conc. (mL)</th><th>Agua (mL)</th><th>[HCl] (mol/L)</th></tr></thead><tbody id="dil-t"></tbody></table></div>
     <p class="note">El valor 12,1 mol/L es el del anexo A.7.4 (37 % y 1,19 g/mL). Los volúmenes se suman sin tener en cuenta la contracción de la mezcla.</p>
   </div>
-  <div class="nota extra obs"><p><b>Faltan materiales que los pasos usan.</b> Balanza (el paso 2 pide “una masa similar”), espátula, gotero para las 5 gotas, astillas de madera y encendedor (paso 5), lija para los clavos, bisulfito para los restos de permanganato, y los guantes, anteojos y campana de 22.5.</p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 22.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 22.10</span></h3>
   <div class="fds-grid">
-    <article class="fds"><h4>Ácido clorhídrico concentrado (36 % a 37 %) (HCl)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314, H335 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Ácido clorhídrico concentrado (36 % a 37 %) y diluciones 1:1 (20 %) y 1:3 (10,5 %) (HCl)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314, H335 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Metales en limaduras, cinta, granallas o láminas (Zn, Cu, Fe, Mg) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 para el magnesio y el cinc en polvo fino</dd><dt>Indicaciones de peligro</dt><dd>H228 (Mg); el resto no suele clasificarse en estas presentaciones (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Permanganato de potasio (KMnO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS07 GHS08 GHS09"></span>GHS03 (comburente), GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H272, H302, H361d, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Ácido clorhídrico y ácido sulfúrico diluidos (0,1 N a 1 N) (HCl, H<sub>2</sub>SO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd><dt>Indicaciones de peligro</dt><dd>H290; H314 o H315/H319 según concentración (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Peróxido de hidrógeno (3 % a 6 %) (H<sub>2</sub>O<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd><dt>Indicaciones de peligro</dt><dd>H302, H318 a partir de 5 %; H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Peróxido de hidrógeno (3 % a 6 %) (H<sub>2</sub>O<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS05"></span>Al 3 %, sin pictograma. De 5 % a menos de 8 %, GHS07; desde 8 %, GHS05</dd><dt>Indicaciones de peligro</dt><dd>Al 3 %, ninguna. De 5 % a menos de 8 %, H319; desde 8 %, H318 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Dióxido de manganeso (MnO<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H302, H332 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Ninguna ficha cubre las diluciones que más se usan.</b> La de ácidos diluidos llega a 1 N, pero el HCl 1:1 tiene unos 6 mol/L (20 % en masa) y el 1:3, unos 3 mol/L (10,5 %); el H<sub>2</sub>SO<sub>4</sub> 1 M es 2 N. Un proveedor de <a href="https://www.univarsolutions.co.uk/documents/file/view/code/sds_file/id/2060457/">HCl de 20 % a 23 %</a> lo clasifica H314 y H335, con H314 desde 10 %. Con ese criterio, no solo el 1:1 sino también el 1:3 debe tratarse como corrosivo.</p></div>
-  <div class="nota extra obs"><p><b>Agua oxigenada.</b> En la clasificación armonizada de la Unión Europea, H318 corresponde desde 8 % y H319 entre 5 % y 8 % (<a href="https://poisoncentres.echa.europa.eu/documents/10162/5669c776-9f10-a6d9-8c2a-d7662c00e6de">documento de la ECHA</a>). La de 3 % que usa esta práctica queda por debajo del límite. Los anteojos se usan igual.</p></div>
+  <div class="nota extra"><p><b>Qué tan concentradas son las diluciones.</b> El HCl 1:1 tiene unos 6 mol/L (20 % en masa) y el 1:3, unos 3 mol/L (10,5 %). El H<sub>2</sub>SO<sub>4</sub> 1 M es 2 N. Un proveedor de <a href="https://www.univarsolutions.co.uk/documents/file/view/code/sds_file/id/2060457/">HCl de 20 % a 23 %</a> lo clasifica H314 y H335, con H314 desde 10 %.</p></div>
+  
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -584,28 +592,28 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <div class="fig221" id="fig221"></div>
     <figcaption><b>Figura 22.1:</b> Factores que modifican la velocidad de reacción.</figcaption>
   </figure>
-  <div class="nota extra"><p><b>Figura redibujada.</b> Conserva los paneles, los rótulos y el orden de la del manual, que no es el de los pasos. El permanganato se ve lila y transparente, como en el original; el de 0,06 M es tan oscuro que no deja ver el clavo.</p></div>
+  <div class="nota extra"><p>El orden de los paneles no es el de los pasos. El permanganato 0,0005 M se ve así, violeta y transparente.</p></div>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Naturaleza de los reactivos.</b> Colocar 3 mL de HCl 1:1 en cuatro tubos numerados. Agregar al mismo tiempo un clavo de hierro, una granalla de cinc, un trozo de cinta de magnesio y un trozo de alambre de cobre. Observar y ordenar los metales según la intensidad del burbujeo.<br><a class="ir no-print" href="#lab-ens" data-exp="nat">Hacer el ensayo 1 en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Naturaleza de los reactivos.</b> Colocar 3 mL de HCl 1:1 en cuatro tubos numerados. Agregar al mismo tiempo un clavo de hierro, una granalla de cinc, un trozo de cinta de magnesio y un trozo de alambre de cobre, de superficie parecida. Observar y ordenar los metales según la intensidad del burbujeo.<br><a class="ir no-print" href="#lab-ens" data-exp="nat">Hacer el ensayo 1 en el laboratorio virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Superficie de contacto.</b> Colocar 2 mL de HCl 1:3 en dos tubos. Agregar a uno un clavo pequeño y al otro una masa similar de limaduras de hierro. Comparar.<br><a class="ir no-print" href="#lab-ens" data-exp="sup">Hacer el ensayo 2 en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Concentración.</b> Colocar un clavo pequeño en cada uno de cuatro tubos y agregar 2 mL de HCl 1:1, 1:3, 1:10 y 1:20, respectivamente. Comparar el burbujeo.<br><a class="ir no-print" href="#lab-ens" data-exp="con">Hacer el ensayo 3 en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Temperatura.</b> Colocar en dos tubos 5 mL de permanganato de potasio y 5 gotas de H<sub>2</sub>SO<sub>4</sub> 1 M. Colocar el tubo 1 en agua a temperatura ambiente y el tubo 2 en agua hirviendo. Después de dos minutos, agregar al mismo tiempo un clavo de hierro a cada tubo y medir el tiempo hasta la decoloración.<br><a class="ir no-print" href="#lab-ens" data-exp="tem">Hacer el ensayo 4 en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div><b>Catalizador.</b> Colocar 3 mL de agua oxigenada en dos tubos. Agregar a uno una punta de espátula de dióxido de manganeso. Comparar y verificar con una astilla en punto de ignición.<br><a class="ir no-print" href="#lab-ens" data-exp="cat">Hacer el ensayo 5 en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Concentración.</b> Colocar un clavo pequeño en cada uno de cuatro tubos y agregar 2 mL de HCl 1:1, 1:3, 1:10 y 1:20, respectivamente. Comparar el burbujeo y contar las burbujas en 10 s.<br><a class="ir no-print" href="#lab-ens" data-exp="con">Hacer el ensayo 3 en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Temperatura.</b> Colocar en dos tubos 5 mL de permanganato de potasio 0,0005 M y 5 gotas de H<sub>2</sub>SO<sub>4</sub> 1 M. Colocar el tubo 1 en agua a temperatura ambiente y el tubo 2 en agua hirviendo. Después de dos minutos, agregar al mismo tiempo la misma masa de limaduras de hierro (una punta de espátula) a cada tubo, agitar cada tanto y medir el tiempo hasta la decoloración.<br><a class="ir no-print" href="#lab-ens" data-exp="tem">Hacer el ensayo 4 en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div><b>Catalizador.</b> Colocar 3 mL de agua oxigenada en dos tubos. Agregar a uno una punta de espátula de dióxido de manganeso. Comparar y verificar, en los dos tubos y lejos de los que tienen ácido y metal, con una astilla en punto de ignición.<br><a class="ir no-print" href="#lab-ens" data-exp="cat">Hacer el ensayo 5 en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Observación principal: con las cantidades del paso 4 el permanganato no se puede decolorar.</b> 5 mL de KMnO<sub>4</sub> 0,06 M son 0,30 mmol, que según la ecuación de 22.1 necesitan 8 × 0,30 = 2,4 mmol de H<sup>+</sup>. Cinco gotas de H<sub>2</sub>SO<sub>4</sub> 1 M (0,25 mL) aportan a lo sumo 0,50 mmol: alcanzan para la quinta parte. Al agotarse el ácido se forma dióxido de manganeso, y el tubo termina turbio y pardo en lugar de incoloro. Harían falta al menos 24 gotas, y más en la práctica, porque el hierro también gasta ácido. Podés comprobarlo con la <a href="#calc-h">cuenta</a> y en el <a href="#lab-ens" data-exp="tem">ensayo 4</a>.</p><p>Sugerencia: usar permanganato mucho más diluido, por ejemplo 0,0005 M, con las mismas 5 gotas. Si el dato original fuera 0,06 <i>N</i> (0,012 M), las 5 gotas darían apenas lo justo (0,48 de 0,50 mmol); conviene revisarlo.</p></div>
-  <div class="nota extra obs"><p><b>Con un clavo, la espera puede ser de horas.</b> El permanganato tiene que llegar hasta la superficie del hierro, y un clavo pequeño ofrece alrededor de 1 cm². Una estimación por difusión da del orden de horas a temperatura ambiente, aun con permanganato 0,002 M. Es una estimación de esta versión digital, no una medida: hay que probarla antes de la clase. Con limaduras en lugar del clavo y permanganato 0,0005 M baja a decenas de minutos.</p></div>
-  <div class="nota extra obs"><p><b>El paso 1 no compara solamente la naturaleza.</b> Un clavo, una granalla, una cinta y un alambre tienen masas y superficies distintas. Además, la cinta de magnesio calienta el ácido: 2 cm (unos 0,02 g) en 3 mL pueden subirlo cerca de 25 °C, y eso acelera todavía más su reacción. El orden Mg &gt; Zn &gt; Fe &gt; Cu se mantiene porque las diferencias son grandes, pero conviene usar trozos de superficie parecida.</p></div>
+  <div class="nota extra"><p><b>Por qué el permanganato va tan diluido.</b> Si fuera 0,06 M, 5 mL de KMnO<sub>4</sub> tendrían 0,30 mmol, que según la ecuación de 22.1 necesitan 8 × 0,30 = 2,4 mmol de H<sup>+</sup>. Cinco gotas de H<sub>2</sub>SO<sub>4</sub> 1 M (0,25 mL) aportan a lo sumo 0,50 mmol. Al agotarse el ácido se forma dióxido de manganeso y el tubo termina turbio y pardo. Con 0,0005 M hacen falta 0,02 mmol. Podés comprobarlo con la <a href="#calc-h">cuenta</a> y en el <a href="#lab-ens" data-exp="tem">ensayo 4</a>.</p></div>
+  <div class="nota extra"><p><b>Cuánto esperar.</b> La estimación da alrededor de media hora a temperatura ambiente y unos minutos en el baño. No es una medida: hay que probarla antes de la clase y ajustar la cantidad de limaduras.</p></div>
+  <div class="nota extra"><p><b>El magnesio también calienta el ácido.</b> 2 cm de cinta (unos 0,02 g) en 3 mL pueden subirlo cerca de 25 °C, y eso acelera todavía más su reacción. El orden Mg &gt; Zn &gt; Fe &gt; Cu se mantiene porque las diferencias son grandes.</p></div>
   <div class="nota aviso"><p><b>La astilla, lejos del hidrógeno</b> <span class="tag">Complementario</span></p><p>El paso 5 usa una brasa y los pasos 1 a 3 desprenden hidrógeno. Hacé el paso 5 en otra mesada, o cuando los tubos con ácido ya estén retirados. Introducí la astilla en los dos tubos por igual, sin tocar el líquido: el tubo sin MnO<sub>2</sub> es el control.</p></div>
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="22.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 22</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El HCl concentrado y la dilución 1:1 son corrosivos y desprenden vapores irritantes: prepararlos y usarlos bajo campana, con guantes y anteojos de seguridad. Las reacciones de los metales con el ácido desprenden hidrógeno inflamable: no acercar llamas a los tubos. El agua hirviendo produce quemaduras: usar pinza de madera.</p>
-  <p><b>Residuos:</b> neutralizar las soluciones ácidas antes de descartarlas; los restos de permanganato se reducen con bisulfito; el dióxido de manganeso se filtra, se seca y se reutiliza.</p>
+  <p>El HCl concentrado y las diluciones 1:1 y 1:3 son corrosivos y desprenden vapores irritantes: prepararlos y usarlos bajo campana, con guantes y anteojos de seguridad. Las reacciones de los metales con el ácido desprenden hidrógeno inflamable: no acercar llamas a los tubos. El agua hirviendo produce quemaduras: usar pinza de madera.</p>
+  <p><b>Residuos:</b> neutralizar las soluciones ácidas que no tocaron metal antes de descartarlas; las que contienen hierro, cinc o manganeso se llevan a pH 9 a 10, se dejan decantar y el sólido se entrega como residuo de metales pesados (cuadro A.4); los restos de permanganato se reducen con bisulfito; el dióxido de manganeso se filtra, se seca y se reutiliza.</p>
   <figure><div class="residuos" id="residuos"></div><figcaption><span class="tag">Complementario</span> Destino de cada resto según el párrafo anterior y el anexo A.3.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Neutralizar no alcanza: las soluciones tienen metales.</b> Después de los pasos 1 a 3 quedan Zn<sup>2+</sup> y Fe<sup>2+</sup> disueltos, y del permanganato reducido, Mn<sup>2+</sup>. El cuadro A.4 los ubica en “Metales pesados”: llevar a pH 9 a 10, decantar y entregar el sólido a un gestor. Solo el ácido que no tocó metal se neutraliza y se descarta con agua. Los metales sin reaccionar se enjuagan y se guardan.</p></div>
+  <div class="nota extra"><p><b>Los metales sin reaccionar</b> se enjuagan y se guardan para otra vez.</p></div>
 </section>
 
 <!-- ============ 7 · LABORATORIO VIRTUAL ============ -->
@@ -626,7 +634,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         <tr><th scope="row">Naturaleza</th><td>Fe, Zn, Mg, Cu en HCl 1:1</td><td><textarea id="d-nat" data-guardar aria-label="Observación: naturaleza"></textarea></td></tr>
         <tr><th scope="row">Superficie</th><td>Clavo y limaduras</td><td><textarea id="d-sup" data-guardar aria-label="Observación: superficie"></textarea></td></tr>
         <tr><th scope="row">Concentración</th><td>HCl 1:1, 1:3, 1:10, 1:20</td><td><textarea id="d-con" data-guardar aria-label="Observación: concentración"></textarea></td></tr>
-        <tr><th scope="row">Temperatura</th><td>Ambiente y 100 °C</td><td><textarea id="d-tem" data-guardar aria-label="Observación: temperatura"></textarea></td></tr>
+        <tr><th scope="row">Temperatura</th><td>Ambiente y agua hirviendo (medir la temperatura dentro del tubo)</td><td><textarea id="d-tem" data-guardar aria-label="Observación: temperatura"></textarea></td></tr>
         <tr><th scope="row">Catalizador</th><td>Con y sin MnO<sub>2</sub></td><td><textarea id="d-cat" data-guardar aria-label="Observación: catalizador"></textarea></td></tr>
       </tbody></table></div>
     <p class="cuadro-cap"><b>Cuadro 22.1:</b> Efecto de cada factor sobre la velocidad de reacción.</p>
@@ -648,7 +656,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 22</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Si se midieron los tiempos de decoloración en el ensayo de temperatura, estimar la relación de velocidades como el cociente inverso de los tiempos:</p>
   <div class="formula" aria-label="v2 sobre v1 igual a t1 sobre t2"><span class="frac"><span>v<sub>2</sub></span><span>v<sub>1</sub></span></span> <span class="up">=</span> <span class="frac"><span>t<sub>1</sub></span><span>t<sub>2</sub></span></span></div>
-  <p>Con la regla de la duplicación cada 10 °C, una diferencia de unos 75 °C predice un factor del orden de 2<sup>7,5</sup> ≈ 180. Comparar con lo observado y discutir por qué la regla es solo aproximada.</p>
+  <p>Con la regla de la duplicación cada 10 °C, una diferencia de unos 75 °C predice un factor del orden de 2<sup>7,5</sup> ≈ 180. Es una estimación por exceso: con una energía de activación constante de 51 kJ mol<sup>−1</sup>, la que duplica la velocidad entre 20 °C y 30 °C, el factor es de unas 70 veces. Comparar con lo observado y discutir por qué la regla es solo aproximada.</p>
   <div class="bloque-extra" id="calc-t">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Tu relación de velocidades y la regla</h3>
@@ -667,12 +675,12 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     </div>
     <p class="note">El factor de Arrhenius es exp[(<i>E</i><sub>a</sub>/<i>R</i>)(1/<i>T</i><sub>1</sub> − 1/<i>T</i><sub>2</sub>)]. La incertidumbre de <i>v</i><sub>2</sub>/<i>v</i><sub>1</sub> suma las incertidumbres relativas de los dos tiempos (anexo A.5.6).</p>
   </div>
-  <div class="nota extra obs"><p><b>Por qué la regla falla en un salto de 75 °C.</b> Duplicar la velocidad entre 20 °C y 30 °C equivale a una <i>E</i><sub>a</sub> de unos 51 kJ mol<sup>−1</sup>. Con esa misma <i>E</i><sub>a</sub>, de 22 °C a 97 °C la velocidad se multiplica por unas 70 veces, no por 180: a temperaturas más altas, 10 °C más pesan menos. Y si lo que limita es la llegada del permanganato al metal, la dependencia es aún más suave.</p><p>Además, el cuadro 22.1 dice 100 °C. Con un ambiente de 20 °C la diferencia sería de 80 °C y la regla daría 2<sup>8</sup> = 256. El tubo no llega a la temperatura del baño: conviene medirla adentro.</p></div>
+  <div class="nota extra"><p><b>Por qué la regla falla en un salto de 75 °C.</b> A temperaturas más altas, 10 °C más pesan menos. Y si lo que limita es la llegada del permanganato al metal, la dependencia es aún más suave.</p></div>
   <div class="bloque-extra" id="calc-h">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Alcanza el ácido para decolorar?</h3>
     <div class="calc-z">
-      <label class="campo"><span>KMnO<sub>4</sub> (mol/L)</span><input id="h-c" data-guardar inputmode="decimal" value="0,06"></label>
+      <label class="campo"><span>KMnO<sub>4</sub> (mol/L)</span><input id="h-c" data-guardar inputmode="decimal" value="0,0005"></label>
       <label class="campo"><span>Volumen de KMnO<sub>4</sub> (mL)</span><input id="h-v" data-guardar inputmode="decimal" value="5"></label>
       <label class="campo"><span>Gotas de H<sub>2</sub>SO<sub>4</sub> 1 M</span><input id="h-g" data-guardar inputmode="decimal" value="5"></label>
     </div>
@@ -690,12 +698,12 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <!-- ============ 10 · RESULTADOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="22.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 22</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Construir un cuadro que, para cada factor, indique cómo cambia la frecuencia de choques eficaces y cómo eso explica la observación. Opcionalmente, graficar el tiempo de decoloración (o la inversa) en función de la concentración del ácido.</p>
+  <p>Construir un cuadro que, para cada factor, indique cómo cambia la frecuencia de choques eficaces y cómo eso explica la observación. Opcionalmente, graficar el número de burbujas en 10 s (paso 3) en función de la concentración del ácido.</p>
   <div data-informe="Los factores según la teoría de las colisiones (22.8)" data-orden="7">
     <div class="tabla-wrap"><table class="reg" id="cuadro-choques"><thead><tr><th>Factor</th><th>Choques totales</th><th>Fracción de choques eficaces</th><th>Cómo explica la observación</th></tr></thead><tbody id="ch-t"></tbody></table></div>
   </div>
   <p class="note no-print" id="ch-res" aria-live="polite"></p>
-  <div class="nota extra obs"><p><b>El gráfico opcional no tiene datos en el procedimiento.</b> La decoloración se mide solo en el paso 4, donde la cantidad de ácido no cambia; y en el paso 3, donde cambia, no hay permanganato. Con lo que se hace en la práctica se puede graficar el número de burbujas en 10 s (paso 3) en función de la concentración de HCl. Para el gráfico del manual habría que agregar una serie del paso 4 con distinta cantidad de ácido.</p></div>
+  <div class="nota extra"><p><b>Si preferís el tiempo de decoloración,</b> hay que agregar una serie del paso 4 con distinta cantidad de ácido.</p></div>
   <div class="bloque-extra" id="graf-con">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Velocidad y concentración del ácido</h3>
@@ -744,7 +752,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, Prácticas de Laboratorio para Fisicoquímica, capítulo 22, pp. 87–90; anexos A.3, A.4, A.5 y A.7. Gerardo Adrián Pozzi. Primera edición, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -752,7 +760,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -842,7 +850,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1414,8 +1422,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* =========================================================
    FQ-022 · Factores que modifican la velocidad de reacción
    (Tomo II, capítulo 22) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1506,13 +1514,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     }).join('') + caja(33, 150, 50, ['HCl', '1:1']) + fl(58, 164, 88, 172);
     const p2 = tit(135, 150, 'Concentración') + ['1:1', '1:3', '1:10', '1:20'].map((d, i) => { const x = 36 + i * 66; return caja(x, 56, 54, ['HCl', d]) + t(x, 108, 128, 82, [16, 8, 3, 1][i], METAL.clavo(x, 226), AGUA, i); }).join('')
       + `<path d="M20 252 H226 V244 L254 266 L226 288 V280 H20 Z" fill="${ROSA}" stroke="#B66" stroke-width="1"/>` + T(124, 271, ['El burbujeo disminuye']);
-    const tt = (x, h) => vaso(x, 232, 84, 84, 62, '#CBE6F5') + t(x, 100, 124, 78, h ? 8 : 2, METAL.clavo(x, 214), h ? '#E3C8EE' : '#CB93DE', h ? 1 : 0) + `<path d="M${x - 42} 170 V225 Q${x - 42} 232 ${x - 35} 232 H${x + 35} Q${x + 42} 232 ${x + 42} 225 V170" fill="#CBE6F5" fill-opacity=".35"/>`;
+    const tt = (x, h) => vaso(x, 232, 84, 84, 62, '#CBE6F5') + t(x, 100, 124, 78, h ? 8 : 2, METAL.limaduras(x, 216), h ? '#E3C8EE' : '#CB93DE', h ? 1 : 0) + `<path d="M${x - 42} 170 V225 Q${x - 42} 232 ${x - 35} 232 H${x + 35} Q${x + 42} 232 ${x + 42} 225 V170" fill="#CBE6F5" fill-opacity=".35"/>`;
     const p3 = tit(160, 140, 'Temperatura') + tt(92, 0) + tt(206, 1) + caja(149, 44, 124, ['Permanganato', '(acidificado)']) + fl(120, 87, 96, 166) + fl(178, 87, 202, 166) + caja(38, 98, 72, ['Agua', '(ambiente)']) + fl(46, 141, 58, 180) + caja(277, 98, 72, ['Agua', 'hirviendo']) + fl(268, 141, 240, 180)
       + `<circle cx="284" cy="200" r="22" fill="#fff" stroke="#2F64A3" stroke-width="5"/><rect x="279" y="168" width="10" height="8" fill="#C2452D"/><path d="M284 200 V186 M284 200 L292 206" stroke="#16222A" stroke-width="2.400" stroke-linecap="round"/>` + caja(92, 242, 108, ['Más lenta (se', 'decolora después)'].map(z => z), ROSA).replace(/class="f-lab"/g, 'class="f-lab" style="font-size:12px"') + caja(206, 242, 108, ['Más rápida (se', 'decolora antes)'], ROSA).replace(/class="f-lab"/g, 'class="f-lab" style="font-size:12px"');
     const p4 = tit(237, 210, 'Superficie de contacto') + t(180, 52, 142, 84, 4, METAL.clavo(180, 184), AGUA, 1) + t(300, 52, 142, 84, 26, METAL.limaduras(300, 188), AGUA, 2) + caja(88, 58, 54, ['HCl', '1:3']) + fl(115, 76, 168, 122) + caja(82, 140, 90, ['Clavo', '(pequeño)']) + fl(127, 160, 172, 172) + caja(400, 134, 92, ['Limaduras', 'de hierro']) + fl(354, 158, 314, 184) + caja(180, 202, 96, ['Más lenta'], ROSA) + caja(300, 202, 96, ['Más rápida'], ROSA);
     const p5 = tit(237, 140, 'Catalizador') + t(110, 52, 142, 84, 3, '', AGUA, 3) + t(304, 52, 142, 84, 26, METAL.mno2(304, 188), AGUA, 4) + caja(206, 62, 130, ['Agua oxigenada', '(H₂O₂, aq)']) + fl(146, 104, 120, 134) + fl(266, 104, 292, 134) + caja(404, 96, 112, ['Dióxido de', 'manganeso', '(MnO₂)', '(catalizador)']) + fl(350, 156, 316, 184) + caja(110, 198, 124, ['Sin catalizador', '(más lenta)'], ROSA) + caja(304, 198, 124, ['Con catalizador', '(más rápida)'], ROSA);
     const al = `<path d="M34 26 L62 74 H6 Z" fill="#fff" stroke="#D0021B" stroke-width="4" stroke-linejoin="round"/><rect x="31.500" y="42" width="5" height="17" rx="2" fill="#D0021B"/><circle cx="34" cy="66" r="3" fill="#D0021B"/>`;
-    const a1 = al + T(76, 36, ['HCl concentrado y', '1:1: bajo campana;', 'con guantes', 'y anteojos.'], 'start') + `<path d="M232 14 H312 L322 90 H222 Z" fill="#DCE3E7" stroke="#4A5A63" stroke-width="1.6"/><path d="M242 26 H302 L306 66 H238 Z" fill="#CFEAF6" stroke="#4A5A63" stroke-width="1.2"/><path d="M252 74 q10 -8 20 0 q10 -8 20 0 q2 14 -9 14 q-7 0 -11 -7 q-4 7 -11 7 q-11 0 -9 -14 Z" fill="#BFE0F2" stroke="#2F64A3" stroke-width="2"/>`;
+    const a1 = al + T(76, 36, ['HCl concentrado,', '1:1 y 1:3: en campana,', 'con guantes', 'y anteojos.'], 'start') + `<path d="M232 14 H312 L322 90 H222 Z" fill="#DCE3E7" stroke="#4A5A63" stroke-width="1.6"/><path d="M242 26 H302 L306 66 H238 Z" fill="#CFEAF6" stroke="#4A5A63" stroke-width="1.2"/><path d="M252 74 q10 -8 20 0 q10 -8 20 0 q2 14 -9 14 q-7 0 -11 -7 q-4 7 -11 7 q-11 0 -9 -14 Z" fill="#BFE0F2" stroke="#2F64A3" stroke-width="2"/>`;
     const a2 = al + T(74, 36, ['Se desprende', 'hidrógeno:', 'sin llamas', 'cerca.'], 'start') + `<path d="M222 72 C204 72 200 56 210 44 C211 52 216 54 219 50 C215 40 222 30 230 26 C228 38 240 42 240 56 C240 66 233 72 222 72 Z" fill="#FF9E1B"/><circle cx="222" cy="50" r="32" fill="none" stroke="#D0021B" stroke-width="6"/><path d="M200 28 L244 72" stroke="#D0021B" stroke-width="6"/>`;
     const a3 = al + T(74, 36, ['Agua hirviendo:', 'tubos con', 'pinza de', 'madera.'], 'start') + tubo(214, 18, 22, 78, liquido(214, 18, 22, 78, 40, AGUA)) + `<path d="M196 30 H290 V36 H196 Z M196 42 H290 V48 H196 Z" fill="#C98F4E" stroke="#7A5024" stroke-width="1.2"/>`;
     $('#fig221').innerHTML = `<svg viewBox="0 0 980 692" role="img" aria-label="Cinco paneles. Naturaleza: magnesio muy rápida, cinc rápida, hierro lenta, cobre sin burbujas, en HCl 1:1. Concentración: el burbujeo del clavo disminuye de HCl 1:1 a 1:20. Temperatura: el permanganato acidificado se decolora antes en agua hirviendo. Superficie: las limaduras reaccionan más rápido que el clavo en HCl 1:3. Catalizador: el agua oxigenada burbujea mucho más con dióxido de manganeso. Avisos: campana, guantes y anteojos; sin llamas cerca; pinza de madera">
@@ -1527,14 +1535,14 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     const pz = (k, y) => `<g transform="translate(50 ${y || 84}) scale(1.900)">${METAL[k](0, 0)}</g>`;
     const termo = `<rect x="46" y="12" width="8" height="104" rx="4" fill="#fff" stroke="#5F7F93" stroke-width="1.6"/><rect x="48.500" y="62" width="3" height="58" fill="#C2452D"/><circle cx="50" cy="122" r="7.500" fill="#C2452D" stroke="#5F7F93"/>${[24, 36, 48, 60, 72, 84, 96].map(y => `<path d="M54 ${y} h-4" stroke="#5F7F93"/>`).join('')}`;
     const crono = `<circle cx="50" cy="78" r="36" fill="#fff" stroke="#2F64A3" stroke-width="7"/><rect x="43" y="24" width="14" height="13" rx="2" fill="#C2452D"/><path d="M50 78 V54 M50 78 L64 88" stroke="#16222A" stroke-width="4" stroke-linecap="round"/>`;
-    const L = [['tubo', 'Tubos de ensayo'], ['gradilla', 'Gradilla'], ['vaso', 'Vasos de precipitados'], [termo, 'Termómetro'], ['mechero', 'Mechero'], ['placaCalefactora', 'Placa calefactora'], ['tripode', 'Trípode y tela metálica con centro cerámico'], ['pinzaMadera', 'Pinza de madera'], ['pipetaGraduada', 'Pipetas'], [crono, 'Cronómetro'],
+    const L = [['tubo', 'Tubos de ensayo'], ['gradilla', 'Gradilla'], ['vaso', 'Vasos de precipitados'], [termo, 'Termómetro'], ['mechero', 'Mechero'], ['placaCalefactora', 'Placa calefactora'], ['tripode', 'Trípode y tela metálica con centro cerámico'], ['pinzaMadera', 'Pinza de madera'], ['espatula', 'Espátula'], ['balanzaDigital', 'Balanza'], ['pipetaGraduada', 'Pipetas'], [crono, 'Cronómetro'],
       [frasco(AGUA, 'HCl', 1), 'HCl concentrado y sus diluciones'], [pz('clavo', 100), 'Clavos pequeños de hierro'], [pz('limaduras'), 'Limaduras de hierro'], [pz('granalla'), 'Granallas de cinc'], [pz('cinta', 96), 'Cinta de magnesio'], [pz('alambre', 96), 'Alambre de cobre'],
-      [frasco('#4B1A5E', 'KMnO₄', 1), 'Permanganato de potasio 0,06 M'], [frasco(AGUA, 'H₂SO₄', 1), 'Ácido sulfúrico 1 M'], [frasco(AGUA, 'H₂O₂', 1), 'Peróxido de hidrógeno al 3 %'], [frasco(NEGRO, 'MnO₂'), 'Dióxido de manganeso']];
+      [frasco('#B65BB8', 'KMnO₄', 1), 'Permanganato de potasio 0,0005 M'], [frasco(AGUA, 'H₂SO₄', 1), 'Ácido sulfúrico 1 M'], [frasco(AGUA, 'H₂O₂', 1), 'Peróxido de hidrógeno al 3 %'], [frasco(NEGRO, 'MnO₂'), 'Dióxido de manganeso']];
     $('#galeria-materiales').innerHTML = L.map(([k, t]) => `<div>${LD.svg.piezas[k] ? LD.svg.pieza(k, { titulo: t }) : `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${esc(t)}">${k}</svg>`}${esc(t)}</div>`).join('');
   })();
 
   $('#residuos').innerHTML = [
-    ['#2F64A3', 'Soluciones ácidas', 'neutralizar; si tienen metales disueltos, van a metales pesados (A.3)'],
+    ['#2F64A3', 'Soluciones ácidas', 'sin metales, neutralizar; con metales disueltos, a metales pesados (A.4)'],
     ['#6A4C9C', 'Restos de permanganato', 'reducir con bisulfito hasta decoloración'],
     ['#2B2A2C', 'Dióxido de manganeso', 'filtrar, secar y reutilizar']
   ].map(([c, t, d]) => `<div class="residuo" style="--c:${c}"><b>${t}</b>${d}</div>`).join('');
@@ -1585,7 +1593,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
         <div class="botones"><button class="btn sm" type="button" id="col-play"></button><button class="btn ghost sm" type="button" id="col-reg">Anotar esta condición</button></div>
       </div></div>
       <div class="bitacora" id="col-tab" style="margin-top:12px"></div>
-      <p class="modelo"><b>Modelo.</b> Discos rígidos en dos dimensiones, con la distribución de velocidades de cada temperatura. Las partículas no se consumen, para poder contar sin que cambie la concentración. La energía que cuenta es la del choque a lo largo de la línea de centros; en ese caso la fracción esperada de choques eficaces es ½ exp(−<i>E</i><sub>a</sub>/<i>RT</i>): el ½ es la orientación. El catalizador baja <i>E</i><sub>a</sub> a la mitad. Las energías son mucho menores que las de las reacciones de esta práctica (con 50 kJ mol<sup>−1</sup> no verías ningún choque eficaz), así que el efecto de la temperatura se ve <b>atenuado</b>. Nada de esto <b>es del manual</b>.</p>`;
+      <p class="modelo"><b>Modelo.</b> Discos rígidos en dos dimensiones, con la distribución de velocidades de cada temperatura. Las partículas no se consumen, para poder contar sin que cambie la concentración. La energía que cuenta es la del choque a lo largo de la línea de centros; en ese caso la fracción esperada de choques eficaces es ½ exp(−<i>E</i><sub>a</sub>/<i>RT</i>): el ½ es la orientación. El catalizador baja <i>E</i><sub>a</sub> a la mitad. Las energías son mucho menores que las de las reacciones de esta práctica (con 50 kJ mol<sup>−1</sup> no verías ningún choque eficaz), así que el efecto de la temperatura se ve <b>atenuado</b>. <b>Son valores del modelo.</b></p>`;
     const ui = Object.assign({ n: 20, t: 20, e: 3, c: 0 }, LD.obtener('col-ui', {}));
     const cv = $('#col-cv'), ctx = cv.getContext('2d'), W = 560, H = 340, NB = 22, KT0 = 3.2;
     let P = [], tot = 0, ef = 0, seg = 0, fl = [], anda = !REDUCIR, visible = false;
@@ -1756,8 +1764,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   const ORD = ['nat', 'sup', 'con', 'tem', 'cat'];
   (function mesada() {
     const raiz = $('#lab-ens');
-    const ui = Object.assign({ exp: 'nat', lugar: 'campana', clavo: 'limpio', masa: '0.35', kmn: '0.06', gotas: 5, hierro: 'clavo', espera: '120' }, LD.obtener('ens-ui', {}));
-    raiz.innerHTML = `<h3>Los cinco ensayos <span class="ref manual">Pasos 1 a 5</span></h3>
+    const ui = Object.assign({ exp: 'nat', lugar: 'campana', clavo: 'limpio', masa: '0.35', kmn: '0.0005', gotas: 5, hierro: 'limaduras', espera: '120' }, LD.obtener('ens-ui', {}));
+    raiz.innerHTML = `<h3>Los cinco ensayos <span class="ref sec">Pasos 1 a 5</span></h3>
       <div class="seg" id="ens-tabs" role="group" aria-label="Factor a estudiar">${ORD.map((k, i) => `<button type="button" data-e="${k}">${i + 1} · ${NOM[k]}</button>`).join('')}</div>
       <div class="calc-z" id="ens-ctl"></div>
       <div class="escena ens-esc" id="ens-esc"></div>
@@ -1770,7 +1778,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       <h4>Registro</h4>
       <div data-informe="Registro del laboratorio virtual" data-orden="3"><div class="bitacora"><table><thead><tr><th>N.º</th><th>Factor</th><th>Condiciones</th><th>Lo observado</th><th class="modelo-col">Valores del modelo</th></tr></thead><tbody id="ens-bit"></tbody></table></div></div>
       <div class="botones no-print" style="margin-top:8px"><button class="btn ghost sm" type="button" id="ens-ver" aria-pressed="false">Mostrar los valores del modelo</button><button class="btn ghost sm" type="button" id="ens-borrar">Borrar el registro</button></div>
-      <p class="modelo"><b>Modelo.</b> <b>Metales:</b> la velocidad es proporcional a la superficie y a la concentración de H<sup>+</sup>, y crece con la temperatura según Arrhenius (hierro 50, cinc 40 y magnesio 15 kJ mol<sup>−1</sup>); cada reacción calienta el tubo. Clavo de 25 mm × 1,5 mm (0,35 g; 1,2 cm²), limaduras de 0,2 mm, 2 cm de cinta de magnesio (0,02 g). Una burbuja son 0,9 µL y el conteo tiene el azar de contar sucesos; al repetirlo se promedia. El óxido retrasa el burbujeo; el cinc de un clavo galvanizado reacciona primero. <b>Permanganato:</b> avanza al ritmo en que llega por difusión al hierro (coeficiente de transferencia 2 × 10<sup>−3</sup> cm/s a 22 °C, con 20 kJ mol<sup>−1</sup>); mientras hay ácido da Mn<sup>2+</sup> y sin ácido, MnO<sub>2</sub>. La cuenta del ácido es exacta; los <b>tiempos son una estimación</b>. <b>Agua oxigenada:</b> primer orden, 10 volúmenes. Las constantes de velocidad se eligieron para que el orden y el aspecto sean verosímiles: <b>no son datos del manual</b> ni reemplazan los tuyos.</p>`;
+      <p class="modelo"><b>Modelo.</b> <b>Metales:</b> la velocidad es proporcional a la superficie y a la concentración de H<sup>+</sup>, y crece con la temperatura según Arrhenius (hierro 50, cinc 40 y magnesio 15 kJ mol<sup>−1</sup>); cada reacción calienta el tubo. Clavo de 25 mm × 1,5 mm (0,35 g; 1,2 cm²), limaduras de 0,2 mm, 2 cm de cinta de magnesio (0,02 g). Una burbuja son 0,9 µL y el conteo tiene el azar de contar sucesos; al repetirlo se promedia. El óxido retrasa el burbujeo; el cinc de un clavo galvanizado reacciona primero. <b>Permanganato:</b> avanza al ritmo en que llega por difusión al hierro (coeficiente de transferencia 2 × 10<sup>−3</sup> cm/s a 22 °C, con 20 kJ mol<sup>−1</sup>); mientras hay ácido da Mn<sup>2+</sup> y sin ácido, MnO<sub>2</sub>. La cuenta del ácido es exacta; los <b>tiempos son una estimación</b>. <b>Agua oxigenada:</b> primer orden, 10 volúmenes. Las constantes de velocidad se eligieron para que el orden y el aspecto sean verosímiles: <b>no son datos de la práctica</b> ni reemplazan los tuyos.</p>`;
 
     let T = [], fase = 'prep', t = 0, vel = 1, ast = {}, reloj = 0, ult = 0, ultP = 0, bano = 0, avisado = false;
     const decir = (h, mal) => { const m = $('#ens-msg'); m.innerHTML = h; m.classList.toggle('mal', !!mal); };
@@ -1797,7 +1805,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       if (e === 'nat' || e === 'sup') C.push(sel('c-clavo', 'Clavo', [['limpio', 'Lijado y limpio'], ['oxi', 'Oxidado, sin lijar'], ['galv', 'Galvanizado']], ui.clavo === 'mezcla' ? 'limpio' : ui.clavo));
       if (e === 'con') C.push(sel('c-clavo', 'Clavos', est.concat([['mezcla', 'De distinto origen']]), ui.clavo));
       if (e === 'sup') C.push(sel('c-masa', 'Limaduras', [['0.35', '0,35 g, pesadas (como el clavo)'], ['0.1', '0,10 g, “a ojo”'], ['1', '1,0 g, “a ojo”']], ui.masa));
-      if (e === 'tem') C.push(sel('c-kmn', 'KMnO₄', [['0.06', '0,06 M (manual)'], ['0.012', '0,012 M (0,06 N)'], ['0.002', '0,002 M'], ['0.0005', '0,0005 M']], ui.kmn), sel('c-gotas', 'H₂SO₄ 1 M', [[5, '5 gotas (manual)'], [10, '10 gotas'], [25, '25 gotas'], [50, '50 gotas (2,5 mL)']], ui.gotas), sel('c-hierro', 'Hierro', [['clavo', 'Clavo (manual)'], ['limaduras', 'Limaduras']], ui.hierro), sel('c-espera', 'Espera en el baño', [['120', '2 minutos (manual)'], ['0', 'Ninguna']], ui.espera));
+      if (e === 'tem') C.push(sel('c-kmn', 'KMnO₄', [['0.0005', '0,0005 M'], ['0.002', '0,002 M'], ['0.012', '0,012 M (0,06 N)'], ['0.06', '0,06 M']], ui.kmn), sel('c-gotas', 'H₂SO₄ 1 M', [[5, '5 gotas'], [10, '10 gotas'], [25, '25 gotas'], [50, '50 gotas (2,5 mL)']], ui.gotas), sel('c-hierro', 'Hierro', [['limaduras', 'Limaduras'], ['clavo', 'Clavo']], ui.hierro), sel('c-espera', 'Espera en el baño', [['120', '2 minutos (procedimiento)'], ['0', 'Ninguna']], ui.espera));
       const el = $('#ens-ctl'); el.innerHTML = C.join(''); el.style.display = C.length ? '' : 'none';
       [['c-lugar', 'lugar'], ['c-clavo', 'clavo'], ['c-masa', 'masa'], ['c-kmn', 'kmn'], ['c-gotas', 'gotas'], ['c-hierro', 'hierro'], ['c-espera', 'espera']].forEach(([id, k]) => {
         const s = $('#' + id); if (s) s.addEventListener('change', () => { ui[k] = k === 'gotas' ? +s.value : s.value; LD.poner('ens-ui', ui); const foco = id; preparar(); const n = $('#' + foco); if (n) n.focus(); });
@@ -2011,7 +2019,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
   /* ---------- Cuadro de choques (22.8) ---------- */
   (function cuadroChoques() {
-    const F = [['nat', 'Naturaleza', 'Fe, Zn, Mg y Cu', ['=', '*']], ['sup', 'Superficie', 'clavo → limaduras', ['+', '=']], ['con', 'Concentración', '1:20 → 1:1', ['+', '=']], ['tem', 'Temperatura', 'ambiente → 100 °C', ['+', '+']], ['cat', 'Catalizador', 'sin → con MnO₂', ['=', '+']]];
+    const F = [['nat', 'Naturaleza', 'Fe, Zn, Mg y Cu', ['=', '*']], ['sup', 'Superficie', 'clavo → limaduras', ['+', '=']], ['con', 'Concentración', '1:20 → 1:1', ['+', '=']], ['tem', 'Temperatura', 'ambiente → agua hirviendo', ['+', '+']], ['cat', 'Catalizador', 'sin → con MnO₂', ['=', '+']]];
     const ops = [['', 'Elegí…'], ['+', 'aumentan'], ['=', 'casi no cambian'], ['-', 'disminuyen'], ['*', 'dependen del metal']], o2 = [['', 'Elegí…'], ['+', 'aumenta'], ['=', 'no cambia'], ['-', 'disminuye'], ['*', 'depende del metal']];
     const S = (id, l, o) => `<select id="${id}" data-guardar aria-label="${l}">${o.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
     $('#ch-t').innerHTML = F.map(([k, n, d]) => `<tr><th scope="row">${n}<br><span class="note">${d}</span></th><td>${S('ch-' + k + '-a', n + ': choques totales', ops)}</td><td>${S('ch-' + k + '-b', n + ': fracción eficaz', o2)}</td><td><textarea id="ch-${k}-c" data-guardar aria-label="${n}: explicación"></textarea></td></tr>`).join('');

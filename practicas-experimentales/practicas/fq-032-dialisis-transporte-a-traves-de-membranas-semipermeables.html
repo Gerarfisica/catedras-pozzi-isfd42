@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -483,7 +491,7 @@ table.reg.angosta{min-width:0}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -502,7 +510,7 @@ table.reg.angosta{min-width:0}
     <p class="serie"><b>FQ-032</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
     <p class="cat">Tomo II · Capítulo 32</p>
-    <p class="cat">En el manual: FQ-TRA-005</p>
+    <p class="cat">Código del capítulo: FQ-TRA-005</p>
     <h1>Diálisis: transporte a través de membranas semipermeables</h1>
   </div>
   <div class="pie"><a class="btn" href="#fundamento">Comenzar</a><span>Tus respuestas y datos se guardan en este navegador.</span></div>
@@ -544,20 +552,20 @@ table.reg.angosta{min-width:0}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="32.3, 32.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 32</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Tubo de membrana de diálisis (o tripa de celulosa para embutidos, o papel celofán), hilo, vaso de precipitados de 400 mL, tubos de ensayo, goteros, baño María, conductímetro (opcional) y agitador magnético.</p>
-  <p><b>Reactivos.</b> Mezcla para dializar (almidón al 1 %, glucosa al 5 % y NaCl al 2 %, preparada con el almidón ya gelatinizado), lugol, reactivos de Fehling A y B, nitrato de plata 0,1 M y agua destilada.</p>
+  <p><b>Materiales.</b> Tubo de membrana de diálisis de 22,5 mm de ancho plano (o tripa de celulosa para embutidos, o papel celofán de celulosa sin recubrir, probado antes), hilo, vaso de precipitados de 400 mL, tubos de ensayo, goteros, baño María, conductímetro (opcional), agitador magnético, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Mezcla para dializar (almidón al 1 %, glucosa al 5 % y NaCl al 2 %, preparada con el almidón ya gelatinizado), lugol, reactivos de Fehling A y B, nitrato de plata 0,1 M, patrones de NaCl hasta 0,025 M, tiosulfato de sodio y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>El ancho del tubo decide si entran los 15 mL.</b> El manual da el largo (15 cm), pero no el ancho. Un tubo de 22,5 mm de ancho plano (14,3 mm de diámetro lleno) contiene 1,6 mL por centímetro: descontando unos 5 cm para los dos cierres, entran 16 mL, justo lo necesario. Uno de 10 mm de ancho contiene 0,33 mL por centímetro: en 15 cm no entran ni 5 mL. Conviene indicar el ancho en la lista.</p></div>
-  <div class="nota extra obs"><p><b>No todo “papel celofán” sirve.</b> El celofán de celulosa sin recubrir deja pasar los solutos pequeños. Muchas láminas transparentes para envolver son de plástico o tienen un recubrimiento, y no dializan. Se comprueba antes de la clase con una bolsita de NaCl y nitrato de plata.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 32.10</span></h3>
+  <div class="nota extra"><p><b>Si el tubo tiene otro ancho,</b> el largo cambia. Un tubo de ancho plano <i>a</i> (en cm) contiene <i>a</i>²/π mililitros por centímetro: 1,6 con 2,25 cm y 0,32 con 1 cm.</p></div>
+  <div class="nota extra"><p><b>Cómo probar el celofán.</b> Antes de la clase, llenar una bolsita con solución de NaCl, sumergirla en agua destilada y buscar cloruro en el agua con nitrato de plata.</p></div>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 32.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Glucosa, sacarosa y almidón (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
 <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
-<article class="fds"><h4>Yodo (I<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS08 GHS09"></span>GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H312, H332, H315, H319, H335, H372, H400 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Reactivos de Fehling A (CuSO<sub>4</sub>) y B (tartrato de sodio y potasio en NaOH) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (B, corrosivo), GHS07, GHS09 (A)</dd><dt>Indicaciones de peligro</dt><dd>A: H302, H315, H319, H410; B: H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-<article class="fds"><h4>Nitrato de plata (sólido y solución 0,1 N) (AgNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H272, H290, H314, H410 para el sólido (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Yodo (I<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS08 GHS09"></span>GHS07 (exclamación), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H312, H332, H315, H319, H335, H372, H400 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Reactivos de Fehling A (CuSO<sub>4</sub>) y B (tartrato de sodio y potasio en NaOH) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo, A y B), GHS07, GHS09 (A)</dd><dt>Indicaciones de peligro</dt><dd>A: H302, H318, H410; B: H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+<article class="fds"><h4>Nitrato de plata (sólido y solución 0,1 N) (AgNO<sub>3</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS03 GHS05 GHS08 GHS09"></span>GHS03 (comburente), GHS05 (corrosivo), GHS08 (salud), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>Sólido: H272, H290, H314, H360D, H410. Solución 0,1 N: H290, H315, H319, H360D, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Dos indicaciones para revisar.</b> Hay fichas de proveedor que dan más peligros que estas hojas, que el manual marca como preliminares. Para el sulfato de cobre(II) pentahidratado (Fehling A), H318, lesiones oculares graves, en lugar de H315 y H319 (ficha de Labkem). Para el nitrato de plata sólido, además, H360, puede perjudicar la fertilidad o dañar al feto (ficha de Sigma-Aldrich). Confirmar con las fichas de los frascos que se usen.</p></div>
+  
 
 </section>
 
@@ -567,22 +575,22 @@ table.reg.angosta{min-width:0}
     <figcaption><b>Figura 32.1:</b> Diálisis a través de una membrana semipermeable.</figcaption></figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Remojar un trozo de unos 15 cm de membrana en agua. Cerrar un extremo con un nudo o con hilo, llenarlo con unos 15 mL de la mezcla y cerrar el otro extremo. Enjuagar el exterior con agua destilada.</div></li>
+<li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Remojar un trozo de unos 16 cm de membrana de 22,5 mm de ancho plano en agua. Cerrar un extremo con un nudo o con hilo, llenarlo con unos 15 mL de la mezcla y cerrar el otro extremo, dejando 1 a 2 cm sin llenar. Comprobar que no pierda. Enjuagar el exterior con agua destilada.</div></li>
 <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Ensayar una porción de la mezcla con lugol, con Fehling (en caliente) y con nitrato de plata, para tener los resultados de referencia.</div></li>
 <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Colocar la bolsa en el vaso con 250 mL de agua destilada y agitar suavemente. Si hay conductímetro, sumergir la celda en el agua exterior.</div></li>
-<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>A los 5, 15, 30 y 60 minutos, tomar 2 mL del agua exterior y ensayarlos con lugol, con Fehling y con nitrato de plata. Registrar la conductividad en esos mismos momentos.<br><a class="ir no-print" href="#sim-dia">Hacer la diálisis en el laboratorio virtual →</a></div></li>
+<li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Apenas se sumerge la bolsa (0 min) y a los 5, 15, 30 y 60 minutos, registrar la conductividad, tomar 2 mL del agua exterior en total, repartirlos en tres tubos (unos 0,6 mL cada uno) y ensayarlos con lugol, con Fehling y con nitrato de plata.<br><a class="ir no-print" href="#sim-dia">Hacer la diálisis en el laboratorio virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Observación principal: falta tomar la muestra de los 0 minutos, y es la que da sentido al ensayo de cloruro.</b> El cuadro 32.1 tiene una columna “0 min”, pero el paso 4 empieza a los 5. El nitrato de plata enturbia el agua desde cerca de 1 mg L<sup>−1</sup> de cloruro. En 250 mL eso equivale a solo 0,02 mL de mezcla, menos de media gota, que haya quedado en el exterior de la bolsa. Sin la muestra de los 0 minutos, un positivo a los 5 puede ser difusión o un mal enjuague. Sugerencia: tomarla apenas se sumerge la bolsa.</p></div>
-  <div class="nota extra obs"><p><b>El nitrato de plata dice “hay cloruro”, no “hay más que antes”.</b> Por encima de unos 100 mg L<sup>−1</sup> de cloruro todas las muestras se ven igual de turbias, y ese valor es apenas el 15 % del que se alcanza en el equilibrio (unos 690 mg L<sup>−1</sup>). Es probable que desde los 5 o 15 minutos los tubos ya no se distingan. El avance se sigue con la conductividad.</p></div>
-  <div class="nota extra obs"><p><b>La prueba de pérdidas está en la figura, pero no en los pasos.</b> La figura 32.1 pide comprobar que la bolsa no pierda antes de sumergirla. Conviene hacerlo en el paso 1, con la bolsa ya cerrada, y enjuagarla después.</p></div>
-  <div class="nota extra obs"><p><b>Dejar lugar en la bolsa.</b> La mezcla está mucho más concentrada que el agua destilada, así que también <b>entra agua</b> por ósmosis y la bolsa se hincha. Un fabricante recomienda dejar entre 10 y 20 % del largo sin llenar. Si queda tirante, puede perder por los nudos.</p></div>
-  <div class="nota extra obs"><p><b>Cómo repartir los 2 mL.</b> No se aclara si son 2 mL en total o para cada ensayo. Con 2 mL en total alcanza: unos 0,6 mL por tubo. Primero se lee la conductividad y después se toma la muestra. Los reactivos se agregan en los tubos, nunca en el vaso, y las muestras ensayadas no se devuelven.</p></div>
+  <div class="nota extra"><p><b>Para qué sirve la muestra de los 0 minutos.</b> El nitrato de plata enturbia el agua desde cerca de 1 mg L<sup>−1</sup> de cloruro. En 250 mL eso equivale a solo 0,02 mL de mezcla, menos de media gota, que haya quedado en el exterior de la bolsa. Si esa muestra ya da positivo, falló el enjuague.</p></div>
+  <div class="nota extra"><p><b>El nitrato de plata dice “hay cloruro”, no “hay más que antes”.</b> Por encima de unos 100 mg L<sup>−1</sup> todas las muestras se ven igual de turbias, y eso es apenas el 15 % de lo que se alcanza en el equilibrio (unos 690 mg L<sup>−1</sup>). El avance se sigue con la conductividad.</p></div>
+  
+  <div class="nota extra"><p><b>Por qué se deja lugar en la bolsa.</b> La mezcla está mucho más concentrada que el agua destilada, así que también <b>entra agua</b> por ósmosis y la bolsa se hincha. Si queda tirante, puede perder por los nudos.</p></div>
+  <div class="nota extra"><p><b>Los reactivos se agregan en los tubos,</b> nunca en el vaso, y las muestras ensayadas no se devuelven.</p></div>
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="32.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 32</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El nitrato de plata mancha la piel y es corrosivo; el reactivo de Fehling B es corrosivo. Usar guantes y anteojos de seguridad, y calentar los tubos en baño María. Residuos: los tubos con plata van al frasco de recuperación de plata; los de Fehling, al de metales pesados; el resto se descarta con abundante agua.</p>
+  <p class="lead">El nitrato de plata mancha la piel y es corrosivo; el reactivo de Fehling B es corrosivo. Usar guantes y anteojos de seguridad, y calentar los tubos en baño María. Residuos: los tubos con plata van al frasco de recuperación de plata; los de Fehling, al de metales pesados; los de lugol se decoloran con tiosulfato de sodio y se descartan, igual que el resto, con abundante agua.</p>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿A dónde va cada residuo?</h3>
@@ -590,7 +598,7 @@ table.reg.angosta{min-width:0}
     <div class="botones no-print"><button class="btn ghost sm" type="button" id="rs-ver">Comprobar</button></div>
     <div class="note" id="rs-msg" aria-live="polite"></div>
   </div>
-  <div class="nota extra obs"><p><b>Los tubos con lugol tienen yodo.</b> Según el texto entrarían en “el resto”, que se descarta con agua. El anexo A.3.3 indica reducir el yodo con bisulfito o tiosulfato de sodio hasta decoloración: unas gotas alcanzan para estos tubos, y después sí van a la pileta.</p></div>
+  
 
 </section>
 
@@ -615,10 +623,9 @@ table.reg.angosta{min-width:0}
     <button class="btn ghost sm" type="button" id="c-vaciar">Vaciar el cuadro</button>
   </div>
   <div class="note no-print" id="c-msg" aria-live="polite">“Traer” completa solo las celdas vacías. Para la intensidad: − (negativo), +, ++ y +++.</div>
-  <div class="bloque-extra" data-informe="Ensayos de referencia sobre la mezcla (paso 2)" data-orden="2">
-    <span class="tag">Complementario</span>
+  <div data-informe="Ensayos de referencia sobre la mezcla (paso 2)" data-orden="2">
     <div class="tabla-wrap"><table class="reg angosta"><thead><tr><th>Ensayo en la mezcla</th><th>Resultado</th></tr></thead><tbody id="cref"></tbody></table></div>
-    <p class="cuadro-cap">Resultados de referencia del paso 2, que no tienen lugar en el cuadro 32.1.</p>
+    <p class="cuadro-cap">Resultados de referencia del paso 2</p>
   </div>
   <div class="pregunta" data-informe="Observaciones" data-orden="3"><label for="obs-practica">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Tipo y ancho de la membrana, aspecto de la bolsa al final, temperatura, color de cada tubo…"></textarea></div>
 
@@ -626,10 +633,10 @@ table.reg.angosta{min-width:0}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="32.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 32</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Estimar la concentración de NaCl en el agua exterior a partir de la conductividad (con una curva de calibración como la de TGL-010). Comparar con la concentración que se alcanzaría en el equilibrio, si el NaCl se repartiera uniformemente entre los dos compartimientos:</p>
+  <p>Estimar la concentración de NaCl en el agua exterior a partir de la conductividad (con una curva de calibración como la de TGL-010, pero con patrones hasta 0,025 M). Comparar con la concentración que se alcanzaría en el equilibrio, si el NaCl se repartiera uniformemente entre los dos compartimientos:</p>
   <div class="formula" aria-label="c de equilibrio igual a 20 por 15 sobre 15 más 250, aproximadamente 1,1 gramos por litro"><span>c<sub>eq</sub></span><span class="up">=</span><span class="frac"><span>20 × 15</span><span>15 + 250</span></span><span class="up">≈ 1,1 g L<sup>−1</sup></span></div>
   <p><b>Fuentes de error:</b> pérdidas por los nudos (un ensayo positivo de almidón en el agua exterior indica una fuga), restos de mezcla en el exterior de la bolsa, membrana con poros más grandes de lo esperado y falta de agitación.</p>
-  <div class="nota extra obs"><p><b>La curva de TGL-010 queda corta.</b> Sus patrones llegan a 0,010 M (unos 1190 µS cm<sup>−1</sup>), y el equilibrio de esta práctica es 1,1 g L<sup>−1</sup> = 0,019 M (unos 2240 µS cm<sup>−1</sup>). Las muestras de los 30 y 60 minutos pueden caer fuera de la curva, y TGL-010 mismo advierte que no hay que salir del intervalo. Sugerencia: agregar patrones hasta 0,025 M.</p></div>
+  
   <div class="nota extra"><p><b>El agua que entra en la bolsa no cambia <i>c</i><sub>eq</sub>.</b> Lo que gana un lado lo pierde el otro: el volumen total sigue siendo 265 mL. En cambio, la conductividad solo “ve” los iones. La glucosa también cruza, pero hay que buscarla con Fehling.</p></div>
   <div class="bloque-extra" id="conc">
     <span class="tag">Complementario</span>
@@ -639,7 +646,7 @@ table.reg.angosta{min-width:0}
       <label class="campo">Volumen de agua exterior (mL)<input id="k-ve" data-guardar inputmode="decimal" value="250"></label>
       <label class="campo">Pendiente de tu calibración (µS cm⁻¹ por mM)<input id="k-a" data-guardar inputmode="decimal" placeholder="De la curva"></label>
       <label class="campo">Ordenada al origen (µS cm⁻¹)<input id="k-b" data-guardar inputmode="decimal" placeholder="De la curva"></label>
-      <label class="campo">Patrón más concentrado (mM)<input id="k-m" data-guardar inputmode="decimal" placeholder="10 en TGL-010"></label>
+      <label class="campo">Patrón más concentrado (mM)<input id="k-m" data-guardar inputmode="decimal" placeholder="25"></label>
     </div>
     <div data-informe="Concentración de NaCl en el agua exterior (32.7)" data-orden="4"><div class="tabla-wrap"><table class="reg angosta" id="conc-t"></table></div><div class="note" id="conc-m" aria-live="polite"></div></div>
   </div>
@@ -673,7 +680,7 @@ table.reg.angosta{min-width:0}
     <div data-informe="Tamaño de cada sustancia y paso por la membrana (32.8)" data-orden="6"><div class="tabla-wrap"><table class="reg angosta" id="tam-t"><thead><tr><th>Sustancia</th><th>Radio aproximado (nm)</th><th>¿Atraviesa?</th><th>¿Con qué ensayo se supo?</th></tr></thead><tbody id="tam-c"></tbody></table></div></div>
     <div class="botones no-print"><button class="btn ghost sm" type="button" id="tam-ver">Comprobar</button></div>
     <div class="note" id="tam-m" aria-live="polite"></div>
-    <p class="note" style="margin-top:10px"><b>Los tamaños no son del manual.</b> Radios hidrodinámicos (con el agua que arrastran) de los iones y de la glucosa: tabla en PMC5788187. Amilosa y amilopectina, los dos componentes del almidón: M. Chaplin, <i>Water Structure and Science</i>. Poro de 25 Å (2,5 nm de diámetro): tubo tipo Visking de 12 a 14 kDa, dato de un proveedor. La tripa y el celofán pueden tener otros.</p>
+    <p class="note" style="margin-top:10px"><b>De dónde salen los tamaños.</b> Radios hidrodinámicos (con el agua que arrastran) de los iones y de la glucosa: tabla en PMC5788187. Amilosa y amilopectina, los dos componentes del almidón: M. Chaplin, <i>Water Structure and Science</i>. Poro de 25 Å (2,5 nm de diámetro): tubo tipo Visking de 12 a 14 kDa, dato de un proveedor. La tripa y el celofán pueden tener otros.</p>
   </div>
 
 </section>
@@ -713,7 +720,7 @@ table.reg.angosta{min-width:0}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 32, pp. 127–130, y anexos A.3 y A.4 (en el anexo A.10 figura como FQ-TRA-005). Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -721,7 +728,7 @@ table.reg.angosta{min-width:0}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -811,7 +818,7 @@ table.reg.angosta{min-width:0}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1383,8 +1390,8 @@ table.reg.angosta{min-width:0}
 /* =========================================================
    FQ-032 · Diálisis: transporte a través de membranas semipermeables
    (Tomo II, capítulo 32) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1414,7 +1421,7 @@ table.reg.angosta{min-width:0}
   })();
 
 
-  /* Datos del manual */
+  /* Datos de la práctica */
   const TT = [0, 5, 15, 30, 60];                                 // min, columnas del cuadro 32.1
   const MEZ = { alm: 10, glu: 50, sal: 20 }, VB = 15, VA = 250;  // g/L (1 %, 5 % y 2 %) y mL
   const MM = 58.44;                                              // g/mol, NaCl
@@ -1501,7 +1508,7 @@ table.reg.angosta{min-width:0}
   /* ---------- Galería ---------- */
   const frasco = (col, r, tapa) => `<path d="M26 44 H74 V122 Q74 132 64 132 H36 Q26 132 26 122 Z" fill="${col}" stroke="#5F7F93" stroke-width="2"/><rect x="34" y="26" width="32" height="18" rx="3" fill="${tapa || '#C9D1D6'}" stroke="#4A5A63" stroke-width="1.6"/><rect x="28" y="68" width="44" height="32" fill="#FFFDF4" stroke="#C9A227"/>${r.split('|').map((t, i, a) => `<text x="50" y="${88 - (a.length - 1) * 6 + i * 12}" text-anchor="middle" style="font:600 10px var(--sans)">${t}</text>`).join('')}`;
   const PROPIOS = {
-    mem: '<path d="M30 20 Q50 10 70 20 V112 Q50 122 30 112 Z" fill="#F3ECF9" stroke="#8D7BA6" stroke-width="2"/><path d="M50 16 V116" stroke="#CDBFE0" stroke-width="1.4"/><path d="M22 20 V112 M18 20 h8 M18 112 h8" stroke="#4A5A63" stroke-width="1.4"/><text x="50" y="134" text-anchor="middle" style="font:600 11px var(--sans)">15 cm</text>',
+    mem: '<path d="M30 20 Q50 10 70 20 V112 Q50 122 30 112 Z" fill="#F3ECF9" stroke="#8D7BA6" stroke-width="2"/><path d="M50 16 V116" stroke="#CDBFE0" stroke-width="1.4"/><path d="M22 20 V112 M18 20 h8 M18 112 h8" stroke="#4A5A63" stroke-width="1.4"/><text x="50" y="134" text-anchor="middle" style="font:600 11px var(--sans)">16 cm</text>',
     hilo: '<rect x="30" y="44" width="40" height="62" fill="#EBD7AE" stroke="#8A6A3F" stroke-width="1.6"/><path d="M30 52 L70 58 M30 62 L70 68 M30 72 L70 78 M30 82 L70 88 M30 92 L70 98" stroke="#8A6A3F"/><rect x="24" y="34" width="52" height="10" rx="3" class="mad"/><rect x="24" y="106" width="52" height="10" rx="3" class="mad"/><path d="M70 96 Q92 104 80 126" fill="none" stroke="#8A6A3F" stroke-width="2"/>',
     gotero: '<path d="M42 12 Q50 2 58 12 V40 H42 Z" fill="#C2452D" stroke="#7D2C1C" stroke-width="1.6"/><path class="vid" d="M44 40 H56 V96 L51 128 H49 L44 96 Z"/>',
     cond: '<rect x="10" y="66" width="56" height="58" rx="6" class="met"/><rect x="16" y="74" width="44" height="18" rx="2" fill="#0F1A22"/><text x="38" y="87" text-anchor="middle" style="font:600 9px var(--sans);fill:#7CF0C8">µS/cm</text><circle cx="26" cy="108" r="5" fill="#fff" stroke="#4A5A63"/><circle cx="50" cy="108" r="5" fill="#fff" stroke="#4A5A63"/><path d="M60 66 Q66 20 82 28" fill="none" stroke="#16222A" stroke-width="2.4"/><rect x="77" y="28" width="11" height="74" rx="4" fill="#3C484F"/><rect x="79" y="102" width="7" height="14" fill="#C9D1D6" stroke="#4A5A63"/>',
@@ -1510,6 +1517,7 @@ table.reg.angosta{min-width:0}
   };
   $('#galeria-materiales').innerHTML = [['mem', 'Tubo de membrana de diálisis'], ['hilo', 'Hilo'], ['vaso', 'Vaso de 400 mL'], ['gradilla', 'Tubos de ensayo'], ['gotero', 'Goteros'], ['banoTermostatico', 'Baño María'], ['cond', 'Conductímetro (opcional)'], ['agit', 'Agitador magnético'], ['mezcla', 'Mezcla para dializar'], ['lugol', 'Lugol'], ['fa', 'Fehling A'], ['fb', 'Fehling B'], ['ag', 'Nitrato de plata 0,1 M'], ['dest', 'Agua destilada']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${t}</div>`).join('');
+  $('#galeria-materiales').insertAdjacentHTML('beforeend', `<div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><g fill="#8DB6EA" stroke="#2F64A3" stroke-width="2.4" stroke-linejoin="round"><path d="M30 128 V84 L20 62 Q18 55 24 54 Q29 54 32 61 L36 70 V30 Q36 24 41 24 Q46 24 46 30 V22 Q46 16 51 16 Q56 16 56 22 V28 Q57 23 62 24 Q66 25 66 31 V40 Q67 36 71 37 Q75 38 75 44 V88 Q75 96 70 102 V128 Z"/><path d="M46 30 V60 M56 28 V60 M66 40 V64" fill="none"/><path d="M28 116 H72 V130 H28 Z" fill="#6F9BD6"/></g></svg>Guantes</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M10 58 H90 V68 Q88 92 70 92 Q55 92 53 75 H47 Q45 92 30 92 Q12 92 10 68 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/></svg>Anteojos de seguridad</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M30 48 Q30 40 40 38 V24 H60 V38 Q70 40 70 48 V126 Q70 132 64 132 H36 Q30 132 30 126 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.2"/><rect x="37" y="12" width="26" height="14" rx="2" fill="#1E6B57"/><rect x="31.5" y="74" width="37" height="34" fill="#fff" stroke="#5F7F93"/><text x="50" y="89" text-anchor="middle" style="font:600 8.5px IBM Plex Sans,sans-serif">NaCl</text><text x="50" y="102" text-anchor="middle" style="font:600 7.6px IBM Plex Sans,sans-serif">≤ 25 mM</text></svg>Patrones de NaCl</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M30 48 Q30 40 40 38 V24 H60 V38 Q70 40 70 48 V126 Q70 132 64 132 H36 Q30 132 30 126 Z" fill="#EAF3F8" stroke="#5F7F93" stroke-width="2.2"/><rect x="37" y="12" width="26" height="14" rx="2" fill="#1E6B57"/><rect x="31.5" y="74" width="37" height="34" fill="#fff" stroke="#5F7F93"/><text x="50" y="89" text-anchor="middle" style="font:600 8.5px IBM Plex Sans,sans-serif">Tiosulf.</text><text x="50" y="102" text-anchor="middle" style="font:600 7.6px IBM Plex Sans,sans-serif">de sodio</text></svg>Tiosulfato de sodio</div>`);
 
   /* =======================================================
      Membrana con partículas (portada y fundamento)
@@ -1629,7 +1637,7 @@ table.reg.angosta{min-width:0}
       <div class="botones" style="margin:12px 0"><button class="btn" type="button" id="di-s"></button><button class="btn ghost" type="button" id="di-x">Empezar de nuevo</button></div>
       <div class="explain" id="di-ex" aria-live="polite"></div>
       <div class="grupo" id="di-dg" style="margin-top:12px" hidden><p>Diagnóstico</p><div class="botones"><label class="campo">¿Qué pasó con esta bolsa?<select id="di-q"><option value="">Elegir…</option><option value="nada">Nada: trabajó bien</option><option value="fuga">Pierde por un nudo</option><option value="resto">No se enjuagó el exterior</option><option value="ag">No se agitó el agua</option></select></label><button class="btn ghost sm" type="button" id="di-qb">Comprobar</button></div><div class="note" id="di-qm" style="margin-top:8px" aria-live="polite"></div></div>
-      <p class="modelo"><b>Modelo.</b> Cada soluto pasa a una velocidad proporcional a la diferencia de concentración, con los dos lados bien mezclados: 15 mL de mezcla y 250 mL de agua, menos 2 mL por toma. La glucosa va a 0,4 veces la velocidad de la sal, como sus coeficientes de difusión en agua. La conductividad es la del NaCl a 25 °C más la del agua (2 µS cm<sup>−1</sup>). El nitrato de plata enturbia desde 1 mg L<sup>−1</sup> de cloruro y desde 100 mg L<sup>−1</sup> todos los tubos se ven igual. <b>No son del manual:</b> esos dos límites, las velocidades de cada membrana (con un tubo de diálisis agitado, la mitad del camino en unos 17 minutos), el agua que entra por ósmosis, el efecto de no agitar y los límites de color del lugol y del Fehling, que son supuestos. Cada grupo de tubos se dibuja con los reactivos ya agregados y el de Fehling, ya calentado.</p>`;
+      <p class="modelo"><b>Modelo.</b> Cada soluto pasa a una velocidad proporcional a la diferencia de concentración, con los dos lados bien mezclados: 15 mL de mezcla y 250 mL de agua, menos 2 mL por toma. La glucosa va a 0,4 veces la velocidad de la sal, como sus coeficientes de difusión en agua. La conductividad es la del NaCl a 25 °C más la del agua (2 µS cm<sup>−1</sup>). El nitrato de plata enturbia desde 1 mg L<sup>−1</sup> de cloruro y desde 100 mg L<sup>−1</sup> todos los tubos se ven igual. <b>Valores del modelo:</b> esos dos límites, las velocidades de cada membrana (con un tubo de diálisis agitado, la mitad del camino en unos 17 minutos), el agua que entra por ósmosis, el efecto de no agitar y los límites de color del lugol y del Fehling, que son supuestos. Cada grupo de tubos se dibuja con los reactivos ya agregados y el de Fehling, ya calentado.</p>`;
     const L = ['Armar la bolsa', 'Ensayos de referencia', 'Sumergir y tomar la muestra inicial', '5 min', '15 min', '30 min', '60 min'];
     let ocupado = false, tv = null;
     const guardar = () => LD.poner('simdia', DI), T = () => DI.fase < 3 ? 0 : TT[Math.min(DI.fase, 7) - 3];
@@ -1716,10 +1724,10 @@ table.reg.angosta{min-width:0}
     const SER = { tgl: [0, 1, 2, 5, 10], amp: [0, 5, 10, 15, 20, 25] };
     const CA = LD.obtener('simcal', null) || {};
     $('#sim-cal').innerHTML = `<h3>Curva de calibración del conductímetro <span class="ref">32.7</span></h3>
-      <div class="cond"><label class="campo">Patrones de NaCl<select id="ca-s"><option value="tgl">Los de TGL-010: 0 a 10 mM</option><option value="amp">Ampliados: 0 a 25 mM</option></select></label></div>
+      <div class="cond"><label class="campo">Patrones de NaCl<select id="ca-s"><option value="amp">Los de la práctica: 0 a 25 mM</option><option value="tgl">Los de TGL-010: 0 a 10 mM</option></select></label></div>
       <div class="sim-grid sc-grid"><figure class="grafico" id="ca-g" style="margin:0"></figure><div class="pila"><div class="tabla-wrap" style="margin:0"><table class="reg angosta" id="ca-t"></table></div><div class="note" id="ca-m" aria-live="polite"></div></div></div>
       <div class="botones" style="margin-top:12px"><button class="btn" type="button" id="ca-b">Medir los patrones</button><button class="btn ghost" type="button" id="ca-u">Usar esta recta en 32.7</button></div>
-      <p class="modelo"><b>Modelo.</b> Conductividad del NaCl a 25 °C, calculada con una expresión que reproduce valores publicados de la conductividad molar entre 0,001 y 0,05 M, más la del agua y una dispersión de alrededor del 0,5 % entre patrones. <b>No es del manual,</b> que da los patrones de 0 a 10 mM pero no sus conductividades. La recta es por cuadrados mínimos (anexo A.5.7).</p>`;
+      <p class="modelo"><b>Modelo.</b> Conductividad del NaCl a 25 °C, calculada con una expresión que reproduce valores publicados de la conductividad molar entre 0,001 y 0,05 M, más la del agua y una dispersión de alrededor del 0,5 % entre patrones. La recta es por cuadrados mínimos (anexo A.5.7).</p>`;
     function pintar() {
       const c = SER[CA.s || $('#ca-s').value], hay = !!CA.k;
       $('#ca-t').innerHTML = `<thead><tr><th>NaCl (mM)</th><th>κ (µS cm⁻¹)</th></tr></thead><tbody>${c.map((x, i) => `<tr><td class="t">${x}</td><td class="t">${hay ? lectura(CA.k[i]) : ''}</td></tr>`).join('')}</tbody>`;
@@ -1777,7 +1785,7 @@ table.reg.angosta{min-width:0}
   function grafico(P, keq) {
     const el = $('#graf'), m = [];
     if (P.length < 2) { el.innerHTML = '<div class="graf-vacio">Completá la conductividad en el cuadro 32.1 para ver el gráfico.</div>'; $('#graf-m').innerHTML = ''; return; }
-    const mx = Math.max(...P.map(q => q[1]), isFinite(keq) ? keq : 0) * 1.08, e = Math.pow(10, Math.floor(Math.log10(mx / 4))), py = [1, 2, 5, 10].map(x => x * e).find(x => mx / x <= 7), y1 = Math.ceil(mx / py) * py;
+    const mx = Math.max(...P.map(q => q[1]), isFinite(keq) ? keq : 0, 1) * 1.08, e = Math.pow(10, Math.floor(Math.log10(mx / 4))), py = [1, 2, 5, 10].map(x => x * e).find(x => mx / x <= 7), y1 = Math.ceil(mx / py) * py;
     const g = ejes({ W: 720, H: 400, x0: 0, x1: 60, y0: 0, y1, px: 10, py, tx: 'Tiempo (min)', ty: 'Conductividad (µS cm⁻¹)', r: 22 }); let s = g.s;
     if (isFinite(keq)) {
       s += `<path d="M${g.l} ${g.Y(keq)} H${720 - g.r}" stroke="${ROJO}" stroke-width="2" stroke-dasharray="8 5"/><text class="gr-tit" x="${g.l + 10}" y="${g.Y(keq) + (g.Y(keq) < 40 ? 18 : -8)}">equilibrio: ${num(keq, 0)} µS cm⁻¹</text>`;

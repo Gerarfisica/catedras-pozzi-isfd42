@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -460,7 +468,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -478,7 +486,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <div class="in">
     <p class="serie"><b>FQ-057</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Prácticas de Laboratorio para Química Experimental</p>
-    <p class="cat">Tomo II · Capítulo 57 · En el manual: FQ-FOT-P01</p>
+    <p class="cat">Tomo II · Capítulo 57 · Código del capítulo: FQ-FOT-P01</p>
     <h1>Fotoquímica: cianotipia y fotorreducción del hierro(III)</h1>
   </div>
   <div class="pie">
@@ -490,13 +498,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <section class="hoja" id="fundamento" data-titulo="Fundamento" data-ref="57.1">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 57</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p class="lead">La fotoquímica estudia las reacciones que ocurren gracias a la energía de la luz. Para que la luz produzca una reacción, sus fotones deben ser absorbidos y tener energía suficiente; por eso muchas reacciones fotoquímicas necesitan luz ultravioleta o violeta y no ocurren con luz roja (ver la energía de los fotones en FQ-CUA-002 y 003).</p>
-  <p>La cianotipia, inventada por John Herschel en 1842, fue uno de los primeros procesos fotográficos y se usó durante décadas para copiar planos: de ahí la palabra <i>plano azul</i> (en inglés, <i>blueprint</i>). El papel se impregna con una mezcla de citrato férrico amónico y ferricianuro de potasio. Donde llega la luz, el complejo de hierro(III) con citrato absorbe un fotón y el hierro se reduce a hierro(II), mientras el citrato se oxida (<span class="term">fotorreducción</span>):</p>
-  <div class="formula ec"><span class="up">Fe<sup>3+</sup> (citrato)</span><span class="up fle"><small>hν</small>⟶</span><span class="up">Fe<sup>2+</sup> + citrato oxidado + CO<sub>2</sub></span><span class="up eq-n">(57.1)</span></div>
+  <p>La cianotipia, inventada por John Herschel en 1842, fue uno de los primeros procesos fotográficos y se usó durante décadas para copiar planos: de ahí la palabra <i>plano azul</i> (en inglés, <i>blueprint</i>). El papel se impregna con una mezcla de citrato férrico amónico y ferricianuro de potasio. Donde llega la luz, el complejo de hierro(III) con citrato absorbe un fotón y el hierro se reduce a hierro(II), mientras el citrato se oxida (<span class="term">fotorreducción</span>) a acetonadicarboxilato, C<sub>5</sub>H<sub>4</sub>O<sub>5</sub><sup>2−</sup>:</p>
+  <div class="formula ec"><span class="up">2 Fe<sup>3+</sup> + C<sub>6</sub>H<sub>5</sub>O<sub>7</sub><sup>3−</sup></span><span class="up fle"><small>hν</small>⟶</span><span class="up">2 Fe<sup>2+</sup> + C<sub>5</sub>H<sub>4</sub>O<sub>5</sub><sup>2−</sup> + CO<sub>2</sub> + H<sup>+</sup></span><span class="up eq-n">(57.1)</span></div>
   <p>El hierro(II) formado reacciona enseguida con el ferricianuro y produce un sólido insoluble de color azul intenso, el <span class="term">azul de Prusia</span>:</p>
   <div class="formula ec"><span class="up">K<sup>+</sup> + Fe<sup>2+</sup> + [Fe(CN)<sub>6</sub>]<sup>3−</sup></span><span class="up">⟶</span><span class="up">KFe[Fe(CN)<sub>6</sub>](s)</span><span class="up eq-n">(57.2)</span></div>
   <p>Las zonas protegidas de la luz no reaccionan, y al lavar el papel con agua se eliminan los reactivos solubles: queda una imagen azul y blanca, en negativo respecto del objeto. Como la cantidad de hierro reducido depende de la cantidad de luz recibida, la intensidad del azul aumenta con el tiempo de exposición hasta saturarse.</p>
-  <div class="nota extra obs"><p><b>La ecuación 57.1 es un esquema.</b> No está balanceada ni dice en qué se transforma el citrato. El producto que se describe para la cianotipia es el acetonadicarboxilato (<a href="https://multires.eos.ncsu.edu/www-rtnn-ncsu-edu/wp-content/uploads/sites/12/2017/01/Additional-Reading-Cyanotype-Chemistry.pdf" target="_blank" rel="noopener">lectura de la red RTNN</a>). Con él, la ecuación balanceada queda: 2 Fe<sup>3+</sup> + C<sub>6</sub>H<sub>5</sub>O<sub>7</sub><sup>3−</sup> → 2 Fe<sup>2+</sup> + C<sub>5</sub>H<sub>4</sub>O<sub>5</sub><sup>2−</sup> + CO<sub>2</sub> + H<sup>+</sup>. Cada citrato entrega dos electrones y reduce dos hierros.</p></div>
-  <div class="nota extra obs"><p><b>En la ecuación 57.2 también se mueve un electrón.</b> El hierro(II) se lo cede al ferricianuro. En el sólido, el hierro unido al carbono del cianuro queda como hierro(II) y el otro como hierro(III): KFe<sup>III</sup>[Fe<sup>II</sup>(CN)<sub>6</sub>]. El color viene del paso de electrones entre esos dos hierros, que absorbe luz roja, cerca de 700 nm (<a href="https://resources.culturalheritage.org/pmgtopics/2003-volume-ten/10_02_Ware.html" target="_blank" rel="noopener">Ware, 2003</a>).</p></div>
+  
+  <div class="nota extra"><p><b>En la ecuación 57.2 también se mueve un electrón.</b> El hierro(II) se lo cede al ferricianuro. En el sólido, el hierro unido al carbono del cianuro queda como hierro(II) y el otro como hierro(III): KFe<sup>III</sup>[Fe<sup>II</sup>(CN)<sub>6</sub>]. El color viene del paso de electrones entre esos dos hierros, que absorbe luz roja, cerca de 700 nm (<a href="https://resources.culturalheritage.org/pmgtopics/2003-volume-ten/10_02_Ware.html" target="_blank" rel="noopener">Ware, 2003</a>).</p></div>
   <div class="sim" id="sim-etapas"></div>
 </section>
 
@@ -512,22 +520,22 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="57.3, 57.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 57</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Papel de acuarela o cartulina blanca, pincel ancho o esponja, frascos de vidrio color caramelo, vasos de precipitados, balanza, bandejas para lavar, un vidrio o acrílico para presionar, cartón negro, objetos planos (hojas, encajes, recortes) o negativos impresos en transparencia, filtros de colores (celofán rojo, verde y azul), lámpara UV-A (o luz solar), cronómetro, ambiente con luz tenue y el colorímetro casero de FQ-ESP-003 o un celular (opcional).</p>
-  <p><b>Reactivos.</b> Solución A: citrato férrico amónico al 20 % (20 g en 100 mL de agua). Solución B: ferricianuro de potasio al 8 % (8 g en 100 mL). Agua de canilla y, opcionalmente, agua oxigenada al 3 % (para intensificar el azul).</p>
+  <p><b>Materiales.</b> Papel de acuarela o cartulina blanca, pincel ancho (sin partes metálicas) o esponja, frascos de vidrio color caramelo, vasos de precipitados, balanza, bandejas para lavar, un vidrio o acrílico para presionar, cartón negro, objetos planos (hojas, encajes, recortes) o negativos impresos en transparencia, filtros de colores (celofán rojo, verde y azul), lámpara UV-A (o luz solar), cronómetro, ambiente con luz tenue y el colorímetro casero de FQ-ESP-003 o un celular (opcional), probeta o pipeta de 10 mL, broches, guantes y anteojos de seguridad.</p>
+  <p><b>Reactivos.</b> Solución A: citrato férrico amónico al 20 % (20 g en 100 mL de agua; para 10 hojas alcanzan 2,0 g en 10 mL). Solución B: ferricianuro de potasio al 8 % (8 g en 100 mL; para 10 hojas, 0,80 g en 10 mL). Agua de canilla y, opcionalmente, agua oxigenada al 0,3 % (10 mL de la de 3 % en 100 mL), para recuperar enseguida el azul de las zonas con más luz.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>100 mL de cada solución es mucho.</b> Son 200 mL de mezcla y, a 2 mL por hoja, alcanzan para 100 hojas A5. Como la mezcla se usa en el día, conviene preparar menos: con 10 mL de A (2 g) y 10 mL de B (0,8 g) salen 10 hojas. Se puede calcular para tu curso en <a href="#calculos">Cálculos</a>.</p></div>
-  <div class="nota extra obs"><p><b>Qué falta en la lista.</b> Guantes y anteojos (los pide 57.5), algo para medir volúmenes iguales de A y B (probeta o pipeta de 10 mL) y broches para sujetar el vidrio, que están en la figura. El pincel, mejor sin virola metálica: el hierro reacciona con la mezcla y deja puntos azules.</p></div>
-  <div class="nota extra obs"><p><b>El colorímetro de FQ-ESP-003 mide luz que atraviesa una cubeta, no luz reflejada.</b> Para usarlo con papel hay que rearmarlo: LED y sensor del mismo lado, inclinados sobre la zona. Con LED rojo da la mayor diferencia, porque el azul de Prusia absorbe el rojo. Una foto del celular, leyendo el canal rojo, es más simple.</p></div>
+  
+  
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 57.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 57.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Citrato férrico amónico (verde o marrón) (Fe(III), citrato, amonio)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07"></span>Sin pictograma o GHS07 según proveedor</dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones o H315, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS; sensible a la luz</dd></dl></article>
-    <article class="fds"><h4>Hexacianoferrato(III) de potasio (ferricianuro) (K<sub>3</sub>[Fe(CN)<sub>6</sub>])</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>H412; no calentar con ácidos concentrados (libera HCN) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Peróxido de hidrógeno (3 % a 6 %) (H<sub>2</sub>O<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo) o GHS07 según concentración</dd><dt>Indicaciones de peligro</dt><dd>H302, H318 a partir de 5 %; H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Hexacianoferrato(III) de potasio (ferricianuro) (K<sub>3</sub>[Fe(CN)<sub>6</sub>])</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H319, H411, EUH032 (en contacto con ácidos libera gases muy tóxicos) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Peróxido de hidrógeno (3 % a 6 %) (H<sub>2</sub>O<sub>2</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS05"></span>Al 3 %, sin pictograma. De 5 % a menos de 8 %, GHS07; desde 8 %, GHS05</dd><dt>Indicaciones de peligro</dt><dd>Al 3 %, ninguna. De 5 % a menos de 8 %, H319; desde 8 %, H318 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Ferricianuro: las fichas no coinciden.</b> La de <a href="https://www.sigmaaldrich.com/sds/sigald/p8131" target="_blank" rel="noopener">Sigma-Aldrich</a> le asigna H319 y H411; la de <a href="https://www.gm.th-koeln.de/~werkst/sicherheit/sicherheitsdatenblatt/kaliumhexacyanoferrat_III_2020_06_15.pdf" target="_blank" rel="noopener">Carl Roth</a> no lo clasifica, pero agrega EUH032: “en contacto con ácidos libera gases muy tóxicos”, sin hablar de calor ni de concentración. Ante la duda, el criterio más cuidadoso: ningún ácido cerca, tampoco diluido. Es lo mismo que se señaló en FQ-038.</p></div>
-  <div class="nota extra obs"><p><b>Agua oxigenada.</b> En la clasificación de la Unión Europea, H318 va desde 8 % y H319 entre 5 % y 8 %. La de 3 % queda por debajo de esos límites (ver FQ-026 y QGI-014). Los anteojos se usan igual.</p></div>
+  <div class="nota extra"><p><b>Ferricianuro: las fichas no coinciden.</b> La de <a href="https://www.sigmaaldrich.com/sds/sigald/p8131" target="_blank" rel="noopener">Sigma-Aldrich</a> le asigna H319 y H411; la de <a href="https://www.gm.th-koeln.de/~werkst/sicherheit/sicherheitsdatenblatt/kaliumhexacyanoferrat_III_2020_06_15.pdf" target="_blank" rel="noopener">Carl Roth</a> no lo clasifica, pero agrega EUH032: “en contacto con ácidos libera gases muy tóxicos”, sin hablar de calor ni de concentración. Ante la duda se tomó el criterio más cuidadoso: ningún ácido cerca, tampoco diluido.</p></div>
+  
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="57.4">
@@ -537,24 +545,24 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Con luz tenue, mezclar volúmenes iguales de las soluciones A y B, solo la cantidad que se vaya a usar en el día.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Pintar el papel en forma pareja (unos 2 mL alcanzan para una hoja A5) y dejarlo secar en un lugar oscuro.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Tira de exposición.</b> Cubrir una tira de papel sensible con cartón negro e ir descubriendo una porción cada cierto tiempo, para obtener zonas expuestas 16, 8, 4, 2, 1 y 0 min al sol (o a la lámpara UV-A, a distancia fija).<br><a class="ir no-print" href="#sim-tira">Hacerlo en el simulador →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Efecto del color de la luz.</b> Cubrir tres zonas de otra tira con los filtros rojo, verde y azul, y exponerla junto con una zona sin filtro durante el tiempo óptimo hallado.<br><a class="ir no-print" href="#sim-luz">Hacerlo en el simulador →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Tira de exposición.</b> Cubrir una tira de papel sensible con cartón negro e ir descubriendo una porción cada cierto tiempo, para obtener zonas expuestas 16, 8, 4, 2, 1 y 0 min al sol (o a la lámpara UV-A, a distancia fija). Destapar a los 0, 8, 12, 14 y 15 min, y terminar a los 16. Con la lámpara, agregar una zona de 32 min.<br><a class="ir no-print" href="#sim-tira">Hacerlo en el simulador →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div><b>Efecto del color de la luz.</b> Cubrir tres zonas de otra tira con los filtros rojo, verde y azul, y exponerla junto con una zona sin filtro durante el tiempo óptimo hallado. Hacerlo al sol, no con la lámpara UV-A. Dejar también una zona tapada con cartón. Antes, probar cada celofán con la lámpara UV-A sola sobre papel sensible: si aparece azul, no sirve.<br><a class="ir no-print" href="#sim-luz">Hacerlo en el simulador →</a></div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div><b>Imagen.</b> Apoyar los objetos o el negativo sobre el papel, presionar con el vidrio y exponer.<br><a class="ir no-print" href="#sim-imagen">Hacerlo en el simulador →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Lavar todas las piezas en una bandeja con agua, cambiándola varias veces, hasta que el agua salga incolora. Opcionalmente, sumergir unos segundos en agua oxigenada al 3 %. Dejar secar.</div></li>
-    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Fotografiar las tiras con iluminación uniforme o medir la reflectancia de cada zona con el colorímetro casero.</div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Lavar todas las piezas en una bandeja con agua, cambiándola varias veces, hasta que el agua salga incolora. Opcionalmente, sumergir unos segundos en agua oxigenada al 0,3 %. Dejar secar del todo antes de medir: recién lavada, la zona de más luz puede verse pálida.</div></li>
+    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Fotografiar las tiras con iluminación uniforme o medir la reflectancia de cada zona con el colorímetro casero, con el LED rojo y el sensor del mismo lado, inclinados sobre la zona. En la foto, leer el canal rojo.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>El paso 4 no sirve con la lámpara UV-A.</b> El paso 3 permite usar sol o lámpara, y el 4 sigue con la misma tira. Pero una lámpara de 365 nm no emite luz roja, verde ni azul. Los tres celofanes la frenan, y las tres zonas quedan blancas, incluida la azul. Parecería que la luz azul tampoco funciona, al revés de lo que supone la pregunta 3. El paso 4 hay que hacerlo al sol. Se ve en <a href="#sim-luz">el simulador</a>.</p></div>
-  <div class="nota extra obs"><p><b>El celofán puede dejar pasar UV-A.</b> Un filtro que se ve rojo puede dejar pasar ultravioleta, y entonces la zona roja se pone celeste sin que la luz roja haya hecho nada. Control: poner un trozo de papel sensible bajo cada celofán con la lámpara UV-A sola. Si aparece azul, ese filtro no sirve. Conviene agregar una zona tapada con cartón, que muestra el papel sin luz.</p></div>
-  <div class="nota extra obs"><p><b>Cuándo destapar cada porción.</b> El paso 3 no da los momentos. Si todo termina a los 16 min, la zona que recibe <i>t</i> minutos se destapa a los 16 − <i>t</i>: a los 0, 8, 12, 14 y 15 min. La última no se destapa.</p></div>
-  <div class="nota extra obs"><p><b>Con lámpara, 16 min pueden no alcanzar.</b> <a href="https://mikeware.co.uk/mikeware/Traditional_Cyanotype.html" target="_blank" rel="noopener">Mike Ware</a> indica de 20 a 30 min con lámpara UV para el proceso tradicional. Si la zona de 16 min sigue bastante más azul que la de 8, agregar una de 32 min.</p></div>
-  <div class="nota extra obs"><p><b>El agua oxigenada no agrega azul.</b> Con exceso de luz, parte del pigmento pasa a blanco de Prusia, casi sin color. El agua oxigenada lo vuelve a oxidar en segundos; el aire hace lo mismo mientras el papel se seca. Según Ware, el resultado final es el mismo, y usa una solución al 0,3 %, diez veces más diluida que la del manual. Por eso hay que medir las tiras secas: recién lavada, la zona de 16 min puede verse más pálida que la de 8.</p></div>
-  <div class="nota extra obs"><p><b>La figura salta el lavado.</b> En el panel de la fotorreducción, la mitad tapada pasa de amarilla a blanca con la sola flecha. Ese blanco aparece recién después de lavar.</p></div>
+  <div class="nota extra"><p><b>Por qué el paso 4 va al sol.</b> Una lámpara de 365 nm no emite luz roja, verde ni azul. Los tres celofanes la frenan, y las tres zonas quedan blancas, incluida la azul. Parecería que la luz azul tampoco funciona, al revés de lo que supone la pregunta 3. Se ve en <a href="#sim-luz">el simulador</a>.</p></div>
+  
+  
+  
+  <div class="nota extra"><p><b>El agua oxigenada no agrega azul.</b> Con exceso de luz, parte del pigmento pasa a blanco de Prusia, casi sin color. El agua oxigenada lo vuelve a oxidar en segundos; el aire hace lo mismo mientras el papel se seca. Según Ware, el resultado final es el mismo.</p></div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="57.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 57</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>El ferricianuro de potasio es de baja toxicidad, pero no debe mezclarse con ácidos concentrados ni calentarse, porque puede liberar cianuro de hidrógeno. Usar guantes (las soluciones manchan) y anteojos de seguridad. No mirar la lámpara UV-A ni usar lámparas UV-C. Residuos: el agua de lavado contiene pequeñas cantidades de hierro y cianocomplejos estables; se descarta con abundante agua. Los sobrantes de solución sensibilizadora se guardan en frascos oscuros o se reúnen en el frasco de residuos con metales (anexo A.3).</p>
-  <div class="nota extra obs"><p><b>Un frasco propio para el sobrante.</b> El anexo A.3 no nombra los ferricianuros. En el frasco común de metales pueden entrar soluciones ácidas, y con el ferricianuro no conviene. Además, A.3.3 trata los metales a pH 9 a 10, y el hierro del ferricianuro no precipita así porque sigue unido al cianuro. Lo más seguro es un frasco oscuro aparte, rotulado “cianotipia: ferricianuro y hierro, sin ácidos”. Tampoco va al frasco de cianuros con lavandina: ese tratamiento es para cianuros libres.</p></div>
+  <p>El ferricianuro de potasio es de baja toxicidad, pero no debe mezclarse con ácidos, tampoco diluidos, ni calentarse, porque puede liberar cianuro de hidrógeno. Usar guantes (las soluciones manchan) y anteojos de seguridad. No mirar la lámpara UV-A ni usar lámparas UV-C. Residuos: el agua de lavado contiene pequeñas cantidades de hierro y cianocomplejos estables; se descarta con abundante agua. Los sobrantes de solución sensibilizadora se guardan en un frasco oscuro propio, rotulado “cianotipia: ferricianuro y hierro, sin ácidos”.</p>
+  <div class="nota extra"><p><b>Tampoco con los cianuros.</b> El sobrante no va al frasco de cianuros con lavandina: ese tratamiento es para cianuros libres.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿A dónde va cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada resto.</p></div>
@@ -579,7 +587,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <div class="botones no-print" style="margin-top:12px"><button class="btn ghost" type="button" id="c-csv">Descargar CSV</button><a class="btn ghost" href="#sim-tira">Ir a la tira de exposición</a></div>
   <div class="nota extra"><p><b>Cómo leer la intensidad.</b> A ojo: elegí una escala, por ejemplo de 0 (papel blanco) a 10 (el azul más intenso), y usá la misma para todas las zonas. Con foto: una sola toma, sin flash, con luz pareja; con un editor, leé el canal rojo (R, de 0 a 255) en el centro de cada zona.</p></div>
   <h3>Resultado con los filtros <span class="tag">Complementario</span></h3>
-  <p class="note">El manual pide registrarlo aparte y no trae tabla.</p>
+  <p class="note">Registrá acá estos datos.</p>
   <div data-informe="Efecto del color de la luz (paso 4)" data-orden="3">
     <div class="tabla-wrap"><table class="reg" id="tabla-filtros"><thead><tr><th>Filtro</th><th>Luz que deja pasar (aprox.)</th><th>Energía por fotón (eV)</th><th>Color observado</th><th>Intensidad o lectura</th></tr></thead><tbody></tbody></table></div>
     <label class="campo tipo">Fuente y tiempo <input id="f-cond" data-guardar></label>
@@ -590,21 +598,21 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="57.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 57</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p><b>Energía de los fotones.</b> Con <i>E</i> (eV) ≈ 1240/<i>λ</i> (nm): la luz UV-A de 365 nm transporta 3,40 eV por fotón; la azul de 450 nm, 2,76 eV; la roja de 650 nm, solo 1,91 eV. Relacionar con el resultado de los filtros.</p>
-  <p><b>Cantidad de pigmento.</b> La solución B tiene 8/329,2 = 0,0243 mol en 100 mL (0,243 M); en la mezcla 1:1, 0,122 M. Cada mililitro de mezcla puede formar como máximo 0,122 mmol × 306,9 g mol<sup>−1</sup> = 37 mg de azul de Prusia.</p>
-  <p><b>Fuentes de variación:</b> intensidad de la luz solar (nubes, hora del día), espesor desigual de la emulsión, papel con aditivos alcalinos (que degradan el azul), lavado insuficiente (el fondo queda amarillento) y mezcla preparada con mucha anticipación.</p>
+  <p><b>Cantidad de pigmento.</b> La solución B tiene 8/329,2 = 0,0243 mol en 100 mL (0,243 M); en la mezcla 1:1, 0,122 M, menos de la mitad que el hierro del citrato (unos 0,29 M): es el reactivo limitante. Cada mililitro de mezcla puede formar como máximo 0,122 mmol × 306,9 g mol<sup>−1</sup> = 37 mg de azul de Prusia.</p>
+  <p><b>Fuentes de variación:</b> intensidad de la luz solar (nubes, hora del día), espesor desigual de la emulsión, papel con aditivos alcalinos o lavado con agua alcalina, jabón o lavandina (que degradan el azul), lavado insuficiente (el fondo queda amarillento) y mezcla preparada con mucha anticipación.</p>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Energía de un fotón</h3>
     <div class="cols c-11"><label class="campo">Longitud de onda (nm)<input id="k-l" inputmode="decimal" value="365"></label><div class="readouts" id="k-ro"></div></div><p class="note" id="k-fb" aria-live="polite" style="margin-top:10px"></p>
     <h3>Pigmento que se puede formar</h3>
-    <p class="note">Trae los números del manual para 1 mL de mezcla. Cambiá el volumen y la superficie por los de tu hoja (una A5 tiene unos 311 cm²).</p>
+    <p class="note">Trae los números de la práctica para 1 mL de mezcla. Cambiá el volumen y la superficie por los de tu hoja (una A5 tiene unos 311 cm²).</p>
     <div class="campos5"><label class="campo">Mezcla (mL)<input id="p-v" inputmode="decimal" value="1"></label><label class="campo">Solución A (g en 100 mL)<input id="p-a" inputmode="decimal" value="20"></label><label class="campo">Solución B (g en 100 mL)<input id="p-b" inputmode="decimal" value="8"></label><label class="campo">Hierro en el citrato (%)<input id="p-fe" inputmode="decimal" value="16"></label><label class="campo">Superficie (cm²)<input id="p-s" inputmode="decimal" value="155"></label></div>
     <div class="readouts" id="p-ro" style="margin-top:12px"></div><p class="note" id="p-fb" aria-live="polite" style="margin-top:10px"></p>
     <h3>Cuánto preparar</h3>
     <div class="campos5"><label class="campo">Hojas A5<input id="h-n" inputmode="numeric" value="10"></label><label class="campo">Mezcla por hoja (mL)<input id="h-v" inputmode="decimal" value="2"></label></div><div class="readouts" id="h-ro" style="margin-top:12px"></div>
   </div>
-  <div class="nota extra obs"><p><b>Por qué la cuenta usa la solución B.</b> El texto no lo dice: hay que comprobar que el ferricianuro es el reactivo limitante. El citrato férrico amónico no tiene fórmula fija; el verde trae de 14 a 18 % de hierro (Ware). Con 16 %, la mezcla tiene 0,29 M de hierro(III), más del doble que el ferricianuro. El máximo de 37 mg es correcto, pero el papel queda por debajo: el lavado se lleva parte del pigmento.</p></div>
-  <div class="nota extra obs"><p><b>La energía no es la única condición.</b> El fundamento pide dos: que el fotón se absorba y que tenga energía suficiente. La cuenta en eV atiende solo la segunda. La luz roja falla ya en la primera: el complejo de hierro(III) con citrato casi no la absorbe.</p></div>
-  <div class="nota extra obs"><p><b>También el agua puede ser alcalina.</b> No solo el papel. Las bases descomponen el azul de Prusia en óxido de hierro hidratado y ferrocianuro: con carbonato de sodio a pH 10,7 desaparece en menos de medio minuto (<a href="https://resources.culturalheritage.org/pmgtopics/2003-volume-ten/10_02_Ware.html" target="_blank" rel="noopener">Ware, 2003</a>). No lavar las copias con jabón ni con lavandina.</p></div>
+  <div class="nota extra"><p><b>Por qué la cuenta usa la solución B.</b> El citrato férrico amónico no tiene fórmula fija; el verde trae de 14 a 18 % de hierro (Ware). Con 16 %, la mezcla tiene 0,29 M de hierro(III), más del doble que el ferricianuro. El máximo de 37 mg es correcto, pero el papel queda por debajo: el lavado se lleva parte del pigmento.</p></div>
+  <div class="nota extra"><p><b>La energía no es la única condición.</b> El fundamento pide dos: que el fotón se absorba y que tenga energía suficiente. La cuenta en eV atiende solo la segunda. La luz roja falla ya en la primera: el complejo de hierro(III) con citrato casi no la absorbe.</p></div>
+  <div class="nota extra"><p><b>También el agua puede ser alcalina.</b> No solo el papel. Las bases descomponen el azul de Prusia en óxido de hierro hidratado y ferrocianuro: con carbonato de sodio a pH 10,7 desaparece en menos de medio minuto (<a href="https://resources.culturalheritage.org/pmgtopics/2003-volume-ten/10_02_Ware.html" target="_blank" rel="noopener">Ware, 2003</a>).</p></div>
   <div class="pregunta" data-informe="Análisis de las fuentes de variación (57.7)" data-orden="6"><label for="disc-errores" style="font-weight:600">¿Cuál de las fuentes de variación enumeradas pudo afectar más a tu tira? ¿En qué lo notarías? <span class="tag">Complementario</span></label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
 </section>
 
@@ -613,7 +621,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <p>Graficar la intensidad del azul en función del tiempo de exposición y señalar a partir de qué tiempo se satura. Presentar las imágenes obtenidas y la tira con filtros.</p>
   <div data-informe="Intensidad del azul en función del tiempo (57.8)" data-orden="2"><figure class="grafico ancho" id="graf-t" style="margin:0"></figure><p class="note" id="g-fb" aria-live="polite" style="margin-top:10px"></p></div>
   <label class="chk no-print"><input type="checkbox" id="g-log">Separar los tiempos por igual (cada zona recibe el doble que la anterior)</label>
-  <div class="nota extra"><p><b>Qué se grafica.</b> Con una escala a ojo, el valor anotado. Con el canal rojo o la reflectancia <i>R</i>, el gráfico usa log (<i>R</i><sub>0</sub>/<i>R</i>), donde <i>R</i><sub>0</sub> es la zona de 0 min: así crece con el azul. El manual no define la saturación; acá se toma el primer tiempo que llega al 90 % de la mayor intensidad. La curva punteada es una ayuda, no parte del manual.</p></div>
+  <div class="nota extra"><p><b>Qué se grafica.</b> Con una escala a ojo, el valor anotado. Con el canal rojo o la reflectancia <i>R</i>, el gráfico usa log (<i>R</i><sub>0</sub>/<i>R</i>), donde <i>R</i><sub>0</sub> es la zona de 0 min: así crece con el azul. Como saturación se toma el primer tiempo que llega al 90 % de la mayor intensidad. La curva punteada es una ayuda visual.</p></div>
   <div class="pregunta" data-informe="Tiempo de saturación, imágenes y tira con filtros" data-orden="5"><label for="disc-res" style="font-weight:600">¿A partir de qué tiempo se satura? ¿Qué muestran la tira con filtros y tus imágenes? <span class="tag">Complementario</span></label><textarea id="disc-res" data-guardar></textarea></div>
 </section>
 
@@ -650,7 +658,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II (Fisicoquímica), capítulo 57, pp. 227–230, y anexo A.3. Gerardo Adrián Pozzi. Diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -658,7 +666,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -748,7 +756,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1143,7 +1151,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
    FQ-057 · Fotoquímica: cianotipia y fotorreducción del hierro(III)
    (Tomo II, capítulo 57) — recursos propios.
    Todo lo que se arma aquí es material complementario, salvo el
-   redibujo de la figura 57.1; el texto del manual está en index.html.
+   redibujo de la figura 57.1; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1229,11 +1237,12 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   const lampUV = `<path d="M14 42 H86 L78 24 H22 Z" fill="#56616C" stroke="${N}" stroke-width="2"/><rect x="22" y="42" width="56" height="10" rx="4" fill="#DDB4FF" stroke="#8A3FE0" stroke-width="2"/><path d="M28 62 L18 92 M42 62 L38 98 M58 62 L62 98 M72 62 L82 92" stroke="#8A3FE0" stroke-width="3" stroke-dasharray="6 5"/>`;
   const crono = `<circle cx="50" cy="78" r="36" fill="#fff" stroke="${N}" stroke-width="5"/><rect x="43" y="24" width="14" height="14" rx="2" fill="${N}"/><path d="M50 78 V52 M50 78 L66 86" stroke="#C2452D" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="78" r="4" fill="${N}"/>`;
   const celu = `<rect x="26" y="16" width="48" height="104" rx="8" fill="${N}"/><rect x="30" y="26" width="40" height="80" fill="#F2F5F4"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="34" y="${32 + i * 11.4}" width="32" height="11.4" fill="${colorDe([0, 1, 2, 4, 8, 16][i] / 2.2, { fase: 2 })}"/>`).join('')}<circle cx="50" cy="113" r="3" fill="#8FA0A8"/>`;
-  $('#galeria-materiales').innerHTML = [[null, 'Papel de acuarela o cartulina blanca', '<path d="M20 26 H64 L80 42 V122 H20 Z" fill="#FFFDF6" stroke="#5F7F93" stroke-width="2"/><path d="M64 26 V42 H80" fill="none" stroke="#5F7F93" stroke-width="2"/>'], [null, 'Pincel ancho', pincel], [null, 'Solución A, frasco caramelo', caramelo('A')], [null, 'Solución B, frasco caramelo', caramelo('B')], ['vaso', 'Vasos de precipitados'], ['balanzaDigital', 'Balanza'], [null, 'Bandejas para lavar', bandeja], [null, 'Vidrio o acrílico', placa], [null, 'Cartón negro', '<rect x="16" y="34" width="68" height="84" fill="#20272C" stroke="#000" stroke-width="2"/>'], [null, 'Hojas, encajes, recortes', hojaG(50, 70, .85, '#4FA35A', '#22613A', 2.6)], [null, 'Filtros de celofán', filtros], [null, 'Lámpara UV-A', lampUV], [null, 'Cronómetro', crono], [null, 'Celular (opcional)', celu]]
+  $('#galeria-materiales').innerHTML = [[null, 'Papel de acuarela o cartulina blanca', '<path d="M20 26 H64 L80 42 V122 H20 Z" fill="#FFFDF6" stroke="#5F7F93" stroke-width="2"/><path d="M64 26 V42 H80" fill="none" stroke="#5F7F93" stroke-width="2"/>'], [null, 'Pincel ancho', pincel], [null, 'Solución A, frasco caramelo', caramelo('A')], [null, 'Solución B, frasco caramelo', caramelo('B')], ['vaso', 'Vasos de precipitados'], ['balanzaDigital', 'Balanza'], [null, 'Bandejas para lavar', bandeja], [null, 'Vidrio o acrílico', placa], [null, 'Cartón negro', '<rect x="16" y="34" width="68" height="84" fill="#20272C" stroke="#000" stroke-width="2"/>'], [null, 'Hojas, encajes, recortes', hojaG(50, 70, .85, '#4FA35A', '#22613A', 2.6)], [null, 'Filtros de celofán', filtros], [null, 'Lámpara UV-A', lampUV], [null, 'Cronómetro', crono], [null, 'Celular (opcional)', celu], ['probeta', 'Probeta de 10 mL'], [null, 'Guantes', '<path d="M30 122 V78 L20 58 q-3 -8 4 -9 q5 0 8 7 l4 9 V34 q0 -6 5 -6 t5 6 V26 q0 -6 5 -6 t5 6 V32 q0 -5 5 -5 t5 6 V42 q0 -5 4 -5 t5 6 V84 L68 122 Z" fill="#8FC7E8" stroke="#2F64A3" stroke-width="2"/><path d="M30 110 H69" stroke="#2F64A3" stroke-width="2"/>'], [null, 'Anteojos de seguridad', '<path d="M8 58 H92 V78 Q90 92 74 92 Q58 92 54 78 H46 Q42 92 26 92 Q10 92 8 78 Z" fill="#DCEFF7" stroke="#33424A" stroke-width="3"/><path d="M8 62 L2 52 M92 62 L98 52" stroke="#33424A" stroke-width="3"/>']]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t}</div>`).join('');
 
   const GHS = {
     GHS05: ['Corrosivo', '<path d="M12 11 l5 2 l-2 5 l-5 -2 Z M23 11 l5 2 l-2 5 l-5 -2 Z" fill="#16222A"/><path d="M14 19 v3 M25 19 v3" stroke="#16222A" stroke-width="1.4" stroke-dasharray="1.5 1.5"/><path d="M10 25 H17 L18 27 H10 Z" fill="#16222A"/><path d="M21 25 H31 V28 H24 L22.5 26.5 Z" fill="#16222A"/>'],
+    GHS09: ['Peligro para el medio ambiente acuático', '<path d="M14 29 V16 M14 20 L10 16 M14 22 L18 18 M14 25 L10 22" stroke="#16222A" stroke-width="1.6" fill="none"/><path d="M19 27 Q24 22.5 29 27 Q24 31.5 19 27 Z M29 27 L32.5 24.5 V29.5 Z" fill="#16222A"/><rect x="9" y="30" width="24" height="1.6" fill="#16222A"/>'],
     GHS07: ['Exclamación', '<rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/>']
   };
   $$('[data-picto]').forEach(el => { el.innerHTML = el.dataset.picto.split(' ').map(k => `<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="${k}: ${GHS[k][0]}"><title>${k}: ${GHS[k][0]}</title><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/>${GHS[k][1]}</svg>`).join(''); });
@@ -1253,7 +1262,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     s += sol(437, 111, 9) + rayo(416, 110) + rayo(400, 108) + rayo(384, 108) + '<path d="M322 134 H438 L448 200 H312 Z" fill="#CDEBF2" stroke="#16222A" stroke-width="1.8"/><path d="M332 140 H428 L436 194 H324 Z" fill="#A5E0A0"/>' + hojaG(380, 168, .42, '#46A544', '#1F6B2E', 2.6, 66) + '<path d="M312 200 H448 V206 H312 Z" fill="#E8F5F8" stroke="#16222A" stroke-width="1.4"/><path d="M306 150 l14 -5 v14 l-14 -3 Z M454 150 l-14 -5 v14 l14 -3 Z" fill="#20272C"/>' + fl(461);
     s += '<path d="M486 108 H574 L584 168 H476 Z" fill="#8FD0EE" stroke="#16222A" stroke-width="1.8"/><path d="M506 124 H556 L561 156 H500 Z" fill="#1D5AA8" stroke="#0F3C78"/>' + hojaG(531, 141, .2, '#EAF5FB', '#BFDDEE', 3, 50) + '<path d="M476 168 H584 L580 198 H480 Z" fill="#E6EDF2" stroke="#16222A" stroke-width="1.8"/><path d="M488 116 q12 5 22 0 M548 162 q12 5 24 0" fill="none" stroke="#fff" stroke-width="2"/>' + fl(595);
     s += '<rect x="616" y="70" width="102" height="138" fill="#fff" stroke="#16222A" stroke-width="1.8"/><rect x="622" y="76" width="90" height="126" fill="#17479C"/>' + hojaG(667, 138, .78, '#FDFEFF', '#17479C', 2, 24);
-    s += marco(6, 230, 728, 200) + caja(18, 240, 140, ['Fotorreducción', 'del hierro(III)'], 14.5) + caja(176, 240, 196, ['Fe³⁺ (citrato) + luz → Fe²⁺'], 13) + sol(410, 254, 12) + rayo(388, 270) + rayo(370, 270) + rayo(352, 272) + '<path d="M168 292 H282 L272 330 H156 Z" fill="#3A3F44" stroke="#16222A" stroke-width="1.6"/><path d="M282 292 H398 L386 330 H272 Z" fill="#DCE96A" stroke="#16222A" stroke-width="1.6"/><path d="M270 334 h12 v6 h7 l-13 11 l-13 -11 h7 Z" fill="#1F5FFF"/>' + caja(144, 354, 264, ['Fe²⁺ + ferricianuro → azul de Prusia'], 13, '#CFE8F7') + '<path d="M166 388 H280 L270 422 H154 Z" fill="#F4F7F9" stroke="#16222A" stroke-width="1.6"/><path d="M280 388 H396 L384 422 H270 Z" fill="#17479C" stroke="#16222A" stroke-width="1.6"/><path d="M458 242 V418" stroke="#7FA6D8" stroke-width="1.4"/>';
+    s += marco(6, 230, 728, 200) + caja(18, 240, 140, ['Fotorreducción', 'del hierro(III)'], 14.5) + caja(176, 240, 196, ['Fe³⁺ (citrato) + luz → Fe²⁺'], 13) + sol(410, 254, 12) + rayo(388, 270) + rayo(370, 270) + rayo(352, 272) + '<path d="M168 292 H282 L272 330 H156 Z" fill="#3A3F44" stroke="#16222A" stroke-width="1.6"/><path d="M282 292 H398 L386 330 H272 Z" fill="#DCE96A" stroke="#16222A" stroke-width="1.6"/><path d="M270 334 h12 v6 h7 l-13 11 l-13 -11 h7 Z" fill="#1F5FFF"/>' + T(296, 347, 'y lavado', 13, 'start') + caja(144, 354, 264, ['Fe²⁺ + ferricianuro → azul de Prusia'], 13, '#CFE8F7') + '<path d="M166 388 H280 L270 422 H154 Z" fill="#F4F7F9" stroke="#16222A" stroke-width="1.6"/><path d="M280 388 H396 L384 422 H270 Z" fill="#17479C" stroke="#16222A" stroke-width="1.6"/><path d="M458 242 V418" stroke="#7FA6D8" stroke-width="1.4"/>';
     s += caja(484, 238, 226, ['Cianotipia', '(solución sensibilizante)'], 14, '#CFE8F7') + vaso(484, 296, 78, 122, '#FFE45A', .8) + ['Citrato', 'férrico', '(Fe³⁺)'].map((t, i) => T(523, 350 + i * 17, t, 13)).join('') + T(592, 368, '+', 32) + vaso(622, 296, 90, 122, '#F79A1C', .8) + ['Ferricianuro', 'de potasio', '[K₃Fe(CN)₆]'].map((t, i) => T(667, 350 + i * 17, t, 12.5)).join('');
     const av = x => `<path d="M${x + 36} 458 L${x + 66} 514 H${x + 6} Z" fill="#fff" stroke="#E3191B" stroke-width="6" stroke-linejoin="round"/><text x="${x + 36}" y="509" text-anchor="middle" style="font:700 32px var(--sans)" fill="#E3191B">!</text>`;
     const guante = (x, m) => `<g transform="translate(${x} 450) scale(${m} 1)"><path d="M4 74 L8 44 L-6 28 Q-9 20 -2 20 L10 32 L8 8 Q12 2 16 8 L18 26 L21 4 Q26 -1 29 5 L28 26 L35 8 Q41 5 42 11 L38 30 L46 19 Q52 18 51 25 L42 46 L40 74 Z" fill="#A9D8EF" stroke="#2B6E92" stroke-width="2" stroke-linejoin="round"/></g>`;
@@ -1262,8 +1271,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   })();
 
   (function residuos() {
-    const DS = { pil: 'Pileta, con abundante agua', osc: 'Frasco oscuro o frasco de residuos con metales', cia: 'Frasco de cianuros, con lavandina', bas: 'Residuo sólido común' };
-    const R = [['Agua de lavado', 'pil', 'Tiene cantidades pequeñas de hierro y cianocomplejos estables (57.5).'], ['Mezcla A + B que sobró', 'osc', 'Se guarda en frasco oscuro o se reúne con los residuos con metales (57.5). Nunca con ácidos.'], ['Solución B sin usar', 'osc', 'Rotulada y a oscuras sirve para otra vez. No es un cianuro libre: el tratamiento con lavandina de A.3.3 no es para el ferricianuro.'], ['Papeles lavados que no sirven', 'bas', 'El azul de Prusia es insoluble. El manual no los menciona: es un criterio agregado.']];
+    const DS = { pil: 'Pileta, con abundante agua', osc: 'Frasco oscuro propio, sin ácidos', cia: 'Frasco de cianuros, con lavandina', bas: 'Residuo sólido común' };
+    const R = [['Agua de lavado', 'pil', 'Tiene cantidades pequeñas de hierro y cianocomplejos estables (57.5).'], ['Mezcla A + B que sobró', 'osc', 'Se guarda en frasco oscuro o se reúne con los residuos con metales (57.5). Nunca con ácidos.'], ['Solución B sin usar', 'osc', 'Rotulada y a oscuras sirve para otra vez. No es un cianuro libre: el tratamiento con lavandina de A.3.3 no es para el ferricianuro.'], ['Papeles lavados que no sirven', 'bas', 'El azul de Prusia es insoluble.']];
     $('#residuos').innerHTML = R.map((r, i) => `<label><span>${r[0]}</span><select data-i="${i}" aria-label="Destino: ${r[0]}"><option value="">Elegir…</option>${Object.entries(DS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><b aria-hidden="true"></b></label>`).join('');
     $$('#residuos select').forEach(s => s.addEventListener('change', () => {
       const r = R[+s.dataset.i], ok = s.value === r[1], b = s.nextElementSibling;
@@ -1283,7 +1292,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       ['Demasiada luz', 'Si la luz sigue llegando antes del lavado, el hierro(II) y el citrato que sobran reducen también el azul de Prusia, que pasa a blanco de Prusia, casi sin color. La zona más expuesta se ve pálida o grisácea.'],
       ['Aire o agua oxigenada', 'El oxígeno del aire (en horas) o el agua oxigenada (en segundos) oxida el blanco de Prusia y el azul vuelve.']];
     let k = 0;
-    $('#sim-etapas').innerHTML = `<h3>Qué pasa en el papel <span class="tag">Complementario</span></h3>${seg('et-seg', E.map((e, i) => [String(i), `${i + 1}. ${e[0]}`]), '0')}<div class="escena desliza" id="et-fig" style="margin:14px 0"></div><p class="explain" id="et-txt" aria-live="polite"></p><p class="modelo"><b>Dibujo esquemático.</b> Las partículas no están a escala. Las etapas 5 y 6 no están en el manual: se tomaron de Mike Ware (ver las observaciones de <a href="#procedimiento">Procedimiento</a>).</p>`;
+    $('#sim-etapas').innerHTML = `<h3>Qué pasa en el papel <span class="tag">Complementario</span></h3>${seg('et-seg', E.map((e, i) => [String(i), `${i + 1}. ${e[0]}`]), '0')}<div class="escena desliza" id="et-fig" style="margin:14px 0"></div><p class="explain" id="et-txt" aria-live="polite"></p><p class="modelo"><b>Dibujo esquemático.</b> Las partículas no están a escala. Las etapas 5 y 6 se tomaron de Mike Ware (ver <a href="#procedimiento">Procedimiento</a>).</p>`;
     function ion(x, y, t, c, r) { return `<circle cx="${x}" cy="${y}" r="${r || 17}" fill="${c}" stroke="#16222A" stroke-opacity=".45"/><text class="f-t" x="${x}" y="${y + 4}" text-anchor="middle" style="font-size:12px">${t}</text>`; }
     function pintar() {
       const luz = k === 1 || k === 2 || k === 4, lav = k === 3; let s = '<rect x="0" y="0" width="720" height="260" fill="#F5F7F6"/>';
@@ -1323,11 +1332,11 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <div class="ti-top"><div class="escena desliza" id="ti-fig"></div></div>
     <div class="ti-ctl"><div class="grupo"><p class="g-t">Reloj <span class="crono" id="ti-t"></span></p><div class="botones">${[1, 2, 4, 8].map(m => `<button class="btn ghost sm" type="button" data-min="${m}">+ ${m} min</button>`).join('')}</div></div>
     <div class="grupo"><p class="g-t">Exposición</p><div class="botones"><button class="btn sm" type="button" id="ti-des">Destapar la zona 2</button><button class="btn ghost sm" type="button" id="ti-fin">Llevar a penumbra</button></div></div>
-    <div class="grupo"><p class="g-t">Revelado</p><div class="botones"><button class="btn sm" type="button" id="ti-lav">Lavar en agua limpia</button><button class="btn ghost sm" type="button" id="ti-ox">Agua oxigenada 3 %</button><button class="btn ghost sm" type="button" id="ti-sec">Dejar secar un día</button></div></div>
+    <div class="grupo"><p class="g-t">Revelado</p><div class="botones"><button class="btn sm" type="button" id="ti-lav">Lavar en agua limpia</button><button class="btn ghost sm" type="button" id="ti-ox">Agua oxigenada 0,3 %</button><button class="btn ghost sm" type="button" id="ti-sec">Dejar secar un día</button></div></div>
     <div class="grupo"><p class="g-t">Medir</p><div class="botones"><button class="btn sm" type="button" id="ti-foto">Fotografiar la tira</button><button class="btn ghost sm" type="button" id="ti-pasar">Pasar al cuadro 57.1</button><button class="btn warn sm" type="button" id="ti-nueva">Tira nueva</button></div></div></div>
     <p class="explain" id="ti-fb" aria-live="polite" style="margin-top:12px"></p>
     <details class="plan"><summary>Ver cuándo destapar cada zona</summary><p class="note">Una zona que tiene que recibir <i>t</i> minutos se destapa a los 16 − <i>t</i> minutos. El orden es: zona 1 a los 0 min, zona 2 a los 8, zona 3 a los 12, zona 4 a los 14, zona 5 a los 15; a los 16 se termina.</p></details>
-    <p class="modelo"><b>Modelo.</b> El azul formado crece como 1 − e<sup>−<i>t</i>/<i>τ</i></sup>; <i>τ</i> vale 2,2 min al sol, 7,9 min con nubes y 7 min con la lámpara a 15 cm (se cuadruplica al duplicar la distancia). El lavado se lleva una parte y borra primero los tonos más claros. El exceso de luz blanquea hasta que el papel se seca al aire o pasa por agua oxigenada. <b>Ninguno de estos números es del manual ni de una medición:</b> son supuestos, elegidos para que los tiempos queden en el orden que se publica para el proceso tradicional (minutos al sol, 20 a 30 min con lámpara). Tu lámpara y tu sol van a dar otros.</p>`;
+    <p class="modelo"><b>Modelo.</b> El azul formado crece como 1 − e<sup>−<i>t</i>/<i>τ</i></sup>; <i>τ</i> vale 2,2 min al sol, 7,9 min con nubes y 7 min con la lámpara a 15 cm (se cuadruplica al duplicar la distancia). El lavado se lleva una parte y borra primero los tonos más claros. El exceso de luz blanquea hasta que el papel se seca al aire o pasa por agua oxigenada. Los números son supuestos, elegidos para que los tiempos queden en el orden que se publica para el proceso tradicional (minutos al sol, 20 a 30 min con lámpara). Tu lámpara y tu sol van a dar otros.</p>`;
   $('#ti-d').value = S.d;
 
   function dibTira() {
@@ -1517,7 +1526,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     const l = leer($('#k-l').value), ok = l >= 200 && l <= 1000; if (!ok) { $('#k-ro').innerHTML = ''; $('#k-fb').textContent = 'Escribí una longitud de onda entre 200 y 1000 nm.'; return; }
     const z = l < 280 ? 'UV-C' : l < 315 ? 'UV-B' : l < 400 ? 'UV-A' : l < 435 ? 'violeta' : l < 490 ? 'azul' : l < 560 ? 'verde' : l < 590 ? 'amarillo' : l < 620 ? 'anaranjado' : l <= 700 ? 'rojo' : 'infrarrojo', s = SENS(l);
     $('#k-ro').innerHTML = ros([[num(1240 / l, 2) + ' eV', 'energía de un fotón'], [num(119627 / l, 0) + ' kJ/mol', 'energía de un mol de fotones'], [z, 'región del espectro']]);
-    $('#k-fb').textContent = l < 280 ? 'UV-C: el manual indica no usar estas lámparas (57.5).' : l < 300 ? 'Fuera del intervalo que cubre el modelo de esta práctica.' : s > .5 ? 'El papel aprovecha bien esta luz.' : s > .05 ? 'El papel la absorbe en parte: la reacción ocurre, pero necesita más fotones.' : s > .002 ? 'El papel casi no la absorbe.' : 'El papel no absorbe esta luz: aunque llegue mucha, no hay fotorreducción. Aumentar la intensidad da más fotones, no fotones de más energía.';
+    $('#k-fb').textContent = l < 280 ? 'UV-C: la práctica indica no usar estas lámparas (57.5).' : l < 300 ? 'Fuera del intervalo que cubre el modelo de esta práctica.' : s > .5 ? 'El papel aprovecha bien esta luz.' : s > .05 ? 'El papel la absorbe en parte: la reacción ocurre, pero necesita más fotones.' : s > .002 ? 'El papel casi no la absorbe.' : 'El papel no absorbe esta luz: aunque llegue mucha, no hay fotorreducción. Aumentar la intensidad da más fotones, no fotones de más energía.';
   }
   $('#k-l').addEventListener('input', foton);
   function pigmento() {
@@ -1525,7 +1534,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     if (![v, a, b, fe, S2].every(x => x > 0) || a > 100 || b > 48 || fe > 30) { $('#p-ro').innerHTML = ''; $('#p-fb').textContent = 'Revisá los datos: tienen que ser mayores que cero y razonables (la solución B se satura cerca de 48 g en 100 mL).'; return; }
     const nB = v / 2 * b / 100 / 329.2 * 1000, nA = v / 2 * a / 100 * fe / 100 / 55.85 * 1000, n = Math.min(nA, nB), mg = n * 306.9;
     $('#p-ro').innerHTML = ros([[num(nB, 3) + ' mmol', 'de ferricianuro'], [num(nA, 3) + ' mmol', 'de hierro(III) en el citrato'], [num(mg, 0) + ' mg', 'de azul de Prusia, como máximo'], [num(mg / S2, 2) + ' mg/cm²', 'si se reparte en esa superficie']]);
-    $('#p-fb').innerHTML = (nB <= nA ? `Limita el ferricianuro. Hay ${num(nA / nB, 1)} veces más hierro(III) que el que puede usar: por eso la cuenta del manual parte de la solución B.` : 'Con estos valores limita el hierro del citrato, no el ferricianuro.') + ` En ${num(S2, 0)} cm² quedan ${num(1000 * v / S2, 1)} µL de mezcla por cm².`;
+    $('#p-fb').innerHTML = (nB <= nA ? `Limita el ferricianuro. Hay ${num(nA / nB, 1)} veces más hierro(III) que el que puede usar: por eso la cuenta de la práctica parte de la solución B.` : 'Con estos valores limita el hierro del citrato, no el ferricianuro.') + ` En ${num(S2, 0)} cm² quedan ${num(1000 * v / S2, 1)} µL de mezcla por cm².`;
   }
   ['#p-v', '#p-a', '#p-b', '#p-fe', '#p-s'].forEach(i => $(i).addEventListener('input', pigmento));
   function preparar() {

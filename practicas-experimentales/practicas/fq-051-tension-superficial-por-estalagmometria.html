@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -469,7 +477,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -488,7 +496,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
     <p class="serie"><b>FQ-051</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Prácticas de Laboratorio para Química Experimental</p>
     <p class="cat">Tomo II · Capítulo 51</p>
-    <p class="cat" style="font-size:16px">En el manual: FQ-SUP-001</p>
+    <p class="cat" style="font-size:16px">Código del capítulo: FQ-SUP-001</p>
     <h1>Tensión superficial por estalagmometría</h1>
   </div>
   <div class="pie">
@@ -504,8 +512,8 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <figure><div class="grafico" id="fig-fuerzas"></div><figcaption><span class="tag">Complementario</span> Atracciones sobre una molécula del interior y sobre una de la superficie. La de la superficie también tiene vecinas a los costados, pero esas atracciones se compensan entre sí: lo que queda sin compensar apunta hacia adentro.</figcaption></figure>
   <p>En el <span class="term">método estalagmométrico</span>, se deja gotear lentamente un líquido por un tubo de punta fina. Una gota se desprende cuando su peso supera la fuerza de tensión superficial que la sostiene en el borde de la punta; de ese modo, el peso de cada gota es proporcional a <i>γ</i>. Si un mismo volumen de líquido forma <i>n</i> gotas, la masa de cada gota es <i>ρV</i>/<i>n</i>, y comparando con el agua:</p>
   <div class="formula" aria-label="gamma sobre gamma del agua es igual a rho por n del agua sobre rho del agua por n. Ecuación 51.1"><span class="frac"><span><span><i>γ</i></span></span><span><i>γ</i><sub>agua</sub></span></span><span class="up">=</span><span class="frac"><span><i>ρ</i> <i>n</i><sub>agua</sub></span><span><i>ρ</i><sub>agua</sub> <i>n</i></span></span><span class="up eq-n">(51.1)</span></div>
-  <p>Cuanto menor es la tensión superficial, más pequeñas son las gotas y más gotas se forman.</p>
-  <div class="nota extra obs"><p><b>La punta importa más de lo que parece (observación principal).</b> El peso que cae es menor que la fuerza ideal 2π <i>r</i> <i>γ</i>: la gota se afina en un cuello y no cae entera. Se escribe <i>m g</i> = 2π <i>r</i> <i>γ</i> <i>f</i>, y el factor <i>f</i> depende de la relación entre el radio de la punta y el tamaño de la gota (corrección de Harkins y Brown). La ecuación 51.1 supone que <i>f</i> es igual para el agua y para el otro líquido.</p>
+  <p>Cuanto menor es la tensión superficial, más pequeñas son las gotas y más gotas se forman. La ecuación vale bien con una punta ancha, de unos 6 mm. Con la punta fina de una bureta, de unos 2 mm, el etanol sale entre un 7 y un 8 % más bajo que en las tablas.</p>
+  <div class="nota extra"><p><b>La punta importa más de lo que parece.</b> El peso que cae es menor que la fuerza ideal 2π <i>r</i> <i>γ</i>: la gota se afina en un cuello y no cae entera. Se escribe <i>m g</i> = 2π <i>r</i> <i>γ</i> <i>f</i>, y el factor <i>f</i> depende de la relación entre el radio de la punta y el tamaño de la gota (corrección de Harkins y Brown). La ecuación 51.1 supone que <i>f</i> es igual para el agua y para el otro líquido.</p>
     <p>Con la punta ancha y pulida de un estalagmómetro de Traube, de unos 6 mm de diámetro, eso casi se cumple. Con una punta fina de unos 2 mm, como la de una bureta, el etanol sale entre un 7 y un 8 % más bajo que en las tablas aunque todo se haga bien. <a class="no-print" href="#sim-punta">Probarlo cambiando la punta →</a></p></div>
 
 </section>
@@ -522,12 +530,11 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="51.3, 51.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 51</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
   <p><b>Materiales.</b> Estalagmómetro de Traube (o bureta de 25 mL con la punta limpia y lisa), soporte, pera de goma, vasos de precipitados, termómetro, plato, clips o aguja y papel tisú.</p>
-  <p><b>Reactivos.</b> Agua destilada, etanol, soluciones de etanol al 10, 25 y 50 % v/v, soluciones de detergente de 0,01; 0,05; 0,1 y 0,5 % y pimienta molida.</p>
+  <p><b>Reactivos.</b> Agua destilada, etanol, soluciones de etanol al 10, 25 y 50 % v/v, soluciones de detergente de 0,001; 0,002; 0,005; 0,01; 0,05; 0,1 y 0,5 % (v/v; las tres primeras, con 10,0, 20,0 y 50,0 mL de la de 0,01 % llevados a 100 mL) y pimienta molida.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Con estas concentraciones de detergente casi no se ve la caída.</b> La tensión superficial baja hasta la concentración micelar crítica (la CMC de FQ-SUP-002) y después queda casi constante. En tres detergentes para vajilla medidos por un laboratorio comercial, la CMC estuvo entre 0,005 y 0,035 % v/v. Las soluciones de 0,05; 0,1 y 0,5 % quedan por encima, y deberían dar casi el mismo número de gotas.</p>
-    <p>Para ver la caída conviene agregar soluciones más diluidas, por ejemplo de 0,001; 0,002 y 0,005 %. También falta aclarar si el porcentaje es en volumen o en masa del detergente comercial, y anotar la marca. <a class="no-print" href="#sim-deter">Verlo en el simulador →</a></p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 51.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 51.10</span></h3>
   <div class="fds-grid">
 <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
 
@@ -540,7 +547,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="51.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 51</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
-  <figure><div class="fig511" id="fig511"></div><figcaption><b>Figura 51.1:</b> Estalagmómetro y clip sostenido por la tensión superficial. <span class="tag">Complementario</span> Redibujada.</figcaption></figure>
+  <figure><div class="fig511" id="fig511"></div><figcaption><b>Figura 51.1:</b> Estalagmómetro y clip sostenido por la tensión superficial.</figcaption></figure>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <p class="parte"><span class="num">Parte 1</span>Observaciones cualitativas</p>
   <ol class="pasos">
@@ -550,22 +557,21 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   <p class="parte"><span class="num">Parte 2</span>Conteo de gotas</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Montar el estalagmómetro vertical en el soporte. Llenarlo con agua destilada por encima de la marca superior con la pera.</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Dejar gotear libremente, a razón de no más de una gota cada 2 o 3 segundos (regular con la llave de la bureta), y contar las gotas que caen mientras el menisco pasa de la marca superior a la inferior.<br><a class="ir no-print" href="#sim-estal">Contar gotas en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir tres veces con cada líquido, enjuagando antes el estalagmómetro con el líquido que se va a medir. Registrar la temperatura.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Dejar gotear libremente, a razón de no más de una gota cada 2 o 3 segundos (regular con la llave de la bureta o, en el Traube, con una pinza de tornillo en la goma), y contar las gotas que caen mientras el menisco pasa de la marca superior a la inferior; en la bureta, siempre entre las mismas graduaciones, por ejemplo 2,00 mL.<br><a class="ir no-print" href="#sim-estal">Contar gotas en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir tres veces con cada líquido, enjuagando antes el estalagmómetro con el líquido que se va a medir. Medir primero el agua, después el etanol y sus soluciones, y dejar para el final los detergentes, del más diluido al más concentrado. No usar material que haya tocado el detergente de la parte 1. Registrar la temperatura.</div></li>
     <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Determinar la densidad de las soluciones con el picnómetro (QGI-002) o tomarla de tablas.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>La parte 2 completa lleva unas dos horas solo de goteo.</b> Son nueve líquidos y tres repeticiones. Si el agua da 50 gotas, como en el ejemplo, suman unas 2800 gotas, que a 2,5 s cada una son casi 2 horas, sin contar llenados ni enjuagues. Conviene repartir los líquidos entre los grupos (todos miden agua) o contar las gotas de un volumen menor.</p></div>
+  <div class="nota extra"><p><b>La parte 2 completa lleva más de dos horas solo de goteo.</b> Son doce líquidos y tres repeticiones. Si el agua da 50 gotas, como en el ejemplo, suman unas 3500 gotas, que a 2,5 s cada una son casi 2 horas y media, sin contar llenados ni enjuagues. Conviene repartir los líquidos entre los grupos (todos miden agua) o contar las gotas de un volumen menor.</p></div>
 
-  <div class="nota extra obs"><p><b>Pasos 3 y 4: faltan datos según el aparato.</b> El estalagmómetro de Traube no tiene llave: el goteo se regula con una pinza de tornillo en la goma de arriba. Con la bureta, hay que elegir entre qué volúmenes se cuenta y usar siempre los mismos: con una punta de 2 mm, 2,00 mL de agua dan unas 60 gotas (estimado).</p>
-    <p>En la figura 51.1 la parte ancha del tubo está por encima de las dos marcas. En el estalagmómetro de Traube el bulbo está <i>entre</i> las marcas, porque es lo que fija el volumen que gotea.</p></div>
+  
 
-  <div class="nota extra obs"><p><b>Paso 5: después del detergente no alcanza con enjuagar con el líquido siguiente.</b> El manual lo advierte en 51.7, pero conviene saberlo antes de empezar: medir primero el agua, después el etanol y sus soluciones, y dejar los detergentes para el final, del más diluido al más concentrado. El detergente de la parte 1 tampoco debe tocar el material de la parte 2.</p></div>
+  
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="51.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 51</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p class="lead">El etanol es inflamable: no debe haber llamas cerca.</p>
+  <p class="lead">El etanol es inflamable: no debe haber llamas cerca. La solución al 50 % también puede encenderse. Llenar siempre con la pera de goma, nunca aspirando con la boca.</p>
   <p>Las soluciones de detergente y de etanol diluido se descartan con abundante agua; el etanol puro se recupera.</p>
   <div class="nota extra"><p>La solución de etanol al 50 % v/v también puede encenderse: vale la misma precaución. El estalagmómetro se llena con la pera, nunca con la boca.</p></div>
 </section>
@@ -596,7 +602,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   </div>
   <div class="explain dev no-print" id="c-dev" aria-live="polite" hidden></div>
   <p class="note no-print">“Traer” y “Completar” llenan solo las celdas vacías: lo que midas en la mesada real va primero. La tensión superficial la calculás vos. Las densidades de tabla son a 25 °C (fórmula de la OIML para etanol y agua); a las soluciones de detergente, tan diluidas, se les asigna la del agua.</p>
-  <div class="nota extra obs"><p><b>El cuadro no tiene lugar para la temperatura</b>, aunque el paso 5 pide registrarla. Los 72,0 mN m<sup>−1</sup> del agua valen a 25 °C; a 20 °C son unos 72,8. Si la clase no está a 25 °C, conviene cambiar ese valor en el cálculo.</p></div>
+  <div class="nota extra"><p><b>Para qué sirve la temperatura.</b> Los 72,0 mN m<sup>−1</sup> del agua valen a 25 °C; a 20 °C son unos 72,8. Si la clase no está a 25 °C, conviene cambiar ese valor en el cálculo.</p></div>
 
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="3" style="margin-top:24px">
     <label for="obs-practica">Observaciones de la parte 1 y de la parte 2 <span class="tag">Complementario</span></label>
@@ -607,11 +613,11 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="51.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 51</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <div class="formula" aria-label="gamma es igual a gamma del agua por rho por n promedio del agua sobre rho del agua por n promedio"><span><i>γ</i></span><span class="up">=</span><span><i>γ</i><sub>agua</sub></span><span class="frac"><span><i>ρ</i> <i>n̄</i><sub>agua</sub></span><span><i>ρ</i><sub>agua</sub> <i>n̄</i></span></span></div>
-  <div class="ejemplo"><p><b>Ejemplo.</b> Si el agua da 50 gotas y el etanol (<i>ρ</i> = 0,789 g mL<sup>−1</sup>) da 132: <i>γ</i> = 72,0 × (0,789 × 50)/(0,997 × 132) = 21,6 mN m<sup>−1</sup> (valor de tabla: 22,0 mN m<sup>−1</sup>).</p></div>
-  <p><b>Fuentes de error:</b> goteo demasiado rápido (las gotas se desprenden antes de alcanzar su tamaño máximo), punta sucia o engrasada (un rastro de detergente arruina las mediciones siguientes: medir de la solución más diluida a la más concentrada y lavar muy bien al final), estalagmómetro no vertical y temperatura.</p>
-  <div class="nota extra obs"><p><b>El goteo rápido agranda las gotas, no las achica.</b> Mientras la gota se corta sigue entrando líquido, y la que cae pesa más que la de un goteo lento. El efecto descripto en la bibliografía es una tensión superficial aparente <i>mayor</i>. En las soluciones de detergente se suma otro motivo: el tensioactivo no llega a cubrir la superficie recién formada. La recomendación de gotear despacio es correcta; lo que cambia es el motivo. Una guía universitaria pide no pasar de 15 gotas por minuto, una cada 4 s.</p></div>
+  <div class="ejemplo"><p><b>Ejemplo.</b> Si el agua da 50 gotas y el etanol (<i>ρ</i> = 0,785 g mL<sup>−1</sup>) da 132: <i>γ</i> = 72,0 × (0,785 × 50)/(0,997 × 132) = 21,5 mN m<sup>−1</sup> (valor de tabla: 21,8 mN m<sup>−1</sup>).</p></div>
+  <p><b>Fuentes de error:</b> goteo demasiado rápido (mientras la gota se corta sigue entrando líquido, y cae más grande), punta sucia o engrasada (un rastro de detergente arruina las mediciones siguientes: medir de la solución más diluida a la más concentrada y lavar muy bien al final), estalagmómetro no vertical y temperatura.</p>
+  <div class="nota extra"><p><b>El goteo rápido agranda las gotas, no las achica.</b> Mientras la gota se corta sigue entrando líquido, y la que cae pesa más que la de un goteo lento. El efecto descripto en la bibliografía es una tensión superficial aparente <i>mayor</i>. En las soluciones de detergente se suma otro motivo: el tensioactivo no llega a cubrir la superficie recién formada. Una guía universitaria pide no pasar de 15 gotas por minuto, una cada 4 s.</p></div>
 
-  <div class="nota extra obs"><p><b>El ejemplo mezcla temperaturas.</b> 0,789 g mL<sup>−1</sup> es la densidad del etanol a 20 °C; a 25 °C, la temperatura de los otros datos, es 0,785, y el resultado baja a 21,5 mN m<sup>−1</sup>. El valor de tabla a 25 °C es cerca de 21,8; 22,0 corresponde a unos 23 °C. Son diferencias de alrededor del 1 %, menores que el error de contar una gota de más en 50, que es del 2 %.</p></div>
+  
 
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Calculadora con incertidumbre</h3>
@@ -650,7 +656,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
     <li class="pregunta"><label for="q1">¿Por qué flota el clip, si el acero es más denso que el agua? ¿Por qué se hunde al agregar detergente?</label><textarea id="q1" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Compará en el <a href="#sim-plato">primer simulador</a> el peso del clip con la fuerza que puede hacer la superficie, antes y después del detergente. ¿Es la misma razón por la que flota un barco?</p></details></li>
     <li class="pregunta"><label for="q2">¿Por qué el agua tiene una tensión superficial mucho mayor que el etanol?</label><textarea id="q2" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Pensá cuántos puentes de hidrógeno puede formar cada molécula y qué parte del etanol no los forma. ¿Qué parte queda hacia el aire?</p></details></li>
     <li class="pregunta"><label for="q3">¿Por qué un poco de detergente reduce tanto la tensión superficial?</label><textarea id="q3" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>En el <a href="#sim-deter">cuarto simulador</a> mirá dónde se ubican las moléculas cuando la solución está muy diluida.</p></details></li>
-    <li class="pregunta"><label for="q4">¿Por qué el goteo debe ser lento?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Probá 0,3 s y 4 s por gota en el <a href="#sim-estal">segundo simulador</a>, con agua y con detergente al 0,01 %. ¿Cambia para el mismo lado que dice 51.7?</p></details></li>
+    <li class="pregunta"><label for="q4">¿Por qué el goteo debe ser lento?</label><textarea id="q4" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Probá 0,3 s y 4 s por gota en el <a href="#sim-estal">segundo simulador</a>, con agua y con detergente al 0,01 %. ¿Cambia para el lado que dice 51.7?</p></details></li>
     <li class="pregunta"><label for="q5">¿Por qué el agua con detergente moja mejor la ropa y los platos?</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>¿Qué forma toma una gota de agua sobre un plato con grasa? ¿Y si cuesta menos agrandar su superficie?</p></details></li>
   </ol>
 </section>
@@ -677,7 +683,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II, capítulo 51, pp. 203–206, y anexo A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -685,7 +691,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -775,7 +781,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1347,8 +1353,8 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
 /* =========================================================
    FQ-051 · Tensión superficial por estalagmometría
    (Tomo II, capítulo 51) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1422,6 +1428,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   const LIQ = {
     agua: { n: 'Agua', e: 0, c: 0, col: '#8FCBE6' }, et10: { n: 'Etanol 10 %', e: 10, c: 0, col: '#A6D3E6' }, et25: { n: 'Etanol 25 %', e: 25, c: 0, col: '#B4D9E6' },
     et50: { n: 'Etanol 50 %', e: 50, c: 0, col: '#C3DEE6' }, et: { n: 'Etanol', e: 100, c: 0, col: '#D3E4E8' },
+    d0001: { n: 'Detergente 0,001 %', e: 0, c: .001, col: '#DDEFE6' }, d0002: { n: 'Detergente 0,002 %', e: 0, c: .002, col: '#DCEEDC' }, d0005: { n: 'Detergente 0,005 %', e: 0, c: .005, col: '#DAEDD2' },
     d001: { n: 'Detergente 0,01 %', e: 0, c: .01, col: '#D9EBC8' }, d005: { n: 'Detergente 0,05 %', e: 0, c: .05, col: '#D3E9B8' }, d01: { n: 'Detergente 0,1 %', e: 0, c: .1, col: '#CBE6A6' }, d05: { n: 'Detergente 0,5 %', e: 0, c: .5, col: '#BFE08E' }
   };
   const FILAS = Object.keys(LIQ);
@@ -1484,14 +1491,14 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
   /* ---------- Figura 51.1 ---------- */
   (function () {
     const lab = (x, y, t, x2, y2, xs, ys, a) => `<path class="f-lin" d="M${xs} ${ys} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="2.600" fill="#16222A"/><text class="f-lab" y="${y}" text-anchor="${a || 'start'}">${t.split('|').map((q, i) => `<tspan x="${x}" dy="${i ? 16 : 0}">${q}</tspan>`).join('')}</text>`;
-    const tubo = 'M194 14 H214 L211 24 C221 38 218 54 212 66 V232 L206 262 H202 L196 232 V66 C190 54 187 38 197 24 Z';
-    const montaje = `<svg viewBox="0 0 330 440" role="img" aria-label="Estalagmómetro o bureta sujeto a un soporte, con marca superior e inferior, goteando en un vaso">
+    const tubo = 'M193 14 H215 L212 26 V108 C212 121 234 124 234 144 C234 164 212 167 212 180 V232 L206 262 H202 L196 232 V180 C196 167 174 164 174 144 C174 124 196 121 196 108 V26 Z';
+    const montaje = `<svg viewBox="0 0 330 440" role="img" aria-label="Estalagmómetro o bureta sujeto a un soporte, con el bulbo entre la marca superior y la inferior, goteando en un vaso">
       <rect x="24" y="398" width="122" height="18" rx="4" fill="#8C989E" stroke="#33424A"/><rect x="50" y="24" width="10" height="376" fill="#AEB8BD" stroke="#4A5A63"/>
-      <clipPath id="f51t"><path d="${tubo}"/></clipPath><rect x="180" y="76" width="50" height="190" fill="#8FCBE6" clip-path="url(#f51t)"/><path d="${tubo}" fill="none" stroke="#5F7F93" stroke-width="2.2"/>
-      ${Array.from({ length: 18 }, (_, i) => `<path d="M${i % 5 ? 206 : 202} ${80 + i * 8} H211" stroke="#4A5A63"/>`).join('')}<path d="M192 80 H216 M192 208 H216" stroke="#16222A" stroke-width="2.6"/>
-      <rect x="44" y="140" width="22" height="22" rx="3" fill="#5B6A72"/><path d="M66 151 H190" stroke="#5B6A72" stroke-width="7"/><rect x="188" y="142" width="32" height="18" rx="4" fill="#8C989E" stroke="#33424A"/>
+      <clipPath id="f51t"><path d="${tubo}"/></clipPath><rect x="170" y="76" width="68" height="190" fill="#8FCBE6" clip-path="url(#f51t)"/><path d="${tubo}" fill="none" stroke="#5F7F93" stroke-width="2.2"/>
+      ${[0, 1, 2, 3, 14, 15, 16, 17].map(i => `<path d="M${i % 5 ? 206 : 202} ${80 + i * 8} H211" stroke="#4A5A63"/>`).join('')}<path d="M192 80 H216 M192 208 H216" stroke="#16222A" stroke-width="2.6"/>
+      <rect x="44" y="33" width="22" height="22" rx="3" fill="#5B6A72"/><path d="M66 44 H190" stroke="#5B6A72" stroke-width="7"/><rect x="188" y="35" width="32" height="18" rx="4" fill="#8C989E" stroke="#33424A"/>
       ${GOTA(204, 278, .9)}${GOTA(204, 314, .9)}${VASO(154, 318, 100, 92, 350)}<ellipse cx="204" cy="350" rx="20" ry="4" fill="none" stroke="#2F7FB0"/>
-      ${lab(78, 58, 'Estalagmómetro|(o bureta)', 196, 96, 150, 80)}${lab(246, 66, 'Marca|superior', 217, 80, 242, 72)}${lab(246, 196, 'Marca|inferior', 217, 208, 242, 204)}${lab(246, 282, 'Gota', 212, 280, 242, 278)}${lab(98, 350, 'Vaso', 154, 366, 134, 350)}</svg>`;
+      ${lab(74, 88, 'Estalagmómetro|(o bureta)', 176, 134, 140, 112)}${lab(246, 134, 'Bulbo', 234, 142, 242, 134)}${lab(246, 66, 'Marca|superior', 217, 80, 242, 72)}${lab(246, 196, 'Marca|inferior', 217, 208, 242, 204)}${lab(246, 282, 'Gota', 212, 280, 242, 278)}${lab(98, 350, 'Vaso', 154, 366, 134, 350)}</svg>`;
     const med = (x, n) => `<path d="M${x + 2} ${n} H${x + 34} V122 L${x + 26} 142 H${x + 10} L${x + 2} 122 Z" fill="#8FCBE6"/><path d="M${x} 10 V122 L${x + 9} 142 M${x + 36} 10 V122 L${x + 27} 142" fill="none" stroke="#5F7F93" stroke-width="2.4"/>${Array.from({ length: 12 }, (_, i) => `<path d="M${x + (i % 4 ? 26 : 20)} ${20 + i * 9} H${x + 35}" stroke="#2F64A3" stroke-width="1.4"/>`).join('')}<path d="M${x - 3} ${n} H${x + 39}" stroke="#16222A" stroke-width="3"/>`;
     const flecha = (x, y) => `<path d="M${x} ${y} h16 v-7 l14 12 l-14 12 v-7 h-16 Z" fill="#2F64A3"/>`;
     const contar = `<svg viewBox="0 0 400 152" role="img" aria-label="El nivel baja de la marca superior a la inferior: contar el número de gotas entre las dos marcas">${med(56, 40)}${flecha(116, 76)}${med(170, 104)}<text class="f-lab" y="62">${['Contar el número', 'de gotas entre', 'las dos marcas.'].map((t, i) => `<tspan x="242" dy="${i ? 18 : 0}">${t}</tspan>`).join('')}</text></svg>`;
@@ -1514,7 +1521,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
     tisu: '<path d="M18 46 L74 38 L84 104 L26 112 Z" fill="#fff" stroke="#8A8577" stroke-width="1.6"/><path d="M28 54 L70 48 M32 76 L74 70 M34 96 L78 90" stroke="#D5DEDA" stroke-width="1.6"/>',
     ag: frasco('H₂O', '#8FCBE6'), et: frasco('Etanol', '#D3E4E8'), es: frasco('10–50 %', '#B4D9E6'), de: frasco('Deterg.', '#CBE6A6'), pi: '<path d="M36 44 H64 L70 126 Q70 132 64 132 H36 Q30 132 30 126 Z" class="vid"/><path d="M33 86 H67 L70 126 Q70 131 64 131 H36 Q30 131 30 126 Z" fill="#6B5A48"/><path d="M34 44 Q34 24 50 24 Q66 24 66 44 Z" class="met"/>'
   };
-  $('#galeria-materiales').innerHTML = [['est', 'Estalagmómetro de Traube'], ['bureta', 'Bureta de 25 mL (alternativa)'], ['soporte', 'Soporte'], ['pera', 'Pera de goma'], ['vaso', 'Vasos de precipitados'], ['termo', 'Termómetro'], ['plato', 'Plato'], ['clip', 'Clips o aguja'], ['tisu', 'Papel tisú'], ['ag', 'Agua destilada'], ['et', 'Etanol'], ['es', 'Etanol al 10, 25 y 50 % v/v'], ['de', 'Detergente de 0,01 a 0,5 %'], ['pi', 'Pimienta molida']]
+  $('#galeria-materiales').innerHTML = [['est', 'Estalagmómetro de Traube'], ['bureta', 'Bureta de 25 mL (alternativa)'], ['soporte', 'Soporte'], ['pera', 'Pera de goma'], ['vaso', 'Vasos de precipitados'], ['termo', 'Termómetro'], ['plato', 'Plato'], ['clip', 'Clips o aguja'], ['tisu', 'Papel tisú'], ['ag', 'Agua destilada'], ['et', 'Etanol'], ['es', 'Etanol al 10, 25 y 50 % v/v'], ['de', 'Detergente de 0,001 a 0,5 %'], ['pi', 'Pimienta molida']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${t}</div>`).join('');
   (function () {
     const N = '#16222A', P = {
@@ -1575,7 +1582,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
       <div class="pila"><div class="escena" id="pi-c"></div>
         <div class="botones"><button class="btn sm" type="button" id="pi-esp">Espolvorear pimienta</button><button class="btn ghost sm" type="button" id="pi-pal">Tocar con palillo limpio</button><button class="btn sm" type="button" id="pi-det">Tocar con palillo y detergente</button><button class="btn ghost sm" type="button" id="pi-re">Plato limpio</button></div>
         <p class="explain" id="pi-msg" aria-live="polite"></p></div></div>
-      <p class="modelo"><b>Modelo.</b> El peso es el de un clip chico de acero (alambre de 0,9 mm y 10 cm de largo). La fuerza máxima de la superficie se estima como ${'<i>γ</i>'} por el contorno exterior del clip, 7,8 cm, sin contar el empuje del agua que desplaza. Con detergente se usa 26,6 mN m<sup>−1</sup>. Las medidas del clip son supuestas: <b>no son datos del manual</b>. El movimiento de la pimienta es ilustrativo.</p>`;
+      <p class="modelo"><b>Modelo.</b> El peso es el de un clip chico de acero (alambre de 0,9 mm y 10 cm de largo). La fuerza máxima de la superficie se estima como ${'<i>γ</i>'} por el contorno exterior del clip, 7,8 cm, sin contar el empuje del agua que desplaza. Con detergente se usa 26,6 mN m<sup>−1</sup>. Las medidas del clip son supuestas. El movimiento de la pimienta es ilustrativo.</p>`;
     function dibC() {
       const f = c.est === 'flota', y = c.est === 'afuera' ? 42 : f ? 112 : 112 + c.y * 74, hundido = f ? 'M20 104 H112 Q134 104 142 115 H218 Q226 104 248 104 H340' : 'M20 104 H340';
       $('#pl-c').innerHTML = svg(360, 230, 'Plato con agua visto de costado: el clip ' + ({ afuera: 'todavía no se apoyó', flota: 'flota y curva la superficie', hundido: 'está en el fondo' })[c.est], `<rect width="360" height="230" fill="#FBFCFC"/><path d="${hundido} L322 192 Q318 200 306 200 H54 Q42 200 38 192 Z" fill="${c.det ? '#D6EBC4' : '#BFE4F5'}"/><path d="${hundido}" fill="none" stroke="#2F7FB0" stroke-width="2.4"/><path d="M6 88 L36 196 Q40 208 54 208 H306 Q320 208 324 196 L354 88" fill="none" stroke="#8A8577" stroke-width="6" stroke-linejoin="round"/>${CLIP(180, y, 1.45, 0)}
@@ -1632,7 +1639,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
         </div></div>
       <div class="pie-tabla"><div data-informe="Laboratorio virtual: gotas contadas" data-orden="10"><div class="bitacora"><table><thead><tr><th>Líquido</th><th>Gotas</th><th>Aparato</th><th>Condiciones</th></tr></thead><tbody id="e-log"></tbody></table></div></div>
         <div class="botones" style="margin-top:10px"><button class="btn ghost sm" type="button" id="e-ult">Descartar la última</button><button class="btn warn sm" type="button" id="e-borrar">Borrar el registro</button></div></div>
-      <p class="modelo"><b>Modelo.</b> La gota que cae cumple <i>m g</i> = 2π <i>r γ f</i>, con el factor <i>f</i> de Harkins y Brown (ajuste de Lee, Chan y Pogaku). La forma de la gota colgante se calcula con la ecuación de Young y Laplace. Tensión superficial del etanol y sus soluciones: tabla publicada a 25 °C, interpolada. Densidades: fórmula de la OIML. Detergente: CMC de 0,033 % v/v y 26,6 mN m<sup>−1</sup>, medidos en un producto comercial; por debajo de la CMC, la curva es supuesta. <b>No son datos del manual.</b> También son supuestos: las medidas de los dos aparatos (la del de Traube se eligió para que el agua dé unas 50 gotas, como en 51.7), que queda un 3 % del líquido anterior en las paredes, el aumento de la gota con el goteo rápido (3 % a 1 s), el retraso del detergente en cubrir la superficie, el efecto de la inclinación (0,2 % por grado), el de la grasa (la gota cuelga de un borde un 15 % más angosto) y una variación al azar del 0,5 % entre corridas.</p>`;
+      <p class="modelo"><b>Modelo.</b> La gota que cae cumple <i>m g</i> = 2π <i>r γ f</i>, con el factor <i>f</i> de Harkins y Brown (ajuste de Lee, Chan y Pogaku). La forma de la gota colgante se calcula con la ecuación de Young y Laplace. Tensión superficial del etanol y sus soluciones: tabla publicada a 25 °C, interpolada. Densidades: fórmula de la OIML. Detergente: CMC de 0,033 % v/v y 26,6 mN m<sup>−1</sup>, medidos en un producto comercial; por debajo de la CMC, la curva es supuesta. También son supuestos: las medidas de los dos aparatos (la del de Traube se eligió para que el agua dé unas 50 gotas, como en 51.7), que queda un 3 % del líquido anterior en las paredes, el aumento de la gota con el goteo rápido (3 % a 1 s), el retraso del detergente en cubrir la superficie, el efecto de la inclinación (0,2 % por grado), el de la grasa (la gota cuelga de un borde un 15 % más angosto) y una variación al azar del 0,5 % entre corridas.</p>`;
     const A = () => APA[s.d], q = x => $('#e-' + x);
     const radio = () => A().r * (s.grasa ? .85 : 1);
     function preparar() {      // propiedades con la mezcla y las condiciones actuales
@@ -1754,9 +1761,9 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
       <div class="sim-grid"><div class="pila"><div class="escena" id="d-esc"></div><div class="grafico" id="d-gr"></div></div>
       <div class="pila"><div class="chips" id="d-k">${Object.keys(DET).map(k => `<button type="button" data-k="${k}">${DET[k].n}: CMC ${num(DET[k].cmc, 3)} %</button>`).join('')}</div>
         <label class="campo"><span>Concentración: <b id="d-cv"></b></span><input type="range" id="d-c" min="-4.3" max="0" step="0.05" value="-2"></label>
-        <p class="note" style="margin:0">Soluciones del manual:</p><div class="chips" id="d-m">${[.01, .05, .1, .5].map(c => `<button type="button" data-c="${c}">${num(c, c < .1 ? 2 : 1)} %</button>`).join('')}</div>
+        <p class="note" style="margin:0">Soluciones de la práctica:</p><div class="chips" id="d-m">${[.001, .002, .005, .01, .05, .1, .5].map(c => `<button type="button" data-c="${c}">${num(c, c < .01 ? 3 : c < .1 ? 2 : 1)} %</button>`).join('')}</div>
         <div class="readouts" id="d-ro"></div><p class="explain" id="d-tx" aria-live="polite"></p></div></div>
-      <p class="modelo"><b>Modelo.</b> La CMC y la tensión superficial en la CMC son las medidas por un laboratorio comercial en dos detergentes para vajilla. Entre el agua pura y la CMC se usa la ecuación de Szyszkowski, con una cobertura máxima típica (supuesta); por encima, un valor constante. El dibujo es un esquema: ni el tamaño ni la cantidad de moléculas están a escala. <b>No son datos del manual.</b></p>`;
+      <p class="modelo"><b>Modelo.</b> La CMC y la tensión superficial en la CMC son las medidas por un laboratorio comercial en dos detergentes para vajilla. Entre el agua pura y la CMC se usa la ecuación de Szyszkowski, con una cobertura máxima típica (supuesta); por encima, un valor constante. El dibujo es un esquema: ni el tamaño ni la cantidad de moléculas están a escala.</p>`;
     let k = 'a'; const q = x => $('#d-' + x);
     const azar = Array.from({ length: 60 }, (_, i) => [(i * 137.5) % 360, (i * 61.8 + 17) % 100, (i * 47) % 360]);
     const mol = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 0 q3 -6 0 -11 q-3 -6 0 -11" fill="none" stroke="#8A6A3F" stroke-width="2.4"/><circle r="5" fill="#2F64A3"/></g>`;
@@ -1770,10 +1777,10 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
       [[90, 170], [290, 150], [200, 205], [350, 212], [30, 210]].slice(0, mic).forEach(([x, y]) => { for (let i = 0; i < 12; i++) s += mol(x + 27 * Math.cos(i * Math.PI / 6), y + 27 * Math.sin(i * Math.PI / 6), i * 30 - 90); });
       q('esc').innerHTML = svg(400, 250, `Superficie cubierta al ${num(100 * cub, 0)} % y ${mic} micelas`, s);
       q('ro').innerHTML = ro([[num(g, 1) + ' mN/m', 'tensión superficial'], [num(100 * (1 - g / 72), 0) + ' %', 'menos que el agua'], [num(c / d.cmc, c / d.cmc < 10 ? 2 : 0), 'veces la CMC']]);
-      const arr = [.01, .05, .1, .5].filter(x => x > d.cmc).length;
-      q('tx').textContent = (c < d.cmc * .98 ? 'Las moléculas de detergente van a la superficie, con la cola hacia el aire. Cuantas más llegan, más baja la tensión superficial.' : c < d.cmc * 1.2 ? 'La superficie está llena: es la concentración micelar crítica.' : 'La superficie ya está llena. Las moléculas que se agregan forman micelas y la tensión superficial casi no cambia.') + ` Con este detergente, ${arr === 4 ? 'las cuatro soluciones del manual están' : arr + ' de las cuatro soluciones del manual están'} por encima de la CMC.`;
+      const arr = [.001, .002, .005, .01, .05, .1, .5].filter(x => x > d.cmc).length;
+      q('tx').textContent = (c < d.cmc * .98 ? 'Las moléculas de detergente van a la superficie, con la cola hacia el aire. Cuantas más llegan, más baja la tensión superficial.' : c < d.cmc * 1.2 ? 'La superficie está llena: es la concentración micelar crítica.' : 'La superficie ya está llena. Las moléculas que se agregan forman micelas y la tensión superficial casi no cambia.') + ` Con este detergente, ${arr} de las siete soluciones de la práctica están por encima de la CMC.`;
       const W = ancho(q('gr')), lx = x => Math.log10(x), g0 = ejes({ W, H: 290, x0: -4.3, x1: 0, y0: 20, y1: 80, xs: [-4, -3, -2, -1, 0], fx: v => num(Math.pow(10, v), Math.max(0, -v)), ys: serie(20, 80, 10), tx: 'Detergente (%), escala logarítmica', ty: 'Tensión superficial (mN/m)' });
-      q('gr').innerHTML = svg(W, 290, 'Tensión superficial en función del logaritmo de la concentración', `${g0.s}<path d="M${g0.X(lx(d.cmc))} ${g0.Y(20)} V${g0.Y(76)}" stroke="#16222A" stroke-dasharray="4 4"/><text class="gr-ley" x="${g0.X(lx(d.cmc)) + 6}" y="${g0.Y(74)}">CMC</text>${trazo(serie(-4.3, 0, .05).map(v => [v, gDet(Math.pow(10, v), k)]).concat([]), g0, '#6A4C9C')}${[.01, .05, .1, .5].map(x => `<circle cx="${g0.X(lx(x))}" cy="${g0.Y(gDet(x, k))}" r="5" fill="#fff" stroke="#C2452D" stroke-width="2.4"/>`).join('')}<circle cx="${g0.X(lx(c))}" cy="${g0.Y(g)}" r="6" fill="#1E6B57" stroke="#fff" stroke-width="2"/><circle cx="${g0.X(-4.15)}" cy="${g0.Y(25)}" r="5" fill="#fff" stroke="#C2452D" stroke-width="2.4"/><text class="gr-ley" x="${g0.X(-4.15) + 11}" y="${g0.Y(25) + 4}">soluciones del manual</text>`);
+      q('gr').innerHTML = svg(W, 290, 'Tensión superficial en función del logaritmo de la concentración', `${g0.s}<path d="M${g0.X(lx(d.cmc))} ${g0.Y(20)} V${g0.Y(76)}" stroke="#16222A" stroke-dasharray="4 4"/><text class="gr-ley" x="${g0.X(lx(d.cmc)) + 6}" y="${g0.Y(74)}">CMC</text>${trazo(serie(-4.3, 0, .05).map(v => [v, gDet(Math.pow(10, v), k)]).concat([]), g0, '#6A4C9C')}${[.001, .002, .005, .01, .05, .1, .5].map(x => `<circle cx="${g0.X(lx(x))}" cy="${g0.Y(gDet(x, k))}" r="5" fill="#fff" stroke="#C2452D" stroke-width="2.4"/>`).join('')}<circle cx="${g0.X(lx(c))}" cy="${g0.Y(g)}" r="6" fill="#1E6B57" stroke="#fff" stroke-width="2"/><circle cx="${g0.X(-4.15)}" cy="${g0.Y(25)}" r="5" fill="#fff" stroke="#C2452D" stroke-width="2.4"/><text class="gr-ley" x="${g0.X(-4.15) + 11}" y="${g0.Y(25) + 4}">soluciones de la práctica</text>`);
     }
     q('c').addEventListener('input', pintar); $$('#d-k button').forEach(b => b.addEventListener('click', () => { k = b.dataset.k; pintar(); })); $$('#d-m button').forEach(b => b.addEventListener('click', () => { q('c').value = Math.log10(+b.dataset.c); pintar(); })); alRedibujar.push(pintar); pintar();
   })();
@@ -1819,7 +1826,7 @@ table.reg td.cx,table.reg th.cx{background:var(--extra-soft);font-variant-numeri
       $(el).innerHTML = svg(W, H, tx, `${g.s}${ref ? trazo(serie(0, 100, 1).map(v => [v, gEt(wDeV(v))]), g, '#6A4C9C', 'stroke-dasharray="6 4"') + `<text class="gr-ley" x="${g.X(60)}" y="${g.Y(35)}" style="fill:#6A4C9C">Tabla a 25 °C</text>` : ''}${P.map(p => `<circle cx="${g.X(p[0])}" cy="${g.Y(p[1])}" r="6" fill="#1E6B57" stroke="#fff" stroke-width="1.600"><title>${num(p[0], dx)} %: ${num(p[1], 1)} mN/m</title></circle>`).join('')}${P.length < 2 ? `<text class="gr-ley" x="${g.X(x1 / 2)}" y="${g.Y(ym * .5)}" text-anchor="middle">Completá el cuadro 51.1</text>` : ''}`);
     };
     G('#g-et', ['agua', 'et10', 'et25', 'et50', 'et'], l => l.e, 102, serie(0, 100, 20), 0, 'Etanol (% v/v)', $('#g-ref').checked);
-    G('#g-de', ['agua', 'd001', 'd005', 'd01', 'd05'], l => l.c, .51, serie(0, .5, .1), 1, 'Detergente (%)');
+    G('#g-de', ['agua', 'd0001', 'd0002', 'd0005', 'd001', 'd005', 'd01', 'd05'], l => l.c, .51, serie(0, .5, .1), 1, 'Detergente (%)');
     const a = gDe('et10'), b = gDe('d01');
     $('#g-tx').textContent = isFinite(a) && isFinite(b) ? `Con 10 % de etanol la tensión superficial baja ${num(72 - a, 1)} mN/m; con 0,1 % de detergente, cien veces menos concentrado, baja ${num(72 - b, 1)} mN/m.` : 'Con los valores de etanol al 10 % y detergente al 0,1 % vas a poder comparar cuánto baja la tensión superficial con cada soluto.';
   }

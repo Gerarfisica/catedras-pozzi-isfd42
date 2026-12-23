@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -473,7 +481,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -494,7 +502,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <p class="cat">Prácticas de Laboratorio para Química Experimental</p>
     <p class="cat">Tomo II · Capítulo 42</p>
     <h1>Fluorescencia y fosforescencia</h1>
-    <p class="cat" style="margin-top:14px;font-size:16px">En el manual: FQ-CUA-003</p>
+    <p class="cat" style="margin-top:14px;font-size:16px">Código del capítulo: FQ-CUA-003</p>
   </div>
   <div class="pie">
     <a class="btn" href="#fundamento">Comenzar</a>
@@ -505,11 +513,11 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 <section class="hoja" id="fundamento" data-titulo="Fundamento" data-ref="42.1">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 42</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p class="lead">Cuando una molécula absorbe un fotón, uno de sus electrones pasa a un estado excitado. Parte de la energía se pierde enseguida como calor, por vibraciones, y luego la molécula vuelve al estado fundamental emitiendo un fotón de menor energía, es decir, de mayor longitud de onda. Esta emisión es la <b>fluorescencia</b>: se produce en unos nanosegundos y se apaga en cuanto se retira la luz que la excita. La diferencia entre la longitud de onda absorbida y la emitida se llama <b>desplazamiento de Stokes</b>.</p>
-  <p>En la <b>fosforescencia</b>, el electrón excitado pasa a un estado del que le cuesta mucho volver (un estado triplete, en el que cambió la orientación de su espín). La emisión se prolonga durante segundos, minutos u horas después de apagar la fuente: así brillan en la oscuridad los carteles de salida de emergencia.</p>
+  <p>En la <b>fosforescencia</b>, el electrón excitado pasa a un estado del que le cuesta mucho volver (un estado triplete, en el que cambió la orientación de su espín). La emisión se prolonga durante segundos, minutos u horas después de apagar la fuente. Los carteles de salida de emergencia y el pigmento de esta práctica también siguen brillando, pero por otro mecanismo: los electrones quedan retenidos en trampas del cristal y el calor del ambiente los suelta de a poco (luminiscencia persistente).</p>
   <p>La energía de un fotón es</p>
   <div class="formula" aria-label="E igual a h c sobre lambda, entonces E en electronvolt es aproximadamente 1240 sobre lambda en nanómetros. Ecuación 42.1"><span>E =</span><span class="frac"><span>hc</span><span>λ</span></span><span class="up">⇒</span><span>E <span class="up">(eV)</span> ≈</span><span class="frac"><span class="up">1240</span><span>λ&nbsp;(nm)</span></span><span class="up eq-n">(42.1)</span></div>
   <p>La luz ultravioleta (UV-A, de unos 365 nm) tiene suficiente energía para excitar muchas sustancias que luego emiten en el visible. La quinina del agua tónica absorbe a unos 350 nm y emite luz azul (unos 450 nm). Algunos iones, como el cloruro, chocan con la molécula excitada y le quitan la energía antes de que emita: este fenómeno se llama desactivación (en inglés, <i>quenching</i>).</p>
-  <div class="nota extra obs"><p><b>El pigmento de la práctica no brilla por un estado triplete.</b> La explicación del texto vale para moléculas orgánicas. En el aluminato de estroncio, el de los carteles y el de la parte 3, el que absorbe y emite es el ion Eu<sup>2+</sup>: al iluminarlo, algunos electrones quedan retenidos en trampas del cristal, y el calor del ambiente los va soltando de a poco. Se lo suele llamar luminiscencia persistente. Lo que se observa es lo mismo: la luz sigue después de apagar la lámpara.</p></div>
+  
 
 </section>
 
@@ -526,20 +534,20 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="42.3, 42.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 42</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Lámpara o linterna de luz negra (UV-A, de 365 a 395 nm), linternas o LED rojo, verde y azul, tubos de ensayo y gradilla, mortero, embudo y papel de filtro, objetos o pigmentos fosforescentes (aluminato de estroncio), resaltadores, papel blanco común y papel sin blanqueador, ambiente oscurecido y espectroscopio (FQ-CUA-001), opcional.</p>
+  <p><b>Materiales.</b> Lámpara o linterna de luz negra (UV-A, de 365 nm), linternas o LED rojo, verde y azul, tubos de ensayo y gradilla, mortero, embudo y papel de filtro, objetos o pigmentos fosforescentes (aluminato de estroncio), resaltadores, papel blanco común y papel sin blanqueador, ambiente oscurecido, balanza, pipetas para 0,5 y 5 mL, probeta, cronómetro, anteojos de seguridad (mejor si filtran el UV) y espectroscopio (FQ-CUA-001), opcional.</p>
   <p><b>Reactivos.</b> Agua tónica (con quinina), fluoresceína sódica al 0,01 %, hojas de espinaca y etanol (extracto de clorofila), cloruro de sodio y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Para el agua tónica, 365 y 395 nm no son equivalentes.</b> La quinina absorbe a 395 nm unas 17 veces menos que a 365 nm (220 contra 3691 M<sup>−1</sup> cm<sup>−1</sup>, base PhotochemCAD). Con una linterna de 395 nm el azul se ve débil y, además, tapado por el violeta visible de la propia lámpara. Si se puede elegir, conviene la de 365 nm. Se puede comparar en <a href="#sim-caja">la caja oscura</a>.</p></div>
-  <div class="nota extra obs"><p><b>Falta en la lista</b> lo que piden los pasos: balanza para el NaCl, algo para medir 5 mL de agua tónica y 10 mL de etanol, y un cronómetro para la parte 3. También anteojos de seguridad, mejor si filtran el UV.</p></div>
+  <div class="nota extra"><p><b>Para el agua tónica, 365 y 395 nm no son equivalentes.</b> La quinina absorbe a 395 nm unas 17 veces menos que a 365 nm (220 contra 3691 M<sup>−1</sup> cm<sup>−1</sup>, base PhotochemCAD). Con una linterna de 395 nm el azul se ve débil y, además, tapado por el violeta visible de la propia lámpara. La figura 42.1 indica el intervalo 365 a 395 nm para distinguir la UV-A de la UV-C: las dos lámparas son UV-A. Se puede comparar en <a href="#sim-caja">la caja oscura</a>.</p></div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 42.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 42.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Fluoresceína sódica (C<sub>20</sub>H<sub>10</sub>Na<sub>2</sub>O<sub>5</sub>)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma o GHS07 según proveedor</dd><dt>Indicaciones de peligro</dt><dd>Sin indicaciones o H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Cloruro de sodio (NaCl)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma según clasificación habitual</dd><dt>Indicaciones de peligro</dt><dd>Ninguna indicación de peligro en la clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>verificado en el piloto QGI-P01; confirmar contra FDS del proveedor</dd></dl></article>
     <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>Sin ficha:</b> el pigmento de aluminato de estroncio y la tinta de resaltador no figuran en 42.10. Si el pigmento viene en polvo, pedir la FDS al proveedor y usarlo en un recipiente cerrado; un objeto o una cinta ya fabricados evitan el polvo.</p></div>
+  <div class="nota extra"><p><b>Pigmento y tinta.</b> Pedir al proveedor la ficha del pigmento de aluminato de estroncio y la de la tinta de resaltador. Si el pigmento viene en polvo, usarlo en un recipiente cerrado; un objeto o una cinta ya fabricados evitan el polvo.</p></div>
 
 </section>
 
@@ -557,22 +565,22 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   </ol>
   <p class="parte"><span class="num">Parte 2</span> Desactivación por cloruro</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Colocar 5 mL de agua tónica en cuatro tubos y agregar 0; 0,1; 0,3 y 1,0 g de NaCl. Disolver y comparar la intensidad de la fluorescencia bajo la lámpara UV.<br><a class="ir no-print" href="#sim-cl">Agregar NaCl a los tubos virtuales →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Desgasificar el agua tónica agitándola en un vaso. Preparar cuatro tubos con agua tónica: uno con 5 mL y sin sal; otro con 5 mL y 0,1 g de NaCl; el tercero, con 0,5 mL del segundo y 4,5 mL de agua tónica; el cuarto, con 0,5 mL del tercero y 4,5 mL de agua tónica. Disolver, mezclar y comparar la intensidad de la fluorescencia bajo la lámpara UV.<br><a class="ir no-print" href="#sim-cl">Agregar NaCl a los tubos virtuales →</a></div></li>
   </ol>
   <p class="parte"><span class="num">Parte 3</span> Fosforescencia</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>En la oscuridad, iluminar durante 30 s tres zonas del pigmento fosforescente con luz roja, verde y azul (o UV), respectivamente. Apagar y comparar el brillo de cada zona. Registrar cuánto tiempo sigue siendo visible.<br><a class="ir no-print" href="#sim-pig">Cargar el pigmento virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Usar un pigmento guardado en la oscuridad desde el día anterior y esperar unos minutos a que los ojos se adapten. En la oscuridad, iluminar durante 30 s tres zonas del pigmento fosforescente con luz roja, verde y azul (o UV), respectivamente. Apagar y comparar el brillo de cada zona. Registrar cuánto tiempo sigue siendo visible.<br><a class="ir no-print" href="#sim-pig">Cargar el pigmento virtual →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Con esas masas de NaCl, los tres tubos con sal quedan casi apagados.</b> 0,1 g en 5 mL ya es 0,34 M. Con la constante publicada para quinina y cloruro (unos 119 M<sup>−1</sup> en ácido sulfúrico 0,05 M), la fluorescencia baja al 2,4 % con 0,1 g, al 0,8 % con 0,3 g y al 0,2 % con 1,0 g: a simple vista se distingue el tubo sin sal de los demás, pero es difícil ordenar los otros tres, como pide 42.8. Para ver una gradación alcanza con diluir: preparar el tubo de 0,1 g, pasar 0,5 mL a 4,5 mL de agua tónica (queda cerca del 20 %) y repetir la dilución con ese tubo (cerca del 71 %). Son valores estimados: el agua tónica no es ácido sulfúrico y esas concentraciones superan las de los ensayos publicados.</p></div>
-  <div class="nota extra obs"><p><b>La sal hace espuma en el agua tónica con gas.</b> Los granos disparan la salida del CO<sub>2</sub> y el tubo puede desbordar. Conviene desgasificarla antes, agitándola en un vaso, como indica el paso 2 del capítulo 49.</p></div>
-  <div class="nota extra obs"><p><b>El pigmento tiene que llegar descargado a la parte 3.</b> Si estuvo a la luz antes del paso 6, las tres zonas van a brillar, también la iluminada con rojo. Hay que guardarlo tapado desde el día anterior, o al menos varias horas. Además, los ojos tardan varios minutos en adaptarse a la oscuridad: sin esa espera, el tiempo visible da mucho más corto.</p></div>
-  <div class="nota extra obs"><p><b>Detalles de la figura 42.1.</b> Muestra el agua tónica en un vaso y el extracto en un erlenmeyer; el paso 2 los pide en tubos. El extracto se ve rojo solo bajo la lámpara UV: con luz blanca es verde. Si está muy concentrado, el rojo aparece solo en la cara que recibe la lámpara, porque el resto del extracto absorbe el UV y parte del rojo: en ese caso, diluirlo con etanol.</p></div>
+  <div class="nota extra"><p><b>Qué se espera en el paso 5.</b> 0,1 g en 5 mL es 0,34 M. Con la constante publicada para quinina y cloruro (unos 119 M<sup>−1</sup> en ácido sulfúrico 0,05 M), ese tubo conserva el 2,4 % de la fluorescencia; el diluido una vez, cerca del 20 %, y el diluido dos veces, cerca del 71 %. Son valores estimados: el agua tónica no es ácido sulfúrico y esas concentraciones superan las de los ensayos publicados.</p></div>
+  
+  
+  <div class="nota extra"><p><b>Sobre la figura 42.1.</b> El vaso y el erlenmeyer son solo ilustrativos: en el paso 2 se usan tubos iguales, para poder comparar. El extracto se ve rojo solo bajo la lámpara UV: con luz blanca es verde. Si está muy concentrado, el rojo aparece solo en la cara que recibe la lámpara, porque el resto del extracto absorbe el UV y parte del rojo: en ese caso, diluirlo con etanol.</p></div>
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="42.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 42</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
-  <p>Usar solo lámparas UV-A (luz negra); nunca lámparas germicidas UV-C, que dañan los ojos y la piel. No mirar directamente la lámpara ni dirigirla a los ojos de otras personas, y no iluminar la piel durante mucho tiempo. El etanol es inflamable: trabajar lejos de llamas. Residuos: las soluciones se descartan con abundante agua; el extracto alcohólico, en el frasco de solventes orgánicos (anexo A.3).</p>
+  <p>Usar solo lámparas UV-A (luz negra); nunca lámparas germicidas UV-C, que dañan los ojos y la piel. No mirar directamente la lámpara ni dirigirla a los ojos de otras personas, y no iluminar la piel durante mucho tiempo. El etanol es inflamable: trabajar lejos de llamas. Residuos: las soluciones se descartan con abundante agua; el extracto alcohólico, en el frasco de solventes orgánicos (anexo A.3), y también el papel de filtro mojado con etanol.</p>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿A dónde va cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada uno.</p></div>
@@ -602,10 +610,10 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 <tr class=cx><th scope="row">Papel sin blanqueador <span class=tag>Complementario</span></th><td><input id="c-pa2-b" data-guardar aria-label="Papel sin blanqueador: color con luz blanca"></td><td><input id="c-pa2-u" data-guardar aria-label="Papel sin blanqueador: color con luz UV"></td><td><input id="c-pa2-a" data-guardar aria-label="Papel sin blanqueador: ¿emite al apagar?"></td></tr>
 <tr class=cx><th scope="row">Agua destilada (control) <span class=tag>Complementario</span></th><td><input id="c-agu-b" data-guardar aria-label="Agua destilada (control): color con luz blanca"></td><td><input id="c-agu-u" data-guardar aria-label="Agua destilada (control): color con luz UV"></td><td><input id="c-agu-a" data-guardar aria-label="Agua destilada (control): ¿emite al apagar?"></td></tr>
 </tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 42.1:</b> Observaciones de fluorescencia y fosforescencia. Registrar aparte los resultados de la parte 2.</p>
+    <p class="cuadro-cap"><b>Cuadro 42.1:</b> Observaciones de fluorescencia y fosforescencia. Registrar aparte los resultados de la parte 2. Con filas para el agua destilada (control) y el papel sin blanqueador.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
-  <div class="nota extra obs"><p><b>Dos filas agregadas.</b> El cuadro no tiene lugar para el agua destilada, que es el control del paso 2, ni para el papel sin blanqueador, que sirve para comparar. Sin el control no se puede saber si un brillo es fluorescencia o luz de la propia lámpara.</p></div>
+  
   <div class="bloque-extra" style="margin-top:26px"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Parte 2: agua tónica con NaCl</h3>
     <div data-informe="Parte 2: desactivación por cloruro" data-orden="2"><div class="tabla-wrap"><table class="reg" id="tabla-cl"><thead><tr><th>Tubo</th><th>NaCl en 5 mL (g)</th><th>[Cl<sup>−</sup>] (mol/L)</th><th>Intensidad observada</th><th>Orden (1 = más intenso)</th></tr></thead><tbody></tbody></table></div></div>
@@ -618,16 +626,16 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="42.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 42</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>Calcular la energía de los fotones absorbidos y emitidos por cada sustancia, con las longitudes de onda de tabla.</p>
-  <p><b>Ejemplo.</b> La quinina absorbe a 350 nm (<i>E</i> = 1240/350 = 3,54 eV) y emite a 450 nm (<i>E</i> = 1240/450 = 2,76 eV). En cada ciclo se pierden como calor unos 0,79 eV, el 22 % de la energía absorbida.</p>
+  <p>Calcular la energía de los fotones absorbidos y emitidos por cada sustancia, con las longitudes de onda de la tabla que sigue al ejemplo.</p>
+  <p><b>Ejemplo.</b> La quinina absorbe a 350 nm (<i>E</i> = 1240/350 = 3,54 eV) y emite a 450 nm (<i>E</i> = 1240/450 = 2,76 eV). En cada ciclo que termina en emisión se pierden como calor unos 0,79 eV, el 22 % de la energía absorbida.</p>
   <p>La práctica es cualitativa; las comparaciones de intensidad son subjetivas. Conviene que las observe siempre la misma persona, con el mismo fondo oscuro y a la misma distancia de la lámpara. La luz visible que emiten muchas lámparas UV económicas puede confundirse con fluorescencia: por eso se incluye el tubo de agua destilada como control.</p>
-  <div class="nota extra obs"><p><b>0,79 y no 0,78.</b> Si se restan los valores ya redondeados (3,54 − 2,76) da 0,78 eV. El 0,79 del ejemplo es correcto: sale de restar sin redondear (3,543 − 2,756 = 0,787).</p></div>
-  <div class="nota extra obs"><p><b>El 22 % corresponde a los ciclos que terminan en luz.</b> No todas las moléculas excitadas emiten: en ácido sulfúrico, la quinina emite unos 55 fotones por cada 100 que absorbe (rendimiento cuántico 0,546). Los demás ciclos pierden toda su energía como calor, así que en total se pierde cerca del 58 %. Además, con la lámpara de 365 nm el fotón absorbido tiene 3,40 eV, no 3,54.</p></div>
+  <div class="nota extra"><p><b>0,79 y no 0,78.</b> Si se restan los valores ya redondeados (3,54 − 2,76) da 0,78 eV. El 0,79 del ejemplo es correcto: sale de restar sin redondear (3,543 − 2,756 = 0,787).</p></div>
+  <div class="nota extra"><p><b>El 22 % corresponde a los ciclos que terminan en luz.</b> No todas las moléculas excitadas emiten: en ácido sulfúrico, la quinina emite unos 55 fotones por cada 100 que absorbe (rendimiento cuántico 0,546). Los demás ciclos pierden toda su energía como calor, así que en total se pierde cerca del 58 %. Además, con la lámpara de 365 nm el fotón absorbido tiene 3,40 eV, no 3,54.</p></div>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Longitudes de onda de tabla</h3>
-    <p class="note">El manual da solo las de la quinina. Estas son de la bibliografía y cambian algunos nanómetros según el solvente.</p>
+    <p class="note">La práctica da solo las de la quinina. Estas son de la bibliografía y cambian algunos nanómetros según el solvente.</p>
     <div class="tabla-wrap"><table class="reg" id="tabla-ref"><thead><tr><th>Sustancia</th><th>Absorbe (nm)</th><th>Emite (nm)</th><th>Fuente</th></tr></thead><tbody>
-    <tr><td>Quinina</td><td>350</td><td>450</td><td>Manual, 42.1</td></tr>
+    <tr><td>Quinina</td><td>350</td><td>450</td><td>Sección 42.1</td></tr>
     <tr><td>Fluoresceína</td><td>490</td><td>514</td><td>AAT Bioquest, en agua</td></tr>
     <tr><td>Clorofila a</td><td>430 y 662</td><td>673</td><td>Wikipedia (absorción en éter)</td></tr>
     <tr><td>Resaltador amarillo (piranina)</td><td>460</td><td>510</td><td>Nandi y Amdursky, 2022</td></tr>
@@ -684,7 +692,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo II (Fisicoquímica), capítulo 42, pp. 167–170, y anexo A.3. Gerardo Adrián Pozzi. Diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -692,7 +700,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -782,7 +790,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1353,9 +1361,9 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
 /* practicas/FQ-042-fluorescencia-y-fosforescencia/practica.js */
 /* =========================================================
    FQ-042 · Fluorescencia y fosforescencia
-   (Tomo II, capítulo 42; en el manual, FQ-CUA-003) — recursos propios.
+   (Tomo II, capítulo 42; en la práctica, FQ-CUA-003) — recursos propios.
    Todo lo que se arma aquí es material complementario, salvo el
-   redibujo de la figura 42.1; el texto del manual está en index.html.
+   redibujo de la figura 42.1; el texto de la práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1430,7 +1438,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   const resalt = '<g transform="rotate(-38 50 74)"><rect x="8" y="60" width="62" height="28" rx="6" fill="#D8EF2B" stroke="#7C8A12" stroke-width="2"/><path d="M70 64 L84 68 V80 L70 84 Z" fill="#5F6E10"/><path d="M84 70 L93 71 V77 L84 78 Z" fill="#E7FF3A" stroke="#7C8A12"/></g>';
   const discoG = '<ellipse cx="50" cy="94" rx="36" ry="14" fill="#A9D8A0" stroke="#4E8A52" stroke-width="2"/><path d="M14 80 V94 M86 80 V94" stroke="#4E8A52" stroke-width="2"/><rect x="15" y="80" width="70" height="14" fill="#A9D8A0"/><ellipse cx="50" cy="80" rx="36" ry="14" fill="#DDF3CC" stroke="#4E8A52" stroke-width="2"/>';
   const papelF = '<circle cx="50" cy="76" r="40" fill="#fff" stroke="#8A9BA5" stroke-width="2"/><path d="M50 36 V116 M10 76 H90" stroke="#C9D3D8" stroke-dasharray="5 4"/>';
-  $('#galeria-materiales').innerHTML = [[null, 'Linterna de luz negra (UV-A)', linterna('#7A3FE0')], [null, 'LED rojo', linterna('#E0281E')], [null, 'LED verde', linterna('#1FA83C')], [null, 'LED azul', linterna('#2468F0')], ['tubo', 'Tubos de ensayo y gradilla'], ['mortero', 'Mortero'], ['embudo', 'Embudo'], [null, 'Papel de filtro', papelF], [null, 'Pigmento fosforescente', discoG], [null, 'Resaltadores', resalt], [null, 'Papel blanco común', hoja('#fff')], [null, 'Papel sin blanqueador', hoja('#E4D3AE')]]
+  $('#galeria-materiales').innerHTML = [[null, 'Linterna de luz negra (UV-A)', linterna('#7A3FE0')], [null, 'LED rojo', linterna('#E0281E')], [null, 'LED verde', linterna('#1FA83C')], [null, 'LED azul', linterna('#2468F0')], ['tubo', 'Tubos de ensayo y gradilla'], ['mortero', 'Mortero'], ['embudo', 'Embudo'], [null, 'Papel de filtro', papelF], [null, 'Pigmento fosforescente', discoG], [null, 'Resaltadores', resalt], [null, 'Papel blanco común', hoja('#fff')], [null, 'Papel sin blanqueador', hoja('#E4D3AE')], ['balanzaDigital', 'Balanza'], ['pipetaGraduada', 'Pipetas para 0,5 y 5 mL'], ['probeta', 'Probeta'], [null, 'Cronómetro', '<circle cx="50" cy="78" r="36" fill="#fff" stroke="#33424A" stroke-width="4"/><path d="M44 30 H56 M50 30 V42 M50 78 V54 M50 78 L64 86" stroke="#33424A" stroke-width="4" stroke-linecap="round"/>'], [null, 'Anteojos de seguridad', '<path d="M8 58 H92 V78 Q90 92 74 92 Q58 92 54 78 H46 Q42 92 26 92 Q10 92 8 78 Z" fill="#DCEFF7" stroke="#33424A" stroke-width="3"/><path d="M8 62 L2 52 M92 62 L98 52" stroke="#33424A" stroke-width="3"/>']]
     .map(([k, t, d]) => `<div>${d ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${d}</svg>` : LD.svg.pieza(k)}${t}</div>`).join('');
   const GHS = {
     GHS02: ['Llama', '<path d="M20 30 C13 30 12 23 16 19 C16 22 18 23 19 22 C17 17 20 12 23 10 C22 15 27 17 27 23 C27 27 24 30 20 30 Z" fill="#16222A"/><rect x="12" y="30" width="16" height="2" fill="#16222A"/>'],
@@ -1470,7 +1478,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     const R = [['Extracto de clorofila en etanol', 'sol', 'Es un solvente no halogenado (cuadro A.4): inflamable, va a su frasco, lejos de llamas.'],
       ['Agua tónica con NaCl', 'pileta', 'Es una solución acuosa, sin metales pesados, en poca cantidad.'],
       ['Solución de fluoresceína', 'pileta', 'La sección 42.5 indica descartarla con abundante agua. Tiñe mucho: enjuagar bien la pileta.'],
-      ['Papel de filtro con restos de hojas y etanol', 'sol', 'No va a la basura mojado en etanol. El manual no lo menciona: juntarlo con los residuos de solventes, o consultar al docente.']];
+      ['Papel de filtro con restos de hojas y etanol', 'sol', 'No va a la basura mojado en etanol. Va con los residuos de solventes.']];
     $('#residuos').innerHTML = R.map((r, i) => `<label><span>${r[0]}</span><select data-i="${i}"><option value="">Elegir…</option>${Object.entries(DS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><b aria-hidden="true"></b></label>`).join('');
     $$('#residuos select').forEach(s => s.addEventListener('change', () => {
       const r = R[+s.dataset.i], ok = s.value === r[1], b = s.nextElementSibling;
@@ -1517,7 +1525,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
       <div class="grupo"><p class="g-t">Observación: <span id="ca-n" style="text-transform:none"></span></p>
         <div class="lect"><label class="campo">Qué color ves<select id="ca-col"><option value="">Elegir…</option>${VE.map(c => `<option>${c}</option>`).join('')}</select></label><button class="btn sm" type="button" id="ca-anotar">Anotar en el cuadro 42.1</button></div></div></div>
     <div class="explain fb-fijo" id="ca-fb" aria-live="polite"></div>
-    <p class="modelo"><b>Modelo.</b> Brillo proporcional a la luz que absorbe cada muestra en un tubo de 1,4 cm, por su rendimiento cuántico. <b>No son valores del manual:</b> los espectros de quinina, fluoresceína y clorofila a son de la base PhotochemCAD (los de fluoresceína y clorofila, corridos unos nanómetros para acercarlos al solvente de la práctica); la quinina se toma en 65 mg/L, un valor medido en dos aguas tónicas comerciales. Las concentraciones de clorofila, de tinta y de blanqueador, el espectro del pigmento y los colores en pantalla son ilustrativos. El extracto real tiene también clorofila b y carotenos.</p>`;
+    <p class="modelo"><b>Modelo.</b> Brillo proporcional a la luz que absorbe cada muestra en un tubo de 1,4 cm, por su rendimiento cuántico. <b>No son valores de la práctica:</b> los espectros de quinina, fluoresceína y clorofila a son de la base PhotochemCAD (los de fluoresceína y clorofila, corridos unos nanómetros para acercarlos al solvente de la práctica); la quinina se toma en 65 mg/L, un valor medido en dos aguas tónicas comerciales. Las concentraciones de clorofila, de tinta y de blanqueador, el espectro del pigmento y los colores en pantalla son ilustrativos. El extracto real tiene también clorofila b y carotenos.</p>`;
   const CA = Object.assign({ s: 'ton', luz: 'b', l: '365', amb: '1' }, LD.obtener('caja', {}));
   let caT = 0;                                            // segundos desde que se apagó (solo para el pigmento)
   let caCarga = 1;
@@ -1587,12 +1595,12 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="sim-grid"><div class="pila"><div class="escena osc" id="cl-fig"></div>
       <div class="botones"><button class="btn sm" type="button" id="cl-ver">Verificar el orden</button><button class="btn ghost sm" type="button" id="cl-borrar">Borrar el orden</button><button class="btn ghost sm" type="button" id="cl-pasar">Pasar a la tabla</button></div></div>
       <div class="pila"><div class="grupo"><p class="g-t" style="text-transform:none">NaCl en 5 mL de agua tónica (g)</p>
-        <div class="botones" style="margin-bottom:8px"><button class="btn ghost sm" type="button" data-m="0;0,1;0,3;1">Masas del manual</button><button class="btn ghost sm" type="button" data-m="0;0,001;0,01;0,1">Diluciones a la décima</button></div>
+        <div class="botones" style="margin-bottom:8px"><button class="btn ghost sm" type="button" data-m="0;0,001;0,01;0,1">Tubos del paso 5</button><button class="btn ghost sm" type="button" data-m="0;0,1;0,3;1">Masas mayores (hasta 1 g)</button></div>
         <div class="campos2" id="cl-m">${[0, 1, 2, 3].map(i => `<label class="campo">Tubo ${i + 1}<input inputmode="decimal" data-i="${i}"></label>`).join('')}</div></div>
       <figure class="grafico" id="cl-graf" style="margin:0"></figure></div></div>
     <div class="explain" id="cl-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Ecuación de Stern-Volmer: <i>F</i>/<i>F</i><sub>0</sub> = 1/(1 + <i>K</i>[Cl<sup>−</sup>]), con <i>K</i> = 119 M<sup>−1</sup>. <b>Del manual:</b> las masas y los 5 mL. <b>No es del manual:</b> <i>K</i>, medida en ácido sulfúrico 0,05 M (Barrow y Lentz, citados en <i>Journal of Chemical Education</i> 82, 2005, 302); otros valores publicados van de 107 a 130 M<sup>−1</sup> y dan la banda del gráfico. En agua tónica y con concentraciones altas el resultado es una estimación. Se supone que el ojo no ordena dos tubos que emiten menos del 3 % del primero, o que difieren en menos de 15 %; las “diluciones a la décima” son 0,1 g en 5 mL diluido dos veces con la misma agua tónica.</p>`;
-  let CL = LD.obtener('cloruro', null); if (!CL || CL.v !== 1) CL = { v: 1, m: ['0', '0,1', '0,3', '1'], p: [2, 0, 3, 1], o: [], ver: false };
+    <p class="modelo"><b>Modelo.</b> Ecuación de Stern-Volmer: <i>F</i>/<i>F</i><sub>0</sub> = 1/(1 + <i>K</i>[Cl<sup>−</sup>]), con <i>K</i> = 119 M<sup>−1</sup>. <b>Datos de la práctica:</b> los 5 mL y el tubo de 0,1 g. <b>Valor del modelo:</b> <i>K</i>, medida en ácido sulfúrico 0,05 M (Barrow y Lentz, citados en <i>Journal of Chemical Education</i> 82, 2005, 302); otros valores publicados van de 107 a 130 M<sup>−1</sup> y dan la banda del gráfico. En agua tónica y con concentraciones altas el resultado es una estimación. Se supone que el ojo no ordena dos tubos que emiten menos del 3 % del primero, o que difieren en menos de 15 %; los tubos del paso 5 son el de 0,1 g en 5 mL y sus dos diluciones a la décima con la misma agua tónica: 0,01 y 0,001 g en 5 mL.</p>`;
+  let CL = LD.obtener('cloruro', null); if (!CL || CL.v !== 1) CL = { v: 1, m: ['0', '0,001', '0,01', '0,1'], p: [2, 0, 3, 1], o: [], ver: false };
   const mezclar = () => { const a = [0, 1, 2, 3]; for (let i = 3; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const masa = i => { const m = leer(CL.m[i]); return m >= 0 && m <= 1.8 ? m : NaN; };
   function pintarCl() {
@@ -1627,7 +1635,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     CL.ver = true; LD.poner('cloruro', CL); pintarCl();
     const f = CL.o.map(k => FF(conc(masa(CL.p[k])))), F = f.slice().sort((a, b) => b - a);
     const bien = f.every((v, i) => i === 0 || v <= f[i - 1] + 1e-9), dudosos = F.some((v, i) => i > 0 && ((v < .03 && F[i - 1] < .03) || v / F[i - 1] > .85));
-    decirCl(`${bien ? '<b>El orden es correcto.</b>' : '<b>El orden no coincide.</b>'} De mayor a menor: ${F.map(v => num(100 * v, v < .1 ? 1 : 0) + ' %').join('; ')} de la fluorescencia sin sal. ${dudosos ? 'Pero en el laboratorio no se podría asegurar: hay tubos demasiado parecidos o casi apagados. Probá con las diluciones a la décima.' : 'Las diferencias son grandes: se pueden ordenar a simple vista.'}`, !bien);
+    decirCl(`${bien ? '<b>El orden es correcto.</b>' : '<b>El orden no coincide.</b>'} De mayor a menor: ${F.map(v => num(100 * v, v < .1 ? 1 : 0) + ' %').join('; ')} de la fluorescencia sin sal. ${dudosos ? 'Pero en el laboratorio no se podría asegurar: hay tubos demasiado parecidos o casi apagados. Probá con los tubos del paso 5.' : 'Las diferencias son grandes: se pueden ordenar a simple vista.'}`, !bien);
   });
   $('#cl-pasar').addEventListener('click', () => {
     if (!CL.ver) return decirCl('Primero verificá el orden: después se descubre qué tubo es cada uno.', 1);
@@ -1656,7 +1664,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
         <label class="campo" style="margin-top:8px"><span>Tiempo de iluminación: <b id="pi-ls"></b></span><input type="range" id="pi-t" min="5" max="120" step="5"></label>
         <div class="botones"><button class="btn sm" type="button" id="pi-go">Iluminar y apagar</button><button class="btn ghost sm" type="button" id="pi-pasar">Pasar a la tabla</button></div></div></div></div>
     <div class="explain" id="pi-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> La carga crece con el tiempo de iluminación hasta saturarse y el brillo decae aproximadamente como 1/<i>t</i>. <b>Del manual:</b> los tres colores y los 30 s. <b>No es del manual:</b> el pigmento se excita con luz de hasta unos 460 nm (medido a 10 K por el grupo LumiLab, Universidad de Gante). Son ilustrativos el brillo inicial, la ley de caída, la eficiencia de cada LED y los umbrales de visión (0,3 y 30 mcd/m<sup>2</sup>): sirve la comparación entre zonas, no los tiempos. En una linterna real también importan la potencia y la distancia.</p>`;
+    <p class="modelo"><b>Modelo.</b> La carga crece con el tiempo de iluminación hasta saturarse y el brillo decae aproximadamente como 1/<i>t</i>. <b>Datos de la práctica:</b> los tres colores y los 30 s. <b>Valor del modelo:</b> el pigmento se excita con luz de hasta unos 460 nm (medido a 10 K por el grupo LumiLab, Universidad de Gante). Son ilustrativos el brillo inicial, la ley de caída, la eficiencia de cada LED y los umbrales de visión (0,3 y 30 mcd/m<sup>2</sup>): sirve la comparación entre zonas, no los tiempos. En una linterna real también importan la potencia y la distancia.</p>`;
   function pintarPi() {
     const t = PI.lt === 0 ? 0 : 10 ** PI.lt, u = umbral(), W = 440, H = 250; let s = `<defs><filter id="pi-b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="${W}" height="${H}" fill="#05080B"/><rect x="20" y="60" width="400" height="120" rx="10" fill="#10181D" stroke="#26343D"/>`;
     PI.z.forEach((z, i) => {
@@ -1696,7 +1704,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <div class="sim-grid"><figure class="grafico" id="es-f" style="margin:0"></figure><figure class="grafico" id="es-n" style="margin:0"></figure></div>
     <div class="readouts" id="es-ro" style="margin-top:12px"></div>
     <div class="explain" id="es-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Cada curva está dibujada con su máximo en 1. La altura de la emisión sigue a la luz absorbida; su forma no cambia con la luz incidente. <b>Del manual:</b> la ecuación 42.1 y los 350 y 450 nm de la quinina. <b>No son del manual:</b> los espectros de quinina, fluoresceína y clorofila a (base PhotochemCAD, con pocos puntos y corridos unos nanómetros los dos últimos) y los de piranina, blanqueador y pigmento, que son bandas ilustrativas ubicadas en los máximos publicados.</p>`;
+    <p class="modelo"><b>Modelo.</b> Cada curva está dibujada con su máximo en 1. La altura de la emisión sigue a la luz absorbida; su forma no cambia con la luz incidente. <b>Datos de la práctica:</b> la ecuación 42.1 y los 350 y 450 nm de la quinina. <b>Valores del modelo:</b> los espectros de quinina, fluoresceína y clorofila a (base PhotochemCAD, con pocos puntos y corridos unos nanómetros los dos últimos) y los de piranina, blanqueador y pigmento, que son bandas ilustrativas ubicadas en los máximos publicados.</p>`;
   function pintarEsp() {
     const s = SUS[$('#es-s').value], l = +$('#es-r').value; let m = 0; for (let x = 300; x <= 700; x++) m = Math.max(m, s.a(x));
     const pa = s.a(l) / m, E = ejes({ H: 300, x0: 40, x1: 508, y0: 236, y1: 24, xa: 300, xb: 700, ya: 0, yb: 1, py: .25, px: 50, dy: 2, dx: 0, tx: 'Longitud de onda (nm)', ty: 'Intensidad relativa', fy: null });
@@ -1724,7 +1732,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
     <label class="campo"><span>Tiempo desde que se apagó la lámpara: <b id="ta-l"></b></span><input type="range" id="ta-r" min="-10" max="5" step="0.05" value="-8"></label>
     <figure class="grafico ancho" id="ta-f" style="margin:12px 0 0"></figure>
     <div class="explain" id="ta-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Quinina: caída exponencial con un tiempo de vida de 19,3 ns (<i>Journal of Chemical Education</i> 82, 2005, 302); con cloruro 0,034 M, el tiempo se acorta en el mismo factor que el brillo. Pigmento: la misma ley ilustrativa del simulador anterior. <b>El manual</b> dice “unos nanosegundos” para la fluorescencia y “segundos, minutos u horas” para la fosforescencia.</p>`;
+    <p class="modelo"><b>Modelo.</b> Quinina: caída exponencial con un tiempo de vida de 19,3 ns (<i>Journal of Chemical Education</i> 82, 2005, 302); con cloruro 0,034 M, el tiempo se acorta en el mismo factor que el brillo. Pigmento: la misma ley ilustrativa del simulador anterior. En 42.1 se habla de “unos nanosegundos” para la fluorescencia y “segundos, minutos u horas” para la fosforescencia.</p>`;
   function pintarTau() {
     const lt = +$('#ta-r').value, t = 10 ** lt, tq = 19.3e-9, fc = FF(.0342), F = [[x => 100 * Math.exp(-(10 ** x) / tq), '#2F64A3', 'quinina'], [x => 100 * Math.exp(-(10 ** x) / (tq * fc)), '#C9801B', 'quinina con Cl⁻ 0,034 M'], [x => 100 * decae(1, 10 ** x), '#1E8A4C', 'pigmento']];
     const N = { '-9': '1 ns', '-6': '1 µs', '-3': '1 ms', 0: '1 s', 3: '17 min' }, E = ejes({ H: 300, x0: 56, x1: 744, y0: 236, y1: 40, xa: -10, xb: 5, ya: 0, yb: 100, py: 25, px: 1, dy: 0, tx: 'Tiempo desde que se apagó la lámpara (escala logarítmica)', ty: 'Brillo (%)', fx: v => N[v] || '' });
@@ -1737,7 +1745,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   /* =======================================================
      Tablas de las partes 2 y 3, energías y escala
      ======================================================= */
-  $('#tabla-cl tbody').innerHTML = [0, 1, 2, 3].map(i => `<tr><th scope="row">${i + 1}</th><td><input id="cl-g${i}" data-guardar inputmode="decimal" value="${['0', '0,1', '0,3', '1,0'][i]}" aria-label="NaCl del tubo ${i + 1}"></td><td class="num" id="cl-c${i}"></td><td><input id="cl-i${i}" data-guardar aria-label="Intensidad del tubo ${i + 1}"></td><td><input id="cl-o${i}" data-guardar inputmode="numeric" aria-label="Orden del tubo ${i + 1}"></td></tr>`).join('');
+  $('#tabla-cl tbody').innerHTML = [0, 1, 2, 3].map(i => `<tr><th scope="row">${i + 1}</th><td><input id="cl-g${i}" data-guardar inputmode="decimal" value="${['0', '0,001', '0,01', '0,1'][i]}" aria-label="NaCl del tubo ${i + 1}"></td><td class="num" id="cl-c${i}"></td><td><input id="cl-i${i}" data-guardar aria-label="Intensidad del tubo ${i + 1}"></td><td><input id="cl-o${i}" data-guardar inputmode="numeric" aria-label="Orden del tubo ${i + 1}"></td></tr>`).join('');
   $('#tabla-pig tbody').innerHTML = Object.entries({ roja: 'Roja', verde: 'Verde', azul: 'Azul', uv: 'UV-A' }).map(([k, n]) => `<tr><th scope="row">${n}</th><td><input id="pg-b-${k}" data-guardar aria-label="Brillo con luz ${n}"></td><td><input id="pg-t-${k}" data-guardar aria-label="Tiempo visible con luz ${n}"></td></tr>`).join('');
   const NE = [['ton', 'Quinina', '350', '3,54', '450', '2,76', '22'], ['flu', 'Fluoresceína'], ['clo', 'Clorofila'], ['res', 'Resaltador'], ['pap', 'Papel blanco'], ['pig', 'Pigmento']];
   $('#tabla-e tbody').innerHTML = NE.map(r => `<tr><th scope="row">${r[1]}</th>${['la', 'ea', 'le', 'ee', 'p'].map((c, j) => `<td><input id="e-${c}-${r[0]}" data-guardar inputmode="decimal" value="${r[j + 2] || ''}" aria-label="${r[1]}: ${['longitud de onda absorbida', 'energía absorbida', 'longitud de onda emitida', 'energía emitida', 'pérdida porcentual'][j]}"></td>`).join('')}</tr>`).join('');
@@ -1797,7 +1805,7 @@ table.reg th .tag{display:inline-block;font-size:11px;padding:1px 7px}
   })();
 
   if (CA.luz === 'a') caT = 600;
-  pintarCaja(); decirCaja(); pintarCl(); decirCl(CL.ver ? 'Este orden ya está verificado. Podés pasarlo a la tabla o empezar otro.' : 'Empezá con las masas del manual: ¿se pueden ordenar los cuatro tubos?'); pintarPi(); if (PI.on) resumenPi(); else decirPi('Iluminá las tres zonas y apagá. ¿Cuál brilla más?'); pintarEsp(); pintarTau(); concs(); escala();
+  pintarCaja(); decirCaja(); pintarCl(); decirCl(CL.ver ? 'Este orden ya está verificado. Podés pasarlo a la tabla o empezar otro.' : 'Ordená los tubos del paso 5. Después probá con las masas mayores: ¿se pueden ordenar?'); pintarPi(); if (PI.on) resumenPi(); else decirPi('Iluminá las tres zonas y apagá. ¿Cuál brilla más?'); pintarEsp(); pintarTau(); concs(); escala();
 })();
 
 </script>

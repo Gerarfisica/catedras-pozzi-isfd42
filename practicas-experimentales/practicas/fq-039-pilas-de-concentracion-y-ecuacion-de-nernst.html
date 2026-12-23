@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -476,7 +484,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -495,7 +503,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
   <div class="in">
     <p class="serie"><b>FQ-039</b><span>Fisicoquímica</span><span>·</span><span>Laboratorio digital</span></p>
     <p class="cat">Manual Integral de Prácticas Experimentales de Química</p>
-    <p class="cat">Tomo II · Capítulo 39 · <span style="white-space:nowrap">Código en el manual: FQ-ELE-006</span></p>
+    <p class="cat">Tomo II · Capítulo 39 · <span style="white-space:nowrap">Código del capítulo: FQ-ELE-006</span></p>
     <h1>Pilas de concentración y ecuación de Nernst</h1>
   </div>
   <div class="pie">
@@ -521,7 +529,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
   </div>
   <p>Para el cobre, <i>z</i> = 2: la f.e.m. aumenta 29,6 mV por cada factor 10 de diferencia de concentración. Las pilas de concentración son la base de los electrodos selectivos de iones y explican, por ejemplo, el potencial de membrana de las células nerviosas.</p>
   <div class="nota extra">
-    <p><b>Con el anexo A.8.</b> Allí la ecuación aparece como <i>E</i> = <i>E</i>° − (0,0592/<i>n</i>) log <i>Q</i>. Es la misma: en esta pila <i>E</i>° = 0 y <i>Q</i> = <i>c</i><sub>1</sub>/<i>c</i><sub>2</sub>. El anexo y la figura 39.1 llaman <i>n</i> a lo que el capítulo llama <i>z</i>.</p>
+    <p><b>Con el anexo A.8.</b> La ecuación también se escribe como <i>E</i> = <i>E</i>° − (0,0592/<i>n</i>) log <i>Q</i>. Es la misma: en esta pila <i>E</i>° = 0 y <i>Q</i> = <i>c</i><sub>1</sub>/<i>c</i><sub>2</sub>. <i>n</i> y <i>z</i> son lo mismo.</p>
   </div>
   <div class="nota extra">
     <p><b>Para explorar.</b> El <a href="#sim-nernst">explorador de Nernst</a> compara la pila de cobre con un electrodo de pH y con el potencial del K<sup>+</sup> en una neurona.</p>
@@ -542,22 +550,20 @@ svg.gr-caja{overflow:hidden;max-width:none}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="39.3, 39.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 39</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Vasos de precipitados de 50 mL, láminas o alambres de cobre lijados, tiras de papel de filtro (puente salino), voltímetro de alta impedancia (multímetro digital, escala de 200 mV), cables con pinzas cocodrilo, matraces aforados y pipetas.</p>
+  <p><b>Materiales.</b> Vasos de precipitados de 50 mL, láminas o alambres de cobre lijados, tiras de papel de filtro (puente salino), voltímetro de alta impedancia (multímetro digital, escala de 200 mV), cables con pinzas cocodrilo, matraces aforados de 100 mL y pipetas de 10 mL, termómetro, lija, guantes y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Sulfato de cobre(II) 1,0 M, nitrato de potasio saturado (para el puente salino) y agua destilada.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Lo que falta en la lista.</b> (1) El termómetro: el cuadro 39.1 pide la temperatura y el factor 0,0592 V depende de ella. (2) La lija para los electrodos, que aparece en la figura 39.1. (3) El volumen de los matraces: con matraces de 100 mL, cada dilución de 1 en 10 lleva 10 mL de la solución anterior.</p>
-  </div>
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 39.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 39.10</span></h3>
   <div class="fds-grid">
     <article class="fds">
       <h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4>
-      <dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd>
+      <dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl>
     </article>
     <article class="fds">
@@ -573,9 +579,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl>
     </article>
   </div>
-  <div class="nota extra obs">
-    <p><b>Sulfato de cobre: revisar el peligro ocular.</b> La <a href="https://deca.upc.edu/en/laboratories/latem/security/reactius-quimics/copper-ii-sulfate-pentahydrate-panreac.pdf" target="_blank" rel="noopener">ficha de Panreac</a> (revisión del 7/7/2025) lo clasifica con H318, provoca lesiones oculares graves, y con el pictograma GHS05 (corrosión), en lugar de H319. Es la misma observación que en QGI-009 y QGI-017. Los anteojos de seguridad no son opcionales.</p>
-  </div>
+  
   <div class="nota extra">
     <p><b>Qué dicen los códigos.</b> H272: puede agravar un incendio; comburente. H302: nocivo en caso de ingestión. H315: provoca irritación cutánea. H319: provoca irritación ocular grave. H410: muy tóxico para los organismos acuáticos, con efectos duraderos. De la tercera ficha, acá solo se usa cobre en láminas o alambre.</p>
   </div>
@@ -587,21 +591,17 @@ svg.gr-caja{overflow:hidden;max-width:none}
     <div class="fig391" id="fig391"></div>
     <figcaption><b>Figura 39.1:</b> Pila de concentración.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Los 59 mV del visor son el valor calculado, no el que vas a leer.</b> La figura está redibujada con los números del original. Con soluciones reales 0,010 y 1,00 M se esperan unos 30 mV: el motivo está en la observación principal de <a href="#calculos">Cálculos</a>. No es un error de tu montaje.</p>
-  </div>
+  <div class="nota extra"><p><b>Los 30 mV del visor no son los de la ecuación 39.3.</b> Con concentraciones, la ecuación da 59 mV. Con soluciones reales 0,010 y 1,00 M se esperan unos 30 mV: el motivo está en <a href="#calculos">Cálculos</a>.</p></div>
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Preparar por diluciones sucesivas de 1 en 10 soluciones de CuSO<sub>4</sub> 0,1; 0,01; 0,001 y 0,0001 M.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Preparar por diluciones sucesivas de 1 en 10 soluciones de CuSO<sub>4</sub> 0,1; 0,01; 0,001 y 0,0001 M: llevar 10 mL de la solución anterior a 100 mL con agua destilada.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Colocar en un vaso la solución 1,0 M (semicelda de referencia) y en otro, la solución 0,1 M. Sumergir un electrodo de cobre en cada uno.</div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Unir los vasos con una tira de papel de filtro embebida en KNO<sub>3</sub> saturado. Conectar el voltímetro y registrar la lectura cuando se estabilice, indicando qué electrodo es el positivo.<br><a class="ir no-print" href="#sim-mesada">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir con cada una de las otras soluciones, usando una tira de papel nueva cada vez y enjuagando el electrodo.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Repetir con cada una de las otras soluciones, usando una tira de papel nueva cada vez y enjuagando el electrodo de la solución diluida con agua destilada. El electrodo de referencia se marca y no se cambia de vaso.</div></li>
   </ol>
 
-  <div class="nota extra obs">
-    <p><b>Qué enjuague importa más.</b> El paso 4 dice «el electrodo», sin aclarar cuál. Si cada electrodo se queda siempre en su lado, la solución siguiente es más diluida y el arrastre pesa poco: 0,05 mL de la 0,001 M en 30 mL de la 0,0001 M la cambian un 1,5 %. El problema aparece si se <b>intercambian</b> los electrodos: 0,05 mL de la solución 1,0 M llevan la 0,0001 M a 0,0018 M y la f.e.m. baja unos 30 mV. Conviene marcar cuál es el de referencia y no cambiarlo de vaso. Lo mismo vale para la tira de papel. (Los 0,05 mL y los 30 mL son valores supuestos.)</p>
-  </div>
+  <div class="nota extra"><p><b>Qué enjuague importa más.</b> Si cada electrodo queda siempre en su lado, el arrastre pesa poco: 0,05 mL de la solución 0,001 M en 30 mL de la 0,0001 M la cambian un 1,5 %. Si se <b>intercambian</b>, la f.e.m. de la más diluida baja unos 30 mV. Lo mismo vale para la tira de papel. (Los 0,05 mL y los 30 mL son valores supuestos.)</p></div>
   <div class="nota extra">
     <p><b>El signo.</b> El multímetro muestra un valor positivo cuando el cable rojo está en el electrodo positivo. Si aparece un signo menos, el positivo es el otro: anotá cuál es y registrá el valor absoluto.</p>
   </div>
@@ -616,7 +616,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de los párrafos anteriores.</figcaption>
   </figure>
   <div class="bloque-anexo nota extra">
-    <p><b>Qué dice el anexo A.3 sobre los metales pesados.</b> «Llevar a pH 9 a 10 con NaOH o con carbonato de sodio, dejar decantar los hidróxidos, separar y entregar el sólido. El sobrenadante se controla antes de descartarlo.» Lo realiza o supervisa el docente. Las tiras de papel también quedan con cobre: conviene juntarlas en una bolsa rotulada y húmedas, porque el papel seco con nitrato arde con facilidad (esto último no está en el manual).</p>
+    <p><b>Qué dice el anexo A.3 sobre los metales pesados.</b> «Llevar a pH 9 a 10 con NaOH o con carbonato de sodio, dejar decantar los hidróxidos, separar y entregar el sólido. El sobrenadante se controla antes de descartarlo.» Lo realiza o supervisa el docente. Las tiras de papel también quedan con cobre: conviene juntarlas en una bolsa rotulada y húmedas, porque el papel seco con nitrato arde con facilidad.</p>
   </div>
 </section>
 
@@ -634,7 +634,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
   <div data-informe="Cuadro 39.1: F.e.m. de las pilas de concentración" data-orden="1">
     <div class="tabla-wrap">
       <table class="reg" id="cuadro-39-1" style="min-width:600px">
-        <thead><tr><th><i>c</i><sub>1</sub> (M)</th><th>log(<i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>)</th><th><i>E</i> medida (mV)</th><th><i>E</i> teórica (mV)</th><th>Electrodo positivo</th></tr></thead>
+        <thead><tr><th><i>c</i><sub>1</sub> (M)</th><th>log(<i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>)</th><th><i>E</i> medida (mV)</th><th><i>E</i> teórica a 25 °C, con concentraciones (mV)</th><th>Electrodo positivo</th></tr></thead>
         <tbody id="c391"></tbody>
       </table>
     </div>
@@ -645,9 +645,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
     <button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button>
   </div>
   <p class="note no-print">“Traer” completa solo las celdas vacías: lo que midas en la mesada real va primero.</p>
-  <div class="nota extra obs">
-    <p><b>La columna teórica vale a 25 °C y supone soluciones ideales.</b> A 15 °C el factor es 57,2 mV y no 59,2 (3 % menos): la última fila pasa de 118,4 a 114,3 mV. Es una corrección chica frente a la de las actividades.</p>
-  </div>
+  <div class="nota extra"><p><b>Si la temperatura no es de 25 °C.</b> A 15 °C el factor es 57,2 mV y no 59,2 (3 % menos): la última fila pasa de 118,4 a 114,3 mV. Es una corrección chica frente a la de las actividades.</p></div>
 
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="2" style="margin-top:24px">
     <label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
@@ -659,23 +657,20 @@ svg.gr-caja{overflow:hidden;max-width:none}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 39</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Ajustar la recta <i>E</i> = <i>a</i> log(<i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>) + <i>b</i> y calcular <i>z</i> = 0,0592/<i>a</i> (con <i>a</i> en volts).</p>
   <div class="ejemplo">
-    <p><b>Ejemplo.</b> Si las f.e.m. son 26, 54, 80 y 104 mV, la pendiente es de unos 26 mV por década, y <i>z</i> = 59,2/26 = 2,3 ≈ 2.</p>
+    <p><b>Ejemplo.</b> Si las f.e.m. son 13, 30, 52 y 79 mV, la pendiente es de unos 22 mV por década, y <i>z</i> = 59,2/22 = 2,7. El ion tiene <i>z</i> = 2: el valor sale mayor porque la ecuación usa concentraciones y no actividades.</p>
   </div>
   <p><b>Fuentes de error:</b> la ecuación usa concentraciones y no actividades (en la solución 1 M, la actividad del Cu<sup>2+</sup> es mucho menor que la concentración, lo que reduce la f.e.m. medida); potencial de unión líquida en el puente salino; electrodos oxidados; voltímetro de baja impedancia; y soluciones muy diluidas contaminadas.</p>
 
-  <div class="nota extra obs">
-    <p><b>El efecto de las actividades es mucho mayor que el del ejemplo (observación principal).</b> El manual lo nombra como fuente de error, pero no dice cuánto pesa. En CuSO<sub>4</sub> 1,0 M el coeficiente de actividad medio es de unos 0,04; en 0,0001 M, de unos 0,90 (calculados con la <a href="https://eprints.whiterose.ac.uk/102328/3/Journal_Paper_JCED_Revf.pdf" target="_blank" rel="noopener">ecuación de Pitzer</a>). Con esos valores se esperan unos <b>13, 30, 52 y 79 mV</b>, no 26, 54, 80 y 104.</p>
-    <p>La recta ajustada a esos cuatro valores tiene una pendiente de 21,8 mV por década, y <i>z</i> = 59,2/21,8 = 2,7, que redondeado daría 3. Una medición bien hecha puede entonces parecer equivocada. Además, la ordenada queda en −11 mV en lugar de cero. Son valores esperados, no medidos: el potencial de unión líquida puede correrlos algunos milivolts.</p>
-  </div>
+  <div class="nota extra"><p><b>De dónde salen los valores del ejemplo.</b> En CuSO<sub>4</sub> 1,0 M el coeficiente de actividad medio es de unos 0,04; en 0,0001 M, de unos 0,90 (calculados con la <a href="https://eprints.whiterose.ac.uk/102328/3/Journal_Paper_JCED_Revf.pdf" target="_blank" rel="noopener">ecuación de Pitzer</a>). Por eso los puntos no siguen una recta que pase por el origen: la ordenada queda en unos −11 mV. Son valores esperados, no medidos: el potencial de unión líquida puede correrlos algunos milivolts.</p></div>
   <div class="bloque-extra">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Concentración frente a actividad</h3>
-    <div class="tabla-wrap"><table class="reg" id="act-tabla" style="min-width:600px"><thead><tr><th><i>c</i> (M)</th><th>γ<sub>±</sub></th><th><i>a</i> = γ<sub>±</sub><i>c</i></th><th><i>E</i> teórica (mV)</th><th><i>E</i> con actividades (mV)</th><th>Ejemplo de 39.7 (mV)</th></tr></thead><tbody></tbody></table></div>
+    <div class="tabla-wrap"><table class="reg" id="act-tabla" style="min-width:600px"><thead><tr><th><i>c</i> (M)</th><th>γ<sub>±</sub></th><th><i>a</i> = γ<sub>±</sub><i>c</i></th><th><i>E</i> teórica (mV)</th><th><i>E</i> con actividades (mV)</th><th>Ejemplo (mV)</th></tr></thead><tbody></tbody></table></div>
     <div class="grafico" id="act-graf" style="margin-top:12px"></div>
     <p class="note" style="margin-top:10px">La curva naranja se separa de la recta en las soluciones concentradas y tiende a ser paralela a ella en las diluidas. <i>E</i> con actividades = 29,6 mV × log(<i>a</i><sub>2</sub>/<i>a</i><sub>1</sub>), a 25 °C, tomando la molaridad igual a la molalidad y sin unión líquida.</p>
   </div>
   <div class="nota extra">
-    <p><b>Cómo acercarse a los 29,6 mV.</b> Si las dos semiceldas tienen la misma fuerza iónica, los coeficientes de actividad casi se cancelan. Se logra con soluciones de cobre de 0,01 M o menos, preparadas todas en KNO<sub>3</sub> 1 M en lugar de agua. No está en el manual: consultalo con tu docente antes de probarlo.</p>
+    <p><b>Cómo acercarse a los 29,6 mV.</b> Si las dos semiceldas tienen la misma fuerza iónica, los coeficientes de actividad casi se cancelan. Se logra con soluciones de cobre de 0,01 M o menos, preparadas todas en KNO<sub>3</sub> 1 M en lugar de agua. Consultalo con tu docente antes de probarlo.</p>
   </div>
 
   <div class="pregunta" data-informe="Análisis de las fuentes de error (39.7)" data-orden="5">
@@ -709,7 +704,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
     <li class="pregunta"><label for="q2">¿Qué electrodo es el ánodo? ¿Qué ocurriría con las concentraciones si la pila funcionara mucho tiempo?</label><textarea id="q2" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Usá el <a href="#sim-descarga">segundo simulador</a>: mirá qué electrodo se adelgaza y a qué valor llega cada solución.</p></details></li>
     <li class="pregunta"><label for="q3">¿Qué valor de <i>z</i> se obtuvo? ¿Qué significa?</label><textarea id="q3" data-guardar></textarea>
-      <details><summary>Pista (complementaria)</summary><p>Escribí la semirreacción del cobre y contá los electrones. Si obtuviste un valor entre 2 y 3, revisá la observación principal de <a href="#calculos">Cálculos</a> antes de redondear.</p></details></li>
+      <details><summary>Pista (complementaria)</summary><p>Escribí la semirreacción del cobre y contá los electrones. Si obtuviste un valor entre 2 y 3, releé el ejemplo de <a href="#calculos">Cálculos</a> antes de redondear.</p></details></li>
     <li class="pregunta"><label for="q4">¿Por qué la pendiente experimental suele ser menor que la teórica?</label><textarea id="q4" data-guardar></textarea>
       <details><summary>Pista (complementaria)</summary><p>Con el voltímetro digital y electrodos lijados, compará en la <a href="#sim-mesada">mesada</a> las soluciones reales con las ideales.</p></details></li>
     <li class="pregunta"><label for="q5">¿Cómo funciona un electrodo de pH desde el punto de vista de la ecuación de Nernst?</label><textarea id="q5" data-guardar></textarea>
@@ -740,7 +735,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 39, pp. 155–158, y anexos A.3, A.5, A.8 y A.10. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -748,7 +743,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -838,7 +833,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1281,8 +1276,8 @@ svg.gr-caja{overflow:hidden;max-width:none}
 /* =========================================================
    FQ-039 · Pilas de concentración y ecuación de Nernst
    (Tomo II, capítulo 39) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1301,7 +1296,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
   /* =======================================================
      Datos y modelo
      ======================================================= */
-  const R = 8.314, F = 96485, MCU = 63.55, VOL = 30;                  // VOL: mL en cada vaso (supuesto; el manual no lo indica)
+  const R = 8.314, F = 96485, MCU = 63.55, VOL = 30;                  // VOL: mL en cada vaso (supuesto; la práctica no lo indica)
   const CS = [0.1, 0.01, 0.001, 0.0001], TEO = [29.6, 59.2, 88.8, 118.4], EJ = [26, 54, 80, 104];
   const CT = ['0,1', '0,01', '0,001', '0,0001'];
   /** Factor 2,303RT/F en mV, a T °C (59,2 a 25 °C). */
@@ -1411,11 +1406,12 @@ svg.gr-caja{overflow:hidden;max-width:none}
     ['Matraz aforado', LD.svg.pieza('matrazAforado')],
     ['Pipeta aforada', LD.svg.pieza('pipetaAforada')]
   ].map(([t, g]) => `<div>${g}${esc(t)}</div>`).join('');
+  $('#galeria-materiales').insertAdjacentHTML('beforeend', `<div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><rect x="45" y="6" width="10" height="112" rx="5" fill="#F4F9FB" stroke="#5F7F93" stroke-width="1.6"/><circle cx="50" cy="122" r="9" fill="#C2452D" stroke="#5F7F93" stroke-width="1.6"/><rect x="48.5" y="54" width="3" height="66" fill="#C2452D"/><path d="M55 16 h6 M55 28 h6 M55 40 h6 M55 52 h6 M55 64 h6 M55 76 h6 M55 88 h6" stroke="#4A5A63"/></svg>Termómetro</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M14 44 L78 26 L90 96 L26 116 Z" fill="#B9793F" stroke="#6E4420" stroke-width="2"/><path d="M78 26 Q92 30 88 46 L82 48 Z" fill="#F1E3C8" stroke="#6E4420" stroke-width="2"/><g fill="#6E4420"><circle cx="32" cy="56" r="1.6"/><circle cx="46" cy="66" r="1.6"/><circle cx="60" cy="52" r="1.6"/><circle cx="38" cy="84" r="1.6"/><circle cx="56" cy="88" r="1.6"/><circle cx="72" cy="74" r="1.6"/><circle cx="48" cy="102" r="1.6"/><circle cx="74" cy="92" r="1.6"/></g></svg>Lija</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><g fill="#8DB6EA" stroke="#2F64A3" stroke-width="2.4" stroke-linejoin="round"><path d="M30 128 V84 L20 62 Q18 55 24 54 Q29 54 32 61 L36 70 V30 Q36 24 41 24 Q46 24 46 30 V22 Q46 16 51 16 Q56 16 56 22 V28 Q57 23 62 24 Q66 25 66 31 V40 Q67 36 71 37 Q75 38 75 44 V88 Q75 96 70 102 V128 Z"/><path d="M46 30 V60 M56 28 V60 M66 40 V64" fill="none"/><path d="M28 116 H72 V130 H28 Z" fill="#6F9BD6"/></g></svg>Guantes</div><div><svg viewBox="0 0 100 140" class="ilus" aria-hidden="true"><path d="M10 58 H90 V68 Q88 92 70 92 Q55 92 53 75 H47 Q45 92 30 92 Q12 92 10 68 Z" fill="#BFE0F5" stroke="#2F64A3" stroke-width="3.4"/></svg>Anteojos de seguridad</div>`);
 
   /* ---------- Pictogramas (39.10) ---------- */
   (function pictos() {
     const G = {
-      GHS03: ['Comburente', '<circle cx="20" cy="26" r="4.6" fill="none" stroke="#16222A" stroke-width="2"/><path d="M20 20.5 C16.5 20.5 15.5 17 17.5 14 C17.8 16 19 16.6 19.6 16 C18.6 13 20.6 10 22.6 9 C22.2 12 25 13.6 25 16.6 C25 19 23 20.5 20 20.5 Z" fill="#16222A"/><rect x="13" y="31.5" width="14" height="1.8" fill="#16222A"/>'],
+      GHS05: ['Corrosivo', '<path d="M12 11 l5 2 l-2 5 l-5 -2 Z M23 11 l5 2 l-2 5 l-5 -2 Z" fill="#16222A"/><path d="M14 19 v3 M25 19 v3" stroke="#16222A" stroke-width="1.4" stroke-dasharray="1.5 1.5"/><path d="M10 25 H17 L18 27 H10 Z" fill="#16222A"/><path d="M21 25 H31 V28 H24 L22.5 26.5 Z" fill="#16222A"/>'], GHS03: ['Comburente', '<circle cx="20" cy="26" r="4.6" fill="none" stroke="#16222A" stroke-width="2"/><path d="M20 20.5 C16.5 20.5 15.5 17 17.5 14 C17.8 16 19 16.6 19.6 16 C18.6 13 20.6 10 22.6 9 C22.2 12 25 13.6 25 16.6 C25 19 23 20.5 20 20.5 Z" fill="#16222A"/><rect x="13" y="31.5" width="14" height="1.8" fill="#16222A"/>'],
       GHS07: ['Exclamación', '<rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/>'],
       GHS09: ['Peligro para el medio ambiente acuático', '<path d="M14 29 V16 M14 20 L10 16 M14 22 L18 18 M14 25 L10 22" stroke="#16222A" stroke-width="1.6" fill="none"/><path d="M19 27 Q24 22.5 29 27 Q24 31.5 19 27 Z M29 27 L32.5 24.5 V29.5 Z" fill="#16222A"/><rect x="9" y="30" width="24" height="1.6" fill="#16222A"/>'],
     };
@@ -1438,13 +1434,13 @@ svg.gr-caja{overflow:hidden;max-width:none}
       ${caja(-34, 104, 92, 66)}${rot(12, 126, ['Alambre', 'de cobre', '(Cu)'])}${fl('M50 170 L106 236')}${caja(502, 104, 92, 66)}${rot(548, 126, ['Alambre', 'de cobre', '(Cu)'])}${fl('M510 170 L454 236')}
       ${caja(200, 268, 160, 66)}${rot(280, 290, ['Puente salino: tira de', 'papel de filtro embe-', 'bida en KNO₃(aq)'])}${fl('M280 268 V230')}
       ${caja(36, 408, 160, 48)}${rot(116, 428, ['CuSO₄(aq)', '0,010 mol·L⁻¹'])}${fl('M116 408 V384')}${caja(364, 408, 160, 48)}${rot(444, 428, ['CuSO₄(aq)', '1,00 mol·L⁻¹'])}${fl('M444 408 V384')}`;
-    const g = graf({ W: 420, H: 290, x: [0, 4.5, .5, 1], y: [0, 140, 20, 0], tx: 'log (<tspan font-style="italic">C</tspan><tspan font-size="10" dy="3">mayor</tspan><tspan dy="-3">/</tspan><tspan font-style="italic">C</tspan><tspan font-size="10" dy="3">menor</tspan><tspan dy="-3">)</tspan>', ty: EMV, aria: 'Gráfico del original: recta desde el origen, con puntos cerca de 30, 60, 90 y 120 mV para log 1, 2, 3 y 4',
+    const g = graf({ W: 420, H: 290, x: [0, 4.5, .5, 1], y: [0, 140, 20, 0], tx: 'log (<tspan font-style="italic">C</tspan><tspan font-size="10" dy="3">mayor</tspan><tspan dy="-3">/</tspan><tspan font-style="italic">C</tspan><tspan font-size="10" dy="3">menor</tspan><tspan dy="-3">)</tspan>', ty: EMV, aria: 'Gráfico de ejemplo: recta desde el origen, con puntos cerca de 30, 60, 90 y 120 mV para log 1, 2, 3 y 4',
       extra: (X, Y) => linea(X, Y, x => 29.6 * x, 0, 4, '#2A5BD7') + [1, 2, 3, 4].map(i => punto(X, Y, [i, 29.6 * i], '#2A5BD7', '', true)).join('') });
     const av = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L37 34 H3 Z" fill="#fff" stroke="#D0021B" stroke-width="3" stroke-linejoin="round"/><path d="M20 15 V25" stroke="#D0021B" stroke-width="3.4"/><circle cx="20" cy="30" r="2" fill="#D0021B"/></svg>';
-    $('#fig391').innerHTML = `<div class="f-p f-m"><svg viewBox="-40 0 640 464" role="img" aria-label="Montaje: dos vasos con sulfato de cobre 0,010 y 1,00 mol por litro, un alambre de cobre en cada uno, unidos por una tira de papel de filtro y conectados a un multímetro que marca 59 mV; el cable rojo va a la solución concentrada">${pila({ c1: .01, txt: '59 mV', extra })}</svg></div>
-      <div class="f-lado"><div class="f-p"><p class="f-ec"><i>E</i> = <span class="frac"><span>0,0592</span><span><i>n</i></span></span> log <span class="frac"><span><i>C</i><sub>mayor</sub></span><span><i>C</i><sub>menor</sub></span></span></p>
-        <dl class="f-dl"><dt><i>E</i></dt><dd>potencial de la pila (V)</dd><dt><i>n</i></dt><dd>número de electrones (Cu<sup>2+</sup>/Cu: <i>n</i> = 2)</dd><dt><i>C</i><sub>mayor</sub></dt><dd>mayor concentración (mol·L<sup>−1</sup>)</dd><dt><i>C</i><sub>menor</sub></dt><dd>menor concentración (mol·L<sup>−1</sup>)</dd><dt>0,0592</dt><dd>2,303 · <i>R</i> · <i>T</i> / <i>F</i> (a 25 °C)</dd></dl></div>
-      <div class="f-p">${g}<p class="f-pen">Pendiente = <span class="frac"><span>0,0592</span><span><i>n</i></span></span> (V)</p></div></div>
+    $('#fig391').innerHTML = `<div class="f-p f-m"><svg viewBox="-40 0 640 464" role="img" aria-label="Montaje: dos vasos con sulfato de cobre 0,010 y 1,00 mol por litro, un alambre de cobre en cada uno, unidos por una tira de papel de filtro y conectados a un multímetro que marca 30 mV; el cable rojo va a la solución concentrada">${pila({ c1: .01, txt: '30 mV', extra })}</svg></div>
+      <div class="f-lado"><div class="f-p"><p class="f-ec"><i>E</i> = <span class="frac"><span>0,0592</span><span><i>z</i></span></span> log <span class="frac"><span><i>C</i><sub>mayor</sub></span><span><i>C</i><sub>menor</sub></span></span></p>
+        <dl class="f-dl"><dt><i>E</i></dt><dd>potencial de la pila (V)</dd><dt><i>z</i></dt><dd>número de electrones (Cu<sup>2+</sup>/Cu: <i>z</i> = 2)</dd><dt><i>C</i><sub>mayor</sub></dt><dd>mayor concentración (mol·L<sup>−1</sup>)</dd><dt><i>C</i><sub>menor</sub></dt><dd>menor concentración (mol·L<sup>−1</sup>)</dd><dt>0,0592</dt><dd>2,303 · <i>R</i> · <i>T</i> / <i>F</i> (a 25 °C)</dd></dl></div>
+      <div class="f-p">${g}<p class="f-pen">Recta ideal. Pendiente = <span class="frac"><span>0,0592</span><span><i>z</i></span></span> (V)</p></div></div>
       <div class="f-av"><div class="f-banner">${av}<span>Usar un puente nuevo en cada medición.</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 36 Q8 8 20 8 Q32 8 33 36" fill="none" stroke="#5F7F93" stroke-width="9"/><path d="M7 35 Q8 8 20 8 Q32 8 33 35" fill="none" stroke="#fff" stroke-width="6.500"/></svg></div>
       <div class="f-banner">${av}<span>Lijar los alambres.</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 22 L30 14 L38 26 L20 35 Z" fill="#B3352F" stroke="#6E1F1B" stroke-width="1.400"/><path d="M4 32 L28 6" stroke="#7A4A22" stroke-width="6" stroke-linecap="round"/><path d="M4 32 L28 6" stroke="${COBRE}" stroke-width="3.800" stroke-linecap="round"/></svg></div></div>`;
   })();
@@ -1493,7 +1489,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
 
   (function sim1() {
     const raiz = $('#sim-mesada');
-    raiz.innerHTML = `<h3>Mesada: las cuatro pilas <span class="tag">Simulador</span> <span class="ref manual">Pasos 2 a 4</span></h3>
+    raiz.innerHTML = `<h3>Mesada: las cuatro pilas <span class="tag">Simulador</span> <span class="ref sec">Pasos 2 a 4</span></h3>
       <p class="note">El vaso de la derecha tiene siempre CuSO<sub>4</sub> 1,0 M. Elegí la solución del otro vaso, prepará electrodos y puente, conectá y esperá a que la lectura se estabilice.</p>
       <div class="seg" id="s1-c" role="group" aria-label="Concentración del vaso izquierdo">${CT.map((t, i) => `<button type="button" data-i="${i}">${t} M</button>`).join('')}</div>
       <div class="sim-grid" style="margin-top:14px">
@@ -1516,7 +1512,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
         <div class="tabla-wrap"><table class="reg" id="s1-tabla" style="min-width:520px"><thead><tr><th><i>c</i><sub>1</sub> (M)</th><th>Lectura (mV)</th><th>Positivo</th><th>Condiciones</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div class="botones"><button class="btn ghost sm" type="button" id="s1-auto">Completar lo que falta con el procedimiento correcto</button><button class="btn warn sm" type="button" id="s1-reset">Empezar de nuevo</button></div>
-      <p class="modelo"><b>Modelo.</b> Con «soluciones reales», <i>E</i> = (2,303<i>RT</i>/2<i>F</i>) log(<i>a</i><sub>2</sub>/<i>a</i><sub>1</sub>), con <i>a</i> = γ<sub>±</sub><i>c</i> y γ<sub>±</sub> del CuSO<sub>4</sub> a 25 °C calculado con la <a href="https://eprints.whiterose.ac.uk/102328/3/Journal_Paper_JCED_Revf.pdf" target="_blank" rel="noopener">ecuación de Pitzer</a>. <b>No son del manual y están estimados, sin fuente:</b> ${VOL} mL por vaso, 0,05 mL de arrastre por electrodo o tira, 4 a 10 mV menos con electrodos oxidados, ±1,5 mV de dispersión (electrodos y unión líquida), resistencia del puente de 1 kΩ y resistencia de las soluciones. La unión líquida real puede correr todas las lecturas algunos milivolts. Las lecturas tardan mucho más en estabilizarse que acá.</p>`;
+      <p class="modelo"><b>Modelo.</b> Con «soluciones reales», <i>E</i> = (2,303<i>RT</i>/2<i>F</i>) log(<i>a</i><sub>2</sub>/<i>a</i><sub>1</sub>), con <i>a</i> = γ<sub>±</sub><i>c</i> y γ<sub>±</sub> del CuSO<sub>4</sub> a 25 °C calculado con la <a href="https://eprints.whiterose.ac.uk/102328/3/Journal_Paper_JCED_Revf.pdf" target="_blank" rel="noopener">ecuación de Pitzer</a>. <b>Son estimaciones:</b> ${VOL} mL por vaso, 0,05 mL de arrastre por electrodo o tira, 4 a 10 mV menos con electrodos oxidados, ±1,5 mV de dispersión (electrodos y unión líquida), resistencia del puente de 1 kΩ y resistencia de las soluciones. La unión líquida real puede correr todas las lecturas algunos milivolts. Las lecturas tardan mucho más en estabilizarse que acá.</p>`;
     let lija = false, con = null, t0 = 0, vis = '- - -', estable = false;
     const msg = (t, mal) => { const e = $('#s1-msg'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
     const op = () => ({ i: SIM.i, prev: SIM.prev, elec: $('#s1-elec').value, tira: $('#s1-tira').value, lija, volt: $('#s1-volt').value, inv: $('#s1-inv').value === '1', T: +$('#s1-T').value, ideal: $('#s1-id').value === '1' });
@@ -1579,7 +1575,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
      ======================================================= */
   (function sim2() {
     const raiz = $('#sim-descarga'), st = { c: .01, a: 0, mA: 1 };
-    raiz.innerHTML = `<h3>¿Y si la pila funciona mucho tiempo? <span class="tag">Simulador</span> <span class="ref manual">Pregunta 2</span></h3>
+    raiz.innerHTML = `<h3>¿Y si la pila funciona mucho tiempo? <span class="tag">Simulador</span> <span class="ref sec">Pregunta 2</span></h3>
       <p class="note">Reemplazá el voltímetro por un cable con una resistencia: ahora circula corriente. Mové el avance y seguí las concentraciones, los electrodos y la f.e.m.</p>
       <div class="calc-z"><label class="campo">Concentración inicial del vaso diluido<select id="s2-c">${CS.map((c, i) => `<option value="${c}"${i === 1 ? ' selected' : ''}>${CT[i]} M</option>`).join('')}</select></label>
         <label class="campo">Corriente<select id="s2-i"><option value="0.1">0,1 mA</option><option value="1" selected>1 mA</option><option value="10">10 mA</option></select></label>
@@ -1588,7 +1584,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
       <div class="s2-gr"><div class="escena" id="s2-esc"></div><div class="grafico" id="s2-g"></div></div>
       <div class="readouts" id="s2-ro" style="margin-top:12px"></div>
       <p class="explain" id="s2-ex" aria-live="polite" style="margin-top:12px"></p>
-      <p class="modelo"><b>Modelo.</b> Balance de materia y leyes de Faraday: por cada mol de Cu<sup>2+</sup> que se forma en el vaso diluido se deposita otro en el concentrado y pasan 2 mol de electrones. La f.e.m. sale de la ecuación 39.3, a 25 °C. <b>No son del manual:</b> ${VOL} mL por vaso y corriente constante (en una pila real baja a medida que se agota). El dibujo no está a escala.</p>`;
+      <p class="modelo"><b>Modelo.</b> Balance de materia y leyes de Faraday: por cada mol de Cu<sup>2+</sup> que se forma en el vaso diluido se deposita otro en el concentrado y pasan 2 mol de electrones. La f.e.m. sale de la ecuación 39.3, a 25 °C. <b>Valores del modelo:</b> ${VOL} mL por vaso y corriente constante (en una pila real baja a medida que se agota). El dibujo no está a escala.</p>`;
     let play = null;
     function pintar() {
       const c0 = st.c, xm = (1 - c0) / 2, x = xm * st.a / 100, c1 = c0 + x, c2 = 1 - x, n = x * VOL / 1000, q = 2 * F * n, E = fem(c2, c1, 25, false), h = q / (st.mA / 1000) / 3600, m = n * MCU, fin = st.a >= 100;
@@ -1630,13 +1626,13 @@ svg.gr-caja{overflow:hidden;max-width:none}
       ph: x => `Una membrana de vidrio separa la muestra de una solución interna de pH fijo. El potencial depende de la relación de [H<sup>+</sup>] a cada lado: log(<i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>) es la diferencia de pH, ${num(x, 1)} unidades. No hay electrones que pasen por el vidrio: <i>z</i> es la carga del ion.`,
       k: () => 'Con 100 mM de K<sup>+</sup> adentro y 5 mM afuera (log = 1,30) resultan 80 mV, con el interior negativo: el potencial de equilibrio del K<sup>+</sup>. La membrana real deja pasar también otros iones y su potencial de reposo es menor, de unos 65 mV.'
     };
-    raiz.innerHTML = `<h3>Explorador de la ecuación de Nernst <span class="tag">Simulador</span> <span class="ref manual">39.1 y pregunta 5</span></h3>
+    raiz.innerHTML = `<h3>Explorador de la ecuación de Nernst <span class="tag">Simulador</span> <span class="ref sec">39.1 y pregunta 5</span></h3>
       <div class="botones">${Object.keys(PRE).map(k => `<button class="btn ghost sm" type="button" data-pre="${k}">${PRE[k][0]}</button>`).join('')}</div>
       <div class="calc-z" style="margin:14px 0"><div class="campo"><span>Carga <i>z</i></span><div class="seg" role="group" aria-label="Carga z">${[1, 2, 3].map(z => `<button type="button" data-z="${z}">${z}</button>`).join('')}</div></div>
         <label class="campo"><span>Temperatura: <b id="s3-vT"></b></span><input type="range" id="s3-T" min="0" max="60" step="1"></label>
         <label class="campo"><span>log(<i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>): <b id="s3-vx"></b></span><input type="range" id="s3-x" min="0" max="5" step="0.1"></label></div>
       <div class="grafico" id="s3-g"></div><div class="readouts" id="s3-ro" style="margin-top:12px"></div><p class="explain" id="s3-ex" aria-live="polite" style="margin-top:12px"></p>
-      <p class="modelo"><b>Modelo.</b> <i>E</i> = (2,303<i>RT</i>/<i>zF</i>) log(<i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>), con concentraciones, no actividades. <b>No son del manual:</b> los casos de la plata, el electrodo de pH y la neurona (<a href="https://uen.pressbooks.pub/expertneuro/chapter/the-equilibrium-nernst-potential" target="_blank" rel="noopener">concentraciones y potenciales de este texto de neurociencia</a>).</p>`;
+      <p class="modelo"><b>Modelo.</b> <i>E</i> = (2,303<i>RT</i>/<i>zF</i>) log(<i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>), con concentraciones, no actividades. <b>Valores del modelo:</b> los casos de la plata, el electrodo de pH y la neurona (<a href="https://uen.pressbooks.pub/expertneuro/chapter/the-equilibrium-nernst-potential" target="_blank" rel="noopener">concentraciones y potenciales de este texto de neurociencia</a>).</p>`;
     const e = { p: 'cu', z: 2, T: 25, x: 1 };
     function pintar() {
       const s = fac(e.T) / e.z, v = s * e.x; $('#s3-T').value = e.T; $('#s3-x').value = e.x; $('#s3-vT').textContent = e.T + ' °C'; $('#s3-vx').textContent = num(e.x, 1);
@@ -1644,7 +1640,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
       $('#s3-g').innerHTML = graf({ W: ancho($('#s3-g')), H: 330, x: [0, 5, 1, 0], y: [0, 350, 50, 0], tx: LOGX, ty: EMV, aria: 'F.e.m. según el logaritmo de la relación de concentraciones para z = 1, 2 y 3', ley: [['#C2452D', 'z = 1'], ['#2F64A3', 'z = 2'], ['#1E6B57', 'z = 3'], ['#16222A', 'Tu caso', 'pt']],
         extra: (X, Y) => [1, 2, 3].map(z => `<g opacity="${z === e.z ? 1 : .35}">${linea(X, Y, x => fac(e.T) / z * x, 0, 5, ['#C2452D', '#2F64A3', '#1E6B57'][z - 1])}</g>`).join('') + punto(X, Y, [e.x, v], '#16222A') });
       const r = Math.pow(10, e.x); $('#s3-ro').innerHTML = ro([[num(v, 1) + ' mV', 'diferencia de potencial'], [num(s, 1) + ' mV', 'por cada factor 10'], [r >= 100 ? num(r, 0) : num(r, 1), '<i>c</i><sub>2</sub>/<i>c</i><sub>1</sub>'], [num(fac(e.T) / 1000, 4) + ' V', '2,303<i>RT</i>/<i>F</i> a esa temperatura']]);
-      $('#s3-ex').innerHTML = e.p ? EX[e.p](e.x) : e.x === 0 ? 'Con concentraciones iguales no hay diferencia de potencial.' : 'El 0,0592 del manual vale a 25 °C: a otra temperatura cambia en proporción a <i>T</i> en kelvin.';
+      $('#s3-ex').innerHTML = e.p ? EX[e.p](e.x) : e.x === 0 ? 'Con concentraciones iguales no hay diferencia de potencial.' : 'El factor 0,0592 vale a 25 °C: a otra temperatura cambia en proporción a <i>T</i> en kelvin.';
     }
     $$('[data-pre]', raiz).forEach(b => b.addEventListener('click', () => { const p = PRE[b.dataset.pre]; Object.assign(e, { p: b.dataset.pre, z: p[1], T: p[2], x: p[3] }); pintar(); }));
     $$('[data-z]', raiz).forEach(b => b.addEventListener('click', () => { e.z = +b.dataset.z; e.p = null; pintar(); }));
@@ -1699,7 +1695,7 @@ svg.gr-caja{overflow:hidden;max-width:none}
     $('#act-tabla tbody').innerHTML = [1].concat(CS).map((c, i) => `<tr><td class="num">${i ? CT[i - 1] : '1,0'}</td><td class="num">${f(gama(c), 2)}</td><td class="num">${f(act(c), [3, 4, 5, 5, 6][i])}</td><td class="num">${i ? f(TEO[i - 1], 1) : '—'}</td><td class="num"><b>${i ? f(fem(1, c, 25, true), 0) : '—'}</b></td><td class="num">${i ? EJ[i - 1] : '—'}</td></tr>`).join('');
     const pinta = () => {
       const el = $('#act-graf');
-      el.innerHTML = graf({ W: ancho(el), H: 340, x: [0, 4.5, .5, 1], y: [0, 140, 20, 0], tx: LOGX, ty: EMV, aria: 'Comparación: recta teórica, valores del ejemplo y curva con actividades', ley: [['#1E6B57', 'Teórica, con concentraciones', 'dash'], ['#2F64A3', 'Ejemplo de 39.7', 'pt'], ['#C9801B', 'Con actividades']],
+      el.innerHTML = graf({ W: ancho(el), H: 340, x: [0, 4.5, .5, 1], y: [0, 140, 20, 0], tx: LOGX, ty: EMV, aria: 'Comparación: recta teórica, valores del ejemplo y curva con actividades', ley: [['#1E6B57', 'Teórica, con concentraciones', 'dash'], ['#2F64A3', 'Valores del ejemplo', 'pt'], ['#C9801B', 'Con actividades']],
         extra: (X, Y) => linea(X, Y, x => 29.6 * x, 0, 4.5, '#1E6B57', true) + curva(X, Y, x => fem(1, Math.pow(10, -x), 25, true), 0, 4.5, '#C9801B') + CS.map((c, i) => punto(X, Y, [i + 1, fem(1, c, 25, true)], '#C9801B', '', true)).join('') + EJ.map((v, i) => punto(X, Y, [i + 1, v], '#2F64A3', v + ' mV')).join('') });
     };
     pinta(); alRedibujar.push(pinta);

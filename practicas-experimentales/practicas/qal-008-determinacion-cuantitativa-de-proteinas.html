@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -477,7 +485,7 @@ table.reg td input.mal{color:var(--heat)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -509,12 +517,12 @@ table.reg td input.mal{color:var(--heat)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p class="lead">El contenido de proteínas de un alimento se determina por distintos métodos, con ventajas y limitaciones:</p>
   <ul class="orig">
-    <li><b>Kjeldahl</b> (QAl-038): mide el nitrógeno total y lo convierte en proteína con un factor (6,25 en general; 6,38 para lácteos). Es el método de referencia legal, pero es lento, usa ácido sulfúrico concentrado en caliente y cuenta también el nitrógeno no proteico.</li>
+    <li><b>Kjeldahl</b> (QAl-038): mide el nitrógeno total y lo convierte en proteína con un factor (6,25 en general; 6,38 para lácteos; para la soja, 5,71 según el cuadro A.24 y 6,25 en el rotulado argentino). Es el método de referencia legal, pero es lento, usa ácido sulfúrico concentrado en caliente y cuenta también el nitrógeno no proteico.</li>
     <li><b>Biuret</b> (QOB-025): los enlaces peptídicos forman con el cobre(II) en medio alcalino un complejo violeta (540 nm). Su respuesta es parecida para todas las proteínas, pero es poco sensible (se necesitan varios mg mL<sup>−1</sup>).</li>
     <li><b>Bradford</b>: el colorante azul de Coomassie G-250 se une a las proteínas, sobre todo a los aminoácidos básicos y aromáticos, y su máximo de absorción pasa de 465 a 595 nm. Es muy sensible (décimas de mg mL<sup>−1</sup>) y rápido, pero la respuesta varía según la composición de cada proteína.</li>
   </ul>
   <p>Los métodos colorimétricos requieren una curva de calibración con una proteína patrón, en general albúmina sérica bovina. Si la proteína de la muestra responde de manera distinta que el patrón, el resultado tiene un error sistemático: por eso conviene comparar métodos y elegir un patrón parecido a la muestra.</p>
-  <div class="nota extra obs"><p><b>El factor de la soja depende de dónde se mire.</b> El texto da 6,25 “en general”, pero el cuadro A.24 del anexo trae 5,71 para la soja. El Código Alimentario Argentino (capítulo V, rotulado nutricional) usa 6,25 para las proteínas de soja y 6,38 para las lácteas. Con 5,71 en lugar de 6,25 el mismo nitrógeno da un 9 % menos de proteína: antes de comparar con el rótulo hay que saber qué factor se usó.</p></div>
+  
 
 </section>
 
@@ -531,50 +539,51 @@ table.reg td input.mal{color:var(--heat)}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="37.3, 37.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Espectrofotómetro y cubetas, tubos de ensayo, pipetas automáticas o graduadas, matraces aforados, vórtex o agitación manual.</p>
-  <p><b>Reactivos.</b> Albúmina (sérica bovina o de huevo, en polvo) como patrón: soluciones de 1 a 10 mg mL<sup>−1</sup> para biuret y de 0,1 a 1,0 mg mL<sup>−1</sup> para Bradford; reactivo de biuret; reactivo de Bradford (comercial, o preparado con Coomassie G-250, etanol y ácido fosfórico); leche descremada, bebida de soja, clara de huevo.</p>
+  <p><b>Materiales.</b> Espectrofotómetro y cubetas, tubos de ensayo, pipetas automáticas o graduadas (para los 0,10 mL del Bradford, solo automática), matraces aforados, vórtex o agitación manual.</p>
+  <p><b>Reactivos.</b> Albúmina sérica bovina en polvo como patrón (para el Bradford de la clara conviene una segunda curva con albúmina de huevo; anotar siempre cuál se usó): soluciones de 1 a 10 mg mL<sup>−1</sup> para biuret y de 0,1 a 1,0 mg mL<sup>−1</sup> para Bradford; reactivo de biuret; reactivo de Bradford (comercial, o preparado con Coomassie G-250, etanol y ácido fosfórico); leche descremada, bebida de soja, clara de huevo.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Las dos albúminas no son intercambiables en el Bradford.</b> En el biuret dan casi lo mismo. En el Bradford, según la tabla de Thermo Fisher, la ovoalbúmina (la proteína principal de la clara) da el 32 % del color de la albúmina sérica bovina a igual masa; con otra formulación del reactivo, el 68 %. Con patrón sérico, la clara sale muy baja; con patrón de huevo, la leche sale muy alta. Hay que anotar siempre qué patrón se usó. Se puede probar en <a href="#sim-pat">¿Qué patrón conviene?</a></p></div>
-  <div class="nota extra obs"><p><b>Para los 0,10 mL del Bradford, solo pipeta automática.</b> El manual admite “automáticas o graduadas”, pero una graduada tiene ± 0,05 mL (cuadro A.8, para la de 10 mL): sobre 0,10 mL es un 50 %. Sirve para los 5,0 mL de reactivo, no para la muestra.</p></div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 37.10</span></h3>
+  <div class="nota extra"><p><b>Las dos albúminas no son intercambiables en el Bradford.</b> En el biuret dan casi lo mismo. En el Bradford, según la tabla de Thermo Fisher, la ovoalbúmina (la proteína principal de la clara) da el 32 % del color de la albúmina sérica bovina a igual masa; con otra formulación del reactivo, el 68 %. Con patrón sérico, la clara sale muy baja; con patrón de huevo, la leche sale muy alta. Hay que anotar siempre qué patrón se usó. Se puede probar en <a href="#sim-pat">¿Qué patrón conviene?</a></p></div>
+  
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 37.10</span></h3>
   <div class="fds-grid">
-    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Hidróxido de sodio diluido (0,1 N a 1 N) (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 a partir de 2 %; H315, H319 por debajo (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Reactivo de Bradford (azul brillante de Coomassie G-250 en etanol y ácido fosfórico) (colorante)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05, GHS07</dd><dt>Indicaciones de peligro</dt><dd>H314 (por el H<sub>3</sub>PO<sub>4</sub>), H226 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar; el reactivo comercial listo para usar es preferible</dd></dl></article>
+    <article class="fds"><h4>Reactivo de Bradford (azul brillante de Coomassie G-250 en etanol y ácido fosfórico) (colorante)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS08"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS08 (salud)</dd><dt>Indicaciones de peligro</dt><dd>H290, H315, H319, H371 (comercial, con metanol) (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar; el reactivo comercial listo para usar es preferible</dd></dl></article>
     <article class="fds"><h4>Ácido fosfórico concentrado (85 %) (H<sub>3</sub>PO<sub>4</sub>)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Etanol (C<sub>2</sub>H<sub>5</sub>OH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H225, H319 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Leche (muestra alimentaria)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna; descartar si está alterada</dd><dt>Estado de verificación</dt><dd>no requiere FDS; no consumir muestras manipuladas en el laboratorio</dd></dl></article>
+    <article class="fds"><h4>Albúmina en polvo</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Sin clasificación habitual (preliminar)</dd><dt>Estado de verificación</dt><dd>sin cotejar; pedir la FDS del proveedor</dd></dl></article>
+<article class="fds"><h4>Leche (muestra alimentaria)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna; descartar si está alterada</dd><dt>Estado de verificación</dt><dd>no requiere FDS; no consumir muestras manipuladas en el laboratorio</dd></dl></article>
     <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>El reactivo comercial puede llevar metanol en lugar de etanol.</b> La ficha del Bradford de Sigma-Aldrich (B6916) indica metanol entre 3 y 10 %, con H290, H315, H319 y H371 (puede dañar los ojos y el sistema nervioso central), que no figuran en 37.10. No indica H314, que sí corresponde al ácido fosfórico concentrado. Vale la ficha del frasco que se use. Falta también la ficha de la albúmina en polvo.</p></div>
+  
 
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="37.4">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-37-1"><div class="escena" id="fig371"></div>
-    <figcaption><b>Figura 37.1:</b> Curva de calibración para la determinación de proteínas.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Los puntos de la figura no están sobre una recta.</b> Se redibujó con los datos del original. De 0 a 4 mg mL<sup>−1</sup> la absorbancia sube 0,046 por unidad; de 4 a 10, casi el doble (0,088). El biuret da una recta, a lo sumo aplanada arriba, no una curva que se empina. Además, los puntos están unidos con segmentos, lo que A.5.8 desaconseja. Leyendo sobre los segmentos, <i>A</i> = 0,362 da 6,0 mg mL<sup>−1</sup>; con la recta de cuadrados mínimos de los seis patrones (pendiente 0,072; ordenada −0,047) da 5,7. Con la leche 1:5 son 30 o 28 g L<sup>−1</sup>. Y la clara (<i>A</i> = 0,528) daría cerca de 158 g L<sup>−1</sup> con la dilución 1:20, cuando tiene unos 110: conviene tomar esos datos solo como ilustración.</p></div>
-  <div class="nota extra obs"><p><b>“Cubetas por las caras esmeriladas”</b> quiere decir que se <i>agarran</i> por esas caras. El haz de luz tiene que atravesar las caras lisas y transparentes.</p></div>
+    <figcaption><b>Figura 37.1:</b> Curva de calibración para la determinación de proteínas. Los datos de ejemplo forman una recta. Las cubetas se agarran por las caras esmeriladas; la luz pasa por las lisas.</figcaption></figure>
+  
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Diluir las muestras: para biuret, la leche 1:5 y la clara 1:20; para Bradford, la leche 1:50 y la clara 1:200 (ajustar según los resultados).<br><a class="ir no-print" href="#sim-mesa">Diluir en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Biuret.</b> A 1,0 mL de cada patrón o muestra agregar 4,0 mL de reactivo; esperar 20 minutos y leer a 540 nm frente a un blanco con agua.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Bradford.</b> A 0,10 mL de cada patrón o muestra agregar 5,0 mL de reactivo; esperar 5 minutos (y no más de 60) y leer a 595 nm.<br><a class="ir no-print" href="#sim-sen">¿Por qué tan poca muestra? →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Leer en el rótulo el contenido de proteínas de cada producto.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Diluir las muestras: para biuret, la leche y la bebida de soja 1:5 y la clara 1:20; para Bradford, la leche y la bebida de soja 1:50 y la clara 1:200 (ajustar según los resultados). 1:5 es 1 volumen de muestra en 5 volúmenes totales.<br><a class="ir no-print" href="#sim-mesa">Diluir en la mesada virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Biuret.</b> A 1,0 mL de cada patrón o muestra agregar 4,0 mL de reactivo; esperar 20 minutos y leer a 540 nm frente a un blanco preparado con agua en lugar de muestra y el mismo volumen de reactivo. Preparar además, para cada muestra, un blanco con 1,0 mL de la dilución y 4,0 mL de reactivo de biuret sin cobre, y restar su absorbancia.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Bradford.</b> A 0,10 mL de cada patrón o muestra agregar 5,0 mL de reactivo; esperar 5 minutos (y no más de 60) y leer a 595 nm frente a un blanco con agua y reactivo.<br><a class="ir no-print" href="#sim-sen">¿Por qué tan poca muestra? →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Leer en el rótulo el contenido de proteínas de cada producto. Dividir los gramos por porción por el volumen de la porción. La clara fresca no trae rótulo: usar 11 g cada 100 g, unos 114 g L<sup>−1</sup>.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Falta la dilución de la bebida de soja.</b> Está en la lista de reactivos y en el cuadro 37.1, pero no en el paso 1. Si el rótulo declara cerca de 30 g L<sup>−1</sup>, como la leche, sirven las mismas: 1:5 para biuret y 1:50 para Bradford. “1:5” se entiende acá como 1 volumen de muestra en 5 volúmenes totales, porque en el ejemplo de 37.7 se multiplica por 50 la dilución 1:50.</p></div>
-  <div class="nota extra obs"><p><b>El blanco lleva reactivo.</b> “Un blanco con agua” es un tubo con agua en lugar de proteína y el mismo volumen de reactivo (el tubo de 0 mg/mL de la figura), no agua sola: los dos reactivos tienen color propio. Para el Bradford el manual no menciona el blanco, y ahí hace más falta, porque el colorante libre ya absorbe a 595 nm.</p></div>
-  <div class="nota extra obs"><p><b>La clara fresca no trae rótulo.</b> Para ella se usa una tabla de composición: cerca de 11 g de proteína cada 100 g. Con una densidad de unos 1,04 g mL<sup>−1</sup> son alrededor de 114 g L<sup>−1</sup>. En la leche y la soja el rótulo informa gramos <i>por porción</i>: hay que dividir por el volumen de la porción.</p></div>
+  
+  
+  
 
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="37.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p>El reactivo de biuret es alcalino y contiene cobre; el de Bradford contiene ácido fosfórico y etanol y tiñe la piel y el material de azul. Usar guantes y anteojos.</p>
-  <p><b>Residuos:</b> las soluciones de biuret van al frasco de metales; las de Bradford se neutralizan y se descartan con abundante agua, o según indique el fabricante (anexo A.3).</p>
-  <div class="nota extra obs"><p><b>El cobre del biuret no precipita como dice el anexo.</b> A.3.3 lleva los metales a pH 9 a 10 para separar los hidróxidos. Pero el reactivo de biuret trae tartrato justamente para que el cobre siga disuelto en medio alcalino. Conviene entregar ese líquido al gestor sin tratarlo, en un frasco aparte y rotulado “cobre con tartrato”, y no volcar nada mientras se vea azul o violeta. Lo mismo vale para el Fehling.</p></div>
-  <div class="nota extra obs"><p><b>Al neutralizar el Bradford hay espuma.</b> La receta habitual tiene 8,5 % de ácido fosfórico: los nueve tubos de una serie (unos 46 mL) gastan alrededor de 5 g de bicarbonato y desprenden CO<sub>2</sub>. Se agrega de a poco, en un vaso grande. Nunca se junta con el residuo de biuret, que es alcalino. Las cubetas de plástico descartables evitan que el colorante quede pegado a las de vidrio o cuarzo.</p></div>
+  <p><b>Residuos:</b> las soluciones de biuret van a un frasco de metales aparte, rotulado “cobre con tartrato”, sin tratar; las de Bradford se neutralizan con bicarbonato de a poco, en un vaso grande, y se descartan con abundante agua, o según indique el fabricante (anexo A.3).</p>
+  
+  
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">¿Qué se hace con cada resto?</h3>
     <div class="residuos" id="residuos"></div><p class="note" id="res-fb" aria-live="polite">Elegí un destino para cada uno.</p></div>
@@ -621,10 +630,10 @@ table.reg td input.mal{color:var(--heat)}
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="37.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 37</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
   <p>Ajustar cada curva de calibración, calcular la concentración en las diluciones y multiplicar por el factor de dilución.</p>
-  <p><b>Ejemplo.</b> Si la pendiente de Bradford es 0,55 mL mg<sup>−1</sup> (con ordenada nula) y la leche diluida 1:50 da <i>A</i> = 0,352: <i>c</i> = 0,352/0,55 = 0,64 mg mL<sup>−1</sup> y en la leche, 0,64 × 50 = 32 g L<sup>−1</sup>, en acuerdo con el rótulo (unos 32 g L<sup>−1</sup>). Si el biuret diera 30 g L<sup>−1</sup>, la diferencia entre métodos sería del 6 %.</p>
+  <p><b>Ejemplo.</b> Si la pendiente de Bradford es 0,55 mL mg<sup>−1</sup> (con ordenada nula) y la leche diluida 1:50 da <i>A</i> = 0,352: <i>c</i> = 0,352/0,55 = 0,64 mg mL<sup>−1</sup> y en la leche, 0,64 × 50 = 32 g L<sup>−1</sup>, en acuerdo con el rótulo (unos 32 g L<sup>−1</sup>). Si el biuret diera 30 g L<sup>−1</sup>, la diferencia entre métodos sería del 6 %. Sin réplicas no se puede decir si es real: hacer cada determinación por triplicado y comparar los intervalos de confianza (A.5.4).</p>
   <p><b>Fuentes de error:</b> respuesta distinta de la proteína de la muestra respecto del patrón (error sistemático importante en el Bradford), turbidez de la leche y de la clara (grasa, glóbulos), interferencia de detergentes y de sustancias reductoras, y curva de Bradford no lineal a concentraciones altas.</p>
-  <div class="nota extra obs"><p><b>La turbidez se nombra, pero no se dice cómo corregirla.</b> El capítulo 25 (Tomo IV, 25.7) da la salida: leche descremada y un <i>blanco de muestra</i>. En el biuret es la muestra diluida con el reactivo sin cobre; su absorbancia se resta. En el Bradford casi no hace falta, porque la leche queda diluida unas 2500 veces en total.</p></div>
-  <div class="nota extra obs"><p><b>Un 6 % de diferencia no alcanza para decir que un método falla.</b> El Código Alimentario Argentino acepta ± 20 % entre el rótulo y el contenido real (capítulo V, Resolución GMC 46/03), y la incertidumbre de una curva de calibración suele ser de varios puntos. Para saber si la diferencia es real hacen falta réplicas y sus intervalos de confianza (A.5.4).</p></div>
+  
+  <div class="nota extra"><p><b>Un 6 % de diferencia no alcanza para decir que un método falla.</b> El Código Alimentario Argentino acepta ± 20 % entre el rótulo y el contenido real (capítulo V, Resolución GMC 46/03), y la incertidumbre de una curva de calibración suele ser de varios puntos. Para saber si la diferencia es real hacen falta réplicas y sus intervalos de confianza (A.5.4).</p></div>
   <h3 class="no-print">Verificar <span class="tag">Complementario</span></h3>
   <p class="note no-print">Ajustá las curvas a mano, con la calculadora o con una planilla (PENDIENTE e INTERSECCION.EJE), calculá las seis concentraciones, anotalas en el <a href="#datos">cuadro 37.1</a> y verificá.</p>
   <div class="botones no-print"><button class="btn sm" type="button" id="r-ver">Verificar el cuadro 37.1</button></div>
@@ -639,7 +648,7 @@ table.reg td input.mal{color:var(--heat)}
   <div data-informe="Curva de calibración del biuret (37.8)" data-orden="5"><h3>Biuret</h3>
     <figure class="grafico ancho" id="graf-bi" style="margin:0"></figure><p class="note" id="txt-bi" style="margin-top:10px"></p></div>
   <div data-informe="Curva de calibración del Bradford (37.8)" data-orden="6"><h3>Bradford</h3>
-    <label class="campo no-print" style="max-width:340px;margin-bottom:10px">Ajuste<select id="aj-br" data-guardar><option value="recta">recta (como en el manual)</option><option value="curva">curva de segundo grado</option></select></label>
+    <label class="campo no-print" style="max-width:340px;margin-bottom:10px">Ajuste<select id="aj-br" data-guardar><option value="recta">recta (como en el procedimiento)</option><option value="curva">curva de segundo grado</option></select></label>
     <figure class="grafico ancho" id="graf-br" style="margin:0"></figure><p class="note" id="txt-br" style="margin-top:10px"></p></div>
   <div data-informe="Comparación de los métodos con el rótulo (37.8)" data-orden="7"><h3>Los dos métodos y el rótulo</h3>
     <figure class="grafico ancho" id="graf-cmp" style="margin:0"></figure><p class="note" id="txt-cmp" style="margin-top:10px"></p></div>
@@ -682,7 +691,7 @@ table.reg td input.mal{color:var(--heat)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo IV, capítulo 37, pp. 157–160, y anexos A.3, A.5 y A.8. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -690,7 +699,7 @@ table.reg td input.mal{color:var(--heat)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -780,7 +789,7 @@ table.reg td input.mal{color:var(--heat)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1352,8 +1361,8 @@ table.reg td input.mal{color:var(--heat)}
 /* =========================================================
    QAl-008 · Determinación cuantitativa de proteínas
    (Tomo IV, capítulo 37) — recursos propios de la práctica.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1375,7 +1384,7 @@ table.reg td input.mal{color:var(--heat)}
      Modelo
      ======================================================= */
   const VI = '#6A3FA0', AZ = '#1F5FBF', MIO = '#C2452D', VD = '#1E6B57';
-  // Del manual: volúmenes, longitudes de onda, diluciones, patrones (figura 37.1) y pendiente del Bradford (0,55).
+  // Datos de la práctica: volúmenes, longitudes de onda, diluciones, patrones (figura 37.1) y pendiente del Bradford (0,55).
   // La pendiente del biuret (0,050 L/g) es la del ejemplo de 25.7.
   const MET = {
     bi: { n: 'Biuret', l: 540, col: VI, c: [0, 2, 4, 6, 8, 10], vm: 1, vr: 4, t: '20', T: ['2', '5', '20', '40'], Rb: .06, dil: { L: '5', S: '1', C: '20' } },
@@ -1436,7 +1445,7 @@ table.reg td input.mal{color:var(--heat)}
   /** Espectrofotómetro con el compartimento abierto, como en la figura 46.1. */
   const aparato = (x, y, l1, l2, col) => `<g transform="translate(${x} ${y})"><path d="M150 -44 H226 L238 26 H162 Z" fill="#7C878D" stroke="#16222A" stroke-width="2"/><path d="M20 26 H252 L272 128 Q273 140 260 140 H12 Q-1 140 0 128 Z" fill="#DDE2E5" stroke="#16222A" stroke-width="2"/><path d="M24 140 h30 v8 h-30 Z M218 140 h30 v8 h-30 Z" fill="#3A4750"/><rect x="160" y="26" width="80" height="88" fill="#4A555B" stroke="#16222A" stroke-width="1.8"/><path d="M184 46 l6 -6 h28 v58 l-6 6 h-28 Z" fill="#F1F7FA" stroke="#16222A" stroke-width="1.4"/>${col ? `<path d="M186 58 H216 V97 l-5 5 H186 Z" fill="${col}"/>` : ''}<rect x="26" y="42" width="118" height="54" rx="6" fill="#33424B"/><rect x="33" y="47" width="104" height="20" rx="4" fill="#BFE3F2"/><rect x="33" y="71" width="104" height="20" rx="4" fill="#BFE3F2"/><text x="85" y="62" text-anchor="middle" style="font:600 14px var(--sans)">${l1}</text><text x="85" y="86" text-anchor="middle" style="font:600 14px var(--sans)">${l2}</text>${[40, 70, 100, 130].map(a => `<rect x="${a - 8}" y="104" width="16" height="11" rx="3" fill="#A9B4BA" stroke="#16222A"/>`).join('')}</g>`;
   const PIEZA = {
-    esp: `<g transform="translate(2 60) scale(.35)">${aparato(0, 0, 'A = 0,362', '540 nm', '#A77FC4')}</g>`,
+    esp: `<g transform="translate(2 60) scale(.35)">${aparato(0, 0, 'A = 0,320', '540 nm', '#A77FC4')}</g>`,
     cub: `<g transform="translate(26 14)">${cubeta(0, 10, '#A77FC4', 70)}</g>`,
     tub: `<g>${tubo(28, 18, 17, 104, 60, COL.bi(.1))}${tubo(52, 18, 17, 104, 60, COL.bi(.35))}${tubo(76, 18, 17, 104, 60, COL.br(.4))}</g>`,
     mic: '<path d="M44 8 h12 v12 h-12 Z" fill="#C2452D" stroke="#8F2F1E"/><path d="M38 20 h24 l-3 52 h-18 Z" fill="#DDE2E5" stroke="#16222A" stroke-width="1.6"/><path d="M62 24 h12 v7 h-12" fill="#DDE2E5" stroke="#16222A" stroke-width="1.6"/><rect x="43" y="32" width="14" height="20" rx="2" fill="#BFE3F2" stroke="#16222A"/><path d="M46 72 h8 v24 h-8 Z" fill="#A9B4BA" stroke="#16222A" stroke-width="1.4"/><path d="M45 96 h10 l-4 38 h-2 Z" fill="#FBF0D0" stroke="#16222A" stroke-width="1.3"/>',
@@ -1449,6 +1458,7 @@ table.reg td input.mal{color:var(--heat)}
     GHS02: ['Llama', '<path d="M20 30 C13 30 12 23 16 19 C16 22 18 23 19 22 C17 17 20 12 23 10 C22 15 27 17 27 23 C27 27 24 30 20 30 Z" fill="#16222A"/><rect x="12" y="30" width="16" height="2" fill="#16222A"/>'],
     GHS05: ['Corrosivo', '<path d="M12 11 l5 2 l-2 5 l-5 -2 Z M23 11 l5 2 l-2 5 l-5 -2 Z" fill="#16222A"/><path d="M14 19 v3 M25 19 v3" stroke="#16222A" stroke-width="1.4" stroke-dasharray="1.5 1.5"/><path d="M10 25 H17 L18 27 H10 Z" fill="#16222A"/><path d="M21 25 H31 V28 H24 L22.5 26.5 Z" fill="#16222A"/>'],
     GHS07: ['Exclamación', '<rect x="18.3" y="10" width="3.4" height="13" rx="1.5" fill="#16222A"/><circle cx="20" cy="28" r="2.1" fill="#16222A"/>'],
+    GHS08: ['Peligro para la salud', '<circle cx="20" cy="11.5" r="2.6" fill="#16222A"/><path d="M14 31 L14.5 17 Q20 14 25.5 17 L26 31 Z" fill="#16222A"/><path d="M20 19.5 l1.1 2.4 2.6 .3 -1.9 1.8 .5 2.6 -2.3 -1.3 -2.3 1.3 .5 -2.6 -1.9 -1.8 2.6 -.3 Z" fill="#fff"/>'],
     GHS09: ['Peligro para el medio ambiente acuático', '<path d="M14 29 V16 M14 20 L10 16 M14 22 L18 18 M14 25 L10 22" stroke="#16222A" stroke-width="1.6" fill="none"/><path d="M19 27 Q24 22.5 29 27 Q24 31.5 19 27 Z M29 27 L32.5 24.5 V29.5 Z" fill="#16222A"/><rect x="9" y="30" width="24" height="1.6" fill="#16222A"/>']
   };
   $$('[data-picto]').forEach(el => { el.innerHTML = el.dataset.picto.split(' ').map(k => `<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="${k}: ${GHS[k][0]}"><title>${k}: ${GHS[k][0]}</title><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/>${GHS[k][1]}</svg>`).join(''); });
@@ -1467,20 +1477,20 @@ table.reg td input.mal{color:var(--heat)}
     s += caja(218, 41, 220, 21, 'Serie de patrones (albúmina)', 12.5) + serie(232, ['0', '2', '4', '6', '8', '10'], VIO, 38.4).replace(/x="(\d+\.?\d*)" y="66" width="42"/g, (m, a) => `x="${+a + 2.5}" y="66" width="37"`) + caja(268, 206, 130, 25, 'Lectura: 540 nm', 13);
     s += caja(580, 9, 190, 27, 'Método de Bradford', 16) + frasco(464, 46, '#B8432E', '#1F7FD0', ['Reactivo', 'de Bradford']) + T(549, 128, '+', 22) + tubo(571, 84, 25, 84, 34, '#EEF5F8') + fl(588, 124) + tubo(630, 84, 25, 84, 54, '#2F7FE0') + T(571, 186, 'Solución', 11) + T(571, 199, 'de proteína', 11) + T(571, 212, '(patrón o', 11) + T(571, 225, 'muestra)', 11) + T(630, 186, 'Complejo', 11) + T(630, 199, 'azul', 11) + T(630, 212, '(proteínas)', 11);
     s += caja(700, 41, 150, 21, 'Serie de patrones', 12.5) + serie(682, ['0', '0,2', '0,4', '0,6', '0,8', '1,0'], AZU, 38.4).replace(/x="(\d+\.?\d*)" y="66" width="42"/g, (m, a) => `x="${+a + 2.5}" y="66" width="37"`) + caja(718, 206, 130, 25, 'Lectura: 595 nm', 13);
-    s += marco(4, 250, 300, 188) + caja(60, 256, 180, 26, 'Espectrofotómetro', 15) + `<g transform="translate(36 322) scale(.84)">${aparato(0, 0, 'A = 0,362', '', '#A77FC4').replace('<rect x="33" y="71" width="104" height="20" rx="4" fill="#BFE3F2"/>', '').replace('height="20" rx="4" fill="#BFE3F2"', 'height="44" rx="4" fill="#BFE3F2"').replace('x="85" y="62"', 'x="85" y="74"')}</g>`;
+    s += marco(4, 250, 300, 188) + caja(60, 256, 180, 26, 'Espectrofotómetro', 15) + `<g transform="translate(36 322) scale(.84)">${aparato(0, 0, 'A = 0,320', '', '#A77FC4').replace('<rect x="33" y="71" width="104" height="20" rx="4" fill="#BFE3F2"/>', '').replace('height="20" rx="4" fill="#BFE3F2"', 'height="44" rx="4" fill="#BFE3F2"').replace('x="85" y="62"', 'x="85" y="74"')}</g>`;
     s += marco(312, 250, 176, 188) + caja(322, 256, 156, 26, 'Muestras (diluidas)', 14) + [['Leche', ''], ['Bebida', 'de soja'], ['Clara', 'de huevo']].map((q, i) => tubo(342 + i * 58, 296, 26, 88, 52, '#D3B5E8') + `<rect x="${315 + i * 58}" y="394" width="54" height="34" rx="5" fill="${AM}" stroke="#4A5A63"/>` + (q[1] ? T(342 + i * 58, 408, q[0], 11.5) + T(342 + i * 58, 422, q[1], 11.5) : T(342 + i * 58, 415, q[0], 12))).join('');
-    const DA = [[0, 0], [2, .092], [4, .185], [6, .362], [8, .54], [10, .71]], X = c => 556 + c * 31, Y = a => 540 - a * 292;
+    const DA = [[0, 0], [2, .101], [4, .199], [6, .302], [8, .398], [10, .501]], X = c => 556 + c * 31, Y = a => 540 - a * 292;
     s += marco(496, 250, 400, 344) + caja(570, 256, 256, 26, 'Curva de calibración (Biuret)', 15);
     for (let a = 0; a <= 8; a++) s += `<path d="M551 ${Y(a / 10)} h5" stroke="#16222A"/>` + T(546, Y(a / 10) + 4, num(a / 10, 2), 12, 'end');
     DA.forEach(p => { s += `<path d="M${X(p[0])} 540 v5" stroke="#16222A"/>` + T(X(p[0]), 559, p[0], 12.5); });
-    s += `<path d="M556 300 V540 H880" fill="none" stroke="#16222A" stroke-width="1.8"/><text class="f-t" transform="translate(512 420) rotate(-90)" text-anchor="middle">Absorbancia (A)</text>` + T(716, 581, 'Concentración de proteína (mg/mL)', 13.5) + `<path d="${DA.map((p, i) => (i ? 'L' : 'M') + X(p[0]) + ' ' + Y(p[1])).join('')}" fill="none" stroke="${AZ}" stroke-width="2"/>` + DA.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${AZ}" stroke="#16222A"/>`).join('') + `<path d="M556 ${Y(.362)} H${X(6)} V540" fill="none" stroke="#D0021B" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="${X(6)}" cy="${Y(.362)}" r="5.5" fill="#fff" stroke="#D0021B" stroke-width="2.2"/>` + caja(566, 402, 92, 24, 'A = 0,362', 13, AM) + caja(784, 456, 104, 42, '', 13, AM) + T(836, 474, 'Muestra', 13) + T(836, 491, '≈ 6,0 mg/mL', 13) + `<path d="M784 464 L${X(6) + 8} ${Y(.362) + 7}" stroke="#16222A" stroke-width="1.5"/>`;
+    s += `<path d="M556 300 V540 H880" fill="none" stroke="#16222A" stroke-width="1.8"/><text class="f-t" transform="translate(512 420) rotate(-90)" text-anchor="middle">Absorbancia (A)</text>` + T(716, 581, 'Concentración de proteína (mg/mL)', 13.5) + `<path d="M${X(0)} ${Y(0)} L${X(10)} ${Y(.5)}" fill="none" stroke="${AZ}" stroke-width="2"/>` + DA.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${AZ}" stroke="#16222A"/>`).join('') + `<path d="M556 ${Y(.32)} H${X(6.4)} V540" fill="none" stroke="#D0021B" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="${X(6.4)}" cy="${Y(.32)}" r="5.5" fill="#fff" stroke="#D0021B" stroke-width="2.2"/>` + caja(566, 402, 92, 24, 'A = 0,320', 13, AM) + caja(784, 480, 104, 42, '', 13, AM) + T(836, 498, 'Muestra', 13) + T(836, 515, '≈ 6,4 mg/mL', 13) + `<path d="M784 490 L${X(6.4) + 8} ${Y(.32) + 7}" stroke="#16222A" stroke-width="1.5"/>`;
     s += marco(4, 446, 484, 148) + caja(12, 452, 150, 44, '', 14) + T(87, 471, 'Datos', 14) + T(87, 488, '(ejemplo, Biuret)', 14);
-    const FI = [['Patrón 0', '0', '0,000'], ['Patrón 2', '2', '0,092'], ['Patrón 4', '4', '0,185'], ['Patrón 6', '6', '0,362'], ['Patrón 8', '8', '0,540'], ['Patrón 10', '10', '0,710'], ['Leche', '—', '0,362'], ['Bebida de soja', '—', '0,186'], ['Clara de huevo', '—', '0,528']];
+    const FI = [['Patrón 0', '0', '0,000'], ['Patrón 2', '2', '0,101'], ['Patrón 4', '4', '0,199'], ['Patrón 6', '6', '0,302'], ['Patrón 8', '8', '0,398'], ['Patrón 10', '10', '0,501'], ['Leche', '—', '0,320'], ['Bebida de soja', '—', '0,300'], ['Clara de huevo', '—', '0,285']];
     s += `<rect x="172" y="452" width="308" height="22" fill="${AM}" stroke="#4A5A63"/>` + T(222, 467, 'Tubo', 11.5) + T(326, 467, 'Conc. (mg/mL)', 11.5) + T(430, 467, 'Absorbancia', 11.5) + FI.map((f, i) => `<rect x="172" y="${474 + i * 12.8}" width="308" height="12.8" fill="${i > 5 ? '#E3D6F4' : '#fff'}" stroke="#B9C4CA" stroke-width=".7"/>` + T(178, 484.4 + i * 12.8, f[0], 11, 'start') + T(326, 484.4 + i * 12.8, f[1], 11) + T(430, 484.4 + i * 12.8, f[2], 11)).join('') + '<path d="M272 452 V589 M380 452 V589" stroke="#4A5A63"/>';
     const av = (x, y) => `<path d="M${x} ${y} L${x + 32} ${y + 56} H${x - 32} Z" fill="#fff" stroke="#D0021B" stroke-width="6" stroke-linejoin="round"/><text x="${x}" y="${y + 49}" text-anchor="middle" style="font:700 38px var(--sans)" fill="#D0021B">!</text>`;
     s += marco(4, 602, 442, 100, '#D0021B') + av(48, 622) + ['Mismo tiempo de', 'reacción para', 'patrones y muestras.'].map((t, i) => T(98, 634 + i * 24, t, 17, 'start')).join('') + '<rect x="371" y="608" width="18" height="12" rx="3" fill="#A9B4BA" stroke="#16222A"/><circle cx="380" cy="656" r="37" fill="#C9D1D6" stroke="#16222A" stroke-width="1.8"/><circle cx="380" cy="656" r="29" fill="#fff" stroke="#16222A"/><path d="M380 656 V627 A29 29 0 0 1 404 640 Z" fill="#E5837A"/><path d="M380 656 L402 641" stroke="#16222A" stroke-width="2.4"/><circle cx="380" cy="656" r="3"/>';
-    s += marco(454, 602, 442, 100, '#D0021B') + av(498, 622) + ['Cubetas por', 'las caras', 'esmeriladas.'].map((t, i) => T(546, 634 + i * 24, t, 17, 'start')).join('') + `<g transform="translate(690 618) scale(.72)">${cubeta(0, 0, '#A77FC4', 44)}</g><g transform="translate(796 618) scale(.72)">${cubeta(0, 0, '#A77FC4', 26)}<path d="M8 84 L34 20 M18 96 L38 48" stroke="#fff" stroke-width="4"/></g><circle cx="746" cy="672" r="14" fill="#2E9B4F"/><path d="M739 672 l5 6 l9 -11" fill="none" stroke="#fff" stroke-width="3"/><circle cx="852" cy="672" r="14" fill="#D0021B"/><path d="M846 666 l12 12 m0 -12 l-12 12" stroke="#fff" stroke-width="3"/>`;
-    $('#fig371').innerHTML = `<svg viewBox="0 0 900 706" role="img" aria-label="Método de biuret, con patrones de 0 a 10 mg/mL leídos a 540 nm, y método de Bradford, con patrones de 0 a 1,0 mg/mL leídos a 595 nm. Datos de ejemplo del biuret: absorbancias 0,000; 0,092; 0,185; 0,362; 0,540 y 0,710; leche 0,362, bebida de soja 0,186 y clara de huevo 0,528. La muestra con A = 0,362 se lee como 6,0 mg/mL. Avisos: mismo tiempo de reacción para patrones y muestras; cubetas por las caras esmeriladas.">${s}</svg>`;
+    s += marco(454, 602, 442, 100, '#D0021B') + av(498, 622) + ['Agarrar la cubeta', 'por las caras', 'esmeriladas.'].map((t, i) => T(546, 634 + i * 24, t, 17, 'start')).join('') + `<g transform="translate(690 618) scale(.72)">${cubeta(0, 0, '#A77FC4', 44)}</g><g transform="translate(796 618) scale(.72)">${cubeta(0, 0, '#A77FC4', 26)}<path d="M8 84 L34 20 M18 96 L38 48" stroke="#fff" stroke-width="4"/></g><circle cx="746" cy="672" r="14" fill="#2E9B4F"/><path d="M739 672 l5 6 l9 -11" fill="none" stroke="#fff" stroke-width="3"/><circle cx="852" cy="672" r="14" fill="#D0021B"/><path d="M846 666 l12 12 m0 -12 l-12 12" stroke="#fff" stroke-width="3"/>`;
+    $('#fig371').innerHTML = `<svg viewBox="0 0 900 706" role="img" aria-label="Método de biuret, con patrones de 0 a 10 mg/mL leídos a 540 nm, y método de Bradford, con patrones de 0 a 1,0 mg/mL leídos a 595 nm. Datos de ejemplo del biuret: absorbancias 0,000; 0,101; 0,199; 0,302; 0,398 y 0,501, sobre una recta; leche 0,320, bebida de soja 0,300 y clara de huevo 0,285. La muestra con A = 0,320 se lee como 6,4 mg/mL. Avisos: mismo tiempo de reacción para patrones y muestras; agarrar las cubetas por las caras esmeriladas.">${s}</svg>`;
   })();
 
   (function residuos() {
@@ -1555,7 +1565,7 @@ table.reg td input.mal{color:var(--heat)}
     <h4>Lecturas</h4>
     <div class="bitacora" id="me-bit" data-informe="Registro del laboratorio virtual" data-orden="11"></div>
     <div class="botones" style="margin-top:12px"><button class="btn sm" type="button" data-a="pasar">Pasar las lecturas a las tablas de datos</button><button class="btn warn sm" type="button" id="me-nuevo">Empezar de nuevo</button></div>
-    <p class="modelo"><b>Modelo.</b> La absorbancia depende de los gramos de proteína y de cuánto color da cada proteína por gramo respecto de la albúmina sérica bovina. <b>Del manual:</b> volúmenes, longitudes de onda, tiempos, patrones de la figura 37.1, unos 32 g L<sup>−1</sup> para la leche y las pendientes (0,050 para el biuret, del ejemplo de 25.7; cerca de 0,55 para el Bradford, de 37.7). <b>No son del manual:</b> la respuesta de cada muestra en el Bradford (leche 0,80, calculada con las pendientes de cada proteína de la leche medidas por un grupo brasileño en 2015; clara 0,45 y soja 0,70, supuestas), la respuesta en el biuret (0,95 a 0,97, supuesta), la turbidez, el color propio de los reactivos, la curvatura del Bradford, la velocidad con que aparece y se pierde el color, los errores al azar y los rótulos de la soja y la clara. No se simulan los detergentes, los azúcares reductores ni la mancha del colorante en la cubeta.</p>`;
+    <p class="modelo"><b>Modelo.</b> La absorbancia depende de los gramos de proteína y de cuánto color da cada proteína por gramo respecto de la albúmina sérica bovina. <b>Datos de la práctica:</b> volúmenes, longitudes de onda, tiempos, patrones de la figura 37.1, unos 32 g L<sup>−1</sup> para la leche y las pendientes (0,050 para el biuret, del ejemplo de 25.7; cerca de 0,55 para el Bradford, de 37.7). <b>Valores del modelo:</b> la respuesta de cada muestra en el Bradford (leche 0,80, calculada con las pendientes de cada proteína de la leche medidas por un grupo brasileño en 2015; clara 0,45 y soja 0,70, supuestas), la respuesta en el biuret (0,95 a 0,97, supuesta), la turbidez, el color propio de los reactivos, la curvatura del Bradford, la velocidad con que aparece y se pierde el color, los errores al azar y los rótulos de la soja y la clara. No se simulan los detergentes, los azúcares reductores ni la mancha del colorante en la cubeta.</p>`;
   const Me = () => D[D.m], fbM = (t, mal) => { const e = $('#me-fb'); e.innerHTML = t; e.classList.toggle('mal', !!mal); };
   const coma = (x, d) => num(x, d === undefined ? (x % 1 ? 1 : 0) : d);
   const errV = () => { const v = MET[D.m].vm; return D.pip === 'aut' ? 1 + (v < 1 ? .012 : .005) * gauss() : Math.max(.3, 1 + lim(.028 * gauss(), -.05, .05) / v); };
@@ -1607,7 +1617,7 @@ table.reg td input.mal{color:var(--heat)}
     const u = D.ult, z = u && u.t && q(u.t), col = u ? (z ? cd(z) : M.cero && M.cero.bl === 'agua' ? '#F3F8FC' : COL[D.m](0)) : null;
     $('#me-ap').innerHTML = `<svg viewBox="0 0 330 240" role="img" aria-label="Espectrofotómetro a ${M.l} nm, absorbancia ${u ? num(u.A, 3) : 'sin leer'}">${aparato(28, 54, u ? `A = ${num(u.A, 3)}` : 'A = - - -', `λ = ${M.l} nm`, col)}<text class="svg-t" x="28" y="224">${u ? 'en la cubeta: ' + u.k : 'cubeta vacía'} · ${M.cero ? `cero a ${M.cero.l} nm` : 'cero sin ajustar'}</text></svg>`;
     $('#me-pat').value = M.pat; $('#me-pip').value = D.pip; KM.forEach(k => { $('#me-d-' + k).value = M.dil[k]; }); $('#me-bmw').style.display = D.m === 'bi' ? '' : 'none'; $('#me-bm').checked = M.bm;
-    $('#me-l').value = M.l; $('#me-t').innerHTML = m.T.map(t => `<option value="${t}">${t} min${t === m.t ? ' (manual)' : ''}</option>`).join(''); $('#me-t').value = M.t; $('#me-bl').value = M.bl;
+    $('#me-l').value = M.l; $('#me-t').innerHTML = m.T.map(t => `<option value="${t}">${t} min${t === m.t ? ' (procedimiento)' : ''}</option>`).join(''); $('#me-t').value = M.t; $('#me-bl').value = M.bl;
     const L = ['bi', 'br'].flatMap(k => D[k].lect.map(r => [k, r]));
     $('#me-bit').innerHTML = `<table><thead><tr><th>Método</th><th>Tubo</th><th>λ (nm)</th><th>Tiempo (min)</th><th>A</th><th>Avisos</th></tr></thead><tbody>${L.length ? L.map(([k, r]) => `<tr><td>${MET[k].n}</td><td>${r.k[0] === 'P' ? `Patrón ${r.k[1]} (${coma(MET[k].c[+r.k[1]])} mg/mL)` : `${MUE[r.k].nl} ${r.d === 1 ? 'sin diluir' : '1:' + r.d}`}</td><td class="num">${r.l}</td><td class="num">${r.t}</td><td class="num">${num(r.A, 3)}${r.bm !== undefined ? `<br><small>blanco ${num(r.bm, 3)}</small>` : ''}</td><td${r.ob ? ' class="err"' : ''}>${esc(r.ob || '—')}</td></tr>`).join('') : '<tr><td colspan="6">Todavía no hay lecturas.</td></tr>'}</tbody></table>`;
   }
@@ -1640,7 +1650,7 @@ table.reg td input.mal{color:var(--heat)}
     guardar(); pintarM();
   });
   LD.confirmar($('#me-nuevo'), () => { Object.keys(D).forEach(k => delete D[k]); Object.assign(D, INI()); guardar(); pintarM(); fbM('Mesada limpia. Elegí el método y prepará los patrones.'); });
-  pintarM(); fbM(D.bi.S.length + D.br.S.length ? 'Se recuperaron tus tubos y lecturas anteriores.' : 'Elegí el método y prepará los patrones. Después diluí las muestras: el manual no da la dilución de la soja, así que decidila mirando el rótulo.');
+  pintarM(); fbM(D.bi.S.length + D.br.S.length ? 'Se recuperaron tus tubos y lecturas anteriores.' : 'Elegí el método y prepará los patrones. Después diluí las muestras: la de la soja es la misma que la de la leche, porque los rótulos son parecidos.');
 
   /* =======================================================
      Simulador 2: sensibilidad
@@ -1653,7 +1663,7 @@ table.reg td input.mal{color:var(--heat)}
       <div class="readouts" id="se-ro"></div></div></div>
     <figure class="grafico ancho" id="se-g" style="margin:12px 0 0"></figure>
     <div class="explain" id="se-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Biuret: 1,0 mL de solución en 5,0 mL finales. Bradford: 0,10 mL en 5,1 mL. Las mismas respuestas de la mesada, con albúmina sérica bovina y el blanco de reactivo ya descontado. Las franjas marcan el intervalo de los patrones del manual (1 a 10 y 0,1 a 1,0 mg mL<sup>−1</sup>). Fuera de ellas la curva es una prolongación del modelo: a concentraciones muy altas el colorante se agota y el Bradford real se aplana más.</p>`;
+    <p class="modelo"><b>Modelo.</b> Biuret: 1,0 mL de solución en 5,0 mL finales. Bradford: 0,10 mL en 5,1 mL. Las mismas respuestas de la mesada, con albúmina sérica bovina y el blanco de reactivo ya descontado. Las franjas marcan el intervalo de los patrones de la práctica (1 a 10 y 0,1 a 1,0 mg mL<sup>−1</sup>). Fuera de ellas la curva es una prolongación del modelo: a concentraciones muy altas el colorante se agota y el Bradford real se aplana más.</p>`;
   const cSen = () => 10 ** +$('#se-c').value;
   function pintarS() {
     const c = cSen(), dc = c < .1 ? 3 : c < 10 ? 2 : 1, a = { bi: resp.bi(c), br: Math.min(resp.br(c), 2.2) }, cu = { bi: c / 5, br: c * .1 / 5.1 };
@@ -1685,7 +1695,7 @@ table.reg td input.mal{color:var(--heat)}
       <label class="campo"><span>Proteína verdadera: <b id="pt-cl"></b></span><input type="range" id="pt-c" min="10" max="130" step="1" value="32"></label>
       <div class="tabla-wrap"><table class="reg" style="min-width:0"><thead><tr><th>Color por gramo</th><th>Biuret</th><th>Bradford</th></tr></thead><tbody id="pt-t"></tbody></table></div></div></div>
     <div class="explain" id="pt-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Resultado = proteína verdadera × (color por gramo de la muestra) / (color por gramo del patrón), en la zona recta de la curva. El error no depende de la concentración ni baja repitiendo la medición: es sistemático. <b>Ningún valor de la tabla es del manual.</b> Bradford: leche, 0,80, y caseína, 0,85, calculadas con las pendientes de las caseínas y proteínas del suero publicadas en 2015 (Revista do Instituto de Laticínios Cândido Tostes); la clara y la albúmina de huevo en polvo, 0,45, es un supuesto entre la ovoalbúmina (0,32) y la transferrina (0,84) de la tabla de Thermo Fisher; la soja, 0,70, es un supuesto cercano al promedio de esa tabla (0,68). Cambian con la formulación del reactivo. Biuret: supuestos, todos cercanos a 1.</p>`;
+    <p class="modelo"><b>Modelo.</b> Resultado = proteína verdadera × (color por gramo de la muestra) / (color por gramo del patrón), en la zona recta de la curva. El error no depende de la concentración ni baja repitiendo la medición: es sistemático. <b>Son valores del modelo.</b> Bradford: leche, 0,80, y caseína, 0,85, calculadas con las pendientes de las caseínas y proteínas del suero publicadas en 2015 (Revista do Instituto de Laticínios Cândido Tostes); la clara y la albúmina de huevo en polvo, 0,45, es un supuesto entre la ovoalbúmina (0,32) y la transferrina (0,84) de la tabla de Thermo Fisher; la soja, 0,70, es un supuesto cercano al promedio de esa tabla (0,68). Cambian con la formulación del reactivo. Biuret: supuestos, todos cercanos a 1.</p>`;
   function pintarP() {
     const k = $('#pt-m').value, q = MUE[k], c = +$('#pt-c').value, B = []; Object.entries(PAT).forEach(([p, z]) => ['bi', 'br'].forEach(m => B.push([p, m, c * q[m] / z[m]])));
     $('#pt-cl').textContent = c + ' g/L';
@@ -1710,7 +1720,7 @@ table.reg td input.mal{color:var(--heat)}
       <label class="campo">Factor de conversión<select id="ml-f"><option value="6.38">6,38 (lácteos)</option><option value="6.25">6,25 (general)</option></select></label>
       <div class="readouts" id="ml-ro"></div></div></div>
     <div class="explain" id="ml-fb" aria-live="polite" style="margin-top:12px"></div>
-    <p class="modelo"><b>Modelo.</b> Leche con 31,0 g L<sup>−1</sup> de proteína verdadera (nitrógeno = proteína/6,38) y un 5 % del nitrógeno total en compuestos no proteicos naturales, como la urea. Kjeldahl = nitrógeno total × factor. La melamina, C<sub>3</sub>H<sub>6</sub>N<sub>6</sub>, tiene 6 × 14,007/126,12 = 66,6 % de nitrógeno. El biuret y el Bradford se dibujan sin error de patrón y sin respuesta a la melamina, que no tiene enlaces peptídicos. <b>Del manual:</b> los factores y la idea de la melamina (37.9). <b>No son del manual</b> la composición de la leche, la línea de 30 g L<sup>−1</sup> (una referencia para “leche normal”) ni el límite del control de 3 g L<sup>−1</sup>, que es cercano a la solubilidad de la melamina en agua fría.</p>`;
+    <p class="modelo"><b>Modelo.</b> Leche con 31,0 g L<sup>−1</sup> de proteína verdadera (nitrógeno = proteína/6,38) y un 5 % del nitrógeno total en compuestos no proteicos naturales, como la urea. Kjeldahl = nitrógeno total × factor. La melamina, C<sub>3</sub>H<sub>6</sub>N<sub>6</sub>, tiene 6 × 14,007/126,12 = 66,6 % de nitrógeno. El biuret y el Bradford se dibujan sin error de patrón y sin respuesta a la melamina, que no tiene enlaces peptídicos. <b>Datos de la práctica:</b> los factores y la idea de la melamina (37.9). <b>Valores del modelo:</b> la composición de la leche, la línea de 30 g L<sup>−1</sup> (una referencia para “leche normal”) ni el límite del control de 3 g L<sup>−1</sup>, que es cercano a la solubilidad de la melamina en agua fría.</p>`;
   function pintarK() {
     const a = +$('#ml-a').value / 100, m = +$('#ml-m').value, F = +$('#ml-f').value, p0 = 31, Np = p0 / 6.38, N0 = Np / .95, d = 1 - a, pv = p0 * d, Nn = (N0 - Np) * d, Nm = m * 6 * 14.007 / 126.12, K = (Np * d + Nn + Nm) * F, K0 = N0 * F;
     $('#ml-al').textContent = num(a * 100, 0) + ' % del volumen'; $('#ml-ml').textContent = num(m, 1) + ' g/L';
@@ -1766,7 +1776,7 @@ table.reg td input.mal{color:var(--heat)}
   function comparar() {
     const V = KM.map(q => ['bi', 'br', 'ro'].map(m => campo(`r-${m}-${q}`))), g = $('#graf-cmp'), tx = $('#txt-cmp'), al = V.flat().filter(v => isFinite(v) && v >= 0);
     if (!al.length) { g.innerHTML = '<div class="graf-vacio">Aparece cuando completes el cuadro 37.1.</div>'; tx.textContent = ''; return; }
-    const W = 680, H = 250, x0 = 130, x1 = 650, mx = Math.max(...al) * 1.22, X = v => x0 + v / mx * (x1 - x0), pc = [1, 2, 5, 10, 20, 50, 100, 200].find(v => mx / v <= 9) || 500; let s = '';
+    const W = 680, H = 250, x0 = 130, x1 = 650, mx = Math.max(...al, .1) * 1.22, X = v => x0 + v / mx * (x1 - x0), pc = [1, 2, 5, 10, 20, 50, 100, 200].find(v => mx / v <= 9) || 500; let s = '';
     for (let v = 0; v <= mx; v += pc) s += `<path class="gr-grid" d="M${X(v)} 36 V204"/><text class="gr-eje" x="${X(v)}" y="222" text-anchor="middle">${v}</text>`;
     const T = [];
     KM.forEach((q, i) => {
@@ -1798,7 +1808,7 @@ table.reg td input.mal{color:var(--heat)}
   });
   ['#cuadro-37-1', '#t-pat', '#t-mue', '#aj-br'].forEach(s => $(s).addEventListener('input', resultados));
   $('#c-csv').addEventListener('click', () => LD.descargar('QAl-008-datos.csv', '\uFEFF' + ['#cuadro-37-1', '#t-pat', '#t-mue'].map(s => LD.informe.csv($(s)).replace(/^\uFEFF/, '')).join('\r\n\r\n'), 'text/csv;charset=utf-8'));
-  LD.confirmar($('#c-borrar'), () => { $$('#cuadro-37-1 input, #t-pat input, #t-mue input, #pat-n').forEach(e => poner(e.id, e.defaultValue || '')); $('#c-fb').textContent = 'Tablas vacías; quedaron las concentraciones y diluciones del manual.'; });
+  LD.confirmar($('#c-borrar'), () => { $$('#cuadro-37-1 input, #t-pat input, #t-mue input, #pat-n').forEach(e => poner(e.id, e.defaultValue || '')); $('#c-fb').textContent = 'Tablas vacías; quedaron las concentraciones y diluciones de la práctica.'; });
 
   /* =======================================================
      Informe

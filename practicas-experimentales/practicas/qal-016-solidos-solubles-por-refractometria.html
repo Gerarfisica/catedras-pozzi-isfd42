@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -485,7 +493,7 @@ table.fija{min-width:0!important}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -517,7 +525,7 @@ table.fija{min-width:0!important}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 45</p><h2>Fundamento</h2></div><div class="meta"></div></header>
   <p class="lead">Cuando la luz pasa de un medio a otro cambia de dirección (se refracta). El <span class="term">índice de refracción</span> (<i>n</i>) de un medio indica cuánto se desvía la luz; el del agua a 20&nbsp;°C es 1,3330, y aumenta con la concentración de sustancias disueltas.</p>
   <p>El refractómetro mide el índice de refracción a partir del ángulo límite de reflexión total, y en la industria alimentaria suele estar graduado directamente en <span class="term">grados Brix</span> (°Bx): el porcentaje en masa de sacarosa de una solución acuosa que tiene el mismo índice de refracción que la muestra. En jugos, mermeladas y almíbares, donde la mayor parte de los sólidos solubles son azúcares, los °Brix son una buena medida del contenido de azúcar.</p>
-  <p>El índice de refracción depende de la temperatura, por lo que se mide a 20&nbsp;°C o se corrige con una tabla (algunos refractómetros compensan automáticamente). El cociente entre los °Brix y la acidez titulable (QAl-013) se llama <span class="term">índice de madurez</span>: aumenta a medida que la fruta madura, porque los azúcares aumentan y los ácidos disminuyen.</p>
+  <p>El índice de refracción depende de la temperatura, por lo que se mide a 20&nbsp;°C o se corrige con una tabla (algunos refractómetros compensan automáticamente). La tabla vale si el cero se ajustó a 20&nbsp;°C. Si se ajustó con agua a la misma temperatura de lectura, no se corrige. El cociente entre los °Brix y la acidez titulable (QAl-013) se llama <span class="term">índice de madurez</span>: aumenta a medida que la fruta madura, porque los azúcares aumentan y los ácidos disminuyen.</p>
   <p>El Código Alimentario Argentino fija valores mínimos de sólidos solubles para jugos, mermeladas, dulces y jarabes.</p>
   <div class="nota extra"><p><b>Lo que se ve por el ocular.</b> El límite entre la zona clara y la oscura es el ángulo límite hecho visible. En <a href="#sim-ang">este simulador</a> se ve cómo se mueve cuando cambian la concentración o la temperatura.</p></div>
 
@@ -536,14 +544,13 @@ table.fija{min-width:0!important}
 
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="45.3, 45.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 45</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Refractómetro de mano (0 a 32&nbsp;°Bx y 28 a 62&nbsp;°Bx) o de Abbe, termómetro, pipetas Pasteur, papel tisú suave, balanza, vasos.</p>
+  <p><b>Materiales.</b> Refractómetro de mano (0 a 32&nbsp;°Bx y 28 a 62&nbsp;°Bx; para la miel, 58 a 92&nbsp;°Bx) o de Abbe, termómetro, pipetas Pasteur, papel tisú suave, balanza, vasos, varilla, colador fino o gasa.</p>
   <p><b>Reactivos.</b> Agua destilada, soluciones de sacarosa al 5, 10, 20 y 30&nbsp;% (m/m); muestras: jugo de naranja exprimido y envasado, gaseosa desgasificada, mermelada, miel, dulce de leche.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Observación principal: la miel no entra en ninguna de las dos escalas de mano.</b> Una miel con 17&nbsp;% de agua tiene <i>n</i> = 1,4940 a 20&nbsp;°C, que equivale a unos 81&nbsp;°Bx. El refractómetro “de escala alta” de la lista llega a 62&nbsp;°Bx. Hace falta el de Abbe, o uno de mano para miel (por ejemplo, de 58 a 92&nbsp;°Bx).</p></div>
-  <div class="nota extra obs"><p><b>Las diluciones 1:1 tampoco entran en el de 0 a 32.</b> La mermelada del ejemplo da 32,5&nbsp;°Bx diluida, y un dulce de leche da un valor parecido. Se leen con el de 28 a 62, y ese <b>no se puede poner en cero con agua</b>, porque el cero no está en su escala. Se ajusta con una solución conocida: sirve el patrón de sacarosa al 30&nbsp;%.</p></div>
-  <div class="nota extra"><p><b>Conviene agregar a la lista</b> una varilla para mezclar las diluciones y un colador fino o una gasa para el jugo exprimido: la pulpa vuelve borroso el límite.</p></div>
+  
+  
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 45.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 45.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Sacarosa (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica</dd></dl></article>
     <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo) (—)</h4><dl><dt>Pictogramas</dt><dd>Sin pictograma</dd><dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd><dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
@@ -554,17 +561,16 @@ table.fija{min-width:0!important}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 45</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Limpiar el prisma, colocar unas gotas de agua destilada, cerrar la tapa y ajustar el cero.<br><a class="ir no-print" href="#sim-mesa">Hacerlo en la mesada virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Limpiar el prisma, colocar unas gotas de agua destilada, cerrar la tapa y ajustar el cero. El refractómetro de 28 a 62&nbsp;°Bx se ajusta con el patrón de sacarosa al 30&nbsp;%. Anotar a qué temperatura se hizo el ajuste.<br><a class="ir no-print" href="#sim-mesa">Hacerlo en la mesada virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Leer los patrones de sacarosa y registrar las lecturas y la temperatura.</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Leer cada muestra líquida directamente. La mermelada y el dulce de leche se diluyen 1:1 en masa con agua (pesar), se mezclan bien y se leen; el resultado se multiplica por 2. La miel se lee con el refractómetro de escala alta o el de Abbe.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Leer cada muestra líquida directamente. La mermelada y el dulce de leche se diluyen 1:1 en masa con agua (pesar), se mezclan bien y se leen; el resultado se multiplica por 2. Si pasa los 32&nbsp;°Bx, usar el de 28 a 62. La miel se lee con el refractómetro para miel (58 a 92&nbsp;°Bx) o el de Abbe.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Limpiar el prisma con agua y secarlo con papel suave entre muestra y muestra.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Calcular el índice de madurez del jugo con la acidez determinada en QAl-013.<br><a class="ir no-print" href="#calculos">Ir al cálculo →</a></div></li>
   </ol>
   <figure id="figura-45-1"><div class="escena" id="fig451"></div>
-    <figcaption><b>Figura 45.1:</b> Uso del refractómetro de mano para los grados Brix.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Si el cero se ajustó a la temperatura de trabajo, casi no queda nada que corregir.</b> La corrección de 0,06&nbsp;°Bx por grado vale para un refractómetro ajustado a 20&nbsp;°C. El agua cambia con la temperatura casi igual que la muestra: a 25&nbsp;°C, la tabla de la OIML da 0,34 para el agua y 0,36 para una solución al 10&nbsp;%. Quien ajusta el cero a 25&nbsp;°C y lee a 25&nbsp;°C ya compensó 0,34; si además suma la corrección completa, corrige dos veces. Se puede probar en <a href="#sim-temp">el simulador de temperatura</a>.</p></div>
-  <div class="nota extra obs"><p><b>La figura no dice hacia dónde se corrige.</b> Dice “±0,06&nbsp;°Brix por °C”. Por encima de 20&nbsp;°C la lectura sale baja y la corrección se <b>suma</b>; por debajo, se <b>resta</b>. Las escalas dibujadas llegan a 10 y a 20&nbsp;°Bx; las de los refractómetros de la lista llegan a 32 y 62. Se redibujó como está.</p></div>
-  <div class="nota aviso"><p><span class="tag">Complementario</span> <b>“Mirar contra la luz” es apuntar a una ventana o a una lámpara, nunca al Sol.</b></p></div>
+    <figcaption><b>Figura 45.1:</b> Uso del refractómetro de mano para los grados Brix. Las escalas dibujadas son esquemáticas: las de la lista llegan a 32, 62 y 92&nbsp;°Bx. Se mira hacia una ventana o una lámpara, nunca hacia el Sol.</figcaption></figure>
+  <div class="nota extra"><p><b>Si el cero se ajustó a la temperatura de trabajo, casi no queda nada que corregir.</b> La corrección de 0,06&nbsp;°Bx por grado vale para un refractómetro ajustado a 20&nbsp;°C. El agua cambia con la temperatura casi igual que la muestra: a 25&nbsp;°C, la tabla de la OIML da 0,34 para el agua y 0,36 para una solución al 10&nbsp;%. Quien ajusta el cero a 25&nbsp;°C y lee a 25&nbsp;°C ya compensó 0,34; si además suma la corrección completa, corrige dos veces. Se puede probar en <a href="#sim-temp">el simulador de temperatura</a>.</p></div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="45.5">
@@ -594,14 +600,14 @@ table.fija{min-width:0!important}
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-ver">Verificar los resultados</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <p class="note no-print" id="c-fb" aria-live="polite" style="margin-top:10px">Las lecturas pueden venir del laboratorio real o de la mesada virtual. Los sólidos solubles los calculás vos.</p>
-  <div class="nota extra obs"><p><b>Falta anotar a qué temperatura se ajustó el cero</b> y con qué refractómetro se leyó cada muestra. Sin el primer dato no se sabe qué corrección corresponde. Se agregó una casilla debajo del cuadro; el refractómetro puede ir en las observaciones.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones durante la práctica" data-orden="2" style="margin-top:24px"><label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label><textarea id="obs-practica" data-guardar placeholder="Refractómetro usado en cada muestra, masas de las diluciones, si el límite se veía nítido o borroso, marca y lote…"></textarea></div>
 </section>
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="45.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 45</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p><b>Ejemplo.</b> Un jugo de naranja da 11,5&nbsp;°Bx y una acidez de 0,80&nbsp;g de ácido cítrico por 100&nbsp;mL: índice de madurez = 11,5/0,80 = 14,4. Una mermelada diluida 1:1 da 32,5&nbsp;°Bx: tiene 32,5 × 2 = 65&nbsp;°Bx; comparar con el mínimo exigido por el CAA (verificar el valor vigente).</p>
-  <p><b>Fuentes de error:</b> temperatura distinta de 20&nbsp;°C sin corrección (alrededor de 0,06&nbsp;°Bx por grado), muestras con pulpa o burbujas (línea de separación borrosa), prisma sucio, dilución mal pesada y sólidos solubles que no son sacarosa (sales, ácidos, proteínas), que dan lecturas solo aproximadas.</p>
+  <p><b>Ejemplo.</b> Un jugo de naranja da 11,5&nbsp;°Bx y una acidez de 0,80&nbsp;g de ácido cítrico por 100&nbsp;mL: índice de madurez = 11,5/0,80 = 14,4. Para comparar con un límite, la acidez se pasa a g por 100&nbsp;g: 0,80/1,045 = 0,77, y el índice es 15,0. Una mermelada diluida 1:1 da 32,5&nbsp;°Bx: tiene 32,5 × 2 = 65&nbsp;°Bx; comparar con el mínimo exigido por el CAA (verificar el valor vigente). Con ±&nbsp;0,2&nbsp;°Bx en la lectura y ±&nbsp;0,1&nbsp;g en la balanza es 65,0 ±&nbsp;0,6: con esta medición no se puede asegurar que cumpla el mínimo de 65&nbsp;%.</p>
+  <p><b>Fuentes de error:</b> temperatura distinta de 20&nbsp;°C sin corrección (entre 0,06 y 0,08&nbsp;°Bx por grado), muestras con pulpa o burbujas (línea de separación borrosa), prisma sucio, dilución mal pesada y sólidos solubles que no son sacarosa (sales, ácidos, proteínas), que dan lecturas solo aproximadas.</p>
   <div class="bloque-extra"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Índice de madurez de tus jugos</h3>
     <p class="note">Los °Brix vienen del cuadro 45.1. Escribí la acidez medida en QAl-013 y calculá el cociente.</p>
@@ -611,9 +617,9 @@ table.fija{min-width:0!important}
     <p class="note">Trae la lectura del ejemplo. Con masas distintas, el factor es (muestra + agua)/muestra.</p>
     <div class="cols c-11"><div class="campos2"><label class="campo">Lectura (°Bx)<input id="k-l" data-guardar inputmode="decimal" value="32,5"></label><label class="campo">± lectura (°Bx)<input id="k-u" data-guardar inputmode="decimal" value="0,2"></label><label class="campo">Muestra (g)<input id="k-m" data-guardar inputmode="decimal" value="10,0"></label><label class="campo">Agua (g)<input id="k-a" data-guardar inputmode="decimal" value="10,0"></label><label class="campo">± balanza (g)<input id="k-b" data-guardar inputmode="decimal" value="0,1"></label></div><div class="readouts" id="k-ro"></div></div><p class="note" id="k-fb" aria-live="polite"></p>
   </div>
-  <div class="nota extra obs"><p><b>La mermelada del ejemplo queda justo en el mínimo.</b> El Código pide para la mermelada no menos de 65&nbsp;% de sólidos solubles. Al multiplicar por 2 también se duplica la incertidumbre de la lectura: con ±&nbsp;0,2 en la lectura y ±&nbsp;0,1&nbsp;g en la balanza, el resultado es 65,0 ±&nbsp;0,6. Con esa medición no se puede asegurar que cumpla ni que no cumpla.</p></div>
-  <div class="nota extra obs"><p><b>El índice de madurez mezcla dos unidades.</b> Los °Brix son gramos por 100&nbsp;<i>gramos</i> y la acidez del ejemplo está en gramos por 100&nbsp;<i>mL</i>. Con un jugo de densidad 1,045&nbsp;g/mL (la del ejemplo de la práctica siguiente), 0,80&nbsp;g por 100&nbsp;mL son 0,77&nbsp;g por 100&nbsp;g y el índice sería 15,0 en lugar de 14,4. La norma de Estados Unidos lo define con la acidez por 100&nbsp;g. Para comparar jugos entre sí da lo mismo, si todos se calculan igual; para comparar con un límite hay que mirar cómo está definido.</p></div>
-  <div class="nota extra obs"><p><b>El 0,06 por grado es un valor mínimo.</b> En la tabla de la OIML la corrección media va de 0,06 a 0,08&nbsp;°Bx por grado: es menor para soluciones diluidas en frío y mayor para concentradas o en caliente.</p></div>
+  
+  
+  
   <div class="pregunta" data-informe="Análisis de las fuentes de error (45.7)" data-orden="7"><label for="disc-errores" style="font-weight:600">¿Cuál de las fuentes de error enumeradas pudo afectar más a tus resultados? ¿En qué muestras?</label><textarea id="disc-errores" data-guardar placeholder="Escribí tu análisis…"></textarea></div>
 </section>
 
@@ -662,7 +668,7 @@ table.fija{min-width:0!important}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV (Química Orgánica, Biológica y de los Alimentos), capítulo 45, pp. 189–191. Gerardo Adrián Pozzi. Diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -670,7 +676,7 @@ table.fija{min-width:0!important}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -760,7 +766,7 @@ table.fija{min-width:0!important}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1332,8 +1338,8 @@ table.fija{min-width:0!important}
 /* =========================================================
    QAl-016 · Sólidos solubles por refractometría
    (Tomo IV, capítulo 45) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1352,7 +1358,7 @@ table.fija{min-width:0!important}
   LD.iniciar({ codigo: 'QAl-016', titulo: 'Sólidos solubles por refractometría' });
 
   /* =======================================================
-     Modelo óptico (OIML R 108, valores ICUMSA; no es del manual)
+     Modelo óptico (OIML R 108, valores ICUMSA)
      ======================================================= */
   const NS = [1.33299, 1.34026, 1.34782, 1.35568, 1.36384, 1.37233, 1.38115, 1.39032, 1.39986, 1.40978, 1.42009, 1.43080, 1.44193, 1.45348, 1.46546, 1.47787, 1.49071, 1.50398];
   /** Índice de refracción a 20 °C de una solución de sacarosa, w en % m/m */
@@ -1460,8 +1466,8 @@ table.fija{min-width:0!important}
     const av = x => `<path d="M${x + 34} 522 L${x + 62} 574 H${x + 6} Z" fill="#fff" stroke="#E3191B" stroke-width="6" stroke-linejoin="round"/><text x="${x + 34}" y="569" text-anchor="middle" style="font:700 30px var(--sans)" fill="#E3191B">!</text>`;
     s += marco(6, 504, 402, 88, '#E3191B') + av(10) + ['Limpiar y secar el prisma', 'con papel suave', 'entre muestras.'].map((t, i) => TX(84, 530 + i * 22, t, { a: 'start', s: 15.5 })).join('');
     s += `<g transform="translate(290 546) scale(.29)">${refr({ tapa: 'abierta' })}</g><path d="M318 552 L356 544 L364 580 L326 586 Z" fill="#fff" stroke="#8A9AA3" stroke-width="1.6"/><path d="M346 564 Q360 552 380 556 L402 552 V584 L372 586 Q352 584 346 572 Z" fill="#F0C6A4" stroke="#8A5A33" stroke-width="1.6"/>`;
-    s += marco(416, 504, 398, 88, '#E3191B') + av(420) + ['Corregir por', 'temperatura.'].map((t, i) => TX(494, 544 + i * 22, t, { a: 'start', s: 15.5 })).join('') + `<g transform="translate(576 508) scale(.58)">${TERMO}</g>` + caja(636, 512, 172, 72, ['Referencia:', '20 °C (sin corrección)', '±0,06 °Brix por °C.']);
-    $('#fig451').innerHTML = `<svg viewBox="0 0 820 598" role="img" aria-label="Uso del refractómetro de mano. 1, calibración con agua destilada: 0 °Brix. 2, aplicar la muestra: jugo, 2 gotas. 3, cerrar la tapa. 4, medir mirando contra la luz: lectura 11 °Brix. Partes: tapa transparente, prisma, cuerpo y ocular. Valores típicos: jugo de naranja 10 a 14, de manzana 11 a 15, de uva 14 a 22 °Brix. Limpiar y secar el prisma con papel suave entre muestras. Corregir por temperatura: referencia 20 °C sin corrección, más o menos 0,06 °Brix por °C.">${s}</svg>`;
+    s += marco(416, 504, 398, 88, '#E3191B') + av(420) + ['Corregir por', 'temperatura.'].map((t, i) => TX(494, 544 + i * 22, t, { a: 'start', s: 15.5 })).join('') + `<g transform="translate(576 508) scale(.58)">${TERMO}</g>` + caja(636, 512, 172, 72, ['Más de 20 °C: sumar;', 'menos de 20 °C: restar', '0,06 a 0,08 °Bx por °C.']);
+    $('#fig451').innerHTML = `<svg viewBox="0 0 820 598" role="img" aria-label="Uso del refractómetro de mano. 1, calibración con agua destilada: 0 °Brix. 2, aplicar la muestra: jugo, 2 gotas. 3, cerrar la tapa. 4, medir mirando contra la luz: lectura 11 °Brix. Partes: tapa transparente, prisma, cuerpo y ocular. Valores típicos: jugo de naranja 10 a 14, de manzana 11 a 15, de uva 14 a 22 °Brix. Limpiar y secar el prisma con papel suave entre muestras. Corregir por temperatura: a más de 20 °C se suma y a menos se resta, de 0,06 a 0,08 °Brix por °C.">${s}</svg>`;
   })();
 
   /* ---------- Portada: rayos que se refractan al pasar a un medio más denso ---------- */
@@ -1519,7 +1525,7 @@ table.fija{min-width:0!important}
     <h4>Registro</h4>
     <label class="chk no-print"><input type="checkbox" id="me-ver">Mostrar el valor verdadero según el modelo</label>
     <div class="bitacora" id="me-bit" data-informe="Registro de la mesada virtual" data-orden="6"></div>
-    <p class="modelo"><b>Modelo.</b> El índice de refracción de cada muestra se pasa a °Bx con la tabla de sacarosa a 20 °C, y el efecto de la temperatura con la tabla de correcciones, las dos de la recomendación OIML R 108. La muestra toma enseguida la temperatura del prisma. La compensación automática se supone perfecta. <b>Del manual:</b> patrones, muestras, diluciones, escalas de los aparatos de mano y orden de trabajo. <b>No es del manual:</b> los °Bx de cada muestra, que se sortean dentro de intervalos típicos (jugos 10,6 a 13,4; gaseosa 10,2 a 11,2; mermelada 62 a 68; miel 79,6 a 82,4; dulce de leche 62 a 67, estimado); las divisiones de las escalas (0,2 en los de mano y 0,5 en el de Abbe); el desajuste inicial; las densidades (mermelada y dulce de leche 1,33; miel 1,42 g/mL); y el tamaño de los errores: un prisma sucio mezcla 20 % de lo anterior, uno mojado, 12 % de agua, y con pulpa o burbujas el límite se corre al azar hasta unos 0,4 °Bx.</p>`;
+    <p class="modelo"><b>Modelo.</b> El índice de refracción de cada muestra se pasa a °Bx con la tabla de sacarosa a 20 °C, y el efecto de la temperatura con la tabla de correcciones, las dos de la recomendación OIML R 108. La muestra toma enseguida la temperatura del prisma. La compensación automática se supone perfecta. <b>Datos de la práctica:</b> patrones, muestras, diluciones, escalas de los aparatos de mano y orden de trabajo. <b>Valor del modelo:</b> los °Bx de cada muestra, que se sortean dentro de intervalos típicos (jugos 10,6 a 13,4; gaseosa 10,2 a 11,2; mermelada 62 a 68; miel 79,6 a 82,4; dulce de leche 62 a 67, estimado); las divisiones de las escalas (0,2 en los de mano y 0,5 en el de Abbe); el desajuste inicial; las densidades (mermelada y dulce de leche 1,33; miel 1,42 g/mL); y el tamaño de los errores: un prisma sucio mezcla 20 % de lo anterior, uno mojado, 12 % de agua, y con pulpa o burbujas el límite se corre al azar hasta unos 0,4 °Bx.</p>`;
 
   const nueva = () => ({ v: 1, i: 's5', w: Object.fromEntries(MU.map(m => [m.id, +U(...m.w).toFixed(2)])), off: { bajo: U(.5, 1.1) * (Math.random() < .5 ? -1 : 1), alto: U(.5, 1.1), abbe: U(.6, 1.2) * -1 }, cal: {}, reg: [], prisma: null, puesta: null });
   let S = LD.obtener('mesa', null); if (!S || S.v !== 1 || !DE[S.i]) { S = nueva(); LD.poner('mesa', S); }
@@ -1557,7 +1563,7 @@ table.fija{min-width:0!important}
     const o = op(), I = INS[o.ins]; if (o.prep === 'masa' && !(o.m > 0 && o.a >= 0)) return decir('Escribí las dos masas de la dilución.', true);
     S.puesta = colocar(S.i, o); S.prisma = null; guardarS(); pintar(); const b = valor(S.puesta), A = DE[S.i];
     if (dentro(b, I)) decir(`${A.n}${o.prep === 'dir' ? '' : ', diluida'}: leé el límite en la lupa y escribilo.${S.puesta.bor > .3 ? ' El límite se ve borroso.' : ''}`);
-    else decir(b > I.b ? `Todo el campo se ve claro: la muestra pasa los ${I.b} °Bx de esta escala. ${S.i === 'miel' ? 'La miel no entra en ningún refractómetro de mano de la lista: usá el de Abbe.' : 'Probá con otro refractómetro.'}` : `Todo el campo se ve azul: la muestra está por debajo de los ${I.a} °Bx de esta escala. Probá con el de 0 a 32.`, true);
+    else decir(b > I.b ? `Todo el campo se ve claro: la muestra pasa los ${I.b} °Bx de esta escala. ${S.i === 'miel' ? 'La miel no entra en esta escala: necesita un refractómetro para miel (58 a 92 °Bx) o el de Abbe.' : 'Probá con otro refractómetro.'}` : `Todo el campo se ve azul: la muestra está por debajo de los ${I.a} °Bx de esta escala. Probá con el de 0 a 32.`, true);
   });
   function anotar(p, v, av) { const o = p.o; S.reg.push({ id: p.id, ins: o.ins, T: o.T, atc: o.atc, prep: o.prep, m: o.m, a: o.a, v, p: +p.w20.toFixed(2), av }); if (S.reg.length > 60) S.reg.shift(); }
   $('#me-anotar').addEventListener('click', () => {
@@ -1638,7 +1644,7 @@ table.fija{min-width:0!important}
       <label class="campo"><span>Sacarosa: <b id="an-l"></b></span><input type="range" id="an-w" min="0" max="80" step="1" value="11"></label>
       <label class="campo"><span>Temperatura: <b id="an-l2"></b></span><input type="range" id="an-t" min="15" max="30" step="1" value="20"></label>
       <div class="readouts" id="an-ro"></div><div class="explain" id="an-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Ley de Snell con luz amarilla de 589 nm: sen θ<sub>L</sub> = <i>n</i><sub>muestra</sub>/<i>n</i><sub>prisma</sub>. <b>Del manual:</b> <i>n</i> = 1,3330 para el agua a 20 °C. <b>No es del manual:</b> la tabla de <i>n</i> de la sacarosa (OIML R 108) y el índice del prisma, 1,65, que se supone constante. El recorrido de la luz está simplificado: la luz entra por la muestra y sale hacia el ocular.</p>`;
+    <p class="modelo"><b>Modelo.</b> Ley de Snell con luz amarilla de 589 nm: sen θ<sub>L</sub> = <i>n</i><sub>muestra</sub>/<i>n</i><sub>prisma</sub>. <b>Datos de la práctica:</b> <i>n</i> = 1,3330 para el agua a 20 °C. <b>Valor del modelo:</b> la tabla de <i>n</i> de la sacarosa (OIML R 108) y el índice del prisma, 1,65, que se supone constante. El recorrido de la luz está simplificado: la luz entra por la muestra y sale hacia el ocular.</p>`;
   function pintarAng() {
     const w = +$('#an-w').value, T = +$('#an-t').value, b = cruda(w, T), n = n20(b), th = Math.asin(n / NP), ox = 210, oy = 130, R = 150; let s = '';
     s += `<rect x="0" y="0" width="420" height="${oy}" fill="#F6B83C" opacity="${.08 + w / 220}"/><rect x="0" y="${oy}" width="420" height="180" fill="#CFE3F5"/><path d="M0 ${oy} H420" stroke="#23456F" stroke-width="2"/><path d="M${ox} 20 V300" stroke="#6B7B83" stroke-dasharray="5 4"/>`;
@@ -1663,7 +1669,7 @@ table.fija{min-width:0!important}
       <label class="campo"><span>El cero se ajustó a: <b id="te-l1"></b></span><input type="range" id="te-c" min="15" max="30" step="1" value="20"></label>
       <label class="campo"><span>Se lee a: <b id="te-l2"></b></span><input type="range" id="te-t" min="15" max="30" step="1" value="27"></label>
       <div class="readouts" id="te-ro"></div><div class="explain" id="te-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Correcciones de la tabla 2 de OIML R 108, interpoladas entre 15 y 30 °C. <b>Del manual:</b> 20 °C de referencia y la corrección aproximada de 0,06 °Bx por grado. No considera que el prisma o la muestra puedan estar a temperaturas distintas.</p>`;
+    <p class="modelo"><b>Modelo.</b> Correcciones de la tabla 2 de OIML R 108, interpoladas entre 15 y 30 °C. <b>Datos de la práctica:</b> 20 °C de referencia y la corrección aproximada de 0,06 °Bx por grado. No considera que el prisma o la muestra puedan estar a temperaturas distintas.</p>`;
   function pintarTemp() {
     const w = +$('#te-w').value, Tc = +$('#te-c').value, T = +$('#te-t').value, L = leida(w, T, Tc, 0), tab = L + corr(T, L), ap = L + .06 * (T - 20), Ts = Array.from({ length: 16 }, (_, i) => 15 + i);
     const E = ejes({ H: 330, x0: 56, x1: 500, y0: 278, y1: 56, xa: 15, xb: 30, ya: -1, yb: 1, px: 5, py: .5, dy: 1, tx: 'Temperatura de lectura (°C)', ty: 'Error (°Bx)' }), e = v => lim(v - w, -1, 1);
@@ -1687,7 +1693,7 @@ table.fija{min-width:0!important}
     <div class="botones" style="margin-bottom:12px">${Object.entries(EJ).map(([k, v]) => `<button class="btn ghost sm" type="button" data-e="${k}">${v[0]}</button>`).join('')}</div>
     <div class="sim-grid"><div class="pila">${COMP.map(([k, n, , a, b]) => `<label class="campo"><span>${n}: <b id="qu-l-${k}"></b></span><input type="range" id="qu-${k}" min="${a}" max="${b}" step="0.1"></label>`).join('')}</div>
     <div class="pila"><figure class="grafico" id="qu-fig" style="margin:0"></figure><div class="readouts" id="qu-ro"></div><div class="explain" id="qu-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Cada componente disuelto suma a la lectura en proporción a su masa, referida a la fase sin grasa. Factores respecto de la sacarosa: ácido cítrico 0,8 (de las tablas de corrección por acidez para jugos), sales 1,2 y proteínas 1,3 (aproximados). La grasa está en gotitas y no en solución: no corre el límite, aunque lo vuelve borroso. <b>Nada de esto es del manual</b>, salvo que sales, ácidos y proteínas dan lecturas solo aproximadas. Composiciones de los ejemplos: típicas, simplificadas.</p>`;
+    <p class="modelo"><b>Modelo.</b> Cada componente disuelto suma a la lectura en proporción a su masa, referida a la fase sin grasa. Factores respecto de la sacarosa: ácido cítrico 0,8 (de las tablas de corrección por acidez para jugos), sales 1,2 y proteínas 1,3 (aproximados). La grasa está en gotitas y no en solución: no corre el límite, aunque lo vuelve borroso. <b>Son valores del modelo.</b> Composiciones de los ejemplos: típicas, simplificadas.</p>`;
   function pintarQue() {
     const V = COMP.map(([k]) => +$('#qu-' + k).value), gr = V[4], q = COMP.map(([, , f], i) => f * V[i] * 100 / (100 - gr)), tot = q.reduce((a, b) => a + b, 0), sol = V[0] + V[1] + V[2] + V[3], mx = Math.max(12, tot, sol + gr) * 1.05, X = v => 10 + v / mx * 400;
     COMP.forEach(([k], i) => { $('#qu-l-' + k).textContent = num(V[i], 1) + ' g'; });
@@ -1706,7 +1712,7 @@ table.fija{min-width:0!important}
     <div class="sim-grid"><figure class="grafico" id="ma-fig" style="margin:0"></figure><div class="pila">
       <label class="campo"><span>Semana: <b id="ma-l"></b></span><input type="range" id="ma-s" min="0" max="20" step="1" value="8"></label>
       <div class="readouts" id="ma-ro"></div><div class="explain" id="ma-fb" aria-live="polite"></div></div></div>
-    <p class="modelo"><b>Modelo.</b> Los °Brix suben hacia un tope y la acidez baja en forma exponencial. <b>Del manual:</b> el sentido de los dos cambios y la definición del índice. En la semana 11 la curva pasa cerca del ejemplo de 45.7. <b>No es del manual:</b> las velocidades y los valores, elegidos para ilustrar: cambian con la variedad, el clima y el año.</p>`;
+    <p class="modelo"><b>Modelo.</b> Los °Brix suben hacia un tope y la acidez baja en forma exponencial. <b>Datos de la práctica:</b> el sentido de los dos cambios y la definición del índice. En la semana 11 la curva pasa cerca del ejemplo de 45.7. <b>Valor del modelo:</b> las velocidades y los valores, elegidos para ilustrar: cambian con la variedad, el clima y el año.</p>`;
   const mad = t => { const b = 7.5 + 5.6 * (1 - Math.exp(-t / 9)), a = .55 + 1.75 * Math.exp(-t / 5.65); return [b, a, b / a]; };
   function pintarMad() {
     const t = +$('#ma-s').value, [b, a, r] = mad(t), Ts = Array.from({ length: 41 }, (_, i) => i / 2), E = ejes({ H: 330, x0: 48, x1: 500, y0: 278, y1: 56, xa: 0, xb: 20, ya: 0, yb: 25, px: 5, py: 5, tx: 'Semanas', ty: '°Bx · g/L de ácido · índice' });

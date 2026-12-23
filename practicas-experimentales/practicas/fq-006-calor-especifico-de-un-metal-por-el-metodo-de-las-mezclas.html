@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -480,7 +488,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -546,30 +554,27 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="6.3, 6.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 6</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Calorímetro (de vasos de poliestireno, con tapa y termómetro), cuerpos metálicos de unos 50 g (aluminio, cobre o latón, hierro) atados con hilo, vaso de precipitados con agua hirviendo sobre placa calefactora, termómetro adicional, balanza y probeta.</p>
+  <p><b>Materiales.</b> Calorímetro (de vasos de poliestireno, con tapa y termómetro de 0,1 °C), cuerpos metálicos de unos 50 g (aluminio, cobre, hierro) atados con hilo, vaso de precipitados con agua hirviendo sobre placa calefactora, termómetro adicional que pase de 100 °C, balanza de 0,01 g, soporte, varilla agitadora, pinza y probeta.</p>
   <p><b>Reactivos.</b> Agua.</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales de la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Qué termómetro usar.</b> La lista no indica la división del termómetro del calorímetro. Los capítulos 5 y 7, que usan el mismo calorímetro, piden uno de <b>0,1 °C</b>, y acá hace falta igual: con el cobre el agua sube apenas 3 °C. El termómetro adicional, para el agua hirviendo, puede ser común, pero tiene que llegar a más de 100 °C.</p>
-    <p><b>Elementos que faltan en la lista.</b> En la figura 6.1 aparecen el soporte con la varilla de sujeción y la varilla agitadora; en 6.5, la pinza.</p>
-  </div>
-  <div class="nota extra obs"><p><b>«Cobre o latón» no es indistinto.</b> El latón es una aleación de cobre y cinc: no tiene masa molar propia, así que no puede entrar en el gráfico de 6.8 como un elemento, y tampoco figura en el cuadro A.21. Su calor específico (unos 0,38 J g<sup>−1</sup> K<sup>−1</sup>) es casi igual al del cobre, de modo que este método no los distingue. Para verificar Dulong y Petit conviene usar cobre.</p></div>
+  
+  <div class="nota extra"><p><b>Si solo hay latón,</b> sirve para medir <i>c</i> (unos 0,38 J g<sup>−1</sup> K<sup>−1</sup>, casi igual al del cobre), pero no para el gráfico de 6.8.</p></div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 6.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 6.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Metales en limaduras, cinta, granallas o láminas (Zn, Cu, Fe, Mg) (—)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02"></span>GHS02 para el magnesio y el cinc en polvo fino</dd>
-      <dt>Indicaciones de peligro</dt><dd>H228 (Mg); el resto no suele clasificarse en estas presentaciones (preliminar)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H228 (Mg); el resto no suele clasificarse en estas presentaciones (preliminar). Los cuerpos macizos de Al, Cu y Fe no se clasifican como inflamables: el riesgo es la quemadura. Para el metal desconocido, el docente informa la ficha que corresponda; manipularlo con guantes y lavarse las manos.</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna</dd>
       <dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
-  <div class="nota extra obs"><p><b>La ficha de los metales es de otra presentación.</b> Describe limaduras, cintas y polvos, y no nombra el aluminio, que es el primer metal del cuadro 6.1. Los cuerpos macizos de esta práctica no presentan el riesgo de inflamación del polvo fino: el peligro real es la quemadura. Si el metal desconocido fuera <b>plomo</b>, hay que agregar su ficha, manipularlo con guantes y lavarse las manos.</p></div>
+  
 </section>
 
 <!-- ============ 5 · PROCEDIMIENTO ============ -->
@@ -577,22 +582,22 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 6</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-6-1">
     <div class="fig61" id="fig61"></div>
-    <figcaption><b>Figura 6.1:</b> Método de las mezclas para el calor específico de un metal.</figcaption>
+    <figcaption><b>Figura 6.1:</b> Método de las mezclas para el calor específico de un metal. La temperatura inicial del agua es <i>T</i><sub>agua</sub>, como en la ecuación 6.2.</figcaption>
   </figure>
-  <div class="nota extra obs"><p><b>La misma temperatura con dos nombres.</b> La figura llama <i>T<sub>i</sub></i> a la temperatura inicial del agua; el texto, la ecuación 6.2 y el cuadro 6.1 la llaman <i>T</i><sub>agua</sub>. Es la misma.</p></div>
+  
 
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Pesar el cuerpo metálico.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Sumergirlo, colgado del hilo, en el agua hirviendo durante al menos 5 minutos para que alcance su temperatura. Registrar la temperatura del agua hirviendo (<i>T</i><sub>metal</sub>).</div></li>
-    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Mientras tanto, colocar en el calorímetro 100,0 g de agua a temperatura ambiente y registrar su temperatura (<i>T</i><sub>agua</sub>).</div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pasar rápidamente el metal al calorímetro, sin arrastrar agua caliente, y tapar. Agitar suavemente y registrar la temperatura máxima alcanzada (<i>T<sub>f</sub></i>).<br><a class="ir no-print" href="#sim-mezclas">Ensayarlo en el laboratorio virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Repetir con los otros metales y con un metal desconocido entregado por el docente.</div></li>
+    <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Mientras tanto, colocar en el calorímetro 100,0 g de agua a temperatura ambiente, pesados dentro del calorímetro, y registrar su temperatura (<i>T</i><sub>agua</sub>). Pesar el calorímetro con el agua y la tapa.</div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Pasar rápidamente el metal al calorímetro, sin arrastrar agua caliente, y tapar. Agitar suavemente y registrar la temperatura máxima alcanzada (<i>T<sub>f</sub></i>). Pesar otra vez el calorímetro, con el metal adentro: lo que sobre, descontada la masa del metal, es agua arrastrada. Si pasa de 0,2 g, repetir el ensayo.<br><a class="ir no-print" href="#sim-mezclas">Ensayarlo en el laboratorio virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Cambiar el agua, secar el calorímetro, esperar a que vuelva a temperatura ambiente y repetir con los otros metales y con un metal desconocido entregado por el docente.</div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Observación principal: el agua arrastrada no se puede detectar con el procedimiento actual.</b> El paso 4 advierte que no hay que arrastrar agua caliente, pero ningún dato del cuadro 6.1 permite saber si ocurrió, y es el error que más pesa. En las condiciones del ejemplo de 6.7, <b>1 g</b> de agua a 99,5 °C sube el resultado un 9 % con el aluminio, un 19 % con el hierro y un 22 % con el cobre. Sugerencia: <b>pesar el calorímetro antes y después</b> de agregar el metal, como ya se hace con el hielo en el capítulo 7 (pasos 1 y 4). Lo que sobre es el agua arrastrada.</p></div>
-  <div class="nota extra obs"><p><b>Los 100,0 g se pesan.</b> La lista incluye balanza y probeta, y el paso 3 no dice cuál usar. Una probeta de 100 mL clase B tiene ±1 mL (cuadro A.8), así que no alcanza para escribir «100,0 g». Conviene pesar el agua dentro del calorímetro.</p></div>
-  <div class="nota extra obs"><p><b>Al repetir (paso 5).</b> Falta aclarar que en cada ensayo se cambia el agua, se seca el calorímetro y se espera a que vuelva a temperatura ambiente. Si no, el agua que quedó no está contada en los 100,0 g.</p></div>
-  <div class="nota extra obs"><p><b>Temperatura máxima o extrapolación.</b> El capítulo 5 obtiene la temperatura de la mezcla extrapolando a tiempo cero; acá se toma la máxima. Con buena tapa y agitación la diferencia es de centésimas de grado, y la máxima es aceptable. Sin tapa ya no lo es: comparalo en el <a href="#sim-mezclas">simulador</a>.</p></div>
+  <div class="nota extra"><p><b>Cuánto pesa el agua arrastrada.</b> En las condiciones del ejemplo de 6.7, <b>1 g</b> de agua a 99,5 °C sube el resultado un 9 % con el aluminio, un 19 % con el hierro y un 22 % con el cobre. Con 0,2 g, entre un 2 % y un 4 %.</p></div>
+  
+  
+  <div class="nota extra"><p><b>Temperatura máxima o extrapolación.</b> El capítulo 5 obtiene la temperatura de la mezcla extrapolando a tiempo cero; acá se toma la máxima. Con buena tapa y agitación la diferencia es de centésimas de grado. Sin tapa ya no lo es: comparalo en el <a href="#sim-mezclas">simulador</a>.</p></div>
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
@@ -619,9 +624,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 6</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 6.1: Datos y resultados" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-6-1">
-      <thead><tr><th>Metal</th><th><i>m</i> (g)</th><th><i>T</i><sub>metal</sub> (°C)</th><th><i>T</i><sub>agua</sub> (°C)</th><th><i>T<sub>f</sub></i> (°C)</th><th><i>c</i> (J g<sup>−1</sup> K<sup>−1</sup>)</th><th><i>c M</i> (J mol<sup>−1</sup> K<sup>−1</sup>)</th><th class="agr"><i>m</i><sub>agua</sub> (g) <span class="tag">Compl.</span></th></tr></thead>
+      <thead><tr><th>Metal</th><th><i>m</i> (g)</th><th><i>T</i><sub>metal</sub> (°C)</th><th><i>T</i><sub>agua</sub> (°C)</th><th><i>T<sub>f</sub></i> (°C)</th><th><i>c</i> (J g<sup>−1</sup> K<sup>−1</sup>)</th><th><i>c M</i> (J mol<sup>−1</sup> K<sup>−1</sup>)</th><th class="agr"><i>m</i><sub>agua</sub> (g)</th></tr></thead>
       <tbody id="c61"></tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 6.1:</b> Datos y resultados. <i>C</i><sub>cal</sub> (de FQ-TER-001): <input id="d-cc" class="enlinea" data-guardar inputmode="decimal" aria-label="Capacidad calorífica del calorímetro (J/K)"> J K<sup>−1</sup>.</p>
+    <p class="cuadro-cap"><b>Cuadro 6.1:</b> Datos y resultados. Se agrega la masa de agua; si queda vacía, se usan 100,0 g. <i>C</i><sub>cal</sub> (de FQ-TER-001): <input id="d-cc" class="enlinea" data-guardar inputmode="decimal" aria-label="Capacidad calorífica del calorímetro (J/K)"> J K<sup>−1</sup>.</p>
   </div>
   <div class="botones no-print">
     <button class="btn ghost sm" type="button" id="c61-traer">Traer lo medido en el laboratorio virtual</button>
@@ -631,7 +636,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <button class="btn ghost sm" type="button" id="c61-vaciar">Vaciar el cuadro</button>
   </div>
   <div class="note" id="c61-msg" aria-live="polite">“Traer” usa el último ensayo de cada metal y completa solo las celdas vacías.</div>
-  <div class="nota extra obs"><p><b>Falta la masa de agua.</b> El cuadro 6.1 no tiene dónde anotarla, porque supone los 100,0 g justos. Se agregó una columna complementaria: si queda vacía, se usan 100,0 g.</p></div>
+  
   <div class="pregunta" data-informe="Observaciones" data-orden="2" style="margin-top:16px">
     <label for="obs-practica" style="font-weight:600">Observaciones <span class="tag">Complementario</span></label>
     <textarea id="obs-practica" data-guardar placeholder="Tiempo en el agua hirviendo, cuánto duró el traslado, si cayeron gotas, cuánto tardó en llegar al máximo, aspecto del metal desconocido…"></textarea>
@@ -644,8 +649,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   <div class="ejemplo"><p><b>Ejemplo.</b> Un cuerpo de aluminio de 50,0 g a 99,5 °C se sumerge en 100,0 g de agua a 20,0 °C en un calorímetro de <i>C</i><sub>cal</sub> = 25 J K<sup>−1</sup>, y la temperatura final es 27,3 °C:</p>
     <div class="cuenta"><span><i>c</i> =</span><span class="frac"><span>(100,0 × 4,184 + 25) × (27,3 − 20,0)</span><span>50,0 × (99,5 − 27,3)</span></span><span>= 0,90 J g<sup>−1</sup> K<sup>−1</sup></span></div>
     <p>Con <i>M</i>(Al) = 26,98 g mol<sup>−1</sup>, <i>c M</i> = 24 J mol<sup>−1</sup> K<sup>−1</sup>, de acuerdo con Dulong y Petit.</p></div>
-  <p>Fuentes de error: pérdida de calor del metal durante el traslado (valores bajos), agua caliente arrastrada (valores altos), lectura de <i>T<sub>f</sub></i> antes del equilibrio y pérdidas del calorímetro. Como ∆<i>T</i> del agua es de solo unos grados, un error de 0,2 °C representa alrededor del 3 %.</p>
-  <div class="nota extra obs"><p><b>El 3 % vale solo para el aluminio.</b> En el ejemplo ∆<i>T</i> es de 7,3 °C. Con los mismos 50 g, el agua sube 3,8 °C con el hierro y 3,3 °C con el cobre: el mismo error de 0,2 °C representa un <b>5 %</b> y un <b>6 %</b>. Importa porque los calores específicos del hierro y del cobre difieren en alrededor de un 15 %. Se compensa con más metal o menos agua: probalo en el <a href="#sim-diseno">diseño del ensayo</a>.</p></div>
+  <p>Fuentes de error: pérdida de calor del metal durante el traslado (valores bajos), agua caliente arrastrada (valores altos), lectura de <i>T<sub>f</sub></i> antes del equilibrio y pérdidas del calorímetro. Como ∆<i>T</i> del agua es de solo unos grados, un error de 0,2 °C representa alrededor del 3 % con el aluminio, del 5 % con el hierro y del 6 % con el cobre.</p>
+  <div class="nota extra"><p><b>Cómo mejorarlo.</b> Con más metal o menos agua ∆<i>T</i> crece: probalo en el <a href="#sim-diseno">diseño del ensayo</a>.</p></div>
 
   <div class="bloque-extra" id="calc">
     <span class="tag">Complementario</span>
@@ -676,17 +681,17 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 <!-- ============ 10 · GRÁFICOS ============ -->
 <section class="hoja" id="resultados" data-titulo="Gráficos y resultados" data-ref="6.8">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 6</p><h2>Gráficos y resultados</h2></div><div class="meta"></div></header>
-  <p>Comparar los calores específicos obtenidos con los de la tabla A.21 (anexo A.7). Graficar <i>c</i> en función de 1/<i>M</i> para los metales conocidos: según Dulong y Petit, los puntos se alinean sobre una recta de pendiente cercana a 25 J mol<sup>−1</sup> K<sup>−1</sup>. Identificar el metal desconocido.</p>
+  <p>Comparar los calores específicos obtenidos con los de la tabla A.21 (anexo A.7). Graficar <i>c</i> en función de 1/<i>M</i> para los metales conocidos: según Dulong y Petit, los puntos se alinean sobre una recta que pasa por el origen, de pendiente cercana a 25 J mol<sup>−1</sup> K<sup>−1</sup>. Identificar el metal desconocido con una tabla que tenga más metales que A.21 y con una segunda propiedad, como la densidad o el color.</p>
   <div class="tabla-wrap"><table class="reg" id="cuadro-a21"><thead><tr><th>Sustancia</th><th>Agua</th><th>Etanol</th><th>Aluminio</th><th>Hierro</th><th>Cobre</th><th>Vidrio</th></tr></thead><tbody><tr><th scope="row"><i>c</i> (J g<sup>−1</sup> K<sup>−1</sup>)</th><td class="num">4,184</td><td class="num">2,44</td><td class="num">0,897</td><td class="num">0,449</td><td class="num">0,385</td><td class="num">0,84</td></tr></tbody></table></div>
-  <p class="cuadro-cap"><b>Cuadro A.21:</b> Calores específicos a 25 °C, aproximados. <span class="ref manual">Manual · A.7.10</span></p>
-  <div class="nota extra obs"><p><b>El valor de tabla es a 25 °C.</b> En el ensayo el metal pasa de unos 100 °C a unos 25 °C, y el calor específico de los metales crece un poco con la temperatura. Con los datos de NIST-JANAF interpolados a 62 °C, un ensayo perfecto daría entre un 1 % (cobre) y un 3 % (hierro) más que el cuadro A.21. Es del mismo orden que la incertidumbre del ensayo, así que un resultado apenas alto no indica por sí solo un error.</p></div>
+  <p class="cuadro-cap"><b>Cuadro A.21:</b> Calores específicos a 25 °C, aproximados. <span class="ref sec">A.7.10</span></p>
+  <div class="nota extra"><p><b>El valor de tabla es a 25 °C.</b> En el ensayo el metal pasa de unos 100 °C a unos 25 °C, y el calor específico de los metales crece un poco con la temperatura. Con los datos de NIST-JANAF interpolados a 62 °C, un ensayo perfecto daría entre un 1 % (cobre) y un 3 % (hierro) más que el cuadro A.21. Un resultado apenas alto no indica por sí solo un error.</p></div>
 
   <div class="bloque-extra" id="dulong">
     <span class="tag">Complementario</span>
     <h3 style="margin-top:4px"><i>c</i> en función de 1/<i>M</i></h3>
     <div data-informe="Ley de Dulong y Petit: c en función de 1/M (6.8)" data-orden="6"><figure class="grafico" id="graf-dp" style="margin:0"></figure><div class="note" id="dp-msg" aria-live="polite"></div></div>
   </div>
-  <div class="nota extra obs"><p><b>Tres puntos, casi dos.</b> 1/<i>M</i> vale 0,016 mol g<sup>−1</sup> para el cobre y 0,018 para el hierro: quedan casi encimados, y la pendiente la define el aluminio solo. Por eso conviene agregar que la recta debe pasar por el <b>origen</b> (<i>c</i> = 25/<i>M</i>), o sumar otro metal, como cinc, plomo o magnesio.</p></div>
+  
 
   <div class="bloque-extra" id="identificar">
     <span class="tag">Complementario</span>
@@ -694,7 +699,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     <div class="cond no-print"><label class="campo"><span>Densidad del desconocido (g mL<sup>−1</sup>), si la mediste</span><input id="i-rho" data-guardar inputmode="decimal"></label></div>
     <div data-informe="Identificación del metal desconocido (6.8)" data-orden="7"><figure class="grafico" id="graf-id" style="margin:0"></figure><div class="note" id="id-msg" aria-live="polite"></div></div>
   </div>
-  <div class="nota extra obs"><p><b>El cuadro A.21 no alcanza para identificar.</b> Trae solo tres metales: si el desconocido es otro, no hay con qué compararlo. Se agregaron valores de otras fuentes. Y aun con una tabla completa, <i>c</i> no siempre decide: el cobre (0,385) y el cinc (0,388) son indistinguibles por este método, igual que el hierro (0,449) y el níquel (0,444). Hace falta una segunda propiedad, como el color o la densidad (<b>QGI-001</b>).</p></div>
+  <div class="nota extra"><p><b>Los valores agregados.</b> El gráfico incluye metales que no están en A.21, marcados con asterisco. Para medir la densidad, ver <b>QGI-001</b>.</p></div>
 </section>
 
 <!-- ============ 11 · PREGUNTAS ============ -->
@@ -737,7 +742,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo II, capítulo 6, pp. 23–25, y anexos A.5 y A.7. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -745,7 +750,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -835,7 +840,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1407,8 +1412,8 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 /* =========================================================
    FQ-006 · Calor específico de un metal por el método de las mezclas
    (Tomo II, capítulo 6) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1426,7 +1431,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
   LD.iniciar({ codigo: 'FQ-006', titulo: 'Calor específico de un metal por el método de las mezclas' });
 
   /* ---------- Datos ---------- */
-  const CW = 4.184, DP = 25;                       // manual: J/(g K); J/(mol K)
+  const CW = 4.184, DP = 25;                       // J/(g K); J/(mol K)
   // c de Al, Fe, Cu: cuadro A.21. M: cuadro A.13. El resto (c, densidades, M de Ni y Sn): CRC; latón CuZn37: ficha de Aurubis.
   const MET = {
     aluminio: { n: 'Aluminio', c: .897, M: 26.982, d: 2.70, a21: true, col: ['#E4E9EC', '#AEB9BF'] },
@@ -1504,7 +1509,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     const der = `<svg viewBox="0 0 420 400" role="img" aria-label="Calorímetro de dos vasos de poliestireno encastrados con tapa perforada, termómetro, varilla agitadora y el cuerpo metálico caliente dentro del agua">
       ${calorimetro(cx, y, { agua: 1, extra: dentro })}<rect x="125" y="175" width="150" height="17" rx="5" fill="#F3F0EC" stroke="#6E7B82" stroke-width="1.8"/>
       ${termo(172, 60, 176, 1).replace(/<circle.*$/, '')}<rect x="225" y="70" width="6" height="108" rx="3" fill="#AEB8BD" stroke="#4A5A63" stroke-width="1.3"/>
-      ${L(120, 90, 'Termómetro', 168, 104, 'end')}${L(108, 160, 'Tapa|(perforada)', 126, 182, 'end')}${L(104, 306, 'Cuerpo|metálico|(caliente)', 168, 334, 'end')}${L(258, 90, 'Varilla|agitadora', 232, 104)}${L(296, 180, 'Calorímetro|(dos vasos de|poliestireno|encastrados)', 266, 214)}${L(288, 290, 'Agua a|temperatura|ambiente|(T|)', 246, 296).replace('<tspan x="293" dy="15">(T</tspan><tspan x="293" dy="15">)</tspan>', '<tspan x="293" dy="15">(<tspan font-style="italic">T<tspan dy="3" font-size="9">i</tspan></tspan><tspan dy="-3">)</tspan></tspan>')}</svg>`;
+      ${L(120, 90, 'Termómetro', 168, 104, 'end')}${L(108, 160, 'Tapa|(perforada)', 126, 182, 'end')}${L(104, 306, 'Cuerpo|metálico|(caliente)', 168, 334, 'end')}${L(258, 90, 'Varilla|agitadora', 232, 104)}${L(296, 180, 'Calorímetro|(dos vasos de|poliestireno|encastrados)', 266, 214)}${L(288, 290, 'Agua a|temperatura|ambiente|(T|)', 246, 296).replace('<tspan x="293" dy="15">(T</tspan><tspan x="293" dy="15">)</tspan>', '<tspan x="293" dy="15">(<tspan font-style="italic">T<tspan dy="3" font-size="9">agua</tspan></tspan><tspan dy="-3">)</tspan></tspan>')}</svg>`;
     $('#fig61').innerHTML = `<div class="f-p">${izq}</div><div class="f-fle">Traslado rápido</div><div class="f-p">${der}</div>
       <div class="f-avisos"><div>${ALERTA}<span>Trasladar el metal rápido, sin salpicar ni arrastrar agua caliente.</span><svg viewBox="0 0 110 74" aria-hidden="true">${hilo(24, 0, 24, 28)}<g transform="rotate(10 24 50)">${cuerpo(24, 60, 28, g, 24)}</g>${gota(34, 60, .9)}<circle cx="78" cy="36" r="26" fill="#fff" stroke="#D0021B" stroke-width="5"/>${gota(70, 20, 1.2)}${gota(86, 22, 1.2)}${gota(78, 38, 1.2)}<path d="M60 18 L96 54" stroke="#D0021B" stroke-width="5"/></svg></div>
       <div>${ALERTA}<span>Usar pinza o el hilo, no los dedos.</span><svg viewBox="0 0 110 74" aria-hidden="true">${hilo(34, 0, 34, 44)}${cuerpo(34, 72, 22, g, 24)}<g transform="translate(-4 -12)">${PINZA_G}</g></svg></div></div>`;
@@ -1517,7 +1522,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     termo: termo(50, 10, 122, .3, 12), termo2: termo(50, 10, 122, .95, 12),
     agua: '<path d="M30 40 H70 V122 Q70 132 60 132 H40 Q30 132 30 122 Z" class="vid"/><path d="M32 66 H68 V122 Q68 130 60 130 H40 Q32 130 32 122 Z" class="liq"/><text x="50" y="104" text-anchor="middle" class="svg-tb">H₂O</text>'
   };
-  $('#galeria-materiales').innerHTML = [['calo', 'Calorímetro de vasos de poliestireno'], ['cuerpos', 'Cuerpos metálicos con hilo'], ['vaso', 'Vaso de precipitados'], ['placaCalefactora', 'Placa calefactora'], ['termo', 'Termómetro del calorímetro'], ['termo2', 'Termómetro adicional'], ['balanzaDigital', 'Balanza'], ['probeta', 'Probeta'], ['agua', 'Agua']]
+  $('#galeria-materiales').innerHTML = [['calo', 'Calorímetro de vasos de poliestireno'], ['cuerpos', 'Cuerpos metálicos con hilo'], ['vaso', 'Vaso de precipitados'], ['placaCalefactora', 'Placa calefactora'], ['termo', 'Termómetro de 0,1 °C'], ['termo2', 'Termómetro adicional'], ['balanzaDigital', 'Balanza de 0,01 g'], ['probeta', 'Probeta'], ['agua', 'Agua']]
     .map(([k, t]) => `<div>${PROPIOS[k] ? `<svg viewBox="0 0 100 140" class="ilus" role="img" aria-label="${t}">${PROPIOS[k]}</svg>` : LD.svg.pieza(k, { titulo: t })}${t}</div>`).join('');
 
   $$('[data-picto]').forEach(el => { el.innerHTML = '<svg viewBox="0 0 40 40" class="picto" role="img" aria-label="GHS02: llama"><title>GHS02: llama</title><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="#fff" stroke="#D0021B" stroke-width="3"/><path d="M20 30 C13 30 12 23 16 19 C16 22 18 23 19 22 C17 17 20 12 23 10 C22 15 27 17 27 23 C27 27 24 30 20 30 Z" fill="#16222A"/><rect x="12" y="30" width="16" height="2" fill="#16222A"/></svg>'; });
@@ -1622,7 +1627,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       </div></div>
       <h4>Ensayos registrados</h4><div class="bitacora" id="mz-bit"></div>
       <div class="botones" style="margin-top:8px"><button class="btn ghost sm" type="button" id="mz-borrar">Borrar los ensayos</button></div>
-      <p class="modelo"><b>Modelo.</b> Balance de energía entre el metal y el conjunto agua + calorímetro, con ${CCAL} = 25 J/K, como en el ejemplo de 6.7. Calores específicos del cuadro A.21, constantes con la temperatura. <b>Valores que no son del manual:</b> calor específico del latón CuZn37 (0,377, Aurubis) y de las muestras problema (tabla CRC); intercambio del metal con el agua hirviendo (2,5 W/K), con el aire (0,15 W/K) y con el agua del calorímetro (3 W/K agitando y 0,8 sin agitar); pérdidas del calorímetro (0,06 W/K tapado y 0,35 destapado), y agua arrastrada (alrededor de 0,1 g escurriendo y 0,9 g sin escurrir). Estos valores se adoptaron para dar comportamientos verosímiles y no provienen de mediciones. No se simula la evaporación del agua adherida durante el traslado. El tiempo corre 10 veces más rápido.</p>`;
+      <p class="modelo"><b>Modelo.</b> Balance de energía entre el metal y el conjunto agua + calorímetro, con ${CCAL} = 25 J/K, como en el ejemplo de 6.7. Calores específicos del cuadro A.21, constantes con la temperatura. <b>Valores del modelo:</b> calor específico del latón CuZn37 (0,377, Aurubis) y de las muestras problema (tabla CRC); intercambio del metal con el agua hirviendo (2,5 W/K), con el aire (0,15 W/K) y con el agua del calorímetro (3 W/K agitando y 0,8 sin agitar); pérdidas del calorímetro (0,06 W/K tapado y 0,35 destapado), y agua arrastrada (alrededor de 0,1 g escurriendo y 0,9 g sin escurrir). Estos valores se adoptaron para dar comportamientos verosímiles y no provienen de mediciones. No se simula la evaporación del agua adherida durante el traslado. El tiempo corre 10 veces más rápido.</p>`;
     const q = id => $('#mz-' + id); let E, div = .1, corre = null, anim = 0, dur = 0;
     const msg = (t, mal) => { q('msg').innerHTML = t; q('msg').classList.toggle('mal', !!mal); };
     const col = () => /^M/.test(E.k) ? PINT : E.met.col;
@@ -1698,7 +1703,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       if (!E.pesado) { msg('Falta el paso 1: pesá el cuerpo antes de calentarlo.', true); return; }
       E.lugar = 'bano'; msg('El cuerpo cuelga del hilo, sin tocar el fondo. ¿Cuánto tiempo hay que dejarlo? Mientras tanto, cargá el calorímetro.'); todo();
     });
-    [['e30', 15], ['e60', 60], ['e300', 300]].forEach(([id, s]) => q(id).addEventListener('click', () => { E.banar(s); msg(E.tb >= 300 ? `Pasaron ${num(E.tb / 60, 1)} min: el metal está a la temperatura del agua, ${num(E.Teb, 1)} °C.` : `Lleva ${num(E.tb / 60, 2)} min. El termómetro mide el agua, no el metal: por eso el manual fija un mínimo de 5 minutos.`); todo(); }));
+    [['e30', 15], ['e60', 60], ['e300', 300]].forEach(([id, s]) => q(id).addEventListener('click', () => { E.banar(s); msg(E.tb >= 300 ? `Pasaron ${num(E.tb / 60, 1)} min: el metal está a la temperatura del agua, ${num(E.Teb, 1)} °C.` : `Lleva ${num(E.tb / 60, 2)} min. El termómetro mide el agua, no el metal: por eso se fija un mínimo de 5 minutos.`); todo(); }));
     q('agua').addEventListener('click', () => { E.cargar(q('modo').value); msg(`Agua en el calorímetro a ${num(red(E.Ta, div), dec(div))} °C (${TAG}). ${E.modo === 'prob' ? 'Medida con probeta: 100 ± 1 mL.' : 'Pesada: 100,0 g.'}`); todo(); });
     q('s').addEventListener('input', () => { q('sv').textContent = q('s').value + ' s'; });
     function arrancar() {
@@ -1744,7 +1749,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
       </div><div class="pila"><figure class="grafico" id="di-graf" style="margin:0"></figure></div></div>
       <div class="tabla-wrap"><table class="reg" id="di-tab"><thead><tr><th>Metal</th><th>Sube el agua</th><th>Incertidumbre de <i>c</i></th><th>Error por agua arrastrada</th></tr></thead><tbody></tbody></table></div>
       <div class="explain" id="di-msg" aria-live="polite"></div>
-      <p class="modelo"><b>Modelo.</b> Ecuación 6.2 sin pérdidas, con ${CCAL} = 25 J/K, agua a 20,0 °C y metal a 99,5 °C, como en el ejemplo de 6.7. La incertidumbre incluye media división en cada lectura del termómetro del calorímetro (cuadro A.8), 0,5 °C en ${TMET} y 5 J/K en ${CCAL} (valor adoptado), combinadas en cuadratura (A.5.6). Hay que comprobar que el agua alcance a cubrir el cuerpo. El calor específico del plomo (0,129) no es del manual.</p>`;
+      <p class="modelo"><b>Modelo.</b> Ecuación 6.2 sin pérdidas, con ${CCAL} = 25 J/K, agua a 20,0 °C y metal a 99,5 °C, como en el ejemplo de 6.7. La incertidumbre incluye media división en cada lectura del termómetro del calorímetro (cuadro A.8), 0,5 °C en ${TMET} y 5 J/K en ${CCAL} (valor adoptado), combinadas en cuadratura (A.5.6). Hay que comprobar que el agua alcance a cubrir el cuerpo. El calor específico del plomo es 0,129 J g<sup>−1</sup> K<sup>−1</sup>.</p>`;
     function pintar() {
       const m = +$('#di-m').value, a = +$('#di-a').value, d = +$('#di-d').value, g = +$('#di-g').value, W = a * CW + 25;
       $('#di-mv').textContent = m + ' g'; $('#di-av').textContent = a + ' g'; $('#di-gv').textContent = num(g, 1) + ' g';
@@ -1856,7 +1861,7 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
     if (r) s += `<rect x="${X(Math.max(0, r.c - r.u))}" y="8" width="${Math.max(2, X(r.c + r.u) - X(Math.max(0, r.c - r.u)))}" height="${L.length * 26 + 6}" fill="#2F64A3" opacity=".16"/><path d="M${X(r.c)} 8 V${L.length * 26 + 14}" stroke="#2F64A3" stroke-width="2"/>`;
     L.forEach((m, i) => { const y = 24 + i * 26, ok = enC(m); s += `<text class="${ok ? 'gr-tit' : 'gr-ley'}" x="84" y="${y + 4}" text-anchor="end">${m.n}${m.a21 ? '' : ' *'}</text><circle cx="${X(m.c)}" cy="${y}" r="5" fill="${ok ? '#1E6B57' : '#fff'}" stroke="${ok ? '#1E6B57' : '#6B7B83'}" stroke-width="1.8"/><text class="gr-eje" x="${X(m.c) + 10}" y="${y + 4}">${num(m.c, 3)}</text>`; });
     $('#graf-id').innerHTML = `<svg viewBox="0 0 560 ${L.length * 26 + 54}" role="img" aria-label="Calores específicos de referencia${r ? ` y tu resultado, ${num(r.c, 2)} más menos ${num(r.u, 2)}` : ''}">${s}<text class="gr-tit" x="302" y="${L.length * 26 + 49}" text-anchor="middle">c (J g⁻¹ K⁻¹)</text></svg>`;
-    let t = '<p>Sin asterisco: cuadro A.21. Con asterisco: valores que no son del manual (elementos, tabla CRC; latón CuZn37, ficha de Aurubis).</p>';
+    let t = '<p>Sin asterisco: cuadro A.21. Con asterisco: valores de otras fuentes (elementos, tabla CRC; latón CuZn37, ficha de Aurubis).</p>';
     if (!r) t = '<p>Completá la fila «Desconocido» del cuadro 6.1 para ver tu intervalo.</p>' + t;
     else {
       const A = L.filter(enC), B = A.filter(enR), n = q => q.map(m => m.n.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' y $1');

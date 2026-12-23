@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -288,7 +290,9 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 .bitacora .err{color:var(--heat)}
 /* En el informe el registro se muestra completo, sin recorte */
 .inf-doc .bitacora{max-height:none}
-@media print{.inf-doc .bitacora{overflow:visible}}
+/* Encabezado fijo solo al desplazar en pantalla: en el informe e impreso taparía filas */
+.inf-doc .bitacora th{position:static}
+@media print{.inf-doc .bitacora{overflow:visible} .bitacora th{position:static}}
 
 /* ---------- Pie ---------- */
 .pie-practica{max-width:1080px;margin:28px auto 0;font-family:var(--sans);font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
@@ -304,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -483,7 +493,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -535,11 +545,11 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
     <p class="note" id="z-nota" aria-live="polite"></p>
   </div>
 
-  <p>Para preparar una solución diluida a partir de un ácido concentrado hay que calcular su molaridad con los datos de la etiqueta, el porcentaje en masa (<i>w</i>) y la densidad (<i>ρ</i>):</p>
+  <p>Para preparar una solución diluida a partir de un ácido concentrado hay que calcular su molaridad con los datos de la etiqueta, la fracción en masa <i>w</i> (el porcentaje dividido por 100) y la densidad (<i>ρ</i>):</p>
   <div class="formula" aria-label="M concentrado igual a 1000 rho w sobre M r. Ecuación 21.1"><span><i>M</i><sub>conc</sub></span><span class="up">=</span><span class="frac"><span>1000 <i>ρ w</i></span><span><i>M</i><sub>r</sub></span></span><span class="up eq-n">(21.1)</span></div>
   <p>Luego se aplica la conservación de la cantidad de soluto en la dilución: <i>M</i><sub>1</sub><i>V</i><sub>1</sub> = <i>M</i><sub>2</sub><i>V</i><sub>2</sub>.</p>
-  <div class="nota extra obs"><p><b>¿<i>w</i> es 37 o 0,37?</b> El texto llama a <i>w</i> “porcentaje en masa”, pero la ecuación 21.1 solo funciona si <i>w</i> es la <i>fracción</i> en masa (0,37), que es lo que usa el cálculo de 21.7. Quien reemplace 37 obtiene 1210 M, cien veces más. Sugerencia: “la fracción en masa <i>w</i> (el porcentaje dividido por 100)”.</p></div>
-  <p>El hidróxido de sodio sólido absorbe agua y dióxido de carbono del aire, de modo que la masa pesada no corresponde exactamente a NaOH puro. Por eso sus soluciones tienen concentración aproximada y deben valorarse frente a un patrón primario antes de usarlas en análisis cuantitativo (ver QA-VOL-001).</p>
+  
+  <p>El hidróxido de sodio sólido absorbe agua y dióxido de carbono del aire, de modo que la masa pesada no corresponde exactamente a NaOH puro. Por eso sus soluciones tienen concentración aproximada y deben valorarse frente a un patrón primario antes de usarlas en análisis cuantitativo (ver QA-VOL-001). La de HCl también se valora, porque el título del ácido concentrado varía de un frasco a otro.</p>
 </section>
 
 <!-- ============ 3 · OBJETIVOS ============ -->
@@ -556,17 +566,17 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
 <!-- ============ 4 · MATERIALES ============ -->
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="21.3, 21.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 21</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
-  <p><b>Materiales.</b> Balanza, tres matraces aforados de 100 mL, vasos de precipitados, vidrio de reloj, espátula, varilla de vidrio, embudo pequeño, pipeta graduada de 1 mL o 2 mL con propipeta, piseta con agua destilada y frascos rotulados (de plástico para el NaOH).</p>
+  <p><b>Materiales.</b> Balanza de 0,01 g o mejor, tres matraces aforados de 100 mL, vasos de precipitados, vidrio de reloj, espátula, varilla de vidrio, embudo pequeño, pipeta graduada de 1 mL o 2 mL con propipeta, piseta con agua destilada y frascos rotulados (de plástico para el NaOH), guantes de nitrilo y anteojos de seguridad.</p>
   <p><b>Reactivos.</b> Ácido clorhídrico concentrado (consultar % m/m y densidad en la etiqueta), hidróxido de sodio en lentejas, sulfato de cobre(II) pentahidratado y agua destilada.</p>
   <figure><div class="galeria" id="galeria-materiales"></div><figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption></figure>
-  <div class="nota extra obs"><p><b>¿Qué balanza?</b> La lista no indica la apreciación, y acá decide el resultado. Las masas de 21.7 son 0,400 g y 0,624 g: con una granataria de 0,1 g (cuadro A.8) la incertidumbre es del 25 % y del 16 %; con una de 0,01 g, del 2,5 % y del 1,6 %. Escribir “0,400 g” supone una balanza de 0,001 g. Sugerencia: pedir “balanza de 0,01 g o mejor” o, si solo hay de 0,1 g, preparar 1 L (4,0 g y 6,2 g).</p></div>
-  <div class="nota extra obs"><p><b>¿Pipeta de 1 mL o de 2 mL?</b> Las dos sirven, pero no dan lo mismo: para 0,83 mL, la de 1 mL (divisiones de 0,01 mL) aporta un 1,2 % y la de 2 mL (0,02 mL), un 2,4 %.</p></div>
+  
+  <div class="nota extra"><p><b>¿Pipeta de 1 mL o de 2 mL?</b> Las dos sirven, pero no dan lo mismo: para 0,83 mL, la de 1 mL (divisiones de 0,01 mL) aporta un 1,2 % y la de 2 mL (0,02 mL), un 2,4 %.</p></div>
 
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 21.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 21.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Ácido clorhídrico concentrado (36 % a 37 %) (HCl)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07"></span>GHS05 (corrosivo), GHS07 (exclamación)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314, H335 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Hidróxido de sodio (NaOH)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd><dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
-    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS07 GHS09"></span>GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H315, H319, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
+    <article class="fds"><h4>Sulfato de cobre(II) pentahidratado (CuSO<sub>4</sub> · 5 H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05 GHS07 GHS09"></span>GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd><dt>Indicaciones de peligro</dt><dd>H302, H318, H410 (preliminar)</dd><dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Agua destilada (H<sub>2</sub>O)</h4><dl><dt>Pictogramas</dt><dd><span class="sin-picto"><i></i>Sin pictograma</span></dd><dt>Indicaciones de peligro</dt><dd>Ninguna</dd><dt>Estado de verificación</dt><dd>no requiere FDS específica; registrar la fuente y la fecha de destilación</dd></dl></article>
   </div>
 </section>
@@ -576,16 +586,16 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 21</p><h2>Procedimiento</h2></div><div class="meta"></div></header>
   <figure id="figura-21-1"><div class="fig211" id="fig211"></div>
     <figcaption><b>Figura 21.1:</b> Preparación de soluciones de concentración química. El ácido se agrega siempre sobre el agua.</figcaption></figure>
-  <div class="nota extra obs"><p><b>Sobre la figura 21.1.</b> (1) En el panel 3 del original la lupa muestra el menisco en el aforo, pero en los dos matraces el líquido llega solo a la mitad del bulbo; acá se redibujaron llenos hasta la marca. (2) El rótulo del panel 4 lleva GHS05 y GHS07, los pictogramas del ácido <i>concentrado</i>. El HCl 0,1 M tiene cerca de 0,4 % m/m, y para el ácido diluido la ficha del propio manual (34.10 y 36.10) indica “GHS05 <i>o</i> GHS07 según concentración”: el rótulo se hace con la FDS de la solución, no con la del reactivo. (3) Le falta el responsable, que el anexo A.4.1 pide en todo frasco.</p></div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <ol class="pasos">
     <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div><b>Ácido clorhídrico 0,1 M.</b> Calcular el volumen de ácido concentrado necesario para 100 mL. Colocar unos 50 mL de agua en el matraz. <b>Bajo campana</b>, medir el ácido con la pipeta y propipeta y agregarlo lentamente sobre el agua. Completar hasta el aforo, homogeneizar y rotular.<br><a class="ir no-print" href="#sim-prep" data-sol="hcl">Prepararla en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Hidróxido de sodio 0,1 M.</b> Calcular la masa necesaria para 100 mL. Pesar rápidamente las lentejas en un vaso tarado, sin tocarlas con los dedos, y cerrar enseguida el frasco del reactivo. Disolver en unos 50 mL de agua; la disolución libera calor. Dejar enfriar a temperatura ambiente, trasvasar al matraz con los enjuagues, enrasar, homogeneizar y guardar en frasco de plástico rotulado.<br><a class="ir no-print" href="#sim-prep" data-sol="naoh">Prepararla en la mesada virtual →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div><b>Hidróxido de sodio 0,1 M.</b> Calcular la masa necesaria para 100 mL. Pesar rápidamente las lentejas en un vaso tarado, sin tocarlas con los dedos, y cerrar enseguida el frasco del reactivo. Anotar la masa obtenida, aunque no sea 0,400 g, y recalcular con ella la concentración. Disolver en unos 50 mL de agua libre de CO<sub>2</sub> (hervida 5 minutos y enfriada tapada), y usar la misma para enrasar; la disolución libera calor. Dejar enfriar a temperatura ambiente, trasvasar al matraz con los enjuagues, enrasar, homogeneizar y guardar en frasco de plástico rotulado.<br><a class="ir no-print" href="#sim-prep" data-sol="naoh">Prepararla en la mesada virtual →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div><b>Sulfato de cobre(II) 0,05 N.</b> Calcular la masa de CuSO<sub>4</sub> · 5 H<sub>2</sub>O necesaria para 100 mL, tomando <i>z</i> = 2. Pesar, disolver, trasvasar, enrasar, homogeneizar y rotular.<br><a class="ir no-print" href="#sim-prep" data-sol="cu">Prepararla en la mesada virtual →</a></div></li>
-    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Registrar en la tabla 21.1 los cálculos y las cantidades efectivamente medidas.<br><a class="ir no-print" href="#datos">Ir al cuadro 21.1 →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Registrar en el cuadro 21.1 los cálculos y las cantidades efectivamente medidas.<br><a class="ir no-print" href="#datos">Ir al cuadro 21.1 →</a></div></li>
   </ol>
-  <div class="nota extra obs"><p><b>Con lentejas no se llega a 0,400 g justos.</b> Cada lenteja pesa alrededor de 0,1 g, así que la masa avanza a saltos. No hay que insistir (mientras tanto el NaOH absorbe humedad): se anota la masa que quedó y se recalcula la concentración. El paso 4 lo permite al pedir las cantidades “efectivamente medidas”, pero convendría decirlo en el paso 2.</p></div>
-  <div class="nota extra obs"><p><b>Agua para el NaOH.</b> El anexo A.4.1 pide agua libre de CO<sub>2</sub> (hervida 5 minutos y enfriada tapada) para las soluciones de NaOH; el capítulo dice solo “agua destilada”. Como esta solución se guarda para volumetría, conviene agregarlo.</p></div>
+  
+  
 </section>
 
 <!-- ============ 6 · SEGURIDAD ============ -->
@@ -612,13 +622,13 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 21</p><h2>Datos y observaciones</h2></div><div class="meta"></div></header>
   <div data-informe="Cuadro 21.1: Registro de preparación" data-orden="1">
     <div class="tabla-wrap"><table class="reg" id="cuadro-21-1" style="min-width:680px">
-      <thead><tr><th>Solución</th><th><i>M</i><sub>r</sub> (g mol<sup>−1</sup>)</th><th><i>z</i></th><th>Cantidad calculada</th><th>Cantidad medida</th><th class="cx">Unidad</th></tr></thead>
+      <thead><tr><th>Solución</th><th><i>M</i><sub>r</sub> (g mol<sup>−1</sup>)</th><th><i>z</i></th><th>Cantidad calculada</th><th>Cantidad medida</th><th>Unidad</th></tr></thead>
       <tbody>
-        <tr><th scope="row">HCl 0,1 M</th><td class="num">36,46</td><td class="num">1</td><td class="num"><input id="c-hcl" data-guardar inputmode="decimal" aria-label="Volumen calculado de HCl (mL)"></td><td class="num"><input id="m-hcl" data-guardar inputmode="decimal" aria-label="Volumen medido de HCl (mL)"></td><td class="cx">mL</td></tr>
-        <tr><th scope="row">NaOH 0,1 M</th><td class="num">40,00</td><td class="num">1</td><td class="num"><input id="c-naoh" data-guardar inputmode="decimal" aria-label="Masa calculada de NaOH (g)"></td><td class="num"><input id="m-naoh" data-guardar inputmode="decimal" aria-label="Masa medida de NaOH (g)"></td><td class="cx">g</td></tr>
-        <tr><th scope="row">CuSO<sub>4</sub> · 5 H<sub>2</sub>O 0,05 N</th><td class="num">249,69</td><td class="num">2</td><td class="num"><input id="c-cu" data-guardar inputmode="decimal" aria-label="Masa calculada de sulfato de cobre (g)"></td><td class="num"><input id="m-cu" data-guardar inputmode="decimal" aria-label="Masa medida de sulfato de cobre (g)"></td><td class="cx">g</td></tr>
+        <tr><th scope="row">HCl 0,1 M</th><td class="num">36,46</td><td class="num">1</td><td class="num"><input id="c-hcl" data-guardar inputmode="decimal" aria-label="Volumen calculado de HCl (mL)"></td><td class="num"><input id="m-hcl" data-guardar inputmode="decimal" aria-label="Volumen medido de HCl (mL)"></td><td>mL</td></tr>
+        <tr><th scope="row">NaOH 0,1 M</th><td class="num">40,00</td><td class="num">1</td><td class="num"><input id="c-naoh" data-guardar inputmode="decimal" aria-label="Masa calculada de NaOH (g)"></td><td class="num"><input id="m-naoh" data-guardar inputmode="decimal" aria-label="Masa medida de NaOH (g)"></td><td>g</td></tr>
+        <tr><th scope="row">CuSO<sub>4</sub> · 5 H<sub>2</sub>O 0,05 N</th><td class="num">249,69</td><td class="num">2</td><td class="num"><input id="c-cu" data-guardar inputmode="decimal" aria-label="Masa calculada de sulfato de cobre (g)"></td><td class="num"><input id="m-cu" data-guardar inputmode="decimal" aria-label="Masa medida de sulfato de cobre (g)"></td><td>g</td></tr>
       </tbody></table></div>
-    <p class="cuadro-cap"><b>Cuadro 21.1:</b> Registro de preparación. Datos de la etiqueta del HCl: % m/m = <input class="en-linea" id="et-w" data-guardar inputmode="decimal" aria-label="Porcentaje en masa de la etiqueta">; <i>ρ</i> = <input class="en-linea" id="et-r" data-guardar inputmode="decimal" aria-label="Densidad de la etiqueta (g/mL)"> g mL<sup>−1</sup>. <span class="tag">Complementario</span> La columna “Unidad” es agregada: el original no distingue que el HCl se mide en mL y los sólidos en g.</p>
+    <p class="cuadro-cap"><b>Cuadro 21.1:</b> Registro de preparación. Datos de la etiqueta del HCl: % m/m = <input class="en-linea" id="et-w" data-guardar inputmode="decimal" aria-label="Porcentaje en masa de la etiqueta">; <i>ρ</i> = <input class="en-linea" id="et-r" data-guardar inputmode="decimal" aria-label="Densidad de la etiqueta (g/mL)"> g mL<sup>−1</sup>.</p>
   </div>
   <div class="botones no-print"><button class="btn ghost sm" type="button" id="c-ver">Verificar mis cálculos</button><button class="btn ghost sm" type="button" id="c-traer">Traer lo medido en el laboratorio virtual</button><button class="btn ghost sm" type="button" id="c-csv">Descargar CSV</button></div>
   <div class="note no-print" id="c-fb" aria-live="polite">“Traer” completa solo las celdas vacías con la última preparación de cada solución: lo que midas en la mesada real va primero.</div>
@@ -631,9 +641,10 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
   <p><b>Ácido clorhídrico.</b> Con un reactivo de 37 % m/m y <i>ρ</i> = 1,19 g mL<sup>−1</sup>: <i>M</i><sub>conc</sub> = 1000 × 1,19 × 0,37/36,46 = 12,1 M. Volumen necesario: <i>V</i><sub>1</sub> = 0,1 × 100/12,1 = 0,83 mL. Recalcular con los datos de la etiqueta del reactivo disponible.</p>
   <p><b>Hidróxido de sodio.</b> <i>n</i> = 0,1 mol L<sup>−1</sup> × 0,100 L = 0,0100 mol; <i>m</i> = 0,0100 × 40,00 = 0,400 g.</p>
   <p><b>Sulfato de cobre(II).</b> <i>M</i> = <i>N</i>/<i>z</i> = 0,05/2 = 0,025 M; <i>n</i> = 0,0025 mol; <i>m</i> = 0,0025 × 249,69 = 0,624 g de CuSO<sub>4</sub> · 5 H<sub>2</sub>O (o 0,399 g de sal anhidra).</p>
+  <p><b>Molalidad.</b> En 1 L de solución hay 1000 <i>ρ</i> gramos, de los cuales <i>M M</i><sub>r</sub> son soluto; el resto es solvente. Entonces <i>m</i> = 1000 <i>M</i>/(1000 <i>ρ</i> − <i>M M</i><sub>r</sub>), con <i>ρ</i> en g mL<sup>−1</sup>.</p>
   <p><b>Fuentes de error:</b> variación del título del ácido concentrado por pérdida de HCl, absorción de agua y CO<sub>2</sub> por el NaOH, enrase con la solución todavía caliente y error de la pipeta al medir volúmenes pequeños (de 0,8 mL, un error de 0,02 mL equivale a un 2,5 %).</p>
-  <div class="nota extra obs"><p><b>El enrase en caliente casi no pesa a esta concentración.</b> Disolver 0,0100 mol de NaOH (unos 44,5 kJ mol<sup>−1</sup>) calienta los 50 mL de agua unos 2 °C, y al completar a 100 mL queda cerca de 1 °C: el volumen cambia un 0,02 %, cien veces menos que la balanza de 0,01 g (2,5 %). Enfriar es un buen hábito, y es imprescindible con soluciones concentradas, pero en esta práctica las fuentes que mandan son la balanza, la pipeta y la pureza de los reactivos. Se ve en el <a href="#sim-err">segundo simulador</a>.</p></div>
-  <div class="nota extra obs"><p><b>Falta la molalidad.</b> El tercer objetivo y las preguntas 4 y 5 piden convertir a molalidad, pero el capítulo no muestra cómo. En 1 L de solución hay 1000 <i>ρ</i> gramos, de los cuales <i>M M</i><sub>r</sub> son soluto; el resto es solvente. Entonces <i>m</i> = 1000 <i>M</i> / (1000 <i>ρ</i> − <i>M M</i><sub>r</sub>), con <i>ρ</i> en g mL<sup>−1</sup>. Hace falta la densidad de la solución, que en 21.4 no se mide.</p></div>
+  <div class="nota extra"><p><b>El enrase en caliente casi no pesa a esta concentración.</b> Disolver 0,0100 mol de NaOH (unos 44,5 kJ mol<sup>−1</sup>) calienta los 50 mL de agua unos 2 °C, y al completar a 100 mL queda cerca de 1 °C: el volumen cambia un 0,02 %, cien veces menos que la balanza de 0,01 g (2,5 %). Enfriar es un buen hábito, y es imprescindible con soluciones concentradas. Se ve en el <a href="#sim-err">segundo simulador</a>.</p></div>
+  <div class="nota extra"><p><b>La densidad de la solución.</b> Para pasar a molalidad hace falta, y en 21.4 no se mide. En soluciones 0,1 M se puede tomar 1,00 g mL<sup>−1</sup>.</p></div>
 
   <div class="bloque-extra" id="conversor"><span class="tag">Complementario</span>
     <h3 style="margin-top:4px">Conversor: molaridad, normalidad y molalidad</h3>
@@ -674,7 +685,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
     </div>
     <p class="note">Se calcula con las cantidades <i>medidas</i> del cuadro 21.1: Δ<i>c</i>/<i>c</i> reúne la cantidad de reactivo, el matraz de 100 mL (± 0,10 mL, cuadro A.8) y, si lo elegís, el título del ácido.</p>
   </div>
-  <div class="nota extra obs"><p><b>La incertidumbre de la balanza no cubre la impureza.</b> 21.8 pide la concentración real “con su incertidumbre”, pero 21.7 no dice cómo estimarla. Lo que se obtiene combinando balanza y matraz (A.5.6) solo refleja los instrumentos: si el NaOH tomó un 5 % de agua, la concentración verdadera queda <i>fuera</i> del intervalo calculado, siempre por debajo. Es un error sistemático (A.5.1): no se ve en la cuenta y solo se detecta valorando. Lo mismo pasa con el HCl, cuyo título varía de 36 % a 37 % en la ficha de 21.10; el fundamento pide valorar solo el NaOH y convendría incluirlo.</p></div>
+  <div class="nota extra"><p><b>La incertidumbre de la balanza no cubre la impureza.</b> Lo que se obtiene combinando balanza y matraz (A.5.6) solo refleja los instrumentos: si el NaOH tomó un 5 % de agua, la concentración verdadera queda <i>fuera</i> del intervalo calculado, siempre por debajo. Es un error sistemático (A.5.1): no se ve en la cuenta y solo se detecta valorando. Lo mismo pasa con el HCl.</p></div>
   <div class="pregunta" data-informe="Soluciones que requieren valoración (21.8)" data-orden="4"><label for="disc-val" style="font-weight:600">¿Cuáles de las soluciones requieren valoración posterior? ¿Por qué?</label><textarea id="disc-val" data-guardar></textarea></div>
 </section>
 
@@ -692,7 +703,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
       <div class="botones no-print"><button class="btn ghost sm" type="button" id="q4-ver">Verificar</button><span class="note" id="q4-fb" aria-live="polite"></span></div>
       <textarea id="q4" data-guardar aria-label="Desarrollo de la pregunta 4" placeholder="Desarrollo…"></textarea>
       <details><summary>Pista (complementaria)</summary><p>Para la molalidad: con la densidad sacá la masa de la solución, restale la del soluto y te queda la del solvente. Aclará el <i>z</i> del carbonato: ¿cuántos H<sup>+</sup> acepta el CO<sub>3</sub><sup>2−</sup> hasta CO<sub>2</sub>?</p></details></li>
-    <li class="pregunta"><label for="q5">Con los datos de la etiqueta, calcular la molaridad, la normalidad y la molalidad de los ácidos acético, fosfórico, nítrico y sulfúrico concentrados del laboratorio.</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Aplicá la ecuación 21.1 con <i>w</i> como fracción y controlá con el <a href="#conversor">conversor</a>. Si no tenés los frascos, el cuadro A.15 da valores típicos (para el acético, 99,8 % y 1,05 g mL<sup>−1</sup>; en el capítulo 20 se usa 99 % y 1,051). El <i>z</i> del fosfórico depende de la reacción: indicá cuál tomaste.</p></details></li>
+    <li class="pregunta"><label for="q5">Con los datos de la etiqueta, calcular la molaridad, la normalidad y la molalidad de los ácidos acético, fosfórico, nítrico y sulfúrico concentrados del laboratorio.</label><textarea id="q5" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>Aplicá la ecuación 21.1 con <i>w</i> como fracción y controlá con el <a href="#conversor">conversor</a>. Si no tenés los frascos, el cuadro A.15 da valores típicos (para el acético, 99,8 % y 1,05 g mL<sup>−1</sup>, que dan 17,4 M). El <i>z</i> del fosfórico depende de la reacción: indicá cuál tomaste.</p></details></li>
     <li class="pregunta"><label for="q6">¿Por qué una solución de NaOH preparada por pesada no puede usarse directamente como solución patrón?</label><textarea id="q6" data-guardar></textarea><details><summary>Pista (complementaria)</summary><p>En la mesada virtual, dejá las lentejas unos minutos al aire antes de disolverlas y mirá la balanza y el resultado de la valoración.</p></details></li>
   </ol>
 </section>
@@ -720,7 +731,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
 </div>
 <footer class="pie-practica">
   Fuente: Manual Integral de Prácticas Experimentales de Química, Tomo I, capítulo 21, pp. 87–90, y anexos A.4, A.5 y A.7. Gerardo Pozzi. Versión de trabajo, noviembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -728,7 +739,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -818,7 +829,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1390,8 +1401,8 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
 /* =========================================================
    QGI-010 · Preparación de soluciones de concentración química
    (Tomo I, capítulo 21) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1410,7 +1421,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
   /* =======================================================
      Datos
      ======================================================= */
-  // El manual (21.4, 21.6 y 21.7): nominales, Mr y z
+  // La práctica (21.4, 21.6 y 21.7): nominales, Mr y z
   const SOL = {
     hcl: { n: 'HCl', h: 'HCl', nom: '0,1 M', c: 0.1, z: 1, Mr: 36.46, u: 'mL', dec: 2, val: 'Sí', col: '#CFE6EF' },
     naoh: { n: 'NaOH', h: 'NaOH', nom: '0,1 M', c: 0.1, z: 1, Mr: 40.00, u: 'g', dec: 3, val: 'Sí', col: '#CFE6EF' },
@@ -1418,7 +1429,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
   };
   const TOL_MATRAZ = { 100: 0.10, 250: 0.15, 1000: 0.40 };   // cuadro A.8 (mL)
   const C_AGUA = 4.184;                                       // cuadro A.21
-  // Supuestos del modelo (no son del manual)
+  // Supuestos del modelo
   const Q_NAOH = 44500, Q_HCL = 15000;                        // J/mol liberados al disolver / diluir
   const RETIENE = 1.0, ENJUAGUE = 10, T0 = 20;                // mL que quedan en el vaso, mL por enjuague, °C
   const TASA = 0.01;                                          // agua que toma el NaOH: 1 % de su masa por minuto
@@ -1515,7 +1526,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
     const p3 = `<svg viewBox="0 0 220 260" role="img" aria-label="Enrase en el aforo y homogeneización invirtiendo el matraz varias veces"><g transform="translate(-6 88) scale(.62)">${matraz(100, '#9FD3EA', { tapa: true })}</g><g transform="translate(122 88) scale(.62)">${matraz(100, '#9FD3EA', { tapa: true })}</g>
       <circle cx="110" cy="80" r="34" fill="#fff" stroke="#16222A" stroke-width="1.8"/><path d="M94 82 Q110 90 126 82 L126 110 A34 34 0 0 1 94 110 Z" fill="#9FD3EA"/><path d="M94 82 Q110 90 126 82" fill="none" stroke="#2F7FB0" stroke-width="1.8"/><path d="M94 50 V110 M126 50 V110" stroke="#5F7F93" stroke-width="2"/><path d="M90 86 H130" stroke="#C2452D" stroke-width="1.6"/>${flecha(80, 96, 50, 120)}
       ${T(110, 18, 'Enrase')}${T(110, 34, '(condiciones de 20 °C)')}<path d="M98 176 h14 v-7 l12 12 l-12 12 v-7 h-14 Z" fill="#2F7FE0"/><path d="M138 224 q32 16 64 0" fill="none" stroke="#1F3A5A" stroke-width="3"/><path d="M132 218 l12 2 l-7 10 Z M208 218 l-12 2 l7 10 Z" fill="#1F3A5A"/>${T(110, 246, 'Homogeneizar (invertir varias veces)')}</svg>`;
-    const p4 = `<svg viewBox="0 0 220 260" role="img" aria-label="Frasco con la solución rotulada: HCl (ac), 0,1 mol/L, fecha 15/11/2026"><path d="M78 52 L142 52 L142 62 Q190 82 190 108 L190 232 Q190 246 176 246 L44 246 Q30 246 30 232 L30 108 Q30 82 78 62 Z" fill="#EAF6FB" stroke="#5F7F93" stroke-width="2"/><path d="M31 112 H189 V232 Q189 245 176 245 H44 Q31 245 31 232 Z" fill="#C4E4F1"/><rect x="72" y="18" width="76" height="34" rx="5" fill="#2F64A3" stroke="#1F4470" stroke-width="1.6"/>${[84, 97, 110, 123, 136].map(x => `<path d="M${x} 22 V48" stroke="#8DB4E0"/>`).join('')}<rect x="42" y="126" width="136" height="98" rx="5" fill="#fff" stroke="#16222A" stroke-width="1.4"/><text x="110" y="144" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="16">HCl (ac)</text><text x="110" y="161" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="14">0,1 mol/L</text>${T(110, 176, 'Fecha: 15/11/2026')}<g transform="translate(66 179) scale(1.05)">${romboG('GHS05')}</g><g transform="translate(112 179) scale(1.05)">${romboG('GHS07')}</g></svg>`;
+    const p4 = `<svg viewBox="0 0 220 260" role="img" aria-label="Frasco con la solución rotulada: HCl (ac), 0,1 mol/L, fecha 15/11/2026, responsable y pictogramas según la hoja de seguridad de la solución"><path d="M78 52 L142 52 L142 62 Q190 82 190 108 L190 232 Q190 246 176 246 L44 246 Q30 246 30 232 L30 108 Q30 82 78 62 Z" fill="#EAF6FB" stroke="#5F7F93" stroke-width="2"/><path d="M31 112 H189 V232 Q189 245 176 245 H44 Q31 245 31 232 Z" fill="#C4E4F1"/><rect x="72" y="18" width="76" height="34" rx="5" fill="#2F64A3" stroke="#1F4470" stroke-width="1.6"/>${[84, 97, 110, 123, 136].map(x => `<path d="M${x} 22 V48" stroke="#8DB4E0"/>`).join('')}<rect x="42" y="126" width="136" height="98" rx="5" fill="#fff" stroke="#16222A" stroke-width="1.4"/><text x="110" y="144" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="16">HCl (ac)</text><text x="110" y="161" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="14">0,1 mol/L</text>${T(110, 177, 'Fecha: 15/11/2026')}${T(110, 192, 'Responsable: A. López')}${T(110, 207, 'Pictogramas: según')}${T(110, 219, 'la FDS de la solución')}</svg>`;
     const erl = (x, col, mal) => `<g transform="translate(${x} 0)"><path d="M27 40 L27 56 L10 90 Q8 96 14 96 L50 96 Q56 96 54 90 L37 56 L37 40" fill="#fff" stroke="#5F7F93" stroke-width="1.8"/><path d="M18 76 L46 76 L53 90 Q55 95 50 95 L14 95 Q9 95 11 90 Z" fill="${col}"/><path d="M34 26 L58 12 L70 30 L48 40 Z" fill="${mal ? '#CFE6EF' : '#E9D98A'}" stroke="#5F7F93" stroke-width="1.6"/><path d="M36 30 Q32 34 32 72" fill="none" stroke="${mal ? '#7FBBD6' : '#CDB94F'}" stroke-width="2.4"/>${mal ? '<path d="M8 44 L56 98 M56 44 L8 98" stroke="#D0021B" stroke-width="4"/><circle cx="12" cy="16" r="10" fill="#D0021B"/><path d="M8 12 l8 8 M16 12 l-8 8" stroke="#fff" stroke-width="2.4"/>' : '<circle cx="12" cy="16" r="10" fill="#1E9E5A"/><path d="M7 16 l4 4 l6 -8" stroke="#fff" stroke-width="2.4" fill="none"/>'}<text class="f-t" x="32" y="110" text-anchor="middle">${mal ? 'Agua sobre' : 'Ácido sobre'}</text><text class="f-t" x="32" y="122" text-anchor="middle">${mal ? 'ácido' : 'agua'}</text></g>`;
     $('#fig211').innerHTML = [['Toma del ácido con pipeta (bajo campana)', p1], ['Agregar el ácido sobre el agua', p2], ['Enrase y homogeneización', p3], ['Solución preparada y rotulada', p4]].map(([t, s], i) => `<div class="f-p"><h4><i>${i + 1}</i>${t}</h4>${s}</div>`).join('')
       + `<div class="f-ban">⚠ Siempre el ácido sobre el agua</div><div class="f-av"><div><span>⚠ Agregar siempre el ácido sobre el agua, nunca al revés.</span><svg viewBox="0 0 170 126" aria-hidden="true">${erl(8, '#9FD3EA')}${erl(92, '#F3B4B4', true)}</svg></div>
@@ -1614,7 +1625,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
     <label class="chk no-print"><input type="checkbox" id="pr-ver">Mandar a valorar (mostrar la concentración verdadera según el modelo)</label>
     <div class="bitacora" id="pr-bit" data-informe="Registro del laboratorio virtual" data-orden="6"></div>
     <div class="botones" style="margin-top:8px"><button class="btn warn sm" type="button" id="pr-borrar">Vaciar el registro</button></div>
-    <p class="modelo"><b>Modelo.</b> La concentración verdadera es <i>n</i>/<i>V</i>, con <i>V</i> llevado a 20 °C. <b>Del manual:</b> nominales, <i>M</i><sub>r</sub>, <i>z</i>, ecuación 21.1, tolerancia del matraz (A.8), densidad del agua (A.14) y calor específico (A.21). <b>No son del manual</b> (supuestos ilustrativos): título real del ácido entre 96,5 % y 99,8 % del de la etiqueta; NaOH del frasco con 97 % a 99 % de pureza; absorción de agua de 1 % de la masa por minuto al aire, con el reloj acelerado ${RAPIDO} veces; lentejas de 0,08 a 0,13 g; 1 mL retenido en el vaso al trasvasar y 10 mL por enjuague; calores de disolución del NaOH (44,5 kJ mol<sup>−1</sup>) y de dilución del HCl (15 kJ mol<sup>−1</sup>); gota de 0,05 mL. El volumen de la solución se toma igual al del agua, no se simulan el CO<sub>2</sub> ni las salpicaduras reales, y la sal de cobre se supone pura.</p>`;
+    <p class="modelo"><b>Modelo.</b> La concentración verdadera es <i>n</i>/<i>V</i>, con <i>V</i> llevado a 20 °C. <b>Datos de la práctica:</b> nominales, <i>M</i><sub>r</sub>, <i>z</i>, ecuación 21.1, tolerancia del matraz (A.8), densidad del agua (A.14) y calor específico (A.21). <b>Valores del modelo:</b> (supuestos ilustrativos): título real del ácido entre 96,5 % y 99,8 % del de la etiqueta; NaOH del frasco con 97 % a 99 % de pureza; absorción de agua de 1 % de la masa por minuto al aire, con el reloj acelerado ${RAPIDO} veces; lentejas de 0,08 a 0,13 g; 1 mL retenido en el vaso al trasvasar y 10 mL por enjuague; calores de disolución del NaOH (44,5 kJ mol<sup>−1</sup>) y de dilución del HCl (15 kJ mol<sup>−1</sup>); gota de 0,05 mL. El volumen de la solución se toma igual al del agua, no se simulan el CO<sub>2</sub> ni las salpicaduras reales, y la sal de cobre se supone pura.</p>`;
 
   let S, B;
   const simVisible = { v: false };
@@ -1834,7 +1845,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
     const real = q * (1 + SES.tolPip * 0.01), n = real * Mconc * SES.titulo / 1000;
     if (S.M.V < 5) S.sinAgua = true;
     S.acido += real; S.M.n += n; S.M.V += real; S.M.mezcla = false;
-    if (S.sinAgua) { S.dq = (S.dq || 0) + Q_HCL * n; decir('Estás poniendo el ácido en el matraz <b>sin agua</b>. Cuando agregues agua quedará al revés de lo que pide el manual.', true); }
+    if (S.sinAgua) { S.dq = (S.dq || 0) + Q_HCL * n; decir('Estás poniendo el ácido en el matraz <b>sin agua</b>. Cuando agregues agua quedará al revés de lo que pide el procedimiento.', true); }
     else { S.M.T += Q_HCL * n / (C_AGUA * S.M.V); decir('El ácido cae sobre el agua. Leé la escala ampliada antes de seguir.'); }
   }
   function revisar() {
@@ -1898,7 +1909,7 @@ input.en-linea{width:5em;border:0;border-bottom:1.5px solid var(--ink-3);backgro
       <label class="campo"><span id="er-lg"></span><input type="range" id="er-g" min="0" max="20" step="1" value="1"></label>
       <label class="campo" id="er-le">Enjuagues del vaso<select id="er-e"><option value="0">ninguno</option><option value="1">uno</option><option value="3" selected>tres</option></select></label>
     </div></div>
-    <p class="modelo"><b>Modelo.</b> Cada punto es el error relativo que esa fuente sola produce en la concentración. <b>Del manual:</b> tolerancias del cuadro A.8 (matraces, balanzas y pipeta de 10 mL) y calor específico del agua (A.21). <b>No son del manual:</b> para las pipetas de 1 y 2 mL se toma la apreciación; gota de 0,05 mL; 1 mL retenido en el vaso (de 50 mL) y 10 mL por enjuague; “enrase sin enfriar” supone todo el calor de disolución (NaOH 44,5 kJ mol<sup>−1</sup>; HCl 15 kJ mol<sup>−1</sup>) retenido en la solución y la dilatación del agua pura. Es una cota: en la realidad se enfría mientras se trabaja.</p>`;
+    <p class="modelo"><b>Modelo.</b> Cada punto es el error relativo que esa fuente sola produce en la concentración. <b>Datos de la práctica:</b> tolerancias del cuadro A.8 (matraces, balanzas y pipeta de 10 mL) y calor específico del agua (A.21). <b>Valores del modelo:</b> para las pipetas de 1 y 2 mL se toma la apreciación; gota de 0,05 mL; 1 mL retenido en el vaso (de 50 mL) y 10 mL por enjuague; “enrase sin enfriar” supone todo el calor de disolución (NaOH 44,5 kJ mol<sup>−1</sup>; HCl 15 kJ mol<sup>−1</sup>) retenido en la solución y la dilatación del agua pura. Es una cota: en la realidad se enfría mientras se trabaja.</p>`;
   function simErr() {
     const k = $('#er-sol').value, c = +$('#er-c').value, V = +$('#er-v').value, i = +$('#er-i').value, g = +$('#er-g').value, h = k === 'hcl';
     $('#er-lb').style.display = $('#er-le').style.display = h ? 'none' : ''; $('#er-lp').style.display = h ? '' : 'none';

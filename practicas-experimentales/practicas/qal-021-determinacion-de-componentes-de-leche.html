@@ -92,7 +92,8 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
 .s-head h2{font-family:var(--sans);font-size:34px;line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em}
 .s-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
 .ref{font-family:var(--sans);font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 11px;white-space:nowrap;background:var(--sheet)}
-.ref.manual{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
+[hidden]{display:none!important}
+.ref.sec{color:var(--frasco);border-color:#BFD9CD;background:var(--frasco-soft)}
 .tag{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--extra);background:var(--extra-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
 
 /* ---------- Portada ---------- */
@@ -146,7 +147,7 @@ h4{font-family:var(--sans);font-weight:600;font-size:18px;margin:18px 0 8px}
    componentes.css — piezas reutilizables por todas las prácticas
    ========================================================= */
 
-/* ---------- Texto del manual ---------- */
+/* ---------- Texto de la práctica ---------- */
 .lead{font-size:22px;line-height:1.45}
 .note{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .term{color:var(--frasco);font-weight:600}
@@ -160,7 +161,7 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .c-23{grid-template-columns:2fr 3fr}
 @media (max-width:820px){.cols{grid-template-columns:1fr!important}}
 
-/* Tarjetas de definición (texto del manual destacado) */
+/* Tarjetas de definición (texto destacado) */
 .def{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .def .lbl{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--frasco);margin-bottom:4px}
 .def.solid{border-left:5px solid var(--solid)} .def.solid .lbl{color:var(--solid)}
@@ -169,17 +170,17 @@ ul.orig li::marker,ol.orig li::marker{color:var(--frasco);font-family:var(--sans
 .def.heat{border-left:5px solid var(--heat)} .def.heat .lbl{color:var(--heat)}
 .grid-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
 
-/* Bloques de origen: el texto del manual y lo agregado se distinguen siempre */
+/* Bloques de origen: el texto de la práctica y lo agregado se distinguen siempre */
 .nota{font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:12px;padding:14px 18px;margin:16px 0}
 .nota.extra{background:var(--extra-soft);border-left:4px solid var(--extra)}
 .nota.extra::before{content:"Complementario";display:block;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--extra);margin-bottom:4px}
-.nota.extra.obs::before{content:"Observación sobre el texto del manual"}
 .nota.aviso{background:var(--heat-soft);border-left:4px solid var(--heat)}
 .nota.ok{background:var(--frasco-soft);border-left:4px solid var(--frasco)}
 .nota p{margin:0 0 6px}
 .nota p:last-child{margin:0}
 .bloque-extra{border:2px dashed #CFC2E6;border-radius:16px;padding:20px 22px;margin:20px 0;position:relative}
 .bloque-extra>.tag{position:absolute;top:-12px;left:18px}
+
 
 /* ---------- Figuras ---------- */
 figure{margin:18px 0}
@@ -208,6 +209,7 @@ input[type=range]{accent-color:var(--frasco);width:100%}
 input[type=checkbox]{accent-color:var(--frasco)}
 
 /* ---------- Lecturas ---------- */
+.readout{min-width:0;overflow-wrap:anywhere}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;font-family:var(--sans)}
 .readout{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
 .readout b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
@@ -306,7 +308,13 @@ table.reg .quitar:hover{color:var(--heat);background:var(--heat-soft)}
 
 /* ---------- Dibujos de instrumental (instrumental.js) ---------- */
 .ilus{display:block;width:100%;height:auto;overflow:visible}
-.vid{fill:var(--glass);fill-opacity:.5;stroke:var(--glass-line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* El vidrio se dibuja encima del líquido: relleno casi transparente para no lavar el color.
+   Los :where(:not([…])) dejan mandar a los atributos del SVG (fill="none", fill-opacity=".2"…),
+   que si no pierden contra cualquier regla de CSS, sin subir la especificidad de .vid. */
+.vid{stroke:var(--glass-line);stroke-linejoin:round;stroke-linecap:round}
+.vid:where(:not([fill])){fill:var(--glass)}
+.vid:where(:not([fill-opacity])){fill-opacity:.12}
+.vid:where(:not([stroke-width])){stroke-width:2}
 .liq{fill:#9CD3CE;opacity:.9}
 .met{fill:#C9D1D6;stroke:#4A5A63;stroke-width:1.8;stroke-linejoin:round}
 .met.oscuro{fill:#5B6A72}
@@ -512,7 +520,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   <h2>Índice</h2>
   <ol id="indice-lista"></ol>
   <div class="leyenda">
-    <span><i style="background:var(--frasco)"></i>Texto del manual (con su número de sección)</span>
+    <span><i style="background:var(--frasco)"></i>Texto de la práctica (con su número de sección)</span>
     <span><i style="background:var(--extra)"></i>Complementario: recursos agregados en la versión digital</span>
   </div>
   <div class="acciones">
@@ -550,11 +558,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <li>El <b>alcohol amílico</b> facilita la separación nítida de la grasa y evita que se carbonice o se emulsione.</li>
     <li>La <b>centrifugación</b> acumula la grasa, menos densa, en el cuello graduado. El baño a 65 °C la mantiene líquida a una temperatura fija para leer.</li>
   </ul>
-  <p>La escala del butirómetro para leche está calibrada para 11 mL de muestra, de modo que se lee directamente el porcentaje de grasa. Para queso se usa un butirómetro de doble abertura (Van Gulik), con muestra pesada y ácido sulfúrico más diluido (densidad 1,525), para no carbonizar la muestra sólida.</p>
-  <div class="nota extra obs">
-    <p><b>Con 11 mL, el resultado está en g cada 100 mL.</b> La norma ISO 19662 usa 11,00 mL para expresar la grasa en g/100 mL y 10,75 mL para expresarla en g/100 g. Para pasar de una a otra se divide por la densidad: 3,7 g/100 mL son 3,6 g/100 g. El Código Alimentario fija el mínimo en g/100 cm³, así que los 11 mL sirven para compararlo directamente.</p>
-    <p><b>La leche envasada suele estar homogeneizada.</b> Sus glóbulos son mucho más chicos y cuesta más separarlos. La norma ISO 19662 aclara que no se aplica a esas leches: conviene usar leche sin homogeneizar, o centrifugar más de una vez y decirlo en el informe.</p>
-  </div>
+  <p>La escala del butirómetro para leche está calibrada para 11 mL de muestra, de modo que se lee directamente el porcentaje de grasa, en g cada 100 mL. Para queso se usa un butirómetro de doble abertura (Van Gulik), con muestra pesada y ácido sulfúrico más diluido (densidad 1,525), para no carbonizar la muestra sólida.</p>
+  
 </section>
 
 <section class="hoja" id="objetivos" data-titulo="Objetivos" data-ref="50.2">
@@ -571,33 +576,30 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 <section class="hoja" id="materiales" data-titulo="Materiales y reactivos" data-ref="50.3, 50.10">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 50</p><h2>Materiales y reactivos</h2></div><div class="meta"></div></header>
   <p><b>Materiales.</b> Butirómetros para leche y de doble abertura para queso, con tapones; dosificadores o pipetas para el ácido (10 mL) y el alcohol (1 mL); pipeta de 11 mL para leche; balanza; centrífuga Gerber; baño María a 65 °C; gradilla para butirómetros; termómetro; y paño.</p>
-  <p><b>Reactivos.</b> Muestras de leche (entera, descremada) y de queso, ácido sulfúrico de densidad 1,82 (para leche) y 1,525 (para queso), y alcohol amílico Gerber (densidad 0,815).</p>
+  <p><b>Reactivos.</b> Muestras de leche (entera, descremada) sin homogeneizar (si está homogeneizada, centrifugar más de una vez y decirlo en el informe) y de queso, ácido sulfúrico de densidad 1,82 (cerca de 91 %) (para leche) y 1,525 (cerca de 62 %) (para queso), preparados por el docente, siempre agregando el ácido sobre el agua, y alcohol amílico Gerber (densidad 0,815).</p>
   <figure>
     <div class="galeria" id="galeria-materiales"></div>
     <figcaption><span class="tag">Complementario</span> Ilustración de los materiales nombrados en la lista.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>El ácido de densidad 1,82 no es el concentrado común.</b> Tiene cerca de 91 % de H<sub>2</sub>SO<sub>4</sub>; el de 95 % a 98 %, que es el de la ficha de 50.10, tiene densidad 1,83 a 1,84 y carboniza más la grasa. La dilución la prepara el docente, siempre agregando el ácido sobre el agua. El de densidad 1,525 tiene cerca de 62 %.</p>
+  <div class="nota extra">
     <p><b>Leche descremada.</b> En un butirómetro de 0 a 8 %, con divisiones de 0,1, una leche con 0,2 % de grasa ocupa dos divisiones. Si hay butirómetros para descremada, con escala más chica, conviene usarlos.</p>
   </div>
-  <h3>Hojas de seguridad de los reactivos <span class="ref manual">Manual · 50.10</span></h3>
+  <h3>Hojas de seguridad de los reactivos <span class="ref sec">Sección 50.10</span></h3>
   <div class="fds-grid">
     <article class="fds"><h4>Muestras de alimentos (leche, queso, aceites, carnes, embutidos, miel, huevo)</h4><dl>
       <dt>Pictogramas</dt><dd><span class="sin-picto"><i></i></span> Sin pictograma</dd>
       <dt>Indicaciones de peligro</dt><dd>Ninguna; riesgo biológico en muestras alteradas</dd>
       <dt>Estado de verificación</dt><dd>no requiere FDS; prohibido consumir muestras de laboratorio</dd></dl></article>
-    <article class="fds"><h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>)</h4><dl>
+    <article class="fds"><h4>Ácido sulfúrico concentrado (95 % a 98 %) (H<sub>2</sub>SO<sub>4</sub>); vale también para los de densidad 1,82 y 1,525</h4><dl>
       <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS05"></span>GHS05 (corrosivo)</dd>
       <dt>Indicaciones de peligro</dt><dd>H290, H314 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
     <article class="fds"><h4>Alcohol isoamílico (alcohol amílico para Gerber) (C<sub>5</sub>H<sub>11</sub>OH)</h4><dl>
-      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS07"></span>GHS02 (llama), GHS07 (exclamación)</dd>
-      <dt>Indicaciones de peligro</dt><dd>H226, H332, H335 (preliminar)</dd>
+      <dt>Pictogramas</dt><dd><span class="pictos" data-picto="GHS02 GHS05 GHS07 GHS09"></span>GHS02 (llama), GHS05 (corrosivo), GHS07 (exclamación), GHS09 (ambiente)</dd>
+      <dt>Indicaciones de peligro</dt><dd>H226, H315, H318, H332, H335, H411 (preliminar)</dd>
       <dt>Estado de verificación</dt><dd>preliminar, confirmar contra FDS</dd></dl></article>
   </div>
-  <div class="nota extra obs">
-    <p><b>Alcohol isoamílico.</b> La ficha de BASF agrega H315 (irrita la piel) y H318 (lesiones oculares graves), que lleva el pictograma GHS05. Los anteojos no son solo por el ácido.</p>
-  </div>
+  
 </section>
 
 <section class="hoja" id="procedimiento" data-titulo="Procedimiento" data-ref="50.4">
@@ -606,53 +608,43 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <div class="fig501" id="fig501"></div>
     <figcaption><b>Figura 50.1:</b> Método de Gerber para la grasa de la leche.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>En la figura el tapón está del lado equivocado.</b> En el butirómetro de Gerber el cuello graduado termina cerrado y el tapón va en la otra punta, en la boca del cuerpo ancho. Por eso los pasos 5 y 7 funcionan con el tapón hacia abajo: la grasa sube al cuello, y al empujar el tapón la columna se mueve sobre la escala. En la figura, además, los tubos del baño están con el tapón hacia arriba y sin sumergir del todo.</p>
-    <p><b>La lectura es una resta.</b> La figura marca 3,6 % con una columna que va, aproximadamente, de 3,5 a 4,3: esa columna mediría 0,8 %. Según el paso 7, la base se lleva a una división entera. El porcentaje es la lectura de arriba menos la de la base.</p>
-  </div>
+  
   <p class="note no-print">Marcá cada paso a medida que lo realizás en el laboratorio. Las casillas se guardan.</p>
   <h3 class="parte"><span class="num">Parte 1</span>Grasa en leche</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar el butirómetro en la gradilla y agregar 10 mL de ácido sulfúrico con el dosificador, sin mojar el cuello.</div></li>
+    <li class="paso"><input type="checkbox" id="p1" data-guardar aria-label="Paso 1 realizado"><span class="n">1</span><div>Colocar el butirómetro en la gradilla y agregar 10 mL de ácido sulfúrico con el dosificador (lo hace el docente), sin mojar el cuello.</div></li>
     <li class="paso"><input type="checkbox" id="p2" data-guardar aria-label="Paso 2 realizado"><span class="n">2</span><div>Agregar lentamente, por la pared, 11 mL de leche a 20 °C, de modo que forme una capa sobre el ácido sin mezclarse.<br><a class="ir no-print" href="#sim-leche">Probar qué pasa si se vuelca rápido →</a></div></li>
     <li class="paso"><input type="checkbox" id="p3" data-guardar aria-label="Paso 3 realizado"><span class="n">3</span><div>Agregar 1 mL de alcohol amílico. Tapar firmemente.</div></li>
     <li class="paso"><input type="checkbox" id="p4" data-guardar aria-label="Paso 4 realizado"><span class="n">4</span><div>Envolver el butirómetro en un paño y, sosteniendo el tapón con el pulgar, invertirlo varias veces hasta que desaparezcan los coágulos. Se calienta mucho.</div></li>
     <li class="paso"><input type="checkbox" id="p5" data-guardar aria-label="Paso 5 realizado"><span class="n">5</span><div>Colocarlo 5 min en baño María a 65 °C, completamente sumergido, con el tapón hacia abajo.</div></li>
-    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Centrifugar 10 min a 1200 rpm a 1500 rpm, con los butirómetros colocados en posiciones opuestas para balancear la centrífuga.</div></li>
-    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Volver a colocar 5 min en el baño a 65 °C. Ajustar el tapón hasta llevar la base de la columna de grasa a una división entera y leer el porcentaje de grasa en la base del menisco superior.<br><a class="ir no-print" href="#sim-leche">Practicar la lectura →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p6" data-guardar aria-label="Paso 6 realizado"><span class="n">6</span><div>Centrifugar 10 min a unas 350 veces la gravedad (1200 rpm con 22 cm de radio hasta el tapón, 1500 rpm con 14 cm), con los butirómetros colocados en posiciones opuestas para balancear la centrífuga.</div></li>
+    <li class="paso"><input type="checkbox" id="p7" data-guardar aria-label="Paso 7 realizado"><span class="n">7</span><div>Volver a colocar 5 min en el baño a 65 °C. Ajustar el tapón hasta llevar la base de la columna de grasa a una división entera y leer la base del menisco superior. El porcentaje es esa lectura menos la de la base.<br><a class="ir no-print" href="#sim-leche">Practicar la lectura →</a></div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Las rpm solas no alcanzan.</b> La norma pide 350 ± 50 veces la gravedad, y eso depende del radio de la centrífuga: a 1200 rpm hacen falta unos 22 cm hasta el tapón; a 1500 rpm, unos 14 cm. Conviene usar la velocidad que indica la centrífuga Gerber.</p>
+  <div class="nota extra">
     <p><b>Leer rápido.</b> La norma da 10 segundos desde que se saca del baño, porque la columna se enfría y se acorta.</p>
   </div>
   <h3 class="parte"><span class="num">Parte 2</span>Grasa en queso</h3>
   <ol class="pasos">
-    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Tarar el vasito del butirómetro de doble abertura y pesar exactamente 3 g de queso rallado.<br><a class="ir no-print" href="#sim-queso">Ver el efecto de la masa →</a></div></li>
+    <li class="paso"><input type="checkbox" id="p8" data-guardar aria-label="Paso 8 realizado"><span class="n">8</span><div>Tarar el vasito del butirómetro de doble abertura y pesar unos 3 g de queso rallado y anotar la masa exacta.<br><a class="ir no-print" href="#sim-queso">Ver el efecto de la masa →</a></div></li>
     <li class="paso"><input type="checkbox" id="p9" data-guardar aria-label="Paso 9 realizado"><span class="n">9</span><div>Colocar el vasito en la abertura inferior y agregar por la superior ácido sulfúrico de densidad 1,525 hasta cubrir el queso.</div></li>
-    <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Llevar el butirómetro destapado a baño María a 65 °C durante 10 a 15 minutos, luego taparlo y mantenerlo en el baño, agitando de vez en cuando, hasta la disolución total del queso.</div></li>
-    <li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Agregar 1 mL de alcohol amílico, agitar y completar con ácido sulfúrico hasta que la base de la grasa llegue a la parte graduada.</div></li>
+    <li class="paso"><input type="checkbox" id="p10" data-guardar aria-label="Paso 10 realizado"><span class="n">10</span><div>Llevar el butirómetro destapado a baño María a 65 °C durante 10 a 15 minutos, luego taparlo y mantenerlo en el baño, agitando de vez en cuando, hasta la disolución total del queso, sin grumos (puede llevar cerca de una hora).</div></li>
+    <li class="paso"><input type="checkbox" id="p11" data-guardar aria-label="Paso 11 realizado"><span class="n">11</span><div>Agregar 1 mL de alcohol amílico, agitar y completar con ácido sulfúrico hasta que el líquido llegue a la marca de 35 %.</div></li>
     <li class="paso"><input type="checkbox" id="p12" data-guardar aria-label="Paso 12 realizado"><span class="n">12</span><div>Centrifugar 10 min, llevar 5 min al baño y leer.</div></li>
+    <li class="paso"><input type="checkbox" id="p13" data-guardar aria-label="Paso 13 realizado"><span class="n">13</span><div>Determinar la humedad de otra porción del mismo queso, por estufa, como en QAl-002. Extracto seco = 100 − humedad.</div></li>
   </ol>
-  <div class="nota extra obs">
-    <p><b>Paso 11: hasta dónde completar.</b> Antes de centrifugar todavía no hay una columna de grasa con una base visible. La norma ISO 3433 completa con ácido hasta que el nivel del líquido llega a la marca de 35 %.</p>
-    <p><b>Paso 10: puede llevar más tiempo.</b> Para la norma, la disolución lleva habitualmente cerca de una hora, con agitación. Si se ven grumos, falta.</p>
-    <p><b>Paso 8: si no son exactamente 3 g.</b> Se anota la masa real y se corrige: grasa = lectura × 3 / masa.</p>
-  </div>
+  
 </section>
 
 <section class="hoja" id="seguridad" data-titulo="Seguridad y residuos" data-ref="50.5">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 50</p><h2>Seguridad y residuos</h2></div><div class="meta"></div></header>
   <p class="lead">El ácido sulfúrico concentrado es muy corrosivo, y al mezclarse con la leche libera calor: envolver siempre el butirómetro en un paño, sostener el tapón y no apuntarlo hacia nadie.</p>
   <p>Usar guantes resistentes a ácidos, anteojos de seguridad o protector facial y guardapolvo. No abrir la centrífuga hasta que se detenga. El alcohol amílico es inflamable y nocivo por inhalación.</p>
-  <p><b>Residuos:</b> vaciar los butirómetros sobre abundante agua o en un recipiente con agua (nunca agua sobre el ácido), neutralizar con carbonato o bicarbonato de sodio y descartar (anexo A.3). Lavar los butirómetros con agua caliente y detergente.</p>
+  <p><b>Residuos:</b> vaciar los butirómetros sobre abundante agua o en un recipiente con agua (nunca agua sobre el ácido), neutralizar de a poco, en un recipiente grande, con carbonato o bicarbonato de sodio hasta pH entre 6 y 9 y descartar (anexo A.3). Cada butirómetro necesita unos 28 g de bicarbonato y desprende unos 8 L de CO<sub>2</sub>: esperar a que baje la espuma antes de agregar más. Lavar los butirómetros con agua caliente y detergente.</p>
   <figure>
     <div class="seg-cards" id="seg-cards"></div>
     <figcaption><span class="tag">Complementario</span> Esquema de las indicaciones de esta sección.</figcaption>
   </figure>
-  <div class="nota extra obs">
-    <p><b>Cuánto neutralizante hace falta.</b> Los 10 mL de ácido de un solo butirómetro necesitan unos 28 g de bicarbonato de sodio y desprenden unos 8 litros de CO<sub>2</sub>. Con un curso entero, usar un recipiente grande, agregar el bicarbonato de a poco y esperar a que baje la espuma. El anexo A.3 pide pH entre 6 y 9 para la pileta.</p>
-    <p><b>El ácido lo dosifica el docente.</b> Lo dice la figura 50.1, pero no el texto.</p>
-  </div>
+  
 </section>
 
 <section class="hoja" id="laboratorio" data-titulo="Laboratorio virtual" data-origen="complementario">
@@ -678,7 +670,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="g-borrar">Borrar el registro</button></div>
     <div class="modelo">
       <p><b>Modelo.</b> La columna es proporcional a la grasa de los 11 mL y al volumen de leche cargado. La parte de la grasa que se junta depende de cuánta proteína se disolvió y del producto de la fuerza centrífuga por el tiempo, con un radio de 26 cm. La columna se dilata un 0,075 % por grado y se vuelve sólida por debajo de 35 °C. El butirómetro se dibuja con el cuello ensanchado para que se vea la escala.</p>
-      <p><b>No son del manual:</b> la composición de las leches, que es la misma de QAl-020 (cruda: 3,6 % m/m de grasa), el radio, y la dilatación de la grasa. <b>Son ilustrativos:</b> cuántas inversiones hacen falta, cuánto se pierde con cada error, la temperatura de la mezcla y cuánto más cuesta separar la grasa de una leche homogeneizada.</p>
+      <p><b>Valores del modelo:</b> la composición de las leches, que es la misma de QAl-020 (cruda: 3,6 % m/m de grasa), el radio, y la dilatación de la grasa. <b>Son ilustrativos:</b> cuántas inversiones hacen falta, cuánto se pierde con cada error, la temperatura de la mezcla y cuánto más cuesta separar la grasa de una leche homogeneizada.</p>
     </div>
   </div>
 
@@ -713,7 +705,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     </div>
     <div data-informe="Lecturas del laboratorio virtual: queso" data-orden="6.5" style="margin-top:14px"><div class="bitacora" id="q-bit"></div></div>
     <div class="botones no-print" style="margin-top:10px"><button class="btn warn sm" type="button" id="q-borrar">Borrar el registro</button></div>
-    <div class="modelo"><p><b>Modelo.</b> La lectura es proporcional a la masa de queso, porque la escala supone 3 g, y a la parte del queso que se disolvió. La base de la columna ya está en cero. <b>No son del manual:</b> la composición de los quesos, salvo la del semiduro, que es la del ejemplo de 50.7. <b>Son ilustrativos:</b> la rapidez con que se disuelve cada queso, que se ajustó para que uno duro lleve cerca de una hora, y la pérdida por carbonización.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> La lectura es proporcional a la masa de queso, porque la escala supone 3 g, y a la parte del queso que se disolvió. La base de la columna ya está en cero. <b>Valores del modelo:</b> la composición de los quesos, salvo la del semiduro, que es la del ejemplo de 50.7. <b>Son ilustrativos:</b> la rapidez con que se disuelve cada queso, que se ajustó para que uno duro lleve cerca de una hora, y la pérdida por carbonización.</p></div>
   </div>
 
   <div class="sim" id="sim-ges">
@@ -746,7 +738,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
         <div class="nota extra" style="margin:0"><p>La grasa original cambia con la raza, la alimentación, la época y el momento del ordeñe. Movela para ver leches distintas y sin adulterar.</p></div>
       </div>
     </div>
-    <div class="modelo"><p><b>Modelo.</b> El mismo de QAl-020: la densidad sale de sumar los volúmenes de los componentes con las densidades de 49.1; la de los minerales (5,5 g/mL) no es del manual. Las proteínas, la lactosa y los minerales parten de los valores de 48.1. En una leche real también varían, aunque menos que la grasa. Los límites son los del art. 555 del Código. El agua agregada es el porcentaje de la masa final.</p></div>
+    <div class="modelo"><p><b>Modelo.</b> El mismo de QAl-020: la densidad sale de sumar los volúmenes de los componentes con las densidades de 49.1; la de los minerales (5,5 g/mL) es un valor supuesto. Las proteínas, la lactosa y los minerales parten de los valores de 48.1. En una leche real también varían, aunque menos que la grasa. Los límites son los del art. 555 del Código. El agua agregada es el porcentaje de la masa final.</p></div>
   </div>
 
 </section>
@@ -760,11 +752,9 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       <tr><th scope="row">Masa de queso pesada (g)</th><td><input id="t-m" data-guardar inputmode="decimal" autocomplete="off" aria-label="Masa de queso en gramos"></td></tr>
       <tr><th scope="row">Extracto seco del queso (%)</th><td><input id="t-es" data-guardar inputmode="decimal" autocomplete="off" aria-label="Extracto seco del queso en porcentaje"></td></tr>
       <tr><th scope="row">GES calculada (%)</th><td><input id="t-ges" data-guardar inputmode="decimal" autocomplete="off" aria-label="Grasa en extracto seco en porcentaje"></td></tr></tbody></table></div>
-    <p class="note"><span class="tag">Complementario</span> La segunda lectura y los tres datos del queso no están en el cuadro del manual.</p>
+    <p class="note"><span class="tag">Complementario</span> La segunda lectura y los tres datos del queso no están en el cuadro de la práctica.</p>
   </div>
-  <div class="nota extra obs">
-    <p><b>Falta un dato para la GES.</b> La ecuación 50.1 necesita el extracto seco, y el procedimiento no lo mide. Es 100 menos la humedad: se determina como en QAl-002 con otra porción del mismo queso.</p>
-  </div>
+  
   <div class="botones no-print" style="margin-top:14px">
     <button class="btn sm" type="button" id="c-ver">Comprobar mis cálculos</button>
     <button class="btn ghost sm" type="button" id="c-traer">Traer los datos del laboratorio virtual</button>
@@ -779,7 +769,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 
 <section class="hoja" id="calculos" data-titulo="Cálculos y análisis de errores" data-ref="50.7">
   <header class="s-head"><div class="titles"><p class="kicker">Capítulo 50</p><h2>Cálculos y análisis de errores</h2></div><div class="meta"></div></header>
-  <p>En leche, la lectura es directamente el porcentaje de grasa. En queso, la lectura en un butirómetro calibrado para 3 g da el porcentaje de grasa en la muestra. Para comparar quesos de distinta humedad se usa la <b>grasa en extracto seco</b> (GES):</p>
+  <p>En leche, la lectura es directamente el porcentaje de grasa, en g cada 100 mL. Para pasarlo a g cada 100 g, como pide QAl-019, se divide por la densidad: 3,7 g/100 mL son 3,6 g/100 g. En queso, la lectura en un butirómetro calibrado para 3 g da el porcentaje de grasa en la muestra. Si la masa no fue 3 g: grasa = lectura × 3 / masa. Para comparar quesos de distinta humedad se usa la <b>grasa en extracto seco</b> (GES):</p>
   <div class="formula ec"><span class="up">GES (%) =</span><span class="frac"><span class="up">% grasa</span><span class="up">% extracto seco</span></span><span class="up">× 100</span><span class="up eq-n">(50.1)</span></div>
   <p><b>Ejemplo.</b> Un queso con 27 % de grasa y 55 % de extracto seco tiene una GES de 49 %.</p>
   <p><b>Fuentes de error:</b> volumen de leche incorrecto (la escala supone 11 mL); ácido de densidad incorrecta (si es más concentrado, carboniza la grasa y la columna queda oscura; si es más diluido, no disuelve la caseína y la columna queda turbia); temperatura de lectura distinta de 65 °C; y centrifugación insuficiente.</p>
@@ -852,7 +842,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 </div>
 <footer class="pie-practica">
   Fuente: Prácticas de Laboratorio para Química Experimental, Tomo IV, capítulo 50, pp. 209–212, y anexos A.3 y A.5. Gerardo Pozzi. Versión de trabajo, diciembre de 2026.<br>
-  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> no forma parte del texto del manual.
+  Laboratorio digital · Lo marcado como <span style="color:var(--extra);font-weight:600">Complementario</span> es material de apoyo agregado a la práctica.
 </footer>
 </main>
 
@@ -860,7 +850,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* compartido/js/nucleo.js */
 /* =========================================================
    nucleo.js — motor común del laboratorio digital
-   Índice lateral, progreso, marcas de origen (manual / complementario),
+   Índice lateral, progreso, marcas de origen (sección / complementario),
    guardado automático en el navegador, exportación y utilidades numéricas.
    Script clásico (no módulo ES) para que la práctica abra con doble clic.
    ========================================================= */
@@ -950,7 +940,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
       h.classList.toggle('extra', extra);
       if (!meta) return;
       if (h.dataset.ref) h.dataset.ref.split(',').forEach(r => {
-        const s = document.createElement('span'); s.className = 'ref manual'; s.textContent = 'Manual · ' + r.trim(); meta.appendChild(s);
+        const s = document.createElement('span'); r = r.trim(); s.className = 'ref sec'; s.textContent = /^\d/.test(r) ? 'Sección ' + r : r; meta.appendChild(s);
       });
       if (extra) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Complementario'; meta.appendChild(s); }
     });
@@ -1393,8 +1383,8 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
 /* =========================================================
    QAl-021 · Determinación de componentes de leche
    (Tomo IV, capítulo 50) — recursos propios.
-   Todo lo que se arma aquí es material complementario; el texto del
-   manual está en index.html.
+   Todo lo que se arma aquí es material complementario; el texto de la
+   práctica está en index.html.
    ========================================================= */
 (function () {
   'use strict';
@@ -1411,7 +1401,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   /* =======================================================
      Modelo de la leche (común con QAl-020): g cada 100 g
      ======================================================= */
-  const RHO = { agua: 1.000, G: 0.930, L: 1.666, P: 1.346, M: 5.5 }; // 49.1; minerales: no es del manual
+  const RHO = { agua: 1.000, G: 0.930, L: 1.666, P: 1.346, M: 5.5 }; // 49.1; minerales: no es de la práctica
   const BASE = { G: 3.6, P: 3.3, L: 4.8, M: 0.7 };
   const sng = c => c.P + c.L + c.M;
   const rho15 = c => 100 / (c.G / RHO.G + c.P / RHO.P + c.L / RHO.L + c.M / RHO.M + (100 - c.G - sng(c)) / RHO.agua);
@@ -1476,28 +1466,29 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
   }
   const pano = '<path d="M-34 232 Q-46 290 -30 352 Q-20 372 -14 400 H18 Q30 380 36 350 Q46 290 32 226 Q10 212 -8 222 Q-26 214 -34 232 Z" fill="#BBD9EC" stroke="#4F7FA0" stroke-width="2"/><path d="M-22 236 Q-28 300 -10 384 M6 226 Q-8 300 12 390 M26 240 Q30 300 22 366" fill="none" stroke="#4F7FA0" stroke-width="1.4"/>';
 
-  /* ---------- Figura 50.1 (redibujo; rótulos y disposición del original) ---------- */
+  /* ---------- Figura 50.1 ---------- */
   (function figura() {
     const av = '<svg viewBox="0 0 44 40" class="tri" aria-hidden="true"><path d="M22 3 L41 36 H3 Z" fill="#fff" stroke="#E3261B" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#E3261B" stroke-width="4"/><circle cx="22" cy="31" r="2.4" fill="#E3261B"/></svg>';
     const pan = (cl, t, vb, lab, c) => `<div class="panel5 ${cl}"><h5>${t}</h5><svg viewBox="${vb}" role="img" aria-label="${lab}">${c}</svg></div>`;
-    /* tubo como en la figura: tapón arriba, cuello graduado y punta cerrada abajo */
-    const tubo = (o) => { o = o || {}; const id = 'ft' + (++nid), p = 'M-9 14 V152 Q-10 164 -20 174 V270 Q-20 290 0 304 Q20 290 20 270 V174 Q10 164 9 152 V14 Z'; let m = '';
-      for (let i = 0; i <= 16; i++) m += `<path d="M-9 ${28 + i * 7.4} h${i % 2 ? 5 : 9}" stroke="#16222A" stroke-width="1"/>` + (i % 2 || o.sin ? '' : `<text x="1" y="${32 + i * 7.4}" class="svg-n" style="font-size:9.5px">${i / 2}</text>`);
-      return `<clipPath id="${id}"><path d="${p}"/></clipPath><path d="${p}" fill="#F7FBFD"/><g clip-path="url(#${id})">${o.capas || `<rect x="-24" y="176" width="48" height="12" fill="#F6E08A"/><rect x="-24" y="188" width="48" height="46" fill="#FBF8F2"/><rect x="-24" y="234" width="48" height="76" fill="#F0B428"/>`}</g><path d="${p}" fill="none" stroke="#5F7F93" stroke-width="2"/>${m}<rect x="-13" y="-2" width="26" height="18" rx="3" fill="#D83A24" stroke="#7E2415" stroke-width="1.4"/>`; };
+    /* butirómetro para cargar: tapón en la boca del cuerpo ancho (arriba), cuello graduado cerrado (abajo) */
+    const tubo = (o) => { o = o || {}; const id = 'ft' + (++nid), p = 'M-10 14 V26 Q-20 30 -20 42 V150 Q-20 164 -9 172 V292 Q-9 304 0 304 Q9 304 9 292 V172 Q20 164 20 150 V42 Q20 30 10 26 V14 Z'; let m = '';
+      for (let i = 0; i <= 16; i++) m += `<path d="M-9 ${180 + i * 6.7} h${i % 2 ? 5 : 9}" stroke="#16222A" stroke-width="1"/>` + (i % 2 || o.sin ? '' : `<text x="1" y="${183.5 + i * 6.7}" class="svg-n" style="font-size:9.5px">${i / 2}</text>`);
+      return `<clipPath id="${id}"><path d="${p}"/></clipPath><path d="${p}" fill="#F7FBFD"/><g clip-path="url(#${id})">${o.capas || `<rect x="-24" y="42" width="48" height="8" fill="#D5ECE6"/><rect x="-24" y="50" width="48" height="68" fill="#FBF8EE"/><rect x="-24" y="118" width="48" height="190" fill="#EADFA8"/>`}</g><path d="${p}" fill="none" stroke="#5F7F93" stroke-width="2"/>${m}<rect x="-13" y="-2" width="26" height="18" rx="3" fill="#D83A24" stroke="#7E2415" stroke-width="1.4"/>`; };
+    /* con el tapón del otro lado (abajo o hacia afuera) y la grasa en el cuello */
+    const separado = `<rect x="-24" y="0" width="48" height="206" fill="${MEZCLA_C}"/><rect x="-24" y="206" width="48" height="46" fill="${GRASA_C}"/>`, alReves = t => `<g transform="translate(0 304) rotate(180)">${t}</g>`;
     const R = (x, y, w, ls, fx, fy) => rotulo(x, y, w, ls, fx, fy);
     const flechaL = (x, y, x2, y2, h) => `<path class="f-l" d="M${x} ${y} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="2.4" fill="#16222A"/>` + R(...h);
-    const corte = `<g transform="translate(44 12)">${tubo()}</g>` + flechaL(92, 24, 58, 20, [92, 10, 76, ['Tapón']]) + flechaL(92, 82, 54, 78, [92, 56, 96, ['Escala', 'graduada', '(% de grasa)']]) + flechaL(92, 158, 60, 194, [92, 130, 96, ['Alcohol', 'isoamílico', '(≈ 1 mL)']]) + flechaL(92, 210, 60, 222, [92, 192, 96, ['Leche', '(11 mL)']]) + flechaL(92, 268, 60, 270, [92, 240, 96, ['Ácido', 'sulfúrico', '(conc.)', '(≈ 10 mL)']]);
+    const corte = `<g transform="translate(44 12)">${tubo()}</g>` + flechaL(92, 20, 58, 20, [92, 8, 76, ['Tapón']]) + flechaL(92, 62, 58, 58, [92, 36, 96, ['Alcohol', 'isoamílico', '(1 mL)']]) + flechaL(92, 112, 58, 98, [92, 94, 96, ['Leche', '(11 mL)']]) + flechaL(92, 170, 58, 150, [92, 137, 96, ['Ácido', 'sulfúrico', '(d = 1,82)', '(10 mL)']]) + flechaL(92, 240, 54, 246, [92, 215, 96, ['Escala', 'graduada', '(% de grasa)']]) + `<text class="f-n" x="60" y="318">punta cerrada</text>`;
     const envuelto = `<g transform="translate(66 8) scale(.62) rotate(5)">${tubo()}</g><path d="M34 92 Q24 150 34 190 Q48 210 82 206 Q104 196 98 140 Q96 96 84 78 L58 118 L44 84 Q36 82 34 92 Z" fill="#BBD9EC" stroke="#4F7FA0" stroke-width="2"/><path d="M58 118 Q44 150 50 204 M84 78 Q88 140 68 206" fill="none" stroke="#4F7FA0" stroke-width="1.4"/>`;
     const agitado = envuelto + `<path d="M118 70 Q130 110 118 152" fill="none" stroke="#8E2B8E" stroke-width="5"/><path d="M110 74 l7 -14 l10 12 z M110 148 l7 14 l10 -12 z" fill="#8E2B8E"/>` + R(92, 214, 54, ['Paño'], 74, 180);
-    const centri = `<ellipse cx="100" cy="40" rx="74" ry="32" fill="#CFE3EE" stroke="#4A5A63" stroke-width="2"/><rect x="92" y="66" width="16" height="16" fill="#8C989E"/><path d="M12 106 V150 Q12 176 100 176 Q188 176 188 150 V106 Z" class="met"/><ellipse cx="100" cy="106" rx="88" ry="30" fill="#5B6A72" stroke="#4A5A63" stroke-width="2"/>${[[-62, 1], [-34, 1], [34, -1], [62, -1]].map(([d, s]) => `<g transform="translate(${100 + d + s * 8} ${94}) rotate(${s * 32}) scale(.13)">${tubo({ sin: 1 })}</g>`).join('')}<circle cx="100" cy="108" r="10" class="met"/><path d="M22 168 L30 214 H170 L178 168 Q140 178 100 178 Q60 178 22 168 Z" class="met oscuro"/><rect x="76" y="186" width="48" height="20" rx="3" fill="#C9D1D6"/><circle cx="100" cy="196" r="6" fill="#3FBF4A" stroke="#16222A"/>`;
-    const bano = `<path d="M14 66 V174 Q14 180 20 180 H140 Q146 180 146 174 V66" fill="#DDEFF7" stroke="#5F7F93" stroke-width="2"/><rect x="15" y="96" width="130" height="83" fill="#9FD3EC"/>${[46, 80, 114].map(x => `<g transform="translate(${x} 20) scale(.46)">${tubo({ capas: '<rect x="-24" y="176" width="48" height="60" fill="#FBF8F2"/><rect x="-24" y="234" width="48" height="76" fill="#F0B428"/>' })}</g>`).join('')}<path d="M22 150 H138 M30 150 v20 M130 150 v20" stroke="#8C989E" stroke-width="6"/><rect x="4" y="182" width="152" height="42" rx="6" class="met"/><circle cx="26" cy="203" r="7" fill="#3FBF4A" stroke="#16222A"/><rect x="48" y="190" width="82" height="26" rx="4" fill="#3A0F0F"/><text x="89" y="209" text-anchor="middle" class="svg-visor" style="fill:#FF5B4A;font-size:17px">65 °C</text>`;
-    let esc2 = ''; for (let i = 0; i <= 17; i++) { const v = 1.8 + i * .2, y = 20 + (v - 1.8) * 62; esc2 += `<path d="M40 ${y} h${Math.abs(v % 1) < .01 || Math.abs(v % 1) > .99 ? 22 : 12}" stroke="#16222A" stroke-width="1.4"/>`; }
-    const Y5 = v => 20 + (v - 1.8) * 62;
-    const lect = `<rect x="40" y="8" width="46" height="232" fill="#F2F8FB"/><rect x="40" y="${Y5(3.5)}" width="46" height="${.8 * 62}" fill="#F4CB3A"/>${esc2}${[2, 3, 4, 5].map(v => `<text x="66" y="${Y5(v) + 5}" class="svg-tb" style="font-size:15px">${v}</text>`).join('')}<path d="M40 8 V240 M86 8 V240" stroke="#5F7F93" stroke-width="3"/>` + R(98, 58, 74, ['Columna', 'de grasa', '(lectura)'], 78, Y5(3.8)) + R(98, 190, 74, ['Lectura:', '3,6 %', 'de grasa']);
+    const centri = `<ellipse cx="100" cy="40" rx="74" ry="32" fill="#CFE3EE" stroke="#4A5A63" stroke-width="2"/><rect x="92" y="66" width="16" height="16" fill="#8C989E"/><path d="M12 106 V150 Q12 176 100 176 Q188 176 188 150 V106 Z" class="met"/><ellipse cx="100" cy="106" rx="88" ry="30" fill="#5B6A72" stroke="#4A5A63" stroke-width="2"/>${[[-62, 1], [-34, 1], [34, -1], [62, -1]].map(([d, s]) => `<g transform="translate(${100 + d + s * 8} ${94}) rotate(${s * 32}) scale(.13)">${alReves(tubo({ sin: 1, capas: separado }))}</g>`).join('')}<circle cx="100" cy="108" r="10" class="met"/><path d="M22 168 L30 214 H170 L178 168 Q140 178 100 178 Q60 178 22 168 Z" class="met oscuro"/><rect x="76" y="186" width="48" height="20" rx="3" fill="#C9D1D6"/><circle cx="100" cy="196" r="6" fill="#3FBF4A" stroke="#16222A"/>`;
+    const bano = `<path d="M14 30 V174 Q14 180 20 180 H140 Q146 180 146 174 V30" fill="#DDEFF7" stroke="#5F7F93" stroke-width="2"/><rect x="15" y="44" width="130" height="135" fill="#9FD3EC"/>${[46, 80, 114].map(x => `<g transform="translate(${x} 54) scale(.4)">${alReves(tubo({ sin: 1, capas: separado }))}</g>`).join('')}<path d="M22 150 H138 M30 150 v20 M130 150 v20" stroke="#8C989E" stroke-width="6"/><rect x="4" y="182" width="152" height="42" rx="6" class="met"/><circle cx="26" cy="203" r="7" fill="#3FBF4A" stroke="#16222A"/><rect x="48" y="190" width="82" height="26" rx="4" fill="#3A0F0F"/><text x="89" y="209" text-anchor="middle" class="svg-visor" style="fill:#FF5B4A;font-size:17px">65 °C</text>`;
+    const Y5 = v => 20 + (5.2 - v) * 43; let esc2 = ''; for (let i = 0; i <= 24; i++) { const v = .4 + i * .2; esc2 += `<path d="M40 ${Y5(v)} h${Math.abs(v - Math.round(v)) < .01 ? 22 : 12}" stroke="#16222A" stroke-width="1.4"/>`; }
+    const lect = `<rect x="40" y="8" width="46" height="232" fill="#F2F8FB"/><rect x="40" y="${Y5(1)}" width="46" height="${240 - Y5(1)}" fill="${MEZCLA_C}"/><rect x="40" y="${Y5(4.6)}" width="46" height="${3.6 * 43}" fill="#F4CB3A"/>${esc2}${[1, 2, 3, 4, 5].map(v => `<text x="66" y="${Y5(v) + 5}" class="svg-tb" style="font-size:15px${v === 1 ? ';paint-order:stroke;stroke:#fff;stroke-width:4px' : ''}">${v}</text>`).join('')}<path d="M40 8 V240 M86 8 V240" stroke="#5F7F93" stroke-width="3"/>` + R(98, 20, 74, ['Arriba:', '4,6'], 84, Y5(4.6)) + R(98, 84, 74, ['Columna', 'de grasa'], 78, Y5(2.8)) + R(98, 146, 74, ['Base: 1,0'], 84, Y5(1)) + R(98, 186, 74, ['4,6 − 1,0', '= 3,6 %', 'de grasa']);
     const fl = '<i class="fl" aria-hidden="true">→</i>';
-    $('#fig501').innerHTML = pan('p1', 'Butirómetro de Gerber<br>(corte y partes)', '0 0 196 326', 'Butirómetro con el tapón arriba, escala de 0 a 8 por ciento, y capas de alcohol isoamílico, leche (11 mL) y ácido sulfúrico concentrado', corte) +
-      pan('p2', 'Agitado<br><small>(homogeneización)</small>', '14 0 140 240', 'Butirómetro envuelto en un paño que se agita', agitado) + pan('p3', 'Centrifugado<br><small>(centrífuga Gerber)</small>', '4 0 192 222', 'Centrífuga Gerber abierta con cuatro butirómetros', centri) +
-      pan('p4', 'Baño<br><small>(65 °C)</small>', '0 10 160 220', 'Tres butirómetros en un baño a 65 °C', bano) + pan('p5', 'Lectura<br>de la grasa', '26 0 150 250', 'Escala de 2 a 5 con la columna de grasa. Lectura: 3,6 por ciento de grasa', lect) +
+    $('#fig501').innerHTML = pan('p1', 'Butirómetro de Gerber<br>(corte y partes)', '0 0 196 326', 'Butirómetro listo para tapar: tapón en la boca del cuerpo ancho, arriba; capas de alcohol isoamílico (1 mL), leche (11 mL) y ácido sulfúrico (10 mL); abajo, el cuello graduado de 0 a 8 por ciento, con la punta cerrada', corte) +
+      pan('p2', 'Agitado<br><small>(homogeneización)</small>', '14 0 140 240', 'Butirómetro envuelto en un paño que se agita', agitado) + pan('p3', 'Centrifugado<br><small>(centrífuga Gerber)</small>', '4 0 192 222', 'Centrífuga Gerber abierta con cuatro butirómetros, con el tapón hacia afuera', centri) +
+      pan('p4', 'Baño<br><small>(65 °C)</small>', '0 10 160 220', 'Tres butirómetros sumergidos en un baño a 65 °C, con el tapón hacia abajo y la grasa en el cuello graduado', bano) + pan('p5', 'Lectura<br>de la grasa', '26 0 150 250', 'Columna de grasa entre 1,0 y 4,6 de la escala. Lectura: 4,6 menos 1,0, es decir, 3,6 por ciento de grasa', lect) +
       `<div class="panel5 sec"><h5>Procedimiento (secuencia)</h5><div class="flujo">${['Cargar el butirómetro (ácido, leche y alcohol)', 'Agitar envuelto en un paño', 'Centrifugar en la centrífuga Gerber', 'Colocar en baño a 65 °C', 'Leer el % de grasa en la escala'].map(t => `<span>${t}</span>`).join(fl)}</div></div>` +
       `<div class="av">${av}<span>El ácido sulfúrico concentrado lo dosifica el docente.</span><svg viewBox="0 0 80 112" class="gr" role="img" aria-label="Frasco de ácido sulfúrico concentrado">${frascoT(40, 108, 62, 100, { rot: ['H₂SO₄', '(conc.)'], color: '#8A4A22', nivel: 1, tapa: '#5B6A72' })}</svg></div>` +
       `<div class="av">${av}<span>Envolver el butirómetro en un paño al agitar: se calienta mucho.</span><svg viewBox="16 0 104 214" class="gr" aria-hidden="true">${envuelto}<path d="M22 66 q-8 12 -2 26 M112 66 q8 12 2 26 M110 170 q8 10 0 24" fill="none" stroke="#8E2B8E" stroke-width="3"/></svg></div>` +
@@ -1767,7 +1758,7 @@ table.reg.fina td{font-variant-numeric:tabular-nums}
     const L = ['1', '2'].map(d => val(`t-${k}${d}`)).filter(v => v >= 0); if (!L.length) return null;
     const l = L.reduce((a, b) => a + b, 0) / L.length, q = k === 'q', mm = val('t-m'), m = q && mm > 0 ? mm : 3, g = q ? l * 3 / m : l, ul = q ? U_LECQ : U_LEC;
     const u = q ? Math.hypot(ul * 3 / m, g * .005 / m) : Math.hypot(ul, g * .03 / 11), es = q ? val('t-es') : NaN, X = es > 0 ? ges(g, es) : NaN;
-    return { k, n, L, l, m, g, u, dif: L.length > 1 ? Math.abs(L[0] - L[1]) : NaN, es, X, uX: X * Math.hypot(u / g, .5 / es) };
+    return { k, n, L, l, m, g, u, dif: L.length > 1 ? Math.abs(L[0] - L[1]) : NaN, es, X, uX: Math.hypot(100 * u / es, X * .5 / es) };
   }
   const uni = q => q.k === 'q' ? '% (g/100 g)' : 'g/100 mL';
   function juicio(q) {
