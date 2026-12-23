@@ -1146,8 +1146,8 @@ body.compact #resumen .cmp th,body.compact #resumen .cmp td{padding:5px 5px;over
     <div class="cols" style="grid-template-columns:1fr 600px;gap:34px;align-items:start">
       <div class="stack" style="gap:12px">
         <div class="def"><span class="lbl">Inhibidor competitivo</span><p class="small">Se parece al sustrato y <b>ocupa el sitio activo</b>. Compite con S: con mucho sustrato se recupera la <i>V</i><sub>máx</sub>, pero hace falta más [S] (aumenta el <i>K</i><sub>M</sub> aparente). Ej.: el malonato frente a la succinato deshidrogenasa.</p></div>
-        <div class="def frag"><span class="lbl">Inhibidor no competitivo</span><p class="small">Se une <b>en otro lugar</b> y deforma la enzima: baja la <i>V</i><sub>máx</sub>, aunque se agregue más sustrato. Ej.: muchos iones de metales pesados (Hg<sup>2+</sup>, Pb<sup>2+</sup>).</p></div>
-        <div class="def frag"><span class="lbl">Inhibidor irreversible</span><p class="small">Se une con enlaces fuertes y anula la enzima para siempre. Ej.: la aspirina sobre la ciclooxigenasa; la penicilina sobre la enzima que arma la pared bacteriana; el cianuro sobre la citocromo oxidasa de la respiración.</p></div>
+        <div class="def frag"><span class="lbl">Inhibidor no competitivo</span><p class="small">Se une <b>en otro lugar</b> y deforma la enzima: baja la <i>V</i><sub>máx</sub>, aunque se agregue más sustrato. Ej.: muchos iones de metales pesados (Hg<sup>2+</sup>, Pb<sup>2+</sup>); el cianuro sobre la citocromo oxidasa de la respiración (unión fuerte, pero reversible).</p></div>
+        <div class="def frag"><span class="lbl">Inhibidor irreversible</span><p class="small">Se une con enlaces fuertes y anula la enzima para siempre. Ej.: la aspirina sobre la ciclooxigenasa; la penicilina sobre la enzima que arma la pared bacteriana.</p></div>
       </div>
       <div class="stack" style="gap:12px">
         <figure class="panel frag" style="padding:6px 10px">
@@ -1214,8 +1214,8 @@ body.compact #resumen .cmp th,body.compact #resumen .cmp td{padding:5px 5px;over
     <div class="stack" style="gap:14px">
       <p class="small">El <span class="term">metabolismo</span> es el <span class="key">conjunto de todas las reacciones químicas de una célula u organismo</span>, casi todas catalizadas por enzimas. Permite obtener energía, fabricar los propios componentes y eliminar desechos.</p>
       <div class="cols c-11 frag" style="gap:30px;align-items:stretch">
-        <div class="def"><span class="lbl">Catabolismo</span><p class="small">Degradación de moléculas complejas en otras más simples (glucosa → CO<sub>2</sub> + H<sub>2</sub>O). Son reacciones <b>exergónicas</b>: parte de la energía liberada se guarda como ATP y como coenzimas reducidas (NADH).</p></div>
-        <div class="def"><span class="lbl">Anabolismo</span><p class="small">Síntesis de moléculas complejas a partir de otras simples (aminoácidos → proteínas, glucosa → glucógeno). Son reacciones <b>endergónicas</b>: usan el ATP y el NADH que produce el catabolismo.</p></div>
+        <div class="def"><span class="lbl">Catabolismo</span><p class="small">Degradación de moléculas complejas en otras más simples (glucosa → CO<sub>2</sub> + H<sub>2</sub>O). Son reacciones <b>exergónicas</b>: parte de la energía liberada se guarda como ATP y como coenzimas reducidas (NADH y NADPH).</p></div>
+        <div class="def"><span class="lbl">Anabolismo</span><p class="small">Síntesis de moléculas complejas a partir de otras simples (aminoácidos → proteínas, glucosa → glucógeno). Son reacciones <b>endergónicas</b>: usan el ATP y las coenzimas reducidas, sobre todo NADPH, que produce el catabolismo.</p></div>
       </div>
       <figure class="panel frag" style="padding:6px 12px">
         <svg viewBox="0 0 1400 200" role="img" aria-label="Esquema: a la izquierda, el catabolismo degrada nutrientes en moléculas simples; libera energía que pasa al ATP; a la derecha, el anabolismo usa ese ATP para construir macromoléculas">
@@ -1223,10 +1223,10 @@ body.compact #resumen .cmp th,body.compact #resumen .cmp td{padding:5px 5px;over
           <text x="200" y="22" text-anchor="middle" class="lbl m">CATABOLISMO</text>
           <rect x="1020" y="30" width="360" height="140" rx="16" fill="#EAF1FA" stroke="#2F64A3"/><text x="1200" y="75" text-anchor="middle" class="lbl sm">aminoácidos, monosacáridos…</text><path d="M1200 86 V116" stroke="#2F64A3" stroke-width="3"/><polygon points="1192,114 1208,114 1200,128" fill="#2F64A3"/><text x="1200" y="152" text-anchor="middle" class="lbl">Macromoléculas</text>
           <text x="1200" y="22" text-anchor="middle" class="lbl t">ANABOLISMO</text>
-          <circle cx="700" cy="100" r="62" fill="#FFF6E6" stroke="#C9801B" stroke-width="2"/><text x="700" y="96" text-anchor="middle" class="lbl">ATP</text><text x="700" y="120" text-anchor="middle" class="lbl sm">NADH</text>
+          <circle cx="700" cy="100" r="62" fill="#FFF6E6" stroke="#C9801B" stroke-width="2"/><text x="700" y="82" text-anchor="middle" class="lbl">ATP</text><text x="700" y="108" text-anchor="middle" class="lbl sm">NADH</text><text x="700" y="132" text-anchor="middle" class="lbl sm">NADPH</text>
           <path d="M390 80 C 500 60 560 70 630 85" fill="none" stroke="#C2452D" stroke-width="4"/><polygon points="628,76 646,88 626,94" fill="#C2452D"/><text x="510" y="56" text-anchor="middle" class="lbl e">libera energía</text>
           <path d="M770 85 C 840 70 900 60 1008 80" fill="none" stroke="#C2452D" stroke-width="4"/><polygon points="1006,71 1022,84 1002,89" fill="#C2452D"/><text x="890" y="56" text-anchor="middle" class="lbl e">aporta energía</text>
-          <path d="M1008 130 C 900 150 840 145 770 125" fill="none" stroke="#4A5A63" stroke-width="3" stroke-dasharray="7 6"/><path d="M630 125 C 560 145 500 150 392 130" fill="none" stroke="#4A5A63" stroke-width="3" stroke-dasharray="7 6"/><text x="700" y="190" text-anchor="middle" class="lbl sm">ADP + P<tspan baseline-shift="sub" font-size="72%">i</tspan> y NAD⁺ vuelven a usarse</text>
+          <path d="M1008 130 C 900 150 840 145 770 125" fill="none" stroke="#4A5A63" stroke-width="3" stroke-dasharray="7 6"/><path d="M630 125 C 560 145 500 150 392 130" fill="none" stroke="#4A5A63" stroke-width="3" stroke-dasharray="7 6"/><text x="700" y="190" text-anchor="middle" class="lbl sm">ADP + P<tspan baseline-shift="sub" font-size="72%">i</tspan>, NAD⁺ y NADP⁺ vuelven a usarse</text>
         </svg>
       </figure>
       <p class="note frag">La energía del ATP y su hidrólisis ya las estudiamos en la Clase 2. Acá nos interesa el papel de las enzimas: <b>cada flecha del metabolismo es una enzima distinta</b>.</p>
@@ -1305,7 +1305,7 @@ body.compact #resumen .cmp th,body.compact #resumen .cmp td{padding:5px 5px;over
       <div class="stack" style="gap:12px">
         <div class="def frag"><span class="lbl">Acoplamiento por intermediarios comunes</span><p class="small">En una vía, cada enzima <b>consume el producto</b> de la anterior. Eso mantiene baja su concentración y «tira» de las reacciones previas: un paso con Δ<i>G</i>°′ positivo puede avanzar porque el siguiente se lleva el producto.</p>
           <p class="note">Ej.: la aldolasa de la glucólisis tiene Δ<i>G</i>°′ = +23,8 kJ/mol, pero en la célula, con los productos consumidos enseguida, su Δ<i>G</i> real es apenas negativo (≈ −1&nbsp;kJ/mol).</p></div>
-        <div class="def frag"><span class="lbl">Acoplamiento por transportadores de energía y electrones</span><p class="small">El ATP y el NADH son <b>coenzimas compartidas</b>: las enzimas del catabolismo los cargan y las del anabolismo los descargan. Así se conectan vías distintas, incluso en compartimentos distintos.</p></div>
+        <div class="def frag"><span class="lbl">Acoplamiento por transportadores de energía y electrones</span><p class="small">El ATP, el NADH y el NADPH son <b>coenzimas compartidas</b>: las enzimas del catabolismo los cargan. El NADH se usa sobre todo para formar más ATP; el ATP y el NADPH se descargan en el anabolismo. Así se conectan vías distintas, incluso en compartimentos distintos.</p></div>
       </div>
     </div>
   </div>
@@ -1472,7 +1472,7 @@ body.compact #resumen .cmp th,body.compact #resumen .cmp td{padding:5px 5px;over
         <tr><th>Michaelis-Menten</th><td><i>v</i> = <i>V</i><sub>máx</sub>[S]/(<i>K</i><sub>M</sub> + [S])</td><td>Saturación; <i>K</i><sub>M</sub> = [S] a media <i>V</i><sub>máx</sub>.</td></tr>
         <tr><th>Temperatura y pH</th><td>Curvas con un óptimo.</td><td>Desnaturalización arriba del óptimo; cargas del sitio activo.</td></tr>
         <tr><th>Inhibidores</th><td>Competitivo (sube <i>K</i><sub>M</sub>), no competitivo (baja <i>V</i><sub>máx</sub>), irreversible.</td><td>Retroinhibición en las vías.</td></tr>
-        <tr><th>Metabolismo</th><td>Catabolismo y anabolismo conectados por ATP y NADH.</td><td>Vías lineales, cíclicas, ramificadas; acoplamiento en el sitio activo.</td></tr>
+        <tr><th>Metabolismo</th><td>Catabolismo y anabolismo conectados por ATP y coenzimas reducidas (NADH, NADPH).</td><td>Vías lineales, cíclicas, ramificadas; acoplamiento en el sitio activo.</td></tr>
       </tbody>
     </table>
   </div>
@@ -2083,7 +2083,7 @@ body.compact #resumen .cmp th,body.compact #resumen .cmp td{padding:5px 5px;over
     E(140, 'tri'); el('path', { d: wedge(140, 110, 48, 36), fill: '#B9A3DB', stroke: EXTRA, 'stroke-width': 2 }, s); tx(s, 140, 116, 'I', { class: 'lbl', 'text-anchor': 'middle' });
     el('path', { d: wedge(60, 60, 40, 30), fill: '#F2C879', stroke: GAS, 'stroke-width': 2 }, s); tx(s, 60, 98, 'S no entra', { class: 'lbl sm', 'text-anchor': 'middle' });
     E(430, 'u', 1); el('circle', { cx: 488, cy: 176, r: 16, fill: '#B9A3DB', stroke: EXTRA, 'stroke-width': 2 }, s); tx(s, 488, 182, 'I', { class: 'lbl', 'text-anchor': 'middle' });
-    el('path', { d: wedge(430, 52, 44, 32), fill: '#F2C879', stroke: GAS, 'stroke-width': 2 }, s); tx(s, 500, 56, 'sitio deformado:', { class: 'lbl sm' }); tx(s, 500, 74, 'S no encaja', { class: 'lbl sm' });
+    el('path', { d: wedge(430, 52, 44, 32), fill: '#F2C879', stroke: GAS, 'stroke-width': 2 }, s); tx(s, 464, 56, 'sitio deformado:', { class: 'lbl sm' }); tx(s, 464, 74, 'S no encaja', { class: 'lbl sm' });
     el('line', { x1: 290, y1: 10, x2: 290, y2: 220, stroke: RULE, 'stroke-width': 2 }, s);
   })();
 

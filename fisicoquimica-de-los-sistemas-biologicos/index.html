@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fisicoquímica de los Sistemas Biológicos — Clases</title>
-<meta name="description" content="Clases interactivas de Fisicoquímica de los Sistemas Biológicos. 2do año del Profesorado de Educación Secundaria en Biología, I.S.F.D. y T. N°42 «Leopoldo Marechal».">
+<title>Fisicoquímica de los Sistemas Biológicos — Clases y prácticas</title>
+<meta name="description" content="Clases y prácticas interactivas de Fisicoquímica de los Sistemas Biológicos. 2do año del Profesorado de Educación Secundaria en Biología, I.S.F.D. y T. N°42 «Leopoldo Marechal».">
 <meta name="robots" content="noindex">
 <style>
   :root{--ink:#16222A;--ink-2:#4A5A55;--paper:#F4F6F5;--sheet:#fff;--rule:#D5DDD9;--frasco:#1E6B57;--frasco-soft:#E3EFEA}
@@ -36,6 +36,11 @@
   .volver:hover,.volver:focus-visible{opacity:1;text-decoration:underline}
   .help{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink-2);margin:28px 0 0}
   .vacio{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink-2);background:transparent;border:1px dashed var(--rule);border-radius:14px;padding:18px 20px;margin:0}
+  li.par{display:flex;gap:10px;align-items:stretch}
+  li.par a.clase{flex:1;min-width:0}
+  a.prac{display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;font-weight:600;color:var(--frasco);background:var(--frasco-soft);border:1px solid var(--rule);border-radius:14px;padding:0 18px;text-decoration:none;min-width:104px}
+  a.prac:hover,a.prac:focus-visible{background:var(--frasco);color:#fff;border-color:var(--frasco);outline:none}
+  @media (max-width:520px){li.par{flex-direction:column;gap:6px}a.prac{padding:10px 18px}}
 </style>
 </head>
 <body>
@@ -51,43 +56,43 @@
   <a class="prog" href="programa-de-contenidos.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h11v16H8z"/><path d="M5 7v13h11"/><path d="M11 9h5M11 13h5"/></svg></span><span class="t">Programa de contenidos<small>Los seis módulos de la materia</small></span></a>
   <h2>Módulo I. Termodinámica y cinética en sistemas biológicos</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-01-sistemas-biologicos-energia-y-primera-ley.html"><span class="n">1</span><span class="t">Sistemas biológicos, energía y primera ley</span></a></li>
-    <li><a class="clase" href="clases/clase-02-segunda-ley-energia-libre-de-gibbs-y-equilibrio.html"><span class="n">2</span><span class="t">Segunda ley, energía libre de Gibbs y equilibrio</span></a></li>
-    <li><a class="clase" href="clases/clase-03-introduccion-a-la-cinetica-quimica-y-mecanismos-de-reaccion.html"><span class="n">3</span><span class="t">Introducción a la cinética química y mecanismos de reacción</span></a></li>
-    <li><a class="clase" href="clases/clase-04-enzimas-y-metabolismo-celular.html"><span class="n">4</span><span class="t">Enzimas y metabolismo celular</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-01-sistemas-biologicos-energia-y-primera-ley.html"><span class="n">1</span><span class="t">Sistemas biológicos, energía y primera ley</span></a><a class="prac" href="practicas/practica-01-sistemas-biologicos-energia-y-primera-ley.html" aria-label="Práctica 1: Sistemas biológicos, energía y primera ley">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-02-segunda-ley-energia-libre-de-gibbs-y-equilibrio.html"><span class="n">2</span><span class="t">Segunda ley, energía libre de Gibbs y equilibrio</span></a><a class="prac" href="practicas/practica-02-segunda-ley-energia-libre-de-gibbs-y-equilibrio.html" aria-label="Práctica 2: Segunda ley, energía libre de Gibbs y equilibrio">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-03-introduccion-a-la-cinetica-quimica-y-mecanismos-de-reaccion.html"><span class="n">3</span><span class="t">Introducción a la cinética química y mecanismos de reacción</span></a><a class="prac" href="practicas/practica-03-introduccion-a-la-cinetica-quimica-y-mecanismos-de-reaccion.html" aria-label="Práctica 3: Introducción a la cinética química y mecanismos de reacción">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-04-enzimas-y-metabolismo-celular.html"><span class="n">4</span><span class="t">Enzimas y metabolismo celular</span></a><a class="prac" href="practicas/practica-04-enzimas-y-metabolismo-celular.html" aria-label="Práctica 4: Enzimas y metabolismo celular">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Módulo II. Fisicoquímica de los fluidos en sistemas biológicos</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-05-el-agua-estructura-molecular-y-propiedades-fisicoquimicas.html"><span class="n">5</span><span class="t">El agua: estructura molecular y propiedades fisicoquímicas</span></a></li>
-    <li><a class="clase" href="clases/clase-06-potencial-quimico-equilibrio-y-propiedades-coligativas.html"><span class="n">6</span><span class="t">Potencial químico, equilibrio y propiedades coligativas</span></a></li>
-    <li><a class="clase" href="clases/clase-07-equilibrio-acido-base-y-regulacion-del-ph-en-sistemas-biologicos.html"><span class="n">7</span><span class="t">Equilibrio ácido-base y regulación del pH en sistemas biológicos</span></a></li>
-    <li><a class="clase" href="clases/clase-08-equilibrio-de-fases-osmosis-y-organizacion-del-medio-celular.html"><span class="n">8</span><span class="t">Equilibrio de fases, ósmosis y organización del medio celular</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-05-el-agua-estructura-molecular-y-propiedades-fisicoquimicas.html"><span class="n">5</span><span class="t">El agua: estructura molecular y propiedades fisicoquímicas</span></a><a class="prac" href="practicas/practica-05-el-agua-estructura-molecular-y-propiedades-fisicoquimicas.html" aria-label="Práctica 5: El agua: estructura molecular y propiedades fisicoquímicas">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-06-potencial-quimico-equilibrio-y-propiedades-coligativas.html"><span class="n">6</span><span class="t">Potencial químico, equilibrio y propiedades coligativas</span></a><a class="prac" href="practicas/practica-06-potencial-quimico-equilibrio-y-propiedades-coligativas.html" aria-label="Práctica 6: Potencial químico, equilibrio y propiedades coligativas">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-07-equilibrio-acido-base-y-regulacion-del-ph-en-sistemas-biologicos.html"><span class="n">7</span><span class="t">Equilibrio ácido-base y regulación del pH en sistemas biológicos</span></a><a class="prac" href="practicas/practica-07-equilibrio-acido-base-y-regulacion-del-ph-en-sistemas-biologicos.html" aria-label="Práctica 7: Equilibrio ácido-base y regulación del pH en sistemas biológicos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-08-equilibrio-de-fases-osmosis-y-organizacion-del-medio-celular.html"><span class="n">8</span><span class="t">Equilibrio de fases, ósmosis y organización del medio celular</span></a><a class="prac" href="practicas/practica-08-equilibrio-de-fases-osmosis-y-organizacion-del-medio-celular.html" aria-label="Práctica 8: Equilibrio de fases, ósmosis y organización del medio celular">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Módulo III. Principios de hidrodinámica en sistemas biológicos</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-09-hidrodinamica-flujo-de-fluidos-y-circulacion-en-sistemas-biologicos.html"><span class="n">9</span><span class="t">Hidrodinámica: flujo de fluidos y circulación en sistemas biológicos</span></a></li>
-    <li><a class="clase" href="clases/clase-10-tension-superficial-capilaridad-difusion-y-transporte-a-traves-de-membranas.html"><span class="n">10</span><span class="t">Tensión superficial, capilaridad, difusión y transporte a través de membranas</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-09-hidrodinamica-flujo-de-fluidos-y-circulacion-en-sistemas-biologicos.html"><span class="n">9</span><span class="t">Hidrodinámica: flujo de fluidos y circulación en sistemas biológicos</span></a><a class="prac" href="practicas/practica-09-hidrodinamica-flujo-de-fluidos-y-circulacion-en-sistemas-biologicos.html" aria-label="Práctica 9: Hidrodinámica: flujo de fluidos y circulación en sistemas biológicos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-10-tension-superficial-capilaridad-difusion-y-transporte-a-traves-de-membranas.html"><span class="n">10</span><span class="t">Tensión superficial, capilaridad, difusión y transporte a través de membranas</span></a><a class="prac" href="practicas/practica-10-tension-superficial-capilaridad-difusion-y-transporte-a-traves-de-membranas.html" aria-label="Práctica 10: Tensión superficial, capilaridad, difusión y transporte a través de membranas">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Módulo IV. Introducción a la Química orgánica en contexto celular</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-11-grupos-funcionales-y-propiedades-fisicoquimicas-de-las-biomoleculas.html"><span class="n">11</span><span class="t">Grupos funcionales y propiedades fisicoquímicas de las biomoléculas</span></a></li>
-    <li><a class="clase" href="clases/clase-12-reacciones-de-sustitucion-y-eliminacion-en-contextos-biologicos.html"><span class="n">12</span><span class="t">Reacciones de sustitución y eliminación en contextos biológicos</span></a></li>
-    <li><a class="clase" href="clases/clase-13-oxidacion-y-reduccion-en-quimica-organica-relacion-con-el-metabolismo.html"><span class="n">13</span><span class="t">Oxidación y reducción en química orgánica: relación con el metabolismo</span></a></li>
-    <li><a class="clase" href="clases/clase-14-isomeria-y-estructura-tridimensional-de-las-biomoleculas.html"><span class="n">14</span><span class="t">Isomería y estructura tridimensional de las biomoléculas</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-11-grupos-funcionales-y-propiedades-fisicoquimicas-de-las-biomoleculas.html"><span class="n">11</span><span class="t">Grupos funcionales y propiedades fisicoquímicas de las biomoléculas</span></a><a class="prac" href="practicas/practica-11-grupos-funcionales-y-propiedades-fisicoquimicas-de-las-biomoleculas.html" aria-label="Práctica 11: Grupos funcionales y propiedades fisicoquímicas de las biomoléculas">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-12-reacciones-de-sustitucion-y-eliminacion-en-contextos-biologicos.html"><span class="n">12</span><span class="t">Reacciones de sustitución y eliminación en contextos biológicos</span></a><a class="prac" href="practicas/practica-12-reacciones-de-sustitucion-y-eliminacion-en-contextos-biologicos.html" aria-label="Práctica 12: Reacciones de sustitución y eliminación en contextos biológicos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-13-oxidacion-y-reduccion-en-quimica-organica-relacion-con-el-metabolismo.html"><span class="n">13</span><span class="t">Oxidación y reducción en química orgánica: relación con el metabolismo</span></a><a class="prac" href="practicas/practica-13-oxidacion-y-reduccion-en-quimica-organica-relacion-con-el-metabolismo.html" aria-label="Práctica 13: Oxidación y reducción en química orgánica: relación con el metabolismo">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-14-isomeria-y-estructura-tridimensional-de-las-biomoleculas.html"><span class="n">14</span><span class="t">Isomería y estructura tridimensional de las biomoléculas</span></a><a class="prac" href="practicas/practica-14-isomeria-y-estructura-tridimensional-de-las-biomoleculas.html" aria-label="Práctica 14: Isomería y estructura tridimensional de las biomoléculas">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Módulo V. Electricidad y magnetismo en sistemas biológicos</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-15-electricidad-carga-campo-y-corriente-en-sistemas-biologicos.html"><span class="n">15</span><span class="t">Electricidad: carga, campo y corriente en sistemas biológicos</span></a></li>
-    <li><a class="clase" href="clases/clase-16-magnetismo-terrestre-y-orientacion-de-los-organismos.html"><span class="n">16</span><span class="t">Magnetismo terrestre y orientación de los organismos</span></a></li>
-    <li><a class="clase" href="clases/clase-17-ondas-electromagneticas-y-radiacion-en-los-sistemas-biologicos.html"><span class="n">17</span><span class="t">Ondas electromagnéticas y radiación en los sistemas biológicos</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-15-electricidad-carga-campo-y-corriente-en-sistemas-biologicos.html"><span class="n">15</span><span class="t">Electricidad: carga, campo y corriente en sistemas biológicos</span></a><a class="prac" href="practicas/practica-15-electricidad-carga-campo-y-corriente-en-sistemas-biologicos.html" aria-label="Práctica 15: Electricidad: carga, campo y corriente en sistemas biológicos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-16-magnetismo-terrestre-y-orientacion-de-los-organismos.html"><span class="n">16</span><span class="t">Magnetismo terrestre y orientación de los organismos</span></a><a class="prac" href="practicas/practica-16-magnetismo-terrestre-y-orientacion-de-los-organismos.html" aria-label="Práctica 16: Magnetismo terrestre y orientación de los organismos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-17-ondas-electromagneticas-y-radiacion-en-los-sistemas-biologicos.html"><span class="n">17</span><span class="t">Ondas electromagnéticas y radiación en los sistemas biológicos</span></a><a class="prac" href="practicas/practica-17-ondas-electromagneticas-y-radiacion-en-los-sistemas-biologicos.html" aria-label="Práctica 17: Ondas electromagnéticas y radiación en los sistemas biológicos">Práctica</a></li>
   </ol>
   <h2 class="cuatri2">Módulo VI. La luz y las vibraciones en sistemas biológicos</h2>
   <ol>
-    <li><a class="clase" href="clases/clase-18-luz-ondas-electromagneticas-y-vision-en-los-seres-vivos.html"><span class="n">18</span><span class="t">Luz, ondas electromagnéticas y visión en los seres vivos</span></a></li>
-    <li><a class="clase" href="clases/clase-19-sonido-vibraciones-y-percepcion-auditiva.html"><span class="n">19</span><span class="t">Sonido, vibraciones y percepción auditiva</span></a></li>
-    <li><a class="clase" href="clases/clase-20-integracion-percepcion-energia-y-sistemas-biologicos.html"><span class="n">20</span><span class="t">Integración: percepción, energía y sistemas biológicos</span></a></li>
+    <li class="par"><a class="clase" href="clases/clase-18-luz-ondas-electromagneticas-y-vision-en-los-seres-vivos.html"><span class="n">18</span><span class="t">Luz, ondas electromagnéticas y visión en los seres vivos</span></a><a class="prac" href="practicas/practica-18-luz-ondas-electromagneticas-y-vision-en-los-seres-vivos.html" aria-label="Práctica 18: Luz, ondas electromagnéticas y visión en los seres vivos">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-19-sonido-vibraciones-y-percepcion-auditiva.html"><span class="n">19</span><span class="t">Sonido, vibraciones y percepción auditiva</span></a><a class="prac" href="practicas/practica-19-sonido-vibraciones-y-percepcion-auditiva.html" aria-label="Práctica 19: Sonido, vibraciones y percepción auditiva">Práctica</a></li>
+    <li class="par"><a class="clase" href="clases/clase-20-integracion-percepcion-energia-y-sistemas-biologicos.html"><span class="n">20</span><span class="t">Integración: percepción, energía y sistemas biológicos</span></a><a class="prac" href="practicas/practica-20-integracion-percepcion-energia-y-sistemas-biologicos.html" aria-label="Práctica 20: Integración: percepción, energía y sistemas biológicos">Práctica</a></li>
   </ol>
-  <p class="help">Cada clase se abre como presentación: avanzá con las flechas del teclado o deslizando en el celular. Una vez abierta, funciona aunque se corte la conexión.</p>
+  <p class="help">Cada clase se abre como presentación: avanzá con las flechas del teclado o deslizando en el celular. Junto a cada clase, el botón «Práctica» abre su clase práctica con la ejercitación del tema. Una vez abiertas, funcionan aunque se corte la conexión.</p>
 </main>
 </body>
 </html>
