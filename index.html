@@ -34,8 +34,22 @@
   .pronto .t{color:var(--ink-2)}
   @media (max-width:480px){.materia{gap:14px;padding:14px 16px}.t{font-size:18px}.ir{display:none}}
 </style>
+<link rel="stylesheet" href="intro/intro.css">
+<script>/* La intro se muestra una vez por visita */
+try{if(!sessionStorage.getItem('intro-isfd42'))document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}</script>
 </head>
 <body>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Bienvenida">
+  <div class="mitad" id="mq"><canvas aria-hidden="true"></canvas><div class="tit"><span>PROFESORADO DE</span><b>QUÍMICA</b><i>Ciencias Químicas y del Laboratorio</i></div></div>
+  <div class="mitad" id="mb"><canvas aria-hidden="true"></canvas><div class="tit"><span>PROFESORADO DE</span><b>BIOLOGÍA</b><i>Ciencias Biológicas y de la Naturaleza</i></div></div>
+  <div class="luz"></div>
+  <div class="centro">
+    <div class="halo"><u></u><u></u></div>
+    <div class="disco"><img src="intro/logo-isfd42.png" alt="I.S.F.D. y T. N°42 «Leopoldo Marechal»"></div>
+    <button id="entrar" type="button">ENTRAR<svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 0l7 8H0z" fill="#fff"/><path d="M7 20l7-8H0z" fill="#fff"/></svg></button>
+  </div>
+</div>
+
 <header>
   <div class="wrap">
     <div class="inst"><img src="logo.jpg" alt="Logo del I.S.F.D. y T. N°42"><span>I.S.F.D. y T. N°42 «Leopoldo Marechal»</span></div>
@@ -73,5 +87,6 @@
     </ul>
   </section>
 </main>
+<script src="intro/intro.js"></script>
 </body>
 </html>
